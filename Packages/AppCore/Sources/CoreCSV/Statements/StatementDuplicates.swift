@@ -254,6 +254,20 @@ public struct StatementManualEntry: Sendable, Hashable {
   }
 }
 
+/// The amount replacement a preview shows before merging a hand-entered operation.
+public struct StatementAmountChange: Sendable, Hashable {
+  public var before: AmountE4
+  public var after: AmountE4
+
+  public init?(manual: StatementManualEntry, bank: ImportedOperation) {
+    guard manual.currency == bank.currency,
+      manual.amount.magnitude != bank.amount.magnitude
+    else { return nil }
+    before = manual.amount.magnitude
+    after = bank.amount.magnitude
+  }
+}
+
 /// A line of the bank that looks like something the person already entered.
 public struct StatementManualMatch: Sendable, Hashable {
   public enum Certainty: String, Sendable, Hashable {

@@ -1,6 +1,23 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "import.row.amountChange": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сумма изменится: %@ → %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount will change: %@ → %@"
+          }
+        }
+      }
+    },
     "import.account": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",

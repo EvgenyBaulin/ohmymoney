@@ -1,6 +1,57 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "entry.additional": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительно"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additional details"
+          }
+        }
+      }
+    },
+    "entry.editor.refund": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возврат"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refund"
+          }
+        }
+      }
+    },
+    "entry.refund.kind": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Какой возврат?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which kind of refund?"
+          }
+        }
+      }
+    },
     "entry.account.from": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",

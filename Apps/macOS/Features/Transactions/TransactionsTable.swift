@@ -60,7 +60,7 @@ struct TransactionsTable<MenuItems: View>: View {
             .accessibilityIdentifier("transactions.column.\(column.rawValue)")
         }
         .width(
-          min: CGFloat(column.minimumWidth), ideal: CGFloat(layout.width(of: column)),
+          min: CGFloat(layout.minimumWidth(of: column)), ideal: CGFloat(layout.width(of: column)),
           max: CGFloat(column.maximumWidth)
         )
         .alignment(column.isNumeric ? .trailing : .leading)

@@ -79,14 +79,14 @@ enum PurchasesType {
 /// some months at the pace of «can save», «нет срока» — no pace or no rate to tell a day by, and
 /// «пора» when the prices noted say it is time to buy. Always words; the colour only repeats them.
 enum PurchasesWishVerdict: String, CaseIterable {
-  case now, wait, none, time
+  case now, tight, wait, none, time
 
   var titleKey: String { "purchases.wish.chip.\(rawValue)" }
 
   var tone: StatusTone {
     switch self {
     case .now, .time: .good
-    case .wait: .attention
+    case .tight, .wait: .attention
     case .none: .neutral
     }
   }
@@ -97,7 +97,7 @@ enum PurchasesWishVerdict: String, CaseIterable {
     if line.rateMissing { return PurchasesWishVerdict.none }
     switch line.afford.outcome {
     case .noPrice: return nil
-    case .affordableNow: return .now
+    case .affordableNow: return line.afford.usesAllFreeMoney ? .tight : .now
     case .months: return .wait
     case .noSavingPace: return PurchasesWishVerdict.none
     }

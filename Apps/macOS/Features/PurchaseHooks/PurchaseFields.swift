@@ -54,12 +54,13 @@ enum PurchaseFieldRules {
 
 struct PurchaseFields: View {
   /// The discount is a small cell of its own in the flow of the panel; the rest stands apart.
-  enum Part { case discount, rest }
+  enum Part { case discount, rest, regret }
   let part: Part
   @Dependency(\.environment) private var environment
   @Binding var draft: TransactionDraft
   let tree: CategoryTree
   let editsSaved: Bool
+  var showsRegret = true
 
   private func t(_ key: String) -> String { PurchaseHookText.t(key, environment) }
 
@@ -71,6 +72,8 @@ struct PurchaseFields: View {
       case .rest:
         if PurchaseFieldRules.isFillUp(draft, tree: tree) { mileageField }
         if PurchaseFieldRules.showsWaitingRefund(draft) { refundField }
+        if showsRegret, PurchaseFieldRules.showsRegret(draft, editsSaved: editsSaved) { regretBlock }
+      case .regret:
         if PurchaseFieldRules.showsRegret(draft, editsSaved: editsSaved) { regretBlock }
       }
     }

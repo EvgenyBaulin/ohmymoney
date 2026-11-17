@@ -44,10 +44,11 @@ public struct TripAllowance: Hashable, Sendable {
   /// with no date of the trip — tickets bought months ago).
   public var spentBeforeToday: AmountE4
   public var spentToday: AmountE4
+  /// Recorded costs after today and through the last day of the trip.
+  public var prepaid: AmountE4 = .zero
   /// Days from today to the last day of the trip, today included; at least 1.
   public var daysLeft: Int
-  /// What is left of the budget when today begins, divided over the days left; zero when it is
-  /// spent.
+  /// What is left after prior costs and prepayments, divided over the days left; zero when spent.
   public var perDay: AmountE4
   /// `perDay − spentToday`; negative when today is over its share.
   public var leftToday: AmountE4
@@ -57,11 +58,11 @@ public struct TripAllowance: Hashable, Sendable {
   /// Nil when the trip has no budget.
   public static func make(
     budget: AmountE4?, spentBeforeToday: AmountE4, spentToday: AmountE4, endDate: DateOnly,
-    today: DateOnly
+    today: DateOnly, prepaid: AmountE4 = .zero
   ) -> TripAllowance? {
     guard let budget else { return nil }
     let daysLeft = max(1, today.days(to: endDate) + 1)
-    let remaining = budget - spentBeforeToday
+    let remaining = budget - spentBeforeToday - prepaid
     let perDay: AmountE4
     if remaining.raw <= 0 {
       perDay = .zero
@@ -70,7 +71,7 @@ public struct TripAllowance: Hashable, Sendable {
     }
     return TripAllowance(
       budget: budget, spentBeforeToday: spentBeforeToday, spentToday: spentToday,
-      daysLeft: daysLeft, perDay: perDay, leftToday: perDay - spentToday,
-      exhausted: (budget - spentBeforeToday - spentToday).raw <= 0)
+      prepaid: prepaid, daysLeft: daysLeft, perDay: perDay, leftToday: perDay - spentToday,
+      exhausted: (budget - spentBeforeToday - prepaid - spentToday).raw <= 0)
   }
 }

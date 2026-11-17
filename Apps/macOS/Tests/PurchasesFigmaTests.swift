@@ -76,7 +76,7 @@ final class PurchasesFigmaTests: SectionFigmaHarness {
     XCTAssertEqual(PurchasesWishVerdict.wait.tone, .attention)
     XCTAssertEqual(PurchasesWishVerdict.none.tone, .neutral)
     let words = PurchasesWishVerdict.allCases.map { PurchasesText.t($0.titleKey, environment) }
-    XCTAssertEqual(words, ["можно", "ждать", "нет срока", "пора"])
+    XCTAssertEqual(words, ["можно", "в обрез", "ждать", "нет срока", "пора"])
     environment.language.choice = .english
     for verdict in PurchasesWishVerdict.allCases {
       XCTAssertNotEqual(PurchasesText.t(verdict.titleKey, environment), verdict.titleKey)
