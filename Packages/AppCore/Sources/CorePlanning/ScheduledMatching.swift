@@ -539,8 +539,8 @@ public enum ScheduledMatching {
           }
         }
         // The parts sent here: any day, as the owner chose, before every other pair.
-        for candidate in moved where moves[pairKey(operation: candidate.id, payment: payment.id)] == due
-        {
+        for candidate in moved
+        where moves[pairKey(operation: candidate.id, payment: payment.id)] == due {
           guard !used.contains(candidate.id), candidate.currency == payment.currency,
             candidate.amount < price,
             !rejected.contains(pairKey(operation: candidate.id, payment: payment.id))

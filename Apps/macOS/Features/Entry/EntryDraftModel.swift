@@ -1108,12 +1108,14 @@ public final class EntryDraftModel {
     var written = draft
     // Noon represents an unknown purchase time; the clock used while typing is not evidence.
     if !editsSavedOperation && !momentIsExact && bankFields == nil
-      && stampedAt == nil && answeredCount == nil {
+      && stampedAt == nil && answeredCount == nil
+    {
       written.occurredAt = calendar.noon(of: calendar.day(of: draft.occurredAt))
     }
     // One second distinguishes an explicitly chosen noon from the unknown-time sentinel.
     if momentIsExact,
-      written.occurredAt == calendar.noon(of: calendar.day(of: written.occurredAt)) {
+      written.occurredAt == calendar.noon(of: calendar.day(of: written.occurredAt))
+    {
       written.occurredAt = written.occurredAt.addingTimeInterval(1)
     }
     if incomeIsMoneyBack { written.kind = .reimbursement }

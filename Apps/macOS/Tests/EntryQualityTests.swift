@@ -175,7 +175,8 @@ final class EntryQualityTests: XCTestCase {
       references: nil, transactions: nil, calendar: .utc, editsSavedOperation: true)
     let window = show(DetailsPanel(model: model), with: deps)
     for kind in [TransactionKind.expense, .income, .refund] {
-      XCTAssertNotNil(WindowAccessibility.element(identified: "entry.kind.\(kind.rawValue)", in: window))
+      XCTAssertNotNil(
+        WindowAccessibility.element(identified: "entry.kind.\(kind.rawValue)", in: window))
     }
     XCTAssertNil(WindowAccessibility.element(identified: "entry.kind.reimbursement", in: window))
   }

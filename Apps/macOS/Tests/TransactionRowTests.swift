@@ -33,11 +33,13 @@ final class TransactionRowTests: XCTestCase {
     for choice in [AppLanguage.Choice.russian, .english] {
       language.choice = choice
       XCTAssertNil(OperationFutureText.text(on: today, today: today, language: language))
-      XCTAssertNil(OperationFutureText.text(
-        on: today.adding(days: -1), today: today, language: language))
+      XCTAssertNil(
+        OperationFutureText.text(
+          on: today.adding(days: -1), today: today, language: language))
       for days in [1, 60, 365] {
-        let text = try XCTUnwrap(OperationFutureText.text(
-          on: today.adding(days: days), today: today, language: language))
+        let text = try XCTUnwrap(
+          OperationFutureText.text(
+            on: today.adding(days: days), today: today, language: language))
         XCTAssertTrue(text.contains(String(days)))
         XCTAssertFalse(text.contains("transactions.future.days"))
       }

@@ -542,11 +542,14 @@ struct TransactionEditor: View {
     }
     // While it is on screen, a save made from a question of the window asks about a count by
     // the balances the window has. Folded away, the editor asks nothing it could not show.
-    .editSaveQuestions($editor.saveQuestion, today: {
-      editor.draft.useToday(now: environment.now(), today: environment.today)
-      editor.answerSaveQuestion()
-      save()
-    }) {
+    .editSaveQuestions(
+      $editor.saveQuestion,
+      today: {
+        editor.draft.useToday(now: environment.now(), today: environment.today)
+        editor.answerSaveQuestion()
+        save()
+      }
+    ) {
       editor.answerSaveQuestion()
       save()
     }

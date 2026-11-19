@@ -669,7 +669,8 @@ private struct MatchedDues: View {
           ForEach(others, id: \.self) { other in
             Button(environment.dates.dayAndMonth(other)) {
               if let dependencies {
-                PlanningActions(dependencies).moveToDue(operationId, for: status.payment, due: other)
+                PlanningActions(dependencies).moveToDue(
+                  operationId, for: status.payment, due: other)
               }
             }
           }

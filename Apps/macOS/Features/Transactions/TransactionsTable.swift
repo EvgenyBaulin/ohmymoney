@@ -338,7 +338,8 @@ private struct DescriptionCell: View {
       if !item.isPart,
         let text = OperationFutureText.text(
           on: environment.calendar.day(of: item.occurredAt), today: environment.today,
-          language: environment.language) {
+          language: environment.language)
+      {
         Text(verbatim: text)
           .appFont(.caption)
           .secondaryInk()

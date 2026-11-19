@@ -42,8 +42,10 @@ struct EntrySplitSheet: View {
                 let owed = outcome.owed.first(where: { $0.person == id })
               {
                 LabeledContent(person.name) {
-                  Text(verbatim: environment.money.exact(owed.amount, currency: model.draft.currency))
-                    .monospacedDigit()
+                  Text(
+                    verbatim: environment.money.exact(owed.amount, currency: model.draft.currency)
+                  )
+                  .monospacedDigit()
                 }
               }
             }

@@ -20,8 +20,9 @@ struct RecommendedPlanningTests {
   }
 
   @Test func wishMoneyReservesPaymentsBeforeTheNextIncome() {
-    #expect(TimeToAfford.availableForPurchase(free(140_000, payments: 35_000))
-      == AmountE4(whole: 105_000))
+    #expect(
+      TimeToAfford.availableForPurchase(free(140_000, payments: 35_000))
+        == AmountE4(whole: 105_000))
     #expect(TimeToAfford.availableForPurchase(free(10_000, payments: 35_000)) == .zero)
   }
 

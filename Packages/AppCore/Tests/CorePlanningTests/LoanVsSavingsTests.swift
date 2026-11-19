@@ -62,10 +62,12 @@ struct LoanVsSavingsTests {
       ratePercent: 39, minimumRub: Self.money(5_000))
     #expect(
       LoanVsSavings.hint(
-        candidates: [card], debts: [], cardsInGrace: [Fx.id(2)], savings: [Self.deposit(rate: 12)], year: 2026) == nil)
+        candidates: [card], debts: [], cardsInGrace: [Fx.id(2)], savings: [Self.deposit(rate: 12)],
+        year: 2026) == nil)
     #expect(
       LoanVsSavings.hint(
-        candidates: [card], debts: [], cardsInGrace: [], savings: [Self.deposit(rate: 12)], year: 2026) != nil)
+        candidates: [card], debts: [], cardsInGrace: [], savings: [Self.deposit(rate: 12)],
+        year: 2026) != nil)
   }
 
   @Test func aSmallGapOrASmallSavingStaysQuiet() {
@@ -82,7 +84,8 @@ struct LoanVsSavingsTests {
     // No savings, nothing to compare.
     #expect(
       LoanVsSavings.hint(
-        candidates: [Self.debt(1, rate: 30)], debts: [], cardsInGrace: [], savings: [], year: 2026) == nil)
+        candidates: [Self.debt(1, rate: 30)], debts: [], cardsInGrace: [], savings: [], year: 2026)
+        == nil)
   }
 
   @Test func theDearestDebtAndTheBestSourceAreChosen() throws {
@@ -92,7 +95,8 @@ struct LoanVsSavingsTests {
         debts: [], cardsInGrace: [],
         savings: [
           Self.deposit(rate: 8, balance: 900_000),
-          SavingsSource(id: Fx.id(91), name: "Best", ratePercent: 13, balanceRub: Self.money(50_000)),
+          SavingsSource(
+            id: Fx.id(91), name: "Best", ratePercent: 13, balanceRub: Self.money(50_000)),
         ], year: 2026))
     #expect(hint.debt.id == Fx.id(2))
     #expect(hint.savings.id == Fx.id(91))

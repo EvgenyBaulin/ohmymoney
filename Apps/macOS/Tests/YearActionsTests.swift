@@ -143,7 +143,8 @@ final class YearActionsTests: XCTestCase {
       day: environment.calendar.day(of: Date()), amount: AmountE4(whole: 800_000),
       categoryTotal: AmountE4(whole: 900_000))
     XCTAssertTrue(actions.markOneOff(hint))
-    let marked = try XCTUnwrap(try XCTUnwrap(environment.transactions).entries(ids: [entry.id]).first)
+    let marked = try XCTUnwrap(
+      try XCTUnwrap(environment.transactions).entries(ids: [entry.id]).first)
     XCTAssertTrue(marked.transaction.isOneOff)
     store.undo()
     let back = try XCTUnwrap(try XCTUnwrap(environment.transactions).entries(ids: [entry.id]).first)

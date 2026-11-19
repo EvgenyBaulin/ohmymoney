@@ -217,7 +217,8 @@ final class BankConditionsScenarioTests: AccountsScenarioDatabaseCase {
       notes.belowMinimum = warning
       let line = try XCTUnwrap(notes.lines(words).first)
       XCTAssertTrue(line.contains("40") && line.contains("50"), line)
-      XCTAssertNotEqual(words.language("entry.minBalance.note", table: "Entry"), "entry.minBalance.note")
+      XCTAssertNotEqual(
+        words.language("entry.minBalance.note", table: "Entry"), "entry.minBalance.note")
     }
   }
 

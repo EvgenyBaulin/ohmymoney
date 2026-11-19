@@ -69,7 +69,8 @@ struct PointsValueTests {
       id: UUID(uuidString: "00000000-0000-0000-0000-000000000007")!, name: "Lasting")
     #expect(
       PointsValue.burning(
-        accounts: [lasting], today: today, balances: [lasting.id: whole(5_000)], rubPerPoint: [:])
-        .isEmpty)
+        accounts: [lasting], today: today, balances: [lasting.id: whole(5_000)], rubPerPoint: [:]
+      )
+      .isEmpty)
   }
 }

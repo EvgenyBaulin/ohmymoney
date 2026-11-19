@@ -72,7 +72,9 @@ struct PurchaseFields: View {
       case .rest:
         if PurchaseFieldRules.isFillUp(draft, tree: tree) { mileageField }
         if PurchaseFieldRules.showsWaitingRefund(draft) { refundField }
-        if showsRegret, PurchaseFieldRules.showsRegret(draft, editsSaved: editsSaved) { regretBlock }
+        if showsRegret, PurchaseFieldRules.showsRegret(draft, editsSaved: editsSaved) {
+          regretBlock
+        }
       case .regret:
         if PurchaseFieldRules.showsRegret(draft, editsSaved: editsSaved) { regretBlock }
       }

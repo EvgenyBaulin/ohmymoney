@@ -31,7 +31,8 @@ final class OperationsScenarioColumnsTests: XCTestCase {
     for room in [383, 503, 700] {
       let fitted = original.fitted(toRoom: room)
       XCTAssertEqual(fitted.visible, original.visible)
-      let total = fitted.visible.reduce(0) { $0 + fitted.width(of: $1) }
+      let total =
+        fitted.visible.reduce(0) { $0 + fitted.width(of: $1) }
         + OperationColumnLayout.tableInsets(of: fitted.visible.count)
       XCTAssertLessThanOrEqual(total, room)
       XCTAssertGreaterThanOrEqual(fitted.width(of: .amount), OperationColumn.amount.minimumWidth)

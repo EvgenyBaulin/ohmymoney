@@ -81,7 +81,10 @@ public enum LoanVsSavings {
     year: Int
   ) -> LoanVsSavingsHint? {
     let live = savings.filter { $0.balanceRub.raw > 0 && $0.ratePercent > 0 }
-    guard let best = live.max(by: { ($0.ratePercent, $1.id.uuidString) < ($1.ratePercent, $0.id.uuidString) })
+    guard
+      let best = live.max(by: {
+        ($0.ratePercent, $1.id.uuidString) < ($1.ratePercent, $0.id.uuidString)
+      })
     else { return nil }
     // What all the savings are expected to pay this year decides whether the tax bites.
     let yearInterest = AmountE4.sum(
@@ -92,7 +95,11 @@ public enum LoanVsSavings {
     // The dearest debt by what it really costs; the larger balance then the name settle ties.
     let costed = candidates.map { debt -> (LadderDebt, Decimal) in
       let grace: Bool
-      if case .creditCard(let id) = debt.source { grace = cardsInGrace.contains(id) } else { grace = false }
+      if case .creditCard(let id) = debt.source {
+        grace = cardsInGrace.contains(id)
+      } else {
+        grace = false
+      }
       var mortgage = false
       if case .debt(let id) = debt.source { mortgage = mortgages.contains(id) }
       return (

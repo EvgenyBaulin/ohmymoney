@@ -85,7 +85,9 @@ enum PurchasesText {
     case .noPrice:
       return nil
     case .affordableNow:
-      return t(line.afford.usesAllFreeMoney ? "purchases.afford.tight" : "purchases.afford.now", environment)
+      return t(
+        line.afford.usesAllFreeMoney ? "purchases.afford.tight" : "purchases.afford.now",
+        environment)
     case .noSavingPace:
       return t("purchases.afford.noPace", environment)
     case .months(let months):

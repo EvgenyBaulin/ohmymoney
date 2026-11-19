@@ -174,8 +174,9 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     for days in [1, 60] {
       let draft = try model(on: account, amount: 250)
       draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: days))
-      XCTAssertNil(EntrySaveQuestions.next(
-        for: draft, environment: environment, money: .init(), now: noon))
+      XCTAssertNil(
+        EntrySaveQuestions.next(
+          for: draft, environment: environment, money: .init(), now: noon))
     }
   }
 
@@ -186,11 +187,13 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
         let draft = try model(on: account, amount: 250, editing: editing)
         draft.draft.kind = kind
         draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 61))
-        XCTAssertEqual(EntrySaveQuestions.next(
-          for: draft, environment: environment, money: .init(), now: noon)?.kind, .ahead)
+        XCTAssertEqual(
+          EntrySaveQuestions.next(
+            for: draft, environment: environment, money: .init(), now: noon)?.kind, .ahead)
         draft.aheadAnswered = true
-        XCTAssertNil(EntrySaveQuestions.next(
-          for: draft, environment: environment, money: .init(), now: noon))
+        XCTAssertNil(
+          EntrySaveQuestions.next(
+            for: draft, environment: environment, money: .init(), now: noon))
       }
     }
   }
@@ -200,8 +203,9 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 365))
     draft.useToday(now: noon, today: today)
     XCTAssertEqual(draft.draft.occurredAt, noon)
-    XCTAssertNil(EntrySaveQuestions.next(
-      for: draft, environment: environment, money: .init(), now: noon))
+    XCTAssertNil(
+      EntrySaveQuestions.next(
+        for: draft, environment: environment, money: .init(), now: noon))
   }
 
   // MARK: The line and the form, in windows

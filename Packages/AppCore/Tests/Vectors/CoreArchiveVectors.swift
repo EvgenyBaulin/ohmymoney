@@ -228,18 +228,18 @@
         repeated[index] = UInt8(ascii: "a")
       }
       let foreignHex =
-      "504b03041400000000000000210000000000000000000000000002000000642f504b03041400000800000000"
-      + "21000fe95bcd050000000500000010000800d0b4d0b0d0bdd0bdd18bd0b52e63737655540400030000006964"
-      + "0a310a504b03041400000000007d0d325d00000000000000000000000009000000656d7074792e62696e504b"
-      + "0102140314000000000000002100000000000000000000000000020000000000000000001000ed4100000000"
-      + "642f504b01021403140000080000000021000fe95bcd05000000050000001000080000000000000000008001"
-      + "20000000d0b4d0b0d0bdd0bdd18bd0b52e6373765554040003000000504b010214031400000000007d0d325d"
-      + "00000000000000000000000009000000000000000000000080015b000000656d7074792e62696e504b050600"
-      + "00000003000300ad00000082000000050044656d6f21"
-    let foreign: [UInt8] = stride(from: 0, to: foreignHex.count, by: 2).map { offset in
-      let start = foreignHex.index(foreignHex.startIndex, offsetBy: offset)
-      return UInt8(foreignHex[start..<foreignHex.index(start, offsetBy: 2)], radix: 16)!
-    }
+        "504b03041400000000000000210000000000000000000000000002000000642f504b03041400000800000000"
+        + "21000fe95bcd050000000500000010000800d0b4d0b0d0bdd0bdd18bd0b52e63737655540400030000006964"
+        + "0a310a504b03041400000000007d0d325d00000000000000000000000009000000656d7074792e62696e504b"
+        + "0102140314000000000000002100000000000000000000000000020000000000000000001000ed4100000000"
+        + "642f504b01021403140000080000000021000fe95bcd05000000050000001000080000000000000000008001"
+        + "20000000d0b4d0b0d0bdd0bdd18bd0b52e6373765554040003000000504b010214031400000000007d0d325d"
+        + "00000000000000000000000009000000000000000000000080015b000000656d7074792e62696e504b050600"
+        + "00000003000300ad00000082000000050044656d6f21"
+      let foreign: [UInt8] = stride(from: 0, to: foreignHex.count, by: 2).map { offset in
+        let start = foreignHex.index(foreignHex.startIndex, offsetBy: offset)
+        return UInt8(foreignHex[start..<foreignHex.index(start, offsetBy: 2)], radix: 16)!
+      }
       let containers: [(String, [UInt8])] = [
         ("good", good),
         ("empty_zip", [UInt8](try ZipWriter().finish())),
@@ -319,7 +319,7 @@
       let base =
         #""formatVersion":1,"appVersion":"1.0.0","schemaVersion":7,"createdAt":"2026-09-18","platform":"macOS","rowCounts":{"t":1},"checksums":{"a":"b"}"#
       func replacing(_ field: String, _ value: String?) -> String {
-          let pairs = [
+        let pairs = [
           ("formatVersion", "1"), ("appVersion", #""1.0.0""#), ("schemaVersion", "7"),
           ("createdAt", #""2026-09-18""#), ("platform", #""macOS""#), ("rowCounts", #"{"t":1}"#),
           ("checksums", #"{"a":"b"}"#),
@@ -592,9 +592,18 @@
         ("short", Array(good.prefix(5))), ("foreign_magic", changed(7, UInt8(ascii: "2"))),
         ("version", changed(8, 2)), ("derivation", changed(10, 9)), ("cipher", changed(12, 9)),
         ("reserved", changed(15, 1)), ("iterations_zero", changed(16, 0)),
-        ("iterations_max", Array(good.prefix(16)) + [0xFF, 0xFF, 0xFF, 0xFF] + Array(good.suffix(28))),
-        ("iterations_bound", Array(good.prefix(16)) + [0x80, 0xF0, 0xFA, 0x02] + Array(good.suffix(28))),
-        ("iterations_past_bound", Array(good.prefix(16)) + [0x81, 0xF0, 0xFA, 0x02] + Array(good.suffix(28))),
+        (
+          "iterations_max",
+          Array(good.prefix(16)) + [0xFF, 0xFF, 0xFF, 0xFF] + Array(good.suffix(28))
+        ),
+        (
+          "iterations_bound",
+          Array(good.prefix(16)) + [0x80, 0xF0, 0xFA, 0x02] + Array(good.suffix(28))
+        ),
+        (
+          "iterations_past_bound",
+          Array(good.prefix(16)) + [0x81, 0xF0, 0xFA, 0x02] + Array(good.suffix(28))
+        ),
         ("with_tail", good + [1, 2, 3]),
       ]
       for (name, data) in headers {
@@ -964,16 +973,15 @@
   }
 
   private func base64(_ data: Data) -> String { data.base64EncodedString() }
-private func base64(_ bytes: [UInt8]) -> String { Data(bytes).base64EncodedString() }
-private func hex(_ bytes: [UInt8]) -> String { SHA256.hexString(bytes) }
+  private func base64(_ bytes: [UInt8]) -> String { Data(bytes).base64EncodedString() }
+  private func hex(_ bytes: [UInt8]) -> String { SHA256.hexString(bytes) }
 
-private func bytes(_ count: Int, seed: UInt64) -> [UInt8] {
-  var source = VectorSplitMix(seed: seed)
-  return (0..<count).map { _ in UInt8(truncatingIfNeeded: source.nextUInt64()) }
-}
+  private func bytes(_ count: Int, seed: UInt64) -> [UInt8] {
+    var source = VectorSplitMix(seed: seed)
+    return (0..<count).map { _ in UInt8(truncatingIfNeeded: source.nextUInt64()) }
+  }
 
-  
-/// The stand-in cipher of the archive tests, byte for byte: a keystream of SHA-256 blocks over
+  /// The stand-in cipher of the archive tests, byte for byte: a keystream of SHA-256 blocks over
   /// `key || nonce || counter`, and an HMAC-SHA-256 over `nonce || ciphertext` cut to the 16 bytes
   /// AES-GCM spends on its tag.
   private struct VectorCipher: ArchiveCipher {

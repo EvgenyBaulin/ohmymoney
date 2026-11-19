@@ -139,7 +139,8 @@
         "input": ["events": "all"], "expected": Self.events,
       ])
       cases.append([
-        "input": ["targets": "outside_the_content"], "expected": GuideTarget.outsideTheContent.sorted(),
+        "input": ["targets": "outside_the_content"],
+        "expected": GuideTarget.outsideTheContent.sorted(),
       ])
       try VectorFile.check("CoreGuide/catalog", cases: cases)
     }
@@ -230,7 +231,8 @@
       // probe meets the word it is about.
       for word in Self.words {
         for (kind, currency) in [
-          (TransactionKind.expense, CurrencyCode.rub), (.income, .rub), (.expense, CurrencyCode("USD")),
+          (TransactionKind.expense, CurrencyCode.rub), (.income, .rub),
+          (.expense, CurrencyCode("USD")),
         ] {
           let f = GuideFacts(operations: [
             GuideOperation(text: word, amountE4: 3_000_000, currency: currency, kind: kind)

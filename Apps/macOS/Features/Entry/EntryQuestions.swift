@@ -195,7 +195,8 @@ enum EntrySaveQuestions {
   ) -> Question? {
     let day = environment.calendar.day(of: model.draft.occurredAt)
     if !model.aheadAnswered,
-      OperationAhead.requiresDateConfirmation(on: day, today: environment.today) {
+      OperationAhead.requiresDateConfirmation(on: day, today: environment.today)
+    {
       let plan: OperationAhead.Plan = model.draft.kind == .income ? .income : .payment
       return .ahead(
         AheadQuestion(plan: plan, day: environment.calendar.day(of: model.draft.occurredAt)))

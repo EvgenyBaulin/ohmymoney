@@ -229,15 +229,15 @@ struct DetailsPanel: View {
     if model.editsSavedOperation {
       editorKindTabs
     } else {
-    switch arrangement {
-    case .wide:
-      if hasRoomForSegments {
-        kindTabs
-      } else {
-        kindPicker.pickerStyle(.menu)
+      switch arrangement {
+      case .wide:
+        if hasRoomForSegments {
+          kindTabs
+        } else {
+          kindPicker.pickerStyle(.menu)
+        }
+      case .column: kindTrack
       }
-    case .column: kindTrack
-    }
     }
   }
 
@@ -1407,8 +1407,8 @@ struct DetailsPanel: View {
         // block: the foot offers the first split only where there is no such place.
         if model.canSplit && !showsSave && !model.isSplit {
           Button(t("entry.split")) { openSplit() }
-          .buttonStyle(.bordered)
-          .accessibilityIdentifier("entry.split")
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("entry.split")
         }
 
         if model.canMarkPaidForSomeone && !model.offersPayingFor {
@@ -1730,14 +1730,18 @@ struct DetailsPanel: View {
       get: {
         if let id = part.wrappedValue.forPersonId { return .person(id) }
         if !model.isSplit, part.wrappedValue.reimbursable,
-          let id = part.wrappedValue.debtorPersonId { return .person(id) }
+          let id = part.wrappedValue.debtorPersonId
+        {
+          return .person(id)
+        }
         return .group(part.wrappedValue.forWhom)
       },
       set: { choice in
         switch choice {
         case .group(let value):
-          guard value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
-            || (!model.isSplit && part.wrappedValue.debtorPersonId != nil)
+          guard
+            value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
+              || (!model.isSplit && part.wrappedValue.debtorPersonId != nil)
           else { return }
           model.setRecipient(group: value, person: nil, part: index)
         case .person(let id):
