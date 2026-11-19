@@ -1,5 +1,4 @@
-//! Port of OverviewLayoutTests.swift — the first eleven tests of the suite (the reading,
-//! writing and normalising of the layout); the rest of the suite is for the next lane.
+//! Port of OverviewLayoutTests.swift.
 #![allow(non_snake_case)]
 
 use std::collections::BTreeSet;
@@ -327,4 +326,158 @@ fn aTextHidingEverythingShowsTheFirstTile() {
     let layout = decode(&text);
     assert_eq!(layout.shown(), [MonthToDate]);
     assert_eq!(layout.hidden.len(), OverviewTile::ALL.len() - 1);
+}
+
+#[test]
+fn hidingAndShowing() {
+    let mut layout = OverviewLayout::standard();
+    layout = layout.hiding(CanSave).unwrap();
+    assert!(!layout.shown().contains(&CanSave));
+    assert_eq!(layout.tiles(Money)[1], CanSave);
+    assert_eq!(layout.hidden_in_order().first(), Some(&CanSave));
+    let mut expected = unnamed_hidden();
+    expected.insert(CanSave);
+    assert_eq!(set(&layout.hidden_in_order()), expected);
+    assert_eq!(layout.hiding(CanSave), None, "hidden already");
+    assert_eq!(layout.showing(Limits), None, "shown already");
+    layout = layout.showing(CanSave).unwrap();
+    assert_eq!(layout, OverviewLayout::standard());
+
+    let mut one = OverviewLayout::standard().showing_only(&[Event]);
+    assert_eq!(one.shown(), [Event]);
+    assert!(!one.can_hide(Event));
+    assert_eq!(one.hiding(Event), None);
+    one = one.showing(Capital).unwrap();
+    assert!(one.can_hide(Event));
+}
+
+#[test]
+fn showingOnlyAFlatList() {
+    let layout = OverviewLayout::standard().showing_only(&[SpendingCalendar, Limits, MonthToDate]);
+    assert!(is_whole(&layout));
+    assert_eq!(layout.shown(), [MonthToDate, SpendingCalendar, Limits]);
+    assert_eq!(layout.tiles(Plan)[..2], [SpendingCalendar, Limits]);
+    assert_eq!(OverviewLayout::standard().showing_only(&[]), OverviewLayout::standard());
+}
+
+#[test]
+fn movingATileBetweenGroups() {
+    let layout = OverviewLayout::standard();
+    let moved = layout.moving_to(Limits, Money, Some(1));
+    assert!(is_whole(&moved));
+    assert_eq!(moved.tiles(Money)[..3], [MonthToDate, Limits, CanSave]);
+    assert!(!moved.tiles(Plan).contains(&Limits));
+    let at_end = layout.moving_to(Limits, Analysis, None);
+    assert_eq!(at_end.tiles(Analysis).last(), Some(&Limits));
+    let in_place = layout.moving_to(MonthToDate, Money, Some(3));
+    assert_eq!(in_place.tiles(Money)[..4], [CanSave, OwedToMe, MonthToDate, LastCount]);
+    assert_eq!(layout.moving_to(MonthToDate, Money, Some(0)), layout);
+    assert_eq!(layout.moving_to(MonthToDate, Money, Some(1)), layout);
+}
+
+#[test]
+fn aHiddenTileMovedStaysHidden() {
+    let layout = OverviewLayout::standard().hiding(Limits).unwrap();
+    let moved = layout.moving_to(Limits, Money, Some(0));
+    assert!(moved.is_hidden(Limits));
+    assert_eq!(moved.group_of(Limits), Money);
+}
+
+#[test]
+fn droppingATileOntoAnother() {
+    let layout = OverviewLayout::standard();
+    assert_eq!(layout.dropping(MonthToDate, OwedToMe).tiles(Money)[..3], [CanSave, OwedToMe, MonthToDate]);
+    assert_eq!(layout.dropping(OwedToMe, MonthToDate).tiles(Money)[..3], [OwedToMe, MonthToDate, CanSave]);
+    assert_eq!(layout.dropping(Limits, CanSave).tiles(Money)[..3], [MonthToDate, Limits, CanSave]);
+    assert_eq!(layout.dropping(Limits, Limits), layout);
+    for &tile in OverviewTile::ALL {
+        for &target in OverviewTile::ALL {
+            let dropped = layout.dropping(tile, target);
+            assert!(is_whole(&dropped));
+            if tile != target {
+                assert_eq!(dropped.group_of(tile), layout.group_of(target));
+                let position =
+                    |l: &OverviewLayout, t: OverviewTile| l.tiles(l.group_of(t)).iter().position(|x| *x == t);
+                assert_eq!(position(&dropped, tile), position(&layout, target), "{tile} onto {target}");
+            }
+        }
+    }
+}
+
+#[test]
+fn oneStepUpAndDown() {
+    let layout = OverviewLayout::standard();
+    let down = layout.moving_by(MonthToDate, 1, false).unwrap();
+    assert_eq!(down.tiles(Money)[..2], [CanSave, MonthToDate]);
+    let up = down.moving_by(MonthToDate, -1, false).unwrap();
+    assert_eq!(up, layout);
+    assert_eq!(layout.moving_by(MonthToDate, -1, true), None);
+    assert_eq!(layout.moving_by(Cushion, 1, true), None);
+
+    let hidden = layout.hiding(CanSave).unwrap();
+    let skipping = hidden.moving_by(MonthToDate, 1, true).unwrap();
+    assert_eq!(skipping.tiles(Money)[..3], [CanSave, OwedToMe, MonthToDate]);
+    assert_eq!(hidden.neighbour(MonthToDate, 1, false), Some(CanSave));
+}
+
+#[test]
+fn reorderingGroups() {
+    let layout = OverviewLayout::standard();
+    let up = layout.moving_group(Analysis, -1).unwrap();
+    assert_eq!(up.groups(), [Money, Analysis, Plan]);
+    assert_eq!(up.tiles(Analysis), layout.tiles(Analysis));
+    assert_eq!(layout.moving_group(Money, -1), None);
+    assert_eq!(layout.moving_group(Analysis, 1), None);
+    assert_eq!(layout.dropping_group(Analysis, Money).groups(), [Analysis, Money, Plan]);
+    assert_eq!(layout.dropping_group(Money, Analysis).groups(), [Plan, Analysis, Money]);
+    assert_eq!(layout.dropping_group(Plan, Plan), layout);
+}
+
+#[test]
+fn collapsedGroups() {
+    assert_eq!(OverviewLayout::encode_collapsed(&BTreeSet::from([Analysis, Money])), "money,analysis");
+    assert_eq!(OverviewLayout::decode_collapsed(Some("analysis, tomorrow,money")), BTreeSet::from([Analysis, Money]));
+    assert!(OverviewLayout::decode_collapsed(None).is_empty());
+    assert!(OverviewLayout::decode_collapsed(Some("")).is_empty());
+}
+
+#[test]
+fn randomEditsKeepTheLayoutWhole() {
+    let mut state: u64 = 0x6C61_796F;
+    let mut next = |bound: usize| -> usize {
+        state = state.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+        ((state >> 33) % bound as u64) as usize
+    };
+    let tiles = OverviewTile::ALL;
+    let groups = OverviewTileGroup::ALL;
+    let mut layout = OverviewLayout::standard();
+    for _ in 0..3_000 {
+        let tile = tiles[next(tiles.len())];
+        layout = match next(7) {
+            0 => layout.hiding(tile).unwrap_or(layout),
+            1 => layout.showing(tile).unwrap_or(layout),
+            2 => {
+                let group = groups[next(3)];
+                let at = next(25) as i64 - 2;
+                layout.moving_to(tile, group, Some(at))
+            }
+            3 => layout.dropping(tile, tiles[next(tiles.len())]),
+            4 => {
+                let step = if next(2) == 0 { -1 } else { 1 };
+                let among = next(2) == 0;
+                layout.moving_by(tile, step, among).unwrap_or(layout)
+            }
+            5 => {
+                let (a, b) = (groups[next(3)], groups[next(3)]);
+                layout.dropping_group(a, b)
+            }
+            _ => {
+                let group = groups[next(3)];
+                let step = if next(2) == 0 { -1 } else { 1 };
+                layout.moving_group(group, step).unwrap_or(layout)
+            }
+        };
+        assert!(is_whole(&layout));
+        assert_eq!(OverviewLayout::decode(Some(&layout.encode())).as_ref(), Some(&layout));
+    }
 }
