@@ -175,10 +175,6 @@ struct EntryBar<Accessory: View>: View {
   @State private var editingTransfer: TransferEntry?
   /// «Сверх платежа X — уменьшить срок или платёж?», waiting for the owner's answer.
   @State private var prepayQuestion: PrepayQuestion?
-  /// «Выйдет за лимит карты на X», waiting for the owner's answer.
-  @State private var overLimitQuestion: OverLimitQuestion?
-  /// «После этого остаток станет X — ниже Y», waiting for the owner's answer.
-  @State private var minBalanceQuestion: MinBalanceQuestion?
   /// «Подождать?» before a big purchase, waiting for the owner's answer.
   @State private var pauseQuestion: PauseQuestion?
   /// «Сколько проехали с прошлой заправки?», waiting for the owner's answer.
@@ -409,8 +405,6 @@ struct EntryBar<Accessory: View>: View {
       }
     }
     .background {
-      overLimitDialog
-      minBalanceDialog
       Color.clear
         .pauseDialog($pauseQuestion) { recordAfterPause() }
         .mileageAlert($mileageQuestion) { asked, km in answerMileage(asked, km: km) }
@@ -640,58 +634,6 @@ struct EntryBar<Accessory: View>: View {
       "entry.aheadPlanned", .ui, "an operation dated ahead became a plan",
       [LogPair("plan", .token("\(question.plan)"))])
     finishSaving(model, then: .planned(question.plan, question.day))
-  }
-
-  /// «Выйдет за лимит карты на X», on a view of its own.
-  private var overLimitDialog: some View {
-    Color.clear.confirmationDialog(
-      overLimitQuestion.map { $0.title(environment) } ?? "",
-      isPresented: Binding(
-        get: { overLimitQuestion != nil }, set: { if !$0 { overLimitQuestion = nil } }),
-      titleVisibility: .visible, presenting: overLimitQuestion
-    ) { _ in
-      Button(environment.language("entry.overLimit.record", table: "Entry")) {
-        recordOverLimit()
-      }
-      Button(environment.language("action.cancel"), role: .cancel) {}
-    } message: { _ in
-      Text(verbatim: environment.language("entry.overLimit.message", table: "Entry"))
-    }
-  }
-
-  /// «После этого остаток станет X — ниже Y», on a view of its own.
-  private var minBalanceDialog: some View {
-    Color.clear.confirmationDialog(
-      minBalanceQuestion.map { $0.title(environment) } ?? "",
-      isPresented: Binding(
-        get: { minBalanceQuestion != nil }, set: { if !$0 { minBalanceQuestion = nil } }),
-      titleVisibility: .visible, presenting: minBalanceQuestion
-    ) { _ in
-      Button(environment.language("entry.minBalance.record", table: "Entry")) {
-        recordBelowMinimum()
-      }
-      Button(environment.language("action.cancel"), role: .cancel) {}
-    } message: { _ in
-      Text(verbatim: environment.language("entry.minBalance.message", table: "Entry"))
-    }
-  }
-
-  /// «Записать всё равно»: the spending below the balance the bank asks to keep is written; the
-  /// warning is not asked again for it.
-  private func recordBelowMinimum() {
-    guard let model else { return }
-    AppLog.info("entry.minBalanceRecorded", .ui, "spending below a minimum balance was recorded")
-    model.minBalanceAnswered = true
-    continueSaving(model)
-  }
-
-  /// «Записать всё равно»: the spending past the card's limit is written; the warning is not
-  /// asked again for it.
-  private func recordOverLimit() {
-    guard let model else { return }
-    AppLog.info("entry.overLimitRecorded", .ui, "spending past a card limit was recorded")
-    model.overLimitAnswered = true
-    continueSaving(model)
   }
 
   /// «Добавить»: the repeat is written; the question is not asked again for it.
@@ -1816,8 +1758,9 @@ struct EntryBar<Accessory: View>: View {
     }
     // The questions every new operation answers before it is written, in one place for the line
     // and for the form (`EntrySaveQuestions`): a date after today (a record or a plan of
-    // Planning's), a card past its limit, an account below the balance its bank asks to keep —
-    // each written all the same on «Записать всё равно» — and a repeat of the last minutes.
+    // Planning's), a repeat of the last minutes, a pause, the mileage. A card past its limit and
+    // an account below the balance its bank asks to keep are not asked about: the line says it
+    // once the operation is written (`SpendNotes`).
     if askingForGaps,
       let question = EntrySaveQuestions.next(
         for: model, environment: environment, money: .init(compute.snapshot), now: Date())
@@ -1828,13 +1771,6 @@ struct EntryBar<Accessory: View>: View {
         AppLog.info(
           "entry.aheadAsked", .ui, "an operation dated ahead was asked about",
           [LogPair("plan", .token("\(ahead.plan)"))])
-      case .overLimit(let over):
-        overLimitQuestion = over
-        AppLog.info("entry.overLimitAsked", .ui, "spending past a card limit was asked about")
-      case .minBalance(let minimum):
-        minBalanceQuestion = minimum
-        AppLog.info(
-          "entry.minBalanceAsked", .ui, "spending below a minimum balance was asked about")
       case .repeated(let same):
         repeatQuestion = same
         AppLog.info(
@@ -1896,6 +1832,7 @@ struct EntryBar<Accessory: View>: View {
       moneyBack = MoneyBackPrefill(draft: money)
       return
     }
+    let spendNotes = SpendNotes.of(model, money: .init(compute.snapshot))
     do {
       guard let written = try EntrySave.write(model, environment: environment, store: store)
       else {
@@ -1915,7 +1852,10 @@ struct EntryBar<Accessory: View>: View {
         allocation: compute.snapshot?.dataset.allocationSettings ?? .standard,
         money: environment.money)
       if notice == .offerSelfEmployment { SelfEmploymentOfferSheet.markOffered(environment) }
-      finishSaving(model, then: notice)
+      if !spendNotes.isEmpty {
+        AppLog.info("entry.spendNoted", .ui, "spending past a limit or a minimum was noted")
+      }
+      finishSaving(model, then: spendNotes.isEmpty ? notice : .spendNotes(spendNotes))
     } catch {
       message = .error(EntryCommit.errorKey(of: error))
     }

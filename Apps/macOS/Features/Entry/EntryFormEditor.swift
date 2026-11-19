@@ -98,13 +98,6 @@ struct EntryFormEditor: View {
         .handingOver(dependencies)
       }
     }
-    .editSaveQuestions(
-      $editor.saveQuestion,
-      answered: {
-        editor.answerSaveQuestion()
-        save()
-      }
-    )
     .purchaseSaveQuestions(
       $editor.saveQuestion,
       record: {

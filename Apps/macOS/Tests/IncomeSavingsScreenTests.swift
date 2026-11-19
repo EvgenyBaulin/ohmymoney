@@ -161,6 +161,44 @@ final class IncomeSavingsScreenTests: XCTestCase {
     XCTAssertEqual(columns[0].value, Int64(counted.total ?? -1))
   }
 
+  func testThePageCarriesTheCoresInflationOfTheSameData() async throws {
+    let snapshot = snapshot()
+    let page = try await page(snapshot)
+    XCTAssertEqual(
+      page.inflation, MyInflation.compute(ledger: snapshot.ledger, today: snapshot.today))
+    XCTAssertEqual(page.inflation.windowEnd, snapshot.today.monthKey.adding(months: -1))
+  }
+
+  func testTheInflationSaysBothFiguresInBothLanguages() {
+    let ready = MyInflation(
+      percent: Decimal(string: "9.14"), officialPercent: Decimal(string: "6.35"),
+      officialMonth: MonthKey(year: 2026, month: 9), windowEnd: MonthKey(year: 2026, month: 10),
+      pairedMonths: 12, matchedPairs: 3)
+    var withoutOfficial = ready
+    withoutOfficial.officialPercent = nil
+    withoutOfficial.officialMonth = nil
+    for choice in [AppLanguage.Choice.russian, .english] {
+      environment.language.choice = choice
+      XCTAssertTrue(
+        IncomeSavingsText.inflationPercent(Decimal(string: "9.14")!, environment).contains("9"),
+        "\(choice)")
+      XCTAssertTrue(
+        IncomeSavingsText.inflationPercent(Decimal(string: "-0.4")!, environment).hasPrefix("−"),
+        "a fall keeps its minus")
+      let official = IncomeSavingsText.inflationOfficial(ready, environment)
+      XCTAssertTrue(official.contains("6"), official)
+      XCTAssertNotEqual(
+        IncomeSavingsText.inflationOfficial(withoutOfficial, environment), official)
+      for key in [
+        "income.inflation.title", "income.inflation.basis", "income.inflation.mine",
+        "income.inflation.official", "income.inflation.officialNone", "income.inflation.note",
+        "income.inflation.notEnough",
+      ] {
+        XCTAssertNotEqual(IncomeSavingsText.t(key, environment), key, "\(choice) \(key)")
+      }
+    }
+  }
+
   func testEveryWordIsFoundInBothLanguages() {
     var keys = [
       "income.header", "income.norm.title", "income.norm.basisAll", "income.norm.basisEarnings",

@@ -69,6 +69,7 @@ struct IncomeSavingsCards: View {
         TrendCard(trend: page.trend, settings: page.settings)
       }
       SalaryCard(salary: page.salary)
+      InflationCard(inflation: page.inflation)
       HealthCard(page: page)
     }
   }
@@ -314,6 +315,44 @@ private struct CushionDaysCard: View {
         }
       } else {
         NotEnoughData(reason: IncomeSavingsText.cushionReason(days, environment))
+      }
+    }
+  }
+}
+
+// MARK: My inflation
+
+/// «Моя инфляция»: the change of the owner's spending on the same things over twelve months
+/// and the official figure beside it (`MyInflation`). No frame of the design draws it; it
+/// stands as its neighbours do.
+private struct InflationCard: View {
+  @Dependency(\.environment) private var environment
+  let inflation: MyInflation
+
+  var body: some View {
+    IncomeCard(
+      title: IncomeSavingsText.t("income.inflation.title", environment),
+      subtitle: IncomeSavingsText.f(
+        "income.inflation.basis", environment,
+        environment.dates.monthTitle(inflation.windowEnd)),
+      identifier: "income.inflation"
+    ) {
+      if let mine = inflation.percent {
+        VStack(alignment: .leading, spacing: 6) {
+          Headline(
+            figure: IncomeSavingsText.f(
+              "income.inflation.mine", environment,
+              IncomeSavingsText.inflationPercent(mine, environment)),
+            symbol: IncomeSavingsText.arrow(Int(truncating: NSDecimalNumber(decimal: mine))),
+            identifier: "income.inflation.mine")
+          secondaryLine(IncomeSavingsText.inflationOfficial(inflation, environment))
+          secondaryLine(IncomeSavingsText.t("income.inflation.note", environment))
+        }
+      } else {
+        VStack(alignment: .leading, spacing: 6) {
+          NotEnoughData(reason: IncomeSavingsText.t("income.inflation.notEnough", environment))
+          secondaryLine(IncomeSavingsText.inflationOfficial(inflation, environment))
+        }
       }
     }
   }

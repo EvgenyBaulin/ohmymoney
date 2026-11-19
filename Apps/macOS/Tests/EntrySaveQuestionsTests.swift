@@ -44,14 +44,21 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
       kinds.append(question.kind)
       switch question.kind {
       case .ahead: model.aheadAnswered = true
-      case .overLimit: model.overLimitAnswered = true
-      case .minBalance: model.minBalanceAnswered = true
       case .repeated: model.repeatConfirmed = true
       case .pause: model.pauseAnswered = true
       case .mileage: model.mileageAnswered = true
       }
     }
     return kinds
+  }
+
+  /// What the line says under itself after the draft is written: the limit first.
+  private enum Noted: Equatable { case overLimit, minBalance }
+
+  private func noted(_ model: EntryDraftModel, _ money: EntrySaveQuestions.Money) -> [Noted] {
+    let notes = SpendNotes.of(model, money: money)
+    return (notes.overLimit == nil ? [] : [.overLimit])
+      + (notes.belowMinimum == nil ? [] : [.minBalance])
   }
 
   /// A card with `available` left of its limit, an opening balance and a balance to keep.
@@ -84,34 +91,51 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     )
   }
 
-  func testSpendingPastTheLimitAsksAboutTheLimitOnly() async throws {
+  func testSpendingPastTheLimitIsNotAskedAboutButNoted() async throws {
     let (account, money) = try await card(opening: 400_000, minimum: nil, available: 5_000)
-    XCTAssertEqual(asked(try model(on: account, amount: 7_500), money), [.overLimit])
+    let draft = try model(on: account, amount: 7_500)
+    XCTAssertEqual(asked(draft, money), [])
+    XCTAssertEqual(noted(draft, money), [.overLimit])
+    let notes = SpendNotes.of(draft, money: money)
+    XCTAssertEqual(notes.overLimit?.over, rub(2_500))
+    XCTAssertEqual(notes.lines(environment).count, 1)
   }
 
-  func testSpendingBelowTheKeptBalanceAsksAboutTheBalanceOnly() async throws {
+  func testSpendingBelowTheKeptBalanceIsNotAskedAboutButNoted() async throws {
     let (account, money) = try await card(opening: 55_000, minimum: 50_000, available: 100_000)
-    XCTAssertEqual(asked(try model(on: account, amount: 15_000), money), [.minBalance])
+    let draft = try model(on: account, amount: 15_000)
+    XCTAssertEqual(asked(draft, money), [])
+    XCTAssertEqual(noted(draft, money), [.minBalance])
+    let notes = SpendNotes.of(draft, money: money)
+    XCTAssertEqual(notes.belowMinimum?.afterE4, rub(40_000))
+    XCTAssertEqual(notes.belowMinimum?.minimumE4, rub(50_000))
   }
 
-  func testBothQuestionsAreAskedLimitFirst() async throws {
-    let (account, money) = try await card(opening: 55_000, minimum: 50_000, available: 5_000)
-    XCTAssertEqual(asked(try model(on: account, amount: 15_000), money), [.overLimit, .minBalance])
-  }
-
-  /// Records are written after the purchase: a limit, a kept balance and a pause only ask, and
-  /// answering «Записать всё равно» always leaves the operation writable — none of them refuses.
-  func testNoLimitOrKeptBalanceQuestionEverRefusesTheSave() async throws {
+  func testBothAreNotedLimitFirstAndNothingIsAsked() async throws {
     let (account, money) = try await card(opening: 55_000, minimum: 50_000, available: 5_000)
     let draft = try model(on: account, amount: 15_000)
-    XCTAssertNil(draft.saveRefusalKey, "before any answer the draft is writable")
-    XCTAssertTrue(draft.canSave)
-    XCTAssertEqual(asked(draft, money), [.overLimit, .minBalance])
-    XCTAssertNil(draft.saveRefusalKey, "after the answers the draft is still writable")
-    XCTAssertTrue(draft.canSave)
-    XCTAssertNil(
-      EntrySaveQuestions.next(for: draft, environment: environment, money: money, now: Date()),
-      "each question is asked once")
+    XCTAssertEqual(asked(draft, money), [])
+    XCTAssertEqual(noted(draft, money), [.overLimit, .minBalance])
+    XCTAssertEqual(SpendNotes.of(draft, money: money).lines(environment).count, 2)
+  }
+
+  /// The words of both notes exist in both languages and carry the numbers.
+  func testTheNotesSayTheNumbersInBothLanguages() async throws {
+    let (account, money) = try await card(opening: 55_000, minimum: 50_000, available: 5_000)
+    let notes = SpendNotes.of(try model(on: account, amount: 15_000), money: money)
+    for choice in [AppLanguage.Choice.russian, .english] {
+      let words = AppEnvironment()
+      words.language.choice = choice
+      let lines = notes.lines(words)
+      XCTAssertEqual(lines.count, 2, "\(choice)")
+      XCTAssertTrue(lines[0].contains("10"), lines[0])
+      XCTAssertTrue(lines[1].contains("40") && lines[1].contains("50"), lines[1])
+      for key in ["entry.overLimit.note", "entry.minBalance.note"] {
+        XCTAssertNotEqual(words.language(key, table: "Entry"), key, "\(choice) \(key)")
+      }
+    }
+    XCTAssertTrue(EntryLineMessage.spendNotes(notes).isNotice)
+    XCTAssertFalse(EntryLineMessage.spendNotes(notes).isError)
   }
 
   func testNothingToAskWithinTheLimitAndTheBalance() async throws {
@@ -131,18 +155,18 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     XCTAssertEqual(asked(try model(on: account, amount: 15_000, currency: .usd), money), [])
   }
 
-  func testADateAfterTodayIsAskedFirstThenTheCard() async throws {
+  func testADateAfterTodayIsTheOnlyQuestionOverACardPastItsLimit() async throws {
     let (account, money) = try await card(opening: 55_000, minimum: 50_000, available: 5_000)
     let ahead = try model(on: account, amount: 15_000)
     ahead.draft.occurredAt = noon.addingTimeInterval(3 * 86_400)
-    XCTAssertEqual(asked(ahead, money), [.ahead, .overLimit, .minBalance])
+    XCTAssertEqual(asked(ahead, money), [.ahead])
   }
 
-  func testARepeatOfTheLastMinutesIsAskedAfterTheCardQuestions() async throws {
+  func testARepeatOfTheLastMinutesIsTheOnlyQuestionOverACardPastItsLimit() async throws {
     let (account, money) = try await card(opening: 400_000, minimum: nil, available: 5_000)
     try spend(7_500, on: account.id, at: noon)
     let again = try model(on: account, amount: 7_500)
-    XCTAssertEqual(asked(again, money), [.overLimit, .repeated])
+    XCTAssertEqual(asked(again, money), [.repeated])
   }
 
   // MARK: The line and the form, in windows

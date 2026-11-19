@@ -19,6 +19,9 @@ enum EntryLineMessage: Equatable {
   case allocate(UUID, String)
   /// «смз» was written with self-employment off: the one offer to count its tax.
   case offerSelfEmployment
+  /// Spending was written past a card's limit or below the balance a bank asks to keep:
+  /// «Лимит карты превышен на X», «Остаток ниже неснижаемого». Written all the same.
+  case spendNotes(SpendNotes)
 
   /// The words on screen.
   @MainActor func text(_ environment: AppEnvironment) -> String {
@@ -44,6 +47,8 @@ enum EntryLineMessage: Equatable {
       return environment.language.format("entry.allocate.offer", table: "Entry", amount)
     case .offerSelfEmployment:
       return environment.language("entry.selfEmployed.offer", table: "Entry")
+    case .spendNotes(let notes):
+      return notes.lines(environment).joined(separator: " · ")
     }
   }
 
@@ -59,7 +64,7 @@ enum EntryLineMessage: Equatable {
   /// A notice of what was done, not a question about the line: the next keystroke takes it away.
   var isNotice: Bool {
     switch self {
-    case .planned, .allocate, .offerSelfEmployment: true
+    case .planned, .allocate, .offerSelfEmployment, .spendNotes: true
     default: false
     }
   }
@@ -70,6 +75,7 @@ enum EntryLineMessage: Equatable {
     case .planned: "calendar.badge.plus"
     case .allocate: "arrow.triangle.branch"
     case .offerSelfEmployment: "briefcase"
+    case .spendNotes: "exclamationmark.triangle"
     default: "exclamationmark.circle"
     }
   }
@@ -86,7 +92,7 @@ enum EntryLineMessage: Equatable {
   /// choice, and the panel says which one.
   var isError: Bool {
     switch self {
-    case .gap, .planned, .allocate, .offerSelfEmployment: false
+    case .gap, .planned, .allocate, .offerSelfEmployment, .spendNotes: false
     case .error, .date, .time: true
     }
   }

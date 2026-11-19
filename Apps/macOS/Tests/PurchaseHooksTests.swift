@@ -50,8 +50,6 @@ final class PurchaseHooksTests: XCTestCase {
       kinds.append(question.kind)
       switch question.kind {
       case .ahead: model.aheadAnswered = true
-      case .overLimit: model.overLimitAnswered = true
-      case .minBalance: model.minBalanceAnswered = true
       case .repeated: model.repeatConfirmed = true
       case .pause: model.pauseAnswered = true
       case .mileage: model.mileageAnswered = true

@@ -209,7 +209,8 @@ enum PlanningTab: String, CaseIterable, Identifiable {
 
 /// The header of Planning: «Планирование» and the month under it, and at the right the one main
 /// button «+ Добавить ▾», whose menu holds the six forms. The questions of the screen — «Хватит
-/// ли?», «Что если…», the warranties, the order of the blocks — wait in the quiet menu before it.
+/// ли?», «Что если…», the warranties — wait in the quiet menu before it, and «Изменить», the
+/// order of the blocks, is a button of its own between the two (Figma 607:125806).
 /// On a phone's width the large title of the design stands alone with one menu at its right.
 struct PlanningHeader: View {
   @Dependency(\.environment) private var environment
@@ -245,6 +246,7 @@ struct PlanningHeader: View {
         } else {
           HStack(spacing: StyleMetrics.headerButtonGap) {
             moreMenu
+            editButton
             addMenu
           }
         }
@@ -288,6 +290,7 @@ struct PlanningHeader: View {
     }
   }
 
+  /// The questions of the screen; on a phone's one menu the order of the blocks is among them.
   @ViewBuilder
   private var questionItems: some View {
     Button(environment.language("afford.title", table: "WhatIf")) { asksAfford = true }
@@ -300,9 +303,22 @@ struct PlanningHeader: View {
       .accessibilityIdentifier("planning.utilities")
     Button(ChallengeText.t("challenges.title", environment)) { showsChallenges = true }
       .accessibilityIdentifier("planning.challenges")
+    if compact {
+      Button(PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment)) {
+        editing.toggle()
+      }
+      .accessibilityIdentifier("planning.edit")
+    }
+  }
+
+  /// «Изменить» / «Готово»: the order of the blocks. The neutral fill of the header, 13 medium,
+  /// 16 × 9, radius 10 — the size of the main button (Figma 607:125806).
+  private var editButton: some View {
     Button(PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment)) {
       editing.toggle()
     }
+    .buttonStyle(.quietAction)
+    .fixedSize()
     .accessibilityIdentifier("planning.edit")
   }
 

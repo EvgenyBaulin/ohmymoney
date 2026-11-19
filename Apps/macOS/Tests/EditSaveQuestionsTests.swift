@@ -5,9 +5,9 @@ import XCTest
 
 @testable import OhMyMoney
 
-/// A saved operation being edited asks about a card's limit and the balance a bank asks to keep
-/// only when the edit itself makes either worse than the operation was saved (`savedOperation`,
-/// `EntrySaveQuestions`). Every scenario runs through the planner the line, the form, the sheet
+/// A saved operation being edited has a card's limit and a balance a bank asks to keep noted
+/// (`SpendNotes`) only when the edit itself makes either worse than the operation was saved
+/// (`savedOperation`); the save is never held back for it. Every scenario runs through the planner the line, the form, the sheet
 /// and the inspector share, on the fixed clock of `AccountsScenarioDatabaseCase` (noon,
 /// 16 September 2026, UTC calendar), so no time zone of the Mac matters.
 @MainActor
@@ -55,21 +55,16 @@ final class EditSaveQuestionsTests: AccountsScenarioDatabaseCase {
     return TransactionEditorModel(entry: entry, environment: environment)
   }
 
+  /// What an edit that is saved would say under itself: the limit and the kept balance, which
+  /// no longer stop the save.
+  private enum Noted: Equatable { case overLimit, minBalance }
+
   private func asked(
     _ editor: TransactionEditorModel, _ money: EntrySaveQuestions.Money
-  ) -> [EntrySaveQuestions.Kind] {
-    var kinds: [EntrySaveQuestions.Kind] = []
-    while let question = EntrySaveQuestions.next(
-      for: editor.draft, environment: environment, money: money, now: Date()), kinds.count < 4
-    {
-      kinds.append(question.kind)
-      switch question.kind {
-      case .overLimit: editor.draft.overLimitAnswered = true
-      case .minBalance: editor.draft.minBalanceAnswered = true
-      case .ahead, .repeated, .pause, .mileage: return kinds
-      }
-    }
-    return kinds
+  ) -> [Noted] {
+    let notes = SpendNotes.of(editor.draft, money: money)
+    return (notes.overLimit == nil ? [] : [.overLimit])
+      + (notes.belowMinimum == nil ? [] : [.minBalance])
   }
 
   // MARK: The card's limit
@@ -156,21 +151,14 @@ final class EditSaveQuestionsTests: AccountsScenarioDatabaseCase {
 
   // MARK: Saving
 
-  func testSavingAnEditThatWorsensTheLimitWaitsForTheAnswer() async throws {
+  func testSavingAnEditThatWorsensTheLimitIsNotAskedAbout() async throws {
     let account = try await card("Т-Банк")
     let money = try await money([account.id: 5_000])
     let edit = try editor(on: account, amount: 10_000)
     edit.draft.draft.amount = rub(20_000)
     edit.draft.draft.normalizeSinglePart()
-    XCTAssertFalse(edit.save(store: store, environment: environment, money: money))
-    guard case .overLimit = edit.saveQuestion else {
-      return XCTFail("the edit asked \(String(describing: edit.saveQuestion))")
-    }
-    XCTAssertEqual(try liveEntries().first?.transaction.amountE4, rub(10_000), "nothing written")
-
-    edit.answerSaveQuestion()
-    XCTAssertNil(edit.saveQuestion)
     XCTAssertTrue(edit.save(store: store, environment: environment, money: money))
+    XCTAssertNil(edit.saveQuestion)
     XCTAssertEqual(try liveEntries().first?.transaction.amountE4, rub(20_000))
   }
 

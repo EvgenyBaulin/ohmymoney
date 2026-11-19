@@ -130,13 +130,10 @@ final class TransactionEditorModel {
   /// the transfers that keep that account at zero, written with the edit in one step of ⌘Z.
   /// A comment, a category or any edit that moves no money is saved without asking.
   ///
-  /// An edit that makes spending on a credit card pass its limit, or an account fall below the
-  /// balance its bank asks to keep, asks the question a new operation asks (`saveQuestion`,
-  /// `EntrySaveQuestions`) — only when the edit itself makes it worse than the saved operation
-  /// was: a larger amount, another card, a later day that now counts. A description, a
-  /// category, a smaller amount or an account already past the line asks nothing. `money` are
-  /// the cards and balances as the data has them — none handed in, those of the window
-  /// (`moneyNow`).
+  /// An edit that makes spending pass a credit card's limit, or an account fall below the
+  /// balance its bank asks to keep, is saved without a question, as a new operation is.
+  /// `money` are the cards and balances as the data has them — none handed in, those of the
+  /// window (`moneyNow`).
   func save(
     store: TransactionsStore, environment: AppEnvironment, balances: AccountBalances? = nil,
     money: EntrySaveQuestions.Money? = nil,
@@ -260,8 +257,6 @@ final class TransactionEditorModel {
   /// again; the caller saves once more.
   func answerSaveQuestion() {
     switch saveQuestion {
-    case .overLimit: draft.overLimitAnswered = true
-    case .minBalance: draft.minBalanceAnswered = true
     case .pause: draft.pauseAnswered = true
     case .ahead, .repeated, .mileage, nil: break
     }
@@ -546,10 +541,6 @@ struct TransactionEditor: View {
     }
     // While it is on screen, a save made from a question of the window asks about a count by
     // the balances the window has. Folded away, the editor asks nothing it could not show.
-    .editSaveQuestions($editor.saveQuestion) {
-      editor.answerSaveQuestion()
-      save()
-    }
     .purchaseSaveQuestions(
       $editor.saveQuestion,
       record: {
