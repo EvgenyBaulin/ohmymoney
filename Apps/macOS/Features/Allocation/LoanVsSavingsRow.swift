@@ -3,6 +3,7 @@ import SwiftUI
 
 /// What the hint «Выгоднее погасить кредит» is made of, read off the data on screen. A pure
 /// function of the snapshot, so a test builds the very value the screen shows.
+@MainActor
 enum LoanVsSavingsInputs {
   static func hint(_ snapshot: DataSnapshot) -> LoanVsSavingsHint? {
     // Covered accounts stay out of both sides: the hint would otherwise print a rate or a name
