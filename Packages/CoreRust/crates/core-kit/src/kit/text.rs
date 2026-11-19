@@ -92,3 +92,47 @@ pub fn uppercasing_first(text: &str) -> String {
         None => String::new(),
     }
 }
+
+/// `split(separator:maxSplits:omittingEmptySubsequences:)` over the characters of `text`, a
+/// character being a separator when `is_separator` says so. After `max_splits` pieces the rest
+/// of the text is the last piece, as it is.
+pub fn split_where(
+    text: &str,
+    is_separator: impl Fn(&str) -> bool,
+    max_splits: usize,
+    omitting_empty: bool,
+) -> Vec<&str> {
+    let mut result: Vec<&str> = Vec::new();
+    if max_splits == 0 || text.is_empty() {
+        if !(text.is_empty() && omitting_empty) {
+            result.push(text);
+        }
+        return result;
+    }
+    let mut start = 0;
+    for (offset, character) in text.grapheme_indices(true) {
+        if offset < start || !is_separator(character) {
+            continue;
+        }
+        let appended = !(start == offset && omitting_empty);
+        if appended {
+            result.push(&text[start..offset]);
+        }
+        start = offset + character.len();
+        if appended && result.len() == max_splits {
+            break;
+        }
+    }
+    if start != text.len() || !omitting_empty {
+        result.push(&text[start..]);
+    }
+    result
+}
+
+/// `split(separator:)`: every piece between separators, the empty ones left out.
+pub fn split_on(text: &str, separator: char) -> Vec<&str> {
+    let mut buffer = [0u8; 4];
+    let separator: &str = separator.encode_utf8(&mut buffer);
+    let separator = separator.to_string();
+    split_where(text, |c| c == separator, usize::MAX, true)
+}

@@ -4,7 +4,14 @@
 # library on this Mac and on CI, and `make test-rust` works without a network (`--offline`).
 [workspace]
 resolver = "3"
-members = ["crates/core-kit", "crates/core-bridge", "crates/uniffi-bindgen"]
+members = [
+    "crates/core-kit",
+    "crates/core-log",
+    "crates/core-parse",
+    "crates/core-rates",
+    "crates/core-bridge",
+    "crates/uniffi-bindgen",
+]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,6 +22,9 @@ publish = false
 
 [workspace.dependencies]
 core-kit = { path = "crates/core-kit" }
+core-log = { path = "crates/core-log" }
+core-parse = { path = "crates/core-parse" }
+core-rates = { path = "crates/core-rates" }
 rust_decimal = { version = "=1.43.0", default-features = false, features = ["std", "maths", "serde", "serde-arbitrary-precision"] }
 chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
 chrono-tz = { version = "=0.10.4", default-features = false, features = ["std"] }

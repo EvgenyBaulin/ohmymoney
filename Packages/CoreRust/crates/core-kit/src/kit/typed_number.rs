@@ -92,6 +92,13 @@ impl TypedNumber {
         })
     }
 
+    /// The sign, the whole digits and the fraction digits of a typed number however many there
+    /// are — what `read` takes apart before a decimal is asked to hold them. A reader with a
+    /// wider decimal than this one (the formula's) starts from here.
+    pub fn digits(text: &str, lone_comma_is_decimal: bool) -> Option<(bool, String, String)> {
+        Self::taken_apart(text, lone_comma_is_decimal).map(|d| (d.is_negative, d.integer, d.fraction))
+    }
+
     /// Whether the text is written as one number, but one with more whole digits than a decimal
     /// holds. `read` refuses it; this tells it from a typo, so the entry line can say the amount
     /// is too large rather than that it does not read.

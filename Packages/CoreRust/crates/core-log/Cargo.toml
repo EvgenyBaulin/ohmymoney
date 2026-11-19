@@ -1,0 +1,16 @@
+[package]
+name = "core-log"
+description = "The journal of the OhMyMoney core: one event, one line, and the type that keeps amounts and names out of it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+unicode-segmentation.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true
