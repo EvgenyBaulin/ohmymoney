@@ -1,0 +1,36 @@
+# The calculation core in Rust: one crate per target of the Swift core (CoreKit → core-kit, …),
+# the bridge to Swift (core-bridge) and the generator of its bindings (uniffi-bindgen).
+# Versions are pinned exactly and Cargo.lock is committed: the same sources build the same
+# library on this Mac and on CI, and `make test-rust` works without a network (`--offline`).
+[workspace]
+resolver = "3"
+members = ["crates/core-kit", "crates/core-bridge", "crates/uniffi-bindgen"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+core-kit = { path = "crates/core-kit" }
+rust_decimal = { version = "=1.43.0", default-features = false, features = ["std", "maths", "serde", "serde-arbitrary-precision"] }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+chrono-tz = { version = "=0.10.4", default-features = false, features = ["std"] }
+uuid = { version = "=1.29.3", default-features = false, features = ["std", "v4"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["arbitrary_precision"] }
+unicode-segmentation = "=1.13.3"
+unicode-normalization = "=0.1.26"
+uniffi = { version = "=0.32.2" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+float_arithmetic = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1

@@ -104,6 +104,7 @@ PYENV_MARKER := $(PYENV)/pandas.ok
 # folders of before, for debugging by hand. The goals that open the app (`run`, `sample`, `demo`,
 # `bench-app`) are left incremental: the app they open lives in the build folder.
 FRESH_GOALS := build test test-one test-ui test-solo test-slow test-core test-db bench build-ios test-ios \
+	    test-rust build-core-rust \
 	    run-ios build-appstore check-appstore-clean archive-appstore eval-model migration-dry-run \
 	    verify verify-full
 GOALS       := $(or $(MAKECMDGOALS),all)
@@ -122,7 +123,7 @@ else
 	    verify-full verify-first test-solo test-slow drop-package-builds check-offline packages check-core-linux check-build-warnings \
 	    check-core-purity check-toolchain check-warnings check-scripts check-chart-double check-privacy check-environment check-geometry check-stale check-attribution check-native check-glass check-fonts check-names check-ci check-log-names check-strings ci-checks hooks clean install \
 	    archive-appstore build-appstore check-appstore-clean release-local release-check sample sample-large demo \
-	    bench bench-app pyenv build-ios test-ios run-ios run-ios-go
+	    bench bench-app pyenv build-ios test-ios run-ios run-ios-go test-rust lint-rust build-core-rust
 
 all: run
 
@@ -351,6 +352,54 @@ test-core: build-dir check-toolchain
 	    $(AWAKE) $(TMO) 900 $(SWIFT) test --package-path Packages/AppCore \
 	    --scratch-path $(SPM_SCRATCH)/spm-appcore --skip PerformanceTests \
 	    2>&1 | tee $(LOGS)/test-core.log
+
+# The core in Rust (Packages/CoreRust): the same rules as AppCore, crate by crate. Cargo builds
+# in a folder of its own beside the package builds (CARGO_DIR, inside SPM_SCRATCH, so a lane with
+# its own SPM_SCRATCH has its own cargo build and a build from scratch starts cargo from scratch
+# too), takes the crates only from the cache `make packages` filled (`--locked --offline`), and
+# the compiler is the one the workspace is pinned to: clippy of another release finds other
+# things, so a different `rustc` is an error, not a warning.
+RUST_VERSION := 1.99.1
+CARGO_DIR    ?= $(SPM_SCRATCH)/cargo
+# `env` in front: the timeout wrapper execs its arguments, and a bare `NAME=value` word there is
+# taken for a program, which perl fails to start without a word and with exit code 0.
+CARGO        := env CARGO_TARGET_DIR="$(CARGO_DIR)" cargo
+CARGO_FLAGS  := --manifest-path Packages/CoreRust/Cargo.toml --locked --offline
+# A run that printed no `test result: ok` line ran nothing: that is a failure, never a green.
+RUST_RAN      = @grep -q '^test result: ok' $(1) || { echo "rust: no test ran, see $(1)" >&2; exit 1; }
+RUST_CHECK    = @have=$$(rustc --version 2>/dev/null | cut -d' ' -f2); \
+	            if [ "$$have" != "$(RUST_VERSION)" ]; then \
+	                echo "rust: rustc $${have:-is missing}, the workspace is pinned to $(RUST_VERSION) (rustup toolchain install $(RUST_VERSION))" >&2; \
+	                exit 1; fi
+
+# Every test of every crate of the workspace, the bridge included.
+test-rust: build-dir
+	$(RUST_CHECK)
+	@mkdir -p $(LOGS)
+	set -o pipefail; $(AWAKE) $(TMO) 900 $(CARGO) test $(CARGO_FLAGS) --workspace -- --show-output \
+	    2>&1 | tee $(LOGS)/test-rust.log
+	$(call RUST_RAN,$(LOGS)/test-rust.log)
+
+# Style and lints of the Rust sources, nothing rewritten: `cargo fmt --check`, and clippy with
+# every warning an error.
+lint-rust: build-dir
+	$(RUST_CHECK)
+	@mkdir -p $(LOGS)
+	cargo fmt --manifest-path Packages/CoreRust/Cargo.toml --all --check
+	set -o pipefail; $(AWAKE) $(TMO) 900 $(CARGO) clippy $(CARGO_FLAGS) --workspace --all-targets \
+	    -- -D warnings 2>&1 | tee $(LOGS)/lint-rust.log
+	@grep -q 'Finished' $(LOGS)/lint-rust.log || { echo "rust: clippy did not run, see $(LOGS)/lint-rust.log" >&2; exit 1; }
+
+# The core in Rust as the app would link it: CoreBridgeFFI.xcframework (macOS arm64 and x86_64,
+# iOS, iOS Simulator) and the Swift over it in Packages/CoreBridge (scripts/build-core-rust.sh),
+# then the tests of that Swift package, which call the library from Swift.
+build-core-rust: build-dir
+	$(RUST_CHECK)
+	@mkdir -p $(LOGS)
+	set -o pipefail; CARGO_TARGET_DIR="$(CARGO_DIR)" OHMYMONEY_BUILD_ROOT="$(BUILD_ROOT)" \
+	    $(AWAKE) $(TMO) 1800 scripts/build-core-rust.sh 2>&1 | tee $(LOGS)/build-core-rust.log
+	set -o pipefail; $(AWAKE) $(TMO) 900 $(SWIFT) test --package-path Packages/CoreBridge \
+	    --scratch-path $(SPM_SCRATCH)/spm-corebridge 2>&1 | tee -a $(LOGS)/build-core-rust.log
 
 # A venv with pandas for the CSV check (scripts/requirements-dev.txt), built from scratch:
 # outside the repository, with no pip cache left behind. A failed install leaves no marker,
@@ -811,7 +860,7 @@ check-strings:
 # (.github/workflows/build.yml, scripts/check-ci.sh).
 ci-checks: lint check-warnings check-stale check-core-purity check-core-linux check-environment \
 	    check-geometry check-scripts check-privacy check-attribution check-native check-glass \
-	    check-fonts check-names check-ci check-log-names check-strings check-test-zones
+	    check-fonts check-names check-ci check-log-names check-strings check-test-zones lint-rust
 
 # What Linux would refuse in AppCore, read from the sources (core-linux.yml builds it there).
 check-core-linux:
@@ -828,13 +877,15 @@ packages: generate
 	$(AWAKE) xcodebuild -project $(PROJECT) -scheme $(SCHEME) -resolvePackageDependencies \
 	    -clonedSourcePackagesDirPath $(SPM_PKGS) $(XCB_TOOLCHAIN)
 	$(SWIFT) package resolve --package-path Packages/AppDatabase --scratch-path $(SPM_SOURCES)/appdatabase
+	cargo fetch --manifest-path Packages/CoreRust/Cargo.toml --locked
 	@$(MAKE) --no-print-directory check-offline
 
 # Inside a build from scratch the debug builds of the packages are read by nothing after the
 # tests: they go before the store configuration and `bench` are built, so the build folder never
 # holds everything at once (scripts/fresh-build.sh). Outside one this does nothing.
 drop-package-builds:
-	@if [ -n "$(FRESH_ROOT)" ]; then rm -rf "$(SPM_SCRATCH)/spm-appcore" "$(SPM_SCRATCH)/spm-appdatabase"; \
+	@if [ -n "$(FRESH_ROOT)" ]; then rm -rf "$(SPM_SCRATCH)/spm-appcore" "$(SPM_SCRATCH)/spm-appdatabase" \
+	    "$(SPM_SCRATCH)/spm-corebridge" "$(SPM_SCRATCH)/cargo"; \
 	    echo "scratch: the debug builds of the packages deleted"; fi
 
 # The tests of the packages and the build of the app. One after another, as always; with
@@ -861,7 +912,7 @@ ifeq ($(VERIFY_PARALLEL)$(DRY_RUN),1)
 	    done; \
 	    exit $$status
 else
-	@$(MAKE) --no-print-directory test-core test-db build
+	@$(MAKE) --no-print-directory test-core test-db test-rust build-core-rust build
 endif
 
 # `check-appstore-clean` comes before `check-warnings` on purpose: it is what builds the store

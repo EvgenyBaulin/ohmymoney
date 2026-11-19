@@ -1,0 +1,25 @@
+[package]
+name = "core-bridge"
+description = "The bridge from the OhMyMoney core to Swift (and later Kotlin): UniFFI exports over core-kit."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "core_bridge"
+# The static library goes into the XCFramework; `lib` lets the tests and the binding generator
+# link it as a Rust crate.
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+core-kit.workspace = true
+uniffi.workspace = true
+
+# The one crate allowed `unsafe`: the scaffolding UniFFI generates for the C boundary needs it.
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+float_arithmetic = "deny"

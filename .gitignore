@@ -62,3 +62,9 @@ OhMyMoney-report-*.zip
 !.env.example
 __pycache__/
 *.py[cod]
+
+# The core in Rust: cargo builds outside the repository (CARGO_TARGET_DIR), and what
+# scripts/build-core-rust.sh generates from the Rust sources is never committed.
+/Packages/CoreRust/target/
+/Packages/CoreBridge/CoreBridgeFFI.xcframework/
+/Packages/CoreBridge/Sources/CoreBridge/CoreBridge.swift
