@@ -225,4 +225,65 @@ struct SpendingHistoryLedgerTests {
     #expect(row.months[0].usual == Fx.money("10000"))
     #expect(forecast.usualTotal == Fx.money("130000"))
   }
+
+  /// A purchase marked «one-off» is in no figure of the year plan: not the history, not the
+  /// season, not the expensive month.
+  @Test func aOneOffPurchaseStaysOutOfTheHistory() {
+    var fx = Fx()
+    fx.count([(Fx.main, .rub, "1000000")], at: Fx.at("2024-09-01", 8))
+    var month = MonthKey(year: 2024, month: 9)
+    while month <= MonthKey(year: 2026, month: 8) {
+      fx.add(.expense, "10000", at: Fx.at(month.firstDay.iso, 12))
+      month = month.next
+    }
+    fx.add(.expense, "800000", at: Fx.at("2025-12-10", 12), oneOff: true)
+    let history = SpendingHistory(ledger: fx.ledger, today: Fx.today)
+    #expect(history.total[MonthKey(year: 2025, month: 12)] == Fx.money("10000"))
+    #expect(history.series(of: Fx.groceries)[MonthKey(year: 2025, month: 12)] == Fx.money("10000"))
+    let forecast = YearForecast.build(history: history, from: MonthKey(year: 2026, month: 9))
+    #expect(forecast.usualTotal == Fx.money("120000"))
+  }
+
+  /// «Похоже на разовую»: a purchase over half of its category's year, unmarked.
+  @Test func aPurchaseOverHalfOfItsCategoryIsCalledOut() {
+    var fx = Fx()
+    fx.count([(Fx.main, .rub, "2000000")], at: Fx.at("2025-09-01", 8))
+    fx.add(.expense, "10000", at: Fx.at("2026-01-10", 12))
+    fx.add(.expense, "10000", at: Fx.at("2026-03-10", 12))
+    let big = fx.add(.expense, "30000", at: Fx.at("2026-05-10", 12))
+    let hints = OneOffHints.hints(ledger: fx.ledger, today: Fx.today)
+    #expect(hints.map(\.transactionId) == [big])
+    #expect(hints.first?.amount == Fx.money("30000"))
+    #expect(hints.first?.categoryTotal == Fx.money("50000"))
+    // Dismissed, it stays away.
+    #expect(
+      OneOffHints.hints(ledger: fx.ledger, today: Fx.today, dismissed: Set(hints.map(\.id)))
+        .isEmpty)
+  }
+
+  @Test func exactlyHalfAMarkedOneAndALoneOneAreNotCalledOut() {
+    var fx = Fx()
+    fx.count([(Fx.main, .rub, "2000000")], at: Fx.at("2025-09-01", 8))
+    fx.add(.expense, "10000", at: Fx.at("2026-01-10", 12))
+    fx.add(.expense, "10000", at: Fx.at("2026-03-10", 12))
+    #expect(OneOffHints.hints(ledger: fx.ledger, today: Fx.today).isEmpty)  // exactly 50 %
+    // The only purchase of its category has nothing to be compared with.
+    var lone = Fx()
+    lone.count([(Fx.main, .rub, "2000000")], at: Fx.at("2025-09-01", 8))
+    lone.add(.expense, "30000", at: Fx.at("2026-05-10", 12))
+    #expect(OneOffHints.hints(ledger: lone.ledger, today: Fx.today).isEmpty)
+    // Already marked: no hint, and it is not in the category's total either.
+    var marked = Fx()
+    marked.count([(Fx.main, .rub, "2000000")], at: Fx.at("2025-09-01", 8))
+    marked.add(.expense, "10000", at: Fx.at("2026-01-10", 12))
+    marked.add(.expense, "10000", at: Fx.at("2026-03-10", 12))
+    marked.add(.expense, "30000", at: Fx.at("2026-05-10", 12), oneOff: true)
+    #expect(OneOffHints.hints(ledger: marked.ledger, today: Fx.today).isEmpty)
+    // A purchase older than a year is out of the window.
+    var old = Fx()
+    old.count([(Fx.main, .rub, "2000000")], at: Fx.at("2024-09-01", 8))
+    old.add(.expense, "10000", at: Fx.at("2026-01-10", 12))
+    old.add(.expense, "30000", at: Fx.at("2025-05-10", 12))
+    #expect(OneOffHints.hints(ledger: old.ledger, today: Fx.today).isEmpty)
+  }
 }

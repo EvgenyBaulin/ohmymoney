@@ -103,12 +103,12 @@ struct ScheduledMatchingPropertyTests {
     }
 
     /// A part, plainly: what could pay the due date but for its amount, smaller than the
-    /// price, of a payment with a category — or dated later than 5 days after it, but before
+    /// price, of a payment (with a category, or its name in the note) — or dated later than 5 days after it, but before
     /// the next due date of the payment (a payment that has one).
     func canPayPart(
       _ entry: TransactionEntry, _ payment: ScheduledPayment, _ due: DateOnly
     ) -> Bool {
-      guard payment.categoryId != nil, entry.transaction.amountE4 < payment.amountE4 else {
+      guard entry.transaction.amountE4 < payment.amountE4 else {
         return false
       }
       var whole = entry

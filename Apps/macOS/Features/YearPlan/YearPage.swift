@@ -16,6 +16,8 @@ struct YearPage: Sendable {
   var limitSeasons: [LimitSeasonSuggestion]
   var yearly: [YearlyExpense]
   var propertyTax: [PropertyTaxHint]
+  /// Dear purchases not marked «разовая»: asked about before they come back into the plan.
+  var oneOffHints: [OneOffHint]
   var buffer: MonthBufferState?
   var bufferRaise: AmountE4?
   /// The free sum to the end of the month (the buffer already held back in it), and the week out
@@ -42,6 +44,9 @@ struct YearPage: Sendable {
       budget.categoryId.flatMap { categoryNames[$0] }
     } ?? ""
   }
+
+  /// What a one-off hint is about: the category the purchase is filed under.
+  func name(of hint: OneOffHint) -> String { categoryNames[hint.categoryId] ?? "" }
 
   /// What a yearly expense is called: what the operations were called, else the category or
   /// the place it is recognised by.
@@ -82,6 +87,7 @@ struct YearPage: Sendable {
     let seasons = try await year.limitSeasons(snapshot, dismissed: dismissed)
     let yearly = try await year.yearlyExpenses(snapshot, dismissed: dismissed)
     let tax = try await year.propertyTax(snapshot, dismissed: dismissed)
+    let oneOff = try await year.oneOffHints(snapshot, dismissed: dismissed)
     let buffer = try await year.buffer(snapshot, month: snapshot.today.monthKey)
     let income = YearPlanInputs.incomeNow(snapshot)
     let raise = try await year.bufferRaiseOffer(snapshot, income: income)
@@ -94,7 +100,7 @@ struct YearPage: Sendable {
     let week = YearPlanInputs.week(snapshot, firstWeekday: firstWeekday)
     return YearPage(
       window: window, plan: plan, season: season, forecast: forecast, monthRange: range,
-      limitSeasons: seasons, yearly: yearly, propertyTax: tax, buffer: buffer,
+      limitSeasons: seasons, yearly: yearly, propertyTax: tax, oneOffHints: oneOff, buffer: buffer,
       bufferRaise: raise, freeToMonthEnd: free, week: week, incomeNow: income,
       exceptions: dataset.yearPlan.monthExceptions, budgets: dataset.planning.budgets,
       events: events, eventItems: items,
@@ -112,7 +118,7 @@ struct YearPage: Sendable {
 
 /// The suggestions the owner put off, kept on this Mac (they are a view of the screen, not
 /// finance: the archive does not carry them). The ids are those of the core's suggestions
-/// (`LimitSeasonSuggestion.id`, `YearlyExpense.id`, `PropertyTaxHint.id`).
+/// (`LimitSeasonSuggestion.id`, `YearlyExpense.id`, `PropertyTaxHint.id`, `OneOffHint.id`).
 struct YearDismissals {
   static let key = "planning.year.dismissed"
   var defaults: UserDefaults = .standard

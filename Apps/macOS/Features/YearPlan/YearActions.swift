@@ -46,6 +46,13 @@ struct YearActions {
     planning.save(hint.scheduledPayment(), previous: nil)
   }
 
+  /// «Исключить»: the purchase gets the «разовая» mark, one write and one step of ⌘Z; the plan
+  /// of the year stops reading it.
+  @discardableResult
+  func markOneOff(_ hint: OneOffHint) -> Bool {
+    store.setOneOff(true, ids: [hint.transactionId])
+  }
+
   // MARK: Buffer
 
   @discardableResult

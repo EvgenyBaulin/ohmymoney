@@ -129,6 +129,27 @@ final class YearActionsTests: XCTestCase {
     XCTAssertTrue(left.isEmpty)
   }
 
+  // MARK: The one-off mark
+
+  func testMarkingAPurchaseOneOffIsOneStepAndComesBack() async throws {
+    var draft = TransactionDraft(
+      occurredAt: Date().addingTimeInterval(-3_600), amount: AmountE4(whole: 800_000),
+      note: "car")
+    draft.normalizeSinglePart()
+    let entry = try draft.materialize()
+    XCTAssertTrue(store.save(entry))
+    let hint = OneOffHint(
+      transactionId: entry.id, categoryId: UUID(),
+      day: environment.calendar.day(of: Date()), amount: AmountE4(whole: 800_000),
+      categoryTotal: AmountE4(whole: 900_000))
+    XCTAssertTrue(actions.markOneOff(hint))
+    let marked = try XCTUnwrap(try XCTUnwrap(environment.transactions).entries(ids: [entry.id]).first)
+    XCTAssertTrue(marked.transaction.isOneOff)
+    store.undo()
+    let back = try XCTUnwrap(try XCTUnwrap(environment.transactions).entries(ids: [entry.id]).first)
+    XCTAssertFalse(back.transaction.isOneOff)
+  }
+
   // MARK: The buffer
 
   func testTheBufferIsSetRaisedAndMarked() async throws {

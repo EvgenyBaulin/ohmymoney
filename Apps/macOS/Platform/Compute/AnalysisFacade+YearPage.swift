@@ -38,6 +38,19 @@ extension YearAnalysisFacade {
   }
 }
 
+extension YearAnalysisFacade {
+  /// «Похоже на разовую — исключить из плана года?» for the dearest unmarked purchases.
+  func oneOffHints(
+    _ snapshot: DataSnapshot, dismissed: Set<String> = []
+  ) async throws -> [OneOffHint] {
+    try await core.cached(
+      "year.oneOff|\(dismissed.sorted())|\(YearPlanInputs.hidingKey(snapshot))", snapshot
+    ) {
+      YearPlanInputs.oneOffHints(snapshot, dismissed: dismissed)
+    }
+  }
+}
+
 /// The reading of a snapshot into the inputs of the year rules. Pure functions of the snapshot,
 /// so a test builds the same values the screen shows.
 enum YearPlanInputs {
@@ -83,7 +96,7 @@ enum YearPlanInputs {
   static func yearlyRecords(_ ledger: Ledger, hidden: HiddenOperations = .none) -> [YearlyRecord] {
     ledger.rows.compactMap { row in
       guard row.contribution.raw > 0, !row.isGoalContribution, row.debtId == nil,
-        row.systemRole == nil, row.link?.isBookkeeping != true, !hidden.hides(row)
+        row.systemRole == nil, row.link?.isBookkeeping != true, !row.isOneOff, !hidden.hides(row)
       else { return nil }
       return YearlyRecord(
         day: row.day, amount: row.contribution, categoryId: row.categoryId, placeId: row.placeId,
@@ -139,6 +152,12 @@ enum YearPlanInputs {
         title: ledger.entry(row.transactionId)?.transaction.note
           ?? tree.category(row.categoryId)?.name ?? "")
     }
+  }
+
+  static func oneOffHints(_ snapshot: DataSnapshot, dismissed: Set<String>) -> [OneOffHint] {
+    let hidden = HiddenOperations(snapshot: snapshot)
+    return OneOffHints.hints(ledger: snapshot.ledger, today: snapshot.today, dismissed: dismissed)
+      .filter { !hidden.hides(operation: $0.transactionId, in: snapshot.ledger) }
   }
 
   static func propertyTax(_ snapshot: DataSnapshot, dismissed: Set<String>) -> [PropertyTaxHint] {

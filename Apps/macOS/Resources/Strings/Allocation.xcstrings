@@ -1613,6 +1613,40 @@
         }
       }
     },
+    "allocation.loanHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repaying the loan “%@” pays better: it costs %@ a year against %@ that savings earn after tax, saving about %@ a year"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выгоднее погасить кредит «%@»: ставка %@ против доходности сбережений %@ после налога, экономия ≈ %@ в год"
+          }
+        }
+      }
+    },
+    "allocation.loanHint.pay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put toward repayment"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Направить на погашение"
+          }
+        }
+      }
+    },
     "allocation.note.cushionLeft": {
       "extractionState": "manual",
       "localizations": {

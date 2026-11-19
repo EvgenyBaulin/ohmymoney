@@ -634,6 +634,7 @@ struct AnomaliesCard: View {
               open: { opened = $0 })
           }
         }
+        LoanVsSavingsRow()
         ForEach(lines) { line in
           switch line {
           case .goalsExceed(let goals, let money):

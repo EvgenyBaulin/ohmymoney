@@ -38,20 +38,34 @@ struct AllocationOverTests {
     #expect(sheet.overspentE4(chosenE4: .zero) == nil)
   }
 
-  @Test func aSecondVisitTakesThePercentsOfWhatIsStillUnallocated() {
+  /// «10 % in the cushion» written once is 10 %: the second visit offers the rule nothing, it
+  /// does not take another 10 % of what is left (that would be 19 % after two visits).
+  @Test func aRuleMetInFullOffersNothingOnASecondVisit() {
+    var (setup, income) = setup(income: "100000")
+    setup.book.rules = [AllocationRule(target: .goal(setup.trip.id), amount: .percent(10))]
+    let first = setup.sheet(income, today: B.day(10, 5))
+    #expect(first.lines.first?.suggestedE4 == B.rub("10000"))
+    let written = Allocation.write(
+      sheet: first, chosen: ["goal:\(setup.trip.id.uuidString)": B.rub("10000")],
+      income: setup.book.entry(income), goals: setup.book.goals, ids: { UUID() })
+    setup.book.entries += written.contributions
+    setup.book.transfers += written.transfers
+    let again = setup.sheet(income, today: B.day(10, 5))
+    #expect(again.earlierE4 == B.rub("10000"))
+    #expect(again.lines.first?.suggestedE4 == .zero)
+  }
+
+  @Test func aRuleMetInPartOffersTheRestOfItsOwnPercent() {
     var (setup, income) = setup(income: "100000")
     setup.book.rules = [AllocationRule(target: .goal(setup.trip.id), amount: .percent(30))]
+    let first = setup.sheet(income, today: B.day(10, 5))
+    let written = Allocation.write(
+      sheet: first, chosen: ["goal:\(setup.trip.id.uuidString)": B.rub("20000")],
+      income: setup.book.entry(income), goals: setup.book.goals, ids: { UUID() })
+    setup.book.entries += written.contributions
+    setup.book.transfers += written.transfers
     #expect(
-      setup.sheet(income, today: B.day(10, 5)).lines.first?.suggestedE4 == B.rub("30000"))
-    setup.book.transfers.append(
-      Transfer(
-        occurredAt: Date(), fromAccountId: setup.main, fromCurrency: .rub,
-        fromAmountE4: B.rub("30000"), toAccountId: setup.savings, toCurrency: .rub,
-        toAmountE4: B.rub("30000"),
-        externalId: Allocation.externalId(incomeId: income, uuid: UUID())))
-    let again = setup.sheet(income, today: B.day(10, 5))
-    #expect(again.earlierE4 == B.rub("30000"))
-    #expect(again.lines.first?.suggestedE4 == B.rub("21000"))
+      setup.sheet(income, today: B.day(10, 5)).lines.first?.suggestedE4 == B.rub("10000"))
   }
 
   @Test func aFixedSumWithoutARateIsMarkedNotZeroedInSilence() {

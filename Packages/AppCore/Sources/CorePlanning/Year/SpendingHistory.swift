@@ -8,7 +8,8 @@ import Foundation
 ///
 /// A row counts when it is my spending in the sense the limits use: it contributes to my
 /// expenses, is not a goal contribution, a debt payment or a system category, and is not a
-/// record the app wrote to square the books. Scheduled payments count — their charges are
+/// record the app wrote to square the books, and not marked «one-off» (a purchase the owner
+/// said will not come again must not recur in the season or the expensive month). Scheduled payments count — their charges are
 /// part of what a category costs in a month.
 public struct SpendingHistory: Hashable, Sendable {
   /// Rubles per month of the category itself (a subcategory has its own series).
@@ -65,7 +66,7 @@ public struct SpendingHistory: Hashable, Sendable {
   /// The rule above, one row at a time.
   static func counts(_ row: LedgerRow) -> Bool {
     guard !row.contribution.isZero, !row.isGoalContribution, row.debtId == nil,
-      row.systemRole == nil
+      row.systemRole == nil, !row.isOneOff
     else { return false }
     return row.link?.isBookkeeping != true
   }

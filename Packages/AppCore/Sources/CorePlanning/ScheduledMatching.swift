@@ -178,8 +178,8 @@ public enum ScheduledPartAnswer: String, Hashable, Sendable, CaseIterable {
 /// nothing more is taken.
 ///
 /// A payment may be paid in parts. Of the operations left over, those that would pay a due date
-/// of a payment with a category but for their amount — less than its price, in its own
-/// currency — pay part of the due date that has no link and no single operation paying it.
+/// of the payment but for their amount — less than its price, in its own currency; a payment
+/// without a category finds them by its name in the note, as above — pay part of the due date that has no link and no single operation paying it.
 /// A part may come late: up to 5 days before the due date, and after it on any day before the
 /// next due date of the payment — the rest of the rent paid ten days late is still the rent; a
 /// one-off payment, with no next due date, keeps 5 days after its day. Each part pays one due
@@ -187,7 +187,8 @@ public enum ScheduledPartAnswer: String, Hashable, Sendable, CaseIterable {
 /// date still short of its price, the parts taken by moment. A due date paid in parts closes
 /// once their sum reaches its price. Between 90 % and the price, it waits for an answer about
 /// closing the rest; «Оставить» keeps it open without asking again. «Это другое» lets a part go
-/// just as it lets a whole payment go.
+/// just as it lets a whole payment go; «К другому сроку» sends a part to another open due date
+/// of the payment (`partMoveKey`), whatever its day.
 ///
 /// The due dates before `next_date` of the history the forecast reads are matched the same way
 /// afterwards, whole and in parts, with the operations left: they are paid or skipped already,
@@ -219,6 +220,38 @@ public enum ScheduledMatching {
     _ answer: ScheduledPartAnswer, payment: UUID, due: DateOnly
   ) -> String {
     "part-answer:\(payment.uuidString.lowercased()):\(due.iso):\(answer.rawValue)"
+  }
+
+  /// «К другому сроку»: the part `operation` pays `due` of `payment`, not the earliest open one.
+  public static func partMoveKey(operation: UUID, payment: UUID, due: DateOnly) -> String {
+    "part-move:\(operation.uuidString.lowercased()):\(payment.uuidString.lowercased()):\(due.iso)"
+  }
+
+  /// The due date each moved part was sent to, by `<operation>:<payment>`.
+  static func partMoves(in stored: Set<String>) -> [String: DateOnly] {
+    var result: [String: DateOnly] = [:]
+    for key in stored.sorted() {
+      let fields = key.split(separator: ":", omittingEmptySubsequences: false)
+      guard fields.count == 4, fields[0] == "part-move", let due = DateOnly(iso: String(fields[3]))
+      else { continue }
+      result["\(fields[1]):\(fields[2])"] = due
+    }
+    return result
+  }
+
+  /// The stored keys with the move of this part replaced by `due` (one move per part and
+  /// payment), and the keys older than `keepDays` dropped like the other answers.
+  public static func partMoves(
+    adding operation: UUID, payment: UUID, due: DateOnly, to stored: Set<String>,
+    today: DateOnly, keepDays: Int = 400
+  ) -> Set<String> {
+    let oldest = today.adding(days: -keepDays)
+    let prefix =
+      "part-move:\(operation.uuidString.lowercased()):\(payment.uuidString.lowercased()):"
+    return stored.filter { key in
+      guard let day = storedDay(key), day >= oldest else { return false }
+      return !key.hasPrefix(prefix)
+    }.union([partMoveKey(operation: operation, payment: payment, due: due)])
   }
 
   /// The answer saved for this due date, if any.
@@ -286,6 +319,11 @@ public enum ScheduledMatching {
   private static func storedDay(_ key: String) -> DateOnly? {
     if let due = rejectionDay(key) { return due }
     let fields = key.split(separator: ":", omittingEmptySubsequences: false)
+    if fields.count == 4, fields[0] == "part-move", UUID(uuidString: String(fields[1])) != nil,
+      UUID(uuidString: String(fields[2])) != nil
+    {
+      return DateOnly(iso: String(fields[3]))
+    }
     guard fields.count == 4, fields[0] == "part-answer",
       UUID(uuidString: String(fields[1])) != nil,
       ScheduledPartAnswer(rawValue: String(fields[3])) != nil
@@ -472,6 +510,10 @@ public enum ScheduledMatching {
     // than its price that could pay part of it.
     // `open`: the due dates from `next_date` on, which wait for their rest after their day; one
     // before it is paid or skipped already and keeps 5 days either side.
+    let moves = partMoves(in: rejections)
+    let moved = candidates.values.flatMap { $0 }.filter { candidate in
+      moves.keys.contains { $0.hasPrefix(candidate.id.uuidString.lowercased() + ":") }
+    }
     func partPairs(of payment: ScheduledPayment, dues: [DateOnly], open: Bool) -> [Pair] {
       var result: [Pair] = []
       let rule = RecurrenceRule(payment: payment)
@@ -484,7 +526,9 @@ public enum ScheduledMatching {
           open && hasNext ? max(dayWindow, due.days(to: following) - 1) : dayWindow
         for offset in -dayWindow...after {
           for candidate in candidates[due.dayNumber + offset] ?? [] {
-            guard !used.contains(candidate.id), candidate.currency == payment.currency,
+            // A part the owner sent to another due date is offered to that one only.
+            guard moves[pairKey(operation: candidate.id, payment: payment.id)] == nil,
+              !used.contains(candidate.id), candidate.currency == payment.currency,
               candidate.amount < price, belongs(candidate, to: payment, tree: tree),
               !rejected.contains(pairKey(operation: candidate.id, payment: payment.id))
             else { continue }
@@ -493,6 +537,17 @@ public enum ScheduledMatching {
                 paymentId: payment.id, due: due, candidate: candidate, distance: abs(offset),
                 price: price))
           }
+        }
+        // The parts sent here: any day, as the owner chose, before every other pair.
+        for candidate in moved where moves[pairKey(operation: candidate.id, payment: payment.id)] == due
+        {
+          guard !used.contains(candidate.id), candidate.currency == payment.currency,
+            candidate.amount < price,
+            !rejected.contains(pairKey(operation: candidate.id, payment: payment.id))
+          else { continue }
+          result.append(
+            Pair(
+              paymentId: payment.id, due: due, candidate: candidate, distance: 0, price: price))
         }
       }
       return result
@@ -503,7 +558,7 @@ public enum ScheduledMatching {
     var partsAhead: [Pair] = []
     var partsBefore: [Pair] = []
     for payment in payments {
-      guard let next = payment.nextDate, payment.categoryId != nil else { continue }
+      guard let next = payment.nextDate else { continue }
       let rule = RecurrenceRule(payment: payment)
       let open = Recurrence.occurrences(
         from: next, through: through.adding(days: dayWindow), rule: rule, end: payment.endDate,

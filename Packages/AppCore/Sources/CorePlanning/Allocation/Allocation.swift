@@ -320,12 +320,24 @@ public enum Allocation {
       return account.holds(currency) ? currency : account.mainCurrency
     }
 
-    // A second visit to an income already partly allocated takes its percents of what is still
-    // unallocated, not of the whole income a second time.
-    let ruleBase = earlier.raw > 0 ? max(.zero, base - earlier) : base
+    // A second visit takes each rule's percent of the whole base, less what this income already
+    // gave that rule's target: a rule met in full offers nothing again.
+    let written = writtenByTarget(
+      incomeId: income.id, entries: dataset.entries, transfers: dataset.transfers)
+    func alreadyGiven(to rule: AllocationRule) -> AmountE4 {
+      switch rule.target {
+      case .goal(let goalId): written.goals[goalId] ?? .zero
+      case .account(let accountId): written.accounts[accountId] ?? .zero
+      case .cushion(let chosen):
+        written.accounts[
+          chosen.flatMap { accounts[$0]?.archived == false ? $0 : nil } ?? cushionAccount ?? UUID()]
+          ?? .zero
+      }
+    }
     for rule in dataset.allocationRules.filter(\.active).sorted(by: { $0.sort < $1.sort }) {
       let rated = Self.amount(
-        of: rule, base: ruleBase, incomeCurrency: currency, day: day, dayRates: dayRates)
+        of: rule, base: base, incomeCurrency: currency, day: day, dayRates: dayRates
+      ).map { max(.zero, $0 - alreadyGiven(to: rule)) }
       let amount = rated ?? .zero
       switch rule.target {
       case .goal(let goalId):
@@ -523,6 +535,34 @@ public enum Allocation {
       total += transfer.fromAmountE4
     }
     return total
+  }
+
+  /// What the allocation of the income already wrote, per target: contributions by goal, and
+  /// transfers by the account they went to. A transfer that moved the money of a contribution
+  /// carries its key and belongs to the contribution alone.
+  static func writtenByTarget(
+    incomeId: UUID, entries: [TransactionEntry], transfers: [Transfer]
+  ) -> (goals: [UUID: AmountE4], accounts: [UUID: AmountE4]) {
+    var goals: [UUID: AmountE4] = [:]
+    var accounts: [UUID: AmountE4] = [:]
+    var contributionKeys: Set<String> = []
+    for entry in entries
+    where !entry.transaction.isDeleted && belongs(entry.transaction.externalId, to: incomeId) {
+      if let key = entry.transaction.externalId { contributionKeys.insert(key) }
+      for part in entry.parts {
+        guard let goalId = part.goalId else { continue }
+        switch entry.transaction.kind {
+        case .expense: goals[goalId, default: .zero] += part.amountE4
+        case .refund: goals[goalId, default: .zero] = goals[goalId, default: .zero] - part.amountE4
+        case .income, .reimbursement: break
+        }
+      }
+    }
+    for transfer in transfers where belongs(transfer.externalId, to: incomeId) {
+      if let key = transfer.externalId, contributionKeys.contains(key) { continue }
+      accounts[transfer.toAccountId, default: .zero] += transfer.fromAmountE4
+    }
+    return (goals, accounts)
   }
 
   /// The contributions and transfers the allocation of the income wrote.

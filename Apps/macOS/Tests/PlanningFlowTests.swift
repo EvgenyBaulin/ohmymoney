@@ -629,6 +629,26 @@ final class PlanningFlowTests: XCTestCase {
     XCTAssertEqual(status.remainingNext, AmountE4(whole: 60_000))
   }
 
+  /// «К другому сроку» on a part: stored as a move key (not a rejection), replaced by a later
+  /// move of the same part, and one ⌘Z takes the last one back.
+  func testSendingAPartToAnotherDueIsStoredAndUndoable() throws {
+    let (payment, part, _) = try rentPaidInPart()
+    let first = DateOnly(year: 2026, month: 10, day: 15)
+    let second = DateOnly(year: 2026, month: 11, day: 15)
+    XCTAssertTrue(PlanningActions(deps).moveToDue(part.id, for: payment, due: first))
+    XCTAssertEqual(
+      try planning.book().settings.scheduledMatchRejections,
+      [ScheduledMatching.partMoveKey(operation: part.id, payment: payment.id, due: first)])
+    XCTAssertTrue(PlanningActions(deps).moveToDue(part.id, for: payment, due: second))
+    XCTAssertEqual(
+      try planning.book().settings.scheduledMatchRejections,
+      [ScheduledMatching.partMoveKey(operation: part.id, payment: payment.id, due: second)])
+    store.undo()
+    XCTAssertEqual(
+      try planning.book().settings.scheduledMatchRejections,
+      [ScheduledMatching.partMoveKey(operation: part.id, payment: payment.id, due: first)])
+  }
+
   /// Closing a shortfall stores the answer, advances the displayed due, and keeps the grey paid
   /// line; one undo restores the unanswered question.
   func testClosingAPartPaidRemainderIsPersistedAndUndoable() throws {
