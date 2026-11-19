@@ -1,0 +1,274 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "fingerprint" : "5d473d3a",
+        "journal" : "bP0RrnvjifW8qnuSsSvSJ0SDVcoAMVCncHRaqkUAipc=",
+        "snapshot" : "MMGb8YUPuWR5RiHiVLGXJNsXxKdHDSDIh0V9rDQbGpU=",
+        "words" : [
+          "scrap",
+          "depend",
+          "load",
+          "indoor",
+          "apart",
+          "river",
+          "pelican",
+          "slow",
+          "yard",
+          "affair",
+          "present",
+          "item",
+          "disease",
+          "warfare",
+          "canal",
+          "squeeze",
+          "soap",
+          "gossip",
+          "worry",
+          "hero",
+          "raven",
+          "shed",
+          "base",
+          "faculty"
+        ]
+      },
+      "input" : {
+        "entropy" : "wWdeC7mApXWolmH+wIqoO2Px7ghGnM2sn/c1qyeKhLo=",
+        "kind" : "key"
+      }
+    },
+    {
+      "expected" : {
+        "fingerprint" : "b5b210ff",
+        "journal" : "vme6bJ8W+toLUYKBQJt4lsLuNBJvqW27B6KSmPLL8xs=",
+        "snapshot" : "WrPtjJ0McGhuDzziCOCMo+syIbaxdrzribS/Nco9Sfc=",
+        "words" : [
+          "soft",
+          "badge",
+          "suit",
+          "fat",
+          "debris",
+          "draft",
+          "world",
+          "mammal",
+          "jazz",
+          "aspect",
+          "rubber",
+          "cram",
+          "coil",
+          "city",
+          "finish",
+          "casual",
+          "ranch",
+          "rescue",
+          "believe",
+          "brisk",
+          "actress",
+          "scissors",
+          "torch",
+          "post"
+        ]
+      },
+      "input" : {
+        "entropy" : "zkIvZCmzhoP/bDV3Ya7zGRLUUtXBHbGW5FKOIC2COVU=",
+        "kind" : "key"
+      }
+    },
+    {
+      "expected" : {
+        "fingerprint" : "9f47b65c",
+        "journal" : "4ig+wUqZrAgenJVf7gFzqOWLDOCRc6P3N0ETLeC8aGU=",
+        "snapshot" : "I9xHsy0Gpk6Bjhw8BIUIClKwO9LfmMSj6AjE8tZuZ2I=",
+        "words" : [
+          "unique",
+          "elite",
+          "initial",
+          "clown",
+          "knee",
+          "arctic",
+          "truth",
+          "flower",
+          "lend",
+          "plastic",
+          "strong",
+          "still",
+          "hungry",
+          "staff",
+          "regular",
+          "flee",
+          "need",
+          "million",
+          "dice",
+          "practice",
+          "talent",
+          "popular",
+          "shoot",
+          "crawl"
+        ]
+      },
+      "input" : {
+        "entropy" : "7YkBz5YHuBZ6csx/9MNc6ub1qC0yxpPRlPXUvddQcaE=",
+        "kind" : "key"
+      }
+    },
+    {
+      "expected" : {
+        "fingerprint" : "d5118c39",
+        "journal" : "U19KbdFCqtbRgJfEKIuWKahOQma0g2nIo1Qu/PzIMcc=",
+        "snapshot" : "LpmvpffnXK49zMmYPl4JQaMC0mZtjwng51OjA98TzTM=",
+        "words" : [
+          "cash",
+          "unaware",
+          "route",
+          "must",
+          "depend",
+          "black",
+          "speed",
+          "ethics",
+          "theme",
+          "segment",
+          "exact",
+          "nation",
+          "neither",
+          "thunder",
+          "grief",
+          "monitor",
+          "ceiling",
+          "must",
+          "hover",
+          "business",
+          "travel",
+          "gym",
+          "kitten",
+          "palm"
+        ]
+      },
+      "input" : {
+        "entropy" : "I12O8kkDri30Qm3gGGU5SalDwxmkeCTyQbmPjnjQHtQ=",
+        "kind" : "key"
+      }
+    },
+    {
+      "expected" : {
+        "entropy" : "WvhHRcVEISvoY6c8+w0XVmv7d9jZyyDv4wPWId+2l/U="
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot season sphere melody dragon nominee pave insane diagram such easy proud sausage room gloom defense can lecture science proof bulb swap garlic pulse"
+      }
+    },
+    {
+      "expected" : {
+        "entropy" : "WvhHRcVEISvoY6c8+w0XVmv7d9jZyyDv4wPWId+2l/U="
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "FOOT,\n  SEASON,\n  SPHERE,\n  MELODY,\n  DRAGON,\n  NOMINEE,\n  PAVE,\n  INSANE,\n  DIAGRAM,\n  SUCH,\n  EASY,\n  PROUD,\n  SAUSAGE,\n  ROOM,\n  GLOOM,\n  DEFENSE,\n  CAN,\n  LECTURE,\n  SCIENCE,\n  PROOF,\n  BULB,\n  SWAP,\n  GARLIC,\n  PULSE"
+      }
+    },
+    {
+      "expected" : {
+        "entropy" : "WvhHRcVEISvoY6c8+w0XVmv7d9jZyyDv4wPWId+2l/U="
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot seas sphe melo drag nomi pave insa diag such easy prou saus room gloo defe can lect scie proo bulb swap garl puls"
+      }
+    },
+    {
+      "expected" : {
+        "problem" : "wrong_count",
+        "value" : 23
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot season sphere melody dragon nominee pave insane diagram such easy proud sausage room gloom defense can lecture science proof bulb swap garlic"
+      }
+    },
+    {
+      "expected" : {
+        "problem" : "unknown_word",
+        "value" : 5
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot season sphere melody dragon bitcoinz pave insane diagram such easy proud sausage room gloom defense can lecture science proof bulb swap garlic pulse"
+      }
+    },
+    {
+      "expected" : {
+        "problem" : "unknown_word",
+        "value" : 2
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot season abc melody dragon nominee pave insane diagram such easy proud sausage room gloom defense can lecture science proof bulb swap garlic pulse"
+      }
+    },
+    {
+      "expected" : {
+        "problem" : "checksum"
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "season foot sphere melody dragon nominee pave insane diagram such easy proud sausage room gloom defense can lecture science proof bulb swap garlic pulse"
+      }
+    },
+    {
+      "expected" : {
+        "problem" : "wrong_count",
+        "value" : 0
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "entropy" : "WvhHRcVEISvoY6c8+w0XVmv7d9jZyyDv4wPWId+2l/U="
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot season sphere melody dragon nominee pave insane diagram such easy proud sausage room gloom defense can lecture science proof bulb swap garlic pulse"
+      }
+    },
+    {
+      "expected" : {
+        "entropy" : "WvhHRcVEISvoY6c8+w0XVmv7d9jZyyDv4wPWId+2l/U="
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "Foot;Season;Sphere;Melody;Dragon;Nominee;Pave;Insane;Diagram;Such;Easy;Proud;Sausage;Room;Gloom;Defense;Can;Lecture;Science;Proof;Bulb;Swap;Garlic;Pulse"
+      }
+    },
+    {
+      "expected" : {
+        "entropy" : "WvhHRcVEISvoY6c8+w0XVmv7d9jZyyDv4wPWId+2l/U="
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot-season-sphere-melody-dragon-nominee-pave-insane-diagram-such-easy-proud-sausage-room-gloom-defense-can-lecture-science-proof-bulb-swap-garlic-pulse"
+      }
+    },
+    {
+      "expected" : {
+        "entropy" : "WvhHRcVEISvoY6c8+w0XVmv7d9jZyyDv4wPWId+2l/U="
+      },
+      "input" : {
+        "kind" : "typed",
+        "text" : "foot season sphere melody dragon nominee pave insane diagram such easy proud sausage room gloom defense can lecture science proof bulb swap garlic pulse"
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "I42UkZhVnNtdRTXtfZK8eI644s11Hteq8gSh1YqTgGI="
+      },
+      "input" : {
+        "kind" : "generate",
+        "seed" : "2026"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

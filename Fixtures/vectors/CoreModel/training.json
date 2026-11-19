@@ -1,0 +1,3079 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "fingerprint" : "14:1:548d42cc966ad649b0f6cd4a798491e8f081854ba59e7d7b42924a1e6112f7d7",
+        "labelled" : [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "parts" : [
+          "FFFFFFFF-0000-4000-8000-000000000003",
+          "FFFFFFFF-0000-4000-8000-00000000000A",
+          "FFFFFFFF-0000-4000-8000-000000000016",
+          "FFFFFFFF-0000-4000-8000-00000000002A",
+          "FFFFFFFF-0000-4000-8000-000000000036",
+          "FFFFFFFF-0000-4000-8000-000000000043",
+          "FFFFFFFF-0000-4000-8000-00000000004D",
+          "FFFFFFFF-0000-4000-8000-00000000004F",
+          "FFFFFFFF-0000-4000-8000-000000000058",
+          "FFFFFFFF-0000-4000-8000-00000000005B",
+          "FFFFFFFF-0000-4000-8000-000000000066",
+          "FFFFFFFF-0000-4000-8000-000000000070",
+          "FFFFFFFF-0000-4000-8000-000000000074",
+          "FFFFFFFF-0000-4000-8000-000000000077"
+        ]
+      },
+      "input" : {
+        "kind" : "rows",
+        "rows" : [
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000000",
+            "query" : {
+              "amount" : "153733",
+              "day" : "2026-09-20",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "１２３ 한국어",
+              "weekday" : 4
+            },
+            "source" : "template",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "702516",
+              "day" : "2026-06-25",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "₽250 tab\there аптека",
+              "weekday" : 4
+            },
+            "source" : "template",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "431693",
+              "day" : "2026-08-23",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "перевод 57406",
+              "weekday" : 2
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000003",
+            "query" : {
+              "amount" : "565452",
+              "day" : "2026-08-15",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ʼn ा test ʼn аренда",
+              "weekday" : 3
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000004",
+            "query" : {
+              "amount" : "7306",
+              "day" : "2026-09-26",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "ПЯТЁРОЧКА пятерочка",
+              "weekday" : 1
+            },
+            "source" : "system",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000005",
+            "query" : {
+              "amount" : "599130",
+              "day" : "2026-08-12",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "такси １２３",
+              "weekday" : 3
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000006",
+            "query" : {
+              "amount" : "84782",
+              "day" : "2026-01-05",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "кино",
+              "weekday" : 1
+            },
+            "source" : "history",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000007",
+            "query" : {
+              "amount" : "308284",
+              "day" : "2026-09-09",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "각 перевод ΟΔΟΣ Uber",
+              "weekday" : 7
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000008",
+            "query" : {
+              "amount" : "1055848",
+              "day" : "2026-03-09",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "á́b ʼn İstanbul 37719",
+              "weekday" : 4
+            },
+            "source" : "manual",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000009",
+            "query" : {
+              "amount" : "372021",
+              "day" : "2026-08-17",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : " перевод नमस्ते 57003",
+              "weekday" : 7
+            },
+            "source" : "system",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000000A",
+            "query" : {
+              "amount" : "890718",
+              "day" : "2026-04-02",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "नमस्ते café สวัสดี",
+              "weekday" : 4
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000000B",
+            "query" : {
+              "amount" : "544426",
+              "day" : "2026-10-17",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "สวัสดี №7 ёлка ﬀ 34173",
+              "weekday" : 7
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000000C",
+            "query" : {
+              "amount" : "120367",
+              "day" : "2026-04-24",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "한국어 ǅemal №7",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000000D",
+            "query" : {
+              "amount" : "1113796",
+              "day" : "2026-07-03",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "зарплата ёлка",
+              "weekday" : 7
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000000E",
+            "query" : {
+              "amount" : "614010",
+              "day" : "2026-10-03",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+              "text" : "продукты 17713",
+              "weekday" : 5
+            },
+            "source" : "import",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000000F",
+            "query" : {
+              "amount" : "228260",
+              "day" : "2026-04-07",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "tab\there STARBUCKS",
+              "weekday" : 6
+            },
+            "source" : "model",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000010",
+            "query" : {
+              "amount" : "671301",
+              "day" : "2026-06-18",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "ा test Uber ₽250 á́b",
+              "weekday" : 2
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000011",
+            "query" : {
+              "amount" : "638209",
+              "day" : "2026-01-11",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "x²",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000012",
+            "query" : {
+              "amount" : "417484",
+              "day" : "2026-02-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "",
+              "weekday" : 2
+            },
+            "source" : "model",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000013",
+            "query" : {
+              "amount" : "507926",
+              "day" : "2026-07-04",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "Ⅻ İstanbul 21777",
+              "weekday" : 2
+            },
+            "source" : "import",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000014",
+            "query" : {
+              "amount" : "164335",
+              "day" : "2026-04-01",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "مَرْحَبًا ΟΔΟΣ 67597",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000015",
+            "query" : {
+              "amount" : "310176",
+              "day" : "2026-10-07",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "ёлка",
+              "weekday" : 7
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000016",
+            "query" : {
+              "amount" : "764323",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "перевод ёлка",
+              "weekday" : 1
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000017",
+            "query" : {
+              "amount" : "673381",
+              "day" : "2026-01-13",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "tab\there 75500",
+              "weekday" : 5
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000018",
+            "query" : {
+              "amount" : "127736",
+              "day" : "2026-04-27",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ǅemal ёлка ʼn",
+              "weekday" : 2
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000019",
+            "query" : {
+              "amount" : "1076026",
+              "day" : "2026-10-04",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "Ⓐ такси",
+              "weekday" : 7
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : true,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000001A",
+            "query" : {
+              "amount" : "906927",
+              "day" : "2026-09-28",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "ΟΔΟΣ зарплата café spotify 63652",
+              "weekday" : 4
+            },
+            "source" : "manual",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000001B",
+            "query" : {
+              "amount" : "29493",
+              "day" : "2026-03-07",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ʼn o'neil 96786",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000001C",
+            "query" : {
+              "amount" : "770699",
+              "day" : "2026-05-22",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "STARBUCKS ा test ёлка مَرْحَبًا 51973",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000001D",
+            "query" : {
+              "amount" : "1053060",
+              "day" : "2026-02-15",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "ा test 70645",
+              "weekday" : 2
+            },
+            "source" : "history",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000001E",
+            "query" : {
+              "amount" : "317457",
+              "day" : "2026-08-24",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "नमस्ते 각 58201",
+              "weekday" : 1
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000001F",
+            "query" : {
+              "amount" : "692473",
+              "day" : "2026-05-21",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "नमस्ते Uber кино ΟΔΟΣ",
+              "weekday" : 5
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000020",
+            "query" : {
+              "amount" : "77783",
+              "day" : "2026-01-30",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "á́b café 93982",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000021",
+            "query" : {
+              "amount" : "1132819",
+              "day" : "2026-04-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "１２３ 2142",
+              "weekday" : 5
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : true,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000022",
+            "query" : {
+              "amount" : "234492",
+              "day" : "2026-10-09",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "кофе 👨‍👩‍👧 한국어 ₽250",
+              "weekday" : 4
+            },
+            "source" : "history",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000023",
+            "query" : {
+              "amount" : "8200",
+              "day" : "2026-05-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "İstanbul １２３ ПЯТЁРОЧКА １２３ 38643",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000024",
+            "query" : {
+              "amount" : "333172",
+              "day" : "2026-01-22",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "tab\there 85169",
+              "weekday" : 6
+            },
+            "source" : "history",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : true,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000025",
+            "query" : {
+              "amount" : "432078",
+              "day" : "2026-02-28",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "ǅemal ा test",
+              "weekday" : 3
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000026",
+            "query" : {
+              "amount" : "917797",
+              "day" : "2026-06-17",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "o'neil STARBUCKS",
+              "weekday" : 4
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000027",
+            "query" : {
+              "amount" : "831823",
+              "day" : "2026-03-28",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "   ПЯТЁРОЧКА snake_case 🇷🇺",
+              "weekday" : 5
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000028",
+            "query" : {
+              "amount" : "1156759",
+              "day" : "2025-12-30",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "12/34 пятерочка",
+              "weekday" : 4
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000029",
+            "query" : {
+              "amount" : "325525",
+              "day" : "2026-05-05",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "İstanbul №7 ₽250 88695",
+              "weekday" : 2
+            },
+            "source" : "template",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000002A",
+            "query" : {
+              "amount" : "965226",
+              "day" : "2025-12-30",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : " ǅemal Uber",
+              "weekday" : 7
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000002B",
+            "query" : {
+              "amount" : "268250",
+              "day" : "2026-08-24",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "аптека Uber",
+              "weekday" : 3
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000002C",
+            "query" : {
+              "amount" : "529141",
+              "day" : "2026-01-13",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "Straße ₽250 á́b",
+              "weekday" : 1
+            },
+            "source" : "import",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000002D",
+            "query" : {
+              "amount" : "1100088",
+              "day" : "2026-10-06",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "नमस्ते 36614",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000002E",
+            "query" : {
+              "amount" : "209376",
+              "day" : "2026-08-14",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ёлка spotify №7 한국어",
+              "weekday" : 3
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000002F",
+            "query" : {
+              "amount" : "560489",
+              "day" : "2026-09-16",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "नमस्ते аренда перевод １２３",
+              "weekday" : 6
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000030",
+            "query" : {
+              "amount" : "392662",
+              "day" : "2026-02-25",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "ΟΔΟΣ Ⓐ e-mail １２３",
+              "weekday" : 4
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000031",
+            "query" : {
+              "amount" : "281757",
+              "day" : "2026-01-15",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "№7",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000032",
+            "query" : {
+              "amount" : "777961",
+              "day" : "2026-09-27",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "такси İstanbul 88575",
+              "weekday" : 6
+            },
+            "source" : "import",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000033",
+            "query" : {
+              "amount" : "941923",
+              "day" : "2026-09-10",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "кофе snake_case Ⓐ кофе",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000034",
+            "query" : {
+              "amount" : "1169462",
+              "day" : "2026-07-17",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+              "text" : " １２３ ПЯТЁРОЧКА",
+              "weekday" : 4
+            },
+            "source" : "import",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000035",
+            "query" : {
+              "amount" : "360484",
+              "day" : "2026-06-15",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "สวัสดี ΟΔΟΣ ǅemal café",
+              "weekday" : 3
+            },
+            "source" : "history",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000036",
+            "query" : {
+              "amount" : "984995",
+              "day" : "2026-03-11",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "ʼn",
+              "weekday" : 7
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000037",
+            "query" : {
+              "amount" : "10214",
+              "day" : "2026-03-09",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "café ",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : true,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000038",
+            "query" : {
+              "amount" : "423378",
+              "day" : "2026-06-08",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "₽250 ﬁsh",
+              "weekday" : 7
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000039",
+            "query" : {
+              "amount" : "841037",
+              "day" : "2026-10-04",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "o'neil",
+              "weekday" : 4
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000003A",
+            "query" : {
+              "amount" : "566106",
+              "day" : "2026-09-29",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "partner",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+              "text" : "кофе tab\there ﬀ такси",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000003B",
+            "query" : {
+              "amount" : "539731",
+              "day" : "2026-03-26",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "spotify 👨‍👩‍👧 ПЯТЁРОЧКА مَرْحَبًا",
+              "weekday" : 2
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000003C",
+            "query" : {
+              "amount" : "388683",
+              "day" : "2026-01-15",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ǅemal",
+              "weekday" : 6
+            },
+            "source" : "import",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000003D",
+            "query" : {
+              "amount" : "1179160",
+              "day" : "2026-07-22",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "tab\there snake_case такси",
+              "weekday" : 4
+            },
+            "source" : "import",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000003E",
+            "query" : {
+              "amount" : "393196",
+              "day" : "2026-04-24",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "café 각 13845",
+              "weekday" : 7
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000003F",
+            "query" : {
+              "amount" : "784956",
+              "day" : "2026-01-16",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "x² 67494",
+              "weekday" : 7
+            },
+            "source" : "history",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000040",
+            "query" : {
+              "amount" : "855918",
+              "day" : "2026-07-02",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "пятерочка Ⅻ STARBUCKS ǅemal",
+              "weekday" : 4
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000041",
+            "query" : {
+              "amount" : "891586",
+              "day" : "2026-03-28",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "Ⅻ",
+              "weekday" : 5
+            },
+            "source" : "history",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000042",
+            "query" : {
+              "amount" : "782790",
+              "day" : "2026-05-05",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "ʼn",
+              "weekday" : 1
+            },
+            "source" : "model",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000043",
+            "query" : {
+              "amount" : "1106921",
+              "day" : "2026-06-11",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : true,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000044",
+            "query" : {
+              "amount" : "690705",
+              "day" : "2026-01-19",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "１２３",
+              "weekday" : 3
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000045",
+            "query" : {
+              "amount" : "460570",
+              "day" : "2026-10-01",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "STARBUCKS 79644",
+              "weekday" : 1
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000046",
+            "query" : {
+              "amount" : "852111",
+              "day" : "2026-03-16",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "продукты ١٢٣ x²",
+              "weekday" : 6
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000047",
+            "query" : {
+              "amount" : "747793",
+              "day" : "2026-07-28",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "₽250 продукты зарплата продукты",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000048",
+            "query" : {
+              "amount" : "186338",
+              "day" : "2026-02-24",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "e-mail    13437",
+              "weekday" : 2
+            },
+            "source" : "template",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000049",
+            "query" : {
+              "amount" : "1007758",
+              "day" : "2026-01-12",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "한국어 24016",
+              "weekday" : 4
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000004A",
+            "query" : {
+              "amount" : "1069801",
+              "day" : "2026-07-04",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "ʼn такси",
+              "weekday" : 7
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000004B",
+            "query" : {
+              "amount" : "128872",
+              "day" : "2026-01-13",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "STARBUCKS 👨‍👩‍👧 مَرْحَبًا продукты 45028",
+              "weekday" : 3
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000004C",
+            "query" : {
+              "amount" : "1064783",
+              "day" : "2026-05-21",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "12/34 продукты кино x²",
+              "weekday" : 2
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000004D",
+            "query" : {
+              "amount" : "1141257",
+              "day" : "2026-09-20",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "🇷🇺 ١٢٣ 👨‍👩‍👧",
+              "weekday" : 2
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000004E",
+            "query" : {
+              "amount" : "438884",
+              "day" : "2026-06-25",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "١٢٣ перевод ёлка 17601",
+              "weekday" : 1
+            },
+            "source" : "manual",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000004F",
+            "query" : {
+              "amount" : "859442",
+              "day" : "2026-06-22",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "x²",
+              "weekday" : 4
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000050",
+            "query" : {
+              "amount" : "503102",
+              "day" : "2026-01-16",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "аренда 5742",
+              "weekday" : 2
+            },
+            "source" : "system",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000051",
+            "query" : {
+              "amount" : "228170",
+              "day" : "2026-02-25",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "ПЯТЁРОЧКА аптека İstanbul İstanbul 61953",
+              "weekday" : 5
+            },
+            "source" : "model",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000052",
+            "query" : {
+              "amount" : "1189805",
+              "day" : "2026-06-14",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "   кофе",
+              "weekday" : 4
+            },
+            "source" : "import",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000053",
+            "query" : {
+              "amount" : "889492",
+              "day" : "2026-02-26",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "ΟΔΟΣ пятерочка 각",
+              "weekday" : 6
+            },
+            "source" : "history",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000054",
+            "query" : {
+              "amount" : "171463",
+              "day" : "2026-06-26",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "tab\there １２３",
+              "weekday" : 5
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000055",
+            "query" : {
+              "amount" : "410519",
+              "day" : "2025-12-28",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "á́b 2908",
+              "weekday" : 4
+            },
+            "source" : "history",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000056",
+            "query" : {
+              "amount" : "525939",
+              "day" : "2026-06-25",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ा test 81879",
+              "weekday" : 6
+            },
+            "source" : "history",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000057",
+            "query" : {
+              "amount" : "760550",
+              "day" : "2026-03-06",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "кофе",
+              "weekday" : 1
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000058",
+            "query" : {
+              "amount" : "1136954",
+              "day" : "2026-01-15",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "12/34 книга ʼn",
+              "weekday" : 7
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000059",
+            "query" : {
+              "amount" : "884767",
+              "day" : "2026-06-05",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "snake_case ёлка зарплата",
+              "weekday" : 4
+            },
+            "source" : "model",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000005A",
+            "query" : {
+              "amount" : "371941",
+              "day" : "2025-12-31",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "नमस्ते tab\there ΟΔΟΣ line\r\nbreak",
+              "weekday" : 6
+            },
+            "source" : "model",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000005B",
+            "query" : {
+              "amount" : "443910",
+              "day" : "2026-03-16",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "x²",
+              "weekday" : 1
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000005C",
+            "query" : {
+              "amount" : "1159449",
+              "day" : "2026-06-02",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ΟΔΟΣ",
+              "weekday" : 7
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000005D",
+            "query" : {
+              "amount" : "226780",
+              "day" : "2026-04-10",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "각 продукты x² 👨‍👩‍👧 33765",
+              "weekday" : 7
+            },
+            "source" : "template",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : null,
+            "deleted" : true,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000005E",
+            "query" : {
+              "amount" : "675965",
+              "day" : "2026-10-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "ʼn x² STARBUCKS 27140",
+              "weekday" : 5
+            },
+            "source" : "import",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000005F",
+            "query" : {
+              "amount" : "214691",
+              "day" : "2026-09-19",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+              "text" : "مَرْحَبًا",
+              "weekday" : 2
+            },
+            "source" : "model",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000060",
+            "query" : {
+              "amount" : "757609",
+              "day" : "2026-05-02",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "Ⓐ STARBUCKS перевод",
+              "weekday" : 6
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000061",
+            "query" : {
+              "amount" : "522878",
+              "day" : "2026-02-18",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "café",
+              "weekday" : 4
+            },
+            "source" : "template",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000062",
+            "query" : {
+              "amount" : "103711",
+              "day" : "2026-07-02",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "   １２３ 🇷🇺",
+              "weekday" : 3
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000063",
+            "query" : {
+              "amount" : "1183103",
+              "day" : "2026-03-10",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "café 13647",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : true,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000064",
+            "query" : {
+              "amount" : "103281",
+              "day" : "2026-05-23",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "tab\there spotify",
+              "weekday" : 1
+            },
+            "source" : "manual",
+            "system_role" : "surcharges"
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000065",
+            "query" : {
+              "amount" : "1112521",
+              "day" : "2026-04-16",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "١٢٣",
+              "weekday" : 7
+            },
+            "source" : "import",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000066",
+            "query" : {
+              "amount" : "301964",
+              "day" : "2026-04-29",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "e-mail    Ⓐ книга",
+              "weekday" : 4
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000067",
+            "query" : {
+              "amount" : "273580",
+              "day" : "2026-09-21",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "tab\there ПЯТЁРОЧКА 85166",
+              "weekday" : 1
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000068",
+            "query" : {
+              "amount" : "647250",
+              "day" : "2026-03-14",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "नमस्ते №7 ёлка 49645",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000069",
+            "query" : {
+              "amount" : "1085744",
+              "day" : "2026-02-14",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "مَرْحَبًا ʼn o'neil",
+              "weekday" : 4
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000006A",
+            "query" : {
+              "amount" : "514064",
+              "day" : "2026-02-27",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "á́b ₽250 49604",
+              "weekday" : 1
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : true,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000006B",
+            "query" : {
+              "amount" : "287224",
+              "day" : "2026-01-03",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "١٢٣ ёлка",
+              "weekday" : 4
+            },
+            "source" : "system",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "reconcile:3",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000006C",
+            "query" : {
+              "amount" : "172881",
+              "day" : "2026-04-07",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "x² 12/34 книга ПЯТЁРОЧКА",
+              "weekday" : 3
+            },
+            "source" : "template",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000006D",
+            "query" : {
+              "amount" : "318621",
+              "day" : "2026-01-09",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "１２３ ﬁsh 52926",
+              "weekday" : 1
+            },
+            "source" : "template",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "FFFFFFFF-0000-4000-8000-00000000006E",
+            "query" : {
+              "amount" : "625050",
+              "day" : "2026-10-19",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "зарплата метро кофе 29228",
+              "weekday" : 3
+            },
+            "source" : "import",
+            "system_role" : null
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-00000000006F",
+            "query" : {
+              "amount" : "538519",
+              "day" : "2026-07-23",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "кофе зарплата Straße",
+              "weekday" : 4
+            },
+            "source" : "model",
+            "system_role" : "loans"
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000070",
+            "query" : {
+              "amount" : "1051125",
+              "day" : "2026-03-05",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "книга 26279",
+              "weekday" : 7
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000071",
+            "query" : {
+              "amount" : "1111878",
+              "day" : "2026-09-14",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "ΟΔΟΣ नमस्ते 12/34 １２３ 71040",
+              "weekday" : 1
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000072",
+            "query" : {
+              "amount" : "299853",
+              "day" : "2026-08-29",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : " кино snake_case Ⅻ 91436",
+              "weekday" : 1
+            },
+            "source" : "history",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "deleted" : false,
+            "external_id" : "reimb:2",
+            "part" : "FFFFFFFF-0000-4000-8000-000000000073",
+            "query" : {
+              "amount" : "614870",
+              "day" : "2026-04-01",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ΟΔΟΣ café метро 10140",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000074",
+            "query" : {
+              "amount" : "940231",
+              "day" : "2026-02-07",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "한국어",
+              "weekday" : 7
+            },
+            "source" : "template",
+            "system_role" : null
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000075",
+            "query" : {
+              "amount" : "1061659",
+              "day" : "2026-02-14",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "метро नमस्ते spotify ΟΔΟΣ",
+              "weekday" : 3
+            },
+            "source" : "system",
+            "system_role" : "unknown"
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000076",
+            "query" : {
+              "amount" : "835323",
+              "day" : "2026-07-22",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "ʼn",
+              "weekday" : 6
+            },
+            "source" : "model",
+            "system_role" : "goals"
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "FFFFFFFF-0000-4000-8000-000000000077",
+            "query" : {
+              "amount" : "1017434",
+              "day" : "2026-09-06",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "Ⅻ Ⓐ สวัสดี 64851",
+              "weekday" : 2
+            },
+            "source" : "manual",
+            "system_role" : null
+          }
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "fingerprint" : "0:1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "input" : {
+        "examples" : [
+
+        ],
+        "kind" : "fingerprint"
+      }
+    },
+    {
+      "expected" : {
+        "fingerprint" : "1:1:4fda8a134eba14d92b117f2f53a2f6032b404d7ccbaa90f46b7a6077d0610317"
+      },
+      "input" : {
+        "examples" : [
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "691247",
+              "day" : "2026-07-28",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "ΟΔΟΣ",
+              "weekday" : 4
+            }
+          }
+        ],
+        "kind" : "fingerprint"
+      }
+    },
+    {
+      "expected" : {
+        "fingerprint" : "40:1:0145cfddcd485009df459d7a30d238f4b3480bc9b2a5cfddd880c0246dc70c9a"
+      },
+      "input" : {
+        "examples" : [
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "670839",
+              "day" : "2026-09-19",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "STARBUCKS ा test",
+              "weekday" : 7
+            }
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "616709",
+              "day" : "2026-08-12",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "partner",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "₽250 spotify Ⅻ метро",
+              "weekday" : 1
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000003",
+            "query" : {
+              "amount" : "-335",
+              "day" : "2026-07-29",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "аптека книга ёлка ʼn",
+              "weekday" : 2
+            }
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000004",
+            "query" : {
+              "amount" : "174283",
+              "day" : "2026-07-18",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "STARBUCKS 49960",
+              "weekday" : 1
+            }
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000005",
+            "query" : {
+              "amount" : "119259",
+              "day" : "2026-07-30",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+              "text" : "₽250 á́b ǅemal İstanbul",
+              "weekday" : 1
+            }
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000006",
+            "query" : {
+              "amount" : "1008897",
+              "day" : "2026-09-27",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "á́b नमस्ते 👨‍👩‍👧 İstanbul",
+              "weekday" : 4
+            }
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000007",
+            "query" : {
+              "amount" : "296951",
+              "day" : "2026-08-09",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "１２３ ёлка spotify café 70073",
+              "weekday" : 3
+            }
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000008",
+            "query" : {
+              "amount" : "478312",
+              "day" : "2026-08-11",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "такси İstanbul spotify 18518",
+              "weekday" : 2
+            }
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000009",
+            "query" : {
+              "amount" : "987665",
+              "day" : "2026-09-17",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : null,
+              "text" : "한국어 83724",
+              "weekday" : 7
+            }
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000000A",
+            "query" : {
+              "amount" : "337342",
+              "day" : "2026-09-22",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "такси 57322",
+              "weekday" : 6
+            }
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000000B",
+            "query" : {
+              "amount" : "173727",
+              "day" : "2026-07-26",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "🇷🇺 Uber İstanbul ﬁsh 91715",
+              "weekday" : 4
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000000C",
+            "query" : {
+              "amount" : "1172177",
+              "day" : "2026-06-22",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "한국어",
+              "weekday" : 4
+            }
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000000D",
+            "query" : {
+              "amount" : "696848",
+              "day" : "2026-08-21",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "e-mail кофе 99893",
+              "weekday" : 7
+            }
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000000E",
+            "query" : {
+              "amount" : "389247",
+              "day" : "2026-07-18",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+              "text" : "snake_case книга 🇷🇺 Uber",
+              "weekday" : 7
+            }
+          },
+          {
+            "category" : "66666666-0000-4000-8000-000000000006",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000000F",
+            "query" : {
+              "amount" : "965370",
+              "day" : "2026-09-04",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "e-mail",
+              "weekday" : 3
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000010",
+            "query" : {
+              "amount" : "437561",
+              "day" : "2026-07-16",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : " 60236",
+              "weekday" : 2
+            }
+          },
+          {
+            "category" : "77777777-0000-4000-8000-000000000007",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000011",
+            "query" : {
+              "amount" : "950303",
+              "day" : "2026-08-05",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "Ⓐ नमस्ते ₽250 café 91366",
+              "weekday" : 1
+            }
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000012",
+            "query" : {
+              "amount" : "341060",
+              "day" : "2026-09-19",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "Straße x² Ⓐ такси",
+              "weekday" : 2
+            }
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000013",
+            "query" : {
+              "amount" : "799744",
+              "day" : "2026-08-06",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "   99955",
+              "weekday" : 3
+            }
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000014",
+            "query" : {
+              "amount" : "833966",
+              "day" : "2026-09-06",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "зарплата Straße １２３ ١٢٣",
+              "weekday" : 5
+            }
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000015",
+            "query" : {
+              "amount" : "452280",
+              "day" : "2026-08-07",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "Ⅻ á́b 👨‍👩‍👧 café 3949",
+              "weekday" : 5
+            }
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000016",
+            "query" : {
+              "amount" : "1135216",
+              "day" : "2026-09-15",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "Ⅻ line\r\nbreak",
+              "weekday" : 3
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000017",
+            "query" : {
+              "amount" : "888010",
+              "day" : "2026-09-03",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : null,
+              "text" : "аптека ١٢٣ 86120",
+              "weekday" : 6
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000018",
+            "query" : {
+              "amount" : "898597",
+              "day" : "2026-08-29",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "👨‍👩‍👧 Uber İstanbul",
+              "weekday" : 7
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000019",
+            "query" : {
+              "amount" : "870007",
+              "day" : "2026-08-08",
+              "for_person" : null,
+              "for_whom" : "partner",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "x² метро 36042",
+              "weekday" : 1
+            }
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000001A",
+            "query" : {
+              "amount" : "1056314",
+              "day" : "2026-08-08",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "line\r\nbreak зарплата",
+              "weekday" : 5
+            }
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000001B",
+            "query" : {
+              "amount" : "513428",
+              "day" : "2026-09-21",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+              "text" : "café перевод STARBUCKS",
+              "weekday" : 5
+            }
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000001C",
+            "query" : {
+              "amount" : "885795",
+              "day" : "2026-09-20",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "line\r\nbreak á́b    ₽250",
+              "weekday" : 1
+            }
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000001D",
+            "query" : {
+              "amount" : "901960",
+              "day" : "2026-07-17",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "12/34 ΟΔΟΣ İstanbul",
+              "weekday" : 4
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000001E",
+            "query" : {
+              "amount" : "605921",
+              "day" : "2026-08-05",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "ﬀ สวัสดี Uber 36108",
+              "weekday" : 1
+            }
+          },
+          {
+            "category" : "44444444-0000-4000-8000-000000000004",
+            "part" : "DDDDDDDD-0000-4000-8000-00000000001F",
+            "query" : {
+              "amount" : "161459",
+              "day" : "2026-09-26",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "Straße ١٢٣ 93316",
+              "weekday" : 4
+            }
+          },
+          {
+            "category" : "55555555-0000-4000-8000-000000000005",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000020",
+            "query" : {
+              "amount" : "1081860",
+              "day" : "2026-08-25",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "income",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "метро 88498",
+              "weekday" : 3
+            }
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000021",
+            "query" : {
+              "amount" : "386527",
+              "day" : "2026-08-22",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "такси Ⓐ",
+              "weekday" : 5
+            }
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000022",
+            "query" : {
+              "amount" : "839748",
+              "day" : "2026-08-17",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+              "text" : "ёлка",
+              "weekday" : 6
+            }
+          },
+          {
+            "category" : "33333333-0000-4000-8000-000000000003",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000023",
+            "query" : {
+              "amount" : "674231",
+              "day" : "2026-09-25",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+              "text" : "книга 🇷🇺 café １２３",
+              "weekday" : 3
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000024",
+            "query" : {
+              "amount" : "92673",
+              "day" : "2026-07-27",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "аренда",
+              "weekday" : 2
+            }
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000025",
+            "query" : {
+              "amount" : "905095",
+              "day" : "2026-08-27",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "ёлка кино １２３ line\r\nbreak 77076",
+              "weekday" : 3
+            }
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000026",
+            "query" : {
+              "amount" : "988555",
+              "day" : "2026-09-10",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+              "text" : "o'neil 12/34",
+              "weekday" : 4
+            }
+          },
+          {
+            "category" : "11111111-0000-4000-8000-000000000001",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000027",
+            "query" : {
+              "amount" : "716568",
+              "day" : "2026-09-19",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+              "place" : "AAAAAAAA-0000-4000-8000-000000000004",
+              "text" : "ﬀ Ⓐ 🇷🇺 ﬀ 4978",
+              "weekday" : 2
+            }
+          },
+          {
+            "category" : "88888888-0000-4000-8000-000000000008",
+            "part" : "DDDDDDDD-0000-4000-8000-000000000028",
+            "query" : {
+              "amount" : "599870",
+              "day" : "2026-08-16",
+              "for_person" : null,
+              "for_whom" : "другой",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "ПЯТЁРОЧКА",
+              "weekday" : 2
+            }
+          }
+        ],
+        "kind" : "fingerprint"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

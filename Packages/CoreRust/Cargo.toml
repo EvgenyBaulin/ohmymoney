@@ -11,6 +11,8 @@ members = [
     "crates/core-rates",
     "crates/core-regex",
     "crates/core-csv",
+    "crates/core-archive",
+    "crates/core-model",
     "crates/core-bridge",
     "crates/uniffi-bindgen",
 ]
@@ -25,6 +27,7 @@ publish = false
 [workspace.dependencies]
 core-kit = { path = "crates/core-kit" }
 core-csv = { path = "crates/core-csv" }
+core-archive = { path = "crates/core-archive" }
 core-regex = { path = "crates/core-regex" }
 core-log = { path = "crates/core-log" }
 core-parse = { path = "crates/core-parse" }

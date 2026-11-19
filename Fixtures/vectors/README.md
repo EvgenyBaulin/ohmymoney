@@ -48,6 +48,41 @@ match, `invalid_pattern`), `statements` (the synthetic statements of
 unread lines and checks) and `migration` (other applications' exports read,
 their columns guessed and rows read; sums and dates of other applications).
 
+`CoreArchive` keys are lower-case letters and underscores; bytes travel as base64,
+maps whose keys come from the data as arrays of pairs, moments as whole seconds
+since 1970 in strings. Topics: `digests` (SHA-256, CRC-32, HMAC-SHA-256, PBKDF2
+and HKDF on synthetic messages and keys), `zip` (containers written from sets of
+files, and containers read — whole, foreign and damaged — into entries or the
+error), `manifest` (manifests written as text, and read back into fields or the
+`manifest_unreadable` field and problem: every field missing, null and of every
+wrong type, `JSONDecoder` numbers, dates, byte-order marks, nesting),
+`archives` (archives built plain and sealed — fixed salt and nonce, and drawn
+from a seeded generator — and opened: passwords composed, decomposed and wrong,
+edited, cut, newer and older formats, schema, checksums and row counts),
+`header` (the encryption header read, written, the key from a password and the
+password's bytes), `peek` (what a file says of itself without being opened, and
+CSV rows counted), `recovery` (sync keys, their words, fingerprints and derived
+keys, typed recovery codes), `backups` (thinning, freeing space, copies before
+an update, the next daily run and weeks of the year in four calendars), and
+`rules` (attachment paths and plans, storage sizes, the privacy journal's
+days). Sealed archives use the stand-in cipher of the archive tests — a SHA-256
+keystream with a truncated HMAC tag — since this package never sees CryptoKit;
+the vectors fix the format around the cipher byte for byte, and AES-256-GCM is
+checked by the Rust core against the published GCM cases and CryptoKit's output.
+
+`CoreModel` uses synthetic notes drawn by a seeded generator from a vocabulary
+that mixes scripts, combining marks, digits and emoji. Topics: `features`
+(normalized text, words, grams, exact keys, feature keys, amount buckets),
+`recency` (weights and day numbers), `model` (five trainings — standard, small
+options, too few examples, a long history, no half-life — each with fifty
+questions and their suggestions in basis points, the summary, the model file
+and the file after corrections; one file whole, the others by SHA-256),
+`file` (model files as written and edited, read back into the file's digest and
+summary or the refusal), `training` (what may be learned from and the
+fingerprint), `evaluation` (the replay's metrics, months and report text, the
+coverage curve, fractions, shares and macro-F1) and `reader` (a synthetic CSV
+export read into rows in three calendars).
+
 ## Record and verify
 
 Run from the repository root with the project's configured Swift toolchain:

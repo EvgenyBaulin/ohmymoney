@@ -1,0 +1,1790 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "text" : "{\n  \"appVersion\" : \"1.0.0\",\n  \"checksums\" : {\n    \"data/csv/transactions.csv\" : \"7cde7fb64fd82bd152710cf238e017b9ab46c0592483edc067ba4f6c75fac108\"\n  },\n  \"createdAt\" : \"2026-09-18\",\n  \"formatVersion\" : 1,\n  \"platform\" : \"macOS\",\n  \"rowCounts\" : {\n    \"transactions\" : 1\n  },\n  \"schemaVersion\" : 7\n}"
+      },
+      "input" : {
+        "kind" : "encode",
+        "metadata" : {
+          "app_version" : "1.0.0",
+          "created_at" : "2026-09-18",
+          "files" : [
+            [
+              "data/csv/transactions.csv",
+              "aWQKMQo="
+            ]
+          ],
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "transactions",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      }
+    },
+    {
+      "expected" : {
+        "text" : "{\n  \"appVersion\" : \"2.0 \\\"beta\\\" \\\\ / \\u0001\\t\",\n  \"checksums\" : {\n\n  },\n  \"createdAt\" : \"2026-09-18\",\n  \"formatVersion\" : 1,\n  \"platform\" : \"Windows\",\n  \"rowCounts\" : {\n    \"Z\" : 6,\n    \"aB\" : 3,\n    \"a_b\" : 1,\n    \"ab\" : 2,\n    \"t10\" : 5,\n    \"t9\" : 4,\n    \"é\" : 8,\n    \"ё\" : 7\n  },\n  \"schemaVersion\" : 7\n}"
+      },
+      "input" : {
+        "kind" : "encode",
+        "metadata" : {
+          "app_version" : "2.0 \"beta\" \\ / \u0001\t",
+          "created_at" : "2026-09-18",
+          "files" : [
+
+          ],
+          "platform" : "Windows",
+          "row_counts" : [
+            [
+              "a_b",
+              1
+            ],
+            [
+              "ab",
+              2
+            ],
+            [
+              "aB",
+              3
+            ],
+            [
+              "t9",
+              4
+            ],
+            [
+              "t10",
+              5
+            ],
+            [
+              "Z",
+              6
+            ],
+            [
+              "ё",
+              7
+            ],
+            [
+              "é",
+              8
+            ]
+          ],
+          "schema_version" : 7
+        }
+      }
+    },
+    {
+      "expected" : {
+        "text" : "{\n  \"appVersion\" : \"1.0.0\",\n  \"checksums\" : {\n    \"attachments/ab/cd/abababababababababababababababababababababababababababababababab\" : \"148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940\",\n    \"data/csv/account_groups.csv\" : \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"data/csv/accounts.csv\" : \"2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\"\n  },\n  \"createdAt\" : \"0099-01-01\",\n  \"formatVersion\" : 1,\n  \"platform\" : \"macOS\",\n  \"rowCounts\" : {\n\n  },\n  \"schemaVersion\" : 34\n}"
+      },
+      "input" : {
+        "kind" : "encode",
+        "metadata" : {
+          "app_version" : "1.0.0",
+          "created_at" : "0099-01-01",
+          "files" : [
+            [
+              "data/csv/account_groups.csv",
+              ""
+            ],
+            [
+              "data/csv/accounts.csv",
+              "eA=="
+            ],
+            [
+              "attachments/ab/cd/abababababababababababababababababababababababababababababababab",
+              "cA=="
+            ]
+          ],
+          "platform" : "macOS",
+          "row_counts" : [
+
+          ],
+          "schema_version" : 34
+        }
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "formatVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "formatVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjpudWxsLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "formatVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoiNyIsImFwcFZlcnNpb24iOiIxLjAuMCIsInNjaGVtYVZlcnNpb24iOjcsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 7,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjo3LCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "formatVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjp0cnVlLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "formatVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjpbXSwiYXBwVmVyc2lvbiI6IjEuMC4wIiwic2NoZW1hVmVyc2lvbiI6NywiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "formatVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjp7fSwiYXBwVmVyc2lvbiI6IjEuMC4wIiwic2NoZW1hVmVyc2lvbiI6NywiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "appVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "appVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjpudWxsLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "7",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiNyIsInNjaGVtYVZlcnNpb24iOjcsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "appVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjo3LCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "appVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjp0cnVlLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "appVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjpbXSwic2NoZW1hVmVyc2lvbiI6NywiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "appVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjp7fSwic2NoZW1hVmVyc2lvbiI6NywiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "schemaVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "schemaVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjpudWxsLCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "schemaVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoiNyIsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "schemaVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjp0cnVlLCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "schemaVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjpbXSwiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "schemaVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjp7fSwiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOm51bGwsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "malformed"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiI3IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOjcsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOnRydWUsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOltdLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOnt9LCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "platform",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4Iiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "platform",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOm51bGwsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "7",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiI3Iiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "platform",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOjcsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "platform",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOnRydWUsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "platform",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOltdLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "platform",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOnt9LCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6bnVsbCwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6IjciLCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6NywiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6dHJ1ZSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6W10sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6e30sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "checksums",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "checksums",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjpudWxsfQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "checksums",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjoiNyJ9"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "checksums",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjo3fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "checksums",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp0cnVlfQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "checksums",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjpbXX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7fX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 1
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxLjAsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxLjUsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 1
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxZTAsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 120
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxMi4wZTEsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 0
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjotMCwiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 0
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxZS00MDAsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxZTE5LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 9223372036854775807
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo5MjIzMzcyMDM2ODU0Nzc1ODA3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo5MjIzMzcyMDM2ODU0Nzc1ODA4LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : -9223372036854775808
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjotOTIyMzM3MjAzNjg1NDc3NTgwOCwiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 9007199254740993
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo5MDA3MTk5MjU0NzQwOTkzLjAsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 1
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxLjAwMDAwMDAwMDAwMDAwMDAwMDAwMSwiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxLjAwMDAwMDAwMDAwMDAwMDIsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 1
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjoxMDBlLTIsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTgiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "malformed"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIxOC4wOS4yMDI2IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "malformed"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTEzLTAxIiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-02-30",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTAyLTMwIiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-01",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTktMSIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiItMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "malformed"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4LTAxIiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIrMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "createdAt",
+          "name" : "manifest_unreadable",
+          "problem" : "malformed"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIiLCJwbGF0Zm9ybSI6Im1hY09TIiwicm93Q291bnRzIjp7InQiOjF9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoiMSJ9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "null"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjpudWxsfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxLjV9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxLCJ0IjoieCJ9LCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ],
+            [
+              "u",
+              2
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxLCJ1IjoyLH0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "rowCounts",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6WzFdLCJjaGVja3N1bXMiOnsiYSI6ImIifX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "WzEsIDJd"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "MQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "ew=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "e30geA=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "formatVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJhIjoxLH0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiYQliIn0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "appVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "wrongType"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJmb3JtYXRWZXJzaW9uIjoyLCJhcHBWZXJzaW9uIjo1fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjowMX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjorMX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjpJbmZpbml0eX0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiXHVkODAwIn0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "schemaVersion",
+          "name" : "manifest_unreadable",
+          "problem" : "missing"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoi8J+YgFwvIn0="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "IAoJDXsiZm9ybWF0VmVyc2lvbiI6MSwiYXBwVmVyc2lvbiI6IjEuMC4wIiwic2NoZW1hVmVyc2lvbiI6NywiY3JlYXRlZEF0IjoiMjAyNi0wOS0xOCIsInBsYXRmb3JtIjoibWFjT1MiLCJyb3dDb3VudHMiOnsidCI6MX0sImNoZWNrc3VtcyI6eyJhIjoiYiJ9fQog"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn0sImZ1dHVyZSI6eyJuZXN0ZWQiOlsxLDIsM119fQ=="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19IC8vIGNvbW1lbnQ="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "77u/eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiMS4wLjAiLCJzY2hlbWFWZXJzaW9uIjo3LCJjcmVhdGVkQXQiOiIyMDI2LTA5LTE4IiwicGxhdGZvcm0iOiJtYWNPUyIsInJvd0NvdW50cyI6eyJ0IjoxfSwiY2hlY2tzdW1zIjp7ImEiOiJiIn19"
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "//57ACIAZgBvAHIAbQBhAHQAVgBlAHIAcwBpAG8AbgAiADoAMQAsACIAYQBwAHAAVgBlAHIAcwBpAG8AbgAiADoAIgAxAC4AMAAuADAAIgAsACIAcwBjAGgAZQBtAGEAVgBlAHIAcwBpAG8AbgAiADoANwAsACIAYwByAGUAYQB0AGUAZABBAHQAIgA6ACIAMgAwADIANgAtADAAOQAtADEAOAAiACwAIgBwAGwAYQB0AGYAbwByAG0AIgA6ACIAbQBhAGMATwBTACIALAAiAHIAbwB3AEMAbwB1AG4AdABzACIAOgB7ACIAdAAiADoAMQB9ACwAIgBjAGgAZQBjAGsAcwB1AG0AcwAiADoAewAiAGEAIgA6ACIAYgAiAH0AfQA="
+      }
+    },
+    {
+      "expected" : {
+        "manifest" : {
+          "app_version" : "1.0.0",
+          "checksums" : [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "created_at" : "2026-09-18",
+          "format_version" : 1,
+          "platform" : "macOS",
+          "row_counts" : [
+            [
+              "t",
+              1
+            ]
+          ],
+          "schema_version" : 7
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "/v8AewAiAGYAbwByAG0AYQB0AFYAZQByAHMAaQBvAG4AIgA6ADEALAAiAGEAcABwAFYAZQByAHMAaQBvAG4AIgA6ACIAMQAuADAALgAwACIALAAiAHMAYwBoAGUAbQBhAFYAZQByAHMAaQBvAG4AIgA6ADcALAAiAGMAcgBlAGEAdABlAGQAQQB0ACIAOgAiADIAMAAyADYALQAwADkALQAxADgAIgAsACIAcABsAGEAdABmAG8AcgBtACIAOgAiAG0AYQBjAE8AUwAiACwAIgByAG8AdwBDAG8AdQBuAHQAcwAiADoAewAiAHQAIgA6ADEAfQAsACIAYwBoAGUAYwBrAHMAdQBtAHMAIgA6AHsAIgBhACIAOgAiAGIAIgB9AH0="
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJhcHBWZXJzaW9uIjoiwyJ9"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "field" : "manifest",
+          "name" : "manifest_unreadable",
+          "problem" : "notJSON"
+        }
+      },
+      "input" : {
+        "kind" : "decode",
+        "text" : "W1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW11dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV0="
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

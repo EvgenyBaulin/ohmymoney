@@ -1,0 +1,485 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "header" : {
+          "iterations" : 600000,
+          "nonce" : "AeTZh4+pIP82ZybV",
+          "salt" : "6tjVbbEBXG8SpcIRJ+eNiw==",
+          "version" : 1
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAMAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "good"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "truncated"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAMAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZyY=",
+        "kind" : "decode",
+        "name" : "cut"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "truncated"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzE=",
+        "kind" : "decode",
+        "name" : "magic_only"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "notAZipContainer"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUE=",
+        "kind" : "decode",
+        "name" : "short"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "notAZipContainer"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzIBAAEAAQAAAMAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "foreign_magic"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzECAAEAAQAAAMAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "version"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAkAAQAAAMAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "derivation"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEACQAAAMAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "cipher"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAcAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "reserved"
+      }
+    },
+    {
+      "expected" : {
+        "header" : {
+          "iterations" : 599808,
+          "nonce" : "AeTZh4+pIP82ZybV",
+          "salt" : "6tjVbbEBXG8SpcIRJ+eNiw==",
+          "version" : 1
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAAAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "iterations_zero"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAP/////q2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "iterations_max"
+      }
+    },
+    {
+      "expected" : {
+        "header" : {
+          "iterations" : 50000000,
+          "nonce" : "AeTZh4+pIP82ZybV",
+          "salt" : "6tjVbbEBXG8SpcIRJ+eNiw==",
+          "version" : 1
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAIDw+gLq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "iterations_bound"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAIHw+gLq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "iterations_past_bound"
+      }
+    },
+    {
+      "expected" : {
+        "header" : {
+          "iterations" : 600000,
+          "nonce" : "AeTZh4+pIP82ZybV",
+          "salt" : "6tjVbbEBXG8SpcIRJ+eNiw==",
+          "version" : 1
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAMAnCQDq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybVAQID",
+        "kind" : "decode",
+        "name" : "with_tail"
+      }
+    },
+    {
+      "expected" : {
+        "encoded" : "T0hNWUFSQzEBAAEAAQAAAAEAAACoAuGX+ViXdcR4uDy9z/1NDYHp31wV826kBrY7"
+      },
+      "input" : {
+        "iterations" : 1,
+        "kind" : "encode",
+        "nonce_count" : 12,
+        "salt_count" : 16
+      }
+    },
+    {
+      "expected" : {
+        "encoded" : "T0hNWUFSQzEBAAEAAQAAAIDw+gKoAuGX+ViXdcR4uDy9z/1NDYHp31wV826kBrY7"
+      },
+      "input" : {
+        "iterations" : 50000000,
+        "kind" : "encode",
+        "nonce_count" : 12,
+        "salt_count" : 16
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "iterations" : 0,
+        "kind" : "encode",
+        "nonce_count" : 12,
+        "salt_count" : 16
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "iterations" : 50000001,
+        "kind" : "encode",
+        "nonce_count" : 12,
+        "salt_count" : 16
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "iterations" : 600000,
+        "kind" : "encode",
+        "nonce_count" : 12,
+        "salt_count" : 15
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "iterations" : 600000,
+        "kind" : "encode",
+        "nonce_count" : 13,
+        "salt_count" : 16
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "",
+        "key" : "33a356e864ffeefbe8242cc3055d9d9755cb442c50f1096a2c2e7c62ca857bae"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "cGFzc3dvcmQ=",
+        "key" : "8ee878b4c3bb1d242acaeced253dd9c16e7efbcfc59e166ffc175bc8a2dc3653"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "password",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "0L/QsNGA0L7Qu9GM",
+        "key" : "96d5500f9718797b490bebd60c7d3769dd00057e73cd074ae5c90a16f4157f6c"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "пароль",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "0L/QsNGA0L7Qu9GMINC5",
+        "key" : "60b0ba697b0e8314adebde8c411ff92318b6a4fba8812c65afdd44e93c74536b"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "пароль й",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "yKnMgQ==",
+        "key" : "87e304b80e15e07ac353a39f6b422f6fd98e5f00c15f9e46577a720908ab7877"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "ȩ́",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "w4U=",
+        "key" : "b8a70cf31ba1415c77e7223232edfbeb08af5897dad12e26e8e30675cdff900a"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "Å",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "4bqbzKM=",
+        "key" : "5d92d81f334b03fa024182d98ed85ee66b0cc8d412e3181eee678b18ad84be2d"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "ẛ̣",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "7ZWc6rWt7Ja0",
+        "key" : "5f2666a31c40684d14ebb3877a96746ad3bffb5bd0836ca1e9128e5c784b85ab"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "한국어",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "6rCB",
+        "key" : "8b5d6ec9a380bc03187f0ec7d20b09f02f525c68d8d8be1f7721d4d5a5933bb6"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "각",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "8J+Zgu+4jw==",
+        "key" : "bcafeb765369ef4a2c4d436b92c984e8eb67bd544b7045b5434e5e60eef8fbaf"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "🙂️",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "0L/QsADRgNC+0LvRjA==",
+        "key" : "a9a18bc478767711e247f1f1d7387217325e700ddf3cc460dff9263c03c6a27c"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "па\u0000роль",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "76yB",
+        "key" : "ebd951621c568a6964fb325170f05a290690b57fb82dbf9b68ade6159b454b77"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "ﬁ",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "4KSV4KS8",
+        "key" : "dc1a00c4b4a758382d1b6c5d14ec0ae9dc3d547ff5edad204ea95f8d4339db71"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "क़",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "bytes" : "w4XMig==",
+        "key" : "ab4ad6a5f5c947d774c7778bcc21bc447b46f6a404048ba8911b91e5717179b7"
+      },
+      "input" : {
+        "iterations" : 3,
+        "kind" : "password",
+        "nonce" : "AeTZh4+pIP82ZybV",
+        "password" : "Å̊",
+        "salt" : "6tjVbbEBXG8SpcIRJ+eNiw=="
+      }
+    },
+    {
+      "expected" : {
+        "nonce" : "T0UJgBhdxAbsgUxy",
+        "salt" : "r80dezmoIOL0Zbmhap54bg=="
+      },
+      "input" : {
+        "kind" : "random",
+        "seed" : "0"
+      }
+    },
+    {
+      "expected" : {
+        "nonce" : "XlUy++6ik/gLyULu",
+        "salt" : "wVwCiewtCpFn7I5loY3rvg=="
+      },
+      "input" : {
+        "kind" : "random",
+        "seed" : "1"
+      }
+    },
+    {
+      "expected" : {
+        "nonce" : "KjmOwO0sK/CICg0B",
+        "salt" : "ECJgy82hdDGaCVckS6xPOQ=="
+      },
+      "input" : {
+        "kind" : "random",
+        "seed" : "20260918"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

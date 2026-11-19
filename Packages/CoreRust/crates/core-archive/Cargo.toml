@@ -1,0 +1,30 @@
+[package]
+name = "core-archive"
+description = "The transfer archive of the OhMyMoney core: zip, manifest, encryption, sync keys, attachments, backups and privacy rules."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+unicode-normalization.workspace = true
+# RustCrypto, pinned exactly: one digest family (0.10) for SHA-256, HMAC and PBKDF2, and AES-GCM
+# without its random-number feature — the salt and the nonce come from the caller's source.
+sha2 = { version = "=0.10.9", default-features = false }
+hmac = { version = "=0.12.1", default-features = false }
+pbkdf2 = { version = "=0.12.2", default-features = false, features = ["hmac"] }
+# The generator of the system, for a new sync key: the version uuid already uses.
+getrandom = { version = "=0.4.3" }
+aes-gcm = { version = "=0.10.3", default-features = false, features = ["aes", "alloc"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
