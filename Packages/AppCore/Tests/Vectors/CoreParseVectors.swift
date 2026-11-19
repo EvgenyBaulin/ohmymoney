@@ -1,3 +1,7 @@
+// The vectors are recorded on macOS, and the bytes are checked against the Foundation and ICU
+// of macOS; on Linux the Rust core checks the same files (core-rust-linux.yml).
+#if canImport(Darwin)
+
 import CoreKit
 import CoreParse
 import Foundation
@@ -90,3 +94,5 @@ struct CoreParseVectors {
     try VectorFile.check("CoreParse/categories", cases: cases)
   }
 }
+
+#endif

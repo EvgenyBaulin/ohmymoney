@@ -1,3 +1,7 @@
+// The vectors are recorded on macOS, and the bytes are checked against the Foundation and ICU
+// of macOS; on Linux the Rust core checks the same files (core-rust-linux.yml).
+#if canImport(Darwin)
+
 import CoreAccounting
 import CoreAnalytics
 import CoreKit
@@ -120,3 +124,5 @@ struct CoreAccountingVectors {
     #expect((try encoded(AmountE4(raw: -1)) as? NSNumber)?.int64Value == -1)
   }
 }
+
+#endif
