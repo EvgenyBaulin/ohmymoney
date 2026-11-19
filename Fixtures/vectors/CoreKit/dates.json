@@ -1,0 +1,125 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "date" : "1970-01-01",
+        "daysInMonth" : 31,
+        "monthStart" : "1970-01-01",
+        "nextDay" : "1970-01-02",
+        "nextMonthStart" : "1970-02-01",
+        "previousDay" : "1969-12-31",
+        "previousMonthStart" : "1969-12-01"
+      },
+      "input" : {
+        "date" : "1970-01-01",
+        "timeZone" : "UTC"
+      }
+    },
+    {
+      "expected" : {
+        "date" : "2000-02-28",
+        "daysInMonth" : 29,
+        "monthStart" : "2000-02-01",
+        "nextDay" : "2000-02-29",
+        "nextMonthStart" : "2000-03-01",
+        "previousDay" : "2000-02-27",
+        "previousMonthStart" : "2000-01-01"
+      },
+      "input" : {
+        "date" : "2000-02-28",
+        "timeZone" : "UTC"
+      }
+    },
+    {
+      "expected" : {
+        "date" : "2000-02-29",
+        "daysInMonth" : 29,
+        "monthStart" : "2000-02-01",
+        "nextDay" : "2000-03-01",
+        "nextMonthStart" : "2000-03-01",
+        "previousDay" : "2000-02-28",
+        "previousMonthStart" : "2000-01-01"
+      },
+      "input" : {
+        "date" : "2000-02-29",
+        "timeZone" : "UTC"
+      }
+    },
+    {
+      "expected" : {
+        "date" : "2024-02-29",
+        "daysInMonth" : 29,
+        "monthStart" : "2024-02-01",
+        "nextDay" : "2024-03-01",
+        "nextMonthStart" : "2024-03-01",
+        "previousDay" : "2024-02-28",
+        "previousMonthStart" : "2024-01-01"
+      },
+      "input" : {
+        "date" : "2024-02-29",
+        "timeZone" : "UTC"
+      }
+    },
+    {
+      "expected" : {
+        "date" : "2026-02-28",
+        "daysInMonth" : 28,
+        "monthStart" : "2026-02-01",
+        "nextDay" : "2026-03-01",
+        "nextMonthStart" : "2026-03-01",
+        "previousDay" : "2026-02-27",
+        "previousMonthStart" : "2026-01-01"
+      },
+      "input" : {
+        "date" : "2026-02-28",
+        "timeZone" : "UTC"
+      }
+    },
+    {
+      "expected" : {
+        "date" : "2026-12-31",
+        "daysInMonth" : 31,
+        "monthStart" : "2026-12-01",
+        "nextDay" : "2027-01-01",
+        "nextMonthStart" : "2027-01-01",
+        "previousDay" : "2026-12-30",
+        "previousMonthStart" : "2026-11-01"
+      },
+      "input" : {
+        "date" : "2026-12-31",
+        "timeZone" : "UTC"
+      }
+    },
+    {
+      "expected" : {
+        "date" : "2100-02-28",
+        "daysInMonth" : 28,
+        "monthStart" : "2100-02-01",
+        "nextDay" : "2100-03-01",
+        "nextMonthStart" : "2100-03-01",
+        "previousDay" : "2100-02-27",
+        "previousMonthStart" : "2100-01-01"
+      },
+      "input" : {
+        "date" : "2100-02-28",
+        "timeZone" : "UTC"
+      }
+    },
+    {
+      "expected" : {
+        "date" : "2026-04-30",
+        "daysInMonth" : 30,
+        "monthStart" : "2026-04-01",
+        "nextDay" : "2026-05-01",
+        "nextMonthStart" : "2026-05-01",
+        "previousDay" : "2026-04-29",
+        "previousMonthStart" : "2026-03-01"
+      },
+      "input" : {
+        "date" : "2026-04-30",
+        "timeZone" : "UTC"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

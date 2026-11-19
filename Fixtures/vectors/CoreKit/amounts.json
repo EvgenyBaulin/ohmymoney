@@ -1,0 +1,127 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "amount" : "0",
+        "printed" : "0",
+        "rawE4" : "0"
+      },
+      "input" : {
+        "text" : "0"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1250.5",
+        "printed" : "1250.50",
+        "rawE4" : "12505000"
+      },
+      "input" : {
+        "text" : "1 250,50"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1250.5",
+        "printed" : "1250.50",
+        "rawE4" : "12505000"
+      },
+      "input" : {
+        "text" : "1,250.50"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "-0.0001",
+        "printed" : "-0.0001",
+        "rawE4" : "-1"
+      },
+      "input" : {
+        "text" : "-0.00005"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "0.0001",
+        "printed" : "0.0001",
+        "rawE4" : "1"
+      },
+      "input" : {
+        "text" : "0.00005"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "-42",
+        "printed" : "-42",
+        "rawE4" : "-420000"
+      },
+      "input" : {
+        "text" : "-42"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1250.5",
+        "printed" : "1250.50",
+        "rawE4" : "12505000"
+      },
+      "input" : {
+        "text" : "1 250,50"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "invalidDecimal"
+      },
+      "input" : {
+        "text" : "1 5"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "invalidDecimal"
+      },
+      "input" : {
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "error" : "invalidDecimal"
+      },
+      "input" : {
+        "text" : "abc"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "invalidDecimal"
+      },
+      "input" : {
+        "text" : "1..2"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "922337203685477.5807",
+        "printed" : "922337203685477.5807",
+        "rawE4" : "9223372036854775807"
+      },
+      "input" : {
+        "text" : "922337203685477.5807"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "-922337203685477.5808",
+        "printed" : "-922337203685477.5808",
+        "rawE4" : "-9223372036854775808"
+      },
+      "input" : {
+        "text" : "-922337203685477.5808"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

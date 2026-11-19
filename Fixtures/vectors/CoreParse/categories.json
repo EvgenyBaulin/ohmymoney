@@ -1,0 +1,43 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "id" : "00000000-0000-0000-0000-000000000001",
+        "kind" : "category",
+        "name" : "Кафе"
+      },
+      "input" : {
+        "categories" : [
+          {
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "kind" : "expense",
+            "name" : "Кафе"
+          }
+        ],
+        "language" : "ru",
+        "measure" : "spending",
+        "text" : "кафе"
+      }
+    },
+    {
+      "expected" : {
+        "id" : "00000000-0000-0000-0000-000000000001",
+        "kind" : "category",
+        "name" : "Coffee"
+      },
+      "input" : {
+        "categories" : [
+          {
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "kind" : "expense",
+            "name" : "Coffee"
+          }
+        ],
+        "language" : "en",
+        "measure" : "spending",
+        "text" : "coffee"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

@@ -1,0 +1,148 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "0"
+        },
+        "scale4" : "0"
+      },
+      "input" : {
+        "decimal" : "0"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "0"
+        },
+        "scale4" : "0.4999"
+      },
+      "input" : {
+        "decimal" : "0.4999"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "1"
+        },
+        "scale4" : "0.5"
+      },
+      "input" : {
+        "decimal" : "0.5"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "2"
+        },
+        "scale4" : "1.5"
+      },
+      "input" : {
+        "decimal" : "1.5"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "3"
+        },
+        "scale4" : "2.5"
+      },
+      "input" : {
+        "decimal" : "2.5"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "0"
+        },
+        "scale4" : "-0.4999"
+      },
+      "input" : {
+        "decimal" : "-0.4999"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "-1"
+        },
+        "scale4" : "-0.5"
+      },
+      "input" : {
+        "decimal" : "-0.5"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "-2"
+        },
+        "scale4" : "-1.5"
+      },
+      "input" : {
+        "decimal" : "-1.5"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "-3"
+        },
+        "scale4" : "-2.5"
+      },
+      "input" : {
+        "decimal" : "-2.5"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "1"
+        },
+        "scale4" : "1.2345"
+      },
+      "input" : {
+        "decimal" : "1.23445"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "value" : "-1"
+        },
+        "scale4" : "-1.2345"
+      },
+      "input" : {
+        "decimal" : "-1.23445"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "error" : "amountOutOfRange"
+        },
+        "scale4" : "9223372036854775808"
+      },
+      "input" : {
+        "decimal" : "9223372036854775808"
+      }
+    },
+    {
+      "expected" : {
+        "integer" : {
+          "error" : "amountOutOfRange"
+        },
+        "scale4" : "-9223372036854775809"
+      },
+      "input" : {
+        "decimal" : "-9223372036854775809"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

@@ -90,7 +90,8 @@ struct CoreAccountingVectors {
       var container = encoder.singleValueContainer()
       try container.encode(VectorFile.instant(date))
     }
-    return normalize(try JSONSerialization.jsonObject(with: encoder.encode(value)))
+    return normalize(
+      try JSONSerialization.jsonObject(with: encoder.encode(value), options: .fragmentsAllowed))
   }
 
   private func normalize(_ value: Any) -> Any {
@@ -111,9 +112,11 @@ struct CoreAccountingVectors {
     return value
   }
 
+  /// An input amount keeps its stored form, the integer count of 1/10000 under a name ending in
+  /// `E4`: no unit is lost at either end of `Int64`, and nothing is rounded on the way.
   @Test func encodedMoneyKeepsEveryStoredUnit() throws {
-    #expect(try encoded(AmountE4(raw: .max)) as? String == "922337203685477.5807")
-    #expect(try encoded(AmountE4(raw: .min)) as? String == "-922337203685477.5808")
-    #expect(try encoded(AmountE4(raw: -1)) as? String == "-0.0001")
+    #expect((try encoded(AmountE4(raw: .max)) as? NSNumber)?.int64Value == .max)
+    #expect((try encoded(AmountE4(raw: .min)) as? NSNumber)?.int64Value == .min)
+    #expect((try encoded(AmountE4(raw: -1)) as? NSNumber)?.int64Value == -1)
   }
 }

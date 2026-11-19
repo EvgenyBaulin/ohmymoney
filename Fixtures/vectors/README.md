@@ -23,8 +23,9 @@ assign categories. Tokens retain parser order.
 `CoreAccounting` contains six histories: seeds 7, 42, 20260918 and lengths 6 and
 24 months, density 1, English, ending 2026-09-18 in UTC. The accounts layer is
 included. Inputs contain the generated operations, categories, links, debts,
-accounts, transfers, debt journals and reconciliation anchors. Nested amounts
-are decimal strings rather than the stored `{ "raw": integer }` representation.
+accounts, transfers, debt journals and reconciliation anchors. Input amounts
+keep their stored form: the integer count of 1/10000 under a name ending in `E4`
+(`amountE4`), as the app's own Codable writes it.
 Expected results contain each Ledger row's monetary contributions, monthly
 income and my expenses, and account/currency balances. Rows follow Ledger
 order; months ascend; balances sort by account UUID then currency. Ledger

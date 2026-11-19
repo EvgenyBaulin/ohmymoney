@@ -1,0 +1,1552 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "вчора"
+          },
+          {
+            "role" : "kind",
+            "text" : "дохід"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "uk",
+        "text" : "вчора дохід 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "учора"
+          },
+          {
+            "role" : "kind",
+            "text" : "даход"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "be",
+        "text" : "учора даход 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "кеше"
+          },
+          {
+            "role" : "kind",
+            "text" : "кіріс"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "kk",
+        "text" : "кеше кіріс 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "kecha"
+          },
+          {
+            "role" : "kind",
+            "text" : "daromad"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "uz",
+        "text" : "kecha daromad 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "кечээ"
+          },
+          {
+            "role" : "kind",
+            "text" : "киреше"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ky",
+        "text" : "кечээ киреше 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "дирӯз"
+          },
+          {
+            "role" : "kind",
+            "text" : "даромад"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "tg",
+        "text" : "дирӯз даромад 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "երեկ"
+          },
+          {
+            "role" : "kind",
+            "text" : "եկամուտ"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "hy",
+        "text" : "երեկ եկամուտ 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "გუშინ"
+          },
+          {
+            "role" : "kind",
+            "text" : "შემოსავალი"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ka",
+        "text" : "გუშინ შემოსავალი 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "dünən"
+          },
+          {
+            "role" : "kind",
+            "text" : "gəlir"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "az",
+        "text" : "dünən gəlir 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "gestern"
+          },
+          {
+            "role" : "kind",
+            "text" : "einkommen"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "de",
+        "text" : "gestern einkommen 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "hier"
+          },
+          {
+            "role" : "kind",
+            "text" : "revenu"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "fr",
+        "text" : "hier revenu 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "ayer"
+          },
+          {
+            "role" : "kind",
+            "text" : "ingreso"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "es",
+        "text" : "ayer ingreso 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "ieri"
+          },
+          {
+            "role" : "kind",
+            "text" : "entrata"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "it",
+        "text" : "ieri entrata 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "ontem"
+          },
+          {
+            "role" : "kind",
+            "text" : "rendimento"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "pt-PT",
+        "text" : "ontem rendimento 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "wczoraj"
+          },
+          {
+            "role" : "kind",
+            "text" : "dochód"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "pl",
+        "text" : "wczoraj dochód 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "včera"
+          },
+          {
+            "role" : "kind",
+            "text" : "příjem"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "cs",
+        "text" : "včera příjem 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "gisteren"
+          },
+          {
+            "role" : "kind",
+            "text" : "inkomen"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "nl",
+        "text" : "gisteren inkomen 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "dün"
+          },
+          {
+            "role" : "kind",
+            "text" : "gelir"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "tr",
+        "text" : "dün gelir 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "昨天"
+          },
+          {
+            "role" : "kind",
+            "text" : "收入"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "zh-Hans",
+        "text" : "昨天收入250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "昨天"
+          },
+          {
+            "role" : "kind",
+            "text" : "收入"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "zh-Hant",
+        "text" : "昨天收入250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "昨日"
+          },
+          {
+            "role" : "kind",
+            "text" : "収入"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ja",
+        "text" : "昨日収入250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "어제"
+          },
+          {
+            "role" : "kind",
+            "text" : "수입"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ko",
+        "text" : "어제수입250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "hôm qua"
+          },
+          {
+            "role" : "kind",
+            "text" : "thu nhập"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "vi",
+        "text" : "hôm qua thu nhập 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "kemarin"
+          },
+          {
+            "role" : "kind",
+            "text" : "pendapatan"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "id",
+        "text" : "kemarin pendapatan 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "เมื่อวาน"
+          },
+          {
+            "role" : "kind",
+            "text" : "รายได้"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "th",
+        "text" : "เมื่อวานรายได้250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "कल"
+          },
+          {
+            "role" : "kind",
+            "text" : "आय"
+          },
+          {
+            "role" : "amount",
+            "text" : "२५०"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "hi",
+        "text" : "कल आय २५०",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "ontem"
+          },
+          {
+            "role" : "kind",
+            "text" : "renda"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "pt-BR",
+        "text" : "ontem renda 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "أمس"
+          },
+          {
+            "role" : "kind",
+            "text" : "دخل"
+          },
+          {
+            "role" : "amount",
+            "text" : "٢٥٠"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ar",
+        "text" : "أمس دخل ٢٥٠",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "אתמול"
+          },
+          {
+            "role" : "kind",
+            "text" : "הכנסה"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "he",
+        "text" : "אתמול הכנסה 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "вчера"
+          },
+          {
+            "role" : "kind",
+            "text" : "доход"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "вчера доход 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "income",
+        "note" : "",
+        "tokens" : [
+          {
+            "role" : "date",
+            "text" : "yesterday"
+          },
+          {
+            "role" : "kind",
+            "text" : "income"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "yesterday income 250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1250.5",
+        "amountCanonicalText" : "1,250.50",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "1 250,50"
+          },
+          {
+            "role" : "date",
+            "text" : "вчера"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе 1 250,50 вчера",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1250.5",
+        "amountCanonicalText" : "1,250.50",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-18",
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "1,250.50"
+          },
+          {
+            "role" : "date",
+            "text" : "yesterday"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 1,250.50 yesterday",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "50",
+        "amountCanonicalText" : "(100+50)/3",
+        "amountExpression" : "(100+50)/3",
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "продукты",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "продукты"
+          },
+          {
+            "role" : "amount",
+            "text" : "(100+50)/3"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "продукты (100+50)/3",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "50",
+        "amountCanonicalText" : "(100+50)/3",
+        "amountExpression" : "(100+50)/3",
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "groceries",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "groceries"
+          },
+          {
+            "role" : "amount",
+            "text" : "(100+50)/3"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "groceries (100+50)/3",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "amountCanonicalText" : null,
+        "amountExpression" : null,
+        "amountProblem" : "divisionByZero",
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "такси 10/0",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "такси 10/0"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "такси 10/0",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "amountCanonicalText" : null,
+        "amountExpression" : null,
+        "amountProblem" : "divisionByZero",
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "taxi 10/0",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "taxi 10/0"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "taxi 10/0",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2024-02-29",
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          },
+          {
+            "role" : "date",
+            "text" : "29.02.2024"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе 250 29.02.2024",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2024-02-29",
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          },
+          {
+            "role" : "date",
+            "text" : "2024-02-29"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 250 2024-02-29",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : {
+          "day" : 29,
+          "kind" : "notInYear",
+          "month" : 2,
+          "year" : 2026
+        },
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          },
+          {
+            "role" : "date",
+            "text" : "29.02.2026"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе 250 29.02.2026",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "250",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : {
+          "day" : 29,
+          "kind" : "notInYear",
+          "month" : 2,
+          "year" : 2026
+        },
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "250"
+          },
+          {
+            "role" : "date",
+            "text" : "2026-02-29"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 250 2026-02-29",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "amountCanonicalText" : null,
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "",
+        "tokens" : [
+
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "amountCanonicalText" : null,
+        "amountExpression" : null,
+        "amountProblem" : "negative",
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "−250",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "−250"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "−250",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "250",
+        "amountCanonicalText" : "2*125",
+        "amountExpression" : "2*125",
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee ☕",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee ☕"
+          },
+          {
+            "role" : "amount",
+            "text" : "2*125"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee ☕ 2*125",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}
