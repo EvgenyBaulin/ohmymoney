@@ -260,7 +260,10 @@ pub fn purchase_debt(debt_id: Uuid) -> Debt {
         ..Default::default()
     }
 }
+pub mod card_fixture;
 pub mod cashback;
 pub mod count_book;
 pub mod dice;
+pub mod entry_fixture;
 pub mod money_back_model;
+pub mod rule_book;

@@ -5,6 +5,7 @@
 use core_kit::AmountE4;
 use core_kit::Decimal;
 
+#[derive(Clone)]
 pub struct MoneyDice {
     state: u64,
 }
