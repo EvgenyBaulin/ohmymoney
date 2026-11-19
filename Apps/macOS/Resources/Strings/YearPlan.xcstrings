@@ -15636,6 +15636,40 @@
         }
       }
     },
+    "year.oneOff.mark": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as one-off"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отметить разовой"
+          }
+        }
+      }
+    },
+    "year.oneOff.question": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks one-off: %@ in “%@” on %@ is over half of the category for the year. Leave it out of the year plan?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Похоже на разовую: %@ в «%@», %@ — больше половины категории за год. Исключить из плана года?"
+          }
+        }
+      }
+    },
     "year.plan.hint": {
       "extractionState": "manual",
       "localizations": {

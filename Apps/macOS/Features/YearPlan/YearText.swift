@@ -144,6 +144,15 @@ enum YearText {
       environment.dates.longDay(hint.due))
   }
 
+  /// «Похоже на разовую: 800 000 ₽ в «Транспорт» — больше половины за год. Исключить из плана года?»
+  static func oneOffQuestion(
+    _ hint: OneOffHint, name: String, _ environment: AppEnvironment
+  ) -> String {
+    f(
+      "year.oneOff.question", environment, environment.money.rounded(hint.amount), name,
+      environment.dates.dayAndMonth(hint.day))
+  }
+
   // MARK: Buffer and week
 
   static func bufferLine(_ state: MonthBufferState, _ environment: AppEnvironment) -> String {

@@ -110,6 +110,7 @@ struct AllocationSheetView: View {
       }
       .appFont(.callout)
     }
+    LoanVsSavingsRow()
     Form {
       if !sheet.lines.isEmpty {
         Section(AllocationText.t("allocation.write.title", environment)) {

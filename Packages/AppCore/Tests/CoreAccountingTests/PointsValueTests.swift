@@ -60,4 +60,16 @@ struct PointsValueTests {
     #expect(notices[0].daysLeft == 0 && notices[0].points == whole(80) && notices[0].rubles == nil)
     #expect(notices[1].daysLeft == 19 && notices[1].rubles == whole(150))
   }
+
+  /// Points that never burn: an account with no burning date is never announced, however many
+  /// points it holds.
+  @Test func pointsWithoutABurnDateNeverBurn() {
+    let today = DateOnly(iso: "2026-11-01")!
+    let lasting = PaymentMethod(
+      id: UUID(uuidString: "00000000-0000-0000-0000-000000000007")!, name: "Lasting")
+    #expect(
+      PointsValue.burning(
+        accounts: [lasting], today: today, balances: [lasting.id: whole(5_000)], rubPerPoint: [:])
+        .isEmpty)
+  }
 }

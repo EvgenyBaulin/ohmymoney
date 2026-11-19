@@ -146,7 +146,24 @@ struct YearAdviceCard: View {
         }
         .accessibilityElement(children: .contain)
       }
-      if page.yearly.isEmpty, page.propertyTax.isEmpty {
+      ForEach(page.oneOffHints) { hint in
+        VStack(alignment: .leading, spacing: 6) {
+          Text(verbatim: YearText.oneOffQuestion(hint, name: page.name(of: hint), environment))
+            .fixedSize(horizontal: false, vertical: true)
+          HStack(spacing: 8) {
+            Button(YearText.t("year.oneOff.mark", environment)) {
+              if let dependencies { YearActions(dependencies).markOneOff(hint) }
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("year.oneOff.mark")
+            Button(YearText.t("year.later", environment)) { dismiss(hint.id) }
+              .buttonStyle(.bordered)
+          }
+          .controlSize(.small)
+        }
+        .accessibilityElement(children: .contain)
+      }
+      if page.yearly.isEmpty, page.propertyTax.isEmpty, page.oneOffHints.isEmpty {
         Text(verbatim: YearText.t("year.advice.none", environment))
           .appFont(.callout)
           .secondaryInk()

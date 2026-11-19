@@ -270,19 +270,49 @@ struct ScheduledPartsTests {
     #expect(found.operationIds.isEmpty)
   }
 
-  /// Parts are only for a payment with a category, in its own currency.
-  @Test func noPartsWithoutACategoryOrInAnotherCurrency() {
+  /// Parts are only in the payment's own currency; a payment without a category finds them by
+  /// its name in the note, and an operation that does not say the name is no part.
+  @Test func aPaymentWithoutACategoryFindsItsPartsByName() {
     var fx = Fx()
     fx.scheduled = [
       Fx.payment(3, "Water", "900", day: 15, next: "2026-09-15", category: nil),
       Fx.payment(4, "Hosting", "100", day: 15, next: "2026-09-15", currency: .usd),
     ]
-    fx.add(.expense, "400", at: Fx.at("2026-09-15", 9), category: Fx.groceries, note: "water")
+    let named = fx.add(
+      .expense, "400", at: Fx.at("2026-09-15", 9), category: Fx.groceries, note: "Water bill")
+    fx.add(.expense, "300", at: Fx.at("2026-09-15", 9), category: Fx.groceries, note: "bread")
     fx.add(.expense, "4500", at: Fx.at("2026-09-15", 10), category: Fx.housing)
     let found = matches(fx)
-    #expect(found.partDues(of: Fx.id(3)).isEmpty)
+    #expect(found.parts(Fx.id(3), Self.due)?.operations == [named])
+    #expect(found.parts(Fx.id(3), Self.due)?.paidE4 == Fx.money("400"))
     #expect(found.partDues(of: Fx.id(4)).isEmpty)
-    #expect(found.operationIds.isEmpty)
+    #expect(found.operationIds == [named])
+  }
+
+  /// «К другому сроку»: weekly payment, a part that would pay the oldest due is sent to the
+  /// next one, and stays there however far from it the day is.
+  @Test func aPartCanBeSentToAnotherOpenDue() {
+    var fx = Fx()
+    let cleaning = ScheduledPayment(
+      id: Fx.id(5), name: "Cleaning", amountE4: Fx.money("4000"), currency: .rub,
+      categoryId: Fx.housing, freq: .weekly, day: 1, nextDate: Fx.day("2026-09-07"))
+    fx.scheduled = [cleaning]
+    let part = fx.add(.expense, "1000", at: Fx.at("2026-09-11", 9), category: Fx.housing)
+    let first = Fx.day("2026-09-07")
+    let second = Fx.day("2026-09-14")
+    #expect(matches(fx).parts(cleaning.id, first)?.operations == [part])
+    let moved: Set<String> = [
+      ScheduledMatching.partMoveKey(operation: part, payment: cleaning.id, due: second)
+    ]
+    let found = matches(fx, rejections: moved)
+    #expect(found.parts(cleaning.id, first) == nil)
+    #expect(found.parts(cleaning.id, second)?.operations == [part])
+    // A move is not a rejection, and sending it again replaces the first one.
+    #expect(!ScheduledMatching.isRejected(operation: part, payment: cleaning.id, rejections: moved))
+    let again = ScheduledMatching.partMoves(
+      adding: part, payment: cleaning.id, due: first, to: moved, today: Fx.today)
+    #expect(again.count == 1)
+    #expect(matches(fx, rejections: again).parts(cleaning.id, first)?.operations == [part])
   }
 
   /// A due date «Провести» paid is no longer offered parts.

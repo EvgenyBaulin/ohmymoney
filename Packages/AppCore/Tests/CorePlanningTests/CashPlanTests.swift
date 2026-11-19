@@ -103,7 +103,7 @@ struct CashFx {
     _ kind: TransactionKind, _ amount: String, at moment: Date,
     currency: CurrencyCode = .rub, account: UUID? = CashFx.main,
     category: UUID? = CashFx.groceries, goal: UUID? = nil, debt: UUID? = nil,
-    note: String? = nil, link: OperationLink? = nil
+    note: String? = nil, link: OperationLink? = nil, oneOff: Bool = false
   ) -> UUID {
     next += 1
     let transactionId = Self.id(next)
@@ -116,7 +116,8 @@ struct CashFx {
         transaction: Transaction(
           id: transactionId, kind: kind, occurredAt: moment, currency: currency, amountE4: value,
           amountRubE4: rubles, note: note, paymentMethodId: account, debtId: debt,
-          externalId: link?.externalId, createdAt: moment, updatedAt: moment),
+          externalId: link?.externalId, createdAt: moment, updatedAt: moment,
+          isOneOff: oneOff),
         parts: [
           TransactionPart(
             id: Self.id(next + 500_000), transactionId: transactionId, categoryId: category,

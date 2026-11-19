@@ -661,6 +661,24 @@ private struct MatchedDues: View {
       }
       .secondaryInk()
       Spacer(minLength: 6)
+      let others = status.dueDates.filter {
+        $0 != due && status.matchedDues[$0] == nil && status.partDues[$0]?.isComplete != true
+      }
+      if !others.isEmpty {
+        Menu(t("scheduled.partToAnother")) {
+          ForEach(others, id: \.self) { other in
+            Button(environment.dates.dayAndMonth(other)) {
+              if let dependencies {
+                PlanningActions(dependencies).moveToDue(operationId, for: status.payment, due: other)
+              }
+            }
+          }
+        }
+        .menuStyle(.button)
+        .buttonStyle(.link)
+        .fixedSize()
+        .accessibilityLabel(Text(verbatim: "\(t("scheduled.partToAnother")): \(context)"))
+      }
       Button(t("scheduled.notThis")) {
         if let dependencies {
           PlanningActions(dependencies).reject(operationId, for: status.payment, due: due)

@@ -243,6 +243,18 @@ struct PlanningActions {
     return apply(PlanningChange(settings: [key: kept.sorted().joined(separator: "\n")]))
   }
 
+  /// «К другому сроку»: the part `operationId` pays `due` of the payment instead of the earliest
+  /// open one. One write of the planning setting, so one step of ⌘Z.
+  @discardableResult
+  func moveToDue(_ operationId: UUID, for payment: ScheduledPayment, due: DateOnly) -> Bool {
+    let key = PlanningSettings.scheduledMatchRejectionsKey
+    let text = (try? environment.settings?.string(key)) ?? nil
+    let stored = Set((text ?? "").split(whereSeparator: \.isNewline).map(String.init))
+    let moved = ScheduledMatching.partMoves(
+      adding: operationId, payment: payment.id, due: due, to: stored, today: environment.today)
+    return apply(PlanningChange(settings: [key: moved.sorted().joined(separator: "\n")]))
+  }
+
   /// Save whether the owner chose to close or leave a due date whose parts are within 10 % of
   /// its price. It shares the existing planning setting and the same 400-day retention.
   @discardableResult
