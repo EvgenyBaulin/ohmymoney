@@ -62,8 +62,7 @@ struct PurchasesPage: Sendable {
     calendar: CalendarContext, waiting: WaitingRefunds, freeRubE4: AmountE4?
   ) -> PurchasesPage {
     // What a wish counts as already collected: the free sum now (payments due before the next
-    // income already taken off), the figure «Подождать?» compares a purchase with. Open question
-    // 88 recommends this reading and the code follows it until the owner answers (0614).
+    // income already taken off). Every wish compares its price with the same available money.
     let saved = max(.zero, freeRubE4 ?? .zero)
     func rate(_ currency: CurrencyCode) -> Decimal? {
       currency == .rub ? 1 : rubPerUnit[currency]

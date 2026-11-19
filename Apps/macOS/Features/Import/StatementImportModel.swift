@@ -609,6 +609,22 @@ final class StatementImportModel {
     return dataset()?.entries.first { $0.id == uuid }
   }
 
+  /// The bank amount that would replace a selected manual candidate, before anything is saved.
+  func amountChange(in row: StatementPreviewRow, file: LoadedFile) -> StatementAmountChange? {
+    let id: String?
+    switch row.disposition {
+    case .manualMerge(let entryID): id = entryID
+    case .manualAsk: id = file.manualPicks[row.index]
+    default: id = nil
+    }
+    guard let id, let entry = handEntry(id) else { return nil }
+    let transaction = entry.transaction
+    let manual = StatementManualEntry(
+      id: id, day: row.operation.moment.day, amount: transaction.amountE4,
+      currency: transaction.currency)
+    return StatementAmountChange(manual: manual, bank: row.operation)
+  }
+
   /// The categories an answer may file a group under: spending's or income's, never a system one.
   func categoryChoices(spending: Bool) -> [(id: UUID, title: String)] {
     guard let dataset = dataset() else { return [] }

@@ -155,10 +155,10 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     XCTAssertEqual(asked(try model(on: account, amount: 15_000, currency: .usd), money), [])
   }
 
-  func testADateAfterTodayIsTheOnlyQuestionOverACardPastItsLimit() async throws {
+  func testAFarDateIsTheOnlyQuestionOverACardPastItsLimit() async throws {
     let (account, money) = try await card(opening: 55_000, minimum: 50_000, available: 5_000)
     let ahead = try model(on: account, amount: 15_000)
-    ahead.draft.occurredAt = noon.addingTimeInterval(3 * 86_400)
+    ahead.draft.occurredAt = noon.addingTimeInterval(61 * 86_400)
     XCTAssertEqual(asked(ahead, money), [.ahead])
   }
 
@@ -167,6 +167,41 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     try spend(7_500, on: account.id, at: noon)
     let again = try model(on: account, amount: 7_500)
     XCTAssertEqual(asked(again, money), [.repeated])
+  }
+
+  func testNearbyFutureDatesDoNotInterruptSaving() throws {
+    let account = PaymentMethod(name: "Synthetic card")
+    for days in [1, 60] {
+      let draft = try model(on: account, amount: 250)
+      draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: days))
+      XCTAssertNil(EntrySaveQuestions.next(
+        for: draft, environment: environment, money: .init(), now: noon))
+    }
+  }
+
+  func testEveryKindAndAnEditedDateAskWhenFurtherThanSixtyDaysAway() throws {
+    let account = PaymentMethod(name: "Synthetic card")
+    for editing in [false, true] {
+      for kind in TransactionKind.allCases {
+        let draft = try model(on: account, amount: 250, editing: editing)
+        draft.draft.kind = kind
+        draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 61))
+        XCTAssertEqual(EntrySaveQuestions.next(
+          for: draft, environment: environment, money: .init(), now: noon)?.kind, .ahead)
+        draft.aheadAnswered = true
+        XCTAssertNil(EntrySaveQuestions.next(
+          for: draft, environment: environment, money: .init(), now: noon))
+      }
+    }
+  }
+
+  func testTodayCorrectsTheFutureDateBeforeSaving() throws {
+    let draft = try model(on: PaymentMethod(name: "Synthetic card"), amount: 250)
+    draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 365))
+    draft.useToday(now: noon, today: today)
+    XCTAssertEqual(draft.draft.occurredAt, noon)
+    XCTAssertNil(EntrySaveQuestions.next(
+      for: draft, environment: environment, money: .init(), now: noon))
   }
 
   // MARK: The line and the form, in windows

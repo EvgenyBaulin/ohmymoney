@@ -193,7 +193,10 @@ enum EntrySaveQuestions {
   static func next(
     for model: EntryDraftModel, environment: AppEnvironment, money: Money, now: Date
   ) -> Question? {
-    if let plan = model.planAhead(today: environment.today) {
+    let day = environment.calendar.day(of: model.draft.occurredAt)
+    if !model.aheadAnswered,
+      OperationAhead.requiresDateConfirmation(on: day, today: environment.today) {
+      let plan: OperationAhead.Plan = model.draft.kind == .income ? .income : .payment
       return .ahead(
         AheadQuestion(plan: plan, day: environment.calendar.day(of: model.draft.occurredAt)))
     }
@@ -203,6 +206,48 @@ enum EntrySaveQuestions {
     if let pause = model.pauseQuestion(money: money) { return .pause(pause) }
     if let mileage = model.mileageQuestion(money: money) { return .mileage(mileage) }
     return nil
+  }
+}
+
+/// «Дата далеко впереди» over the editor of a saved operation (window, inspector and form
+/// alike): «Записать всё равно» calls `answered`, which saves again; «Сегодня» (where the
+/// editor offers it) moves the date to today; «Отмена» leaves the edit as typed. A limit or a
+/// minimum balance is not asked about: the edit is saved and the line says so (0685).
+private struct EditSaveQuestionDialog: ViewModifier {
+  @Dependency(\.environment) private var environment
+  @Binding var question: EntrySaveQuestions.Question?
+  let answered: () -> Void
+  let today: (() -> Void)?
+
+  private var ahead: AheadQuestion? {
+    if case .ahead(let ahead) = question { return ahead }
+    return nil
+  }
+
+  func body(content: Content) -> some View {
+    content.confirmationDialog(
+      ahead?.title(environment) ?? "",
+      isPresented: Binding(
+        get: { ahead != nil }, set: { if !$0 && ahead != nil { question = nil } }),
+      titleVisibility: .visible
+    ) {
+      Button(environment.language("entry.dateConfirm.record", table: "Entry")) { answered() }
+      if let today {
+        Button(environment.language("entry.ahead.today", table: "Entry")) { today() }
+      }
+      Button(environment.language("action.cancel"), role: .cancel) {}
+    } message: {
+      Text(verbatim: environment.language("entry.dateConfirm.message", table: "Entry"))
+    }
+  }
+}
+
+extension View {
+  func editSaveQuestions(
+    _ question: Binding<EntrySaveQuestions.Question?>, today: (() -> Void)? = nil,
+    answered: @escaping () -> Void
+  ) -> some View {
+    modifier(EditSaveQuestionDialog(question: question, answered: answered, today: today))
   }
 }
 

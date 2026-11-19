@@ -8,6 +8,42 @@ import XCTest
 /// became of the money, so a returned part no longer reads as one still waiting.
 @MainActor
 final class TransactionRowTests: XCTestCase {
+  func testTheOverviewCapitalAndDebtListNameTheirDifferentTotals() {
+    let language = AppLanguage()
+    let previous = language.choice
+    defer { language.choice = previous }
+    language.choice = .russian
+    XCTAssertEqual(language("overview.tile.owedToMe", table: "Overview"), "Ждут возврата")
+    XCTAssertEqual(language("capital.group.owedToMe", table: "Capital"), "Долги мне")
+    XCTAssertEqual(language("debts.owedToMe", table: "Debts"), "Мне должны")
+    language.choice = .english
+    let names = [
+      language("overview.tile.owedToMe", table: "Overview"),
+      language("capital.group.owedToMe", table: "Capital"),
+      language("debts.owedToMe", table: "Debts"),
+    ]
+    XCTAssertEqual(Set(names).count, 3)
+  }
+
+  func testFutureDateMarksAreLocalizedAndDisappearForTodayAndThePast() throws {
+    let language = AppLanguage()
+    let previous = language.choice
+    defer { language.choice = previous }
+    let today = DateOnly(year: 2026, month: 11, day: 19)
+    for choice in [AppLanguage.Choice.russian, .english] {
+      language.choice = choice
+      XCTAssertNil(OperationFutureText.text(on: today, today: today, language: language))
+      XCTAssertNil(OperationFutureText.text(
+        on: today.adding(days: -1), today: today, language: language))
+      for days in [1, 60, 365] {
+        let text = try XCTUnwrap(OperationFutureText.text(
+          on: today.adding(days: days), today: today, language: language))
+        XCTAssertTrue(text.contains(String(days)))
+        XCTAssertFalse(text.contains("transactions.future.days"))
+      }
+    }
+  }
+
   private func part(_ status: ReimbursementStatus?) -> TransactionPart {
     TransactionPart(
       transactionId: UUID(), amountE4: AmountE4(whole: 100), reimbursable: status != nil,

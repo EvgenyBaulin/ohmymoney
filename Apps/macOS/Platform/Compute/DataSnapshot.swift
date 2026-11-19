@@ -351,7 +351,8 @@ struct DataSnapshot: Sendable {
       dues: book.expectedDues)
     planning.monthRest = MonthRest.offer(
       today: today, free: planning.freeMoney, settings: dataset.allocationSettings,
-      cushion: planning.cushion, goals: planning.goals)
+      cushion: planning.cushion, goals: planning.goals, ledger: ledger,
+      rubPerUnit: rubPerUnit, now: planning.accounts.balances.now)
     // Of the last 30 days and not allocated in full yet: `offers` alone would hold every
     // income in «Заработок» ever written.
     planning.allocationOffers = Allocation.offered(ledger: ledger, today: today)

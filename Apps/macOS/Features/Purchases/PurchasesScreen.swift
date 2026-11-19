@@ -200,7 +200,7 @@ struct PurchasesScreen: View {
       PurchasesPage.build(
         dataset: snapshot.dataset, canSave: canSave, rubPerUnit: snapshot.context.rubPerUnit,
         today: snapshot.today, calendar: calendar, waiting: snapshot.planning.waitingRefunds,
-        freeRubE4: snapshot.planning.freeMoney.main)
+        freeRubE4: TimeToAfford.availableForPurchase(snapshot.planning.freeMoney))
     }.value
     guard !Task.isCancelled else { return }
     page = built

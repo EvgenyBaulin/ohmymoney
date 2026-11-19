@@ -60,7 +60,7 @@ struct TransactionsTable<MenuItems: View>: View {
             .accessibilityIdentifier("transactions.column.\(column.rawValue)")
         }
         .width(
-          min: CGFloat(column.minimumWidth), ideal: CGFloat(layout.width(of: column)),
+          min: CGFloat(layout.minimumWidth(of: column)), ideal: CGFloat(layout.width(of: column)),
           max: CGFloat(column.maximumWidth)
         )
         .alignment(column.isNumeric ? .trailing : .leading)
@@ -334,6 +334,15 @@ private struct DescriptionCell: View {
           .appFont(.caption)
           .secondaryInk()
         }
+      }
+      if !item.isPart,
+        let text = OperationFutureText.text(
+          on: environment.calendar.day(of: item.occurredAt), today: environment.today,
+          language: environment.language) {
+        Text(verbatim: text)
+          .appFont(.caption)
+          .secondaryInk()
+          .accessibilityIdentifier("transactions.future")
       }
       if let expression = item.expression {
         Text(verbatim: expression)

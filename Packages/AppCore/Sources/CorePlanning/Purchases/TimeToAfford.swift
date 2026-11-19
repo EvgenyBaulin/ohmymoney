@@ -42,6 +42,16 @@ public struct TimeToAfford: Hashable, Sendable {
     self.lowData = lowData
   }
 
+  /// The price is covered, but spending it would leave no free money.
+  public var usesAllFreeMoney: Bool {
+    outcome == .affordableNow && priceRubE4 == savedE4
+  }
+
+  /// The free sum available to a purchase after payments due before the next income.
+  public static func availableForPurchase(_ free: FreeMoney) -> AmountE4? {
+    free.main.map { max(.zero, $0 - free.plan.scheduled - free.plan.debts) }
+  }
+
   /// The whole months, when the outcome is `.months`.
   public var months: Int? {
     if case .months(let count) = outcome { return count }

@@ -197,6 +197,19 @@ struct StatementRowView: View {
               .appFont(.caption).foregroundStyle(.secondary)
           }
         }
+        if let change = model.amountChange(in: row, file: file) {
+          Label {
+            Text(verbatim: ImportText.format(
+              "import.row.amountChange", environment,
+              environment.money.exact(change.before, currency: operation.currency),
+              environment.money.exact(change.after, currency: operation.currency)))
+          } icon: {
+            Image(systemName: "arrow.right")
+          }
+          .appFont(.caption)
+          .foregroundStyle(.orange)
+          .accessibilityIdentifier("import.row.amountChange")
+        }
         if case .manualAsk(let candidates) = row.disposition {
           candidatePicker(candidates)
         }

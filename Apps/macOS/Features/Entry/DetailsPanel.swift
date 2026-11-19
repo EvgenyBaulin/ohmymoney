@@ -23,6 +23,9 @@ struct DetailsPanel: View {
   @Bindable var model: EntryDraftModel
   /// «Хватит ли?» of a big expense is open.
   @State private var asksAfford = false
+  @State private var additionalExpanded = false
+  @State private var asksRefundKind = false
+  @State private var asksSplit = false
   /// Return in a text field of the panel («Сохранение — Enter»). The ↓ panel
   /// of the entry line saves with it; the editor of a saved operation has «Save» of its own.
   var submit: (() -> Void)? = nil
@@ -111,6 +114,16 @@ struct DetailsPanel: View {
       Task { @MainActor in model.hasUnreadableAmount = unreadable }
     }
     .onSubmit { submit?() }
+    .sheet(isPresented: $asksSplit) {
+      EntrySplitSheet(model: model).handingOver(dependencies)
+    }
+    .confirmationDialog(
+      t("entry.refund.kind"), isPresented: $asksRefundKind, titleVisibility: .visible
+    ) {
+      Button(environment.language("kind.refund")) { chooseKind(.kind(.refund)) }
+      Button(environment.language("kind.reimbursement")) { chooseKind(.kind(.reimbursement)) }
+      Button(environment.language("action.cancel"), role: .cancel) {}
+    }
     // The quick line answers Return itself: the form's «Save» is not its default button.
     .onChange(of: focus) { _, field in focusedInside?.wrappedValue = field != nil && field != .quick
     }
@@ -161,6 +174,7 @@ struct DetailsPanel: View {
   @ViewBuilder
   private var fieldsAndActions: some View {
     mainFields
+    additionalFields
     // Tags and what the owner's rules said: for a new operation, not for one being edited.
     if !model.editsSavedOperation {
       EntryTagsRow(model: model, submit: submit)
@@ -212,6 +226,9 @@ struct DetailsPanel: View {
   /// (`EntryKindTiles`).
   @ViewBuilder
   private var typeRow: some View {
+    if model.editsSavedOperation {
+      editorKindTabs
+    } else {
     switch arrangement {
     case .wide:
       if hasRoomForSegments {
@@ -220,6 +237,28 @@ struct DetailsPanel: View {
         kindPicker.pickerStyle(.menu)
       }
     case .column: kindTrack
+    }
+    }
+  }
+
+  private var editorKindTabs: some View {
+    EntryKindTabs(
+      tiles: [.kind(.expense), .kind(.income), .kind(.refund)],
+      chosen: .kind(model.draft.kind == .reimbursement ? .refund : model.draft.kind),
+      title: { tile in
+        switch tile {
+        case .kind(.refund): t("entry.editor.refund")
+        case .kind(let kind): environment.language("kind.\(kind.rawValue)")
+        case .transfer: t("entry.kind.transfer")
+        }
+      },
+      locked: model.hasClosedPart || model.isReconcileDifference,
+      choose: { tile in
+        if tile == .kind(.refund) { asksRefundKind = true } else { chooseKind(tile) }
+      }
+    )
+    .onChange(of: model.draft.kind) { _, _ in
+      model.applyDefaults(today: environment.today)
     }
   }
 
@@ -331,52 +370,8 @@ struct DetailsPanel: View {
       ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
         rows(for: field)
       }
-      // «За кого» after the fields of the order: Tab from the line reaches the first of them.
-      if model.offersPayingFor || model.payingForWay != nil {
-        payingForRows
-      }
-    }
-  }
-
-  // MARK: За кого
-
-  /// «За кого»: Себе, За другого, Пополам, Поровну — the people, «Вернёт?», and under them what
-  /// comes of it in plain words (`PayingForRules`).
-  @ViewBuilder
-  private var payingForRows: some View {
-    let way = model.shownPayingForWay
-    fieldRow("entry.payingFor") {
-      Picker(
-        selection: Binding(
-          get: { model.shownPayingForWay }, set: { model.choosePayingForWay($0) })
-      ) {
-        ForEach(EntryDraftModel.PayingForWay.allCases, id: \.self) { way in
-          Text(verbatim: t("entry.payingFor.\(way.rawValue)")).tag(way)
-        }
-      } label: {
-        Text(verbatim: t("entry.payingFor"))
-      }
-      .labelsHidden()
-      .modifier(
-        PayingForStyle(arrangement: arrangement, hasRoomForSegments: hasRoomForSegments)
-      )
-      .accessibilityIdentifier("entry.payingFor")
-      .guideTarget("entry.forWhom")
-    }
-    if way != .me {
-      fieldRow(way == .evenly ? "entry.payingFor.people" : "entry.payingFor.person") {
-        payingForPeople(way)
-      }
-    }
-    if way == .somebody {
-      fieldRow(nil, alone: true) { paysBackBlock }
-    } else if let sentence = payingForSentence {
-      fieldRow(nil) {
-        Text(verbatim: sentence)
-          .appFont(.caption)
-          .secondaryInk()
-          .fixedSize(horizontal: false, vertical: true)
-          .accessibilityIdentifier("entry.payingFor.outcome")
+      if !model.isSplit, model.offersPayingFor, model.shownPayingForWay == .somebody {
+        fieldRow(nil, alone: true) { paysBackBlock }
       }
     }
   }
@@ -427,42 +422,6 @@ struct DetailsPanel: View {
       case .wide where hasRoomForSegments: content.pickerStyle(.segmented).fixedSize()
       case .wide: content.pickerStyle(.menu).fixedSize()
       case .column: content.pickerStyle(.menu).buttonSizing(.flexible)
-      }
-    }
-  }
-
-  @ViewBuilder
-  private func payingForPeople(_ way: EntryDraftModel.PayingForWay) -> some View {
-    let people = model.payingForPeople
-    let options = model.people.filter { !$0.archived }.map { ($0.id, $0.name) }
-    let slots = way == .evenly ? people.count + 1 : 1
-    buttonRow(spacing: 8).callAsFunction {
-      ForEach(0..<slots, id: \.self) { slot in
-        referencePicker(
-          selection: Binding(
-            get: { slot < people.count ? people[slot] : nil },
-            set: { model.setPayingForPerson($0, slot: slot) }),
-          options: options, adding: .payingFor(slot: slot)
-        )
-        .frame(maxWidth: 160)
-        .accessibilityIdentifier("entry.payingFor.person.\(slot)")
-      }
-    }
-  }
-
-  /// Four ways side by side want about 340 pt in Russian, more than the column has: there they
-  /// are a menu as wide as the column, and in the inspector a menu.
-  private struct PayingForStyle: ViewModifier {
-    let arrangement: Arrangement
-    let hasRoomForSegments: Bool
-
-    func body(content: Content) -> some View {
-      switch arrangement {
-      case .wide where hasRoomForSegments: content.pickerStyle(.segmented)
-      case .wide: content.pickerStyle(.menu)
-      case .column:
-        content.pickerStyle(.menu).buttonSizing(.flexible)
-          .frame(maxWidth: .infinity, alignment: .leading)
       }
     }
   }
@@ -527,15 +486,15 @@ struct DetailsPanel: View {
     case .quality: qualityRow
     case .forWhom: forWhomRow
     case .place: placeRow
-    case .event: eventRow
+    case .event: if hasEvent { eventRow }
     case .account: accountRows
-    case .cashback: cashbackRow
+    case .cashback: if model.draft.cashback != nil { cashbackRow }
     case .goal: goalRow
-    case .debt: debtRow
+    case .debt: if model.draft.debtId != nil { debtRow }
     case .note:
       noteRow
       oneOffRow
-      warrantyRow
+      if hasWarranty { warrantyRow }
       purchaseRow
       merchantCodeRow
       taxDeductionRow
@@ -543,6 +502,44 @@ struct DetailsPanel: View {
     case .incomeMonth: incomeMonthRows
     case .currency: currencyRows
     }
+  }
+
+  private var hasEvent: Bool { model.draft.parts.contains { $0.eventId != nil } }
+
+  private var hasWarranty: Bool {
+    model.draft.warrantyUntil != nil || model.draft.returnUntil != nil
+      || !(model.draft.warrantyWhere ?? "").isEmpty
+  }
+
+  private var additionalFields: some View {
+    DisclosureGroup(isExpanded: $additionalExpanded) {
+      fields {
+        if !hasEvent { eventRow }
+        if model.draft.cashback == nil { cashbackRow }
+        if model.draft.debtId == nil { debtRow }
+        if model.draft.discountE4 == nil, PurchaseFieldRules.showsDiscount(model.draft) {
+          fieldRow(nil) {
+            PurchaseFields(
+              part: .discount, draft: $model.draft, tree: model.categoryTree,
+              editsSaved: model.editsSavedOperation)
+          }
+        }
+        if !hasWarranty { warrantyRow }
+        if model.draft.regret == nil,
+          PurchaseFieldRules.showsRegret(model.draft, editsSaved: model.editsSavedOperation)
+        {
+          fieldRow(nil, alone: true) {
+            PurchaseFields(
+              part: .regret, draft: $model.draft, tree: model.categoryTree,
+              editsSaved: model.editsSavedOperation)
+          }
+        }
+      }
+      .padding(.top, 6)
+    } label: {
+      Text(verbatim: t("entry.additional")).appFont(.callout)
+    }
+    .accessibilityIdentifier("entry.additional")
   }
 
   /// Which controls are on screen, for Tab: by the same conditions the rows are laid by.
@@ -557,19 +554,21 @@ struct DetailsPanel: View {
     }
     var shown: Set<PanelFocus> = [.amount, .account, .note, .date, .currency]
     if quickLine != nil { shown.insert(.quick) }
-    if model.has(.category) { shown.formUnion([.category, .subcategory]) }
-    if model.hasQuality && model.has(.quality) { shown.insert(.quality) }
+    if !model.isSplit && model.has(.category) { shown.formUnion([.category, .subcategory]) }
+    if !model.isSplit && model.hasQuality && model.has(.quality) { shown.insert(.quality) }
     if model.has(.fromPerson) {
       shown.insert(.forPerson)
-    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
+    } else if model.has(.forWhom) {
       shown.insert(.forWhom)
     }
     if model.has(.place) { shown.insert(.place) }
-    if model.has(.event) { shown.insert(.event) }
+    if model.has(.event) && (hasEvent || additionalExpanded) { shown.insert(.event) }
     if model.needsCharge { shown.insert(.charge) }
-    if model.showsCashback { shown.insert(.cashback) }
+    if model.showsCashback && (model.draft.cashback != nil || additionalExpanded) {
+      shown.insert(.cashback)
+    }
     if showsGoal { shown.insert(.goal) }
-    if showsDebt { shown.insert(.debt) }
+    if showsDebt && (model.draft.debtId != nil || additionalExpanded) { shown.insert(.debt) }
     if model.draft.kind == .income {
       shown.insert(.incomeMonth)
       if !openExpectations.isEmpty, model.linksExpectedIncome { shown.insert(.expected) }
@@ -597,7 +596,7 @@ struct DetailsPanel: View {
         // One part is the whole operation: its amount is the total.
         .disabled((!model.isSplit && model.hasClosedPart) || moneyLocked)
         // The discount stands beside the amount: a cell of its own would make the panel taller.
-        if PurchaseFieldRules.showsDiscount(model.draft) {
+        if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 != nil {
           PurchaseFields(
             part: .discount, draft: $model.draft, tree: model.categoryTree,
             editsSaved: model.editsSavedOperation)
@@ -654,7 +653,7 @@ struct DetailsPanel: View {
 
   @ViewBuilder
   private var categoryRows: some View {
-    if model.has(.category) {
+    if !model.isSplit && model.has(.category) {
       fieldRow("entry.category", marked: model.markedGap == .category) {
         HStack(spacing: 8) {
           categoryPicker(forPartAt: 0)
@@ -691,7 +690,7 @@ struct DetailsPanel: View {
 
   @ViewBuilder
   private var qualityRow: some View {
-    if model.hasQuality && model.has(.quality) {
+    if !model.isSplit && model.hasQuality && model.has(.quality) {
       fieldRow("entry.quality", alone: true) {
         // A menu like every other field: chosen by a click, and from the keyboard with Space,
         // the arrows and Return — a segmented control took Return for nothing.
@@ -712,18 +711,11 @@ struct DetailsPanel: View {
         )
         .focused($focus, equals: .forPerson)
       }
-    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
+    } else if model.has(.forWhom) {
       fieldRow(forWhomKey) {
         forWhomPicker(forPartAt: 0, focusing: true)
       }
     }
-  }
-
-  /// «За кого» above already names the people when the expense is paid for somebody: a second
-  /// «На кого» under it would say the same thing twice. For «Себе» it stays, to tell which of
-  /// my own groups the money went to.
-  private var forWhomIsSaidByPayingFor: Bool {
-    model.offersPayingFor && model.shownPayingForWay != .me
   }
 
   @ViewBuilder
@@ -1035,12 +1027,13 @@ struct DetailsPanel: View {
     if model.draft.kind == .expense || model.draft.kind == .refund {
       if PurchaseFieldRules.isFillUp(model.draft, tree: model.categoryTree)
         || PurchaseFieldRules.showsWaitingRefund(model.draft)
-        || PurchaseFieldRules.showsRegret(model.draft, editsSaved: model.editsSavedOperation)
+        || (model.draft.regret != nil
+          && PurchaseFieldRules.showsRegret(model.draft, editsSaved: model.editsSavedOperation))
       {
         fieldRow(nil, alone: true) {
           PurchaseFields(
             part: .rest, draft: $model.draft, tree: model.categoryTree,
-            editsSaved: model.editsSavedOperation)
+            editsSaved: model.editsSavedOperation, showsRegret: model.draft.regret != nil)
         }
       }
     }
@@ -1149,16 +1142,6 @@ struct DetailsPanel: View {
   private var splitEditor: some View {
     VStack(alignment: .leading, spacing: 10) {
       splitHeader
-      // Two parts: the border between them can be dragged along the bar of the amount.
-      if model.draft.parts.count == 2, let bar = SplitBar(total: model.draft.amount) {
-        SplitBarView(
-          bar: bar, first: model.draft.parts[0].amount, currency: model.draft.currency,
-          locked: model.hasClosedPart
-        ) { first, second in
-          model.draft.parts[0].amount = first
-          model.draft.parts[1].amount = second
-        }
-      }
       ForEach(Array(model.draft.parts.enumerated()), id: \.element.id) { index, part in
         VStack(alignment: .leading, spacing: 6) {
           partRow(index, part)
@@ -1381,6 +1364,10 @@ struct DetailsPanel: View {
     }
   }
 
+  private func openSplit() {
+    if model.draft.kind == .expense { asksSplit = true } else { model.addPart() }
+  }
+
   /// The foot of the ↓ panel: the keys that save and close, and «Записать» in the theme's accent.
   private var saveRow: some View {
     HStack(spacing: 12) {
@@ -1392,7 +1379,7 @@ struct DetailsPanel: View {
       // «Split…» next to «Записать», as the design draws the foot; once split, the block of the
       // parts has «+ Часть».
       if model.canSplit && !model.isSplit {
-        Button(t("entry.split")) { model.addPart() }
+        Button(t("entry.split")) { openSplit() }
           .buttonStyle(.bordered)
           .accessibilityIdentifier("entry.split")
       }
@@ -1419,9 +1406,7 @@ struct DetailsPanel: View {
         // The ↓ panel has it beside «Записать» (`saveRow`), and a split has «+ Часть» in its
         // block: the foot offers the first split only where there is no such place.
         if model.canSplit && !showsSave && !model.isSplit {
-          Button(t("entry.split")) {
-            model.addPart()
-          }
+          Button(t("entry.split")) { openSplit() }
           .buttonStyle(.bordered)
           .accessibilityIdentifier("entry.split")
         }
@@ -1726,6 +1711,7 @@ struct DetailsPanel: View {
     }
     .labelsHidden()
     .modifier(PanelFocused(focus: $focus, control: focusing ? .forWhom : nil))
+    .accessibilityIdentifier(focusing ? "entry.forWhom" : "entry.part.forWhom.\(index)")
   }
 
   /// One menu for «На кого»: my own groups first, then the people of the dictionary, then
@@ -1743,18 +1729,19 @@ struct DetailsPanel: View {
     Binding(
       get: {
         if let id = part.wrappedValue.forPersonId { return .person(id) }
+        if !model.isSplit, part.wrappedValue.reimbursable,
+          let id = part.wrappedValue.debtorPersonId { return .person(id) }
         return .group(part.wrappedValue.forWhom)
       },
       set: { choice in
         switch choice {
         case .group(let value):
           guard value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
+            || (!model.isSplit && part.wrappedValue.debtorPersonId != nil)
           else { return }
-          part.wrappedValue.forWhom = value
-          part.wrappedValue.forPersonId = nil
+          model.setRecipient(group: value, person: nil, part: index)
         case .person(let id):
-          part.wrappedValue.forWhom = .other
-          part.wrappedValue.forPersonId = id
+          model.setRecipient(group: .other, person: id, part: index)
         case .add:
           model.adding = .person(part: index)
         }

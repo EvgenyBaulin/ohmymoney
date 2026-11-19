@@ -384,11 +384,15 @@ struct EntryBar<Accessory: View>: View {
           get: { aheadQuestion != nil }, set: { if !$0 { aheadQuestion = nil } }),
         titleVisibility: .visible, presenting: aheadQuestion
       ) { question in
-        Button(environment.language("entry.ahead.record", table: "Entry")) { recordAhead() }
-        Button(environment.language(question.planKey, table: "Entry")) { makeAPlan(of: question) }
+        Button(environment.language("entry.dateConfirm.record", table: "Entry")) { recordAhead() }
+        Button(environment.language("entry.ahead.today", table: "Entry")) {
+          guard let model else { return }
+          model.useToday(now: environment.now(), today: environment.today)
+          recordAhead()
+        }
         Button(environment.language("action.cancel"), role: .cancel) {}
       } message: { _ in
-        Text(verbatim: environment.language("entry.ahead.message", table: "Entry"))
+        Text(verbatim: environment.language("entry.dateConfirm.message", table: "Entry"))
       }
     }
     .background {

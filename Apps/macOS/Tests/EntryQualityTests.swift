@@ -111,11 +111,10 @@ final class EntryQualityTests: XCTestCase {
     let items = open(menu)
     XCTAssertEqual(items.map(\.title), names)
     XCTAssertTrue(items.allSatisfy { $0.image != nil }, "a symbol for every value")
-    // Only «За кого» of an expense is chosen by segments; the kinds are tabs, the quality is a
-    // menu.
+    // The kinds are tabs; the recipient and quality are menus.
     let typeNames = TransactionKind.allCases.map { environment.language("kind.\($0.rawValue)") }
     let groups = elements(in: window, role: "AXRadioGroup")
-    XCTAssertEqual(groups.count, 1, "«За кого» is the one segmented control")
+    XCTAssertEqual(groups.count, 0, "The recipient is chosen in its own menu")
     for kind in TransactionKind.allCases {
       XCTAssertNotNil(
         WindowAccessibility.element(identified: "entry.kind.\(kind.rawValue)", in: window),
@@ -123,7 +122,7 @@ final class EntryQualityTests: XCTestCase {
     }
     XCTAssertEqual(
       groups.filter { attribute($0, "accessibilityIdentifier") as? String == "entry.payingFor" }
-        .count, 1, "one of them is «За кого»")
+        .count, 0, "The duplicate recipient selector is absent")
     let payingForNames = EntryDraftModel.PayingForWay.allCases.map {
       environment.language("entry.payingFor.\($0.rawValue)", table: "Entry")
     }
@@ -131,6 +130,87 @@ final class EntryQualityTests: XCTestCase {
       XCTAssertFalse(typeNames.contains(name))
       XCTAssertFalse(payingForNames.contains(name))
     }
+  }
+
+  func testTheRecipientStaysVisibleWhenSomebodyElseIsChosen() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(),
+      compute: ComputeStore(calendar: .system))
+    let model = EntryDraftModel(references: nil, transactions: nil, calendar: .utc)
+    model.draft.amount = AmountE4(whole: 1_000)
+    model.choosePayingFor(.somebody(UUID(), paysBack: true))
+    let window = show(DetailsPanel(model: model), with: deps)
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.forWhom", in: window))
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.payingFor.paysBack", in: window))
+  }
+
+  func testTwoPartsHaveRowsWithoutASliderOrAWholeOperationCategory() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(),
+      compute: ComputeStore(calendar: .system))
+    let model = EntryDraftModel(references: nil, transactions: nil, calendar: .utc)
+    model.draft.amount = AmountE4(whole: 1_000)
+    model.addPart()
+    let window = show(DetailsPanel(model: model), with: deps)
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.split.block", in: window))
+    XCTAssertNil(WindowAccessibility.element(identified: "quick.split.bar", in: window))
+    XCTAssertEqual(
+      elements(in: window, role: "AXPopUpButton").filter {
+        attribute($0, "accessibilityIdentifier") as? String == "entry.category"
+      }.count, 2, "Only the two parts offer a category")
+  }
+
+  func testTheSavedEditorGroupsBothRefundKindsUnderOneTab() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(),
+      compute: ComputeStore(calendar: .system))
+    let model = EntryDraftModel(
+      references: nil, transactions: nil, calendar: .utc, editsSavedOperation: true)
+    let window = show(DetailsPanel(model: model), with: deps)
+    for kind in [TransactionKind.expense, .income, .refund] {
+      XCTAssertNotNil(WindowAccessibility.element(identified: "entry.kind.\(kind.rawValue)", in: window))
+    }
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.kind.reimbursement", in: window))
+  }
+
+  func testEmptyOptionalFieldsAreFoldedButFilledFieldsStayVisible() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(),
+      compute: ComputeStore(calendar: .system))
+    let model = EntryDraftModel(
+      references: nil, transactions: nil, calendar: .utc, editsSavedOperation: true)
+    let empty = show(DetailsPanel(model: model), with: deps)
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.additional", in: empty))
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.discount", in: empty))
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.regret", in: empty))
+    model.draft.discountE4 = AmountE4(whole: 50)
+    model.draft.regret = .no
+    let filled = show(DetailsPanel(model: model), with: deps)
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.discount", in: filled))
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.regret", in: filled))
+  }
+
+  func testSplitOpensTheSharingSheetBeforeChangingTheParts() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(),
+      compute: ComputeStore(calendar: .system))
+    let model = EntryDraftModel(references: nil, transactions: nil, calendar: .utc)
+    model.draft.amount = AmountE4(whole: 1_000)
+    let window = show(DetailsPanel(model: model), with: deps)
+    let button = try XCTUnwrap(WindowAccessibility.element(identified: "entry.split", in: window))
+    WindowAccessibility.press(button)
+    XCTAssertFalse(model.isSplit, "Opening the choices leaves the draft unchanged")
   }
 
   /// «Bad» picked in the menu of the open panel, a line typed and Return: the operation is

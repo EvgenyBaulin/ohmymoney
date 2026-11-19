@@ -39,6 +39,17 @@ public enum OperationAhead {
   /// Days ahead from which a date reads like a typo of the year rather than a plan.
   public static let farDays = 60
 
+  /// A distant date needs confirmation even for a refund or an edited operation.
+  public static func requiresDateConfirmation(on day: DateOnly, today: DateOnly) -> Bool {
+    today.days(to: day) > farDays
+  }
+
+  /// The distance shown beside an operation recorded ahead of today.
+  public static func daysAhead(on day: DateOnly, today: DateOnly) -> Int? {
+    let days = today.days(to: day)
+    return days > 0 ? days : nil
+  }
+
   /// How many whole months ahead of `today` a date further than `farDays` is, rounded to the
   /// nearest month and never below two; `nil` for a date that is not far (or is in the past).
   /// The question about an operation dated ahead says it, so «15.11.2027» is not mistaken for
