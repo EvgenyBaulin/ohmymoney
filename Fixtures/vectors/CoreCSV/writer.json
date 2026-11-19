@@ -1,0 +1,143 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "text" : "id,note\n1,plain\n2,\"comma, inside\"\n3,\"quote \"\" inside\"\n"
+      },
+      "input" : {
+        "rows" : [
+          [
+            "id",
+            "note"
+          ],
+          [
+            "1",
+            "plain"
+          ],
+          [
+            "2",
+            "comma, inside"
+          ],
+          [
+            "3",
+            "quote \" inside"
+          ]
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "text" : "a,b\n\"line\nbreak\",\"cr\rhere\"\n\"crlf\r\nboth\",\n,\n"
+      },
+      "input" : {
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "line\nbreak",
+            "cr\rhere"
+          ],
+          [
+            "crlf\r\nboth",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "text" : "only\n\"\"\nx\n\"\"\n"
+      },
+      "input" : {
+        "rows" : [
+          [
+            "only"
+          ],
+          [
+            ""
+          ],
+          [
+            "x"
+          ],
+          [
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "text" : "unicode\n\"Привет, мир\"\né\n\",́\"\n\"\r\n\"\n😀\n﻿\n"
+      },
+      "input" : {
+        "rows" : [
+          [
+            "unicode"
+          ],
+          [
+            "Привет, мир"
+          ],
+          [
+            "é"
+          ],
+          [
+            ",́"
+          ],
+          [
+            "\r\n"
+          ],
+          [
+            "😀"
+          ],
+          [
+            "﻿"
+          ]
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "text" : "sum,day\n-1234.5678,2026-09-17\n\"\"\"\",\"\"\"\"\"\"\n lead,trail \n"
+      },
+      "input" : {
+        "rows" : [
+          [
+            "sum",
+            "day"
+          ],
+          [
+            "-1234.5678",
+            "2026-09-17"
+          ],
+          [
+            "\"",
+            "\"\""
+          ],
+          [
+            " lead",
+            "trail "
+          ]
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "text" : "empty\n"
+      },
+      "input" : {
+        "rows" : [
+          [
+            "empty"
+          ]
+        ]
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

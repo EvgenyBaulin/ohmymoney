@@ -1,0 +1,718 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "bank_name" : "ВТБ",
+        "file_names_the_bank" : true,
+        "id" : "vtb-csv-v1",
+        "layout" : {
+          "amount_style" : "signed",
+          "columns" : [
+            [
+              "account",
+              "Номер счёта/Кредитного договора"
+            ],
+            [
+              "accountAmount",
+              "Сумма в валюте счёта"
+            ],
+            [
+              "accountCurrency",
+              "Валюта счёта"
+            ],
+            [
+              "amount",
+              "Сумма в валюте операции"
+            ],
+            [
+              "bankCategory",
+              "Категория"
+            ],
+            [
+              "card",
+              "Карта"
+            ],
+            [
+              "cashback",
+              "Кешбэк"
+            ],
+            [
+              "comment",
+              "Комментарий к операции"
+            ],
+            [
+              "currency",
+              "Валюта операции"
+            ],
+            [
+              "direction",
+              "Списание/Зачисление"
+            ],
+            [
+              "fee",
+              "Комиссия в валюте счёта"
+            ],
+            [
+              "mcc",
+              "Код МСС"
+            ],
+            [
+              "merchant",
+              "Наименование ТСП"
+            ],
+            [
+              "moment",
+              "Дата и время операции"
+            ],
+            [
+              "operationType",
+              "Тип операции"
+            ],
+            [
+              "product",
+              "Название продукта"
+            ],
+            [
+              "status",
+              "Статус операции"
+            ],
+            [
+              "title",
+              "Наименование операции"
+            ]
+          ],
+          "credit_words" : [
+            "Зачисление"
+          ],
+          "debit_words" : [
+            "Списание"
+          ],
+          "declined_markers" : [
+            "отклонен"
+          ],
+          "delimiter" : ";",
+          "description_fields" : [
+            "operationType",
+            "title"
+          ],
+          "kind" : "delimited",
+          "pending_markers" : [
+            "в обработке"
+          ],
+          "required_headers" : [
+            "Название продукта",
+            "Номер счёта/Кредитного договора",
+            "Дата и время операции"
+          ]
+        },
+        "rules" : [
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "name"
+            ],
+            "id" : "vtb-sbp-out",
+            "kind" : "sbpTransferOut",
+            "pattern" : "^Исходящий перевод СБП\\s*\\|\\s*(.*)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "name"
+            ],
+            "id" : "vtb-sbp-in",
+            "kind" : "sbpTransferIn",
+            "pattern" : "^Входящий перевод СБП\\s*\\|\\s*(.*)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "vtb-cash-in",
+            "kind" : "cashDeposit",
+            "pattern" : "^Внесение наличных"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "vtb-cashback",
+            "kind" : "cashbackPayout",
+            "pattern" : "^Зачисление ке[шэ]бэка"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "vtb-fee",
+            "kind" : "bankFee",
+            "pattern" : "^Комиссия"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "vtb-purchase",
+            "kind" : "purchase",
+            "pattern" : "^Оплата товаров и услуг"
+          }
+        ],
+        "time_zone" : "Europe/Moscow"
+      },
+      "input" : {
+        "position" : 0
+      }
+    },
+    {
+      "expected" : {
+        "bank_name" : "Райффайзен",
+        "file_names_the_bank" : false,
+        "id" : "raiffeisen-csv-v1",
+        "layout" : {
+          "amount_style" : "splitIncomeExpense",
+          "columns" : [
+            [
+              "accountCurrency",
+              "Валюта счета"
+            ],
+            [
+              "accountExpenseAmount",
+              "Сумма в валюте счета (расходы)"
+            ],
+            [
+              "accountIncomeAmount",
+              "Сумма в валюте счета (поступления)"
+            ],
+            [
+              "card",
+              "Номер карты"
+            ],
+            [
+              "currency",
+              "Валюта операции"
+            ],
+            [
+              "details",
+              "Детали операции (назначение платежа)"
+            ],
+            [
+              "documentID",
+              "Номер документа"
+            ],
+            [
+              "expenseAmount",
+              "Сумма в валюте операции (расходы)"
+            ],
+            [
+              "incomeAmount",
+              "Сумма в валюте операции (поступления)"
+            ],
+            [
+              "moment",
+              "Дата операции"
+            ],
+            [
+              "posted",
+              "Выполнено банком"
+            ]
+          ],
+          "credit_words" : [
+
+          ],
+          "debit_words" : [
+
+          ],
+          "declined_markers" : [
+
+          ],
+          "delimiter" : ";",
+          "description_fields" : [
+            "details"
+          ],
+          "kind" : "delimited",
+          "pending_markers" : [
+            "в обработке"
+          ],
+          "required_headers" : [
+            "Дата операции",
+            "Выполнено банком",
+            "Детали операции (назначение платежа)"
+          ]
+        },
+        "rules" : [
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "phone",
+              "message",
+              "bank"
+            ],
+            "id" : "raif-sbp-out",
+            "kind" : "sbpTransferOut",
+            "pattern" : "^Телефон получателя\\s+(\\+?\\d{10,15})(?:\\s+Сообщение(?:\\s+(?!Идентификатор операции)(.*?))?)?(?:\\s+Идентификатор операции СБП\\s+\\S+)?\\s+Банк получателя\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "name"
+            ],
+            "id" : "raif-person-out",
+            "kind" : "personTransferOut",
+            "pattern" : "^Перевели:\\s*(.+?)\\s+Перевод средств"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "month",
+              "merchant"
+            ],
+            "id" : "raif-cashback",
+            "kind" : "cashbackPayout",
+            "pattern" : "^(?:Кэшбэк|Кешбэк)\\s+(?:за\\s+(\\p{L}+)|от\\s+(.+?)(?:\\s+На счет:.*)?$)"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "name"
+            ],
+            "id" : "raif-incoming-named",
+            "kind" : "personTransferIn",
+            "pattern" : "^Пришел перевод:\\s*(.+?)\\s*$"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+
+            ],
+            "id" : "raif-own-out",
+            "kind" : "ownContractTransferOut",
+            "pattern" : "^Рублевый перевод между счетами"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "raif-own-in",
+            "kind" : "ownContractTransferIn",
+            "pattern" : "^Рублевый перевод между счетами"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-refund",
+            "kind" : "purchaseRefund",
+            "pattern" : "^Возврат от\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "raif-gph",
+            "kind" : "contractIncome",
+            "pattern" : "Вознагр\\.?\\s*по\\s+дог\\.?\\s*ГПХ"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "raif-deposit-interest",
+            "kind" : "depositInterest",
+            "pattern" : "^(?:Выплата процентов|Проценты по вкладу|Проценты на остаток)"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+
+            ],
+            "id" : "raif-mobile",
+            "kind" : "mobileTopUp",
+            "pattern" : "^Провайдер услуг"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-service",
+            "kind" : "servicePayment",
+            "pattern" : "^(.+?)\\s+Со счета:"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "name",
+              "message"
+            ],
+            "id" : "raif-person-in",
+            "kind" : "personTransferIn",
+            "pattern" : "^((?-i:\\p{Lu}\\p{Ll}+(?:-\\p{Lu}\\p{Ll}+)?\\s+\\p{Lu}\\p{Ll}+(?:-\\p{Lu}\\p{Ll}+)?\\s+\\p{Lu}\\p{Ll}*|\\p{Lu}\\p{Ll}+(?:-\\p{Lu}\\p{Ll}+)?\\s+\\p{Lu})\\.?)(?:\\s+(.*?))?\\s+На счет:"
+          },
+          {
+            "card" : "present",
+            "direction" : "income",
+            "groups" : [
+              "bank"
+            ],
+            "id" : "raif-unnamed-in",
+            "kind" : "unnamedTransferIn",
+            "pattern" : "^(Т-Банк|Сбербанк|Альфа-Банк|ВТБ|Перевели по номеру карты)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-raw-card",
+            "kind" : "rawCardLine",
+            "pattern" : "^CARD\\s+\\*+\\d+\\s+\\d{1,2}[A-Z]{3}\\s+[A-Z]{3}\\s+[\\d.,]+\\s+(.+)$"
+          },
+          {
+            "card" : "present",
+            "direction" : "expense",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-purchase",
+            "kind" : "purchase",
+            "pattern" : "^(.+)$"
+          },
+          {
+            "card" : "present",
+            "direction" : "income",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-card-credit",
+            "kind" : "cardCredit",
+            "pattern" : "^(.+)$"
+          }
+        ],
+        "time_zone" : "Europe/Moscow"
+      },
+      "input" : {
+        "position" : 1
+      }
+    },
+    {
+      "expected" : {
+        "bank_name" : "Т-Банк",
+        "file_names_the_bank" : true,
+        "id" : "tbank-pdf-v1",
+        "layout" : {
+          "account_pattern" : "Номер лицевого сч[её]та:\\s*(\\d+)",
+          "contract_pattern" : "Номер договора:\\s*(\\d+)",
+          "footer_expense_pattern" : "Расходы:\\s*([\\d\\s  ]+[.,]\\d{2})",
+          "footer_income_pattern" : "Пополнения:\\s*([\\d\\s  ]+[.,]\\d{2})",
+          "kind" : "pdf_text",
+          "opened_pattern" : "Дата заключения договора:\\s*(\\d{2}\\.\\d{2}\\.\\d{4})",
+          "period_pattern" : "за период с\\s*(\\d{2}\\.\\d{2}\\.\\d{4})\\s*по\\s*(\\d{2}\\.\\d{2}\\.\\d{4})",
+          "row_pattern" : "^(\\d{2}\\.\\d{2}\\.\\d{4})\\s+(\\d{2}\\.\\d{2}\\.\\d{4})\\s+([+\\-−–][\\d\\s  ]*[.,]\\d{2})\\s*(₽|\\$|€)?\\s+([+\\-−–][\\d\\s  ]*[.,]\\d{2})\\s*(₽|\\$|€)?\\s+(.*?)\\s+(\\d{4}|—)\\s*$",
+          "signature_fragments" : [
+            "СПРАВКА О ДВИЖЕНИИ СРЕДСТВ",
+            "ТБАНК"
+          ],
+          "skip_patterns" : [
+            "АО\\s*«ТБанк»",
+            "БИК\\s*\\d",
+            "ИНН\\s*\\d",
+            "^\\s*\\d{1,3}\\s*$",
+            "^Дата и время",
+            "^операции\\s+списания",
+            "^Руководитель",
+            "^С уважением",
+            "^Пополнения:",
+            "^Расходы:",
+            "^Сумма в валюте",
+            "^Описание операции"
+          ],
+          "time_pattern" : "^(\\d{2}:\\d{2})\\s+(\\d{2}:\\d{2})(?:\\s+(.*))?$"
+        },
+        "rules" : [
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "contract"
+            ],
+            "id" : "tb-internal-contract",
+            "kind" : "ownContractTransferOut",
+            "pattern" : "^Внутренний перевод на договор\\s+(\\d+)"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "tb-self-in",
+            "kind" : "ownContractTransferIn",
+            "pattern" : "^Перевод себе"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "contract"
+            ],
+            "id" : "tb-internal-from",
+            "kind" : "ownContractTransferIn",
+            "pattern" : "^Внутрибанковский перевод с договора\\s+(\\d+)"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "cardMask"
+            ],
+            "id" : "tb-card-internal",
+            "kind" : "cardTransferOut",
+            "pattern" : "^Внутренний перевод на карту\\s+(\\d{4}\\s+\\d{2}\\*+\\s+\\*+\\s+\\d{4})"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "phone"
+            ],
+            "id" : "tb-phone-out",
+            "kind" : "sbpTransferOut",
+            "pattern" : "^Внешний перевод по номеру телефона\\s+(\\+?\\d{10,15})"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "tb-sbp-in",
+            "kind" : "sbpTransferIn",
+            "pattern" : "^Пополнение\\. Система быстрых платежей"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-card-out",
+            "kind" : "cardTransferOut",
+            "pattern" : "^Перевод на карту другого банка"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-transfer-fee",
+            "kind" : "transferFee",
+            "pattern" : "^Комиссия за перевод"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-fee",
+            "kind" : "bankFee",
+            "pattern" : "^Комиссия"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-savings-in",
+            "kind" : "savingsDeposit",
+            "pattern" : "^Пополнение Кубышки"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-savings-out",
+            "kind" : "savingsWithdrawal",
+            "pattern" : "^Перевод средств из Кубышки"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-notice-fee",
+            "kind" : "bankFee",
+            "pattern" : "^Плата за "
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-credit-interest",
+            "kind" : "bankInterestCharge",
+            "pattern" : "^Проценты по кредиту"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "tb-cashback",
+            "kind" : "cashbackPayout",
+            "pattern" : "^Кэшбэк за"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "tb-compensation",
+            "kind" : "cashbackCompensation",
+            "pattern" : "^Компенсация покупки"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tb-cancel",
+            "kind" : "purchaseRefund",
+            "pattern" : "^Отмена операции оплаты\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tb-refund",
+            "kind" : "purchaseRefund",
+            "pattern" : "^Возврат средств по операции оплаты\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-loan-in",
+            "kind" : "loanProceeds",
+            "pattern" : "^Получение займа"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-loan-out",
+            "kind" : "loanRepayment",
+            "pattern" : "^(?:Досрочное )?[Пп]огашение займа"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "tb-deposit-interest",
+            "kind" : "depositInterest",
+            "pattern" : "^(?:Выплата процентов|Проценты на остаток)"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "tb-cash-in",
+            "kind" : "cashDeposit",
+            "pattern" : "^Внесение наличных"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tb-service",
+            "kind" : "servicePayment",
+            "pattern" : "^Оплата услуг\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tb-purchase",
+            "kind" : "purchase",
+            "pattern" : "^Оплата в\\s+(.+)$"
+          },
+          {
+            "card" : "present",
+            "direction" : "expense",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tb-card-purchase",
+            "kind" : "purchase",
+            "pattern" : "^([^А-Яа-яЁё]+)$"
+          },
+          {
+            "card" : "present",
+            "direction" : "income",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tb-card-credit",
+            "kind" : "cardCredit",
+            "pattern" : "^([^А-Яа-яЁё]+)$"
+          }
+        ],
+        "time_zone" : "Europe/Moscow"
+      },
+      "input" : {
+        "position" : 2
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

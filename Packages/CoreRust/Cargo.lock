@@ -242,6 +242,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "core-csv"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "core-kit",
+ "core-regex",
+ "rust_decimal",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "core-kit"
 version = "0.1.0"
 dependencies = [
@@ -254,6 +268,10 @@ dependencies = [
  "unicode-segmentation",
  "uuid",
 ]
+
+[[package]]
+name = "core-regex"
+version = "0.1.0"
 
 [[package]]
 name = "equivalent"

@@ -1,0 +1,2402 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "categories" : [
+          "expense|еда вне дома|",
+          "expense|кафе|",
+          "income|зарплата|"
+        ],
+        "date_order" : "dayFirst",
+        "header" : [
+          "Данные",
+          "Тип",
+          "Из",
+          "В",
+          "Метки",
+          "Сумма",
+          "Валюта",
+          "Сумма в валюте получателя",
+          "Валюта получателя",
+          "Повторение",
+          "Примечание"
+        ],
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Наличные",
+              "amount" : "-3500000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-05",
+              "description" : "Латте у дома",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.coinKeeper",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "income|зарплата|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Карта Мир",
+              "amount" : "1200000000",
+              "bank_category" : "Зарплата",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-06",
+              "description" : "Зарплата",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.coinKeeper",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "expense|еда вне дома|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Карта Мир",
+              "amount" : "-12505000",
+              "bank_category" : "Еда вне дома",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-08",
+              "description" : "Ужин",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.coinKeeper",
+              "source_index" : 3,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "kind",
+          "from",
+          "to",
+          null,
+          "amount",
+          "currency",
+          null,
+          null,
+          null,
+          "comment"
+        ],
+        "rows" : [
+          [
+            "05.03.2024",
+            "Расход",
+            "Наличные",
+            "Кафе",
+            "",
+            "350",
+            "RUB",
+            "350",
+            "RUB",
+            "",
+            "Латте у дома"
+          ],
+          [
+            "06.03.2024",
+            "Доход",
+            "Зарплата",
+            "Карта Мир",
+            "",
+            "120000",
+            "RUB",
+            "120000",
+            "RUB",
+            "",
+            ""
+          ],
+          [
+            "07.03.2024",
+            "Перевод",
+            "Карта Мир",
+            "Наличные",
+            "",
+            "5000",
+            "RUB",
+            "5000",
+            "RUB",
+            "",
+            "Снятие"
+          ],
+          [
+            "08.03.2024",
+            "Расход",
+            "Карта Мир",
+            "Еда вне дома",
+            "",
+            "1 250,50",
+            "RUB",
+            "1 250,50",
+            "RUB",
+            "",
+            "Ужин"
+          ]
+        ],
+        "signature" : "h1:cffbfb3e31e738bc",
+        "skipped_above" : 0,
+        "source" : "coinKeeper",
+        "transfers" : 1,
+        "unparsed" : [
+
+        ],
+        "zero_lines" : 0
+      },
+      "input" : {
+        "base64" : "0JTQsNC90L3Ri9C1LNCi0LjQvyzQmNC3LNCSLNCc0LXRgtC60Lgs0KHRg9C80LzQsCzQktCw0LvRjtGC0LAs0KHRg9C80LzQsCDQsiDQstCw0LvRjtGC0LUg0L/QvtC70YPRh9Cw0YLQtdC70Y8s0JLQsNC70Y7RgtCwINC/0L7Qu9GD0YfQsNGC0LXQu9GPLNCf0L7QstGC0L7RgNC10L3QuNC1LNCf0YDQuNC80LXRh9Cw0L3QuNC1CjA1LjAzLjIwMjQs0KDQsNGB0YXQvtC0LNCd0LDQu9C40YfQvdGL0LUs0JrQsNGE0LUsLDM1MCxSVUIsMzUwLFJVQiws0JvQsNGC0YLQtSDRgyDQtNC+0LzQsAowNi4wMy4yMDI0LNCU0L7RhdC+0LQs0JfQsNGA0L/Qu9Cw0YLQsCzQmtCw0YDRgtCwINCc0LjRgCwsMTIwMDAwLFJVQiwxMjAwMDAsUlVCLCwKMDcuMDMuMjAyNCzQn9C10YDQtdCy0L7QtCzQmtCw0YDRgtCwINCc0LjRgCzQndCw0LvQuNGH0L3Ri9C1LCw1MDAwLFJVQiw1MDAwLFJVQiws0KHQvdGP0YLQuNC1CjA4LjAzLjIwMjQs0KDQsNGB0YXQvtC0LNCa0LDRgNGC0LAg0JzQuNGALNCV0LTQsCDQstC90LUg0LTQvtC80LAsLCIxIDI1MCw1MCIsUlVCLCIxIDI1MCw1MCIsUlVCLCzQo9C20LjQvQ==",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "coinkeeper"
+      }
+    },
+    {
+      "expected" : {
+        "categories" : [
+          "expense|еда|кафе",
+          "expense|путешествия|",
+          "income|зарплата|"
+        ],
+        "date_order" : "dayFirst",
+        "header" : [
+          "date",
+          "categoryName",
+          "payee",
+          "comment",
+          "outcomeAccountName",
+          "outcome",
+          "outcomeCurrencyShortTitle",
+          "incomeAccountName",
+          "income",
+          "incomeCurrencyShortTitle",
+          "createdDate",
+          "changedDate",
+          "qrCode"
+        ],
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "category" : "expense|еда|кафе",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Карта",
+              "amount" : "-3500000",
+              "bank_category" : "Еда / Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : "Латте",
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : "Кофейня",
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-05",
+              "description" : "Кофейня",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : "Кофейня",
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.zenmoney",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "income|зарплата|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Карта",
+              "amount" : "1200000000",
+              "bank_category" : "Зарплата",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-06",
+              "description" : "Зарплата",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.zenmoney",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "expense|путешествия|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Карта USD",
+              "amount" : "-1000000",
+              "bank_category" : "Путешествия",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : "Hotel",
+                "phone" : null
+              },
+              "currency" : "USD",
+              "day" : "2024-03-08",
+              "description" : "Hotel",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : "Hotel",
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.zenmoney",
+              "source_index" : 3,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "category",
+          "payee",
+          "comment",
+          "account",
+          "expense",
+          "currency",
+          "incomeAccount",
+          "income",
+          "incomeCurrency",
+          null,
+          null,
+          null
+        ],
+        "rows" : [
+          [
+            "2024-03-05",
+            "Еда / Кафе",
+            "Кофейня",
+            "Латте",
+            "Карта",
+            "350",
+            "RUB",
+            "Карта",
+            "0",
+            "RUB",
+            "2024-03-05 10:00:00",
+            "2024-03-05 10:00:00",
+            ""
+          ],
+          [
+            "2024-03-06",
+            "Зарплата",
+            "",
+            "",
+            "Карта",
+            "0",
+            "RUB",
+            "Карта",
+            "120000",
+            "RUB",
+            "2024-03-06 10:00:00",
+            "2024-03-06 10:00:00",
+            ""
+          ],
+          [
+            "2024-03-07",
+            "",
+            "",
+            "",
+            "Карта",
+            "5000",
+            "RUB",
+            "Наличные",
+            "5000",
+            "RUB",
+            "2024-03-07 10:00:00",
+            "2024-03-07 10:00:00",
+            ""
+          ],
+          [
+            "2024-03-08",
+            "Путешествия",
+            "Hotel",
+            "",
+            "Карта USD",
+            "100",
+            "USD",
+            "Карта USD",
+            "0",
+            "USD",
+            "2024-03-08 10:00:00",
+            "2024-03-08 10:00:00",
+            ""
+          ]
+        ],
+        "signature" : "h1:e9535762a3a5984e",
+        "skipped_above" : 0,
+        "source" : "zenmoney",
+        "transfers" : 1,
+        "unparsed" : [
+
+        ],
+        "zero_lines" : 0
+      },
+      "input" : {
+        "base64" : "ZGF0ZTtjYXRlZ29yeU5hbWU7cGF5ZWU7Y29tbWVudDtvdXRjb21lQWNjb3VudE5hbWU7b3V0Y29tZTtvdXRjb21lQ3VycmVuY3lTaG9ydFRpdGxlO2luY29tZUFjY291bnROYW1lO2luY29tZTtpbmNvbWVDdXJyZW5jeVNob3J0VGl0bGU7Y3JlYXRlZERhdGU7Y2hhbmdlZERhdGU7cXJDb2RlCjIwMjQtMDMtMDU70JXQtNCwIC8g0JrQsNGE0LU70JrQvtGE0LXQudC90Y870JvQsNGC0YLQtTvQmtCw0YDRgtCwOzM1MDtSVUI70JrQsNGA0YLQsDswO1JVQjsyMDI0LTAzLTA1IDEwOjAwOjAwOzIwMjQtMDMtMDUgMTA6MDA6MDA7CjIwMjQtMDMtMDY70JfQsNGA0L/Qu9Cw0YLQsDs7O9Ca0LDRgNGC0LA7MDtSVUI70JrQsNGA0YLQsDsxMjAwMDA7UlVCOzIwMjQtMDMtMDYgMTA6MDA6MDA7MjAyNC0wMy0wNiAxMDowMDowMDsKMjAyNC0wMy0wNzs7OzvQmtCw0YDRgtCwOzUwMDA7UlVCO9Cd0LDQu9C40YfQvdGL0LU7NTAwMDtSVUI7MjAyNC0wMy0wNyAxMDowMDowMDsyMDI0LTAzLTA3IDEwOjAwOjAwOwoyMDI0LTAzLTA4O9Cf0YPRgtC10YjQtdGB0YLQstC40Y87SG90ZWw7O9Ca0LDRgNGC0LAgVVNEOzEwMDtVU0Q70JrQsNGA0YLQsCBVU0Q7MDtVU0Q7MjAyNC0wMy0wOCAxMDowMDowMDsyMDI0LTAzLTA4IDEwOjAwOjAwOw==",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "zenmoney"
+      }
+    },
+    {
+      "expected" : {
+        "categories" : [
+          "expense|food|eating out",
+          "expense|food|groceries",
+          "income|salary|"
+        ],
+        "date_order" : "monthFirst",
+        "header" : [
+          "Period",
+          "Accounts",
+          "Category",
+          "Subcategory",
+          "Note",
+          "RUB",
+          "Income/Expense",
+          "Description",
+          "Amount",
+          "Currency",
+          "Accounts"
+        ],
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "category" : "expense|food|eating out",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Cash",
+              "amount" : "-3500000",
+              "bank_category" : "Food / Eating out",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : "near home",
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-05",
+              "description" : "Latte",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : 615,
+              "posted_on" : null,
+              "profile" : "migration.moneyManager",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "income|salary|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Card",
+              "amount" : "1200000000",
+              "bank_category" : "Salary",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-06",
+              "description" : "March",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : 540,
+              "posted_on" : null,
+              "profile" : "migration.moneyManager",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "expense|food|groceries",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Card",
+              "amount" : "-12505000",
+              "bank_category" : "Food / Groceries",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-03-13",
+              "description" : "Market",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : 1110,
+              "posted_on" : null,
+              "profile" : "migration.moneyManager",
+              "source_index" : 3,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "account",
+          "category",
+          "subcategory",
+          "description",
+          null,
+          "kind",
+          "comment",
+          "amount",
+          "currency",
+          null
+        ],
+        "rows" : [
+          [
+            "03/05/2024 10:15:00",
+            "Cash",
+            "Food",
+            "Eating out",
+            "Latte",
+            "350",
+            "Exp.",
+            "near home",
+            "350",
+            "RUB",
+            "350"
+          ],
+          [
+            "03/06/2024 09:00:00",
+            "Card",
+            "Salary",
+            "",
+            "March",
+            "120000",
+            "Income",
+            "",
+            "120000",
+            "RUB",
+            "120000"
+          ],
+          [
+            "03/07/2024 12:00:00",
+            "Card",
+            "Cash",
+            "",
+            "",
+            "5000",
+            "Transfer-Out",
+            "",
+            "5000",
+            "RUB",
+            "5000"
+          ],
+          [
+            "03/13/2024 18:30:00",
+            "Card",
+            "Food",
+            "Groceries",
+            "Market",
+            "1,250.50",
+            "Exp.",
+            "",
+            "1,250.50",
+            "RUB",
+            "1,250.50"
+          ]
+        ],
+        "signature" : "h1:6105a6987eae1368",
+        "skipped_above" : 0,
+        "source" : "moneyManager",
+        "transfers" : 1,
+        "unparsed" : [
+
+        ],
+        "zero_lines" : 0
+      },
+      "input" : {
+        "base64" : "UGVyaW9kLEFjY291bnRzLENhdGVnb3J5LFN1YmNhdGVnb3J5LE5vdGUsUlVCLEluY29tZS9FeHBlbnNlLERlc2NyaXB0aW9uLEFtb3VudCxDdXJyZW5jeSxBY2NvdW50cwowMy8wNS8yMDI0IDEwOjE1OjAwLENhc2gsRm9vZCxFYXRpbmcgb3V0LExhdHRlLDM1MCxFeHAuLG5lYXIgaG9tZSwzNTAsUlVCLDM1MAowMy8wNi8yMDI0IDA5OjAwOjAwLENhcmQsU2FsYXJ5LCxNYXJjaCwxMjAwMDAsSW5jb21lLCwxMjAwMDAsUlVCLDEyMDAwMAowMy8wNy8yMDI0IDEyOjAwOjAwLENhcmQsQ2FzaCwsLDUwMDAsVHJhbnNmZXItT3V0LCw1MDAwLFJVQiw1MDAwCjAzLzEzLzIwMjQgMTg6MzA6MDAsQ2FyZCxGb29kLEdyb2NlcmllcyxNYXJrZXQsIjEsMjUwLjUwIixFeHAuLCwiMSwyNTAuNTAiLFJVQiwiMSwyNTAuNTAi",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "moneymanager"
+      }
+    },
+    {
+      "expected" : {
+        "categories" : [
+          "expense|кафе|",
+          "income|зарплата|"
+        ],
+        "date_order" : "dayFirst",
+        "header" : [
+          "Дата",
+          "Описание",
+          "Сумма",
+          "Категория",
+          "Счёт"
+        ],
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3500000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-01",
+              "description" : "Кофе",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "income|зарплата|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "450000000",
+              "bank_category" : "Зарплата",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-02",
+              "description" : "Аванс",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : null,
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Наличные",
+              "amount" : "-12000000",
+              "bank_category" : null,
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-04",
+              "description" : "Продукты",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 3,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3000000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-05",
+              "description" : "Возврат",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 4,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "description",
+          "amount",
+          "category",
+          "account"
+        ],
+        "rows" : [
+          [
+            "01.02.2024",
+            "Кофе",
+            "-350,00",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "02.02.2024",
+            "Аванс",
+            "45 000,00",
+            "Зарплата",
+            "Т-Банк"
+          ],
+          [
+            "03.02.2024",
+            "Такси",
+            "-0,00",
+            "Такси",
+            "Т-Банк"
+          ],
+          [
+            "04.02.2024",
+            "Продукты",
+            "-1 200,00",
+            "",
+            "Наличные"
+          ],
+          [
+            "05.02.2024",
+            "Возврат",
+            "(300)",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "xx.02.2024",
+            "Ошибка",
+            "1",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "06.02.2024",
+            "Без суммы",
+            "",
+            "Кафе",
+            "Т-Банк"
+          ]
+        ],
+        "signature" : "h1:aa0a54852eee7d85",
+        "skipped_above" : 1,
+        "source" : "spreadsheet",
+        "transfers" : 0,
+        "unparsed" : [
+          {
+            "amount" : "10000",
+            "reason" : "badDate",
+            "source_index" : 5
+          },
+          {
+            "amount" : null,
+            "reason" : "badAmount",
+            "source_index" : 6
+          }
+        ],
+        "zero_lines" : 1
+      },
+      "input" : {
+        "base64" : "0J7RgtGH0ZHRgiDQt9CwINGE0LXQstGA0LDQu9GMCtCU0LDRgtCwO9Ce0L/QuNGB0LDQvdC40LU70KHRg9C80LzQsDvQmtCw0YLQtdCz0L7RgNC40Y870KHRh9GR0YIKMDEuMDIuMjAyNDvQmtC+0YTQtTstMzUwLDAwO9Ca0LDRhNC1O9CiLdCR0LDQvdC6CjAyLjAyLjIwMjQ70JDQstCw0L3RgTs0NSAwMDAsMDA70JfQsNGA0L/Qu9Cw0YLQsDvQoi3QkdCw0L3QugowMy4wMi4yMDI0O9Ci0LDQutGB0Lg7LTAsMDA70KLQsNC60YHQuDvQoi3QkdCw0L3QugowNC4wMi4yMDI0O9Cf0YDQvtC00YPQutGC0Ys7LTEgMjAwLDAwOzvQndCw0LvQuNGH0L3Ri9C1CjA1LjAyLjIwMjQ70JLQvtC30LLRgNCw0YI7KDMwMCk70JrQsNGE0LU70KIt0JHQsNC90LoKeHguMDIuMjAyNDvQntGI0LjQsdC60LA7MTvQmtCw0YTQtTvQoi3QkdCw0L3QugowNi4wMi4yMDI0O9CR0LXQtyDRgdGD0LzQvNGLOzvQmtCw0YTQtTvQoi3QkdCw0L3Qug==",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "spreadsheet"
+      }
+    },
+    {
+      "expected" : {
+        "categories" : [
+
+        ],
+        "date_order" : "dayFirst",
+        "header" : [
+          "Date",
+          "Amount",
+          "Note"
+        ],
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "category" : null,
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "",
+              "amount" : "124000",
+              "bank_category" : null,
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "USD",
+              "day" : "2024-01-02",
+              "description" : "Lunch",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : null,
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "",
+              "amount" : "-70000",
+              "bank_category" : null,
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "USD",
+              "day" : "2024-01-03",
+              "description" : "Bus",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "amount",
+          "description"
+        ],
+        "rows" : [
+          [
+            "2024-01-02",
+            "$12.40",
+            "Lunch"
+          ],
+          [
+            "2024-01-03",
+            "-7 USD",
+            "Bus"
+          ]
+        ],
+        "signature" : "h1:637a51477a9c9c93",
+        "skipped_above" : 0,
+        "source" : "spreadsheet",
+        "transfers" : 0,
+        "unparsed" : [
+
+        ],
+        "zero_lines" : 0
+      },
+      "input" : {
+        "base64" : "RGF0ZQlBbW91bnQJTm90ZQoyMDI0LTAxLTAyCSQxMi40MAlMdW5jaAoyMDI0LTAxLTAzCS03IFVTRAlCdXMK",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "tabs"
+      }
+    },
+    {
+      "expected" : {
+        "categories" : [
+          "expense|кафе|",
+          "income|зарплата|"
+        ],
+        "date_order" : "dayFirst",
+        "header" : [
+          "Дата",
+          "Описание",
+          "Сумма",
+          "Категория",
+          "Счёт"
+        ],
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3500000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-01",
+              "description" : "Кофе",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "income|зарплата|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "450000000",
+              "bank_category" : "Зарплата",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-02",
+              "description" : "Аванс",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : null,
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Наличные",
+              "amount" : "-12000000",
+              "bank_category" : null,
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-04",
+              "description" : "Продукты",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 3,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3000000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-05",
+              "description" : "Возврат",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 4,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "description",
+          "amount",
+          "category",
+          "account"
+        ],
+        "rows" : [
+          [
+            "01.02.2024",
+            "Кофе",
+            "-350,00",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "02.02.2024",
+            "Аванс",
+            "45 000,00",
+            "Зарплата",
+            "Т-Банк"
+          ],
+          [
+            "03.02.2024",
+            "Такси",
+            "-0,00",
+            "Такси",
+            "Т-Банк"
+          ],
+          [
+            "04.02.2024",
+            "Продукты",
+            "-1 200,00",
+            "",
+            "Наличные"
+          ],
+          [
+            "05.02.2024",
+            "Возврат",
+            "(300)",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "xx.02.2024",
+            "Ошибка",
+            "1",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "06.02.2024",
+            "Без суммы",
+            "",
+            "Кафе",
+            "Т-Банк"
+          ]
+        ],
+        "signature" : "h1:aa0a54852eee7d85",
+        "skipped_above" : 1,
+        "source" : "spreadsheet",
+        "transfers" : 0,
+        "unparsed" : [
+          {
+            "amount" : "10000",
+            "reason" : "badDate",
+            "source_index" : 5
+          },
+          {
+            "amount" : null,
+            "reason" : "badAmount",
+            "source_index" : 6
+          }
+        ],
+        "zero_lines" : 1
+      },
+      "input" : {
+        "base64" : "//4eBEIERwRRBEIEIAA3BDAEIABEBDUEMgRABDAEOwRMBAoAFAQwBEIEMAQ7AB4EPwQ4BEEEMAQ9BDgENQQ7ACEEQwQ8BDwEMAQ7ABoEMARCBDUEMwQ+BEAEOARPBDsAIQRHBFEEQgQKADAAMQAuADAAMgAuADIAMAAyADQAOwAaBD4ERAQ1BDsALQAzADUAMAAsADAAMAA7ABoEMAREBDUEOwAiBC0AEQQwBD0EOgQKADAAMgAuADAAMgAuADIAMAAyADQAOwAQBDIEMAQ9BEEEOwA0ADUAIAAwADAAMAAsADAAMAA7ABcEMARABD8EOwQwBEIEMAQ7ACIELQARBDAEPQQ6BAoAMAAzAC4AMAAyAC4AMgAwADIANAA7ACIEMAQ6BEEEOAQ7AC0AMAAsADAAMAA7ACIEMAQ6BEEEOAQ7ACIELQARBDAEPQQ6BAoAMAA0AC4AMAAyAC4AMgAwADIANAA7AB8EQAQ+BDQEQwQ6BEIESwQ7AC0AMQAgADIAMAAwACwAMAAwADsAOwAdBDAEOwQ4BEcEPQRLBDUECgAwADUALgAwADIALgAyADAAMgA0ADsAEgQ+BDcEMgRABDAEQgQ7ACgAMwAwADAAKQA7ABoEMAREBDUEOwAiBC0AEQQwBD0EOgQKAHgAeAAuADAAMgAuADIAMAAyADQAOwAeBEgEOAQxBDoEMAQ7ADEAOwAaBDAERAQ1BDsAIgQtABEEMAQ9BDoECgAwADYALgAwADIALgAyADAAMgA0ADsAEQQ1BDcEIABBBEMEPAQ8BEsEOwA7ABoEMAREBDUEOwAiBC0AEQQwBD0EOgQ=",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "utf16le"
+      }
+    },
+    {
+      "expected" : {
+        "categories" : [
+          "expense|кафе|",
+          "income|зарплата|"
+        ],
+        "date_order" : "dayFirst",
+        "header" : [
+          "Дата",
+          "Описание",
+          "Сумма",
+          "Категория",
+          "Счёт"
+        ],
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3500000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-01",
+              "description" : "Кофе",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "income|зарплата|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "450000000",
+              "bank_category" : "Зарплата",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-02",
+              "description" : "Аванс",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : null,
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Наличные",
+              "amount" : "-12000000",
+              "bank_category" : null,
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-04",
+              "description" : "Продукты",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 3,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3000000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-05",
+              "description" : "Возврат",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 4,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "description",
+          "amount",
+          "category",
+          "account"
+        ],
+        "rows" : [
+          [
+            "01.02.2024",
+            "Кофе",
+            "-350,00",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "02.02.2024",
+            "Аванс",
+            "45 000,00",
+            "Зарплата",
+            "Т-Банк"
+          ],
+          [
+            "03.02.2024",
+            "Такси",
+            "-0,00",
+            "Такси",
+            "Т-Банк"
+          ],
+          [
+            "04.02.2024",
+            "Продукты",
+            "-1 200,00",
+            "",
+            "Наличные"
+          ],
+          [
+            "05.02.2024",
+            "Возврат",
+            "(300)",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "xx.02.2024",
+            "Ошибка",
+            "1",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "06.02.2024",
+            "Без суммы",
+            "",
+            "Кафе",
+            "Т-Банк"
+          ]
+        ],
+        "signature" : "h1:aa0a54852eee7d85",
+        "skipped_above" : 1,
+        "source" : "spreadsheet",
+        "transfers" : 0,
+        "unparsed" : [
+          {
+            "amount" : "10000",
+            "reason" : "badDate",
+            "source_index" : 5
+          },
+          {
+            "amount" : null,
+            "reason" : "badAmount",
+            "source_index" : 6
+          }
+        ],
+        "zero_lines" : 1
+      },
+      "input" : {
+        "base64" : "/v8EHgRCBEcEUQRCACAENwQwACAERAQ1BDIEQAQwBDsETAAKBBQEMARCBDAAOwQeBD8EOARBBDAEPQQ4BDUAOwQhBEMEPAQ8BDAAOwQaBDAEQgQ1BDMEPgRABDgETwA7BCEERwRRBEIACgAwADEALgAwADIALgAyADAAMgA0ADsEGgQ+BEQENQA7AC0AMwA1ADAALAAwADAAOwQaBDAERAQ1ADsEIgAtBBEEMAQ9BDoACgAwADIALgAwADIALgAyADAAMgA0ADsEEAQyBDAEPQRBADsANAA1ACAAMAAwADAALAAwADAAOwQXBDAEQAQ/BDsEMARCBDAAOwQiAC0EEQQwBD0EOgAKADAAMwAuADAAMgAuADIAMAAyADQAOwQiBDAEOgRBBDgAOwAtADAALAAwADAAOwQiBDAEOgRBBDgAOwQiAC0EEQQwBD0EOgAKADAANAAuADAAMgAuADIAMAAyADQAOwQfBEAEPgQ0BEMEOgRCBEsAOwAtADEAIAAyADAAMAAsADAAMAA7ADsEHQQwBDsEOARHBD0ESwQ1AAoAMAA1AC4AMAAyAC4AMgAwADIANAA7BBIEPgQ3BDIEQAQwBEIAOwAoADMAMAAwACkAOwQaBDAERAQ1ADsEIgAtBBEEMAQ9BDoACgB4AHgALgAwADIALgAyADAAMgA0ADsEHgRIBDgEMQQ6BDAAOwAxADsEGgQwBEQENQA7BCIALQQRBDAEPQQ6AAoAMAA2AC4AMAAyAC4AMgAwADIANAA7BBEENQQ3ACAEQQRDBDwEPARLADsAOwQaBDAERAQ1ADsEIgAtBBEEMAQ9BDo=",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "utf16be"
+      }
+    },
+    {
+      "expected" : {
+        "categories" : [
+          "expense|кафе|",
+          "income|зарплата|"
+        ],
+        "date_order" : "dayFirst",
+        "header" : [
+          "Дата",
+          "Описание",
+          "Сумма",
+          "Категория",
+          "Счет"
+        ],
+        "legacy_encoding" : true,
+        "operations" : [
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3500000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-01",
+              "description" : "Кофе",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 0,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "income|зарплата|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "450000000",
+              "bank_category" : "Зарплата",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-02",
+              "description" : "Аванс",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 1,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : null,
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Наличные",
+              "amount" : "-12000000",
+              "bank_category" : null,
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-04",
+              "description" : "Продукты",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 3,
+              "status" : "posted"
+            }
+          },
+          {
+            "category" : "expense|кафе|",
+            "operation" : {
+              "account_amount" : null,
+              "account_currency" : null,
+              "account_ref" : "Т-Банк",
+              "amount" : "-3000000",
+              "bank_category" : "Кафе",
+              "card_tail" : null,
+              "cashback_accrued" : null,
+              "cashback_month" : null,
+              "comment" : null,
+              "counterparty" : {
+                "bank_name" : null,
+                "card_mask" : null,
+                "contract_ref" : null,
+                "name" : null,
+                "phone" : null
+              },
+              "currency" : "RUB",
+              "day" : "2024-02-05",
+              "description" : "Возврат",
+              "document" : null,
+              "fee_amount" : null,
+              "kind" : "unknown",
+              "mcc" : null,
+              "merchant" : null,
+              "message" : null,
+              "minute" : null,
+              "posted_on" : null,
+              "profile" : "migration.spreadsheet",
+              "source_index" : 4,
+              "status" : "posted"
+            }
+          }
+        ],
+        "reading" : "table",
+        "roles" : [
+          "date",
+          "description",
+          "amount",
+          "category",
+          "account"
+        ],
+        "rows" : [
+          [
+            "01.02.2024",
+            "Кофе",
+            "-350,00",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "02.02.2024",
+            "Аванс",
+            "45 000,00",
+            "Зарплата",
+            "Т-Банк"
+          ],
+          [
+            "03.02.2024",
+            "Такси",
+            "-0,00",
+            "Такси",
+            "Т-Банк"
+          ],
+          [
+            "04.02.2024",
+            "Продукты",
+            "-1 200,00",
+            "",
+            "Наличные"
+          ],
+          [
+            "05.02.2024",
+            "Возврат",
+            "(300)",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "xx.02.2024",
+            "Ошибка",
+            "1",
+            "Кафе",
+            "Т-Банк"
+          ],
+          [
+            "06.02.2024",
+            "Без суммы",
+            "",
+            "Кафе",
+            "Т-Банк"
+          ]
+        ],
+        "signature" : "h1:aa0a54852eee7d85",
+        "skipped_above" : 1,
+        "source" : "spreadsheet",
+        "transfers" : 0,
+        "unparsed" : [
+          {
+            "amount" : "10000",
+            "reason" : "badDate",
+            "source_index" : 5
+          },
+          {
+            "amount" : null,
+            "reason" : "badAmount",
+            "source_index" : 6
+          }
+        ],
+        "zero_lines" : 1
+      },
+      "input" : {
+        "base64" : "zvL35fIg5+Ag9OXi8ODr/ArE4PLgO87v6PHg7ejlO9Hz7OzgO8rg8uXj7vDo/zvR9+XyCjAxLjAyLjIwMjQ7yu705TstMzUwLDAwO8rg9OU70i3B4O3qCjAyLjAyLjIwMjQ7wOLg7fE7NDUgMDAwLDAwO8fg8O/r4PLgO9ItweDt6gowMy4wMi4yMDI0O9Lg6vHoOy0wLDAwO9Lg6vHoO9ItweDt6gowNC4wMi4yMDI0O8/w7uTz6vL7Oy0xIDIwMCwwMDs7zeDr6Pft++UKMDUuMDIuMjAyNDvC7ufi8ODyOygzMDApO8rg9OU70i3B4O3qCnh4LjAyLjIwMjQ7zvjo4ergOzE7yuD05TvSLcHg7eoKMDYuMDIuMjAyNDvB5ecg8fPs7Ps7O8rg9OU70i3B4O3q",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "cp1251"
+      }
+    },
+    {
+      "expected" : {
+        "reading" : "numbers"
+      },
+      "input" : {
+        "base64" : "YSxiCjEsMgo=",
+        "file_name" : "Budget.numbers",
+        "kind" : "file",
+        "name" : "numbers_name"
+      }
+    },
+    {
+      "expected" : {
+        "reading" : "legacy_excel"
+      },
+      "input" : {
+        "base64" : "0M8R4AAA",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "legacy_excel"
+      }
+    },
+    {
+      "expected" : {
+        "reading" : "unreadable"
+      },
+      "input" : {
+        "base64" : "UEsDBAAA",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "broken_zip"
+      }
+    },
+    {
+      "expected" : {
+        "reading" : "unreadable"
+      },
+      "input" : {
+        "base64" : "YQoxCg==",
+        "file_name" : "",
+        "kind" : "file",
+        "name" : "one_column"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "12505000",
+        "currency" : null,
+        "statement_amount" : "12505000",
+        "statement_repaired" : "12505000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1 250,50"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "-12505000",
+        "currency" : null,
+        "statement_amount" : "-12505000",
+        "statement_repaired" : "-12505000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "-1,250.50"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "-3000000",
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "(300)"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "3000000",
+        "currency" : "RUB",
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "300 руб."
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "124000",
+        "currency" : "USD",
+        "statement_amount" : "124000",
+        "statement_repaired" : "124000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "$12.40"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "124000",
+        "currency" : "USD",
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "12.40 USD"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "12500000000",
+        "currency" : null,
+        "statement_amount" : "12500000000",
+        "statement_repaired" : "12500000000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1.250.000"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "01.02.2024"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "15000",
+        "currency" : null,
+        "statement_amount" : "15000",
+        "statement_repaired" : "15000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1,5"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "15000000",
+        "currency" : null,
+        "statement_amount" : "15000",
+        "statement_repaired" : "15000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1,500"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : "12340000",
+        "statement_repaired" : "12340000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "12 34"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "50000",
+        "currency" : "EUR",
+        "statement_amount" : "50000",
+        "statement_repaired" : "50000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "€ 5"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "-70000",
+        "currency" : null,
+        "statement_amount" : "-70000",
+        "statement_repaired" : "-70000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "−7"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "50000",
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "--5"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "5-"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "abc"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "12345678900",
+        "currency" : null,
+        "statement_amount" : "12345678900",
+        "statement_repaired" : "12345678900"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1 234 567,89"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "0",
+        "currency" : null,
+        "statement_amount" : "0",
+        "statement_repaired" : "0"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "0,00"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1000000",
+        "currency" : "USD",
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "100 долл"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "10000000",
+        "currency" : "KZT",
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "₸1000"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "100000",
+        "currency" : "XYZ",
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "10 xyz"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "10 ab"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "420000",
+        "currency" : null,
+        "statement_amount" : "420000",
+        "statement_repaired" : "420000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "+42"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1.2.3"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "5000",
+        "currency" : null,
+        "statement_amount" : "5000",
+        "statement_repaired" : "5000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : ".5"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "50000",
+        "currency" : null,
+        "statement_amount" : "50000",
+        "statement_repaired" : "50000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "5."
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "10005000",
+        "currency" : null,
+        "statement_amount" : "10005000",
+        "statement_repaired" : "10005000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1,000.50"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "10005000",
+        "currency" : null,
+        "statement_amount" : "10005000",
+        "statement_repaired" : "10005000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1.000,50"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : null,
+        "currency" : null,
+        "statement_amount" : null,
+        "statement_repaired" : null
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "١٢"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "10000000",
+        "currency" : null,
+        "statement_amount" : "10000000",
+        "statement_repaired" : "10000000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1 000"
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "10005000",
+        "currency" : null,
+        "statement_amount" : "10005000",
+        "statement_repaired" : "10005000"
+      },
+      "input" : {
+        "kind" : "amount",
+        "text" : "1 000,5"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2023-05-01",
+          "minute" : null
+        },
+        "month_first" : {
+          "day" : "2023-05-01",
+          "minute" : null
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "2023-05-01"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2023-05-01",
+          "minute" : 845
+        },
+        "month_first" : {
+          "day" : "2023-05-01",
+          "minute" : 845
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "2023-05-01 14:05:00"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2023-05-01",
+          "minute" : 845
+        },
+        "month_first" : {
+          "day" : "2023-05-01",
+          "minute" : 845
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "2023-05-01T14:05:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2023-05-01",
+          "minute" : null
+        },
+        "month_first" : {
+          "day" : "2023-05-01",
+          "minute" : null
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "01.05.2023"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2023-05-01",
+          "minute" : 845
+        },
+        "month_first" : {
+          "day" : "2023-05-01",
+          "minute" : 845
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "01.05.23 14:05"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2023-05-01",
+          "minute" : 845
+        },
+        "month_first" : {
+          "day" : "2023-01-05",
+          "minute" : 845
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "1/5/2023 2:05 PM"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2024-04-13",
+          "minute" : null
+        },
+        "month_first" : null,
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "13/04/2024"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : null,
+        "month_first" : {
+          "day" : "2024-04-13",
+          "minute" : null
+        },
+        "order" : "monthFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "04/13/2024"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2024-12-12",
+          "minute" : 30
+        },
+        "month_first" : {
+          "day" : "2024-12-12",
+          "minute" : 30
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "12/12/2024 12:30 am"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : null,
+        "month_first" : null,
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "31.02.2024"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2024-01-01",
+          "minute" : null
+        },
+        "month_first" : {
+          "day" : "2024-01-01",
+          "minute" : null
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "2024-01-01 25:00"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : null,
+        "month_first" : null,
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "May 1 2023"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : null,
+        "month_first" : null,
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : null,
+        "month_first" : null,
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "1.2"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : null,
+        "month_first" : null,
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "01.05.1899"
+      }
+    },
+    {
+      "expected" : {
+        "day_first" : {
+          "day" : "2024-01-01",
+          "minute" : null
+        },
+        "month_first" : {
+          "day" : "2024-01-01",
+          "minute" : null
+        },
+        "order" : "dayFirst"
+      },
+      "input" : {
+        "kind" : "date",
+        "text" : "2024-1-1"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}
