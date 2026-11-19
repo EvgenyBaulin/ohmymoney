@@ -129,10 +129,8 @@ public struct TripSummary: Hashable, Sendable {
 
   /// «Сегодня потрачено / осталось на день» of the trip on `today`.
   public func allowance(event: Event, today: DateOnly) -> TripAllowance? {
-    let prepaid = AmountE4.sum(
-      byDay.filter { $0.day > today && $0.day <= event.endDate }.map(\.amount))
-    return TripAllowance.make(
+    TripAllowance.make(
       budget: budget, spentBeforeToday: spent(before: today), spentToday: spent(on: today),
-      endDate: event.endDate, today: today, prepaid: prepaid)
+      endDate: event.endDate, today: today)
   }
 }
