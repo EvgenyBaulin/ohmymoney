@@ -93,7 +93,7 @@ let package = Package(
       name: "VectorsTests",
       dependencies: [
         "CoreKit", "CoreParse", "CoreCSV", "CoreAccounting", "CoreAnalytics", "CoreSample",
-        "CoreArchive", "CoreModel",
+        "CoreArchive", "CoreModel", "CoreSync", "CoreGuide", "CorePipeline",
       ],
       path: "Tests/Vectors", swiftSettings: [.swiftLanguageMode(.v6)]),
     .testTarget(

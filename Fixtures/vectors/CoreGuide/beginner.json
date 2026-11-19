@@ -1,0 +1,7283 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 6,
+        "first_entry" : null,
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-17",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : null,
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-21",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2025-02-28",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                6
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-11-20",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : null,
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-17",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-22",
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2025-02-28",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2026-10-22",
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-11-20",
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : false,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-17",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-21",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                6
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2025-02-28",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : null,
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-11-20",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-21",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : false,
+        "entry_days" : 3,
+        "first_entry" : "2025-02-28",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                6
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2025-02-28",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-21",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-22",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2025-02-28",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-21",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-22",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-10-22",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2025-02-28",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-11-20",
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : false,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2025-02-28",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                6
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-11-20",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2025-02-28",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : null,
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-21",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-17",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-21",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-22",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-22",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2025-02-28",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-17",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2025-02-28",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : null,
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-11-17",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                6
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 30,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                6
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-21",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : false,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-11-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                3
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2025-02-28",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                6
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-10-21",
+        "counts" : -1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 6,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-20",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "debts",
+            "unlock" : {
+              "entry_days" : [
+                7,
+                3
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2025-02-28",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 3,
+        "first_entry" : "2026-10-20",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-22",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : false,
+        "entry_days" : 0,
+        "first_entry" : null,
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2026-10-20",
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 14,
+        "first_entry" : null,
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-10-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 14,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                13
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-17",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : "2026-11-22",
+        "counts" : 0,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : null,
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 27
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : "2026-11-17",
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-11-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 1,
+        "debts" : 0,
+        "enabled" : false,
+        "entry_days" : 14,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 32
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : 40,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 13,
+        "first_entry" : "2026-11-22",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : 0,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-21",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 30
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : -1,
+        "debts" : 0,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2026-11-20",
+        "has_loans" : null,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                0
+              ]
+            }
+          },
+          {
+            "section" : "reports",
+            "unlock" : {
+              "month_of_entries" : 1
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : true
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 0,
+        "first_entry" : "2026-10-22",
+        "has_loans" : true,
+        "today" : "2026-11-20"
+      }
+    },
+    {
+      "expected" : {
+        "quiet" : [
+          {
+            "section" : "analytics",
+            "unlock" : {
+              "entry_days" : [
+                14,
+                7
+              ]
+            }
+          },
+          {
+            "section" : "capital",
+            "unlock" : {
+              "first_count" : true
+            }
+          }
+        ],
+        "starts_enabled" : false
+      },
+      "input" : {
+        "analysis_entry_days" : null,
+        "analysis_first_entry" : null,
+        "counts" : 0,
+        "debts" : 1,
+        "enabled" : true,
+        "entry_days" : 7,
+        "first_entry" : "2025-02-28",
+        "has_loans" : false,
+        "today" : "2026-11-20"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

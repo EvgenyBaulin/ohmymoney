@@ -327,6 +327,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "core-guide"
+version = "0.1.0"
+dependencies = [
+ "core-archive",
+ "core-kit",
+ "serde_json",
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "core-kit"
 version = "0.1.0"
 dependencies = [
@@ -373,6 +384,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "core-pipeline"
+version = "0.1.0"
+dependencies = [
+ "core-kit",
+ "serde_json",
+]
+
+[[package]]
 name = "core-rates"
 version = "0.1.0"
 dependencies = [
@@ -387,6 +406,18 @@ dependencies = [
 [[package]]
 name = "core-regex"
 version = "0.1.0"
+
+[[package]]
+name = "core-sync"
+version = "0.1.0"
+dependencies = [
+ "core-archive",
+ "core-kit",
+ "getrandom 0.4.3",
+ "serde_json",
+ "unicode-normalization",
+ "unicode-segmentation",
+]
 
 [[package]]
 name = "cpufeatures"

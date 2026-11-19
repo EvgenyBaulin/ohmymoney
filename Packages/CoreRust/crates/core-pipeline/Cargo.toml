@@ -1,0 +1,17 @@
+[package]
+name = "core-pipeline"
+description = "The calculation pipeline of the OhMyMoney core: steps of one run as a graph, runs that never overlap, retries inside a run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

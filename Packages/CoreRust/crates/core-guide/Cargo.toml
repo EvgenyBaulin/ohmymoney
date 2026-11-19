@@ -1,0 +1,20 @@
+[package]
+name = "core-guide"
+description = "The guide of the OhMyMoney core: first-launch cards, the tutorial and its tasks, what is new, lessons, the first month and the beginner mode, as data."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+core-archive.workspace = true
+unicode-normalization.workspace = true
+unicode-segmentation.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

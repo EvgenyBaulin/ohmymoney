@@ -1,0 +1,798 @@
+{
+  "cases" : [
+    {
+      "expected" : "journal-dev-a-0000000000.json",
+      "input" : {
+        "device" : "dev-a",
+        "kind" : "name",
+        "sequence" : 0
+      }
+    },
+    {
+      "expected" : "journal-mac-0000000007.json",
+      "input" : {
+        "device" : "mac",
+        "kind" : "name",
+        "sequence" : 7
+      }
+    },
+    {
+      "expected" : "journal-A-1-1234567890.json",
+      "input" : {
+        "device" : "A-1",
+        "kind" : "name",
+        "sequence" : 1234567890
+      }
+    },
+    {
+      "expected" : "journal-x-99999999999.json",
+      "input" : {
+        "device" : "x",
+        "kind" : "name",
+        "sequence" : 99999999999
+      }
+    },
+    {
+      "expected" : "journal-y-00000000-5.json",
+      "input" : {
+        "device" : "y",
+        "kind" : "name",
+        "sequence" : -5
+      }
+    },
+    {
+      "expected" : [
+        "dev-a",
+        3
+      ],
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-dev-a-0000000003.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-1.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "notes.txt"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal--0000000001.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-000000000x.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : ".writing-journal-a-0000000001.json"
+      }
+    },
+    {
+      "expected" : [
+        "a-b-c",
+        12
+      ],
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-b-c-0000000012.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-é-0000000001.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-00000000０1.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-0000000001.jsoń"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-á-0000000001.json"
+      }
+    },
+    {
+      "expected" : [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        1
+      ],
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-0000000001.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-0000000001.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a_b-0000000001.json"
+      }
+    },
+    {
+      "expected" : [
+        "a",
+        9999999999
+      ],
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-9999999999.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "JOURNAL-a-0000000001.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-0000000001.JSON"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a-00000000001.json"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "kind" : "parse",
+        "name" : "journal-a\r\nb-0000000001.json"
+      }
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "id" : "mac",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "id" : "",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "id" : "a b",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "id" : "é",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "id" : "é",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "id" : "A-z-0",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "id" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "id" : "a\nb",
+        "kind" : "device"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2025-09-16T10:00:00Z",
+          "2026-10-21T09:59:59Z",
+          "2026-10-21T10:00:01Z",
+          "2026-10-21T10:00:59Z",
+          "2026-10-21T11:00:00Z",
+          "2027-10-22T10:00:00Z"
+        ],
+        "seconds" : 1792576800,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-21T10:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "valid" : false
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-21T10:00:00+03:00"
+      }
+    },
+    {
+      "expected" : {
+        "valid" : false
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-21 10:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2024-01-26T10:00:00Z",
+          "2025-03-01T09:59:59Z",
+          "2025-03-01T10:00:01Z",
+          "2025-03-01T10:00:59Z",
+          "2025-03-01T11:00:00Z",
+          "2026-03-02T10:00:00Z"
+        ],
+        "seconds" : 1740823200,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2025-02-29T10:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2025-01-26T00:00:00Z",
+          "2026-03-01T23:59:59Z",
+          "2026-03-02T00:00:01Z",
+          "2026-03-02T00:00:59Z",
+          "2026-03-02T01:00:00Z",
+          "2027-03-03T00:00:00Z"
+        ],
+        "seconds" : 1772409600,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-02-30T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2025-01-27T23:59:59Z",
+          "2026-03-03T23:59:58Z",
+          "2026-03-04T00:00:00Z",
+          "2026-03-04T00:00:58Z",
+          "2026-03-04T00:59:59Z",
+          "2027-03-04T23:59:59Z"
+        ],
+        "seconds" : 1772582399,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-02-31T23:59:59Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2026-01-32T00:00:00Z",
+          "2026-01-32T00:00:00Z",
+          "2026-01-32T00:00:00Z",
+          "2026-01-32T00:00:00Z",
+          "2026-01-32T00:00:00Z",
+          "2026-01-32T00:00:00Z"
+        ],
+        "seconds" : null,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-01-32T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2026-13-01T00:00:00Z",
+          "2026-13-01T00:00:00Z",
+          "2026-13-01T00:00:00Z",
+          "2026-13-01T00:00:00Z",
+          "2026-13-01T00:00:00Z",
+          "2026-13-01T00:00:00Z"
+        ],
+        "seconds" : null,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-13-01T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2026-00-10T00:00:00Z",
+          "2026-00-10T00:00:00Z",
+          "2026-00-10T00:00:00Z",
+          "2026-00-10T00:00:00Z",
+          "2026-00-10T00:00:00Z",
+          "2026-00-10T00:00:00Z"
+        ],
+        "seconds" : null,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-00-10T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2026-01-00T00:00:00Z",
+          "2026-01-00T00:00:00Z",
+          "2026-01-00T00:00:00Z",
+          "2026-01-00T00:00:00Z",
+          "2026-01-00T00:00:00Z",
+          "2026-01-00T00:00:00Z"
+        ],
+        "seconds" : null,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-01-00T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2025-09-17T00:00:00Z",
+          "2026-10-21T23:59:59Z",
+          "2026-10-22T00:00:01Z",
+          "2026-10-22T00:00:59Z",
+          "2026-10-22T01:00:00Z",
+          "2027-10-23T00:00:00Z"
+        ],
+        "seconds" : 1792627200,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-21T24:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2025-09-17T00:00:00Z",
+          "2026-10-21T23:59:59Z",
+          "2026-10-22T00:00:01Z",
+          "2026-10-22T00:00:59Z",
+          "2026-10-22T01:00:00Z",
+          "2027-10-23T00:00:00Z"
+        ],
+        "seconds" : 1792627200,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-21T23:59:60Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "2025-09-20T04:40:39Z",
+          "2026-10-25T04:40:38Z",
+          "2026-10-25T04:40:40Z",
+          "2026-10-25T04:41:38Z",
+          "2026-10-25T05:40:39Z",
+          "2027-10-26T04:40:39Z"
+        ],
+        "seconds" : 1792903239,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-21T99:99:99Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "9998-11-26T23:59:59Z",
+          "9999-12-31T23:59:58Z",
+          "10000-01-01T00:00:00Z",
+          "10000-01-01T00:00:58Z",
+          "10000-01-01T00:59:59Z",
+          "10000-12-31T23:59:59Z"
+        ],
+        "seconds" : 253402300799,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "9999-12-31T23:59:59Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "-0002-11-27T00:00:00Z",
+          "-0001-12-31T23:59:59Z",
+          "0000-01-01T00:00:01Z",
+          "0000-01-01T00:00:59Z",
+          "0000-01-01T01:00:00Z",
+          "0001-01-01T00:00:00Z"
+        ],
+        "seconds" : -62167392000,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "0000-01-01T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "-0001-01-25T00:00:00Z",
+          "0000-02-28T23:59:59Z",
+          "0000-02-29T00:00:01Z",
+          "0000-02-29T00:00:59Z",
+          "0000-02-29T01:00:00Z",
+          "0001-03-01T00:00:00Z"
+        ],
+        "seconds" : -62162294400,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "0000-02-29T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "-0001-11-28T00:00:00Z",
+          "0000-12-31T23:59:59Z",
+          "0001-01-01T00:00:01Z",
+          "0001-01-01T00:00:59Z",
+          "0001-01-01T01:00:00Z",
+          "0002-01-02T00:00:00Z"
+        ],
+        "seconds" : -62135769600,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "0001-01-01T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1581-08-30T00:00:00Z",
+          "1582-10-03T23:59:59Z",
+          "1582-10-04T00:00:01Z",
+          "1582-10-04T00:00:59Z",
+          "1582-10-04T01:00:00Z",
+          "1583-10-15T00:00:00Z"
+        ],
+        "seconds" : -12219379200,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1582-10-04T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1581-08-31T00:00:00Z",
+          "1582-10-04T23:59:59Z",
+          "1582-10-15T00:00:01Z",
+          "1582-10-15T00:00:59Z",
+          "1582-10-15T01:00:00Z",
+          "1583-10-16T00:00:00Z"
+        ],
+        "seconds" : -12219292800,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1582-10-05T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1581-09-05T00:00:00Z",
+          "1582-10-19T23:59:59Z",
+          "1582-10-20T00:00:01Z",
+          "1582-10-20T00:00:59Z",
+          "1582-10-20T01:00:00Z",
+          "1583-10-21T00:00:00Z"
+        ],
+        "seconds" : -12218860800,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1582-10-10T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1581-09-10T00:00:00Z",
+          "1582-10-24T23:59:59Z",
+          "1582-10-25T00:00:01Z",
+          "1582-10-25T00:00:59Z",
+          "1582-10-25T01:00:00Z",
+          "1583-10-26T00:00:00Z"
+        ],
+        "seconds" : -12218428800,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1582-10-14T24:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1581-08-31T00:00:00Z",
+          "1582-10-04T23:59:59Z",
+          "1582-10-15T00:00:01Z",
+          "1582-10-15T00:00:59Z",
+          "1582-10-15T01:00:00Z",
+          "1583-10-16T00:00:00Z"
+        ],
+        "seconds" : -12219292800,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1582-10-15T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1699-01-25T00:00:00Z",
+          "1700-02-28T23:59:59Z",
+          "1700-03-01T00:00:01Z",
+          "1700-03-01T00:00:59Z",
+          "1700-03-01T01:00:00Z",
+          "1701-03-02T00:00:00Z"
+        ],
+        "seconds" : -8515238400,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1700-02-29T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1968-11-26T23:59:59Z",
+          "1969-12-31T23:59:58Z",
+          "1970-01-01T00:00:00Z",
+          "1970-01-01T00:00:58Z",
+          "1970-01-01T00:59:59Z",
+          "1971-01-01T23:59:59Z"
+        ],
+        "seconds" : -1,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1969-12-31T23:59:59Z"
+      }
+    },
+    {
+      "expected" : {
+        "added" : [
+          "1968-11-27T00:00:00Z",
+          "1969-12-31T23:59:59Z",
+          "1970-01-01T00:00:01Z",
+          "1970-01-01T00:00:59Z",
+          "1970-01-01T01:00:00Z",
+          "1971-01-02T00:00:00Z"
+        ],
+        "seconds" : 0,
+        "valid" : true
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "1970-01-01T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "valid" : false
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-2１T10:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "valid" : false
+      },
+      "input" : {
+        "kind" : "instant",
+        "text" : "2026-10-21t10:00:00Z"
+      }
+    },
+    {
+      "expected" : "1970-01-01T00:00:00Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : 0
+      }
+    },
+    {
+      "expected" : "1969-12-31T23:59:59Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : -1
+      }
+    },
+    {
+      "expected" : "2026-09-21T14:13:20Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : 1790000000
+      }
+    },
+    {
+      "expected" : "9999-12-31T23:59:59Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : 253402300799
+      }
+    },
+    {
+      "expected" : "10000-01-01T00:00:00Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : 253402300800
+      }
+    },
+    {
+      "expected" : "0001-01-01T00:00:00Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : -62135769600
+      }
+    },
+    {
+      "expected" : "0000-01-01T00:00:00Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : -62167392000
+      }
+    },
+    {
+      "expected" : "-0001-12-31T23:59:59Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : -62167392001
+      }
+    },
+    {
+      "expected" : "1582-10-15T00:00:00Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : -12219292800
+      }
+    },
+    {
+      "expected" : "1582-10-04T23:59:59Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : -12219292801
+      }
+    },
+    {
+      "expected" : "99999-01-01T00:00:00Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : 3093496444800
+      }
+    },
+    {
+      "expected" : "-0004-01-02T00:00:00Z",
+      "input" : {
+        "kind" : "date",
+        "seconds" : -62293536000
+      }
+    },
+    {
+      "expected" : [
+        "10000-01-01T00:00:00Z",
+        253402300800,
+        "10000-01-01T00:00:01Z"
+      ],
+      "input" : {
+        "kind" : "wide",
+        "seconds" : 253402300800
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

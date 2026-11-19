@@ -83,6 +83,51 @@ fingerprint), `evaluation` (the replay's metrics, months and report text, the
 coverage curve, fractions, shares and macro-F1) and `reader` (a synthetic CSV
 export read into rows in three calendars).
 
+`CoreSync` keys are lower-case letters and underscores; journal files and other
+bytes travel as base64, field maps as arrays of pairs, and instants in the
+journal's own UTC spelling. Topics: `format` (file names written and read back,
+device names, instants of the journal — overflowing fields, the Julian days
+before 1582, five-digit years), `coder` (journal files encoded and decoded:
+every field missing, null and of a wrong type, duplicate keys, newer formats,
+foreign bytes), `merge` (synthetic change sets of several devices applied in
+different orders — every permutation for the small ones — into one final state,
+the records, their dispositions and the conflicts between devices; `order_free`
+says the result did not depend on the order), `state` (stored states read back
+and written in their canonical form — the stored input is a seeded shuffle of
+the canonical pairs, so the text is the same on every run), `history` (the
+events of a record and the differences of its fields), `run` (sync runs over an
+in-memory folder: each run's report, what was applied and remembered, and the
+writer numbering after the device's last file) and `sealed` (payloads sealed
+with the stand-in cipher of the archive vectors and fixed nonces, and opened:
+whole, plain accepted or refused, garbage, cut and edited bytes).
+
+`CorePipeline` covers graphs of steps drawn by a seeded generator: steps that
+succeed, fail, fail only the first time, wait on a step nobody has or on each
+other. Each graph is run, retried (the first flaky step, the first step, a step
+that does not exist) and run again. Steps run side by side, so only what does not
+depend on the scheduler is recorded: for every run and every step the sequence
+of its outcomes, its value, why it failed and which step its skip names. A
+graph lets a step wait on at most one step that can fail, so that name is certain.
+Topic: `graphs`.
+
+`CoreGuide` keys are lower-case letters and underscores; the inputs hold every
+fact a case needs, so no random numbers cross the languages. Topics: `catalog`
+(every scenario, lesson, task of the first month and step of «Показать, куда
+нажимать» as data, texts in both languages, conditions and audiences),
+`conditions` (synthetic facts — events, operations with Russian, Greek, Turkish
+and decomposed words, counts — against probe conditions and against every task
+of the tutorial: lower case per scalar, «ё» as «е», characters compared
+canonically), `tutorial` (the tasks of a starter set, unknown names dropped,
+recorded over three steps of facts, then restarted), `versions` (version texts
+read — signs, leading zeros, combining marks, other digits — and «Что нового»
+due for every pair of version seen and version now), `beginner` (the quiet
+sections and what each waits for), `first_month` (the day of the month, open
+tasks, «N из M», whether the card shows and the tasks found done), `walkthrough`
+(walks of every task and card driven by «Далее» and clicks on and off their
+places) and `memory` (stored memories of the guide and of the first month read
+back: fields missing, null, of a wrong type, repeated, unknown ways of living,
+canonically equal texts collapsing into the first spelling).
+
 ## Record and verify
 
 Run from the repository root with the project's configured Swift toolchain:

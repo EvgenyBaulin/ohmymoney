@@ -1,0 +1,22 @@
+[package]
+name = "core-sync"
+description = "The exchange of the OhMyMoney core: the journal files between devices, their order-free merge, conflicts and the history of a row."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+core-archive.workspace = true
+unicode-normalization.workspace = true
+unicode-segmentation.workspace = true
+# The generator of the system, for the nonce of a sealed file: the version core-archive uses.
+getrandom = { version = "=0.4.3" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

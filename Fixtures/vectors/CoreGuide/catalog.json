@@ -1,0 +1,2920 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "Write down what you spend and earn; OhMyMoney works out where the money goes and how much you can spend.",
+              "russian" : "Записывайте траты и доходы, а OhMyMoney посчитает, куда уходят деньги и сколько можно тратить."
+            },
+            "id" : "first.welcome",
+            "seconds" : 12,
+            "symbol" : "sum",
+            "target" : null,
+            "title" : {
+              "english" : "OhMyMoney keeps your money on this Mac",
+              "russian" : "OhMyMoney — учёт денег на этом Mac"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Type «coffee 300» and press Return. Amount, date and account are read from the line; Tab opens every field.",
+              "russian" : "Наберите «кофе 300» и нажмите Return. Сумма, дата и счёт понимаются из строки; Tab открывает все поля."
+            },
+            "id" : "first.line",
+            "seconds" : 12,
+            "symbol" : "text.cursor",
+            "target" : "entry.line",
+            "title" : {
+              "english" : "One line, one record",
+              "russian" : "Одна строка — одна запись"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Every expense has a category and a verdict: good, ordinary or bad. OhMyMoney learns from your choices.",
+              "russian" : "Каждая трата — в категории и с оценкой: хорошая, обычная или плохая. OhMyMoney учится на вашем выборе."
+            },
+            "id" : "first.categories",
+            "seconds" : 12,
+            "symbol" : "square.grid.2x2",
+            "target" : null,
+            "title" : {
+              "english" : "Categories and a verdict",
+              "russian" : "Категории и оценка"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Bank, account, card. Count the balance once a week and any difference shows at once.",
+              "russian" : "Банк, счёт, карта. Раз в неделю сверьте остаток — разница станет видна сразу."
+            },
+            "id" : "first.accounts",
+            "seconds" : 12,
+            "symbol" : "building.columns",
+            "target" : null,
+            "title" : {
+              "english" : "Accounts and counts",
+              "russian" : "Счета и сверка"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Payments, subscriptions, goals and limits live in Planning. The free amount takes them all into account.",
+              "russian" : "Платежи, подписки, цели и лимиты — в «Планировании». Свободная сумма учитывает их все."
+            },
+            "id" : "first.planning",
+            "seconds" : 12,
+            "symbol" : "calendar",
+            "target" : "sidebar.planning",
+            "title" : {
+              "english" : "What is free to spend",
+              "russian" : "Сколько можно тратить"
+            }
+          },
+          {
+            "body" : {
+              "english" : "The database stays on this Mac. Only exchange rates and update checks go to the network.",
+              "russian" : "База лежит на этом Mac. В сеть уходят только запросы курсов ЦБ и проверка обновлений."
+            },
+            "id" : "first.privacy",
+            "seconds" : 12,
+            "symbol" : "lock.shield",
+            "target" : null,
+            "title" : {
+              "english" : "Your data stays with you",
+              "russian" : "Ваши данные — только у вас"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Help → Tutorial gives you tasks on sample data; yours is not touched. Help → Show Where to Click labels the screen.",
+              "russian" : "«Справка → Учебный режим» — задания на учебной базе, ваша не трогается. «Справка → Показать, куда нажимать» — подписи на экране."
+            },
+            "id" : "first.help",
+            "seconds" : 12,
+            "symbol" : "graduationcap",
+            "target" : null,
+            "title" : {
+              "english" : "Practise on sample data",
+              "russian" : "Учитесь на учебных данных"
+            }
+          }
+        ],
+        "id" : "firstLaunch",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "firstLaunch"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+
+        ],
+        "id" : "tutorial",
+        "revision" : 1,
+        "tasks" : [
+          {
+            "audience" : "everyone",
+            "done" : {
+              "any" : [
+                {
+                  "operation" : {
+                    "amount_e4" : 3000000,
+                    "words" : "кофе"
+                  }
+                },
+                {
+                  "operation" : {
+                    "amount_e4" : 3000000,
+                    "words" : "coffee"
+                  }
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : "⌘N",
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Click the line below",
+                  "russian" : "Щёлкните строку внизу"
+                },
+                "why" : {
+                  "english" : "Every expense and every income is written here, in one line.",
+                  "russian" : "Сюда пишется каждая трата и каждый доход — одной строкой."
+                }
+              },
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «coffee 300» in the line below and press Return",
+                  "russian" : "Наберите в строке внизу «кофе 300» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "OhMyMoney reads the amount, the date and the category from the line itself.",
+                  "russian" : "Сумму, дату и категорию OhMyMoney поймёт из строки сам."
+                }
+              }
+            ],
+            "id" : "task.coffee",
+            "title" : {
+              "english" : "Write down «coffee 300»",
+              "russian" : "Запишите «кофе 300»"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "lifestyle:student"
+            },
+            "done" : {
+              "any" : [
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "учебник"
+                  }
+                },
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "textbook"
+                  }
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «textbook 800» and press Return",
+                  "russian" : "Наберите «учебник 800» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "The set added «Textbooks» for it: you will see what your studies cost.",
+                  "russian" : "Для таких трат набор добавил «Учебники» — увидите, сколько уходит на учёбу."
+                }
+              }
+            ],
+            "id" : "task.textbook",
+            "title" : {
+              "english" : "Write down a textbook",
+              "russian" : "Запишите покупку учебника"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "lifestyle:working"
+            },
+            "done" : {
+              "any" : [
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "обед"
+                  }
+                },
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "lunch"
+                  }
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «lunch 450» and press Return",
+                  "russian" : "Наберите «обед 450» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "The set added «Lunches» for it: you will see what lunches cost a month.",
+                  "russian" : "Для этого набор добавил «Обеды» — увидите, сколько стоят обеды за месяц."
+                }
+              }
+            ],
+            "id" : "task.lunch",
+            "title" : {
+              "english" : "Write down a lunch",
+              "russian" : "Запишите обед"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "lifestyle:freelance"
+            },
+            "done" : {
+              "any" : [
+                {
+                  "income" : "заказ"
+                },
+                {
+                  "income" : "client"
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «+20000 client» and press Return",
+                  "russian" : "Наберите «+20000 заказчик» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "«+» means income; it goes to «Clients» of the set.",
+                  "russian" : "«+» — это доход; он ляжет в «Заказчики» из набора."
+                }
+              }
+            ],
+            "id" : "task.client",
+            "title" : {
+              "english" : "Write down a payment from a client",
+              "russian" : "Запишите оплату от заказчика"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "lifestyle:family"
+            },
+            "done" : {
+              "any" : [
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "помощ"
+                  }
+                },
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "help"
+                  }
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «help mum 3000» and press Return",
+                  "russian" : "Наберите «помощь маме 3000» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "The set added «Family help» for it.",
+                  "russian" : "Для этого набор добавил «Помощь родным»."
+                }
+              }
+            ],
+            "id" : "task.familyHelp",
+            "title" : {
+              "english" : "Write down help to your family",
+              "russian" : "Запишите помощь родным"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "lifestyle:partner"
+            },
+            "done" : {
+              "any" : [
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "свидан"
+                  }
+                },
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "date"
+                  }
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «date 2500» and press Return",
+                  "russian" : "Наберите «свидание 2500» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "The set added «Dates» for it.",
+                  "russian" : "Для этого набор добавил «Свидания»."
+                }
+              }
+            ],
+            "id" : "task.date",
+            "title" : {
+              "english" : "Write down a date",
+              "russian" : "Запишите свидание"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "lifestyle:kids"
+            },
+            "done" : {
+              "any" : [
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "игрушк"
+                  }
+                },
+                {
+                  "operation" : {
+                    "amount_e4" : null,
+                    "words" : "toy"
+                  }
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «toys 1500» and press Return",
+                  "russian" : "Наберите «игрушки 1500» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "The set added the category «Kids»: what the children cost shows apart.",
+                  "russian" : "Набор добавил категорию «Дети» — траты на детей видны отдельно."
+                }
+              }
+            ],
+            "id" : "task.kids",
+            "title" : {
+              "english" : "Write down something for the children",
+              "russian" : "Запишите покупку для детей"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "event" : "category.changed"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : {
+                  "english" : "Tap Transactions",
+                  "russian" : "Коснитесь «Операции»"
+                },
+                "keys" : "⌘2",
+                "target" : "sidebar.operations",
+                "text" : {
+                  "english" : "Open Transactions",
+                  "russian" : "Откройте «Операции»"
+                },
+                "why" : {
+                  "english" : "Every operation, newest first.",
+                  "russian" : "Здесь все операции, новые сверху."
+                }
+              },
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap an operation",
+                  "russian" : "Коснитесь операции"
+                },
+                "keys" : null,
+                "target" : "operations.list",
+                "text" : {
+                  "english" : "Click an operation twice and pick another category",
+                  "russian" : "Дважды щёлкните операцию и выберите другую категорию"
+                },
+                "why" : {
+                  "english" : "OhMyMoney remembers your choice and puts it in by itself next time.",
+                  "russian" : "Итого запомнит ваш выбор и в следующий раз подставит его сам."
+                }
+              }
+            ],
+            "id" : "task.category",
+            "title" : {
+              "english" : "Change the category of an operation",
+              "russian" : "Поменяйте категорию операции"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "event" : "transactions.searched"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : {
+                  "english" : "Tap Transactions",
+                  "russian" : "Коснитесь «Операции»"
+                },
+                "keys" : "⌘2",
+                "target" : "sidebar.operations",
+                "text" : {
+                  "english" : "Open Transactions",
+                  "russian" : "Откройте «Операции»"
+                },
+                "why" : {
+                  "english" : "The search is at the top of the list.",
+                  "russian" : "Поиск — вверху списка."
+                }
+              },
+              {
+                "advances_on_click" : false,
+                "gesture" : null,
+                "keys" : "⌘F",
+                "target" : "transactions.search",
+                "text" : {
+                  "english" : "Type a word into the search",
+                  "russian" : "Наберите слово в поиске"
+                },
+                "why" : {
+                  "english" : "The search looks through the whole history: words, category and place.",
+                  "russian" : "Поиск ищет по всей истории: слова, категорию и место."
+                }
+              }
+            ],
+            "id" : "task.search",
+            "title" : {
+              "english" : "Find an expense from last week",
+              "russian" : "Найдите трату за прошлую неделю"
+            }
+          },
+          {
+            "audience" : {
+              "unless_not" : "subscriptions"
+            },
+            "done" : {
+              "count" : "scheduledPaymentAdded"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : {
+                  "english" : "Tap Planning",
+                  "russian" : "Коснитесь «Планирование»"
+                },
+                "keys" : "⌘3",
+                "target" : "sidebar.planning",
+                "text" : {
+                  "english" : "Open Planning",
+                  "russian" : "Откройте «Планирование»"
+                },
+                "why" : {
+                  "english" : "Payments, subscriptions, limits and goals live here.",
+                  "russian" : "Здесь платежи, подписки, лимиты и цели."
+                }
+              },
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : null,
+                "target" : "planning.addPayment",
+                "text" : {
+                  "english" : "Press «+ Payment»",
+                  "russian" : "Нажмите «+ Платёж»"
+                },
+                "why" : {
+                  "english" : "A payment reminds you when it is due and is taken off the free sum in advance.",
+                  "russian" : "Платёж напомнит о себе в срок и заранее вычтется из свободной суммы."
+                }
+              }
+            ],
+            "id" : "task.subscription",
+            "title" : {
+              "english" : "Add a subscription payment",
+              "russian" : "Заведите платёж по подписке"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "count" : "countMade"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : null,
+                "target" : "toolbar.reconcile",
+                "text" : {
+                  "english" : "Choose View → Count in the menu bar",
+                  "russian" : "Выберите «Вид» → «Сверка» в строке меню"
+                },
+                "why" : {
+                  "english" : "Write what the account really holds, and any difference shows at once.",
+                  "russian" : "Впишите, сколько денег на счёте на самом деле, — разница станет видна сразу."
+                }
+              }
+            ],
+            "id" : "task.count",
+            "title" : {
+              "english" : "Count the balance of an account",
+              "russian" : "Сверьте остаток счёта"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "event" : "planning.freeToSpend.seen"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : {
+                  "english" : "Tap Planning",
+                  "russian" : "Коснитесь «Планирование»"
+                },
+                "keys" : "⌘3",
+                "target" : "sidebar.planning",
+                "text" : {
+                  "english" : "Open Planning",
+                  "russian" : "Откройте «Планирование»"
+                },
+                "why" : {
+                  "english" : "The free sum is at the top of the screen.",
+                  "russian" : "Свободная сумма — в начале экрана."
+                }
+              },
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : null,
+                "target" : "planning.freeToSpend",
+                "text" : {
+                  "english" : "This is the free sum",
+                  "russian" : "Это свободная сумма"
+                },
+                "why" : {
+                  "english" : "What you can spend without touching payments, debts and goals.",
+                  "russian" : "Столько можно тратить, не задев платежи, долги и цели."
+                }
+              }
+            ],
+            "id" : "task.free",
+            "title" : {
+              "english" : "See what is free to spend this month",
+              "russian" : "Посмотрите, сколько свободно до конца месяца"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "any" : [
+                {
+                  "event" : "entry.transferFromLine"
+                },
+                {
+                  "count" : "transferAdded"
+                }
+              ]
+            },
+            "hints" : [
+              {
+                "advances_on_click" : false,
+                "gesture" : {
+                  "english" : "Tap the entry line",
+                  "russian" : "Коснитесь строки ввода"
+                },
+                "keys" : null,
+                "target" : "entry.line",
+                "text" : {
+                  "english" : "Type «transfer 1000 main cash» and press Return",
+                  "russian" : "Наберите «перевод 1000 основной наличные» и нажмите Return"
+                },
+                "why" : {
+                  "english" : "A transfer between your own accounts is not spending: the money only moves.",
+                  "russian" : "Перевод между своими счетами — не трата: деньги просто переезжают."
+                }
+              }
+            ],
+            "id" : "task.transfer",
+            "title" : {
+              "english" : "Transfer money from the line",
+              "russian" : "Переведите деньги строкой"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "count" : "operationForSomebodyElse"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : "Tab",
+                "target" : "entry.details.toggle",
+                "text" : {
+                  "english" : "Open every field of the operation",
+                  "russian" : "Откройте все поля операции"
+                },
+                "why" : {
+                  "english" : "«For whom» is among the fields.",
+                  "russian" : "«За кого» — среди полей."
+                }
+              },
+              {
+                "advances_on_click" : false,
+                "gesture" : null,
+                "keys" : null,
+                "target" : "entry.forWhom",
+                "text" : {
+                  "english" : "In «For whom», pick «For somebody» or «Half each»",
+                  "russian" : "В строке «За кого» выберите «За другого» или «Пополам»"
+                },
+                "why" : {
+                  "english" : "Money you will get back does not count as your spending.",
+                  "russian" : "Деньги, которые вам вернут, не станут вашей тратой."
+                }
+              }
+            ],
+            "id" : "task.forSomebody",
+            "title" : {
+              "english" : "Pay for somebody else",
+              "russian" : "Заплатите за другого"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "loans"
+            },
+            "done" : {
+              "count" : "debtAdded"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : {
+                  "english" : "Tap Debts",
+                  "russian" : "Коснитесь «Долги»"
+                },
+                "keys" : "⌘6",
+                "target" : "sidebar.debts",
+                "text" : {
+                  "english" : "Open Debts",
+                  "russian" : "Откройте «Долги»"
+                },
+                "why" : {
+                  "english" : "«I owe» and «Owed to me» live here.",
+                  "russian" : "Здесь «Я должен» и «Мне должны»."
+                }
+              },
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : null,
+                "target" : "debts.add",
+                "text" : {
+                  "english" : "Press «+ Debt»",
+                  "russian" : "Нажмите «+ Долг»"
+                },
+                "why" : {
+                  "english" : "OhMyMoney reminds you of each payment and counts what is left.",
+                  "russian" : "OhMyMoney напомнит о платеже и посчитает, сколько осталось."
+                }
+              }
+            ],
+            "id" : "task.loan",
+            "title" : {
+              "english" : "Add a loan or a debt",
+              "russian" : "Заведите кредит или долг"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "cushion"
+            },
+            "done" : {
+              "count" : "goalAdded"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : {
+                  "english" : "Tap Planning",
+                  "russian" : "Коснитесь «Планирование»"
+                },
+                "keys" : "⌘3",
+                "target" : "sidebar.planning",
+                "text" : {
+                  "english" : "Open Planning",
+                  "russian" : "Откройте «Планирование»"
+                },
+                "why" : {
+                  "english" : "Goals are further down the screen.",
+                  "russian" : "Цели — внизу экрана."
+                }
+              },
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : null,
+                "target" : "planning.addGoal",
+                "text" : {
+                  "english" : "In Goals, press «+ Goal»",
+                  "russian" : "В блоке «Цели» нажмите «+ Цель»"
+                },
+                "why" : {
+                  "english" : "Money put aside for a goal stays out of the free sum.",
+                  "russian" : "Отложенное на цель не попадёт в свободную сумму."
+                }
+              }
+            ],
+            "id" : "task.cushion",
+            "title" : {
+              "english" : "Add a goal «Cushion»",
+              "russian" : "Заведите цель «Подушка»"
+            }
+          },
+          {
+            "audience" : {
+              "only" : "cashback"
+            },
+            "done" : {
+              "count" : "cashbackRuleAdded"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : "⌘,",
+                "target" : "settings.accounts",
+                "text" : {
+                  "english" : "Settings → Accounts → an account → «Cashback…»",
+                  "russian" : "«Настройки → Счета» → счёт → «Кэшбэк…»"
+                },
+                "why" : {
+                  "english" : "OhMyMoney works out the cashback to expect and tells you when it does not come.",
+                  "russian" : "OhMyMoney посчитает, сколько кэшбэка ждать, и скажет, если он не пришёл."
+                }
+              }
+            ],
+            "id" : "task.cashback",
+            "title" : {
+              "english" : "Set the cashback of an account",
+              "russian" : "Задайте кэшбэк счёта"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "event" : "spending.opened"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : "↓",
+                "target" : "sidebar.operations",
+                "text" : {
+                  "english" : "Transactions in the sidebar, or ↓ in the empty line",
+                  "russian" : "Пункт «Операции» в боковой панели или ↓ в пустой строке"
+                },
+                "why" : {
+                  "english" : "Every operation in one list, and a search through the whole history.",
+                  "russian" : "Все операции одним списком, поиск — по всей истории."
+                }
+              }
+            ],
+            "id" : "task.spending",
+            "title" : {
+              "english" : "Open the Transactions list",
+              "russian" : "Откройте список «Операции»"
+            }
+          },
+          {
+            "audience" : "everyone",
+            "done" : {
+              "event" : "overview.currencyChart.seen"
+            },
+            "hints" : [
+              {
+                "advances_on_click" : true,
+                "gesture" : null,
+                "keys" : "⌘,",
+                "target" : "settings.overviewTiles",
+                "text" : {
+                  "english" : "Settings → Appearance → the Currency Chart tile",
+                  "russian" : "«Настройки → Оформление» → плитка «График валюты»"
+                },
+                "why" : {
+                  "english" : "The tile shows the rate and how it moved over a week, a month or a year.",
+                  "russian" : "Плитка покажет курс и как он менялся за неделю, месяц или год."
+                }
+              }
+            ],
+            "id" : "task.currencyChart",
+            "title" : {
+              "english" : "Look at a currency chart",
+              "russian" : "Посмотрите график валюты"
+            }
+          }
+        ]
+      },
+      "input" : {
+        "scenario" : "tutorial"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "Help → Tutorial: tasks on sample data, your database is not touched.",
+              "russian" : "«Справка → Учебный режим»: задания на учебных данных, ваша база не трогается."
+            },
+            "id" : "new14.guide",
+            "seconds" : 12,
+            "symbol" : "graduationcap",
+            "target" : null,
+            "title" : {
+              "english" : "A tour and a tutorial",
+              "russian" : "Знакомство и учебный режим"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Settings → Starter Set: categories and limits for the way you live. A set only adds.",
+              "russian" : "«Настройки → Стартовый набор»: категории и лимиты под ваш образ жизни. Набор только добавляет."
+            },
+            "id" : "new14.starter",
+            "seconds" : 12,
+            "symbol" : "shippingbox",
+            "target" : null,
+            "title" : {
+              "english" : "Starter sets",
+              "russian" : "Стартовые наборы"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Every operation in a list of its own. ↓ in the empty line goes to the latest.",
+              "russian" : "Все операции — отдельным списком. ↓ в пустой строке переходит к самой новой."
+            },
+            "id" : "new14.spending",
+            "seconds" : 12,
+            "symbol" : "list.bullet",
+            "target" : "sidebar.operations",
+            "title" : {
+              "english" : "Spending in the sidebar",
+              "russian" : "«Траты» в боковой панели"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A dollar expense without a rate shows «≈ 1,240 ₽» at the central bank's rate. Display only.",
+              "russian" : "Трата в долларах без курса показывает «≈ 1,240 ₽» по курсу ЦБ. Только показ — цифры не меняются."
+            },
+            "id" : "new14.approx",
+            "seconds" : 12,
+            "symbol" : "approximately.equal",
+            "target" : null,
+            "title" : {
+              "english" : "A grey «≈» for other currencies",
+              "russian" : "Серое «≈» для чужой валюты"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A tile with a currency pair over a week, month or year, the rate and the change.",
+              "russian" : "Плитка с парой валют, неделя, месяц или год, курс и изменение."
+            },
+            "id" : "new14.currencyChart",
+            "seconds" : 12,
+            "symbol" : "chart.xyaxis.line",
+            "target" : null,
+            "title" : {
+              "english" : "A currency chart on the Overview",
+              "russian" : "График валюты на Обзоре"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«For whom»: me, somebody else, half each, split evenly. «Pays back?» — a debt or a gift.",
+              "russian" : "«За кого»: себе, за другого, пополам, поровну. «Вернёт?» — долг или подарок."
+            },
+            "id" : "new14.forSomebody",
+            "seconds" : 12,
+            "symbol" : "person.2",
+            "target" : null,
+            "title" : {
+              "english" : "Paying for somebody",
+              "russian" : "Трата за другого"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«transfer 5000 sber tbank» moves money between accounts; it is not spending.",
+              "russian" : "«перевод 5000 сбер т-банк» — перевод со счёта на счёт, а не трата."
+            },
+            "id" : "new14.transfer",
+            "seconds" : 12,
+            "symbol" : "arrow.left.arrow.right",
+            "target" : null,
+            "title" : {
+              "english" : "A transfer from the line",
+              "russian" : "Перевод строкой"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Delete one, close it in full and bring it back from the archive; names may repeat.",
+              "russian" : "Можно удалить, закрыть полностью и вернуть из архива; имена могут совпадать."
+            },
+            "id" : "new14.expected",
+            "seconds" : 12,
+            "symbol" : "tray.and.arrow.down",
+            "target" : null,
+            "title" : {
+              "english" : "Expected income",
+              "russian" : "Ожидаемые поступления"
+            }
+          },
+          {
+            "body" : {
+              "english" : "The form at the side has a line that shows what will be written before it is.",
+              "russian" : "В подробной форме справа — строка, которая сначала показывает, что будет записано."
+            },
+            "id" : "new14.quickEntry",
+            "seconds" : 12,
+            "symbol" : "sidebar.right",
+            "target" : null,
+            "title" : {
+              "english" : "Quick entry at the side",
+              "russian" : "Быстрый набор справа"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.4",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.4"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "A month or a week: what each day cost, costly days marked, payments ahead. ⌘4.",
+              "russian" : "Месяц или неделя: сколько потрачено в каждый день, дорогие дни отмечены, впереди — платежи. ⌘4."
+            },
+            "id" : "new15.calendar",
+            "seconds" : 12,
+            "symbol" : "calendar",
+            "target" : "sidebar.calendar",
+            "title" : {
+              "english" : "A spending calendar",
+              "russian" : "Календарь трат"
+            }
+          },
+          {
+            "body" : {
+              "english" : "The eye button or ⌃⌘H turns every amount into «•••».",
+              "russian" : "Кнопка с глазом или ⌃⌘H — все суммы становятся «•••»."
+            },
+            "id" : "new15.hide",
+            "seconds" : 12,
+            "symbol" : "eye.slash",
+            "target" : null,
+            "title" : {
+              "english" : "Hide amounts",
+              "russian" : "Скрыть суммы"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Settings → General: OhMyMoney locks after idle time and when the Mac locks.",
+              "russian" : "«Настройки → Основные»: «OhMyMoney» закрывается после простоя и при блокировке Mac."
+            },
+            "id" : "new15.lock",
+            "seconds" : 12,
+            "symbol" : "touchid",
+            "target" : null,
+            "title" : {
+              "english" : "A Touch ID lock",
+              "russian" : "Блокировка Touch ID"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Planning → Limits → Suggest Limits…: amounts from what you usually spend.",
+              "russian" : "«Планирование → Лимиты → Предложить лимиты…»: суммы по вашим обычным тратам."
+            },
+            "id" : "new15.limits",
+            "seconds" : 12,
+            "symbol" : "gauge.with.dots.needle.50percent",
+            "target" : null,
+            "title" : {
+              "english" : "Suggested limits",
+              "russian" : "Предложить лимиты"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«pear yesterday at 18:09 325 cashback 9.76» — with the time and the cashback.",
+              "russian" : "«груша вчера в 18:09 325 кэшбек 9.76» — со временем и кэшбэком."
+            },
+            "id" : "new15.line",
+            "seconds" : 12,
+            "symbol" : "text.cursor",
+            "target" : null,
+            "title" : {
+              "english" : "Time and cashback in the line",
+              "russian" : "Время и кэшбэк в строке"
+            }
+          },
+          {
+            "body" : {
+              "english" : "The kind comes first; an operation chosen in a list opens in the form; a transfer is written right there.",
+              "russian" : "Сначала вид операции; выбранная в списке операция открывается в форме на правку; перевод — прямо в форме."
+            },
+            "id" : "new15.form",
+            "seconds" : 12,
+            "symbol" : "sidebar.right",
+            "target" : null,
+            "title" : {
+              "english" : "The form at the side",
+              "russian" : "Форма справа"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.5",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.5"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "New debt → «Education loan (state programme)»: 3 %, a grace period paying 40 % → 60 % → 100 % of the interest, then 15 years of main debt.",
+              "russian" : "Новый долг → «Образовательный кредит (госпрограмма)»: 3 %, льготный период с 40 % → 60 % → 100 % процентов, затем 15 лет основного долга."
+            },
+            "id" : "new16.educationLoan",
+            "seconds" : 12,
+            "symbol" : "graduationcap",
+            "target" : null,
+            "title" : {
+              "english" : "An education loan",
+              "russian" : "Образовательный кредит"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«Add Tranche…» is an expense in «Education» and grows the debt. A payment pays the interest first, and only the interest is spending.",
+              "russian" : "«Добавить транш…» — расход в «Образовании», долг растёт. Платёж сначала гасит проценты: расходом считаются только они."
+            },
+            "id" : "new16.tranche",
+            "seconds" : 12,
+            "symbol" : "banknote",
+            "target" : null,
+            "title" : {
+              "english" : "Tranches and the interest in payments",
+              "russian" : "Транши и проценты в платежах"
+            }
+          },
+          {
+            "body" : {
+              "english" : "In the account editor, «The balance earns interest»: the rate, the payout, capitalisation. The account screen shows what was earned and asks when a payout does not come.",
+              "russian" : "В редакторе счёта — «На остаток начисляются проценты»: ставка, выплата, капитализация. Экран счёта покажет начисленное и спросит, если выплата не пришла."
+            },
+            "id" : "new16.deposits",
+            "seconds" : 12,
+            "symbol" : "percent",
+            "target" : null,
+            "title" : {
+              "english" : "Deposits and savings accounts",
+              "russian" : "Вклады и накопительные счета"
+            }
+          },
+          {
+            "body" : {
+              "english" : "The forecast for the end of the month adds a grey «Interest ≈» line. «Record…» makes them income.",
+              "russian" : "Прогноз на конец месяца добавляет серую строку «Проценты ≈». «Записать…» — и они становятся доходом."
+            },
+            "id" : "new16.forecast",
+            "seconds" : 12,
+            "symbol" : "chart.line.uptrend.xyaxis",
+            "target" : null,
+            "title" : {
+              "english" : "Interest in the account forecast",
+              "russian" : "Проценты в прогнозе счёта"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.6",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.6"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "What you have minus what you owe: accounts, deposits, property and debts, with a chart of month ends. ⌘5.",
+              "russian" : "Что есть минус что должен: счета, вклады, имущество и долги — и график по концам месяцев. ⌘5."
+            },
+            "id" : "new17.capital",
+            "seconds" : 12,
+            "symbol" : "building.columns",
+            "target" : "sidebar.capital",
+            "title" : {
+              "english" : "Capital",
+              "russian" : "Капитал"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A car, a brokerage account, a flat: «Add property…», then «New valuation…» — the value on a day goes into the capital.",
+              "russian" : "Машина, брокерский счёт, квартира: «Добавить имущество…», потом «Новая оценка…» — стоимость на дату входит в капитал."
+            },
+            "id" : "new17.assets",
+            "seconds" : 12,
+            "symbol" : "car",
+            "target" : null,
+            "title" : {
+              "english" : "Property",
+              "russian" : "Имущество"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«Accounts and categories…»: mark the cushion accounts and the essential spending, and Capital says: «Without income you would last 3.5 months».",
+              "russian" : "«Счета и категории…» — отметьте счета подушки и необходимые траты, и «Капитал» скажет: «Без дохода вы проживёте 3,5 месяца»."
+            },
+            "id" : "new17.cushion",
+            "seconds" : 12,
+            "symbol" : "lifepreserver",
+            "target" : null,
+            "title" : {
+              "english" : "A safety cushion",
+              "russian" : "Подушка безопасности"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«Goal…» sets a cushion of N months and what to put aside each month. «Keep the cushion out of the free sum» is in «Free sum» and Settings → Planning.",
+              "russian" : "«Цель…» — подушка на N месяцев и сколько откладывать в месяц. «Не считать подушку в свободной сумме» — в «Свободной сумме» и «Настройки → Планирование»."
+            },
+            "id" : "new17.cushionGoal",
+            "seconds" : 12,
+            "symbol" : "target",
+            "target" : null,
+            "title" : {
+              "english" : "A cushion goal",
+              "russian" : "Цель подушки"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.7",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.7"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "Tiles sit in «Money», «Plan» and «Analysis», and a group folds away. «Edit» drags a tile, moves it to another group or hides it; the same is in Settings → Appearance.",
+              "russian" : "Плитки разложены на «Деньги», «План» и «Анализ», группу можно свернуть. «Изменить» — перетащить плитку, перенести в другую группу, скрыть; то же — в «Настройки → Оформление»."
+            },
+            "id" : "new18.overview",
+            "seconds" : 12,
+            "symbol" : "square.grid.2x2",
+            "target" : "sidebar.overview",
+            "title" : {
+              "english" : "Every Overview tile, in groups",
+              "russian" : "Все плитки «Обзора» — по группам"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Click a tile: its figure line by line, the rule in one sentence, and «Open in …» where it lives.",
+              "russian" : "Щёлкните плитку: её число по строкам, правило одной фразой и «Открыть в …» — туда, где это живёт."
+            },
+            "id" : "new18.why",
+            "seconds" : 12,
+            "symbol" : "questionmark.circle",
+            "target" : null,
+            "title" : {
+              "english" : "«Why so»",
+              "russian" : "«Почему так»"
+            }
+          },
+          {
+            "body" : {
+              "english" : "On top: what you can still spend, the «Next 14 days» ribbon, blocks as cards with the nearest first and «Show all». The «+» button adds a payment, a subscription, a goal…",
+              "russian" : "Сверху — сколько ещё можно потратить, лента «Ближайшие 14 дней», блоки карточками, в длинных — ближайшие и «Показать все». Кнопка «+» добавляет платёж, подписку, цель…"
+            },
+            "id" : "new18.planning",
+            "seconds" : 12,
+            "symbol" : "calendar.badge.clock",
+            "target" : "sidebar.planning",
+            "title" : {
+              "english" : "A shorter Planning",
+              "russian" : "Планирование короче"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«Lock OhMyMoney» opens with its own password or Touch ID. Forgot it? Reset it with the Mac password.",
+              "russian" : "«Блокировать OhMyMoney» открывается своим паролем или Touch ID. Забыли пароль — сбросьте паролем Mac."
+            },
+            "id" : "new18.password",
+            "seconds" : 12,
+            "symbol" : "lock",
+            "target" : null,
+            "title" : {
+              "english" : "A lock password",
+              "russian" : "Пароль блокировки"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Closing the main window quits the app. Analytics, Transactions and Reports are separate windows with no tabs, over a full-screen window. The tutorial lights up where to click.",
+              "russian" : "Закрыли главное окно — приложение вышло. Аналитика, Операции и Отчёты — отдельные окна без вкладок, на полном экране — поверх. Учебный режим подсвечивает, куда нажать."
+            },
+            "id" : "new18.windows",
+            "seconds" : 12,
+            "symbol" : "macwindow",
+            "target" : null,
+            "title" : {
+              "english" : "Windows and hints",
+              "russian" : "Окна и подсказки"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.8",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.8"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "An instalment plan in parts — say 4 payments every two weeks —, the markup seen in every payment, and the «Instalments» tile says how much is still owed. A loan has its fees, insurance and its real rate.",
+              "russian" : "Рассрочка частями — например, 4 платежа раз в две недели, переплата видна в каждом платеже, а плитка «Рассрочки» — сколько висит. У кредита — комиссии и страховка и настоящая ставка."
+            },
+            "id" : "new19.instalments",
+            "seconds" : 12,
+            "symbol" : "creditcard.and.123",
+            "target" : "sidebar.debts",
+            "title" : {
+              "english" : "Instalments and the true cost",
+              "russian" : "Рассрочки и честная стоимость"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A limit, a statement and 25 days: «Pay by … with no interest» and the minimum payment. Missed it — interest ≈. Cash comes with a fee and no grace period.",
+              "russian" : "Лимит, выписка и 25 дней: «Внести до … без процентов» и минимальный платёж. Не успели — проценты ≈. Снятие наличных — без льготного периода и с комиссией."
+            },
+            "id" : "new19.creditCard",
+            "seconds" : 12,
+            "symbol" : "creditcard",
+            "target" : null,
+            "title" : {
+              "english" : "A credit card as the bank keeps it",
+              "russian" : "Кредитка как в банке"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A payment above the due asks: a shorter term, a smaller payment, or a payment ahead. A planned early repayment reminds you to file the application. «Payoff ladder» — avalanche or snowball.",
+              "russian" : "Платёж сверх срока спрашивает: уменьшить срок, платёж или это платёж вперёд. Плановая досрочка напомнит подать заявление. «Лестница погашения» — лавиной или снежным комом."
+            },
+            "id" : "new19.prepay",
+            "seconds" : 12,
+            "symbol" : "arrow.down.right.circle",
+            "target" : null,
+            "title" : {
+              "english" : "Early repayment and the ladder",
+              "russian" : "Досрочка и лестница"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Rules like «10 % to a goal», and after the salary «Allocate…»: contributions and transfers in one step, «Unallocated» in sight. «Until the 25th» for half a month, and the rest of the month into the cushion.",
+              "russian" : "Правила вроде «10 % в цель» — и после зарплаты «Распределить…»: взносы и переводы одним шагом, «Нераспределено» видно. «До 25-го» — на половину месяца, остаток месяца — в подушку."
+            },
+            "id" : "new19.allocation",
+            "seconds" : 12,
+            "symbol" : "chart.pie",
+            "target" : null,
+            "title" : {
+              "english" : "Allocating the salary",
+              "russian" : "Распределение зарплаты"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«I am self-employed» is in Settings → Planning. The tax counts itself: «≈ not your money», pay by the 28th, the deduction left and the limit of the year.",
+              "russian" : "«Я самозанятый» — в «Настройки → Планирование». Налог считается сам: «≈ не ваши деньги», заплатить до 28-го, остаток вычета и лимит года."
+            },
+            "id" : "new19.selfEmployed",
+            "seconds" : 12,
+            "symbol" : "person.text.rectangle",
+            "target" : null,
+            "title" : {
+              "english" : "Self-employment",
+              "russian" : "Самозанятость"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«Transactions» instead of «Spending». Settings with a search, the text size and how a currency looks — a code, a symbol or a name. Your own currencies with a rate, the main card of an account, folded groups in Capital.",
+              "russian" : "«Операции» вместо «Трат». Настройки с поиском, размер шрифта и вид валюты — код, значок или название. Свои валюты с курсом, основная карта счёта, свёрнутые группы «Капитала»."
+            },
+            "id" : "new19.easier",
+            "seconds" : 12,
+            "symbol" : "slider.horizontal.3",
+            "target" : "sidebar.operations",
+            "title" : {
+              "english" : "Easier",
+              "russian" : "Удобнее"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.9",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.9"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "The app is called OhMyMoney in both languages; the site is OhMyMoney.ru. Your data, copies and updates are the same, nothing to do.",
+              "russian" : "Приложение называется OhMyMoney на обоих языках; сайт — OhMyMoney.ru. Данные, копии и обновления прежние, ничего делать не нужно."
+            },
+            "id" : "new110.name",
+            "seconds" : 12,
+            "symbol" : "sparkles",
+            "target" : null,
+            "title" : {
+              "english" : "Now it is OhMyMoney",
+              "russian" : "Теперь — OhMyMoney"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«Transactions» is split by day only: incomes, expenses, refunds and transfers in one list by time, the day's total in the header. ⌃⌘F is full screen.",
+              "russian" : "«Операции» делятся только по дням: доходы, расходы, возвраты и переводы — одним списком по времени, итог дня в заголовке. ⌃⌘F — полный экран."
+            },
+            "id" : "new110.byDay",
+            "seconds" : 12,
+            "symbol" : "calendar",
+            "target" : "sidebar.operations",
+            "title" : {
+              "english" : "Transactions by day",
+              "russian" : "Операции по дням"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Pick another person and the app asks whether they will pay it back. What they send beyond the parts is income in «Paid for others». A thing returned from an instalment can take off the debt the overpayment of the parts still to pay.",
+              "russian" : "Выбрали другого человека — приложение спросит, вернёт ли он деньги. Присланное сверх частей — доход в «Для оплаты чего-либо». Вещь, возвращённую из рассрочки, можно списать с долга вместе с переплатой за оставшиеся части."
+            },
+            "id" : "new110.forOthers",
+            "seconds" : 12,
+            "symbol" : "person.2",
+            "target" : null,
+            "title" : {
+              "english" : "Paying for others",
+              "russian" : "За другого"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Settings → Accounts no longer opens an empty window, the list of sections has no stray button, the credit-history reminder has no link, and the day number in the Overview calendar stays on one line.",
+              "russian" : "«Настройки → Счета» больше не открывается пустым окном, у списка разделов нет лишней кнопки, у напоминания о кредитной истории нет ссылки, число в календаре Обзора в одну строку."
+            },
+            "id" : "new110.fixes",
+            "seconds" : 12,
+            "symbol" : "wrench.and.screwdriver",
+            "target" : null,
+            "title" : {
+              "english" : "Fixes",
+              "russian" : "Исправления"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.10",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.10"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "The «What if…» window (the Window menu and a button in Planning): type a purchase, a loan, an early repayment, a sum put aside or a loss of income — and see month by month how much free money is left and when it runs short. Nothing is written.",
+              "russian" : "Окно «Что если…» (меню «Окно» и кнопка в «Планировании»): впишите покупку, кредит, досрочку, откладывание или потерю дохода — и увидите по месяцам, сколько останется свободных денег и когда их не хватит. Ничего не записывается."
+            },
+            "id" : "new111.whatIf",
+            "seconds" : 12,
+            "symbol" : "questionmark.circle",
+            "target" : "sidebar.planning",
+            "title" : {
+              "english" : "What if…",
+              "russian" : "Что если…"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A scenario can be named and saved, opened from the «Saved» menu and deleted; saving is one step of ⌘Z. A scenario keeps only the changes and is worked out from today's numbers every time.",
+              "russian" : "Сценарий можно назвать и сохранить, открыть из меню «Сохранённые» и удалить; сохранение — один шаг ⌘Z. Сценарий хранит только изменения и каждый раз считается от сегодняшних цифр."
+            },
+            "id" : "new111.scenarios",
+            "seconds" : 12,
+            "symbol" : "tray.full",
+            "target" : null,
+            "title" : {
+              "english" : "Scenarios",
+              "russian" : "Сценарии"
+            }
+          },
+          {
+            "body" : {
+              "english" : "The goals in Planning are dragged into any order. Until you move one, the nearest by its day comes first; after the first drag the order is yours.",
+              "russian" : "Цели в «Планировании» переставляются перетаскиванием. Пока вы ничего не двигали, ближайшая по сроку первой; после первого перетаскивания порядок ваш."
+            },
+            "id" : "new111.goalOrder",
+            "seconds" : 12,
+            "symbol" : "arrow.up.arrow.down",
+            "target" : "planning.addGoal",
+            "title" : {
+              "english" : "The order of the goals",
+              "russian" : "Порядок целей"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.11",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.11"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "A backup's name says what it is: «2026-10-06 23.32 · 1.12.0 · after a change». In Settings → Backups every copy shows how many operations it holds and when the last one was; «Compare with the current» shows what was added, what vanished and what changed.",
+              "russian" : "Имя копии говорит, что это: «2026-10-06 23.32 · 1.12.0 · после правки». В «Настройки → Бэкапы» у каждой копии видно, сколько в ней операций и когда была последняя; «Сравнить с текущей» показывает, что добавилось, пропало и изменилось."
+            },
+            "id" : "new112.names",
+            "seconds" : 12,
+            "symbol" : "externaldrive",
+            "target" : null,
+            "title" : {
+              "english" : "Backups you can read",
+              "russian" : "Копии, которые понятны"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Once a day a copy of its own is made, and beside it and beside the copy before an update lies a folder of CSV files and a README: your data can be read without the app. The folder stays on this Mac; only the database goes to iCloud.",
+              "russian" : "Раз в день делается отдельная копия, и рядом с ней и с копией «перед обновлением» лежит папка с CSV и README: данные можно посмотреть без приложения. Папка остаётся на этом Mac; в iCloud уходит только база."
+            },
+            "id" : "new112.readable",
+            "seconds" : 12,
+            "symbol" : "doc.text.magnifyingglass",
+            "target" : null,
+            "title" : {
+              "english" : "The copy of the day and a readable version",
+              "russian" : "Копия дня и читаемая версия"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Today every copy is kept, for a week one a day, for a year one a week, then one a month. Copies made before an update are never deleted. Short of room, «Free up space…» shows the list and deletes it only after your Yes.",
+              "russian" : "Сегодня хранится каждая копия, неделю — по одной в день, год — по одной в неделю, дальше — по одной в месяц. Копии «перед обновлением» не удаляются никогда. Мало места — «Освободить место…» покажет список и удалит его только после вашего «Да»."
+            },
+            "id" : "new112.thinning",
+            "seconds" : 12,
+            "symbol" : "calendar.badge.clock",
+            "target" : null,
+            "title" : {
+              "english" : "Old copies thin out by themselves",
+              "russian" : "Старые копии редеют сами"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Once a week the database checks itself, quietly; a problem is told in «Worth a look». «Check now» is a button, and «Repair» makes a copy first. A transfer archive can also be compared with the current database.",
+              "russian" : "Раз в неделю база проверяется сама, тихо; о проблеме скажет строка в «Стоит посмотреть». «Проверить сейчас» — по кнопке, «Исправить» сначала делает копию. Архив переноса тоже можно сравнить с текущей базой."
+            },
+            "id" : "new112.check",
+            "seconds" : 12,
+            "symbol" : "stethoscope",
+            "target" : null,
+            "title" : {
+              "english" : "A check of the database",
+              "russian" : "Проверка базы"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.12",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.12"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "While a trip is on, a strip over the window tells where, until which day, the currency and the budget, and under it «Spent today / left for the day». New spending takes the currency and the event of the trip. The morning after the last day there is «Welcome back!» with the summary and an «Extend» button.",
+              "russian" : "Пока поездка идёт, над окном — её строка: куда, до какого дня, валюта и бюджет, а под ней «Сегодня потрачено / осталось на день». Новые траты берут валюту и событие поездки. Наутро после последнего дня — «С возвращением!» с итогом и кнопкой «Продлить»."
+            },
+            "id" : "new113.trip",
+            "seconds" : 12,
+            "symbol" : "airplane",
+            "target" : null,
+            "title" : {
+              "english" : "Trips",
+              "russian" : "Путешествия"
+            }
+          },
+          {
+            "body" : {
+              "english" : "What the trip cost over all of its operations, tickets bought three months ago included: by day, by category, by currency and against the budget. Below, settling up with the company: what each person still owes you. The day of a purchase stays the day it was recorded on, even after the Mac is back in Moscow.",
+              "russian" : "Сколько поездка обошлась — по всем её операциям, и билетам, купленным за три месяца: по дням, по категориям, по валютам и против бюджета. Ниже — расчёт с компанией: что вам ещё должен каждый человек. День траты остаётся днём, в котором она записана, даже когда Mac вернулся в Москву."
+            },
+            "id" : "new113.summary",
+            "seconds" : 12,
+            "symbol" : "list.bullet.rectangle",
+            "target" : null,
+            "title" : {
+              "english" : "The trip summary",
+              "russian" : "Итог поездки"
+            }
+          },
+          {
+            "body" : {
+              "english" : "«Cards abroad…»: type the conversion and ATM fees from the tariff and the app shows which card loses least. «Capital» now names the exchange-rate difference for the month and the year: how many rubles the rate brought on your accounts. It is neither income nor expense.",
+              "russian" : "«Карты за границей…»: впишите комиссию конвертации и банкомата из тарифа — приложение покажет, какая карта теряет меньше. «Капитал» теперь называет курсовую разницу за месяц и за год: сколько рублей принёс курс валюты на ваших счетах. Это не доход и не расход."
+            },
+            "id" : "new113.rate",
+            "seconds" : 12,
+            "symbol" : "creditcard",
+            "target" : "sidebar.capital",
+            "title" : {
+              "english" : "Cards and the rate",
+              "russian" : "Карты и курс"
+            }
+          }
+        ],
+        "id" : "whatsNew.1.13",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.1.13"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "OhMyMoney has actions in Shortcuts: add an operation with a line, as in the entry line, change, delete, find, the summary of a month and the export of a month as Markdown, which can run on a schedule. Writes pass the same checks, are undone with ⌘Z and do nothing while the app is locked or read-only.",
+              "russian" : "В «Быстрых командах» у OhMyMoney есть действия: добавить операцию строкой, как в строке ввода, изменить, удалить, найти, сводка месяца и экспорт месяца в Markdown — его можно запускать по расписанию. Записи проходят те же проверки, отменяются ⌘Z и не работают при блокировке и в режиме «Только просмотр»."
+            },
+            "id" : "new27.shortcuts",
+            "seconds" : 12,
+            "symbol" : "square.stack.3d.up",
+            "target" : null,
+            "title" : {
+              "english" : "Shortcuts and AppleScript",
+              "russian" : "«Быстрые команды» и AppleScript"
+            }
+          },
+          {
+            "body" : {
+              "english" : "The day before a payment, «Payment due tomorrow» with «Record Payment» right in the notification; also when a limit is nearly spent and when a summary is ready. What they say about amounts and hidden accounts is chosen in Settings → Privacy.",
+              "russian" : "Накануне платежа — «Платёж завтра» с кнопкой «Записать оплату» прямо в уведомлении; ещё — когда лимит почти исчерпан и когда готовы итоги. Что они говорят о суммах и скрытых счетах, выбирается в «Настройки → Приватность»."
+            },
+            "id" : "new27.notifications",
+            "seconds" : 12,
+            "symbol" : "bell.badge",
+            "target" : null,
+            "title" : {
+              "english" : "Notifications",
+              "russian" : "Уведомления"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Turn it on in Settings → Privacy and operations are found with ⌘Space: the description and the place only, no amounts, no hidden accounts. The Focus filter «Hide Amounts» hides the amounts while, say, a work Focus is on.",
+              "russian" : "Включите в «Настройки → Приватность» — и операции находятся через ⌘Пробел: только описание и место, без сумм, без скрытых счетов. Фильтр фокуса «Скрыть суммы» прячет суммы, пока идёт, например, рабочий фокус."
+            },
+            "id" : "new27.spotlight",
+            "seconds" : 12,
+            "symbol" : "magnifyingglass",
+            "target" : null,
+            "title" : {
+              "english" : "Spotlight and Focus",
+              "russian" : "Spotlight и фокус"
+            }
+          },
+          {
+            "body" : {
+              "english" : "⌥⌘N opens a section in a window of its own: two accounts or two sections side by side. Selected operations drag into Numbers and Mail as a table. ⌘P prints Operations and Reports; Summaries have «Print…» and «Markdown…». The «Compact» button packs a list tighter.",
+              "russian" : "⌥⌘N открывает раздел в отдельном окне — два счёта или два раздела рядом. Выделенные операции перетаскиваются в Numbers и Почту таблицей. ⌘P печатает «Операции» и «Отчёты», в «Итогах» — «Печать…» и «Markdown…». Кнопка «Компактно» уплотняет список."
+            },
+            "id" : "new27.windows",
+            "seconds" : 12,
+            "symbol" : "macwindow.on.rectangle",
+            "target" : null,
+            "title" : {
+              "english" : "Windows, Numbers, printing",
+              "russian" : "Окна, Numbers, печать"
+            }
+          }
+        ],
+        "id" : "whatsNew.2.7",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.2.7"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "When nothing was written for a few days, «Worth a look» offers «Restore from balances»: type what is on the accounts now, and the app shows how much spending went unwritten and helps lay it out over the days.",
+              "russian" : "Если несколько дней ничего не записано, в «Стоит посмотреть» появится «Восстановить по остаткам»: введите, сколько сейчас на счетах, — приложение покажет, сколько трат не записано, и поможет разложить их по дням."
+            },
+            "id" : "new28.missed",
+            "seconds" : 12,
+            "symbol" : "calendar.badge.exclamationmark",
+            "target" : null,
+            "title" : {
+              "english" : "Missed a few days?",
+              "russian" : "Пропустили несколько дней?"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Days with entries make a streak; one day missed a week does not break it, and a day without spending is marked with one button in the evening. Badges for streaks and for a count every month are in «Summaries», with no pop-ups and no contests.",
+              "russian" : "Дни с записями складываются в серию; один пропуск в неделю её не рвёт, а день без трат можно отметить вечером одной кнопкой. Значки за серии и за сверку каждый месяц — в «Итогах», без всплывающих окон и соревнований."
+            },
+            "id" : "new28.streak",
+            "seconds" : 12,
+            "symbol" : "flame",
+            "target" : null,
+            "title" : {
+              "english" : "Streak and badges",
+              "russian" : "Серия и значки"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A goal now has a note on why you save for it. The app shows it when the goal money looks spent, the plan is lowered or the goal is deleted.",
+              "russian" : "У цели теперь есть заметка — зачем вы на неё копите. Приложение напомнит её, когда деньги цели потрачены, взнос уменьшен или цель удаляется."
+            },
+            "id" : "new28.why",
+            "seconds" : 12,
+            "symbol" : "heart.text.square",
+            "target" : "sidebar.planning",
+            "title" : {
+              "english" : "Why I save",
+              "russian" : "Зачем коплю"
+            }
+          },
+          {
+            "body" : {
+              "english" : "Help → Lessons: the cushion, loans, deposits, deductions and cashback, five cards each. New users get a checklist of the first month by days and the beginner mode, where the complex sections stay dimmed until they have something to show.",
+              "russian" : "«Справка → Уроки»: подушка, кредиты, вклады, вычеты и кэшбэк — по пять карточек. Новым пользователям — список дел первого месяца по дням и режим новичка, в котором сложные разделы приглушены, пока им нечего показать."
+            },
+            "id" : "new28.lessons",
+            "seconds" : 12,
+            "symbol" : "graduationcap",
+            "target" : null,
+            "title" : {
+              "english" : "Lessons and the first month",
+              "russian" : "Уроки и первый месяц"
+            }
+          }
+        ],
+        "id" : "whatsNew.2.8",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.2.8"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "A rule and an account can have a monthly cashback cap and the day the bank opens the choice of categories. At the start of the month a sheet suggests the categories and maps the bank's categories to yours; «Which card here» names the card, and «Worth a look» shows cashback missed over three months.",
+              "russian" : "У правила и у счёта можно задать месячный лимит кэшбэка и день, когда банк открывает выбор категорий. В начале месяца лист предложит категории и сопоставит категории банка с вашими; «Какая карта здесь» подскажет карту, а «Стоит посмотреть» — упущенный кэшбэк за три месяца."
+            },
+            "id" : "new29.cashback",
+            "seconds" : 12,
+            "symbol" : "percent",
+            "target" : null,
+            "title" : {
+              "english" : "Cashback with a cap and a choice",
+              "russian" : "Кэшбэк с лимитом и выбором"
+            }
+          },
+          {
+            "body" : {
+              "english" : "An operation has a «History» tab: who changed it, when and on which device. A delete against an edit is settled by time. The exchange key lives in the keychain, and a recovery sheet of 24 words with a QR code can be printed.",
+              "russian" : "В операции появилась вкладка «История»: кто и когда её менял, с каким устройством. Удаление против правки решает время. Ключ обмена хранится в связке ключей, а запасной листок из 24 слов с QR-кодом можно напечатать."
+            },
+            "id" : "new29.history",
+            "seconds" : 12,
+            "symbol" : "clock.arrow.circlepath",
+            "target" : null,
+            "title" : {
+              "english" : "History of changes",
+              "russian" : "История изменений"
+            }
+          }
+        ],
+        "id" : "whatsNew.2.9",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.2.9"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "«File → Move In from Another App…» (Settings → Accounts on iPhone and iPad) reads exports of CoinKeeper, Zenmoney, Money Manager and any spreadsheet: CSV, tab-separated text and Excel. Columns are guessed, accounts and categories are paired with yours, and a preview shows before anything is written. A copy of the database is made first, and one ⌘Z takes the whole move back.",
+              "russian" : "«Файл → Перенести из другого приложения…» (на iPhone и iPad — «Настройки → Счета») читает выгрузки CoinKeeper, Zenmoney, Money Manager и любой таблицы: CSV, текст с табуляцией и Excel. Колонки угадываются, счета и категории сопоставляются с вашими, перед записью виден предпросмотр. Сначала делается копия базы, а один ⌘Z возвращает весь перенос."
+            },
+            "id" : "new211.moveIn",
+            "seconds" : 12,
+            "symbol" : "square.and.arrow.down.on.square",
+            "target" : null,
+            "title" : {
+              "english" : "Moving in from another app",
+              "russian" : "Переезд из другого приложения"
+            }
+          }
+        ],
+        "id" : "whatsNew.2.11",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.2.11"
+      }
+    },
+    {
+      "expected" : {
+        "cards" : [
+          {
+            "body" : {
+              "english" : "Pass a text or a push through Shortcuts and a notification offers to record the operation (straight away, without asking, if you set so). Duplicates are not offered again, the shop names you give are remembered, the bank's balance is compared with the account's, and the text itself is never stored.",
+              "russian" : "Передайте СМС или пуш через «Быстрые команды» — уведомление предложит записать операцию (можно сразу, без вопроса, в настройках). Повторы не предлагаются, названия магазинов, которые вы даёте, запоминаются, остаток банка сверяется со счётом, а сам текст не сохраняется."
+            },
+            "id" : "new213.messages",
+            "seconds" : 12,
+            "symbol" : "message.badge",
+            "target" : null,
+            "title" : {
+              "english" : "Bank texts and pushes",
+              "russian" : "СМС и пуш банка"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A block keeps its last value while the new one is counted and does not flash «Calculating». A figure counted before the last write says «as of HH:MM» in grey beside it.",
+              "russian" : "Блок держит прежнее значение, пока считается новое, и не мигает «Считается». Если цифра посчитана до последней записи, рядом серым стоит «цифры от ЧЧ:ММ»."
+            },
+            "id" : "new213.quiet",
+            "seconds" : 12,
+            "symbol" : "arrow.triangle.2.circlepath",
+            "target" : null,
+            "title" : {
+              "english" : "Figures recount quietly",
+              "russian" : "Цифры пересчитываются молча"
+            }
+          },
+          {
+            "body" : {
+              "english" : "A statement row you have already entered by hand merges with it, and the pairs found are confirmed first: nothing is written without your Yes.",
+              "russian" : "Строка выписки, которую вы уже ввели руками, сливается с ней, а найденные пары сначала подтверждаются — ничего не записывается без вашего «Да»."
+            },
+            "id" : "new213.statement",
+            "seconds" : 12,
+            "symbol" : "doc.text.magnifyingglass",
+            "target" : null,
+            "title" : {
+              "english" : "A statement learns from your entries",
+              "russian" : "Выписка учится на вашем вводе"
+            }
+          },
+          {
+            "body" : {
+              "english" : "On the Mac and the iPad the sections are in the sidebar, and ⌘1…⌘9 open them in order. On the iPhone the bar at the bottom holds four sections and «More»: icons by default, the chosen section shows its name. On the Mac, «Show Where to Click» in the Help menu walks through all nine.",
+              "russian" : "На Mac и iPad разделы — в боковой панели, ⌘1…⌘9 открывают их по порядку. На iPhone внизу четыре раздела и «Ещё»: по умолчанию значки, у выбранного раздела видна подпись. На Mac «Показать, куда нажимать» в меню «Справка» проведёт по всем девяти."
+            },
+            "id" : "new213.navigation",
+            "seconds" : 12,
+            "symbol" : "sidebar.left",
+            "target" : "sidebar.overview",
+            "title" : {
+              "english" : "New navigation",
+              "russian" : "Новая навигация"
+            }
+          }
+        ],
+        "id" : "whatsNew.2.13",
+        "revision" : 1,
+        "tasks" : [
+
+        ]
+      },
+      "input" : {
+        "scenario" : "whatsNew.2.13"
+      }
+    },
+    {
+      "expected" : {
+        "scenario" : {
+          "cards" : [
+            {
+              "body" : {
+                "english" : "A safety cushion is a reserve for the unexpected: an illness, a repair, a break in work. It is not a goal to buy something, but money for a rainy day.",
+                "russian" : "Подушка безопасности — запас на непредвиденное: болезнь, ремонт, паузу в работе. Это не цель «на что-то», а деньги на случай."
+              },
+              "id" : "lesson.cushion.what",
+              "seconds" : 15,
+              "symbol" : "lifepreserver",
+              "target" : null,
+              "title" : {
+                "english" : "What it is",
+                "russian" : "Что это"
+              }
+            },
+            {
+              "body" : {
+                "english" : "A cushion is counted in months of the spending you cannot do without: housing, food, phone, loan payments. How many months you want is up to you.",
+                "russian" : "Подушку считают в месяцах обязательных трат — тех, без которых не обойтись: жильё, еда, связь, платежи по кредитам. Сколько месяцев нужно, решаете вы."
+              },
+              "id" : "lesson.cushion.size",
+              "seconds" : 15,
+              "symbol" : "ruler",
+              "target" : null,
+              "title" : {
+                "english" : "How it is measured",
+                "russian" : "Как её измеряют"
+              }
+            },
+            {
+              "body" : {
+                "english" : "A cushion has to be there quickly and whole, so it is kept where the money can be taken out any day, and apart from everyday money, where it is harder to spend by accident.",
+                "russian" : "Подушка нужна быстро и без потерь, поэтому её держат там, откуда деньги можно забрать в любой день, и отдельно от денег на каждый день — так её труднее потратить случайно."
+              },
+              "id" : "lesson.cushion.where",
+              "seconds" : 15,
+              "symbol" : "building.columns",
+              "target" : null,
+              "title" : {
+                "english" : "Where it is kept",
+                "russian" : "Где её держат"
+              }
+            },
+            {
+              "body" : {
+                "english" : "A cushion is gathered little by little: a share of every income. The allocation of income offers to put it aside as soon as the income is written down.",
+                "russian" : "Подушку собирают понемногу: часть каждого дохода. «Распределение дохода» предложит отложить её сразу, как только доход записан."
+              },
+              "id" : "lesson.cushion.build",
+              "seconds" : 15,
+              "symbol" : "arrow.up.right",
+              "target" : null,
+              "title" : {
+                "english" : "How it grows",
+                "russian" : "Как она растёт"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Mark an account as the cushion in its settings, and Capital shows how many months of the spending you cannot do without it covers.",
+                "russian" : "Отметьте счёт как подушку в его настройках — «Капитал» покажет, на сколько месяцев обязательных трат её хватит."
+              },
+              "id" : "lesson.cushion.app",
+              "seconds" : 15,
+              "symbol" : "chart.pie",
+              "target" : "sidebar.capital",
+              "title" : {
+                "english" : "In OhMyMoney",
+                "russian" : "В OhMyMoney"
+              }
+            }
+          ],
+          "id" : "lesson.cushion",
+          "revision" : 1,
+          "tasks" : [
+
+          ]
+        },
+        "symbol" : "lifepreserver",
+        "title" : {
+          "english" : "The safety cushion",
+          "russian" : "Подушка безопасности"
+        }
+      },
+      "input" : {
+        "lesson" : "cushion"
+      }
+    },
+    {
+      "expected" : {
+        "scenario" : {
+          "cards" : [
+            {
+              "body" : {
+                "english" : "The rate is the bank's price of money for a year. A loan may also cost insurance and fees; all of it together is called the full cost of the loan in the contract.",
+                "russian" : "Ставка — цена денег банка за год. Кредит может стоить и страховки, и комиссии; всё вместе в договоре называется полной стоимостью кредита (ПСК)."
+              },
+              "id" : "lesson.loans.cost",
+              "seconds" : 15,
+              "symbol" : "percent",
+              "target" : null,
+              "title" : {
+                "english" : "What a loan costs",
+                "russian" : "Сколько стоит кредит"
+              }
+            },
+            {
+              "body" : {
+                "english" : "With an annuity payment the sum is the same every month, and early on more of it is interest. With a differentiated one the debt is paid in equal parts, and the payment falls over time.",
+                "russian" : "При аннуитетном платеже сумма каждый месяц одна и та же, и в начале в ней больше процентов. При дифференцированном долг гасится равными частями, и платёж со временем уменьшается."
+              },
+              "id" : "lesson.loans.schedule",
+              "seconds" : 15,
+              "symbol" : "calendar",
+              "target" : null,
+              "title" : {
+                "english" : "Annuity and differentiated",
+                "russian" : "Аннуитет и дифференцированный"
+              }
+            },
+            {
+              "body" : {
+                "english" : "An early payment lowers either the payment or the term. A shorter term usually means less interest, a smaller payment an easier month. Debts shows both figures before you decide.",
+                "russian" : "Досрочный платёж уменьшает либо платёж, либо срок. Меньший срок обычно значит меньше процентов, меньший платёж — свободнее месяц. «Долги» покажут обе цифры до того, как вы решите."
+              },
+              "id" : "lesson.loans.early",
+              "seconds" : 15,
+              "symbol" : "forward",
+              "target" : "sidebar.debts",
+              "title" : {
+                "english" : "Paying early",
+                "russian" : "Досрочное погашение"
+              }
+            },
+            {
+              "body" : {
+                "english" : "A credit card has a grace period: pay back the whole debt by the date of the statement and no interest is charged. Cash and transfers from a credit card often cost a fee.",
+                "russian" : "У кредитки есть льготный период: если вернуть всю задолженность до даты из выписки, проценты не начисляются. Снятие наличных и переводы с кредитки часто стоят комиссии."
+              },
+              "id" : "lesson.loans.card",
+              "seconds" : 15,
+              "symbol" : "creditcard.and.123",
+              "target" : null,
+              "title" : {
+                "english" : "A credit card",
+                "russian" : "Кредитная карта"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Debt load is the share of income that goes to the payments of debts. Planning shows it and how it changed; what share feels right is your call.",
+                "russian" : "Долговая нагрузка — доля дохода, которая уходит на платежи по долгам. «Планирование» показывает её и как она менялась; какая доля для вас удобна, решаете вы."
+              },
+              "id" : "lesson.loans.load",
+              "seconds" : 15,
+              "symbol" : "gauge.with.dots.needle.33percent",
+              "target" : "sidebar.planning",
+              "title" : {
+                "english" : "Debt load",
+                "russian" : "Долговая нагрузка"
+              }
+            }
+          ],
+          "id" : "lesson.loans",
+          "revision" : 1,
+          "tasks" : [
+
+          ]
+        },
+        "symbol" : "creditcard",
+        "title" : {
+          "english" : "Loans",
+          "russian" : "Кредиты"
+        }
+      },
+      "input" : {
+        "lesson" : "loans"
+      }
+    },
+    {
+      "expected" : {
+        "scenario" : {
+          "cards" : [
+            {
+              "body" : {
+                "english" : "A deposit is money in a bank for a term at a rate. A savings account has no term: the money can be taken out any day, but the rate may change.",
+                "russian" : "Вклад — деньги в банке на срок под ставку. Накопительный счёт — без срока: деньги можно забрать в любой день, но ставка может меняться."
+              },
+              "id" : "lesson.deposits.kinds",
+              "seconds" : 15,
+              "symbol" : "building.columns",
+              "target" : null,
+              "title" : {
+                "english" : "A deposit and a savings account",
+                "russian" : "Вклад и накопительный счёт"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Capitalisation is when interest is added to the deposit and earns interest itself from then on. At the same rate, the more often it happens, the more the deposit brings.",
+                "russian" : "Капитализация — когда проценты прибавляются к вкладу и дальше начисляются уже на бо́льшую сумму. При той же ставке итог тем больше, чем чаще это происходит."
+              },
+              "id" : "lesson.deposits.capitalization",
+              "seconds" : 15,
+              "symbol" : "arrow.triangle.2.circlepath",
+              "target" : null,
+              "title" : {
+                "english" : "Capitalisation",
+                "russian" : "Капитализация"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Close a deposit before its term and the interest is often worked out again at a low rate. The terms of closing early are in the contract of the deposit.",
+                "russian" : "Если закрыть вклад раньше срока, проценты часто пересчитывают по низкой ставке. Условия досрочного закрытия написаны в договоре вклада."
+              },
+              "id" : "lesson.deposits.early",
+              "seconds" : 15,
+              "symbol" : "clock.arrow.circlepath",
+              "target" : null,
+              "title" : {
+                "english" : "Taking it out early",
+                "russian" : "Если забрать раньше"
+              }
+            },
+            {
+              "body" : {
+                "english" : "People's deposits in Russian banks are insured by the Deposit Insurance Agency up to a set limit per bank. The limit in force and how much you have in each bank are on the screen of the bank.",
+                "russian" : "Вклады людей в банках России застрахованы Агентством по страхованию вкладов до установленного лимита на один банк. Действующий лимит и сколько у вас в каждом банке, показывает экран банка."
+              },
+              "id" : "lesson.deposits.insurance",
+              "seconds" : 15,
+              "symbol" : "checkmark.shield",
+              "target" : null,
+              "title" : {
+                "english" : "Deposit insurance",
+                "russian" : "Страхование вкладов"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Interest on deposits is income, and above a tax-free amount it is taxed. Banks report the interest to the tax service themselves; the rules in force are on the tax service's site.",
+                "russian" : "Проценты по вкладам — доход, и сверх необлагаемой суммы с них платится налог. Банки сообщают о процентах в налоговую сами; действующие правила — на сайте ФНС."
+              },
+              "id" : "lesson.deposits.tax",
+              "seconds" : 15,
+              "symbol" : "doc.text",
+              "target" : null,
+              "title" : {
+                "english" : "Tax on interest",
+                "russian" : "Налог с процентов"
+              }
+            }
+          ],
+          "id" : "lesson.deposits",
+          "revision" : 1,
+          "tasks" : [
+
+          ]
+        },
+        "symbol" : "building.columns",
+        "title" : {
+          "english" : "Deposits",
+          "russian" : "Вклады"
+        }
+      },
+      "input" : {
+        "lesson" : "deposits"
+      }
+    },
+    {
+      "expected" : {
+        "scenario" : {
+          "cards" : [
+            {
+              "body" : {
+                "english" : "A tax deduction gives back part of the income tax paid for some expenses, or lowers that tax in advance.",
+                "russian" : "Налоговый вычет возвращает часть уплаченного налога на доходы (НДФЛ) за некоторые расходы — или уменьшает этот налог заранее."
+              },
+              "id" : "lesson.deductions.what",
+              "seconds" : 15,
+              "symbol" : "arrow.uturn.backward.circle",
+              "target" : null,
+              "title" : {
+                "english" : "What a deduction is",
+                "russian" : "Что такое вычет"
+              }
+            },
+            {
+              "body" : {
+                "english" : "The best known: the property one, for buying a home and mortgage interest; the social ones, for medical care, education and sport; the investment one, for an individual investment account.",
+                "russian" : "Самые известные: имущественный — покупка жилья и проценты по ипотеке; социальные — лечение, обучение, спорт; инвестиционный — для индивидуального инвестиционного счёта."
+              },
+              "id" : "lesson.deductions.kinds",
+              "seconds" : 15,
+              "symbol" : "list.bullet",
+              "target" : null,
+              "title" : {
+                "english" : "Which there are",
+                "russian" : "Какие бывают"
+              }
+            },
+            {
+              "body" : {
+                "english" : "A deduction goes to whoever pays income tax: on a salary, on rent and on other income. The income of the self-employed is taxed differently, and these deductions do not apply to it.",
+                "russian" : "Вычет получает тот, кто платит НДФЛ: с зарплаты, аренды и других доходов. Доход самозанятого облагается другим налогом, и такие вычеты по нему не дают."
+              },
+              "id" : "lesson.deductions.who",
+              "seconds" : 15,
+              "symbol" : "person.text.rectangle",
+              "target" : null,
+              "title" : {
+                "english" : "Who can get one",
+                "russian" : "Кто может получить"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Through your account at the tax service or with your employer. You need the papers of the expenses: the contract, the receipts, the certificates of payment.",
+                "russian" : "Через личный кабинет налоговой или у работодателя. Понадобятся документы о расходах: договор, чеки, справки об оплате."
+              },
+              "id" : "lesson.deductions.how",
+              "seconds" : 15,
+              "symbol" : "doc.badge.plus",
+              "target" : null,
+              "title" : {
+                "english" : "How to claim",
+                "russian" : "Как оформить"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Attach receipts and contracts to the operations: when the time of the deduction comes, the papers are in one place, next to the amounts.",
+                "russian" : "Прикрепляйте чеки и договоры к операциям — когда придёт время вычета, документы будут в одном месте, рядом с суммами."
+              },
+              "id" : "lesson.deductions.app",
+              "seconds" : 15,
+              "symbol" : "paperclip",
+              "target" : null,
+              "title" : {
+                "english" : "In OhMyMoney",
+                "russian" : "В OhMyMoney"
+              }
+            }
+          ],
+          "id" : "lesson.deductions",
+          "revision" : 1,
+          "tasks" : [
+
+          ]
+        },
+        "symbol" : "arrow.uturn.backward.circle",
+        "title" : {
+          "english" : "Tax deductions",
+          "russian" : "Налоговые вычеты"
+        }
+      },
+      "input" : {
+        "lesson" : "deductions"
+      }
+    },
+    {
+      "expected" : {
+        "scenario" : {
+          "cards" : [
+            {
+              "body" : {
+                "english" : "Cashback is a part of what you spent that the bank pays back in rubles, points or miles.",
+                "russian" : "Кэшбэк — часть потраченного, которую банк возвращает рублями, баллами или милями."
+              },
+              "id" : "lesson.cashback.what",
+              "seconds" : 15,
+              "symbol" : "arrow.uturn.left.circle",
+              "target" : null,
+              "title" : {
+                "english" : "What it is",
+                "russian" : "Что это"
+              }
+            },
+            {
+              "body" : {
+                "english" : "A higher cashback is often given in a few categories chosen for the month. It pays when the category matches spending that would happen anyway.",
+                "russian" : "Повышенный кэшбэк часто дают в нескольких категориях, выбранных на месяц. Выгода есть, когда категория совпадает с тратами, которые были бы и без неё."
+              },
+              "id" : "lesson.cashback.categories",
+              "seconds" : 15,
+              "symbol" : "square.grid.2x2",
+              "target" : null,
+              "title" : {
+                "english" : "Categories",
+                "russian" : "Категории"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Cashback often has a monthly cap: above it the bank pays nothing. Knowing the cap makes it easier to see how much really comes back.",
+                "russian" : "У кэшбэка бывает потолок в месяц: сверх него банк не платит. Зная потолок, проще понять, сколько вернётся на самом деле."
+              },
+              "id" : "lesson.cashback.cap",
+              "seconds" : 15,
+              "symbol" : "gauge.with.dots.needle.100percent",
+              "target" : null,
+              "title" : {
+                "english" : "The cap",
+                "russian" : "Потолок"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Points are not always worth rubles: what matters is what they can be spent on, at what rate, and whether they expire.",
+                "russian" : "Баллы не всегда равны рублям: важно, на что и по какому курсу их можно потратить и не сгорают ли они."
+              },
+              "id" : "lesson.cashback.points",
+              "seconds" : 15,
+              "symbol" : "star.circle",
+              "target" : null,
+              "title" : {
+                "english" : "Points",
+                "russian" : "Баллы"
+              }
+            },
+            {
+              "body" : {
+                "english" : "Cashback rules belong to the account, a card keeps only its differences. Expected cashback is not income yet: it becomes income when it arrives.",
+                "russian" : "Правила кэшбэка задаются у счёта, отличия — у карты. Ожидаемый кэшбэк — ещё не доход: доходом он станет, когда придёт."
+              },
+              "id" : "lesson.cashback.app",
+              "seconds" : 15,
+              "symbol" : "creditcard",
+              "target" : null,
+              "title" : {
+                "english" : "In OhMyMoney",
+                "russian" : "В OhMyMoney"
+              }
+            }
+          ],
+          "id" : "lesson.cashback",
+          "revision" : 1,
+          "tasks" : [
+
+          ]
+        },
+        "symbol" : "arrow.uturn.left.circle",
+        "title" : {
+          "english" : "Cashback",
+          "russian" : "Кэшбэк"
+        }
+      },
+      "input" : {
+        "lesson" : "cashback"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "lesson" : "nowhere"
+      }
+    },
+    {
+      "expected" : [
+        {
+          "day" : 1,
+          "done" : "accountsReady",
+          "hints" : [
+            {
+              "advances_on_click" : true,
+              "gesture" : null,
+              "keys" : "⌘,",
+              "target" : "settings.accounts",
+              "text" : {
+                "english" : "Settings → Accounts",
+                "russian" : "Настройки → Счета"
+              },
+              "why" : {
+                "english" : "Bank, account, card and today's balance.",
+                "russian" : "Банк, счёт, карта и остаток на сегодня."
+              }
+            }
+          ],
+          "id" : "month.accounts",
+          "title" : {
+            "english" : "Add your accounts and their balances",
+            "russian" : "Заведите счета и их остатки"
+          },
+          "why" : {
+            "english" : "«Total», «Free to spend» and the forecast start from the balances.",
+            "russian" : "От остатков считаются «Всего», «Можно тратить» и прогноз."
+          }
+        },
+        {
+          "day" : 1,
+          "done" : {
+            "operations" : 1
+          },
+          "hints" : [
+            {
+              "advances_on_click" : false,
+              "gesture" : {
+                "english" : "Tap «+»",
+                "russian" : "Коснитесь «+»"
+              },
+              "keys" : "⌘N",
+              "target" : "entry.line",
+              "text" : {
+                "english" : "The entry line at the bottom of the window",
+                "russian" : "Строка ввода внизу окна"
+              },
+              "why" : null
+            }
+          ],
+          "id" : "month.firstOperation",
+          "title" : {
+            "english" : "Write down your first expense",
+            "russian" : "Запишите первую трату"
+          },
+          "why" : {
+            "english" : "One line: the amount and a word or two; the app reads the rest.",
+            "russian" : "Одна строка — сумма и пара слов, остальное приложение поймёт само."
+          }
+        },
+        {
+          "day" : 2,
+          "done" : "scheduledPayment",
+          "hints" : [
+            {
+              "advances_on_click" : true,
+              "gesture" : null,
+              "keys" : "⌘3",
+              "target" : "planning.addPayment",
+              "text" : {
+                "english" : "Planning → Add payment",
+                "russian" : "«Планирование» → «Добавить платёж»"
+              },
+              "why" : null
+            }
+          ],
+          "id" : "month.subscriptions",
+          "title" : {
+            "english" : "Add subscriptions and regular payments",
+            "russian" : "Добавьте подписки и регулярные платежи"
+          },
+          "why" : {
+            "english" : "The app reminds you of them and keeps them in the free sum.",
+            "russian" : "Приложение напомнит о них и учтёт их в свободной сумме."
+          }
+        },
+        {
+          "day" : 3,
+          "done" : {
+            "entry_days" : 3
+          },
+          "hints" : [
+
+          ],
+          "id" : "month.threeDays",
+          "title" : {
+            "english" : "Write down your spending for three days",
+            "russian" : "Записывайте траты три дня"
+          },
+          "why" : {
+            "english" : "A habit is made of short days: a couple of lines in the evening is already bookkeeping.",
+            "russian" : "Привычка складывается из коротких дней: пара строк вечером — уже учёт."
+          }
+        },
+        {
+          "day" : 5,
+          "done" : "limit",
+          "hints" : [
+            {
+              "advances_on_click" : true,
+              "gesture" : null,
+              "keys" : "⌘3",
+              "target" : "sidebar.planning",
+              "text" : {
+                "english" : "Planning → Limits",
+                "russian" : "«Планирование» → «Лимиты»"
+              },
+              "why" : null
+            }
+          ],
+          "id" : "month.limit",
+          "title" : {
+            "english" : "Set a limit on one category",
+            "russian" : "Поставьте лимит на одну категорию"
+          },
+          "why" : {
+            "english" : "Start with the one that surprises you most.",
+            "russian" : "Начните с той, где траты удивляют чаще всего."
+          }
+        },
+        {
+          "day" : 7,
+          "done" : {
+            "counts" : 1
+          },
+          "hints" : [
+            {
+              "advances_on_click" : true,
+              "gesture" : null,
+              "keys" : null,
+              "target" : "toolbar.reconcile",
+              "text" : {
+                "english" : "View → Count (⌥⌘R)",
+                "russian" : "«Вид» → «Сверка» (⌥⌘R)"
+              },
+              "why" : null
+            }
+          ],
+          "id" : "month.firstCount",
+          "title" : {
+            "english" : "Make your first count",
+            "russian" : "Сделайте первую сверку"
+          },
+          "why" : {
+            "english" : "A count lays the money on the accounts against what is written and shows the difference.",
+            "russian" : "Сверка сравнивает деньги на счетах с тем, что записано, и показывает разницу."
+          }
+        },
+        {
+          "day" : 10,
+          "done" : "goal",
+          "hints" : [
+            {
+              "advances_on_click" : true,
+              "gesture" : null,
+              "keys" : "⌘3",
+              "target" : "planning.addGoal",
+              "text" : {
+                "english" : "Planning → New goal",
+                "russian" : "«Планирование» → «Новая цель»"
+              },
+              "why" : null
+            }
+          ],
+          "id" : "month.goal",
+          "title" : {
+            "english" : "Start a goal",
+            "russian" : "Заведите цель"
+          },
+          "why" : {
+            "english" : "A goal with a note on why you save helps keep what is put aside.",
+            "russian" : "Цель с заметкой «Зачем коплю» помогает не тратить отложенное."
+          }
+        },
+        {
+          "day" : 14,
+          "done" : {
+            "entry_days" : 10
+          },
+          "hints" : [
+
+          ],
+          "id" : "month.twoWeeks",
+          "title" : {
+            "english" : "Two weeks of entries",
+            "russian" : "Две недели записей"
+          },
+          "why" : {
+            "english" : "Ten days with entries, and Analytics starts telling about your spending.",
+            "russian" : "Десять дней с записями — и «Аналитика» начинает рассказывать о ваших тратах."
+          }
+        },
+        {
+          "day" : 28,
+          "done" : {
+            "counts" : 2
+          },
+          "hints" : [
+            {
+              "advances_on_click" : true,
+              "gesture" : null,
+              "keys" : null,
+              "target" : "toolbar.reconcile",
+              "text" : {
+                "english" : "View → Count (⌥⌘R)",
+                "russian" : "«Вид» → «Сверка» (⌥⌘R)"
+              },
+              "why" : null
+            }
+          ],
+          "id" : "month.secondCount",
+          "title" : {
+            "english" : "A count at the end of the month",
+            "russian" : "Сверка в конце месяца"
+          },
+          "why" : {
+            "english" : "The second count shows how much spending went unwritten.",
+            "russian" : "Вторая сверка покажет, сколько трат прошло мимо записей."
+          }
+        }
+      ],
+      "input" : {
+        "first_month" : "tasks"
+      }
+    },
+    {
+      "expected" : [
+        {
+          "advances_on_click" : false,
+          "gesture" : null,
+          "keys" : "⌘N",
+          "target" : "entry.line",
+          "text" : {
+            "english" : "Write an operation",
+            "russian" : "Запись операции"
+          },
+          "why" : {
+            "english" : "Type «coffee 300» and Return, and the expense is written.",
+            "russian" : "Наберите «кофе 300» и Return — трата записана."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "Tab",
+          "target" : "entry.details.toggle",
+          "text" : {
+            "english" : "Every field",
+            "russian" : "Все поля"
+          },
+          "why" : {
+            "english" : "Category, account, «for whom», date — when the line is not enough.",
+            "russian" : "Категория, счёт, «за кого», дата — если строки мало."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘1",
+          "target" : "sidebar.overview",
+          "text" : {
+            "english" : "Overview",
+            "russian" : "Обзор"
+          },
+          "why" : {
+            "english" : "The month at a glance.",
+            "russian" : "Месяц одним взглядом."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘2",
+          "target" : "sidebar.operations",
+          "text" : {
+            "english" : "Transactions",
+            "russian" : "Операции"
+          },
+          "why" : {
+            "english" : "Every operation in a list and a search through the history.",
+            "russian" : "Все операции списком и поиск по истории."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘3",
+          "target" : "sidebar.planning",
+          "text" : {
+            "english" : "Planning",
+            "russian" : "Планирование"
+          },
+          "why" : {
+            "english" : "Payments, subscriptions, limits, goals and the free sum.",
+            "russian" : "Платежи, подписки, лимиты, цели и свободная сумма."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘4",
+          "target" : "sidebar.calendar",
+          "text" : {
+            "english" : "Calendar",
+            "russian" : "Календарь"
+          },
+          "why" : {
+            "english" : "What each day cost and which payments are ahead.",
+            "russian" : "Сколько стоил каждый день и какие платежи впереди."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘5",
+          "target" : "sidebar.capital",
+          "text" : {
+            "english" : "Capital",
+            "russian" : "Капитал"
+          },
+          "why" : {
+            "english" : "What you have minus what you owe, by month.",
+            "russian" : "Что есть минус что должны, по месяцам."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘6",
+          "target" : "sidebar.debts",
+          "text" : {
+            "english" : "Debts",
+            "russian" : "Долги"
+          },
+          "why" : {
+            "english" : "Whom you owe and who owes you.",
+            "russian" : "Кому должны вы и кто должен вам."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘7",
+          "target" : "sidebar.purchases",
+          "text" : {
+            "english" : "Purchases",
+            "russian" : "Покупки"
+          },
+          "why" : {
+            "english" : "The shopping list, gifts, belongings and warranties.",
+            "russian" : "Список покупок, подарки, вещи и гарантии."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘8",
+          "target" : "sidebar.analytics",
+          "text" : {
+            "english" : "Analytics",
+            "russian" : "Аналитика"
+          },
+          "why" : {
+            "english" : "Where the money goes: breakdowns, the forecast and anomalies.",
+            "russian" : "Куда уходят деньги: разрезы, прогноз и аномалии."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘9",
+          "target" : "sidebar.reports",
+          "text" : {
+            "english" : "Reports",
+            "russian" : "Отчёты"
+          },
+          "why" : {
+            "english" : "Tables for any period and an export to a file.",
+            "russian" : "Таблицы за любой период и выгрузка в файл."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌥⌘R",
+          "target" : "toolbar.reconcile",
+          "text" : {
+            "english" : "Count the balance — in the View menu",
+            "russian" : "Сверка остатка — в меню «Вид»"
+          },
+          "why" : {
+            "english" : "Write what you really have, and any difference shows at once.",
+            "russian" : "Впишите, сколько денег на самом деле, — разница видна сразу."
+          }
+        },
+        {
+          "advances_on_click" : true,
+          "gesture" : null,
+          "keys" : "⌘,",
+          "target" : "toolbar.settings",
+          "text" : {
+            "english" : "Settings — at the foot of the sidebar",
+            "russian" : "Настройки — внизу боковой панели"
+          },
+          "why" : {
+            "english" : "Accounts, categories, currencies, appearance.",
+            "russian" : "Счета, категории, валюты, оформление."
+          }
+        }
+      ],
+      "input" : {
+        "where_to_click" : "steps"
+      }
+    },
+    {
+      "expected" : [
+        "category.changed",
+        "entry.transferFromLine",
+        "overview.currencyChart.seen",
+        "planning.freeToSpend.seen",
+        "spending.opened",
+        "transactions.searched"
+      ],
+      "input" : {
+        "events" : "all"
+      }
+    },
+    {
+      "expected" : [
+        "settings.accounts",
+        "settings.overviewTiles",
+        "toolbar.reconcile",
+        "toolbar.settings",
+        "toolbar.transactions"
+      ],
+      "input" : {
+        "targets" : "outside_the_content"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

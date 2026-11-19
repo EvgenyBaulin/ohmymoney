@@ -1,0 +1,747 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "",
+        "label" : "empty"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "bm90IGpzb24=",
+        "label" : "not json"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "e30=",
+        "label" : "empty object"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "W10=",
+        "label" : "array"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxfQ==",
+        "label" : "version only"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjowfQ==",
+        "label" : "version 0"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjotMSwiZGV2aWNlSWQiOiJtYWMiLCJkZXZpY2VOYW1lIjoiTWFjIiwic2VxdWVuY2UiOjAsImVudHJpZXMiOlt7InRhYmxlIjoidHJhbnNhY3Rpb25zIiwidXVpZCI6InUxIiwib3AiOiJjcmVhdGVkIiwiZmllbGRzIjp7ImEiOjF9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "version -1"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "unsupportedFormatVersion:99:1"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjo5OSwieCI6WzEsMl19",
+        "label" : "version 99"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "unsupportedFormatVersion:2:1"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoyLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "version 2 whole"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoiMSIsImRldmljZUlkIjoibWFjIiwiZGV2aWNlTmFtZSI6Ik1hYyIsInNlcXVlbmNlIjowLCJlbnRyaWVzIjpbeyJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInV1aWQiOiJ1MSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6eyJhIjoxfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "version text"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLjAsImRldmljZUlkIjoibWFjIiwiZGV2aWNlTmFtZSI6Ik1hYyIsInNlcXVlbmNlIjowLCJlbnRyaWVzIjpbeyJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInV1aWQiOiJ1MSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6eyJhIjoxfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "version 1.0"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxZTAsImRldmljZUlkIjoibWFjIiwiZGV2aWNlTmFtZSI6Ik1hYyIsInNlcXVlbmNlIjowLCJlbnRyaWVzIjpbeyJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInV1aWQiOiJ1MSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6eyJhIjoxfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "version 1e0"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLjUsImRldmljZUlkIjoibWFjIiwiZGV2aWNlTmFtZSI6Ik1hYyIsInNlcXVlbmNlIjowLCJlbnRyaWVzIjpbeyJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInV1aWQiOiJ1MSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6eyJhIjoxfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "version 1.5"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxZTMwLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "version huge"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjpudWxsLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "version null"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "whole"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W119",
+        "label" : "no entries"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"},{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn0seyJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInV1aWQiOiJ1MSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6eyJhIjoxfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "two entries"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6ImEgYiIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "device with space"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6IiIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "device empty"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6MSwiZGV2aWNlTmFtZSI6Ik1hYyIsInNlcXVlbmNlIjowLCJlbnRyaWVzIjpbeyJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInV1aWQiOiJ1MSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6eyJhIjoxfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "device number"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6LTEsImVudHJpZXMiOlt7InRhYmxlIjoidHJhbnNhY3Rpb25zIiwidXVpZCI6InUxIiwib3AiOiJjcmVhdGVkIiwiZmllbGRzIjp7ImEiOjF9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "sequence -1"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":1}",
+        "name" : "journal-mac-0000000001.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MS4wLCJlbnRyaWVzIjpbeyJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInV1aWQiOiJ1MSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6eyJhIjoxfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "sequence 1.0"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":9223372036854775807}",
+        "name" : "journal-mac-9223372036854775807.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6OTIyMzM3MjAzNjg1NDc3NTgwNywiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "sequence max"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6OTIyMzM3MjAzNjg1NDc3NTgwOCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "sequence over"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W10sfQ==",
+        "label" : "trailing comma"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZUlkIjoiYSBiIiwiZGV2aWNlTmFtZSI6Ik1hYyIsInNlcXVlbmNlIjowLCJlbnRyaWVzIjpbXX0=",
+        "label" : "repeated device"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W10sIm1vcmUiOnsieCI6WzFdfX0=",
+        "label" : "unknown keys"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W10sIm1vcmUiOltbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW11dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXX0=",
+        "label" : "deep unknown"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQo=",
+        "label" : "trailing newline"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "IHsiZm9ybWF0VmVyc2lvbiI6MSwiZGV2aWNlSWQiOiJtYWMiLCJkZXZpY2VOYW1lIjoiTWFjIiwic2VxdWVuY2UiOjAsImVudHJpZXMiOlt7InRhYmxlIjoidHJhbnNhY3Rpb25zIiwidXVpZCI6InUxIiwib3AiOiJjcmVhdGVkIiwiZmllbGRzIjp7ImEiOjF9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "leading space"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1d",
+        "label" : "truncated"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6MS41fSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "fields 0"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6MS4wfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "fields 1"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":100},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6MWUyfSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "fields 2"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":0},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6LTB9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "fields 3"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":true},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6dHJ1ZX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 4"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":null},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6bnVsbH0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 5"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":\"x\"},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6IngifSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "fields 6"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6W119LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "fields 7"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6e319LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "fields 8"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":9223372036854775807},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6OTIyMzM3MjAzNjg1NDc3NTgwN30sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 9"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6OTIyMzM3MjAzNjg1NDc3NTgwOH0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 10"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":-9223372036854775808},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6LTkyMjMzNzIwMzY4NTQ3NzU4MDh9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "fields 11"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYSI6MSwiYSI6Mn0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 12"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"é\":1},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiw6kiOjEsImXMgSI6Mn0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 13"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"é\":1},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiZcyBIjoxLCLDqSI6Mn0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 14"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"B\":2,\"_\":5,\"a10\":3,\"a9\":4,\"b\":1,\"é\":6},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsiYiI6MSwiQiI6MiwiYTEwIjozLCJhOSI6NCwiXyI6NSwiw6kiOjZ9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "fields 15"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"s\":\"a/b\\u0001\\t\\r\\n\\\"\\\\   😀\"},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsicyI6ImFcL2JcdTAwMDFcdFxyXG5cIlxcIOKAqCDwn5iAIn0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "fields 16"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnsicyI6Ilx1ZDgwMCJ9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "fields 17"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOltdLCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "fields 18"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJUISIsInV1aWQiOiJ1Iiwib3AiOiJjcmVhdGVkIiwiZmllbGRzIjp7fSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "entry 0"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiIiLCJ1dWlkIjoidSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6e30sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "entry 1"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6IiIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6e30sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "entry 2"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{},\"op\":\"created\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"é\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6IsOpIiwib3AiOiJjcmVhdGVkIiwiZmllbGRzIjp7fSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "entry 3"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0YWJsw6kiLCJ1dWlkIjoidSIsIm9wIjoiY3JlYXRlZCIsImZpZWxkcyI6e30sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "entry 4"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6Im1vdmVkIiwiZmllbGRzIjp7fSwidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQxMDowMDowMFoifV19",
+        "label" : "entry 5"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6IkNyZWF0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "entry 6"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6ImRlbGV0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiJ5ZXN0ZXJkYXkifV19",
+        "label" : "entry 7"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{},\"op\":\"deleted\",\"table\":\"t\",\"updatedAt\":\"2026-13-45T99:99:99Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6ImRlbGV0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEzLTQ1VDk5Ojk5Ojk5WiJ9XX0=",
+        "label" : "entry 8"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6ImRlbGV0ZWQiLCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiJ9XX0=",
+        "label" : "entry 9"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{},\"op\":\"updated\",\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiIsImJhc2UiOm51bGwsInJlc29sdmVzIjpudWxsfV19",
+        "label" : "entry 10"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"base\":{\"deviceId\":\"a b é\",\"updatedAt\":\"2026-10-21T09:00:00Z\"},\"fields\":{},\"op\":\"updated\",\"resolves\":[],\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiIsImJhc2UiOnsidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQwOTowMDowMFoiLCJkZXZpY2VJZCI6ImEgYiDDqSJ9LCJyZXNvbHZlcyI6W119XX0=",
+        "label" : "entry 11"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{},\"op\":\"updated\",\"resolves\":[{\"deviceId\":\"x\",\"updatedAt\":\"2026-10-21T09:00:00Z\"},{\"deviceId\":\"y\",\"updatedAt\":\"2026-10-21T08:00:00Z\"}],\"table\":\"t\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiIsInJlc29sdmVzIjpbeyJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDA5OjAwOjAwWiIsImRldmljZUlkIjoieCJ9LHsidXBkYXRlZEF0IjoiMjAyNi0xMC0yMVQwODowMDowMFoiLCJkZXZpY2VJZCI6InkifV19XX0=",
+        "label" : "entry 12"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiIsImJhc2UiOnsidXBkYXRlZEF0IjoiYmFkIiwiZGV2aWNlSWQiOiJ4In19XX0=",
+        "label" : "entry 13"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiIsImJhc2UiOnsiZGV2aWNlSWQiOiJ4In19XX0=",
+        "label" : "entry 14"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0IiwidXVpZCI6InUiLCJvcCI6InVwZGF0ZWQiLCJmaWVsZHMiOnt9LCJ1cGRhdGVkQXQiOiIyMDI2LTEwLTIxVDEwOjAwOjAwWiIsInJlc29sdmVzIjp7fX1dfQ==",
+        "label" : "entry 15"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"url\":\"https://x/y\"},\"op\":\"updated\",\"table\":\"t_1\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u/1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0XzEiLCJ1dWlkIjoidS8xIiwib3AiOiJ1cGRhdGVkIiwiZmllbGRzIjp7InVybCI6Imh0dHBzOi8veC95In0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "entry 16"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "77u/eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXF1ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1dWlkIjoidTEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sInVwZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "bom utf8"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "//57ACIAZgBvAHIAbQBhAHQAVgBlAHIAcwBpAG8AbgAiADoAMQAsACIAZABlAHYAaQBjAGUASQBkACIAOgAiAG0AYQBjACIALAAiAGQAZQB2AGkAYwBlAE4AYQBtAGUAIgA6ACIATQBhAGMAIgAsACIAcwBlAHEAdQBlAG4AYwBlACIAOgAwACwAIgBlAG4AdAByAGkAZQBzACIAOgBbAHsAIgB0AGEAYgBsAGUAIgA6ACIAdAByAGEAbgBzAGEAYwB0AGkAbwBuAHMAIgAsACIAdQB1AGkAZAAiADoAIgB1ADEAIgAsACIAbwBwACIAOgAiAGMAcgBlAGEAdABlAGQAIgAsACIAZgBpAGUAbABkAHMAIgA6AHsAIgBhACIAOgAxAH0ALAAiAHUAcABkAGEAdABlAGQAQQB0ACIAOgAiADIAMAAyADYALQAxADAALQAyADEAVAAxADAAOgAwADAAOgAwADAAWgAiAH0AXQB9AA==",
+        "label" : "utf16 le"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"mac\",\"deviceName\":\"Mac\",\"entries\":[{\"fields\":{\"a\":1},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-10-21T10:00:00Z\",\"uuid\":\"u1\"}],\"formatVersion\":1,\"sequence\":0}",
+        "name" : "journal-mac-0000000000.json"
+      },
+      "input" : {
+        "bytes" : "/v8AewAiAGYAbwByAG0AYQB0AFYAZQByAHMAaQBvAG4AIgA6ADEALAAiAGQAZQB2AGkAYwBlAEkAZAAiADoAIgBtAGEAYwAiACwAIgBkAGUAdgBpAGMAZQBOAGEAbQBlACIAOgAiAE0AYQBjACIALAAiAHMAZQBxAHUAZQBuAGMAZQAiADoAMAAsACIAZQBuAHQAcgBpAGUAcwAiADoAWwB7ACIAdABhAGIAbABlACIAOgAiAHQAcgBhAG4AcwBhAGMAdABpAG8AbgBzACIALAAiAHUAdQBpAGQAIgA6ACIAdQAxACIALAAiAG8AcAAiADoAIgBjAHIAZQBhAHQAZQBkACIALAAiAGYAaQBlAGwAZABzACIAOgB7ACIAYQAiADoAMQB9ACwAIgB1AHAAZABhAHQAZQBkAEEAdAAiADoAIgAyADAAMgA2AC0AMQAwAC0AMgAxAFQAMQAwADoAMAAwADoAMAAwAFoAIgB9AF0AfQ==",
+        "label" : "utf16 be"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "malformed"
+      },
+      "input" : {
+        "bytes" : "eyJmb3JtYXRWZXJzaW9uIjoxLCJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMiLCJzZXH/ZW5jZSI6MCwiZW50cmllcyI6W3sidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCL//2lkIjoi/zEiLCJvcCI6ImNyZWF0ZWQiLCJmaWVsZHMiOnsiYSI6MX0sIv9wZGF0ZWRBdCI6IjIwMjYtMTAtMjFUMTA6MDA6MDBaIn1dfQ==",
+        "label" : "broken utf8"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"dev-0\",\"deviceName\":\"a/b\",\"entries\":[{\"fields\":{\"amount_e4\":1048305,\"deleted_at\":null,\"description\":\"Ⅻ\"},\"op\":\"created\",\"table\":\"transactions\",\"updatedAt\":\"2026-11-03T14:19:42Z\",\"uuid\":\"id/0\"},{\"fields\":{\"amount_e4\":-410810,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"flag\":false},\"op\":\"updated\",\"table\":\"transaction_parts\",\"updatedAt\":\"2026-11-03T19:13:11Z\",\"uuid\":\"é\"},{\"fields\":{\"amount_e4\":550160,\"deleted_at\":null,\"description\":\"café\",\"flag\":true},\"op\":\"updated\",\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T08:50:39Z\",\"uuid\":\"é\"},{\"fields\":{\"amount_e4\":860001,\"deleted_at\":null,\"description\":\"Ⅻ\",\"note\":null},\"op\":\"updated\",\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T05:26:08Z\",\"uuid\":\"u3\"}],\"formatVersion\":1,\"sequence\":833}",
+        "name" : "journal-dev-0-0000000833.json"
+      },
+      "input" : {
+        "bytes" : "eyJkZXZpY2VJZCI6ImRldi0wIiwiZGV2aWNlTmFtZSI6ImEvYiIsImVudHJpZXMiOlt7ImZpZWxkcyI6eyJhbW91bnRfZTQiOjEwNDgzMDUsImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoi4oWrIn0sIm9wIjoiY3JlYXRlZCIsInRhYmxlIjoidHJhbnNhY3Rpb25zIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QxNDoxOTo0MloiLCJ1dWlkIjoiaWQvMCJ9LHsiZmllbGRzIjp7ImFtb3VudF9lNCI6LTQxMDgxMCwiZGVsZXRlZF9hdCI6bnVsbCwiZGVzY3JpcHRpb24iOiJcInF1b3RlZFwiIiwiZmxhZyI6ZmFsc2V9LCJvcCI6InVwZGF0ZWQiLCJ0YWJsZSI6InRyYW5zYWN0aW9uX3BhcnRzIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QxOToxMzoxMVoiLCJ1dWlkIjoiZcyBIn0seyJmaWVsZHMiOnsiYW1vdW50X2U0Ijo1NTAxNjAsImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoiY2FmZcyBIiwiZmxhZyI6dHJ1ZX0sIm9wIjoidXBkYXRlZCIsInRhYmxlIjoicGxhY2VzXzIiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDA4OjUwOjM5WiIsInV1aWQiOiLDqSJ9LHsiZmllbGRzIjp7ImFtb3VudF9lNCI6ODYwMDAxLCJkZWxldGVkX2F0IjpudWxsLCJkZXNjcmlwdGlvbiI6IuKFqyIsIm5vdGUiOm51bGx9LCJvcCI6InVwZGF0ZWQiLCJ0YWJsZSI6InBsYWNlc18yIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwNToyNjowOFoiLCJ1dWlkIjoidTMifV0sImZvcm1hdFZlcnNpb24iOjEsInNlcXVlbmNlIjo4MzN9",
+        "label" : "written 0"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"dev-1\",\"deviceName\":\"Mac\",\"entries\":[{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T14:28:50Z\"},\"fields\":{\"amount_e4\":1357807,\"deleted_at\":null,\"description\":\"a/b\",\"flag\":true},\"op\":\"updated\",\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T06:44:56Z\",\"uuid\":\"é\"},{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T02:03:06Z\"},\"fields\":{\"amount_e4\":447367,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"tea\"},\"op\":\"deleted\",\"table\":\"transaction_parts\",\"updatedAt\":\"2026-11-03T18:53:54Z\",\"uuid\":\"id/1\"}],\"formatVersion\":1,\"sequence\":817}",
+        "name" : "journal-dev-1-0000000817.json"
+      },
+      "input" : {
+        "bytes" : "eyJkZXZpY2VJZCI6ImRldi0xIiwiZGV2aWNlTmFtZSI6Ik1hYyIsImVudHJpZXMiOlt7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMTQ6Mjg6NTBaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOjEzNTc4MDcsImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoiYS9iIiwiZmxhZyI6dHJ1ZX0sIm9wIjoidXBkYXRlZCIsInRhYmxlIjoicGxhY2VzXzIiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDA2OjQ0OjU2WiIsInV1aWQiOiJlzIEifSx7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDI6MDM6MDZaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOjQ0NzM2NywiZGVsZXRlZF9hdCI6IjIwMjYtMTEtMDNUMTI6MDA6MDBaIiwiZGVzY3JpcHRpb24iOiJ0ZWEifSwib3AiOiJkZWxldGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbl9wYXJ0cyIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMTg6NTM6NTRaIiwidXVpZCI6ImlkLzEifV0sImZvcm1hdFZlcnNpb24iOjEsInNlcXVlbmNlIjo4MTd9",
+        "label" : "written 1"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"dev-2\",\"deviceName\":\"Mac\",\"entries\":[{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T10:48:17Z\"},\"fields\":{\"amount_e4\":1272622,\"deleted_at\":null,\"description\":\"кофе\",\"external_id\":\"reconcile:r1\"},\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-0\",\"updatedAt\":\"2026-11-03T00:00:00Z\"}],\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T08:59:17Z\",\"uuid\":\"id/0\"},{\"fields\":{\"amount_e4\":199311,\"deleted_at\":null,\"description\":\"tea\"},\"op\":\"updated\",\"resolves\":[{\"deviceId\":\"dev-0\",\"updatedAt\":\"2026-11-03T00:00:00Z\"}],\"table\":\"transactions\",\"updatedAt\":\"2026-11-03T22:18:30Z\",\"uuid\":\"id/1\"},{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T01:23:54Z\"},\"fields\":{\"amount_e4\":1241513,\"deleted_at\":null,\"description\":\"café\",\"flag\":false},\"op\":\"created\",\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T18:00:54Z\",\"uuid\":\"u2\"},{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T02:22:29Z\"},\"fields\":{\"amount_e4\":265717,\"deleted_at\":null,\"description\":\"tea\"},\"op\":\"updated\",\"table\":\"transaction_parts\",\"updatedAt\":\"2026-11-03T16:06:00Z\",\"uuid\":\"id/3\"}],\"formatVersion\":1,\"sequence\":662}",
+        "name" : "journal-dev-2-0000000662.json"
+      },
+      "input" : {
+        "bytes" : "eyJkZXZpY2VJZCI6ImRldi0yIiwiZGV2aWNlTmFtZSI6Ik1hYyIsImVudHJpZXMiOlt7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMTA6NDg6MTdaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOjEyNzI2MjIsImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoi0LrQvtGE0LUiLCJleHRlcm5hbF9pZCI6InJlY29uY2lsZTpyMSJ9LCJvcCI6ImNyZWF0ZWQiLCJyZXNvbHZlcyI6W3siZGV2aWNlSWQiOiJkZXYtMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDA6MDA6MDBaIn1dLCJ0YWJsZSI6InBsYWNlc18yIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwODo1OToxN1oiLCJ1dWlkIjoiaWQvMCJ9LHsiZmllbGRzIjp7ImFtb3VudF9lNCI6MTk5MzExLCJkZWxldGVkX2F0IjpudWxsLCJkZXNjcmlwdGlvbiI6InRlYSJ9LCJvcCI6InVwZGF0ZWQiLCJyZXNvbHZlcyI6W3siZGV2aWNlSWQiOiJkZXYtMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDA6MDA6MDBaIn1dLCJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMjI6MTg6MzBaIiwidXVpZCI6ImlkLzEifSx7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDE6MjM6NTRaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOjEyNDE1MTMsImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoiY2FmZcyBIiwiZmxhZyI6ZmFsc2V9LCJvcCI6ImNyZWF0ZWQiLCJ0YWJsZSI6InBsYWNlc18yIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QxODowMDo1NFoiLCJ1dWlkIjoidTIifSx7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDI6MjI6MjlaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOjI2NTcxNywiZGVsZXRlZF9hdCI6bnVsbCwiZGVzY3JpcHRpb24iOiJ0ZWEifSwib3AiOiJ1cGRhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbl9wYXJ0cyIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMTY6MDY6MDBaIiwidXVpZCI6ImlkLzMifV0sImZvcm1hdFZlcnNpb24iOjEsInNlcXVlbmNlIjo2NjJ9",
+        "label" : "written 2"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"dev-3\",\"deviceName\":\"a/b\",\"entries\":[{\"fields\":{\"amount_e4\":571943,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"line\\nbreak\"},\"op\":\"deleted\",\"table\":\"transaction_parts\",\"updatedAt\":\"2026-11-03T01:44:31Z\",\"uuid\":\"é\"},{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T06:58:47Z\"},\"fields\":{\"amount_e4\":-310669,\"deleted_at\":null,\"description\":\"a/b\"},\"op\":\"updated\",\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T11:05:50Z\",\"uuid\":\"é\"},{\"fields\":{\"amount_e4\":1155674,\"deleted_at\":null,\"description\":\"Ⅻ\",\"external_id\":\"sched:x\"},\"op\":\"updated\",\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T21:43:48Z\",\"uuid\":\"u2\"}],\"formatVersion\":1,\"sequence\":347}",
+        "name" : "journal-dev-3-0000000347.json"
+      },
+      "input" : {
+        "bytes" : "eyJkZXZpY2VJZCI6ImRldi0zIiwiZGV2aWNlTmFtZSI6ImEvYiIsImVudHJpZXMiOlt7ImZpZWxkcyI6eyJhbW91bnRfZTQiOjU3MTk0MywiZGVsZXRlZF9hdCI6IjIwMjYtMTEtMDNUMTI6MDA6MDBaIiwiZGVzY3JpcHRpb24iOiJsaW5lXG5icmVhayJ9LCJvcCI6ImRlbGV0ZWQiLCJ0YWJsZSI6InRyYW5zYWN0aW9uX3BhcnRzIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMTo0NDozMVoiLCJ1dWlkIjoiw6kifSx7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDY6NTg6NDdaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOi0zMTA2NjksImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoiYS9iIn0sIm9wIjoidXBkYXRlZCIsInRhYmxlIjoicGxhY2VzXzIiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDExOjA1OjUwWiIsInV1aWQiOiLDqSJ9LHsiZmllbGRzIjp7ImFtb3VudF9lNCI6MTE1NTY3NCwiZGVsZXRlZF9hdCI6bnVsbCwiZGVzY3JpcHRpb24iOiLihasiLCJleHRlcm5hbF9pZCI6InNjaGVkOngifSwib3AiOiJ1cGRhdGVkIiwidGFibGUiOiJwbGFjZXNfMiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMjE6NDM6NDhaIiwidXVpZCI6InUyIn1dLCJmb3JtYXRWZXJzaW9uIjoxLCJzZXF1ZW5jZSI6MzQ3fQ==",
+        "label" : "written 3"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"dev-4\",\"deviceName\":\"Mac\",\"entries\":[{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T18:09:43Z\"},\"fields\":{\"amount_e4\":-436554,\"deleted_at\":null,\"description\":\"кофе\",\"flag\":false},\"op\":\"updated\",\"resolves\":[{\"deviceId\":\"dev-0\",\"updatedAt\":\"2026-11-03T00:00:00Z\"},{\"deviceId\":\"dev-1\",\"updatedAt\":\"2026-11-03T00:00:07Z\"}],\"table\":\"transactions\",\"updatedAt\":\"2026-11-03T08:37:06Z\",\"uuid\":\"id/0\"}],\"formatVersion\":1,\"sequence\":110}",
+        "name" : "journal-dev-4-0000000110.json"
+      },
+      "input" : {
+        "bytes" : "eyJkZXZpY2VJZCI6ImRldi00IiwiZGV2aWNlTmFtZSI6Ik1hYyIsImVudHJpZXMiOlt7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMTg6MDk6NDNaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOi00MzY1NTQsImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoi0LrQvtGE0LUiLCJmbGFnIjpmYWxzZX0sIm9wIjoidXBkYXRlZCIsInJlc29sdmVzIjpbeyJkZXZpY2VJZCI6ImRldi0wIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMFoifSx7ImRldmljZUlkIjoiZGV2LTEiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjA3WiJ9XSwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDA4OjM3OjA2WiIsInV1aWQiOiJpZC8wIn1dLCJmb3JtYXRWZXJzaW9uIjoxLCJzZXF1ZW5jZSI6MTEwfQ==",
+        "label" : "written 4"
+      }
+    },
+    {
+      "expected" : {
+        "file" : "{\"deviceId\":\"dev-5\",\"deviceName\":\"\",\"entries\":[{\"base\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T23:59:43Z\"},\"fields\":{\"amount_e4\":1440360,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"note\":null},\"op\":\"created\",\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T03:22:51Z\",\"uuid\":\"id/0\"},{\"fields\":{\"amount_e4\":-210657,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"tea\"},\"op\":\"deleted\",\"resolves\":[{\"deviceId\":\"dev-0\",\"updatedAt\":\"2026-11-03T00:00:00Z\"},{\"deviceId\":\"dev-1\",\"updatedAt\":\"2026-11-03T00:00:07Z\"}],\"table\":\"places_2\",\"updatedAt\":\"2026-11-03T20:07:35Z\",\"uuid\":\"id/1\"}],\"formatVersion\":1,\"sequence\":304}",
+        "name" : "journal-dev-5-0000000304.json"
+      },
+      "input" : {
+        "bytes" : "eyJkZXZpY2VJZCI6ImRldi01IiwiZGV2aWNlTmFtZSI6IiIsImVudHJpZXMiOlt7ImJhc2UiOnsiZGV2aWNlSWQiOiJkZXYtYiIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMjM6NTk6NDNaIn0sImZpZWxkcyI6eyJhbW91bnRfZTQiOjE0NDAzNjAsImRlbGV0ZWRfYXQiOm51bGwsImRlc2NyaXB0aW9uIjoiXCJxdW90ZWRcIiIsIm5vdGUiOm51bGx9LCJvcCI6ImNyZWF0ZWQiLCJ0YWJsZSI6InBsYWNlc18yIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMzoyMjo1MVoiLCJ1dWlkIjoiaWQvMCJ9LHsiZmllbGRzIjp7ImFtb3VudF9lNCI6LTIxMDY1NywiZGVsZXRlZF9hdCI6IjIwMjYtMTEtMDNUMTI6MDA6MDBaIiwiZGVzY3JpcHRpb24iOiJ0ZWEifSwib3AiOiJkZWxldGVkIiwicmVzb2x2ZXMiOlt7ImRldmljZUlkIjoiZGV2LTAiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAwWiJ9LHsiZGV2aWNlSWQiOiJkZXYtMSIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDA6MDA6MDdaIn1dLCJ0YWJsZSI6InBsYWNlc18yIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QyMDowNzozNVoiLCJ1dWlkIjoiaWQvMSJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjMwNH0=",
+        "label" : "written 5"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}
