@@ -11,7 +11,7 @@ use core_kit::kit::text;
 use core_kit::model::Wish;
 use core_kit::{AmountE4, CurrencyCode, Decimal};
 
-use crate::regex::Regex;
+use core_regex::Regex;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
 pub struct ProductPageMetadata {

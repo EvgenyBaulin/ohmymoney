@@ -6,7 +6,7 @@ use core_regex::Regex;
 
 fn groups(pattern: &str, text: &str, insensitive: bool) -> Option<Vec<Option<String>>> {
     let regex = Regex::new(pattern, insensitive).expect("pattern compiles");
-    regex.first_match(text).map(|m| (0..m.len()).map(|i| m.group(i)).collect())
+    regex.first_match(text).map(|m| (0..m.len()).map(|i| m.group(i, text).map(String::from)).collect())
 }
 
 fn whole(pattern: &str, text: &str, insensitive: bool) -> Option<String> {
@@ -78,4 +78,64 @@ fn brokenPatternsAreRefused() {
     for pattern in ["(", "[z-a]", "a**", r"\p{Nonsense}"] {
         assert!(Regex::new(pattern, false).is_err(), "{pattern}");
     }
+}
+
+// The tests the engine of the bank messages, receipts and product pages brought with it.
+
+fn captured(pattern: &str, text: &str) -> Option<Vec<Option<String>>> {
+    let regex = Regex::new(pattern, false).unwrap();
+    regex.first_match(text).map(|m| (0..=regex.group_count()).map(|i| m.group(i, text).map(String::from)).collect())
+}
+
+#[test]
+fn the_patterns_of_this_core_read() {
+    let sber = r"^(?:MIR|VISA|MC|MASTERCARD|MAESTRO)-?(\d{4}) (\d{2}:\d{2}) (?:Покупка|Оплата) ([\d.]+)р (.+?) Баланс: ([\d.]+)р$";
+    let found = captured(sber, "MIR-1111 07:55 Покупка 450р SAMPLE CAFE Баланс: 12300р").unwrap();
+    assert_eq!(found[1].as_deref(), Some("1111"));
+    assert_eq!(found[4].as_deref(), Some("SAMPLE CAFE"));
+    assert_eq!(found[5].as_deref(), Some("12300"));
+    let time = r"(?<![\d:])([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?(?![\d])";
+    assert_eq!(captured(time, "Время 18:32:05").unwrap()[1].as_deref(), Some("18"));
+    assert_eq!(captured(time, "Время 18:32:05").unwrap()[3].as_deref(), Some("05"));
+    assert!(captured(time, "123:45").is_none());
+    let html = Regex::new(r"(?s)<!--.*?-->", false).unwrap();
+    assert_eq!(html.replace_all("a<!-- x\ny -->b<!--z-->c", ""), "abc");
+    let meta = Regex::new(r#"(?is)<meta\b((?:[^>"']|"[^"]*"|'[^']*')*)>"#, false).unwrap();
+    assert_eq!(meta.matches("<META name='a'><meta content=\"b>c\">").len(), 2);
+    let letters = Regex::new(r"(?:^|[^\p{L}])(?:ФН)[\s:№#.=-]*([0-9oо][0-9oо \x{00A0}]*)", false).unwrap();
+    assert_eq!(letters.first_match("ФН: 9960 4403").unwrap().group(1, "ФН: 9960 4403"), Some("9960 4403"));
+    assert!(Regex::new("(unclosed", false).is_err());
+    assert!(Regex::new("[z-a]", false).is_err());
+    let named = Regex::new("(a)(?:b)(?<name>c)", false).unwrap();
+    assert_eq!(named.group_count(), 2);
+    assert_eq!(named.group_index("name"), Some(2));
+    assert_eq!(Regex::escaped("1.5$ (x)"), r"1\.5\$ \(x\)");
+}
+
+#[test]
+fn a_huge_text_fails_to_match_rather_than_overflowing_the_stack() {
+    let tag = Regex::new(r#"(?is)<meta\b((?:[^>"']|"[^"]*"|'[^']*')*)>"#, false).unwrap();
+    let short = format!("<meta {}>", "a".repeat(250));
+    assert_eq!(tag.matches(&short).len(), 1);
+    let long = format!("<meta {}>", "a".repeat(20_000));
+    assert_eq!(tag.matches(&long).len(), 1);
+    let huge = format!("<meta {}>", "a".repeat(400_000));
+    let _ = tag.matches(&huge);
+}
+
+#[test]
+fn multilineAndFreeSpacingFlags() {
+    assert_eq!(whole("(?m)^b$", "a\nb\nc", false).as_deref(), Some("b"));
+    assert!(whole("^b$", "a\nb\nc", false).is_none());
+    assert_eq!(whole("(?x) a b # comment\n c", "abc", false).as_deref(), Some("abc"));
+    assert_eq!(whole("(?s)a.b", "a\nb", false).as_deref(), Some("a\nb"));
+    assert_eq!(whole("(?<=x)y", "xy", false).as_deref(), Some("y"));
+    assert!(whole("(?<!x)y", "xy", false).is_none());
+}
+
+#[test]
+fn aPatternOfTheCoreThatDoesNotCompileMatchesNothing() {
+    let broken = Regex::known("(unclosed");
+    assert!(!broken.is_match("unclosed"));
+    assert_eq!(broken.group_count(), 0);
 }

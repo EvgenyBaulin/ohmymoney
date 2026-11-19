@@ -1,0 +1,20 @@
+[package]
+name = "core-analytics"
+description = "The analytics of the OhMyMoney core: the ledger every screen reads, periods and the dataset."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+core-accounting.workspace = true
+core-csv.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+serde.workspace = true

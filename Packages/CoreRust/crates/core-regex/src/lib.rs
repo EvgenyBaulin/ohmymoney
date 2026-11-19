@@ -1,28 +1,38 @@
 //! A small backtracking regular expression engine with the syntax and meaning of ICU, the engine
-//! behind `NSRegularExpression`, for the patterns the core keeps as data (statement profiles and
-//! the like). Matching is leftmost-first with backtracking, as ICU matches.
+//! behind `NSRegularExpression`, for every pattern the core keeps or writes: the statement
+//! profiles, the bank message formats (built in and the owner's own), the printed receipt and the
+//! product page. Matching is leftmost-first with backtracking, as ICU matches.
 //!
-//! What is understood: literals and escapes (`\t \n \r \f \e \a \uhhhh \x{h…} \xhh` and escaped
-//! punctuation), `.`, `^`, `$`, `\b`, `\B`, `\A`, `\z`, `\Z`, classes `[…]` with ranges, negation
-//! and nested escapes, `\d \D \s \S \w \W`, `\p{…}`/`\P{…}` for `L Lu Ll Lt Lm Lo N Nd Z Zs P S M`,
-//! groups `(…)`, `(?:…)`, `(?<name>…)`, look-ahead `(?=…)`/`(?!…)`, flag groups `(?i)`, `(?-i)`,
-//! `(?i:…)`, `(?-i:…)`, alternation and the quantifiers `* + ? {n} {n,} {n,m}` with their lazy
-//! forms.
+//! What is understood: literals and escapes (`\t \n \r \f \e \a \uhhhh \Uhhhhhhhh \x{h…} \xhh`
+//! and escaped punctuation), `.`, `^`, `$`, `\b`, `\B`, `\A`, `\z`, `\Z`, classes `[…]` with
+//! ranges, negation and nested escapes, `\d \D \s \S \w \W`, `\p{…}`/`\P{…}` for
+//! `L Lu Ll Lt Lm Lo N Nd Z Zs P S M`, groups `(…)`, `(?:…)`, named groups `(?<name>…)`,
+//! look-ahead `(?=…)`/`(?!…)`, look-behind `(?<=…)`/`(?<!…)`, the inline flags `i`, `s`, `m`
+//! and `x` as `(?ismx-ismx)` and `(?ismx-ismx:…)`, alternation and the quantifiers
+//! `* + ? {n} {n,} {n,m}` with their lazy forms. A pattern outside this is refused as invalid,
+//! as a pattern ICU cannot read is.
 //!
-//! ICU's meanings kept (checked against `NSRegularExpression`): `\s` is the White_Space property
-//! (it takes `\v` and U+0085 too), `\d` is any decimal digit (`\p{Nd}`), `.` does
-//! not match a line terminator, `$` matches at the end and before a line terminator that ends the
-//! text, and a case-insensitive class also matches the other case of a character.
+//! ICU's meanings kept (checked against `NSRegularExpression` by the `CoreCSV/regex` vector topic):
+//! `\s` is the White_Space property (it takes `\v` and U+0085 too), `\d` is any decimal digit
+//! (`\p{Nd}`), `.` does not match a line terminator unless `s` is on, `$` matches at the end and
+//! before a line terminator that ends the text (and before every one with `m`), and a
+//! case-insensitive class also matches the other case of a character.
 //!
 //! Character categories come from the properties the standard library knows, less the characters
 //! that carry a case without being letters of that category (Roman numerals, circled letters,
 //! modifier letters): `\p{Lu}`, `\p{Ll}` and `\p{L}` agree with the general categories for every
 //! letter of Latin, Cyrillic and Greek. A case-insensitive match compares characters one by one with
 //! simple case folding; ICU's full folding also matches `ss` with `ß`, this engine does not.
+//!
+//! Positions are counted in Unicode scalars; matches come back as byte ranges of the text. A
+//! match that backtracks deeper than `DEPTH_LIMIT` fails, as ICU gives up when its backtrack stack
+//! is full, and a long text is matched on a thread of its own with a deep stack.
 #![forbid(unsafe_code)]
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic))]
 
+use std::cell::Cell;
 use std::fmt;
+use std::ops::Range;
 
 /// A pattern that does not compile.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -77,10 +87,13 @@ struct Class {
 enum Node {
     Empty,
     Char(char, bool),
-    Any,
+    /// `.`; `true` with the `s` flag: it takes line terminators too.
+    Any(bool),
     Class(Class),
-    Start,
-    End,
+    /// `^`; `true` with the `m` flag: after every line terminator too.
+    Start(bool),
+    /// `$`; `true` with the `m` flag: before every line terminator too.
+    End(bool),
     TextStart,
     TextEnd,
     TextEndBeforeTerminator,
@@ -88,8 +101,26 @@ enum Node {
     Seq(Vec<Node>),
     Alt(Vec<Node>),
     Group(Option<usize>, Box<Node>),
-    Repeat { node: Box<Node>, min: usize, max: Option<usize>, greedy: bool },
-    Look { node: Box<Node>, negate: bool },
+    Repeat {
+        node: Box<Node>,
+        min: usize,
+        max: Option<usize>,
+        greedy: bool,
+    },
+    Look {
+        node: Box<Node>,
+        ahead: bool,
+        negate: bool,
+    },
+}
+
+/// The inline flags in force at a point of the pattern.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+struct Flags {
+    insensitive: bool,
+    dot_all: bool,
+    multiline: bool,
+    extended: bool,
 }
 
 /// A compiled expression.
@@ -97,70 +128,177 @@ enum Node {
 pub struct Regex {
     root: Node,
     groups: usize,
+    names: Vec<(String, usize)>,
 }
 
-/// One match: the whole and the groups, as text (`None` for a group that took no part).
+/// One match: the byte range of the whole match and of every group, `None` for a group that took
+/// no part.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Match {
-    spans: Vec<Option<(usize, usize)>>,
-    text: Vec<char>,
+    pub groups: Vec<Option<Range<usize>>>,
 }
 
 impl Match {
     /// How many ranges the match has: the whole and every group (`numberOfRanges`).
     pub fn len(&self) -> usize {
-        self.spans.len()
+        self.groups.len()
     }
 
     pub fn is_empty(&self) -> bool {
-        self.spans.is_empty()
+        self.groups.is_empty()
     }
 
-    /// The text of range `index` (0 — the whole match), `None` when that group took no part.
-    pub fn group(&self, index: usize) -> Option<String> {
-        let (start, end) = (*self.spans.get(index)?)?;
-        Some(self.text[start..end].iter().collect())
+    /// The byte range of the whole match.
+    pub fn range(&self) -> Range<usize> {
+        self.groups.first().cloned().flatten().unwrap_or(0..0)
     }
+
+    /// The text of range `index` (0 — the whole match) in `text`, the text matched; `None` when
+    /// that group took no part.
+    pub fn group<'t>(&self, index: usize, text: &'t str) -> Option<&'t str> {
+        let range = self.groups.get(index)?.clone()?;
+        text.get(range)
+    }
+}
+
+/// How deep the backtracking may go before a match gives up.
+const DEPTH_LIMIT: usize = 200_000;
+
+/// Texts longer than this are matched on a thread of their own with a deep stack: every
+/// repetition of a group backtracks through a frame, and a long text would not fit the stack of
+/// the calling thread.
+const INLINE_CHARS: usize = 256;
+
+const DEEP_STACK: usize = 1 << 30;
+
+fn on_deep_stack<T: Send>(long: bool, work: impl FnOnce() -> T + Send) -> Option<T> {
+    if !long {
+        return Some(work());
+    }
+    std::thread::scope(|scope| {
+        let handle = std::thread::Builder::new().stack_size(DEEP_STACK).spawn_scoped(scope, work).ok()?;
+        handle.join().ok()
+    })
 }
 
 impl Regex {
     /// Compiles `pattern`; `case_insensitive` is the `.caseInsensitive` option.
     pub fn new(pattern: &str, case_insensitive: bool) -> Result<Regex, Error> {
-        let mut parser = Parser { chars: pattern.chars().collect(), position: 0, groups: 0 };
-        let root = parser.alternation(case_insensitive)?;
+        let mut parser = Parser { chars: pattern.chars().collect(), position: 0, groups: 0, names: Vec::new() };
+        let root = parser.alternation(Flags { insensitive: case_insensitive, ..Flags::default() })?;
         if parser.position < parser.chars.len() {
             return Err(parser.error("unmatched )"));
         }
-        Ok(Regex { root, groups: parser.groups })
+        Ok(Regex { root, groups: parser.groups, names: parser.names })
     }
 
-    /// The number of capturing groups.
+    /// A pattern written into the core itself: one that does not compile (a mistake a test
+    /// catches) matches nothing instead of stopping the app.
+    pub fn known(pattern: &str) -> Regex {
+        Self::new(pattern, false).unwrap_or(Regex {
+            root: Node::Class(Class { items: Vec::new(), negated: false, insensitive: false }),
+            groups: 0,
+            names: Vec::new(),
+        })
+    }
+
+    /// The number of capturing groups, the whole match not counted.
     pub fn group_count(&self) -> usize {
         self.groups
     }
 
-    /// The first (leftmost) match in `text`.
-    pub fn first_match(&self, text: &str) -> Option<Match> {
-        let chars: Vec<char> = text.chars().collect();
-        let matcher = Matcher { text: &chars };
-        for start in 0..=chars.len() {
-            let mut caps = vec![None; self.groups + 1];
-            let mut end_at = None;
-            // On success the continuation chain leaves the captures of the matching path in place.
-            let found = matcher.node(&self.root, start, &mut caps, &mut |end, _| {
-                end_at = Some(end);
-                true
-            });
-            if found && let Some(end) = end_at {
-                caps[0] = Some((start, end));
-                return Some(Match { spans: caps, text: chars });
-            }
+    /// The number of the group called `name`.
+    pub fn group_index(&self, name: &str) -> Option<usize> {
+        self.names.iter().find(|(n, _)| n == name).map(|(_, i)| *i)
+    }
+
+    fn match_at(&self, chars: &[char], start: usize) -> Option<Caps> {
+        let matcher = Matcher { text: chars, depth: Cell::new(0) };
+        let mut caps = vec![None; self.groups + 1];
+        let mut end_at = None;
+        // On success the continuation chain leaves the captures of the matching path in place.
+        let found = matcher.node(&self.root, start, &mut caps, &mut |end, _| {
+            end_at = Some(end);
+            true
+        });
+        if found && let Some(end) = end_at {
+            caps[0] = Some((start, end));
+            return Some(caps);
         }
         None
     }
 
+    fn scalars(text: &str) -> (Vec<char>, Vec<usize>) {
+        let chars: Vec<char> = text.chars().collect();
+        let mut offsets: Vec<usize> = text.char_indices().map(|(i, _)| i).collect();
+        offsets.push(text.len());
+        (chars, offsets)
+    }
+
+    fn to_bytes(offsets: &[usize], caps: Caps) -> Match {
+        Match { groups: caps.into_iter().map(|c| c.map(|(s, e)| offsets[s]..offsets[e])).collect() }
+    }
+
+    /// The first (leftmost) match in `text`.
+    pub fn first_match(&self, text: &str) -> Option<Match> {
+        let (chars, offsets) = Self::scalars(text);
+        let found = on_deep_stack(chars.len() > INLINE_CHARS, || {
+            (0..=chars.len()).find_map(|start| self.match_at(&chars, start))
+        })??;
+        Some(Self::to_bytes(&offsets, found))
+    }
+
     pub fn is_match(&self, text: &str) -> bool {
         self.first_match(text).is_some()
+    }
+
+    /// Every match, left to right, none overlapping; an empty match moves one scalar on.
+    pub fn matches(&self, text: &str) -> Vec<Match> {
+        let (chars, offsets) = Self::scalars(text);
+        let all = on_deep_stack(chars.len() > INLINE_CHARS, || {
+            let mut found = Vec::new();
+            let mut start = 0;
+            while start <= chars.len() {
+                match self.match_at(&chars, start) {
+                    Some(caps) => {
+                        let to = caps[0].map_or(start, |c| c.1);
+                        start = if to > start { to } else { start + 1 };
+                        found.push(caps);
+                    }
+                    None => start += 1,
+                }
+            }
+            found
+        })
+        .unwrap_or_default();
+        all.into_iter().map(|c| Self::to_bytes(&offsets, c)).collect()
+    }
+
+    /// The text with every match replaced by `with` (taken as it is: no `$1`).
+    pub fn replace_all(&self, text: &str, with: &str) -> String {
+        let mut result = String::with_capacity(text.len());
+        let mut last = 0;
+        for found in self.matches(text) {
+            let range = found.range();
+            result.push_str(&text[last..range.start]);
+            result.push_str(with);
+            last = range.end;
+        }
+        result.push_str(&text[last..]);
+        result
+    }
+
+    /// `NSRegularExpression.escapedPattern(for:)`: every character with a meaning in a pattern
+    /// behind a backslash.
+    pub fn escaped(text: &str) -> String {
+        let mut result = String::with_capacity(text.len());
+        for c in text.chars() {
+            if "\\*?+[(){}^$|./".contains(c) {
+                result.push('\\');
+            }
+            result.push(c);
+        }
+        result
     }
 }
 
@@ -168,6 +306,7 @@ struct Parser {
     chars: Vec<char>,
     position: usize,
     groups: usize,
+    names: Vec<(String, usize)>,
 }
 
 impl Parser {
@@ -188,24 +327,49 @@ impl Parser {
         }
     }
 
-    fn alternation(&mut self, insensitive: bool) -> Result<Node, Error> {
-        let mut flag = insensitive;
-        let mut branches = vec![self.sequence(&mut flag)?];
+    /// With the `x` flag, white space and `#` comments to the end of the line are no part of the
+    /// pattern (outside classes).
+    fn skip_extended(&mut self, flags: Flags) {
+        if !flags.extended {
+            return;
+        }
+        loop {
+            match self.peek() {
+                Some(c) if c.is_whitespace() => self.position += 1,
+                Some('#') => {
+                    while let Some(c) = self.peek() {
+                        self.position += 1;
+                        if c == '\n' {
+                            break;
+                        }
+                    }
+                }
+                _ => return,
+            }
+        }
+    }
+
+    fn alternation(&mut self, flags: Flags) -> Result<Node, Error> {
+        let mut flags = flags;
+        let mut branches = vec![self.sequence(&mut flags)?];
         while self.eat('|') {
-            branches.push(self.sequence(&mut flag)?);
+            branches.push(self.sequence(&mut flags)?);
         }
         Ok(if branches.len() == 1 { branches.remove(0) } else { Node::Alt(branches) })
     }
 
     /// A run of quantified atoms up to `|` or `)`. An inline `(?i)` changes the flag for the rest
     /// of the enclosing group, the branches after a `|` included.
-    fn sequence(&mut self, insensitive: &mut bool) -> Result<Node, Error> {
+    fn sequence(&mut self, flags: &mut Flags) -> Result<Node, Error> {
         let mut items = Vec::new();
-        while let Some(c) = self.peek() {
-            if c == '|' || c == ')' {
-                break;
+        loop {
+            self.skip_extended(*flags);
+            match self.peek() {
+                None | Some('|') | Some(')') => break,
+                _ => {}
             }
-            if let Some(atom) = self.atom(insensitive)? {
+            if let Some(atom) = self.atom(flags)? {
+                self.skip_extended(*flags);
                 let quantified = self.quantifier(atom)?;
                 items.push(quantified);
             }
@@ -216,7 +380,6 @@ impl Parser {
             _ => Node::Seq(items),
         })
     }
-
     fn quantifier(&mut self, atom: Node) -> Result<Node, Error> {
         let (min, max) = match self.peek() {
             Some('*') => {
@@ -237,7 +400,7 @@ impl Parser {
             },
             _ => return Ok(atom),
         };
-        if matches!(atom, Node::Start | Node::End | Node::Empty) {
+        if matches!(atom, Node::Start(_) | Node::End(_) | Node::Empty) {
             return Err(self.error("nothing to repeat"));
         }
         let greedy = !self.eat('?');
@@ -276,68 +439,83 @@ impl Parser {
         Ok(Some((min, max)))
     }
 
-    fn atom(&mut self, insensitive: &mut bool) -> Result<Option<Node>, Error> {
+    fn atom(&mut self, flags: &mut Flags) -> Result<Option<Node>, Error> {
         let Some(c) = self.peek() else { return Ok(None) };
         self.position += 1;
+        let insensitive = flags.insensitive;
         Ok(Some(match c {
-            '.' => Node::Any,
-            '^' => Node::Start,
-            '$' => Node::End,
-            '[' => Node::Class(self.class(*insensitive)?),
-            '(' => return self.group(insensitive),
-            '\\' => self.escape(*insensitive)?,
+            '.' => Node::Any(flags.dot_all),
+            '^' => Node::Start(flags.multiline),
+            '$' => Node::End(flags.multiline),
+            '[' => Node::Class(self.class(insensitive)?),
+            '(' => return self.group(flags),
+            '\\' => self.escape(insensitive)?,
             '*' | '+' | '?' => return Err(self.error("nothing to repeat")),
-            other => Node::Char(other, *insensitive),
+            other => Node::Char(other, insensitive),
         }))
     }
 
-    fn group(&mut self, insensitive: &mut bool) -> Result<Option<Node>, Error> {
+    fn group(&mut self, flags: &mut Flags) -> Result<Option<Node>, Error> {
         if self.eat('?') {
             match self.peek() {
                 Some(':') => {
                     self.position += 1;
-                    let inner = self.alternation(*insensitive)?;
+                    let inner = self.alternation(*flags)?;
                     self.close()?;
                     return Ok(Some(Node::Group(None, Box::new(inner))));
                 }
                 Some('=') | Some('!') => {
                     let negate = self.peek() == Some('!');
                     self.position += 1;
-                    let inner = self.alternation(*insensitive)?;
+                    let inner = self.alternation(*flags)?;
                     self.close()?;
-                    return Ok(Some(Node::Look { node: Box::new(inner), negate }));
+                    return Ok(Some(Node::Look { node: Box::new(inner), ahead: true, negate }));
                 }
-                Some('<') if !matches!(self.chars.get(self.position + 1), Some('=') | Some('!')) => {
+                Some('<') if matches!(self.chars.get(self.position + 1), Some('=') | Some('!')) => {
+                    let negate = self.chars.get(self.position + 1) == Some(&'!');
+                    self.position += 2;
+                    let inner = self.alternation(*flags)?;
+                    self.close()?;
+                    return Ok(Some(Node::Look { node: Box::new(inner), ahead: false, negate }));
+                }
+                Some('<') => {
                     self.position += 1;
+                    let from = self.position;
                     while self.peek().is_some_and(|c| c != '>') {
                         self.position += 1;
                     }
+                    let name: String = self.chars[from..self.position].iter().collect();
                     if !self.eat('>') {
                         return Err(self.error("bad group name"));
                     }
                     self.groups += 1;
                     let index = self.groups;
-                    let inner = self.alternation(*insensitive)?;
+                    self.names.push((name, index));
+                    let inner = self.alternation(*flags)?;
                     self.close()?;
                     return Ok(Some(Node::Group(Some(index), Box::new(inner))));
                 }
                 _ => {}
             }
-            // Flags: `(?i)`, `(?-i)`, `(?i:…)`, `(?-i:…)`; `x`, `s`, `m`, `w` are refused.
+            // Flags: `(?ismx-ismx)` for the rest of the group, `(?ismx-ismx:…)` for a group of
+            // their own; any other letter (`w`, …) is refused.
             let mut on = true;
-            let mut flag = *insensitive;
+            let mut changed = *flags;
             loop {
                 match self.peek() {
                     Some('-') => on = false,
-                    Some('i') => flag = on,
+                    Some('i') => changed.insensitive = on,
+                    Some('s') => changed.dot_all = on,
+                    Some('m') => changed.multiline = on,
+                    Some('x') => changed.extended = on,
                     Some(')') => {
                         self.position += 1;
-                        *insensitive = flag;
+                        *flags = changed;
                         return Ok(None);
                     }
                     Some(':') => {
                         self.position += 1;
-                        let inner = self.alternation(flag)?;
+                        let inner = self.alternation(changed)?;
                         self.close()?;
                         return Ok(Some(Node::Group(None, Box::new(inner))));
                     }
@@ -348,7 +526,7 @@ impl Parser {
         }
         self.groups += 1;
         let index = self.groups;
-        let inner = self.alternation(*insensitive)?;
+        let inner = self.alternation(*flags)?;
         self.close()?;
         Ok(Some(Node::Group(Some(index), Box::new(inner))))
     }
@@ -662,6 +840,8 @@ type Caps = Vec<Option<(usize, usize)>>;
 
 struct Matcher<'t> {
     text: &'t [char],
+    /// How deep the backtracking goes now.
+    depth: Cell<usize>,
 }
 
 impl Matcher<'_> {
@@ -686,20 +866,40 @@ impl Matcher<'_> {
         let c = self.text.get(pos).copied();
         Some(match node {
             Node::Char(x, insensitive) => c.is_some_and(|c| c == *x || (*insensitive && fold(c) == fold(*x))),
-            Node::Any => c.is_some_and(|c| !is_line_terminator(c)),
+            Node::Any(dot_all) => c.is_some_and(|c| *dot_all || !is_line_terminator(c)),
             Node::Class(class) => c.is_some_and(|c| class.matches(c)),
             _ => return None,
         })
     }
 
     fn node(&self, node: &Node, pos: usize, caps: &mut Caps, k: &mut dyn FnMut(usize, &mut Caps) -> bool) -> bool {
+        let depth = self.depth.get();
+        if depth >= DEPTH_LIMIT {
+            return false;
+        }
+        self.depth.set(depth + 1);
+        let found = self.node_at(node, pos, caps, k);
+        self.depth.set(depth);
+        found
+    }
+
+    fn node_at(&self, node: &Node, pos: usize, caps: &mut Caps, k: &mut dyn FnMut(usize, &mut Caps) -> bool) -> bool {
         if let Some(matched) = self.single(node, pos) {
             return matched && k(pos + 1, caps);
         }
         match node {
             Node::Empty => k(pos, caps),
-            Node::Start | Node::TextStart => pos == 0 && k(pos, caps),
-            Node::End | Node::TextEndBeforeTerminator => self.at_end(pos) && k(pos, caps),
+            Node::Start(multiline) => {
+                let at = pos == 0 || (*multiline && is_line_terminator(self.text[pos - 1]));
+                at && k(pos, caps)
+            }
+            Node::TextStart => pos == 0 && k(pos, caps),
+            Node::End(multiline) => {
+                let at =
+                    self.at_end(pos) || (*multiline && pos < self.text.len() && is_line_terminator(self.text[pos]));
+                at && k(pos, caps)
+            }
+            Node::TextEndBeforeTerminator => self.at_end(pos) && k(pos, caps),
             Node::TextEnd => pos == self.text.len() && k(pos, caps),
             Node::WordBoundary(wanted) => {
                 let boundary = (pos > 0 && self.is_word(pos - 1)) != self.is_word(pos);
@@ -731,12 +931,18 @@ impl Matcher<'_> {
                     })
                 }
             },
-            Node::Look { node: inner, negate } => {
+            Node::Look { node: inner, ahead, negate } => {
                 let mut trial = caps.clone();
-                let matched = self.node(inner, pos, &mut trial, &mut |_, _| true);
+                let matched = if *ahead {
+                    self.node(inner, pos, &mut trial, &mut |_, _| true)
+                } else {
+                    // Behind: some start before here from which the body ends exactly here.
+                    (0..=pos).rev().any(|start| self.node(inner, start, &mut trial, &mut |end, _| end == pos))
+                };
                 if *negate {
                     !matched && k(pos, caps)
                 } else if matched {
+                    // A positive look keeps what its groups took.
                     let saved = std::mem::replace(caps, trial);
                     if k(pos, caps) {
                         return true;
@@ -754,7 +960,7 @@ impl Matcher<'_> {
                     self.repeat(inner, *min, *max, *greedy, 0, pos, caps, k)
                 }
             }
-            Node::Char(..) | Node::Any | Node::Class(_) => false,
+            Node::Char(..) | Node::Any(_) | Node::Class(_) => false,
         }
     }
 

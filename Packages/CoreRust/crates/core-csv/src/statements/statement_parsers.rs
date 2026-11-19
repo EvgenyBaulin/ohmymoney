@@ -376,7 +376,7 @@ const ROW_START: &str = r"^\d{2}\.\d{2}\.\d{4}\s+\d{2}\.\d{2}\.\d{4}(?:\s|$)";
 
 /// The text of group `index` of the first match, `None` without a match or without that group.
 fn group(regex: Option<&Regex>, line: &str, index: usize) -> Option<String> {
-    regex?.first_match(line)?.group(index)
+    regex?.first_match(line)?.group(index, line).map(str::to_string)
 }
 
 /// Reads the text layer of a PDF statement with its profile.
@@ -456,7 +456,7 @@ pub fn parse_pdf_lines(
 
         if let Some(found) = row_regex.as_ref().and_then(|r| r.first_match(line)) {
             built.extend(current.take());
-            let piece = |index: usize| found.group(index).unwrap_or_default();
+            let piece = |index: usize| found.group(index, line).unwrap_or_default().to_string();
             current = Some(Builder {
                 source_index: line_index,
                 op_day: date_day(&piece(1)),
@@ -488,12 +488,12 @@ pub fn parse_pdf_lines(
         }
         let Some(open) = current.as_mut() else { continue };
         let timed = if open.op_minute.is_none() { time_regex.as_ref().and_then(|r| r.first_match(line)) } else { None };
-        match timed.as_ref().and_then(|m| m.group(1).map(|first| (m, first))) {
+        match timed.as_ref().and_then(|m| m.group(1, line).map(|first| (m, first))) {
             Some((found, first)) => {
-                open.op_minute = date_minute(&first);
-                if let Some(rest) = found.group(3) {
+                open.op_minute = date_minute(first);
+                if let Some(rest) = found.group(3, line) {
                     open.description.push(' ');
-                    open.description.push_str(&rest);
+                    open.description.push_str(rest);
                 }
             }
             None => {

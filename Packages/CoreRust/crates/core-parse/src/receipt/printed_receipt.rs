@@ -11,8 +11,8 @@ use core_kit::kit::text;
 use core_kit::{AmountE4, CalendarContext, CurrencyCode, DateOnly, MonthKey};
 
 use super::receipt_qr::{ReceiptOperation, ReceiptQR};
-use crate::regex::Regex;
 use crate::wide_decimal::WideDecimal;
+use core_regex::Regex;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum PaperKind {
@@ -283,7 +283,7 @@ impl PrintedReceiptReader {
     /// reads a zero as the letter O now and then).
     fn fiscal_value(labels: &[&str], lines: &[String]) -> Option<String> {
         let pattern = format!(r"(?:^|[^\p{{L}}])(?:{})[\s:№#.=-]*([0-9oо][0-9oо \x{{00A0}}]*)", labels.join("|"));
-        let expression = Regex::new(&pattern).ok()?;
+        let expression = Regex::new(&pattern, false).ok()?;
         for line in lines {
             let Some(found) = expression.first_match(line) else { continue };
             let Some(captured) = found.group(1, line) else { continue };

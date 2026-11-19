@@ -172,7 +172,9 @@ fn regex(input: &Value) -> Result<Value, String> {
     let Ok(compiled) = Regex::new(pattern, insensitive) else { return Ok(json!({ "error": "invalid_pattern" })) };
     Ok(match compiled.first_match(subject) {
         None => json!({ "groups": null }),
-        Some(found) => json!({ "groups": (0..found.len()).map(|i| nullable(found.group(i))).collect::<Vec<_>>() }),
+        Some(found) => {
+            json!({ "groups": (0..found.len()).map(|i| nullable(found.group(i, subject).map(String::from))).collect::<Vec<_>>() })
+        }
     })
 }
 
