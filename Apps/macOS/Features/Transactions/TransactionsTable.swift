@@ -335,6 +335,15 @@ private struct DescriptionCell: View {
           .secondaryInk()
         }
       }
+      if !item.isPart,
+        let text = OperationFutureText.text(
+          on: environment.calendar.day(of: item.occurredAt), today: environment.today,
+          language: environment.language) {
+        Text(verbatim: text)
+          .appFont(.caption)
+          .secondaryInk()
+          .accessibilityIdentifier("transactions.future")
+      }
       if let expression = item.expression {
         Text(verbatim: expression)
           .appFont(.caption.monospaced())

@@ -164,7 +164,7 @@ public final class EntryDraftModel {
   private var dateFollowsTheClock = true
   /// The owner typed the time of the operation — «в 2:51» in the line, or the time in the
   /// panel: a count of its day never moves it, it already stands before the count or after it.
-  private var momentIsExact = false
+  private(set) var momentIsExact = false
   /// The payment method the defaults last chose — of the place, otherwise the default one.
   /// While the draft still holds it, a better default replaces it (another place was chosen);
   /// a method the line named or the owner picked is never replaced.
@@ -1106,6 +1106,16 @@ public final class EntryDraftModel {
   /// this is for a new operation only.
   public var draftForSaving: TransactionDraft {
     var written = draft
+    // Noon represents an unknown purchase time; the clock used while typing is not evidence.
+    if !editsSavedOperation && !momentIsExact && bankFields == nil
+      && stampedAt == nil && answeredCount == nil {
+      written.occurredAt = calendar.noon(of: calendar.day(of: draft.occurredAt))
+    }
+    // One second distinguishes an explicitly chosen noon from the unknown-time sentinel.
+    if momentIsExact,
+      written.occurredAt == calendar.noon(of: calendar.day(of: written.occurredAt)) {
+      written.occurredAt = written.occurredAt.addingTimeInterval(1)
+    }
     if incomeIsMoneyBack { written.kind = .reimbursement }
     if let bank = bankFields {
       // What a pasted text of a bank said beyond the line; a field the owner set stays his.
@@ -2862,6 +2872,12 @@ public final class EntryDraftModel {
   /// The plan a new operation dated after today may become — a payment from an expense, an
   /// expected income from an income (`OperationAhead`) —, asked once: nil for a saved operation,
   /// a purchase on credit, the difference of a count, and once «Записать как есть» was said.
+  /// Corrects a distant date without changing the rest of the draft.
+  func useToday(now: Date, today: DateOnly) {
+    setDate(calendar.noon(of: today), today: today)
+    aheadAnswered = true
+  }
+
   public func planAhead(today: DateOnly) -> OperationAhead.Plan? {
     guard !editsSavedOperation, !aheadAnswered, !isOnCredit, !isReconcileDifference else {
       return nil

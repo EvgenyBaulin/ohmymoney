@@ -98,7 +98,9 @@ extension EntryDraftModel {
     return RuleSubject(
       kind: draft.kind, placeId: draft.placeId, accountId: draft.paymentMethodId,
       cardId: draft.cardId, amountRubE4: rubles, weekday: calendar.weekdayIndex(day),
-      minuteOfDay: RuleSubject.namedMinute(clock, at: draft.occurredAt), texts: texts,
+      minuteOfDay: momentIsExact ? clock.hour * 60 + clock.minute
+        : (editsSavedOperation ? RuleSubject.namedMinute(clock, at: draft.occurredAt) : nil),
+      texts: texts,
       parts: [
         RuleSubject.PartFacts(
           partId: nil, categoryScope: scope, text: NameKey.fold(first?.note ?? ""))

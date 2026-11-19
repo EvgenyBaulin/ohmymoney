@@ -38,6 +38,22 @@ final class RuleEntryTests: XCTestCase {
     return model
   }
 
+  func testAnUnnamedPurchaseTimeDoesNotUseTheRecordingClock() throws {
+    let draft = model()
+    let day = DateOnly(year: 2026, month: 11, day: 19)
+    let late = CalendarContext.utc.moment(day, hour: 23, minute: 40)
+    draft.takeTheMomentOfSaving(now: late)
+    XCTAssertNil(draft.ruleSubject(calendar: .utc).minuteOfDay)
+    XCTAssertEqual(draft.draftForSaving.occurredAt, CalendarContext.utc.noon(of: day))
+
+    draft.setDate(CalendarContext.utc.moment(day, hour: 22, minute: 15), today: day)
+    XCTAssertEqual(draft.ruleSubject(calendar: .utc).minuteOfDay, 22 * 60 + 15)
+    XCTAssertEqual(draft.draftForSaving.occurredAt, draft.draft.occurredAt)
+    draft.setDate(CalendarContext.utc.noon(of: day), today: day)
+    XCTAssertEqual(draft.ruleSubject(calendar: .utc).minuteOfDay, 12 * 60)
+    XCTAssertEqual(draft.draftForSaving.occurredAt, CalendarContext.utc.noon(of: day) + 1)
+  }
+
   private func groceriesRule(_ extra: [RuleAction] = []) -> Rule {
     Rule(
       name: "Пятёрочка", conditions: [.textContains("пятёрочка")],

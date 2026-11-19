@@ -173,7 +173,10 @@ enum EntrySaveQuestions {
   static func next(
     for model: EntryDraftModel, environment: AppEnvironment, money: Money, now: Date
   ) -> Question? {
-    if let plan = model.planAhead(today: environment.today) {
+    let day = environment.calendar.day(of: model.draft.occurredAt)
+    if !model.aheadAnswered,
+      OperationAhead.requiresDateConfirmation(on: day, today: environment.today) {
+      let plan: OperationAhead.Plan = model.draft.kind == .income ? .income : .payment
       return .ahead(
         AheadQuestion(plan: plan, day: environment.calendar.day(of: model.draft.occurredAt)))
     }
@@ -201,24 +204,27 @@ private struct EditSaveQuestionDialog: ViewModifier {
   @Dependency(\.environment) private var environment
   @Binding var question: EntrySaveQuestions.Question?
   let answered: () -> Void
+  let today: (() -> Void)?
 
   private var title: String {
     switch question {
     case .overLimit(let over): over.title(environment)
     case .minBalance(let minimum): minimum.title(environment)
-    case .ahead, .repeated, .pause, .mileage, nil: ""
+    case .ahead(let ahead): ahead.title(environment)
+    case .repeated, .pause, .mileage, nil: ""
     }
   }
 
   /// The two questions about money; the pause and the mileage have dialogs of their own.
   private var isMoneyQuestion: Bool {
     switch question {
-    case .overLimit, .minBalance: true
-    case .ahead, .repeated, .pause, .mileage, nil: false
+    case .ahead, .overLimit, .minBalance: true
+    case .repeated, .pause, .mileage, nil: false
     }
   }
 
   private var prefix: String {
+    if case .ahead = question { return "entry.dateConfirm" }
     if case .minBalance = question { return "entry.minBalance" }
     return "entry.overLimit"
   }
@@ -230,7 +236,14 @@ private struct EditSaveQuestionDialog: ViewModifier {
         get: { isMoneyQuestion }, set: { if !$0 && isMoneyQuestion { question = nil } }),
       titleVisibility: .visible
     ) {
-      Button(environment.language("\(prefix).record", table: "Entry")) { answered() }
+      if case .ahead = question {
+        Button(environment.language("entry.dateConfirm.record", table: "Entry")) { answered() }
+        if let today {
+          Button(environment.language("entry.ahead.today", table: "Entry")) { today() }
+        }
+      } else {
+        Button(environment.language("\(prefix).record", table: "Entry")) { answered() }
+      }
       Button(environment.language("action.cancel"), role: .cancel) {}
     } message: {
       Text(verbatim: environment.language("\(prefix).message", table: "Entry"))
@@ -240,9 +253,10 @@ private struct EditSaveQuestionDialog: ViewModifier {
 
 extension View {
   func editSaveQuestions(
-    _ question: Binding<EntrySaveQuestions.Question?>, answered: @escaping () -> Void
+    _ question: Binding<EntrySaveQuestions.Question?>, today: (() -> Void)? = nil,
+    answered: @escaping () -> Void
   ) -> some View {
-    modifier(EditSaveQuestionDialog(question: question, answered: answered))
+    modifier(EditSaveQuestionDialog(question: question, answered: answered, today: today))
   }
 }
 

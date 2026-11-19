@@ -919,3 +919,12 @@ struct TransactionPages {
     return true
   }
 }
+
+/// The secondary date mark shared by operation rows.
+@MainActor
+enum OperationFutureText {
+  static func text(on day: DateOnly, today: DateOnly, language: AppLanguage) -> String? {
+    guard let days = OperationAhead.daysAhead(on: day, today: today) else { return nil }
+    return language.format("transactions.future.days", table: "Transactions", days)
+  }
+}
