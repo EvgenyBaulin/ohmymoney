@@ -2,6 +2,7 @@
 
 pub mod amount_e4;
 pub mod calendar_context;
+pub mod character;
 pub mod core_error;
 pub mod currency_catalog;
 pub mod currency_code;

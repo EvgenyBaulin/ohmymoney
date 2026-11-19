@@ -270,6 +270,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "core-log"
+version = "0.1.0"
+dependencies = [
+ "core-kit",
+ "serde",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "core-parse"
+version = "0.1.0"
+dependencies = [
+ "core-kit",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "core-rates"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "core-kit",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "core-regex"
 version = "0.1.0"
 
