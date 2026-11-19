@@ -18,6 +18,7 @@ members = [
     "crates/core-guide",
     "crates/core-accounting",
     "crates/core-analytics",
+    "crates/core-sample",
     "crates/core-bridge",
     "crates/uniffi-bindgen",
 ]
@@ -35,6 +36,7 @@ core-csv = { path = "crates/core-csv" }
 core-archive = { path = "crates/core-archive" }
 core-accounting = { path = "crates/core-accounting" }
 core-analytics = { path = "crates/core-analytics" }
+core-sample = { path = "crates/core-sample" }
 core-regex = { path = "crates/core-regex" }
 core-log = { path = "crates/core-log" }
 core-parse = { path = "crates/core-parse" }

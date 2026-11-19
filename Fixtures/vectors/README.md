@@ -31,6 +31,27 @@ income and my expenses, and account/currency balances. Rows follow Ledger
 order; months ascend; balances sort by account UUID then currency. Ledger
 identity and other transient identifiers are excluded.
 
+`CoreSample` holds the synthetic sets the app opens, made in Moscow on
+2026-09-18 and written as the app writes them into a new database: the history,
+every layer after it (`withEveryFeature`), then every account filed under a
+group and a bank. `demo` is the demo set of `make demo SEED=314159265`, twelve
+months, in full — in English made at 15:30 of its last day and in Russian made
+at 06:40 of it, so nothing of that day comes after the moment the set is made.
+Rows keep the app's Codable shape, as `CoreAccounting` inputs do: moments in
+ISO 8601, months as their first day, money as the integer count of 1/10000
+under a name ending in `E4`. Keys of the document itself are lower-case letters
+and underscores; the settings and every map of the known answers are arrays of
+pairs sorted by key; `known_answers` gives, month by month, my expenses by root
+category and by quality, the parts paid for others and how they ended, income,
+surplus and cashback by account; `account_expectations` the money of each
+account and currency at the end, sorted by account UUID then currency. `large`
+is the set of the performance suite (seed 20260918, 24 months, density 15,
+about 20 000 operations): the same document is not stored, only the SHA-256 of
+its bytes as the vector files are written (two-space indentation, keys sorted,
+slashes unescaped, no final newline) and the counts of its rows. The demo
+showcase the app adds after writing a demo set (an old card merged, dollars from
+an ATM abroad) belongs to the app and is not part of these sets.
+
 `CoreCSV` keys are lower-case letters and underscores only, so they sort the same
 under `JSONSerialization` (case-insensitive and numeric) and under a plain byte
 order. Bytes that need not be UTF-8 travel as base64 under `base64`. Amounts of

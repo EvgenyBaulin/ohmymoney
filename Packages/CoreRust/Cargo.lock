@@ -431,6 +431,18 @@ name = "core-regex"
 version = "0.1.0"
 
 [[package]]
+name = "core-sample"
+version = "0.1.0"
+dependencies = [
+ "core-accounting",
+ "core-archive",
+ "core-kit",
+ "rust_decimal",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "core-sync"
 version = "0.1.0"
 dependencies = [
