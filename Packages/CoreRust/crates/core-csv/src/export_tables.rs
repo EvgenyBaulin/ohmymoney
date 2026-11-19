@@ -236,6 +236,8 @@ pub const PAYMENT_METHODS: ExportTable = ExportTable {
         "digital_ruble",
         "piggy",
         "tax_deduction",
+        "points_scope_place_id",
+        "points_scope_category_id",
     ],
 };
 
@@ -1008,6 +1010,8 @@ impl ExportRow for PaymentMethod {
             cell::bool(&method.digital_ruble),
             cell::bool(&method.piggy),
             cell::plain(method.tax_deduction.as_ref().map(|v| v.raw_value())),
+            cell::plain(&method.points_scope.as_ref().and_then(|v| v.place_id)),
+            cell::plain(&method.points_scope.as_ref().and_then(|v| v.category_id)),
         ]
     }
 }

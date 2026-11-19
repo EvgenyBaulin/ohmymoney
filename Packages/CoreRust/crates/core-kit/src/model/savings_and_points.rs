@@ -23,6 +23,32 @@ impl Default for PointsBurn {
     }
 }
 
+/// Where the points of an account are earned and spent (schema 35): a place of the books, a
+/// category (its subcategories included), or both — then a purchase has to match both. An empty
+/// scope is never kept: `None` on the account means anywhere, as before.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PointsScope {
+    /// The place (`Place.id`) the points are earned and spent at; `None`: any place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub place_id: Option<Uuid>,
+    /// The category the points are earned and spent on, a subcategory of it included; `None`: any.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category_id: Option<Uuid>,
+}
+
+impl PointsScope {
+    /// Neither a place nor a category: no scope at all.
+    pub fn is_empty(&self) -> bool {
+        self.place_id.is_none() && self.category_id.is_none()
+    }
+
+    /// The scope, or `None` when it names nothing: the one form an account keeps.
+    pub fn non_empty(self) -> Option<PointsScope> {
+        if self.is_empty() { None } else { Some(self) }
+    }
+}
+
 string_enum! {
     /// Why a debt pauses its payments.
     pub enum DebtPauseKind {

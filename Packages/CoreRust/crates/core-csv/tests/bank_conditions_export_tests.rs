@@ -70,7 +70,7 @@ fn anOfferKeepsItsRateExactly() {
 #[test]
 fn theColumnsOfSchemaFifteenComeLast() {
     let methods = export_tables::PAYMENT_METHODS.columns;
-    assert_eq!(last(&methods[..methods.len() - 13], 2), ["accent", "hidden"]);
+    assert_eq!(last(&methods[..methods.len() - 15], 2), ["accent", "hidden"]);
     assert_eq!(export_tables::CARDS.columns.last(), Some(&"expires_on"));
     assert_eq!(last(export_tables::CUSTOM_CURRENCIES.columns, 2), ["rate_source", "coin_id"]);
     assert_eq!(last(export_tables::EXPECTED_INCOME.columns, 2), ["payout_kind", "asset_id"]);

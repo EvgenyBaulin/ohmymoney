@@ -214,6 +214,9 @@ pub struct PaymentMethod {
     /// the deduction; `nil` — none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tax_deduction: Option<TaxDeductionKind>,
+    /// Points earned and spent only at a place or on a category (schema 35); `None`: anywhere.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub points_scope: Option<PointsScope>,
 }
 
 impl Default for PaymentMethod {
@@ -246,6 +249,7 @@ impl Default for PaymentMethod {
             digital_ruble: false,
             piggy: false,
             tax_deduction: None,
+            points_scope: None,
         }
     }
 }

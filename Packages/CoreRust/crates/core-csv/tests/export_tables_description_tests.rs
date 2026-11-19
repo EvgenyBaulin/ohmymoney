@@ -148,7 +148,7 @@ fn theColumnsOfTheCreditsComeLast() {
     );
     assert_eq!(SETTINGS.columns, ["key", "value"]);
     assert_eq!(
-        suffix(drop_last(PAYMENT_METHODS.columns, 13), 16),
+        suffix(drop_last(PAYMENT_METHODS.columns, 15), 16),
         [
             "cushion",
             "credit_limit",
@@ -169,7 +169,7 @@ fn theColumnsOfTheCreditsComeLast() {
         ]
     );
     assert_eq!(
-        suffix(drop_last(PAYMENT_METHODS.columns, 8), 5),
+        suffix(drop_last(PAYMENT_METHODS.columns, 10), 5),
         [
             "cashback_monthly_cap",
             "cashback_choice_day",
@@ -178,9 +178,11 @@ fn theColumnsOfTheCreditsComeLast() {
             "borrowed_income_category_id",
         ]
     );
-    assert_eq!(PAYMENT_METHODS.columns.last().copied(), Some("tax_deduction"));
+    // the piggy bank came next, then the kind of tax deduction; the scope of the points goes last.
+    assert_eq!(drop_last(PAYMENT_METHODS.columns, 2).last().copied(), Some("tax_deduction"));
+    assert_eq!(suffix(PAYMENT_METHODS.columns, 2), ["points_scope_place_id", "points_scope_category_id"]);
     assert_eq!(
-        suffix(drop_last(PAYMENT_METHODS.columns, 1), 7),
+        suffix(drop_last(PAYMENT_METHODS.columns, 3), 7),
         [
             "interest_base",
             "interest_next_rate",
@@ -502,7 +504,7 @@ fn theColumnsTheAccountsBroughtComeLast() {
     }
     assert_eq!(TRANSACTIONS.columns.len(), 47);
     assert_eq!(TRANSACTION_PARTS.columns.len(), 18);
-    assert_eq!(PAYMENT_METHODS.columns.len(), 51);
+    assert_eq!(PAYMENT_METHODS.columns.len(), 53);
     assert_eq!(TEMPLATES.columns.len(), 8);
     assert_eq!(GOALS.columns.len(), 13);
     assert_eq!(DEBT_ENTRIES.columns.len(), 18);
