@@ -1,0 +1,1477 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{},\"versions\":[]}",
+        "projection" : {
+          "applied" : [
+
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+
+          ]
+        }
+      },
+      "input" : {
+        "label" : "empty",
+        "stored" : "{\"files\":{},\"versions\":[]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"devices\":{\"dev-a\":{\"name\":\"Name\\/dev-a\",\"sequence\":1},\"dev-b\":{\"name\":\"Name\\/dev-b\",\"sequence\":1}},\"files\":{\"journal-dev-a-0000000000.json\":{\"byteCount\":623,\"checksum\":16579849446929792703},\"journal-dev-a-0000000001.json\":{\"byteCount\":338,\"checksum\":16036440814471958825},\"journal-dev-b-0000000000.json\":{\"byteCount\":589,\"checksum\":15526303606067811458},\"journal-dev-b-0000000001.json\":{\"byteCount\":454,\"checksum\":3377508593681135890}},\"versions\":[{\"table\":\"transactions\",\"uuid\":\"u\\/3\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:35Z\"},\"fields\":{\"amount_e4\":1076576,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\",\"external_id\":\"reconcile\"},\"index\":1,\"op\":\"deleted\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:03:07Z\"}},{\"fields\":{\"amount_e4\":1143698,\"deleted_at\":null,\"description\":\"café\",\"flag\":false},\"index\":0,\"op\":\"updated\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:40Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u1\"},[{\"fields\":{\"amount_e4\":-152741,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"external_id\":\"reconcile:r1\"},\"index\":1,\"op\":\"updated\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:50Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:48Z\"},\"fields\":{\"amount_e4\":1434529,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"tea\",\"flag\":true},\"index\":0,\"op\":\"deleted\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:42Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:04:46Z\"},\"fields\":{\"amount_e4\":-160018,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"note\":null},\"index\":0,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:04:38Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u2\"},[{\"fields\":{\"amount_e4\":924342,\"deleted_at\":null,\"description\":\"ёлка\"},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:02:02Z\"}}],{\"table\":\"transactions\",\"uuid\":\"é\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:03:05Z\"},\"fields\":{\"amount_e4\":725281,\"deleted_at\":null,\"description\":\"\",\"note\":null},\"index\":1,\"op\":\"updated\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:58Z\"}}]]}",
+        "projection" : {
+          "applied" : [
+            "journal-dev-a-0000000000.json",
+            "journal-dev-a-0000000001.json",
+            "journal-dev-b-0000000000.json",
+            "journal-dev-b-0000000001.json"
+          ],
+          "conflicts" : [
+            "transactions/u1"
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+            {
+              "at" : "2026-11-03T00:00:50Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":-152741,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"external_id\":\"reconcile:r1\"}",
+              "key" : "transactions/u1",
+              "name" : "Name/dev-b",
+              "op" : "updated",
+              "seq" : 1
+            },
+            {
+              "at" : "2026-11-03T00:00:58Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":725281,\"deleted_at\":null,\"description\":\"\",\"note\":null}",
+              "key" : "transactions/é",
+              "name" : "Name/dev-a",
+              "op" : "updated",
+              "seq" : 2
+            },
+            {
+              "at" : "2026-11-03T00:02:02Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":924342,\"deleted_at\":null,\"description\":\"ёлка\"}",
+              "key" : "transactions/u2",
+              "name" : "Name/dev-b",
+              "op" : "created",
+              "seq" : 3
+            },
+            {
+              "at" : "2026-11-03T00:02:42Z",
+              "deleted" : true,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":1434529,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"tea\",\"flag\":true}",
+              "key" : "transactions/u1",
+              "name" : "Name/dev-a",
+              "op" : "deleted",
+              "seq" : 4
+            },
+            {
+              "at" : "2026-11-03T00:03:07Z",
+              "deleted" : true,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":1076576,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\",\"external_id\":\"reconcile\"}",
+              "key" : "transactions/u/3",
+              "name" : "Name/dev-b",
+              "op" : "deleted",
+              "seq" : 5
+            },
+            {
+              "at" : "2026-11-03T00:04:38Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":-160018,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"note\":null}",
+              "key" : "transactions/u1",
+              "name" : "Name/dev-a",
+              "op" : "created",
+              "seq" : 6
+            },
+            {
+              "at" : "2026-11-03T00:04:40Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":1143698,\"deleted_at\":null,\"description\":\"café\",\"flag\":false}",
+              "key" : "transactions/u/3",
+              "name" : "Name/dev-b",
+              "op" : "updated",
+              "seq" : 7
+            }
+          ],
+          "names" : [
+            "Name/dev-a",
+            "Name/dev-b"
+          ],
+          "open" : [
+            [
+              {
+                "differing" : [
+                  "amount_e4",
+                  "description",
+                  "external_id",
+                  "note"
+                ],
+                "key" : "transactions/u1",
+                "mine" : "2026-11-03T00:04:38Z|dev-a",
+                "theirs" : "2026-11-03T00:00:50Z|dev-b",
+                "unsettled" : [
+                  "2026-11-03T00:04:38Z|dev-a",
+                  "2026-11-03T00:00:50Z|dev-b"
+                ]
+              }
+            ],
+            [
+              {
+                "differing" : [
+                  "amount_e4",
+                  "description",
+                  "external_id",
+                  "note"
+                ],
+                "key" : "transactions/u1",
+                "mine" : "2026-11-03T00:00:50Z|dev-b",
+                "theirs" : "2026-11-03T00:04:38Z|dev-a",
+                "unsettled" : [
+                  "2026-11-03T00:04:38Z|dev-a",
+                  "2026-11-03T00:00:50Z|dev-b"
+                ]
+              }
+            ]
+          ],
+          "records" : [
+            {
+              "conflicts" : [
+                {
+                  "base" : "2026-11-03T00:02:35Z|dev-a",
+                  "fields" : "{\"amount_e4\":1076576,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\",\"external_id\":\"reconcile\"}",
+                  "index" : 1,
+                  "op" : "deleted",
+                  "resolves" : [
+                    "2026-11-03T00:00:01Z|dev-b"
+                  ],
+                  "sequence" : 0,
+                  "stamp" : "2026-11-03T00:03:07Z|dev-b"
+                }
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "applyWinner",
+                "keepLocal"
+              ],
+              "heads" : [
+                "2026-11-03T00:04:40Z|dev-b"
+              ],
+              "key" : "transactions/u/3",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"amount_e4\":1143698,\"deleted_at\":null,\"description\":\"café\",\"flag\":false}",
+                "index" : 0,
+                "op" : "updated",
+                "resolves" : null,
+                "sequence" : 1,
+                "stamp" : "2026-11-03T00:04:40Z|dev-b"
+              }
+            },
+            {
+              "conflicts" : [
+                {
+                  "base" : "2026-11-03T00:01:48Z|dev-a",
+                  "fields" : "{\"amount_e4\":1434529,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"tea\",\"flag\":true}",
+                  "index" : 0,
+                  "op" : "deleted",
+                  "resolves" : null,
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:02:42Z|dev-a"
+                },
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":-152741,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"external_id\":\"reconcile:r1\"}",
+                  "index" : 1,
+                  "op" : "updated",
+                  "resolves" : null,
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:00:50Z|dev-b"
+                }
+              ],
+              "contested" : [
+                "2026-11-03T00:00:50Z|dev-b"
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "conflict",
+                "conflict"
+              ],
+              "heads" : [
+                "2026-11-03T00:04:38Z|dev-a",
+                "2026-11-03T00:00:50Z|dev-b"
+              ],
+              "key" : "transactions/u1",
+              "role" : "owner",
+              "winner" : {
+                "base" : "2026-11-03T00:04:46Z|dev-a",
+                "fields" : "{\"amount_e4\":-160018,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"note\":null}",
+                "index" : 0,
+                "op" : "created",
+                "resolves" : [
+                  "2026-11-03T00:00:01Z|dev-b"
+                ],
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:04:38Z|dev-a"
+              }
+            },
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "applyWinner",
+                "keepLocal"
+              ],
+              "heads" : [
+                "2026-11-03T00:02:02Z|dev-b"
+              ],
+              "key" : "transactions/u2",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"amount_e4\":924342,\"deleted_at\":null,\"description\":\"ёлка\"}",
+                "index" : 0,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:02:02Z|dev-b"
+              }
+            },
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "keepLocal",
+                "applyWinner"
+              ],
+              "heads" : [
+                "2026-11-03T00:00:58Z|dev-a"
+              ],
+              "key" : "transactions/é",
+              "role" : "owner",
+              "winner" : {
+                "base" : "2026-11-03T00:03:05Z|dev-a",
+                "fields" : "{\"amount_e4\":725281,\"deleted_at\":null,\"description\":\"\",\"note\":null}",
+                "index" : 1,
+                "op" : "updated",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:00:58Z|dev-a"
+              }
+            }
+          ]
+        }
+      },
+      "input" : {
+        "label" : "random 11",
+        "stored" : "{\"devices\":{\"dev-a\":{\"name\":\"Name\\/dev-a\",\"sequence\":1},\"dev-b\":{\"name\":\"Name\\/dev-b\",\"sequence\":1}},\"files\":{\"journal-dev-a-0000000000.json\":{\"byteCount\":623,\"checksum\":16579849446929792703},\"journal-dev-a-0000000001.json\":{\"byteCount\":338,\"checksum\":16036440814471958825},\"journal-dev-b-0000000000.json\":{\"byteCount\":589,\"checksum\":15526303606067811458},\"journal-dev-b-0000000001.json\":{\"byteCount\":454,\"checksum\":3377508593681135890}},\"versions\":[{\"table\":\"transactions\",\"uuid\":\"u2\"},[{\"fields\":{\"amount_e4\":924342,\"deleted_at\":null,\"description\":\"ёлка\"},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:02:02Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u1\"},[{\"fields\":{\"amount_e4\":-152741,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"external_id\":\"reconcile:r1\"},\"index\":1,\"op\":\"updated\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:50Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:48Z\"},\"fields\":{\"amount_e4\":1434529,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"tea\",\"flag\":true},\"index\":0,\"op\":\"deleted\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:42Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:04:46Z\"},\"fields\":{\"amount_e4\":-160018,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"note\":null},\"index\":0,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:04:38Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u\\/3\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:35Z\"},\"fields\":{\"amount_e4\":1076576,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\",\"external_id\":\"reconcile\"},\"index\":1,\"op\":\"deleted\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:03:07Z\"}},{\"fields\":{\"amount_e4\":1143698,\"deleted_at\":null,\"description\":\"café\",\"flag\":false},\"index\":0,\"op\":\"updated\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:40Z\"}}],{\"table\":\"transactions\",\"uuid\":\"é\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:03:05Z\"},\"fields\":{\"amount_e4\":725281,\"deleted_at\":null,\"description\":\"\",\"note\":null},\"index\":1,\"op\":\"updated\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:58Z\"}}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"devices\":{\"dev-b\":{\"name\":\"Name\\/dev-b\",\"sequence\":1}},\"files\":{\"journal-dev-a-0000000000.json\":{\"byteCount\":413,\"checksum\":2591172712346835874},\"journal-dev-a-0000000001.json\":{\"byteCount\":568,\"checksum\":15813798020285812462},\"journal-dev-b-0000000000.json\":{\"byteCount\":747,\"checksum\":712900806576112894},\"journal-dev-b-0000000001.json\":{\"byteCount\":519,\"checksum\":10011211872156803493}},\"versions\":[{\"table\":\"transactions\",\"uuid\":\"u\\/3\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:35Z\"},\"fields\":{\"amount_e4\":-301638,\"deleted_at\":null,\"description\":\"tea\",\"flag\":false},\"index\":0,\"op\":\"updated\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:50Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u1\"},[{\"fields\":{\"amount_e4\":1327299,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"sched:x\"},\"index\":1,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:10Z\"}},{\"fields\":{\"amount_e4\":1492959,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile\"},\"index\":0,\"op\":\"updated\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:02:26Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:06Z\"},\"fields\":{\"amount_e4\":1073586,\"deleted_at\":null,\"description\":\"café\",\"flag\":false},\"index\":1,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:42Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u2\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:32Z\"},\"fields\":{\"amount_e4\":1033980,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"café\",\"external_id\":\"reconcile\"},\"index\":0,\"op\":\"deleted\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:26Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:49Z\"},\"fields\":{\"amount_e4\":-472236,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"},\"index\":2,\"op\":\"deleted\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:03:29Z\"}}],{\"table\":\"transactions\",\"uuid\":\"é\"},[{\"fields\":{\"amount_e4\":-246282,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"line\\nbreak\"},\"index\":0,\"op\":\"deleted\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:15Z\"}},{\"fields\":{\"amount_e4\":299758,\"deleted_at\":null,\"description\":\"ёлка\",\"note\":null},\"index\":1,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:27Z\"}}]]}",
+        "projection" : {
+          "applied" : [
+            "journal-dev-a-0000000000.json",
+            "journal-dev-a-0000000001.json",
+            "journal-dev-b-0000000000.json",
+            "journal-dev-b-0000000001.json"
+          ],
+          "conflicts" : [
+            "transactions/u1"
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+            {
+              "at" : "2026-11-03T00:00:10Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":1327299,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"sched:x\"}",
+              "key" : "transactions/u1",
+              "name" : "",
+              "op" : "created",
+              "seq" : 1
+            },
+            {
+              "at" : "2026-11-03T00:01:26Z",
+              "deleted" : true,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":1033980,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"café\",\"external_id\":\"reconcile\"}",
+              "key" : "transactions/u2",
+              "name" : "",
+              "op" : "deleted",
+              "seq" : 2
+            },
+            {
+              "at" : "2026-11-03T00:02:26Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":1492959,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile\"}",
+              "key" : "transactions/u1",
+              "name" : "Name/dev-b",
+              "op" : "updated",
+              "seq" : 3
+            },
+            {
+              "at" : "2026-11-03T00:02:50Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":-301638,\"deleted_at\":null,\"description\":\"tea\",\"flag\":false}",
+              "key" : "transactions/u/3",
+              "name" : "",
+              "op" : "updated",
+              "seq" : 4
+            },
+            {
+              "at" : "2026-11-03T00:03:29Z",
+              "deleted" : true,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":-472236,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"}",
+              "key" : "transactions/u2",
+              "name" : "Name/dev-b",
+              "op" : "deleted",
+              "seq" : 5
+            },
+            {
+              "at" : "2026-11-03T00:04:15Z",
+              "deleted" : true,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":-246282,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"line\\nbreak\"}",
+              "key" : "transactions/é",
+              "name" : "Name/dev-b",
+              "op" : "deleted",
+              "seq" : 6
+            },
+            {
+              "at" : "2026-11-03T00:04:27Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":299758,\"deleted_at\":null,\"description\":\"ёлка\",\"note\":null}",
+              "key" : "transactions/é",
+              "name" : "Name/dev-b",
+              "op" : "created",
+              "seq" : 7
+            },
+            {
+              "at" : "2026-11-03T00:04:42Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":1073586,\"deleted_at\":null,\"description\":\"café\",\"flag\":false}",
+              "key" : "transactions/u1",
+              "name" : "Name/dev-b",
+              "op" : "created",
+              "seq" : 8
+            }
+          ],
+          "names" : [
+            "",
+            "Name/dev-b"
+          ],
+          "open" : [
+            [
+              {
+                "differing" : [
+                  "amount_e4",
+                  "description",
+                  "external_id",
+                  "flag"
+                ],
+                "key" : "transactions/u1",
+                "mine" : "2026-11-03T00:00:10Z|dev-a",
+                "theirs" : "2026-11-03T00:04:42Z|dev-b",
+                "unsettled" : [
+                  "2026-11-03T00:04:42Z|dev-b",
+                  "2026-11-03T00:02:26Z|dev-b",
+                  "2026-11-03T00:00:10Z|dev-a"
+                ]
+              }
+            ],
+            [
+              {
+                "differing" : [
+                  "amount_e4",
+                  "description",
+                  "external_id",
+                  "flag"
+                ],
+                "key" : "transactions/u1",
+                "mine" : "2026-11-03T00:04:42Z|dev-b",
+                "theirs" : "2026-11-03T00:00:10Z|dev-a",
+                "unsettled" : [
+                  "2026-11-03T00:04:42Z|dev-b",
+                  "2026-11-03T00:02:26Z|dev-b",
+                  "2026-11-03T00:00:10Z|dev-a"
+                ]
+              }
+            ]
+          ],
+          "records" : [
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "keepLocal",
+                "applyWinner"
+              ],
+              "heads" : [
+                "2026-11-03T00:02:50Z|dev-a"
+              ],
+              "key" : "transactions/u/3",
+              "role" : "owner",
+              "winner" : {
+                "base" : "2026-11-03T00:00:35Z|dev-a",
+                "fields" : "{\"amount_e4\":-301638,\"deleted_at\":null,\"description\":\"tea\",\"flag\":false}",
+                "index" : 0,
+                "op" : "updated",
+                "resolves" : null,
+                "sequence" : 1,
+                "stamp" : "2026-11-03T00:02:50Z|dev-a"
+              }
+            },
+            {
+              "conflicts" : [
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":1492959,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile\"}",
+                  "index" : 0,
+                  "op" : "updated",
+                  "resolves" : [
+                    "2026-11-03T00:00:01Z|dev-b"
+                  ],
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:02:26Z|dev-b"
+                },
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":1327299,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"sched:x\"}",
+                  "index" : 1,
+                  "op" : "created",
+                  "resolves" : [
+                    "2026-11-03T00:00:01Z|dev-b"
+                  ],
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:00:10Z|dev-a"
+                }
+              ],
+              "contested" : [
+                "2026-11-03T00:02:26Z|dev-b",
+                "2026-11-03T00:00:10Z|dev-a"
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "conflict",
+                "conflict"
+              ],
+              "heads" : [
+                "2026-11-03T00:04:42Z|dev-b",
+                "2026-11-03T00:02:26Z|dev-b",
+                "2026-11-03T00:00:10Z|dev-a"
+              ],
+              "key" : "transactions/u1",
+              "role" : "owner",
+              "winner" : {
+                "base" : "2026-11-03T00:02:06Z|dev-a",
+                "fields" : "{\"amount_e4\":1073586,\"deleted_at\":null,\"description\":\"café\",\"flag\":false}",
+                "index" : 1,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:04:42Z|dev-b"
+              }
+            },
+            {
+              "conflicts" : [
+                {
+                  "base" : "2026-11-03T00:00:32Z|dev-a",
+                  "fields" : "{\"amount_e4\":1033980,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"café\",\"external_id\":\"reconcile\"}",
+                  "index" : 0,
+                  "op" : "deleted",
+                  "resolves" : [
+                    "2026-11-03T00:00:01Z|dev-b"
+                  ],
+                  "sequence" : 0,
+                  "stamp" : "2026-11-03T00:01:26Z|dev-a"
+                }
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : true,
+              "dispositions" : [
+                "applyWinner",
+                "keepLocal"
+              ],
+              "heads" : [
+                "2026-11-03T00:03:29Z|dev-b"
+              ],
+              "key" : "transactions/u2",
+              "role" : "owner",
+              "winner" : {
+                "base" : "2026-11-03T00:00:49Z|dev-a",
+                "fields" : "{\"amount_e4\":-472236,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"}",
+                "index" : 2,
+                "op" : "deleted",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:03:29Z|dev-b"
+              }
+            },
+            {
+              "conflicts" : [
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":-246282,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"line\\nbreak\"}",
+                  "index" : 0,
+                  "op" : "deleted",
+                  "resolves" : null,
+                  "sequence" : 0,
+                  "stamp" : "2026-11-03T00:04:15Z|dev-b"
+                }
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "applyWinner",
+                "keepLocal"
+              ],
+              "heads" : [
+                "2026-11-03T00:04:27Z|dev-b"
+              ],
+              "key" : "transactions/é",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"amount_e4\":299758,\"deleted_at\":null,\"description\":\"ёлка\",\"note\":null}",
+                "index" : 1,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 1,
+                "stamp" : "2026-11-03T00:04:27Z|dev-b"
+              }
+            }
+          ]
+        }
+      },
+      "input" : {
+        "label" : "random 12",
+        "stored" : "{\"devices\":{\"dev-b\":{\"name\":\"Name\\/dev-b\",\"sequence\":1}},\"files\":{\"journal-dev-a-0000000000.json\":{\"byteCount\":413,\"checksum\":2591172712346835874},\"journal-dev-a-0000000001.json\":{\"byteCount\":568,\"checksum\":15813798020285812462},\"journal-dev-b-0000000000.json\":{\"byteCount\":747,\"checksum\":712900806576112894},\"journal-dev-b-0000000001.json\":{\"byteCount\":519,\"checksum\":10011211872156803493}},\"versions\":[{\"table\":\"transactions\",\"uuid\":\"u2\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:32Z\"},\"fields\":{\"amount_e4\":1033980,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"café\",\"external_id\":\"reconcile\"},\"index\":0,\"op\":\"deleted\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:26Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:49Z\"},\"fields\":{\"amount_e4\":-472236,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"},\"index\":2,\"op\":\"deleted\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:03:29Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u1\"},[{\"fields\":{\"amount_e4\":1327299,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"sched:x\"},\"index\":1,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:10Z\"}},{\"fields\":{\"amount_e4\":1492959,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile\"},\"index\":0,\"op\":\"updated\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:02:26Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:06Z\"},\"fields\":{\"amount_e4\":1073586,\"deleted_at\":null,\"description\":\"café\",\"flag\":false},\"index\":1,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:42Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u\\/3\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:35Z\"},\"fields\":{\"amount_e4\":-301638,\"deleted_at\":null,\"description\":\"tea\",\"flag\":false},\"index\":0,\"op\":\"updated\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:50Z\"}}],{\"table\":\"transactions\",\"uuid\":\"é\"},[{\"fields\":{\"amount_e4\":-246282,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"line\\nbreak\"},\"index\":0,\"op\":\"deleted\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:15Z\"}},{\"fields\":{\"amount_e4\":299758,\"deleted_at\":null,\"description\":\"ёлка\",\"note\":null},\"index\":1,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:27Z\"}}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"devices\":{\"dev-a\":{\"name\":\"Name\\/dev-a\",\"sequence\":2},\"dev-b\":{\"name\":\"Name\\/dev-b\",\"sequence\":2}},\"files\":{\"journal-dev-a-0000000000.json\":{\"byteCount\":242,\"checksum\":15231337488755853290},\"journal-dev-a-0000000001.json\":{\"byteCount\":630,\"checksum\":1187826429633952956},\"journal-dev-a-0000000002.json\":{\"byteCount\":332,\"checksum\":15727383830470504328},\"journal-dev-b-0000000000.json\":{\"byteCount\":450,\"checksum\":5216360036075863896},\"journal-dev-b-0000000001.json\":{\"byteCount\":494,\"checksum\":7680423004610357036},\"journal-dev-b-0000000002.json\":{\"byteCount\":411,\"checksum\":16603154913975738600}},\"versions\":[{\"table\":\"transactions\",\"uuid\":\"u\\/3\"},[{\"fields\":{\"amount_e4\":379103,\"deleted_at\":null,\"description\":\"\"},\"index\":2,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:05Z\"}},{\"fields\":{\"amount_e4\":1438795,\"deleted_at\":null,\"description\":\"Кофе\",\"note\":null},\"index\":1,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:03:04Z\"}},{\"fields\":{\"amount_e4\":529183,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"кофе\",\"flag\":true},\"index\":1,\"op\":\"deleted\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:17Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u1\"},[{\"fields\":{\"amount_e4\":1244993,\"deleted_at\":null,\"description\":\"кофе\"},\"index\":0,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:03:09Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:03:58Z\"},\"fields\":{\"amount_e4\":904241,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"Кофе\"},\"index\":0,\"op\":\"deleted\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:09Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u2\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:13Z\"},\"fields\":{\"amount_e4\":-413814,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile:r1\"},\"index\":0,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":2,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:07Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:08Z\"},\"fields\":{\"amount_e4\":911180,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"},\"index\":0,\"op\":\"deleted\",\"sequence\":2,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:13Z\"}},{\"fields\":{\"amount_e4\":831245,\"deleted_at\":null,\"description\":\"café\"},\"index\":1,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:29Z\"}},{\"fields\":{\"amount_e4\":1263002,\"deleted_at\":null,\"description\":\"tea\",\"external_id\":\"sched:x\"},\"index\":0,\"op\":\"updated\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:36Z\"}}],{\"table\":\"transactions\",\"uuid\":\"é\"},[{\"fields\":{\"amount_e4\":-137852,\"deleted_at\":null,\"description\":\"\"},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:44Z\"}}]]}",
+        "projection" : {
+          "applied" : [
+            "journal-dev-a-0000000000.json",
+            "journal-dev-a-0000000001.json",
+            "journal-dev-a-0000000002.json",
+            "journal-dev-b-0000000000.json",
+            "journal-dev-b-0000000001.json",
+            "journal-dev-b-0000000002.json"
+          ],
+          "conflicts" : [
+            "transactions/u2"
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+            {
+              "at" : "2026-11-03T00:00:05Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":379103,\"deleted_at\":null,\"description\":\"\"}",
+              "key" : "transactions/u/3",
+              "name" : "Name/dev-a",
+              "op" : "created",
+              "seq" : 1
+            },
+            {
+              "at" : "2026-11-03T00:00:07Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":-413814,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile:r1\"}",
+              "key" : "transactions/u2",
+              "name" : "Name/dev-b",
+              "op" : "created",
+              "seq" : 2
+            },
+            {
+              "at" : "2026-11-03T00:00:44Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":-137852,\"deleted_at\":null,\"description\":\"\"}",
+              "key" : "transactions/é",
+              "name" : "Name/dev-a",
+              "op" : "created",
+              "seq" : 3
+            },
+            {
+              "at" : "2026-11-03T00:01:13Z",
+              "deleted" : true,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":911180,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"}",
+              "key" : "transactions/u2",
+              "name" : "Name/dev-a",
+              "op" : "deleted",
+              "seq" : 4
+            },
+            {
+              "at" : "2026-11-03T00:02:29Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":831245,\"deleted_at\":null,\"description\":\"café\"}",
+              "key" : "transactions/u2",
+              "name" : "Name/dev-a",
+              "op" : "created",
+              "seq" : 5
+            },
+            {
+              "at" : "2026-11-03T00:03:04Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":1438795,\"deleted_at\":null,\"description\":\"Кофе\",\"note\":null}",
+              "key" : "transactions/u/3",
+              "name" : "Name/dev-b",
+              "op" : "created",
+              "seq" : 6
+            },
+            {
+              "at" : "2026-11-03T00:03:09Z",
+              "deleted" : false,
+              "device" : "dev-a",
+              "fields" : "{\"amount_e4\":1244993,\"deleted_at\":null,\"description\":\"кофе\"}",
+              "key" : "transactions/u1",
+              "name" : "Name/dev-a",
+              "op" : "created",
+              "seq" : 7
+            },
+            {
+              "at" : "2026-11-03T00:04:09Z",
+              "deleted" : true,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":904241,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"Кофе\"}",
+              "key" : "transactions/u1",
+              "name" : "Name/dev-b",
+              "op" : "deleted",
+              "seq" : 8
+            },
+            {
+              "at" : "2026-11-03T00:04:17Z",
+              "deleted" : true,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":529183,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"кофе\",\"flag\":true}",
+              "key" : "transactions/u/3",
+              "name" : "Name/dev-b",
+              "op" : "deleted",
+              "seq" : 9
+            },
+            {
+              "at" : "2026-11-03T00:04:36Z",
+              "deleted" : false,
+              "device" : "dev-b",
+              "fields" : "{\"amount_e4\":1263002,\"deleted_at\":null,\"description\":\"tea\",\"external_id\":\"sched:x\"}",
+              "key" : "transactions/u2",
+              "name" : "Name/dev-b",
+              "op" : "updated",
+              "seq" : 10
+            }
+          ],
+          "names" : [
+            "Name/dev-a",
+            "Name/dev-b"
+          ],
+          "open" : [
+            [
+              {
+                "differing" : [
+                  "amount_e4",
+                  "description",
+                  "external_id"
+                ],
+                "key" : "transactions/u2",
+                "mine" : "2026-11-03T00:02:29Z|dev-a",
+                "theirs" : "2026-11-03T00:04:36Z|dev-b",
+                "unsettled" : [
+                  "2026-11-03T00:04:36Z|dev-b",
+                  "2026-11-03T00:02:29Z|dev-a",
+                  "2026-11-03T00:00:07Z|dev-b"
+                ]
+              }
+            ],
+            [
+              {
+                "differing" : [
+                  "amount_e4",
+                  "description",
+                  "external_id"
+                ],
+                "key" : "transactions/u2",
+                "mine" : "2026-11-03T00:04:36Z|dev-b",
+                "theirs" : "2026-11-03T00:02:29Z|dev-a",
+                "unsettled" : [
+                  "2026-11-03T00:04:36Z|dev-b",
+                  "2026-11-03T00:02:29Z|dev-a",
+                  "2026-11-03T00:00:07Z|dev-b"
+                ]
+              }
+            ]
+          ],
+          "records" : [
+            {
+              "conflicts" : [
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":1438795,\"deleted_at\":null,\"description\":\"Кофе\",\"note\":null}",
+                  "index" : 1,
+                  "op" : "created",
+                  "resolves" : null,
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:03:04Z|dev-b"
+                },
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":379103,\"deleted_at\":null,\"description\":\"\"}",
+                  "index" : 2,
+                  "op" : "created",
+                  "resolves" : [
+                    "2026-11-03T00:00:01Z|dev-b"
+                  ],
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:00:05Z|dev-a"
+                }
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : true,
+              "dispositions" : [
+                "applyWinner",
+                "keepLocal"
+              ],
+              "heads" : [
+                "2026-11-03T00:04:17Z|dev-b"
+              ],
+              "key" : "transactions/u/3",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"amount_e4\":529183,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"кофе\",\"flag\":true}",
+                "index" : 1,
+                "op" : "deleted",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:04:17Z|dev-b"
+              }
+            },
+            {
+              "conflicts" : [
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":1244993,\"deleted_at\":null,\"description\":\"кофе\"}",
+                  "index" : 0,
+                  "op" : "created",
+                  "resolves" : null,
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:03:09Z|dev-a"
+                }
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : true,
+              "dispositions" : [
+                "applyWinner",
+                "keepLocal"
+              ],
+              "heads" : [
+                "2026-11-03T00:04:09Z|dev-b"
+              ],
+              "key" : "transactions/u1",
+              "role" : "owner",
+              "winner" : {
+                "base" : "2026-11-03T00:03:58Z|dev-a",
+                "fields" : "{\"amount_e4\":904241,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"Кофе\"}",
+                "index" : 0,
+                "op" : "deleted",
+                "resolves" : null,
+                "sequence" : 1,
+                "stamp" : "2026-11-03T00:04:09Z|dev-b"
+              }
+            },
+            {
+              "conflicts" : [
+                {
+                  "base" : null,
+                  "fields" : "{\"amount_e4\":831245,\"deleted_at\":null,\"description\":\"café\"}",
+                  "index" : 1,
+                  "op" : "created",
+                  "resolves" : null,
+                  "sequence" : 1,
+                  "stamp" : "2026-11-03T00:02:29Z|dev-a"
+                },
+                {
+                  "base" : "2026-11-03T00:01:08Z|dev-a",
+                  "fields" : "{\"amount_e4\":911180,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"}",
+                  "index" : 0,
+                  "op" : "deleted",
+                  "resolves" : null,
+                  "sequence" : 2,
+                  "stamp" : "2026-11-03T00:01:13Z|dev-a"
+                },
+                {
+                  "base" : "2026-11-03T00:00:13Z|dev-a",
+                  "fields" : "{\"amount_e4\":-413814,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile:r1\"}",
+                  "index" : 0,
+                  "op" : "created",
+                  "resolves" : [
+                    "2026-11-03T00:00:01Z|dev-b"
+                  ],
+                  "sequence" : 2,
+                  "stamp" : "2026-11-03T00:00:07Z|dev-b"
+                }
+              ],
+              "contested" : [
+                "2026-11-03T00:02:29Z|dev-a",
+                "2026-11-03T00:00:07Z|dev-b"
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "conflict",
+                "conflict"
+              ],
+              "heads" : [
+                "2026-11-03T00:04:36Z|dev-b",
+                "2026-11-03T00:02:29Z|dev-a",
+                "2026-11-03T00:00:07Z|dev-b"
+              ],
+              "key" : "transactions/u2",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"amount_e4\":1263002,\"deleted_at\":null,\"description\":\"tea\",\"external_id\":\"sched:x\"}",
+                "index" : 0,
+                "op" : "updated",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:04:36Z|dev-b"
+              }
+            },
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "keepLocal",
+                "applyWinner"
+              ],
+              "heads" : [
+                "2026-11-03T00:00:44Z|dev-a"
+              ],
+              "key" : "transactions/é",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"amount_e4\":-137852,\"deleted_at\":null,\"description\":\"\"}",
+                "index" : 0,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:00:44Z|dev-a"
+              }
+            }
+          ]
+        }
+      },
+      "input" : {
+        "label" : "random 13",
+        "stored" : "{\"devices\":{\"dev-a\":{\"name\":\"Name\\/dev-a\",\"sequence\":2},\"dev-b\":{\"name\":\"Name\\/dev-b\",\"sequence\":2}},\"files\":{\"journal-dev-a-0000000000.json\":{\"byteCount\":242,\"checksum\":15231337488755853290},\"journal-dev-a-0000000001.json\":{\"byteCount\":630,\"checksum\":1187826429633952956},\"journal-dev-a-0000000002.json\":{\"byteCount\":332,\"checksum\":15727383830470504328},\"journal-dev-b-0000000000.json\":{\"byteCount\":450,\"checksum\":5216360036075863896},\"journal-dev-b-0000000001.json\":{\"byteCount\":494,\"checksum\":7680423004610357036},\"journal-dev-b-0000000002.json\":{\"byteCount\":411,\"checksum\":16603154913975738600}},\"versions\":[{\"table\":\"transactions\",\"uuid\":\"u2\"},[{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:13Z\"},\"fields\":{\"amount_e4\":-413814,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile:r1\"},\"index\":0,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":2,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:07Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:08Z\"},\"fields\":{\"amount_e4\":911180,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"ёлка\"},\"index\":0,\"op\":\"deleted\",\"sequence\":2,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:01:13Z\"}},{\"fields\":{\"amount_e4\":831245,\"deleted_at\":null,\"description\":\"café\"},\"index\":1,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:02:29Z\"}},{\"fields\":{\"amount_e4\":1263002,\"deleted_at\":null,\"description\":\"tea\",\"external_id\":\"sched:x\"},\"index\":0,\"op\":\"updated\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:36Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u1\"},[{\"fields\":{\"amount_e4\":1244993,\"deleted_at\":null,\"description\":\"кофе\"},\"index\":0,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:03:09Z\"}},{\"base\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:03:58Z\"},\"fields\":{\"amount_e4\":904241,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"Кофе\"},\"index\":0,\"op\":\"deleted\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:09Z\"}}],{\"table\":\"transactions\",\"uuid\":\"u\\/3\"},[{\"fields\":{\"amount_e4\":379103,\"deleted_at\":null,\"description\":\"\"},\"index\":2,\"op\":\"created\",\"resolves\":[{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}],\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:05Z\"}},{\"fields\":{\"amount_e4\":1438795,\"deleted_at\":null,\"description\":\"Кофе\",\"note\":null},\"index\":1,\"op\":\"created\",\"sequence\":1,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:03:04Z\"}},{\"fields\":{\"amount_e4\":529183,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"кофе\",\"flag\":true},\"index\":1,\"op\":\"deleted\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-b\",\"updatedAt\":\"2026-11-03T00:04:17Z\"}}],{\"table\":\"transactions\",\"uuid\":\"é\"},[{\"fields\":{\"amount_e4\":-137852,\"deleted_at\":null,\"description\":\"\"},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"dev-a\",\"updatedAt\":\"2026-11-03T00:00:44Z\"}}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{},\"versions\":[]}",
+        "projection" : {
+          "applied" : [
+
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+
+          ]
+        }
+      },
+      "input" : {
+        "label" : "old",
+        "stored" : "{\"files\":{},\"versions\":[]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{},\"versions\":[]}",
+        "projection" : {
+          "applied" : [
+
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+
+          ]
+        }
+      },
+      "input" : {
+        "label" : "devices null",
+        "stored" : "{\"files\":{},\"versions\":[],\"devices\":null}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "no versions",
+        "stored" : "{\"files\":{}}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "no files",
+        "stored" : "{\"versions\":[]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":18446744073709551615}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"fields\":{\"x\":1},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"a\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}}]]}",
+        "projection" : {
+          "applied" : [
+            "journal-a-0000000000.json"
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+            {
+              "at" : "2026-11-03T00:00:01Z",
+              "deleted" : false,
+              "device" : "a",
+              "fields" : "{\"x\":1}",
+              "key" : "t/u",
+              "name" : "",
+              "op" : "created",
+              "seq" : 1
+            }
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "keepLocal",
+                "applyWinner"
+              ],
+              "heads" : [
+                "2026-11-03T00:00:01Z|a"
+              ],
+              "key" : "t/u",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"x\":1}",
+                "index" : 0,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:00:01Z|a"
+              }
+            }
+          ]
+        }
+      },
+      "input" : {
+        "label" : "checksum max",
+        "stored" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":18446744073709551615}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{\"x\":1},\"sequence\":0,\"index\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "checksum over",
+        "stored" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":18446744073709551616}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{\"x\":1},\"sequence\":0,\"index\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "checksum negative",
+        "stored" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":-1}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{\"x\":1},\"sequence\":0,\"index\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":1000}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"fields\":{\"x\":1},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"a\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}}]]}",
+        "projection" : {
+          "applied" : [
+            "journal-a-0000000000.json"
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+            {
+              "at" : "2026-11-03T00:00:01Z",
+              "deleted" : false,
+              "device" : "a",
+              "fields" : "{\"x\":1}",
+              "key" : "t/u",
+              "name" : "",
+              "op" : "created",
+              "seq" : 1
+            }
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "keepLocal",
+                "applyWinner"
+              ],
+              "heads" : [
+                "2026-11-03T00:00:01Z|a"
+              ],
+              "key" : "t/u",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"x\":1}",
+                "index" : 0,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:00:01Z|a"
+              }
+            }
+          ]
+        }
+      },
+      "input" : {
+        "label" : "checksum exponent",
+        "stored" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":1e3}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{\"x\":1},\"sequence\":0,\"index\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "checksum fraction",
+        "stored" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":1.5}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{\"x\":1},\"sequence\":0,\"index\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"devices\":{\"a\":{\"name\":\"Mac\",\"sequence\":3},\"b\":{\"name\":\"\",\"sequence\":-1}},\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":5}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"fields\":{\"x\":1},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"a\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}}]]}",
+        "projection" : {
+          "applied" : [
+            "journal-a-0000000000.json"
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+            {
+              "at" : "2026-11-03T00:00:01Z",
+              "deleted" : false,
+              "device" : "a",
+              "fields" : "{\"x\":1}",
+              "key" : "t/u",
+              "name" : "Mac",
+              "op" : "created",
+              "seq" : 1
+            }
+          ],
+          "names" : [
+            "Mac",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "keepLocal",
+                "applyWinner"
+              ],
+              "heads" : [
+                "2026-11-03T00:00:01Z|a"
+              ],
+              "key" : "t/u",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{\"x\":1}",
+                "index" : 0,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:00:01Z|a"
+              }
+            }
+          ]
+        }
+      },
+      "input" : {
+        "label" : "devices",
+        "stored" : "{\"files\":{\"journal-a-0000000000.json\":{\"byteCount\":10,\"checksum\":5}},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{\"x\":1},\"sequence\":0,\"index\":0}]],\"devices\":{\"a\":{\"name\":\"Mac\",\"sequence\":3},\"b\":{\"name\":\"\",\"sequence\":-1}}}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "odd versions",
+        "stored" : "{\"files\":{},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"}]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"fields\":{},\"index\":0,\"op\":\"created\",\"sequence\":0,\"stamp\":{\"deviceId\":\"a\",\"updatedAt\":\"2026-11-03T00:00:01Z\"}}]]}",
+        "projection" : {
+          "applied" : [
+
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+            {
+              "at" : "2026-11-03T00:00:01Z",
+              "deleted" : false,
+              "device" : "a",
+              "fields" : "{}",
+              "key" : "t/u",
+              "name" : "",
+              "op" : "created",
+              "seq" : 1
+            }
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+            {
+              "conflicts" : [
+
+              ],
+              "contested" : [
+
+              ],
+              "deleted" : false,
+              "dispositions" : [
+                "keepLocal",
+                "applyWinner"
+              ],
+              "heads" : [
+                "2026-11-03T00:00:01Z|a"
+              ],
+              "key" : "t/u",
+              "role" : "owner",
+              "winner" : {
+                "base" : null,
+                "fields" : "{}",
+                "index" : 0,
+                "op" : "created",
+                "resolves" : null,
+                "sequence" : 0,
+                "stamp" : "2026-11-03T00:00:01Z|a"
+              }
+            }
+          ]
+        }
+      },
+      "input" : {
+        "label" : "repeated key",
+        "stored" : "{\"files\":{},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[],{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{},\"sequence\":0,\"index\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{},\"versions\":[{\"table\":\"t\",\"uuid\":\"é\"},[]]}",
+        "projection" : {
+          "applied" : [
+
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+
+          ]
+        }
+      },
+      "input" : {
+        "label" : "repeated key forms",
+        "stored" : "{\"files\":{},\"versions\":[{\"table\":\"t\",\"uuid\":\"é\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{},\"sequence\":0,\"index\":0}],{\"table\":\"t\",\"uuid\":\"é\"},[]]}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "missing index",
+        "stored" : "{\"files\":{},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"created\",\"fields\":{},\"sequence\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "bad op",
+        "stored" : "{\"files\":{},\"versions\":[{\"table\":\"t\",\"uuid\":\"u\"},[{\"stamp\":{\"updatedAt\":\"2026-11-03T00:00:01Z\",\"deviceId\":\"a\"},\"op\":\"x\",\"fields\":{},\"sequence\":0,\"index\":0}]]}"
+      }
+    },
+    {
+      "expected" : {
+        "canonical" : "{\"files\":{\"a\\/b\":{\"byteCount\":1,\"checksum\":2}},\"versions\":[]}",
+        "projection" : {
+          "applied" : [
+            "a/b"
+          ],
+          "conflicts" : [
+
+          ],
+          "events" : [
+
+          ],
+          "history" : [
+
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "open" : [
+            [
+
+            ],
+            [
+
+            ]
+          ],
+          "records" : [
+
+          ]
+        }
+      },
+      "input" : {
+        "label" : "slash escaped",
+        "stored" : "{\"files\":{\"a\\/b\":{\"byteCount\":1,\"checksum\":2}},\"versions\":[]}"
+      }
+    },
+    {
+      "expected" : {
+        "error" : "refused"
+      },
+      "input" : {
+        "label" : "not json",
+        "stored" : "nope"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

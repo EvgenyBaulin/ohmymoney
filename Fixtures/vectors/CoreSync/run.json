@@ -1,0 +1,612 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "applied" : [
+          "transactions/u1=2026-11-03T00:00:01Z|dev-a",
+          "transactions/u2=2026-11-03T00:00:02Z|dev-a"
+        ],
+        "remembered" : [
+          "journal-dev-a-0000000000.json"
+        ],
+        "reports" : [
+          {
+            "pairs" : [
+              [
+                "files",
+                1
+              ],
+              [
+                "skipped",
+                0
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                2
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          },
+          {
+            "pairs" : [
+              [
+                "files",
+                0
+              ],
+              [
+                "skipped",
+                1
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                0
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "files" : [
+          [
+            "journal-dev-a-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ]
+        ],
+        "kind" : "run",
+        "own" : "dev-me"
+      }
+    },
+    {
+      "expected" : {
+        "applied" : [
+
+        ],
+        "remembered" : [
+          "journal-dev-a-0000000000.json"
+        ],
+        "reports" : [
+          {
+            "pairs" : [
+              [
+                "files",
+                1
+              ],
+              [
+                "skipped",
+                0
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                0
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          },
+          {
+            "pairs" : [
+              [
+                "files",
+                0
+              ],
+              [
+                "skipped",
+                1
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                0
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "files" : [
+          [
+            "journal-dev-a-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ]
+        ],
+        "kind" : "run",
+        "own" : "dev-a"
+      }
+    },
+    {
+      "expected" : {
+        "applied" : [
+          "transactions/u1=2026-11-03T00:00:05Z|dev-b"
+        ],
+        "remembered" : [
+          "journal-dev-a-0000000000.json",
+          "journal-dev-b-0000000000.json",
+          "journal-dev-me-0000000000.json"
+        ],
+        "reports" : [
+          {
+            "pairs" : [
+              [
+                "files",
+                3
+              ],
+              [
+                "skipped",
+                0
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                1
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          },
+          {
+            "pairs" : [
+              [
+                "files",
+                0
+              ],
+              [
+                "skipped",
+                3
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                0
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "files" : [
+          [
+            "journal-dev-a-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            "journal-dev-me-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1tZSIsImRldmljZU5hbWUiOiJkZXYtbWUiLCJlbnRyaWVzIjpbeyJiYXNlIjp7ImRldmljZUlkIjoiZGV2LWEiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiJ9LCJmaWVsZHMiOnsiZGVzY3JpcHRpb24iOiJ1MiJ9LCJvcCI6InVwZGF0ZWQiLCJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDA6MDA6MDlaIiwidXVpZCI6InUyIn1dLCJmb3JtYXRWZXJzaW9uIjoxLCJzZXF1ZW5jZSI6MH0="
+          ],
+          [
+            "journal-dev-b-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1iIiwiZGV2aWNlTmFtZSI6ImRldi1iIiwiZW50cmllcyI6W3siYmFzZSI6eyJkZXZpY2VJZCI6ImRldi1hIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMVoifSwiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJ1cGRhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjA1WiIsInV1aWQiOiJ1MSJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ]
+        ],
+        "kind" : "run",
+        "own" : "dev-me"
+      }
+    },
+    {
+      "expected" : {
+        "applied" : [
+          "transactions/u1=2026-11-03T00:00:05Z|dev-b",
+          "transactions/u2=2026-11-03T00:00:09Z|dev-me"
+        ],
+        "remembered" : [
+          "journal-dev-a-0000000000.json",
+          "journal-dev-b-0000000000.json",
+          "journal-dev-me-0000000000.json"
+        ],
+        "reports" : [
+          {
+            "pairs" : [
+              [
+                "files",
+                3
+              ],
+              [
+                "skipped",
+                0
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                2
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          },
+          {
+            "pairs" : [
+              [
+                "files",
+                0
+              ],
+              [
+                "skipped",
+                3
+              ],
+              [
+                "refused",
+                0
+              ],
+              [
+                "records",
+                0
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "files" : [
+          [
+            "journal-dev-a-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            "journal-dev-me-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1tZSIsImRldmljZU5hbWUiOiJkZXYtbWUiLCJlbnRyaWVzIjpbeyJiYXNlIjp7ImRldmljZUlkIjoiZGV2LWEiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiJ9LCJmaWVsZHMiOnsiZGVzY3JpcHRpb24iOiJ1MiJ9LCJvcCI6InVwZGF0ZWQiLCJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDA6MDA6MDlaIiwidXVpZCI6InUyIn1dLCJmb3JtYXRWZXJzaW9uIjoxLCJzZXF1ZW5jZSI6MH0="
+          ],
+          [
+            "journal-dev-b-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1iIiwiZGV2aWNlTmFtZSI6ImRldi1iIiwiZW50cmllcyI6W3siYmFzZSI6eyJkZXZpY2VJZCI6ImRldi1hIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMVoifSwiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJ1cGRhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjA1WiIsInV1aWQiOiJ1MSJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ]
+        ],
+        "kind" : "run",
+        "own" : "dev-a"
+      }
+    },
+    {
+      "expected" : {
+        "applied" : [
+          "transactions/u1=2026-11-03T00:00:05Z|dev-b"
+        ],
+        "remembered" : [
+          "journal-dev-a-0000000000.json",
+          "journal-dev-b-0000000000.json",
+          "journal-dev-me-0000000000.json"
+        ],
+        "reports" : [
+          {
+            "pairs" : [
+              [
+                "files",
+                3
+              ],
+              [
+                "skipped",
+                0
+              ],
+              [
+                "refused",
+                3
+              ],
+              [
+                "records",
+                1
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+              [
+                "journal-dev-b-0000000001.json",
+                "malformed"
+              ],
+              [
+                "journal-dev-c-0000000000.json",
+                "nameMismatch"
+              ],
+              [
+                "journal-dev-new-0000000000.json",
+                "unsupportedFormatVersion:2:1"
+              ]
+            ]
+          },
+          {
+            "pairs" : [
+              [
+                "files",
+                0
+              ],
+              [
+                "skipped",
+                3
+              ],
+              [
+                "refused",
+                3
+              ],
+              [
+                "records",
+                0
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+              [
+                "journal-dev-b-0000000001.json",
+                "malformed"
+              ],
+              [
+                "journal-dev-c-0000000000.json",
+                "nameMismatch"
+              ],
+              [
+                "journal-dev-new-0000000000.json",
+                "unsupportedFormatVersion:2:1"
+              ]
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "files" : [
+          [
+            "journal-dev-a-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            "journal-dev-me-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1tZSIsImRldmljZU5hbWUiOiJkZXYtbWUiLCJlbnRyaWVzIjpbeyJiYXNlIjp7ImRldmljZUlkIjoiZGV2LWEiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiJ9LCJmaWVsZHMiOnsiZGVzY3JpcHRpb24iOiJ1MiJ9LCJvcCI6InVwZGF0ZWQiLCJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDA6MDA6MDlaIiwidXVpZCI6InUyIn1dLCJmb3JtYXRWZXJzaW9uIjoxLCJzZXF1ZW5jZSI6MH0="
+          ],
+          [
+            "journal-dev-b-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1iIiwiZGV2aWNlTmFtZSI6ImRldi1iIiwiZW50cmllcyI6W3siYmFzZSI6eyJkZXZpY2VJZCI6ImRldi1hIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMVoifSwiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJ1cGRhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjA1WiIsInV1aWQiOiJ1MSJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            "journal-dev-b-0000000001.json",
+            "eyJkZXZpY2VJZCI6ImRldi1iIiwiZGV2aWNlTmFtZSI6ImRldi1iIiwiZW50cmllcyI6W3siYmFzZSI6eyJkZXZpY2VJZCI6ImRldi1hIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMVoifSwiZmllbGRzIjp7ImRlc2Ny"
+          ],
+          [
+            "journal-dev-new-0000000000.json",
+            "eyJmb3JtYXRWZXJzaW9uIjoyfQ=="
+          ],
+          [
+            "journal-dev-c-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            ".writing-journal-dev-c-0000000001.json",
+            "ew=="
+          ],
+          [
+            "notes.txt",
+            "aGVsbG8="
+          ]
+        ],
+        "kind" : "run",
+        "own" : "dev-me"
+      }
+    },
+    {
+      "expected" : {
+        "applied" : [
+          "transactions/u1=2026-11-03T00:00:05Z|dev-b",
+          "transactions/u2=2026-11-03T00:00:09Z|dev-me"
+        ],
+        "remembered" : [
+          "journal-dev-a-0000000000.json",
+          "journal-dev-b-0000000000.json",
+          "journal-dev-me-0000000000.json"
+        ],
+        "reports" : [
+          {
+            "pairs" : [
+              [
+                "files",
+                3
+              ],
+              [
+                "skipped",
+                0
+              ],
+              [
+                "refused",
+                3
+              ],
+              [
+                "records",
+                2
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+              [
+                "journal-dev-b-0000000001.json",
+                "malformed"
+              ],
+              [
+                "journal-dev-c-0000000000.json",
+                "nameMismatch"
+              ],
+              [
+                "journal-dev-new-0000000000.json",
+                "unsupportedFormatVersion:2:1"
+              ]
+            ]
+          },
+          {
+            "pairs" : [
+              [
+                "files",
+                0
+              ],
+              [
+                "skipped",
+                3
+              ],
+              [
+                "refused",
+                3
+              ],
+              [
+                "records",
+                0
+              ],
+              [
+                "conflicts",
+                0
+              ]
+            ],
+            "refused" : [
+              [
+                "journal-dev-b-0000000001.json",
+                "malformed"
+              ],
+              [
+                "journal-dev-c-0000000000.json",
+                "nameMismatch"
+              ],
+              [
+                "journal-dev-new-0000000000.json",
+                "unsupportedFormatVersion:2:1"
+              ]
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "files" : [
+          [
+            "journal-dev-a-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            "journal-dev-me-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1tZSIsImRldmljZU5hbWUiOiJkZXYtbWUiLCJlbnRyaWVzIjpbeyJiYXNlIjp7ImRldmljZUlkIjoiZGV2LWEiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiJ9LCJmaWVsZHMiOnsiZGVzY3JpcHRpb24iOiJ1MiJ9LCJvcCI6InVwZGF0ZWQiLCJ0YWJsZSI6InRyYW5zYWN0aW9ucyIsInVwZGF0ZWRBdCI6IjIwMjYtMTEtMDNUMDA6MDA6MDlaIiwidXVpZCI6InUyIn1dLCJmb3JtYXRWZXJzaW9uIjoxLCJzZXF1ZW5jZSI6MH0="
+          ],
+          [
+            "journal-dev-b-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1iIiwiZGV2aWNlTmFtZSI6ImRldi1iIiwiZW50cmllcyI6W3siYmFzZSI6eyJkZXZpY2VJZCI6ImRldi1hIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMVoifSwiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJ1cGRhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjA1WiIsInV1aWQiOiJ1MSJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            "journal-dev-b-0000000001.json",
+            "eyJkZXZpY2VJZCI6ImRldi1iIiwiZGV2aWNlTmFtZSI6ImRldi1iIiwiZW50cmllcyI6W3siYmFzZSI6eyJkZXZpY2VJZCI6ImRldi1hIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMVoifSwiZmllbGRzIjp7ImRlc2Ny"
+          ],
+          [
+            "journal-dev-new-0000000000.json",
+            "eyJmb3JtYXRWZXJzaW9uIjoyfQ=="
+          ],
+          [
+            "journal-dev-c-0000000000.json",
+            "eyJkZXZpY2VJZCI6ImRldi1hIiwiZGV2aWNlTmFtZSI6ImRldi1hIiwiZW50cmllcyI6W3siZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTEifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAxWiIsInV1aWQiOiJ1MSJ9LHsiZmllbGRzIjp7ImRlc2NyaXB0aW9uIjoidTIifSwib3AiOiJjcmVhdGVkIiwidGFibGUiOiJ0cmFuc2FjdGlvbnMiLCJ1cGRhdGVkQXQiOiIyMDI2LTExLTAzVDAwOjAwOjAyWiIsInV1aWQiOiJ1MiJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjB9"
+          ],
+          [
+            ".writing-journal-dev-c-0000000001.json",
+            "ew=="
+          ],
+          [
+            "notes.txt",
+            "aGVsbG8="
+          ]
+        ],
+        "kind" : "run",
+        "own" : "dev-a"
+      }
+    },
+    {
+      "expected" : {
+        "names" : [
+          ".writing-journal-mac-0000000007.json",
+          "journal-mac-0000000004.json",
+          "journal-mac-0000000005.json",
+          "journal-mac-0000000006.json",
+          "journal-mac-x-0000000009.json"
+        ],
+        "written" : [
+          [
+            "journal-mac-0000000005.json",
+            "eyJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMvQm9vayIsImVudHJpZXMiOlt7ImZpZWxkcyI6e30sIm9wIjoiY3JlYXRlZCIsInRhYmxlIjoidHJhbnNhY3Rpb25zIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMVoiLCJ1dWlkIjoidSJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjV9"
+          ],
+          [
+            "journal-mac-0000000006.json",
+            "eyJkZXZpY2VJZCI6Im1hYyIsImRldmljZU5hbWUiOiJNYWMvQm9vayIsImVudHJpZXMiOlt7ImZpZWxkcyI6e30sIm9wIjoiY3JlYXRlZCIsInRhYmxlIjoidHJhbnNhY3Rpb25zIiwidXBkYXRlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMloiLCJ1dWlkIjoidSJ9XSwiZm9ybWF0VmVyc2lvbiI6MSwic2VxdWVuY2UiOjZ9"
+          ]
+        ]
+      },
+      "input" : {
+        "kind" : "writer"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

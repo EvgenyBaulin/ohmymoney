@@ -1,0 +1,1657 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+        1,
+        4
+      ],
+      "input" : {
+        "parse" : "1.4.0"
+      }
+    },
+    {
+      "expected" : [
+        1,
+        4
+      ],
+      "input" : {
+        "parse" : "1.4"
+      }
+    },
+    {
+      "expected" : [
+        1,
+        4
+      ],
+      "input" : {
+        "parse" : "v1.4.2"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "1"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "abc"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "1..2"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "1.4."
+      }
+    },
+    {
+      "expected" : [
+        1,
+        4
+      ],
+      "input" : {
+        "parse" : "+1.4"
+      }
+    },
+    {
+      "expected" : [
+        -1,
+        4
+      ],
+      "input" : {
+        "parse" : "-1.4"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "v"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "vv1.4"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "1.4.0.0"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : " 1.4"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "1.4 "
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "٣.٤"
+      }
+    },
+    {
+      "expected" : [
+        1,
+        4
+      ],
+      "input" : {
+        "parse" : "01.04"
+      }
+    },
+    {
+      "expected" : [
+        9223372036854775807,
+        1
+      ],
+      "input" : {
+        "parse" : "9223372036854775807.1"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "9223372036854775808.1"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "1.́4"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "V1.4"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "v́1.4"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : ""
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "."
+      }
+    },
+    {
+      "expected" : [
+        1,
+        2
+      ],
+      "input" : {
+        "parse" : "1.+2"
+      }
+    },
+    {
+      "expected" : [
+        1,
+        0
+      ],
+      "input" : {
+        "parse" : "1.-0"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "１.４"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "parse" : "1.4.x"
+      }
+    },
+    {
+      "expected" : [
+        2,
+        13
+      ],
+      "input" : {
+        "parse" : "v2.13.1"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4"
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10"
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7"
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.2.7"
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4"
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10"
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7"
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4"
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10"
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7"
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.4",
+        "whatsNew.1.5",
+        "whatsNew.1.6",
+        "whatsNew.1.7",
+        "whatsNew.1.8",
+        "whatsNew.1.9",
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.10"
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7"
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+        "whatsNew.1.10",
+        "whatsNew.1.11",
+        "whatsNew.1.12",
+        "whatsNew.1.13",
+        "whatsNew.2.7",
+        "whatsNew.2.8",
+        "whatsNew.2.9",
+        "whatsNew.2.11",
+        "whatsNew.2.13"
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : true,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : null
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.3"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "1.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.7.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.8"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "garbage"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "0.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "2.13.0"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.4.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.10",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.7.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "2.13.1",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "3.0",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "x",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : [
+
+      ],
+      "input" : {
+        "current" : "1.3.9",
+        "first_launch_shown" : false,
+        "whats_new_seen" : "v1.9"
+      }
+    },
+    {
+      "expected" : {
+        "due_after" : false,
+        "due_before" : false,
+        "whats_new" : [
+
+        ]
+      },
+      "input" : {
+        "starting_in_use" : true
+      }
+    },
+    {
+      "expected" : {
+        "due_after" : false,
+        "due_before" : true,
+        "whats_new" : [
+
+        ]
+      },
+      "input" : {
+        "starting_in_use" : false
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

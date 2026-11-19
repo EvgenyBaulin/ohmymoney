@@ -1,0 +1,2184 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : false,
+            "move" : "ignored",
+            "position" : [
+              1,
+              13
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              2,
+              13
+            ]
+          },
+          {
+            "index" : 2,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              3,
+              13
+            ]
+          },
+          {
+            "index" : 2,
+            "last" : false,
+            "move" : "ignored",
+            "position" : [
+              3,
+              13
+            ]
+          },
+          {
+            "index" : 3,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              4,
+              13
+            ]
+          },
+          {
+            "index" : 4,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              5,
+              13
+            ]
+          },
+          {
+            "index" : 4,
+            "last" : false,
+            "move" : "ignored",
+            "position" : [
+              5,
+              13
+            ]
+          },
+          {
+            "index" : 4,
+            "last" : false,
+            "move" : "ignored",
+            "position" : [
+              5,
+              13
+            ]
+          },
+          {
+            "index" : 5,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              6,
+              13
+            ]
+          },
+          {
+            "index" : 6,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              7,
+              13
+            ]
+          },
+          {
+            "index" : 7,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              8,
+              13
+            ]
+          },
+          {
+            "index" : 8,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              9,
+              13
+            ]
+          },
+          {
+            "index" : 8,
+            "last" : false,
+            "move" : "ignored",
+            "position" : [
+              9,
+              13
+            ]
+          },
+          {
+            "index" : 9,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              10,
+              13
+            ]
+          },
+          {
+            "index" : 10,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              11,
+              13
+            ]
+          },
+          {
+            "index" : 10,
+            "last" : false,
+            "move" : "ignored",
+            "position" : [
+              11,
+              13
+            ]
+          },
+          {
+            "index" : 11,
+            "last" : false,
+            "move" : "moved",
+            "position" : [
+              12,
+              13
+            ]
+          },
+          {
+            "index" : 12,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              13,
+              13
+            ]
+          },
+          {
+            "index" : 12,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              13,
+              13
+            ]
+          }
+        ],
+        "steps" : 13
+      },
+      "input" : {
+        "moves" : [
+          "click:nowhere",
+          "next",
+          "click:entry.details.toggle",
+          "click:entry.line ",
+          "next",
+          "click:sidebar.operations",
+          "click:",
+          "click:nowhere",
+          "click:sidebar.planning",
+          "click:sidebar.calendar",
+          "click:sidebar.capital",
+          "click:sidebar.debts",
+          "click:nowhere",
+          "click:sidebar.purchases",
+          "click:sidebar.analytics",
+          "click:entry.line ",
+          "next",
+          "click:toolbar.reconcile",
+          "next"
+        ],
+        "source" : "where_to_click"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "next",
+          "click:entry.line",
+          "click:entry.line",
+          "click:",
+          "click:toolbar.settings",
+          "next"
+        ],
+        "source" : "task:task.coffee"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line",
+          "next"
+        ],
+        "source" : "task:task.textbook"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line",
+          "click:",
+          "click:entry.line",
+          "click:entry.line"
+        ],
+        "source" : "task:task.lunch"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line ",
+          "click:entry.line ",
+          "click:nowhere",
+          "click:"
+        ],
+        "source" : "task:task.client"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "next"
+        ],
+        "source" : "task:task.familyHelp"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:toolbar.settings",
+          "click:entry.line",
+          "click:",
+          "click:nowhere"
+        ],
+        "source" : "task:task.date"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line",
+          "click:entry.line",
+          "click:entry.line",
+          "next"
+        ],
+        "source" : "task:task.kids"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "next",
+          "click:",
+          "click:operations.list",
+          "click:entry.line ",
+          "click:operations.list",
+          "next"
+        ],
+        "source" : "task:task.category"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : false,
+            "move" : "ignored",
+            "position" : [
+              1,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line ",
+          "click:sidebar.operations",
+          "click:transactions.search",
+          "click:transactions.search",
+          "click:",
+          "next"
+        ],
+        "source" : "task:task.search"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.planning",
+          "click:toolbar.settings",
+          "click:planning.addPayment"
+        ],
+        "source" : "task:task.subscription"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:toolbar.reconcile"
+        ],
+        "source" : "task:task.count"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.planning",
+          "click:entry.line ",
+          "next"
+        ],
+        "source" : "task:task.free"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line",
+          "click:",
+          "click:entry.line",
+          "click:entry.line"
+        ],
+        "source" : "task:task.transfer"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.details.toggle",
+          "next"
+        ],
+        "source" : "task:task.forSomebody"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.debts",
+          "next"
+        ],
+        "source" : "task:task.loan"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "moved",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              2,
+              2
+            ]
+          },
+          {
+            "index" : 1,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              2,
+              2
+            ]
+          }
+        ],
+        "steps" : 2
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.planning",
+          "click:entry.line ",
+          "click:planning.addGoal"
+        ],
+        "source" : "task:task.cushion"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:settings.accounts"
+        ],
+        "source" : "task:task.cashback"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "next"
+        ],
+        "source" : "task:task.spending"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:",
+          "click:entry.line ",
+          "click:settings.overviewTiles"
+        ],
+        "source" : "task:task.currencyChart"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:first.welcome"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line ",
+          "click:entry.line ",
+          "next"
+        ],
+        "source" : "card:first.line"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:first.categories"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:first.accounts"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.planning"
+        ],
+        "source" : "card:first.planning"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:first.privacy"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:first.help"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.guide"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.starter"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.operations"
+        ],
+        "source" : "card:new14.spending"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.approx"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.currencyChart"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.forSomebody"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.transfer"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.expected"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new14.quickEntry"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "next"
+        ],
+        "source" : "card:new15.calendar"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new15.hide"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new15.lock"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new15.limits"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new15.line"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new15.form"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new16.educationLoan"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new16.tranche"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new16.deposits"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new16.forecast"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.capital"
+        ],
+        "source" : "card:new17.capital"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new17.assets"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new17.cushion"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new17.cushionGoal"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "next"
+        ],
+        "source" : "card:new18.overview"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new18.why"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:toolbar.settings",
+          "next"
+        ],
+        "source" : "card:new18.planning"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new18.password"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new18.windows"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.debts"
+        ],
+        "source" : "card:new19.instalments"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new19.creditCard"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new19.prepay"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new19.allocation"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new19.selfEmployed"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.operations"
+        ],
+        "source" : "card:new19.easier"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new110.name"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.operations"
+        ],
+        "source" : "card:new110.byDay"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new110.forOthers"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new110.fixes"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:",
+          "click:sidebar.planning"
+        ],
+        "source" : "card:new111.whatIf"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new111.scenarios"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "next"
+        ],
+        "source" : "card:new111.goalOrder"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new112.names"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new112.readable"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new112.thinning"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new112.check"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new113.trip"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new113.summary"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:nowhere",
+          "next"
+        ],
+        "source" : "card:new113.rate"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new27.shortcuts"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new27.notifications"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new27.spotlight"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new27.windows"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new28.missed"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new28.streak"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "next"
+        ],
+        "source" : "card:new28.why"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new28.lessons"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new29.cashback"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new29.history"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new211.moveIn"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new213.messages"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new213.quiet"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:new213.statement"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.overview"
+        ],
+        "source" : "card:new213.navigation"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cushion.what"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cushion.size"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cushion.where"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cushion.build"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.capital"
+        ],
+        "source" : "card:lesson.cushion.app"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.loans.cost"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.loans.schedule"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "ignored",
+            "position" : [
+              1,
+              1
+            ]
+          },
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:entry.line ",
+          "click:sidebar.debts"
+        ],
+        "source" : "card:lesson.loans.early"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.loans.card"
+      }
+    },
+    {
+      "expected" : {
+        "played" : [
+          {
+            "index" : 0,
+            "last" : true,
+            "move" : "finished",
+            "position" : [
+              1,
+              1
+            ]
+          }
+        ],
+        "steps" : 1
+      },
+      "input" : {
+        "moves" : [
+          "click:sidebar.planning"
+        ],
+        "source" : "card:lesson.loans.load"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deposits.kinds"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deposits.capitalization"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deposits.early"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deposits.insurance"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deposits.tax"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deductions.what"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deductions.kinds"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deductions.who"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deductions.how"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.deductions.app"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cashback.what"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cashback.categories"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cashback.cap"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cashback.points"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "moves" : [
+
+        ],
+        "source" : "card:lesson.cashback.app"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

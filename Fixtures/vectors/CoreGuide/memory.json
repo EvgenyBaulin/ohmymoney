@@ -1,0 +1,701 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "events" : [
+          "transactions.searched"
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+          "task.coffee"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : "2.13.0"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"transactions.searched\"],\"firstLaunchShown\":true,\"tasksDone\":[\"task.coffee\"],\"tipsOff\":false,\"whatsNewSeen\":\"2.13.0\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : false,
+        "profile" : null,
+        "tasks_done" : [
+
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":false,\"tasksDone\":[],\"tipsOff\":true}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : false,
+        "profile" : null,
+        "tasks_done" : [
+
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":false,\"tasksDone\":[],\"tipsOff\":true,\"whatsNewSeen\":null}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : false,
+        "profile" : null,
+        "tasks_done" : [
+
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":false,\"tasksDone\":[],\"tipsOff\":true,\"profile\":null}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : true,
+        "profile" : {
+          "has_loans" : true,
+          "has_subscriptions" : false,
+          "lifestyles" : [
+            "kids",
+            "student"
+          ],
+          "tracks_cashback" : false,
+          "wants_a_cushion" : true
+        },
+        "tasks_done" : [
+
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false,\"profile\":{\"hasLoans\":true,\"hasSubscriptions\":false,\"lifestyles\":[\"kids\",\"student\"],\"tracksCashback\":false,\"wantsACushion\":true}}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false,\"profile\":{\"hasLoans\":true,\"hasSubscriptions\":false,\"lifestyles\":[\"kids\",\"pirate\"],\"tracksCashback\":false,\"wantsACushion\":true}}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false,\"profile\":{\"hasLoans\":true,\"lifestyles\":[],\"tracksCashback\":false,\"wantsACushion\":true}}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : true,
+        "profile" : {
+          "has_loans" : true,
+          "has_subscriptions" : false,
+          "lifestyles" : [
+            "kids"
+          ],
+          "tracks_cashback" : false,
+          "wants_a_cushion" : true
+        },
+        "tasks_done" : [
+
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false,\"profile\":{\"hasLoans\":true,\"hasSubscriptions\":false,\"lifestyles\":[\"kids\",\"kids\"],\"tracksCashback\":false,\"wantsACushion\":true,\"extra\":1}}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "a",
+          "café"
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+          "task.coffee"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"café\",\"café\",\"café\",\"a\"],\"firstLaunchShown\":true,\"tasksDone\":[\"task.coffee\",\"task.coffee\"],\"tipsOff\":false}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":1,\"tasksDone\":[],\"tipsOff\":false}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":\"false\"}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[]}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":[1],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":\"x\",\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false,\"whatsNewSeen\":2.13}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"firstLaunchShown\":false,\"tasksDone\":[],\"tipsOff\":false}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : "2/13"
+      },
+      "input" : {
+        "memory" : "{\"events\":[],\"firstLaunchShown\":true,\"tasksDone\":[],\"tipsOff\":false,\"whatsNewSeen\":\"2\\/13\"}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "[]"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : ""
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "null"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "memory" : "{"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "  {\"events\":[ ],\"firstLaunchShown\":true , \"tasksDone\":[],\"tipsOff\":false}  "
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "SPENDING.OPENED",
+          "entry.transferFromLine"
+        ],
+        "first_launch_shown" : true,
+        "profile" : {
+          "has_loans" : false,
+          "has_subscriptions" : false,
+          "lifestyles" : [
+            "family",
+            "kids",
+            "partner",
+            "working"
+          ],
+          "tracks_cashback" : true,
+          "wants_a_cushion" : false
+        },
+        "tasks_done" : [
+          "task.cashback",
+          "task.category",
+          "task.date",
+          "task.familyHelp",
+          "task.forSomebody",
+          "task.free",
+          "task.loan",
+          "task.transfer"
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : "1.3"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"SPENDING.OPENED\",\"entry.transferFromLine\"],\"firstLaunchShown\":true,\"profile\":{\"hasLoans\":false,\"hasSubscriptions\":false,\"lifestyles\":[\"family\",\"kids\",\"partner\",\"working\"],\"tracksCashback\":true,\"wantsACushion\":false},\"tasksDone\":[\"task.cashback\",\"task.category\",\"task.date\",\"task.familyHelp\",\"task.forSomebody\",\"task.free\",\"task.loan\",\"task.transfer\"],\"tipsOff\":true,\"whatsNewSeen\":\"1.3\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "café",
+          "category.changed",
+          "overview.currencyChart.seen",
+          "spending",
+          "transactions.searched"
+        ],
+        "first_launch_shown" : false,
+        "profile" : null,
+        "tasks_done" : [
+          "task.category",
+          "task.client",
+          "task.cushion",
+          "task.forSomebody",
+          "task.lunch",
+          "task.spending",
+          "task.textbook",
+          "task.transfer"
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : "2.13.0"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"café\",\"category.changed\",\"overview.currencyChart.seen\",\"spending\",\"transactions.searched\"],\"firstLaunchShown\":false,\"tasksDone\":[\"task.category\",\"task.client\",\"task.cushion\",\"task.forSomebody\",\"task.lunch\",\"task.spending\",\"task.textbook\",\"task.transfer\"],\"tipsOff\":true,\"whatsNewSeen\":\"2.13.0\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "SPENDING.OPENED",
+          "entry.transferFromLine"
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+          "task.category",
+          "task.count",
+          "task.cushion",
+          "task.textbook",
+          "task.transfer"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : "2.13.0"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"SPENDING.OPENED\",\"entry.transferFromLine\"],\"firstLaunchShown\":true,\"tasksDone\":[\"task.category\",\"task.count\",\"task.cushion\",\"task.textbook\",\"task.transfer\"],\"tipsOff\":false,\"whatsNewSeen\":\"2.13.0\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "",
+          "planning.freeToSpend.seen",
+          "spending"
+        ],
+        "first_launch_shown" : false,
+        "profile" : null,
+        "tasks_done" : [
+          "task.cashback",
+          "task.category",
+          "task.client",
+          "task.count",
+          "task.currencyChart",
+          "task.cushion",
+          "task.familyHelp",
+          "task.forSomebody",
+          "task.free",
+          "task.loan",
+          "task.search",
+          "task.spending",
+          "task.transfer"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"\",\"planning.freeToSpend.seen\",\"spending\"],\"firstLaunchShown\":false,\"tasksDone\":[\"task.cashback\",\"task.category\",\"task.client\",\"task.count\",\"task.currencyChart\",\"task.cushion\",\"task.familyHelp\",\"task.forSomebody\",\"task.free\",\"task.loan\",\"task.search\",\"task.spending\",\"task.transfer\"],\"tipsOff\":false}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "SPENDING.OPENED",
+          "café",
+          "entry.transferFromLine",
+          "planning.freeToSpend.seen"
+        ],
+        "first_launch_shown" : false,
+        "profile" : null,
+        "tasks_done" : [
+          "task.category",
+          "task.currencyChart",
+          "task.free",
+          "task.kids",
+          "task.loan",
+          "task.lunch",
+          "task.search",
+          "task.subscription"
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : "1.3"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"SPENDING.OPENED\",\"café\",\"entry.transferFromLine\",\"planning.freeToSpend.seen\"],\"firstLaunchShown\":false,\"tasksDone\":[\"task.category\",\"task.currencyChart\",\"task.free\",\"task.kids\",\"task.loan\",\"task.lunch\",\"task.search\",\"task.subscription\"],\"tipsOff\":true,\"whatsNewSeen\":\"1.3\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "",
+          "entry.transferFromLine",
+          "overview.currencyChart.seen"
+        ],
+        "first_launch_shown" : false,
+        "profile" : {
+          "has_loans" : false,
+          "has_subscriptions" : false,
+          "lifestyles" : [
+            "alone",
+            "freelance",
+            "partner"
+          ],
+          "tracks_cashback" : false,
+          "wants_a_cushion" : false
+        },
+        "tasks_done" : [
+          "task.count",
+          "task.currencyChart",
+          "task.cushion",
+          "task.free",
+          "task.loan",
+          "task.spending"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"\",\"entry.transferFromLine\",\"overview.currencyChart.seen\"],\"firstLaunchShown\":false,\"profile\":{\"hasLoans\":false,\"hasSubscriptions\":false,\"lifestyles\":[\"alone\",\"freelance\",\"partner\"],\"tracksCashback\":false,\"wantsACushion\":false},\"tasksDone\":[\"task.count\",\"task.currencyChart\",\"task.cushion\",\"task.free\",\"task.loan\",\"task.spending\"],\"tipsOff\":false}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "café",
+          "category.changed"
+        ],
+        "first_launch_shown" : false,
+        "profile" : {
+          "has_loans" : false,
+          "has_subscriptions" : false,
+          "lifestyles" : [
+            "working"
+          ],
+          "tracks_cashback" : false,
+          "wants_a_cushion" : true
+        },
+        "tasks_done" : [
+          "task.cashback",
+          "task.coffee",
+          "task.count",
+          "task.forSomebody",
+          "task.subscription"
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : "1.3"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"café\",\"category.changed\"],\"firstLaunchShown\":false,\"profile\":{\"hasLoans\":false,\"hasSubscriptions\":false,\"lifestyles\":[\"working\"],\"tracksCashback\":false,\"wantsACushion\":true},\"tasksDone\":[\"task.cashback\",\"task.coffee\",\"task.count\",\"task.forSomebody\",\"task.subscription\"],\"tipsOff\":true,\"whatsNewSeen\":\"1.3\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "SPENDING.OPENED",
+          "café",
+          "overview.currencyChart.seen",
+          "spending.opened"
+        ],
+        "first_launch_shown" : true,
+        "profile" : {
+          "has_loans" : false,
+          "has_subscriptions" : true,
+          "lifestyles" : [
+            "freelance",
+            "kids",
+            "partner",
+            "working"
+          ],
+          "tracks_cashback" : true,
+          "wants_a_cushion" : true
+        },
+        "tasks_done" : [
+          "task.count",
+          "task.currencyChart",
+          "task.free",
+          "task.loan",
+          "task.search",
+          "task.subscription",
+          "task.transfer"
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : null
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"SPENDING.OPENED\",\"café\",\"overview.currencyChart.seen\",\"spending.opened\"],\"firstLaunchShown\":true,\"profile\":{\"hasLoans\":false,\"hasSubscriptions\":true,\"lifestyles\":[\"freelance\",\"kids\",\"partner\",\"working\"],\"tracksCashback\":true,\"wantsACushion\":true},\"tasksDone\":[\"task.count\",\"task.currencyChart\",\"task.free\",\"task.loan\",\"task.search\",\"task.subscription\",\"task.transfer\"],\"tipsOff\":true}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "café",
+          "entry.transferFromLine",
+          "overview.currencyChart.seen",
+          "spending"
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+          "task.client",
+          "task.coffee",
+          "task.currencyChart",
+          "task.cushion",
+          "task.date",
+          "task.familyHelp",
+          "task.free",
+          "task.transfer"
+        ],
+        "tips_off" : true,
+        "whats_new_seen" : "2.13.0"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"café\",\"entry.transferFromLine\",\"overview.currencyChart.seen\",\"spending\"],\"firstLaunchShown\":true,\"tasksDone\":[\"task.client\",\"task.coffee\",\"task.currencyChart\",\"task.cushion\",\"task.date\",\"task.familyHelp\",\"task.free\",\"task.transfer\"],\"tipsOff\":true,\"whatsNewSeen\":\"2.13.0\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "café",
+          "entry.transferFromLine",
+          "spending.opened"
+        ],
+        "first_launch_shown" : true,
+        "profile" : null,
+        "tasks_done" : [
+          "task.cushion",
+          "task.date",
+          "task.forSomebody",
+          "task.search"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : "2.13.0"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"café\",\"entry.transferFromLine\",\"spending.opened\"],\"firstLaunchShown\":true,\"tasksDone\":[\"task.cushion\",\"task.date\",\"task.forSomebody\",\"task.search\"],\"tipsOff\":false,\"whatsNewSeen\":\"2.13.0\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "",
+          "overview.currencyChart.seen",
+          "transactions.searched"
+        ],
+        "first_launch_shown" : false,
+        "profile" : null,
+        "tasks_done" : [
+          "task.category",
+          "task.date",
+          "task.familyHelp",
+          "task.forSomebody",
+          "task.kids",
+          "task.spending",
+          "task.subscription"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : "2.13.0"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"\",\"overview.currencyChart.seen\",\"transactions.searched\"],\"firstLaunchShown\":false,\"tasksDone\":[\"task.category\",\"task.date\",\"task.familyHelp\",\"task.forSomebody\",\"task.kids\",\"task.spending\",\"task.subscription\"],\"tipsOff\":false,\"whatsNewSeen\":\"2.13.0\"}"
+      }
+    },
+    {
+      "expected" : {
+        "events" : [
+          "café",
+          "entry.transferFromLine",
+          "spending.opened"
+        ],
+        "first_launch_shown" : false,
+        "profile" : {
+          "has_loans" : false,
+          "has_subscriptions" : true,
+          "lifestyles" : [
+
+          ],
+          "tracks_cashback" : false,
+          "wants_a_cushion" : false
+        },
+        "tasks_done" : [
+          "task.cashback",
+          "task.client",
+          "task.coffee",
+          "task.currencyChart",
+          "task.cushion",
+          "task.spending",
+          "task.textbook"
+        ],
+        "tips_off" : false,
+        "whats_new_seen" : "1.3"
+      },
+      "input" : {
+        "memory" : "{\"events\":[\"café\",\"entry.transferFromLine\",\"spending.opened\"],\"firstLaunchShown\":false,\"profile\":{\"hasLoans\":false,\"hasSubscriptions\":true,\"lifestyles\":[],\"tracksCashback\":false,\"wantsACushion\":false},\"tasksDone\":[\"task.cashback\",\"task.client\",\"task.coffee\",\"task.currencyChart\",\"task.cushion\",\"task.spending\",\"task.textbook\"],\"tipsOff\":false,\"whatsNewSeen\":\"1.3\"}"
+      }
+    },
+    {
+      "expected" : {
+        "done" : [
+          "month.accounts"
+        ],
+        "hidden" : true,
+        "start" : "2026-11-02"
+      },
+      "input" : {
+        "first_month" : "{\"done\":[\"month.accounts\"],\"hidden\":true,\"start\":\"2026-11-02\"}"
+      }
+    },
+    {
+      "expected" : {
+        "done" : [
+
+        ],
+        "hidden" : false,
+        "start" : "2026-02-30"
+      },
+      "input" : {
+        "first_month" : "{\"done\":[],\"hidden\":false,\"start\":\"2026-02-30\"}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "first_month" : "{\"done\":[],\"hidden\":false,\"start\":\"2026-13-01\"}"
+      }
+    },
+    {
+      "expected" : {
+        "done" : [
+
+        ],
+        "hidden" : false,
+        "start" : "2026-11-02"
+      },
+      "input" : {
+        "first_month" : "{\"done\":[],\"hidden\":false,\"start\":\"2026--11--02\"}"
+      }
+    },
+    {
+      "expected" : {
+        "done" : [
+
+        ],
+        "hidden" : false,
+        "start" : "2026-01-02"
+      },
+      "input" : {
+        "first_month" : "{\"done\":[],\"hidden\":false,\"start\":\"+2026-1-2\"}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "first_month" : "{\"done\":[],\"hidden\":false,\"start\":\"2026-11\"}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "first_month" : "{\"done\":[],\"start\":\"2026-11-02\"}"
+      }
+    },
+    {
+      "expected" : {
+        "done" : [
+          "a"
+        ],
+        "hidden" : false,
+        "start" : "2026-11-02"
+      },
+      "input" : {
+        "first_month" : "{\"done\":[\"a\",\"a\"],\"hidden\":false,\"start\":\"2026-11-02\",\"more\":[]}"
+      }
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "first_month" : "{\"done\":[],\"hidden\":false,\"start\":20261102}"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

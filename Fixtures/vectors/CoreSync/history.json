@@ -1,0 +1,5020 @@
+{
+  "cases" : [
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : null,
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "created",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "created",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "created",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":2}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "deleted",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "created",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":null}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "created",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":1,\"deleted_at\":0}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "created",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "created",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : null,
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":2}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":\"x\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":null}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":1,\"deleted_at\":0}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "created"
+      }
+    },
+    {
+      "expected" : "none",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "updated"
+      }
+    },
+    {
+      "expected" : "updated",
+      "input" : {
+        "current" : "{\"a\":\"café\"}",
+        "kind" : "op",
+        "last_fields" : "{\"a\":\"café\"}",
+        "last_op" : "deleted"
+      }
+    },
+    {
+      "expected" : [
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  30240
+                ],
+                [
+                  "int",
+                  -142783
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "bool",
+                  true
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "flag",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "mac",
+          "id" : 18,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  428046
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "кофе"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "bool",
+                  false
+                ]
+              ],
+              "field" : "flag",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "op"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "phone",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  1026330
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "ёлка"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "reconcile"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "other"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "mac",
+          "id" : 3,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  165680
+                ],
+                [
+                  "int",
+                  30240
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "ёлка"
+                ],
+                [
+                  "string",
+                  "a/b"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "bool",
+                  true
+                ]
+              ],
+              "field" : "flag",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "mac",
+          "id" : 14,
+          "kind" : "deleted",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p0"
+            }
+          ],
+          "device" : "phone",
+          "id" : 26,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  1261917
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "Кофе"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "tax:2026"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "mac",
+          "id" : 7,
+          "kind" : "restored",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+
+          ],
+          "device" : "phone",
+          "id" : 2,
+          "kind" : "deleted",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  -375653
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "\"quoted\""
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "bool",
+                  true
+                ]
+              ],
+              "field" : "flag",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  1139580
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "ёлка"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "op"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  -375653
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "\"quoted\""
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "bool",
+                  true
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "flag",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "mac",
+          "id" : 4,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  239760
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "\"quoted\""
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "reconcile:r1"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "op"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "phone",
+          "id" : 27,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  828911
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "ёлка"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "bool",
+                  false
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "flag",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "mac",
+          "id" : 25,
+          "kind" : "restored",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "phone",
+          "id" : 1,
+          "kind" : "deleted",
+          "name" : "iPhone «Ж»"
+        }
+      ],
+      "input" : {
+        "kind" : "events",
+        "operation" : "op",
+        "records" : [
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":828911,\"deleted_at\":null,\"description\":\"ёлка\",\"flag\":false,\"updated_at\":\"t1\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 1
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-362510,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"👨‍👩‍👧\",\"updated_at\":\"t2\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 2
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 3
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-375653,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"flag\":true,\"updated_at\":\"t4\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 4
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 5
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":1050305,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"transaction_id\":\"other\",\"updated_at\":\"t6\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 6
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":428046,\"deleted_at\":null,\"description\":\"кофе\",\"flag\":false,\"transaction_id\":\"op\",\"updated_at\":\"t7\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":215298,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"external_id\":\"sched:x\",\"updated_at\":\"t8\"}",
+            "key" : "transactions/other",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 8
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":239760,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"external_id\":\"reconcile:r1\",\"transaction_id\":\"op\",\"updated_at\":\"t9\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p2",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 10
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-256401,\"deleted_at\":null,\"description\":\"x\",\"external_id\":\"sched:x\",\"updated_at\":\"t11\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 11
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-66310,\"deleted_at\":null,\"description\":\"tea\",\"updated_at\":\"t12\"}",
+            "key" : "transactions/other",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 12
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "categories/op",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 13
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":663122,\"deleted_at\":null,\"description\":\"Ⅻ\",\"external_id\":\"tax:2026\",\"updated_at\":\"t14\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 14
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1261917,\"deleted_at\":null,\"description\":\"Кофе\",\"external_id\":\"tax:2026\",\"updated_at\":\"t15\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 15
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p0",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 17
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-142783,\"deleted_at\":null,\"description\":\"a/b\",\"updated_at\":\"t18\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 18
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1026330,\"deleted_at\":null,\"description\":\"ёлка\",\"external_id\":\"reconcile\",\"transaction_id\":\"other\",\"updated_at\":\"t19\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 19
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p0",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 20
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-162836,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"flag\":false,\"transaction_id\":\"op\",\"updated_at\":\"t21\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":165680,\"deleted_at\":null,\"description\":\"ёлка\",\"updated_at\":\"t22\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 22
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "categories/op",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 23
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":30240,\"deleted_at\":null,\"description\":\"a/b\",\"flag\":true,\"updated_at\":\"t24\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 24
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 25
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-433862,\"deleted_at\":null,\"description\":\"Ⅻ\",\"note\":null,\"transaction_id\":\"op\",\"updated_at\":\"t26\"}",
+            "key" : "transaction_parts/p0",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 26
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 27
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1139580,\"deleted_at\":null,\"description\":\"ёлка\",\"transaction_id\":\"op\",\"updated_at\":\"t28\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 7
+          }
+        ]
+      }
+    },
+    {
+      "expected" : [
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  932126
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "tea"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "reconcile"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  734130
+                ],
+                [
+                  "int",
+                  443595
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p3"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "café"
+                ],
+                [
+                  "string",
+                  "ёлка"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p3"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "op"
+                ],
+                [
+                  "string",
+                  "other"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "mac",
+          "id" : 11,
+          "kind" : "restored",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  1266048
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p2"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "x"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p2"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "op"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p2"
+            },
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "phone",
+          "id" : 7,
+          "kind" : "deleted",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p0"
+            }
+          ],
+          "device" : "mac",
+          "id" : 4,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "phone",
+          "id" : 3,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "phone",
+          "id" : 22,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  1475046
+                ],
+                [
+                  "int",
+                  552596
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "👨‍👩‍👧"
+                ],
+                [
+                  "string",
+                  "tea"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "mac",
+          "id" : 5,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  773881
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p2"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "ёлка"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p2"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "op"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p2"
+            }
+          ],
+          "device" : "phone",
+          "id" : 2,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  773881
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p2"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "ёлка"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p2"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "op"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p2"
+            }
+          ],
+          "device" : "mac",
+          "id" : 10,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p2"
+            }
+          ],
+          "device" : "phone",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  1036348
+                ],
+                [
+                  "int",
+                  1475046
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  ""
+                ],
+                [
+                  "string",
+                  "👨‍👩‍👧"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "mac",
+          "id" : 25,
+          "kind" : "restored",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "phone",
+          "id" : 20,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "mac",
+          "id" : 1,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+
+          ],
+          "device" : "phone",
+          "id" : 14,
+          "kind" : "deleted",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+
+          ],
+          "device" : "mac",
+          "id" : 12,
+          "kind" : "created",
+          "name" : "MacBook"
+        }
+      ],
+      "input" : {
+        "kind" : "events",
+        "operation" : "op",
+        "records" : [
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":999350,\"deleted_at\":null,\"description\":\"café\",\"flag\":true,\"transaction_id\":\"op\",\"updated_at\":\"t1\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 1
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p2",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 2
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":855433,\"deleted_at\":null,\"description\":\"ёлка\",\"flag\":false,\"transaction_id\":\"op\",\"updated_at\":\"t3\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 3
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1033950,\"deleted_at\":null,\"description\":\"кофе\",\"external_id\":\"reconcile\",\"transaction_id\":\"other\",\"updated_at\":\"t4\"}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 4
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":552596,\"deleted_at\":null,\"description\":\"tea\",\"updated_at\":\"t5\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 5
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":851958,\"deleted_at\":null,\"description\":\"tea\",\"note\":null,\"updated_at\":\"t7\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-149656,\"deleted_at\":null,\"description\":\"\",\"flag\":true,\"transaction_id\":\"other\",\"updated_at\":\"t8\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 8
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":734130,\"deleted_at\":null,\"description\":\"café\",\"transaction_id\":\"op\",\"updated_at\":\"t9\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 9
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":773881,\"deleted_at\":null,\"description\":\"ёлка\",\"transaction_id\":\"op\",\"updated_at\":\"t10\"}",
+            "key" : "transaction_parts/p2",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 10
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":932126,\"deleted_at\":null,\"description\":\"tea\",\"external_id\":\"reconcile\",\"updated_at\":\"t11\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 11
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 12
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":443595,\"deleted_at\":null,\"description\":\"ёлка\",\"note\":null,\"transaction_id\":\"other\",\"updated_at\":\"t13\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 13
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":267263,\"deleted_at\":null,\"description\":\"café\",\"note\":null,\"updated_at\":\"t14\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 14
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":1266048,\"deleted_at\":null,\"description\":\"x\",\"transaction_id\":\"op\",\"updated_at\":\"t15\"}",
+            "key" : "transaction_parts/p2",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 16
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":580009,\"deleted_at\":null,\"description\":\"ёлка\",\"note\":null,\"updated_at\":\"t17\"}",
+            "key" : "transactions/other",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":458082,\"deleted_at\":null,\"description\":\"café\",\"updated_at\":\"t18\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 18
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 19
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 20
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1036348,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"\",\"note\":null,\"updated_at\":\"t21\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 21
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 22
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1207815,\"deleted_at\":null,\"description\":\"Ⅻ\",\"transaction_id\":\"op\",\"updated_at\":\"t23\"}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 23
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1475046,\"deleted_at\":null,\"description\":\"👨‍👩‍👧\",\"updated_at\":\"t25\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 25
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":603959,\"deleted_at\":null,\"description\":\"café\",\"external_id\":\"reconcile:r1\",\"updated_at\":\"t26\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 26
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p2",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 27
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":427555,\"deleted_at\":null,\"description\":\"tea\",\"external_id\":\"sched:x\",\"updated_at\":\"t28\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 28
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":753170,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"note\":null,\"updated_at\":\"t29\"}",
+            "key" : "categories/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":1320246,\"deleted_at\":null,\"description\":\"Кофе\",\"note\":null,\"updated_at\":\"t30\"}",
+            "key" : "categories/op",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 30
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p2",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 7
+          }
+        ]
+      }
+    },
+    {
+      "expected" : [
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            },
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "mac",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  765336
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "ёлка"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "phone",
+          "id" : 1,
+          "kind" : "restored",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p0"
+            }
+          ],
+          "device" : "mac",
+          "id" : 5,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  1053498
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "\"quoted\""
+                ]
+              ],
+              "field" : "description",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "reconcile"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "part:p1"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "op"
+                ]
+              ],
+              "field" : "transaction_id",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "phone",
+          "id" : 2,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            },
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p0"
+            }
+          ],
+          "device" : "mac",
+          "id" : 11,
+          "kind" : "deleted",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "int",
+                  612131
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "кофе"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "reconcile"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "phone",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "phone",
+          "id" : 26,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  1445648
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "кофе"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "mac",
+          "id" : 16,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+
+          ],
+          "device" : "mac",
+          "id" : 22,
+          "kind" : "created",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "phone",
+          "id" : 20,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p0"
+            }
+          ],
+          "device" : "mac",
+          "id" : 8,
+          "kind" : "edited",
+          "name" : "MacBook"
+        }
+      ],
+      "input" : {
+        "kind" : "events",
+        "operation" : "op",
+        "records" : [
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 1
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":1053498,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"external_id\":\"reconcile\",\"transaction_id\":\"op\",\"updated_at\":\"t2\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 2
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":612131,\"deleted_at\":null,\"description\":\"кофе\",\"external_id\":\"reconcile\",\"updated_at\":\"t3\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":272236,\"deleted_at\":null,\"description\":\"Ⅻ\",\"note\":null,\"updated_at\":\"t4\"}",
+            "key" : "transactions/other",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 4
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 5
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":436711,\"deleted_at\":null,\"description\":\"café\",\"external_id\":\"sched:x\",\"updated_at\":\"t6\"}",
+            "key" : "transactions/other",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-168191,\"deleted_at\":null,\"description\":\"\\\"quoted\\\"\",\"transaction_id\":\"other\",\"updated_at\":\"t7\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 8
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1148960,\"deleted_at\":null,\"description\":\"a/b\",\"transaction_id\":\"other\",\"updated_at\":\"t9\"}",
+            "key" : "transaction_parts/p2",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 9
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-395527,\"deleted_at\":null,\"description\":\"Ⅻ\",\"external_id\":\"tax:2026\",\"transaction_id\":\"op\",\"updated_at\":\"t10\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 10
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":765336,\"deleted_at\":null,\"description\":\"ёлка\",\"updated_at\":\"t11\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 11
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 12
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":632286,\"deleted_at\":null,\"description\":\"Кофе\",\"external_id\":\"sched:x\",\"updated_at\":\"t13\"}",
+            "key" : "categories/op",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 13
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 14
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":816204,\"deleted_at\":null,\"description\":\"x\",\"flag\":false,\"transaction_id\":\"other\",\"updated_at\":\"t15\"}",
+            "key" : "transaction_parts/p2",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 15
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 16
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":538502,\"deleted_at\":null,\"description\":\"a/b\",\"updated_at\":\"t17\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 17
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":80505,\"deleted_at\":null,\"description\":\"\",\"flag\":false,\"transaction_id\":\"op\",\"updated_at\":\"t18\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1255208,\"deleted_at\":null,\"description\":\"\",\"external_id\":\"sched:x\",\"transaction_id\":\"other\",\"updated_at\":\"t19\"}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 19
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 20
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":250964,\"deleted_at\":null,\"description\":\"кофе\",\"transaction_id\":\"other\",\"updated_at\":\"t21\"}",
+            "key" : "transaction_parts/p2",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 21
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1445648,\"deleted_at\":null,\"description\":\"кофе\",\"updated_at\":\"t22\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 22
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p3",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 23
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 24
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":175945,\"deleted_at\":null,\"description\":\"👨‍👩‍👧\",\"transaction_id\":\"op\",\"updated_at\":\"t25\"}",
+            "key" : "transaction_parts/p0",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 25
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":763217,\"deleted_at\":null,\"description\":\"x\",\"external_id\":\"reconcile:r1\",\"transaction_id\":\"other\",\"updated_at\":\"t26\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 26
+          }
+        ]
+      }
+    },
+    {
+      "expected" : [
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "phone",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+
+          ],
+          "device" : "mac",
+          "id" : 5,
+          "kind" : "deleted",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  401685
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "a/b"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "phone",
+          "id" : 9,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  734254
+                ],
+                [
+                  "int",
+                  401685
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "line\nbreak"
+                ],
+                [
+                  "string",
+                  "a/b"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "reconcile:r1"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "mac",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "phone",
+          "id" : 4,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  307076
+                ],
+                [
+                  "int",
+                  734254
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "Кофе"
+                ],
+                [
+                  "string",
+                  "line\nbreak"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "null"
+                ],
+                [
+                  "string",
+                  "reconcile:r1"
+                ]
+              ],
+              "field" : "external_id",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "phone",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+
+          ],
+          "device" : "mac",
+          "id" : 7,
+          "kind" : "created",
+          "name" : "MacBook"
+        }
+      ],
+      "input" : {
+        "kind" : "events",
+        "operation" : "op",
+        "records" : [
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":307076,\"deleted_at\":null,\"description\":\"Кофе\",\"updated_at\":\"t1\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p2",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 2
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":306840,\"deleted_at\":null,\"description\":\"\",\"updated_at\":\"t3\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 4
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":572048,\"deleted_at\":null,\"description\":\"кофе\",\"note\":null,\"updated_at\":\"t5\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 5
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":949489,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"\\\"quoted\\\"\",\"note\":null,\"updated_at\":\"t6\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 6
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 8
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 9
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":734254,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"external_id\":\"reconcile:r1\",\"updated_at\":\"t10\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 10
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":179031,\"deleted_at\":null,\"description\":\"tea\",\"updated_at\":\"t11\"}",
+            "key" : "categories/other",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 11
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":1112539,\"deleted_at\":null,\"description\":\"ёлка\",\"transaction_id\":\"op\",\"updated_at\":\"t12\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":957397,\"deleted_at\":null,\"description\":\"Кофе\",\"note\":null,\"transaction_id\":\"op\",\"updated_at\":\"t13\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "updated",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-419478,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"flag\":false,\"transaction_id\":\"other\",\"updated_at\":\"t14\"}",
+            "key" : "transaction_parts/p0",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-299373,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"Ⅻ\",\"flag\":true,\"transaction_id\":\"op\",\"updated_at\":\"t15\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 15
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":401685,\"deleted_at\":null,\"description\":\"a/b\",\"updated_at\":\"t16\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":724148,\"deleted_at\":null,\"description\":\"café\",\"flag\":true,\"updated_at\":\"t17\"}",
+            "key" : "transactions/other",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 17
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":208178,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"кофе\",\"updated_at\":\"t18\"}",
+            "key" : "categories/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 18
+          }
+        ]
+      }
+    },
+    {
+      "expected" : [
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p2"
+            }
+          ],
+          "device" : "mac",
+          "id" : 17,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:02:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partRemoved"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "phone",
+          "id" : 7,
+          "kind" : "edited",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+
+          ],
+          "device" : "phone",
+          "id" : 11,
+          "kind" : "deleted",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:30Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  473240
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "café"
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p3"
+            }
+          ],
+          "device" : "mac",
+          "id" : 4,
+          "kind" : "edited",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "value",
+                [
+                  "int",
+                  -67044
+                ],
+                [
+                  "int",
+                  473240
+                ]
+              ],
+              "field" : "amount_e4",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "string",
+                  "line\nbreak"
+                ],
+                [
+                  "string",
+                  "café"
+                ]
+              ],
+              "field" : "description",
+              "scope" : "operation"
+            },
+            {
+              "change" : [
+                "value",
+                [
+                  "bool",
+                  false
+                ],
+                [
+                  "null"
+                ]
+              ],
+              "field" : "flag",
+              "scope" : "operation"
+            }
+          ],
+          "device" : "phone",
+          "id" : 8,
+          "kind" : "restored",
+          "name" : "iPhone «Ж»"
+        },
+        {
+          "at" : "2026-11-03T00:01:00Z",
+          "changes" : [
+
+          ],
+          "device" : "mac",
+          "id" : 6,
+          "kind" : "deleted",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:30Z",
+          "changes" : [
+
+          ],
+          "device" : "mac",
+          "id" : 7,
+          "kind" : "created",
+          "name" : "MacBook"
+        },
+        {
+          "at" : "2026-11-03T00:00:00Z",
+          "changes" : [
+            {
+              "change" : [
+                "partAdded"
+              ],
+              "field" : "",
+              "scope" : "part:p1"
+            }
+          ],
+          "device" : "mac",
+          "id" : 1,
+          "kind" : "edited",
+          "name" : "MacBook"
+        }
+      ],
+      "input" : {
+        "kind" : "events",
+        "operation" : "op",
+        "records" : [
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":339349,\"deleted_at\":null,\"description\":\"ёлка\",\"transaction_id\":\"other\",\"updated_at\":\"t1\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 1
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-187462,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"\\\"quoted\\\"\",\"transaction_id\":\"op\",\"updated_at\":\"t2\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":1404677,\"deleted_at\":null,\"description\":\"кофе\",\"external_id\":\"reconcile\",\"transaction_id\":\"other\",\"updated_at\":\"t3\"}",
+            "key" : "transaction_parts/p3",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 3
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 4
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":626116,\"deleted_at\":null,\"description\":\"Кофе\",\"updated_at\":\"t5\"}",
+            "key" : "categories/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 5
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-67044,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"flag\":false,\"updated_at\":\"t6\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 6
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transaction_parts/p3",
+            "name" : "MacBook",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":473240,\"deleted_at\":null,\"description\":\"café\",\"updated_at\":\"t8\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 8
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-382004,\"deleted_at\":null,\"description\":\"\",\"note\":null,\"updated_at\":\"t9\"}",
+            "key" : "transactions/op",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 9
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":246134,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"café\",\"transaction_id\":\"other\",\"updated_at\":\"t10\"}",
+            "key" : "transaction_parts/p0",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 10
+          },
+          {
+            "at" : "2026-11-03T00:01:30Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-236891,\"deleted_at\":null,\"description\":\"Кофе\",\"external_id\":\"tax:2026\",\"updated_at\":\"t11\"}",
+            "key" : "transactions/op",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 11
+          },
+          {
+            "at" : "2026-11-03T00:00:00Z",
+            "deleted" : true,
+            "device" : "phone",
+            "fields" : "{}",
+            "key" : "transaction_parts/p3",
+            "name" : "iPhone «Ж»",
+            "op" : "deleted",
+            "seq" : 12
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":1219827,\"deleted_at\":null,\"description\":\"tea\",\"updated_at\":\"t13\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 13
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":62682,\"deleted_at\":null,\"description\":\"\",\"flag\":false,\"updated_at\":\"t14\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "phone",
+            "fields" : "{\"amount_e4\":-104280,\"deleted_at\":null,\"description\":\"ёлка\",\"updated_at\":\"t15\"}",
+            "key" : "transactions/other",
+            "name" : "iPhone «Ж»",
+            "op" : "created",
+            "seq" : 15
+          },
+          {
+            "at" : "2026-11-03T00:00:30Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-316044,\"deleted_at\":\"2026-11-03T12:00:00Z\",\"description\":\"a/b\",\"external_id\":\"reconcile\",\"transaction_id\":\"op\",\"updated_at\":\"t16\"}",
+            "key" : "transaction_parts/p1",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 7
+          },
+          {
+            "at" : "2026-11-03T00:02:00Z",
+            "deleted" : false,
+            "device" : "mac",
+            "fields" : "{\"amount_e4\":-344944,\"deleted_at\":null,\"description\":\"line\\nbreak\",\"external_id\":\"reconcile:r1\",\"transaction_id\":\"op\",\"updated_at\":\"t17\"}",
+            "key" : "transaction_parts/p2",
+            "name" : "MacBook",
+            "op" : "updated",
+            "seq" : 17
+          },
+          {
+            "at" : "2026-11-03T00:01:00Z",
+            "deleted" : true,
+            "device" : "mac",
+            "fields" : "{}",
+            "key" : "transactions/other",
+            "name" : "MacBook",
+            "op" : "deleted",
+            "seq" : 7
+          }
+        ]
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}
