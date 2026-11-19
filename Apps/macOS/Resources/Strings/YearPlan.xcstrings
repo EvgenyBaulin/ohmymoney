@@ -15639,10 +15639,112 @@
     "year.oneOff.mark": {
       "extractionState": "manual",
       "localizations": {
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birdəfəlik kimi işarələ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пазначыць як аднаразовае"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Označit jako jednorázové"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als einmalig markieren"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Mark as one-off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como puntual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer comme dépense ponctuelle"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Նշել որպես միանվագ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segna come una tantum"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時的な支出としてマーク"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ერთჯერადად მონიშვნა"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бір реттік деп белгілеу"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일회성으로 표시"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бир жолку деп белгилөө"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markeer als eenmalig"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oznacz jako jednorazowy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como pontual"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como pontual"
           }
         },
         "ru": {
@@ -15650,22 +15752,208 @@
             "state": "translated",
             "value": "Отметить разовой"
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якдафъаина қайд кардан"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir defalık olarak işaretle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначити як разову"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir martalik deb belgilash"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đánh dấu là một lần"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记为一次性支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標記為單次"
+          }
         }
       }
     },
     "year.oneOff.question": {
       "extractionState": "manual",
       "localizations": {
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birdəfəlik görünür: %@ məbləği “%@” kateqoriyasında %@ tarixində illik məbləğin yarısından çoxdur. İllik plandan çıxarılsın?"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Падобна на аднаразовую аперацыю: %@ у «%@» за %@ складае больш за палову катэгорыі за год. Выключыць з плана на год?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypadá to na jednorázový výdaj: %@ v kategorii „%@“ dne %@ tvoří více než polovinu roční částky kategorie. Vynechat z ročního plánu?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieht einmalig aus: %@ in „%@“ am %@ macht mehr als die Hälfte der Kategorie für das Jahr aus. Aus dem Jahresplan ausschließen?"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Looks one-off: %@ in “%@” on %@ is over half of the category for the year. Leave it out of the year plan?"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece un gasto puntual: %@ en “%@” el %@ supera la mitad de la categoría para el año. ¿Excluirlo del plan anual?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semble ponctuel : %@ dans « %@ » le %@ représente plus de la moitié de la catégorie pour l’année. L’exclure du budget annuel ?"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Թվում է՝ միանվագ է․ %@՝ «%@» կատեգորիայում, %@ ամսաթվով, կազմում է կատեգորիայի տարեկան գումարի կեսից ավելին։ Հանե՞լ տարեկան պլանից։"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembra una spesa una tantum: %@ in “%@” il %@ supera la metà della categoria per l’anno. Escluderla dal piano annuale?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時的な支出のようです：%@の「%@」の%@は、年間のカテゴリ合計の半分を超えています。年間プランから除外しますか？"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "როგორც ჩანს, ერთჯერადია: %@ კატეგორიაში “%@”, თარიღით %@, კატეგორიის წლიური ჯამის ნახევარზე მეტია. გამოირიცხოს წლიური გეგმიდან?"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бір реттік сияқты: %@, «%@» санатында, %@ — санаттың жылдық сомасының жартысынан асады. Жылдық жоспарға қоспау керек пе?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일회성으로 보입니다. %@의 “%@” 항목에 있는 %@이(가) 해당 카테고리 연간 금액의 절반을 넘습니다. 연간 계획에서 제외할까요?"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бир жолку окшойт: %@ — “%@” категориясында %@ күнкү жылдык сумманын жарымынан көбү. Жылдык планга кошпойсузбу?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lijkt eenmalig: %@ in ‘%@’ op %@ is meer dan de helft van de categorie voor het jaar. Weglaten uit het jaarplan?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wygląda na jednorazowy: %@ w kategorii „%@” z dnia %@ to ponad połowa rocznej kwoty tej kategorii. Pominąć w planie rocznym?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece pontual: %@ em “%@” em %@ representa mais da metade da categoria no ano. Excluir do plano anual?"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece ser pontual: %@ em “%@” a %@ representa mais de metade da categoria no ano. Excluir do plano anual?"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Похоже на разовую: %@ в «%@», %@ — больше половины категории за год. Исключить из плана года?"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ба хароҷоти якдафъаина монанд аст: %@ дар «%@» аз %@ беш аз нисфи хароҷоти солонаи ин гурӯҳро ташкил медиҳад. Онро аз нақшаи солона хориҷ мекунед?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir defalık görünüyor: %@, “%@” kategorisinde %@ tarihinde gerçekleşen ve kategorinin yıllık toplamının yarısından fazla olan bir tutar. Yıllık planın dışında bırakılsın mı?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Схоже, це разова витрата: %@ у категорії «%@» за %@ становить понад половину витрат категорії за рік. Виключити її з річного плану?"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir martalik ko‘rinadi: %@, “%@” turkumida, %@ sanasida — yillik turkumning yarmidan ko‘pi. Yillik rejadan chiqarilsinmi?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có vẻ là khoản một lần: %@ trong “%@” vào ngày %@ chiếm hơn một nửa danh mục trong năm. Bỏ khỏi kế hoạch năm?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能是一次性支出：%@中“%@”的%@占该类别全年支出的一半以上。要从年度计划中排除吗？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "似乎是單次支出：%@ 於 %@ 在「%@」的支出超過該類別全年支出的一半。要從年度計畫中排除嗎？"
           }
         }
       }
