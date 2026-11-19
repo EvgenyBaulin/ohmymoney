@@ -18,7 +18,6 @@ pub mod quick_entry;
 pub mod rate_text;
 pub mod reading;
 pub mod receipt;
-pub mod regex;
 pub mod screenshot_match;
 pub mod shared_import;
 pub mod sms_format;

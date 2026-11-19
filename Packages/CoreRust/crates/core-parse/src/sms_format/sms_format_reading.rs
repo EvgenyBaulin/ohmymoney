@@ -8,8 +8,8 @@ use core_kit::{AmountE4, CurrencyCode, DateOnly, Money};
 use super::format::{SmsColumn, SmsFormat};
 use crate::quick_entry::bank_merchants::BankMerchants;
 use crate::quick_entry::bank_message::{BankBrand, BankMessage, BankOperation};
-use crate::regex::Regex;
 use crate::wide_decimal::WideDecimal;
+use core_regex::Regex;
 
 /// What a format read off a text.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -97,7 +97,7 @@ pub struct SmsCompiledFormat {
 
 impl SmsCompiledFormat {
     pub fn new(format: SmsFormat) -> Option<Self> {
-        let regex = Regex::new(&format.pattern).ok()?;
+        let regex = Regex::new(&format.pattern, false).ok()?;
         Some(SmsCompiledFormat { format, regex })
     }
 

@@ -12,7 +12,7 @@ use super::sms_format_library::SmsFormatLibrary;
 use super::sms_format_reading::SmsFormatNumbers;
 use super::sms_format_validator::SmsFormatValidator;
 use crate::quick_entry::bank_message::BankMessage;
-use crate::regex::Regex;
+use core_regex::Regex;
 
 pub struct SmsFormatProposal;
 

@@ -234,6 +234,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
+name = "core-accounting"
+version = "0.1.0"
+dependencies = [
+ "core-kit",
+ "rust_decimal",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "core-analytics"
+version = "0.1.0"
+dependencies = [
+ "core-accounting",
+ "core-csv",
+ "core-kit",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "core-bridge"
 version = "0.1.0"
 dependencies = [
@@ -283,6 +305,7 @@ name = "core-parse"
 version = "0.1.0"
 dependencies = [
  "core-kit",
+ "core-regex",
  "serde",
  "serde_json",
  "unicode-normalization",

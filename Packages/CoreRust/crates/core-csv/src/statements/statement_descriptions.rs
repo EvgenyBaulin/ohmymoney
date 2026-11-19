@@ -55,8 +55,8 @@ impl StatementRuleSet {
                 if name.is_empty() {
                     continue;
                 }
-                let Some(captured) = found.group(offset + 1) else { continue };
-                let value = collapse(&captured);
+                let Some(captured) = found.group(offset + 1, text) else { continue };
+                let value = collapse(captured);
                 if !value.is_empty() {
                     fields.insert(name.clone(), value);
                 }
