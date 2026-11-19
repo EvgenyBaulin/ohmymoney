@@ -309,6 +309,19 @@ public enum TileExplanations {
     }
     details.append(
       TileRow(TilePhrase("why.forecast.window", .count(remainder.windowDays)), nil))
+    let methodKey: String
+    switch remainder.method {
+    case .rate: methodKey = "why.forecast.method.rate"
+    case .window: methodKey = "why.forecast.method.window"
+    case .weekday: methodKey = "why.forecast.method.weekday"
+    }
+    details.append(TileRow(TilePhrase(methodKey), nil))
+    if remainder.configuration.halfLife != .unweighted {
+      details.append(
+        TileRow(
+          TilePhrase("why.forecast.halfLife", .count(remainder.configuration.halfLife.rawValue)),
+          nil))
+    }
     return TileExplanation(
       tile: .spendingForecast,
       sections: [

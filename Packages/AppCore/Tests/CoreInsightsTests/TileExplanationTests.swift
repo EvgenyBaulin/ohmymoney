@@ -29,6 +29,24 @@ struct TileExplanationTests {
   static let calendar = CalendarContext.moscow
   static let rates: [CurrencyCode: Decimal] = [.usd: 95, .eur: 103]
 
+  @Test func theForecastExplanationNamesTheConfigurationThatProducedItsFigure() {
+    let today = DateOnly(year: 2026, month: 9, day: 20)
+    let world = Self.world(Dataset(), today: today)
+    for method in MonthForecast.Method.allCases {
+      let remainder = MonthForecast.Remainder(
+        p10: .zero, middle: AmountE4(whole: 100), p90: AmountE4(whole: 200),
+        lowData: false, computedFor: today, daysLeft: 10, windowDays: 90,
+        configuration: .init(method: method, halfLife: .days14))
+      let explanation = TileExplanations.spendingForecast(
+        world.summary, world.planning, remainder: remainder)
+      let keys = Self.phrases(of: explanation).map(\.key)
+      #expect(keys.contains("why.forecast.method.\(method.rawValue)"))
+      #expect(keys.contains("why.forecast.halfLife") == (method != .rate))
+      #expect(explanation.figure == .approximately(AmountE4(whole: 100), .rub))
+      #expect(explanation.sections.compactMap(\.addsUp).allSatisfy { $0 })
+    }
+  }
+
   @Test func aNegativeSavingsFormulaIsLabelledAsAMonthBalance() throws {
     let today = DateOnly(year: 2026, month: 11, day: 12)
     var planning = Self.world(Dataset(), today: today).planning

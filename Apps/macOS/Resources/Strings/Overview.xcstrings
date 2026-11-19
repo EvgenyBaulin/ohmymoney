@@ -77139,6 +77139,74 @@
         }
       }
     },
+    "why.forecast.method.rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculated using the current-month pace"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посчитано способом «Темп текущего месяца»"
+          }
+        }
+      }
+    },
+    "why.forecast.method.window": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculated using the history window"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посчитано способом «Окно истории»"
+          }
+        }
+      }
+    },
+    "why.forecast.method.weekday": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculated using matching weekdays"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посчитано способом «Дни недели»"
+          }
+        }
+      }
+    },
+    "why.forecast.halfLife": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent days carry more weight; half-life: %lld days"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свежие дни весят больше; полураспад: %lld дней"
+          }
+        }
+      }
+    },
     "why.forecast.debts": {
       "extractionState": "manual",
       "localizations": {

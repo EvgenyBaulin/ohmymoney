@@ -71,72 +71,108 @@ public struct VariableSpending: Hashable, Sendable {
     ((weekdayOfZero + dayNumber) % 7 + 7) % 7 + 1
   }
 
-  /// The remainder of the month after `today`, by the method the history allows — or by the
-  /// one the caller insists on, which is how the backtest compares them.
+  /// An explicit method is unweighted; an omitted method uses the cached backtest choice.
   public func remainder(
     today: DateOnly, method: MonthForecast.Method? = nil
-  )
-    -> MonthForecast.Remainder
-  {
+  ) -> MonthForecast.Remainder {
+    let configuration: MonthForecast.Configuration
+    if let method {
+      configuration = .init(method: method)
+    } else if windowDays(today: today) < MonthForecast.minimumWindow {
+      configuration = .init(method: .rate)
+    } else {
+      configuration = ForecastBacktest.cached(spending: self, today: today).configuration
+    }
+    return remainder(today: today, configuration: configuration)
+  }
+
+  func windowDays(today: DateOnly) -> Int {
+    max(
+      0,
+      today.dayNumber
+        - max(
+          today.dayNumber - MonthForecast.windowLength,
+          firstDay ?? today.dayNumber))
+  }
+
+  /// A forced configuration never selects again, including at historical origins.
+  public func remainder(
+    today: DateOnly, configuration: MonthForecast.Configuration
+  ) -> MonthForecast.Remainder {
+    remainders(today: today, configurations: [configuration])[0]
+  }
+
+  /// Build the day's runs once for all candidates of a backtest origin.
+  func remainders(
+    today: DateOnly, configurations: [MonthForecast.Configuration]
+  ) -> [MonthForecast.Remainder] {
     let month = today.monthKey
     let daysLeft = month.dayCount - today.day
-    let yesterday = today.dayNumber - 1
-    let start = max(today.dayNumber - MonthForecast.windowLength, firstDay ?? today.dayNumber)
-    let windowDays = max(0, yesterday - start + 1)
-
-    func result(
-      _ p10: Decimal, _ middle: Decimal, _ p90: Decimal, lowData: Bool
-    )
-      -> MonthForecast.Remainder
-    {
-      MonthForecast.Remainder(
-        p10: AmountE4.rounded(max(0, p10)), middle: AmountE4.rounded(max(0, middle)),
-        p90: AmountE4.rounded(max(0, p90)), lowData: lowData, computedFor: today,
-        daysLeft: daysLeft, windowDays: windowDays)
-    }
-    guard daysLeft > 0 else {
-      return result(0, 0, 0, lowData: windowDays < MonthForecast.minimumWindow)
-    }
-
-    let n = Decimal(daysLeft)
-    let chosen = method ?? self.method(windowDays: windowDays)
-    guard chosen != .rate else {
-      let sinceFirst = sum(from: month.firstDay.dayNumber, through: today.dayNumber)
-      let middle = max(0, sinceFirst / Decimal(today.day) * n)
-      return result(
-        middle / 2, middle, middle * 3 / 2,
-        lowData: windowDays < MonthForecast.minimumWindow)
-    }
-    guard windowDays > 0 else { return result(0, 0, 0, lowData: true) }
-
-    let series = (start...yesterday).map { amount(on: $0) }
+    let windowDays = windowDays(today: today)
+    let start = today.dayNumber - windowDays
+    let series = windowDays > 0 ? (start..<today.dayNumber).map { amount(on: $0) } : []
     let runs = MonthForecast.rollingSums(series, length: daysLeft).map { max(0, $0) }
-    guard chosen == .weekday else {
-      let mean = series.reduce(0, +) / Decimal(windowDays)
-      let sorted = runs.sorted()
-      return result(
-        Quantile.value(sorted: sorted, Decimal(1) / 10) ?? 0, mean * n,
-        Quantile.value(sorted: sorted, Decimal(9) / 10) ?? 0, lowData: false)
-    }
-
-    // A quantile estimate of the variable spending of the days left, by weekday: all three
-    // numbers are quantiles of the same sample — the sums of the runs of exactly as many
-    // days as are left that **begin on the same weekday as tomorrow**. A fortnight that
-    // starts on a Friday holds two weekends; one that starts on a Monday holds one, and the
-    // remainder of the month is compared only with stretches shaped like itself.
-    //
-    // Not the median of each weekday added up: on any real history most days hold nothing,
-    // so every one of those medians is zero and the forecast would say the month is over.
-    // The run sums are not sparse, and their P50 is a median all the same.
     let tomorrow = weekday(of: today.dayNumber + 1)
-    let sameStart = runs.enumerated()
-      .filter { weekday(of: start + $0.offset) == tomorrow }
-      .map(\.element)
-    let sample = (sameStart.count >= MonthForecast.minimumRuns ? sameStart : runs).sorted()
-    return result(
-      Quantile.value(sorted: sample, Decimal(1) / 10) ?? 0,
-      Quantile.value(sorted: sample, Decimal(1) / 2) ?? 0,
-      Quantile.value(sorted: sample, Decimal(9) / 10) ?? 0, lowData: false)
+    let sameStart = runs.indices.filter { weekday(of: start + $0) == tomorrow }
+    let weekdayIndices =
+      sameStart.count >= MonthForecast.minimumRuns
+      ? sameStart : Array(runs.indices)
+    let sortedIndices = runs.indices.sorted {
+      runs[$0] == runs[$1] ? $0 < $1 : runs[$0] < runs[$1]
+    }
+    let weekdaySet = Set(weekdayIndices)
+    let weekdaySorted = sortedIndices.filter { weekdaySet.contains($0) }
+    let n = Decimal(daysLeft)
+
+    return configurations.map { configuration in
+      func result(_ low: Decimal, _ middle: Decimal, _ high: Decimal) -> MonthForecast.Remainder {
+        let middle = max(0, middle)
+        return MonthForecast.Remainder(
+          p10: AmountE4.rounded(max(0, min(low, middle))), middle: AmountE4.rounded(middle),
+          p90: AmountE4.rounded(max(middle, high)),
+          lowData: windowDays < MonthForecast.minimumWindow, computedFor: today,
+          daysLeft: daysLeft, windowDays: windowDays, configuration: configuration)
+      }
+      guard daysLeft > 0 else { return result(0, 0, 0) }
+      if configuration.method == .rate {
+        let sinceFirst = sum(from: month.firstDay.dayNumber, through: today.dayNumber)
+        let middle = max(0, sinceFirst / Decimal(today.day) * n)
+        return result(middle / 2, middle, middle * 3 / 2)
+      }
+      guard !series.isEmpty else { return result(0, 0, 0) }
+      let indices = configuration.method == .weekday ? weekdaySorted : sortedIndices
+      let weights = ForecastWeights.days(count: windowDays, halfLife: configuration.halfLife)
+      let probabilities = [Decimal(1) / 10, Decimal(1) / 2, Decimal(9) / 10]
+      let quantiles: [Decimal]
+      if configuration.halfLife == .unweighted {
+        let sorted = indices.map { runs[$0] }
+        quantiles = probabilities.map { Quantile.value(sorted: sorted, $0) ?? 0 }
+      } else {
+        // A run's weight is the weight of its newest day. All runs have the same length,
+        // so this is proportional to their mean daily weight. A wrapped run needs the
+        // weights of its actual days because it has no single newest endpoint.
+        let wrappedWeights =
+          daysLeft > windowDays
+          ? MonthForecast.rollingSums(weights, length: daysLeft) : nil
+        let sample = indices.map { index in
+          (
+            value: runs[index],
+            weight: wrappedWeights?[index] ?? weights[index + daysLeft - 1]
+          )
+        }
+        quantiles = ForecastWeights.quantiles(sorted: sample, probabilities: probabilities)
+      }
+      let middle: Decimal
+      if configuration.method == .window {
+        let mean =
+          zip(series, weights).reduce(Decimal(0)) { $0 + $1.0 * $1.1 }
+          / weights.reduce(0, +)
+        middle = mean * n
+      } else {
+        middle = quantiles[1]
+      }
+      return result(quantiles[0], middle, quantiles[2])
+    }
   }
 
   /// What this much history allows.

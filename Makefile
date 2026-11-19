@@ -104,7 +104,7 @@ PYENV_MARKER := $(PYENV)/pandas.ok
 # folders of before, for debugging by hand. The goals that open the app (`run`, `sample`, `demo`,
 # `bench-app`) are left incremental: the app they open lives in the build folder.
 FRESH_GOALS := build test test-one test-ui test-solo test-slow test-core test-db bench build-ios test-ios \
-	    run-ios build-appstore check-appstore-clean archive-appstore eval-model migration-dry-run \
+	    run-ios build-appstore check-appstore-clean archive-appstore eval-model eval-forecast migration-dry-run \
 	    verify verify-full
 GOALS       := $(or $(MAKECMDGOALS),all)
 FRESH_WRAP  := $(if $(FRESH_ROOT)$(filter 1,$(REUSE_BUILD)),,$(if $(filter $(FRESH_GOALS),$(GOALS)),yes))
@@ -118,7 +118,7 @@ $(filter-out $(firstword $(GOALS)),$(GOALS)):
 	@:
 else
 
-.PHONY: all generate build-dir build run test test-core test-db test-ui test-zones check-test-zones fmt lint verify test-one eval-model migration-dry-run \
+.PHONY: all generate build-dir build run test test-core test-db test-ui test-zones check-test-zones fmt lint verify test-one eval-model eval-forecast migration-dry-run \
 	    verify-full verify-first test-solo test-slow drop-package-builds check-offline packages check-core-linux check-build-warnings \
 	    check-core-purity check-toolchain check-warnings check-scripts check-chart-double check-privacy check-environment check-geometry check-stale check-attribution check-native check-glass check-fonts check-names check-ci check-log-names check-strings ci-checks hooks clean install \
 	    archive-appstore build-appstore check-appstore-clean release-local release-check sample sample-large demo \
@@ -443,6 +443,13 @@ eval-model: build-dir check-toolchain
 	    --scratch-path $(EVAL_SCRATCH) --product ohmymoney-eval-model > /dev/null
 	@"$$($(SWIFT) build -c release --package-path Packages/AppCore \
 	    --scratch-path $(EVAL_SCRATCH) --show-bin-path)/ohmymoney-eval-model" "$(or $(CSV),$(EVAL_CSV))"
+
+# Spending-forecast comparison on an export; stdout contains percentages and counts only.
+eval-forecast: build-dir check-toolchain
+	@$(SWIFT) build -c release --package-path Packages/AppCore \
+	    --scratch-path $(EVAL_SCRATCH) --product ohmymoney-eval-forecast > /dev/null
+	@"$$($(SWIFT) build -c release --package-path Packages/AppCore \
+	    --scratch-path $(EVAL_SCRATCH) --show-bin-path)/ohmymoney-eval-forecast" "$(or $(CSV),$(EVAL_CSV))"
 
 # The update of the schema, tried on a copy of a database file before it reaches the owner's:
 # `make migration-dry-run DB=<finance.sqlite>` (`SCHEMA=Schema` unless given). The tool copies

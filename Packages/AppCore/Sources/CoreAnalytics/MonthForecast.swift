@@ -84,7 +84,8 @@ public struct PlannedPayments: Hashable, Sendable {
 }
 
 /// The forecast of spending to the end of the month: spent so far + the known planned
-/// payments + a quantile estimate of the variable spending of the days left, by weekday.
+/// payments + an estimate of the variable spending of the days left. Completed-history
+/// backtests choose its method and the recency weighting of its history window.
 ///
 /// The pipeline computes only the **remainder**: what variable spending will add over the
 /// days after today. The card adds it to the spending and planned payments it has at hand,
@@ -103,10 +104,14 @@ public struct MonthForecast: Hashable, Sendable {
     public var daysLeft: Int
     /// Days of history the window covered.
     public var windowDays: Int
+    /// The method and recency weighting that produced these quantiles.
+    public var configuration: Configuration
+
+    public var method: Method { configuration.method }
 
     public init(
       p10: AmountE4, middle: AmountE4, p90: AmountE4, lowData: Bool, computedFor: DateOnly,
-      daysLeft: Int, windowDays: Int
+      daysLeft: Int, windowDays: Int, configuration: Configuration = Configuration(method: .rate)
     ) {
       self.p10 = p10
       self.middle = middle
@@ -115,6 +120,7 @@ public struct MonthForecast: Hashable, Sendable {
       self.computedFor = computedFor
       self.daysLeft = daysLeft
       self.windowDays = windowDays
+      self.configuration = configuration
     }
   }
 
@@ -123,6 +129,9 @@ public struct MonthForecast: Hashable, Sendable {
   public var p50: AmountE4
   public var p90: AmountE4
   public var lowData: Bool
+  public var configuration: Configuration
+
+  public var method: Method { configuration.method }
 
   public static let windowLength = 90
   public static let minimumWindow = 28
@@ -132,8 +141,8 @@ public struct MonthForecast: Hashable, Sendable {
   /// Runs starting on one weekday that an interval needs before it is taken from them alone.
   public static let minimumRuns = 4
 
-  /// How the remainder is estimated. Which one is used follows from how much history there
-  /// is; `ForecastBacktest` forces one to compare them.
+  /// How the remainder is estimated. A completed-history backtest chooses the method;
+  /// short histories fall back to the window-length rule.
   public enum Method: String, Hashable, Sendable, CaseIterable {
     /// Variable spending since the 1st ÷ days elapsed × days left, interval ±50 %. What a
     /// short history gets, and what the backtest measures the others against.
@@ -151,6 +160,7 @@ public struct MonthForecast: Hashable, Sendable {
     p10 = max(spent, min(known + remainder.p10, p50))
     p90 = max(known + remainder.p90, p50)
     lowData = remainder.lowData
+    configuration = remainder.configuration
   }
 
   /// Variable spending: my expenses without goal contributions, debt payments, parts paid
