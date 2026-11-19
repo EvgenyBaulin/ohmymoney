@@ -376,6 +376,14 @@ struct ExportRoundTripPropertyTests {
       try db.execute(sql: "UPDATE transfers SET time_zone = 'Asia/Makassar' WHERE rowid = 1")
       try db.execute(
         sql: "UPDATE reconciliations SET time_zone = 'America/Los_Angeles' WHERE rowid = 1")
+      // Schema 35: the points of a shop count only at its place and on one category.
+      try db.execute(
+        sql: """
+          UPDATE payment_methods
+          SET points_scope_place_id = (SELECT id FROM places LIMIT 1),
+            points_scope_category_id = (SELECT id FROM categories WHERE kind = 'expense' LIMIT 1)
+          WHERE rowid = 1
+          """)
       if let item = try String.fetchOne(db, sql: "SELECT id FROM owned_items LIMIT 1") {
         try db.execute(
           sql: """
@@ -577,6 +585,7 @@ struct ExportRoundTripPropertyTests {
           "0032_asset_purchase_and_loan_opening",
           "0033_transfer_and_reconciliation_time_zone",
           "0034_expected_income_dues",
+          "0035_points_scope",
         ])
     let stack = try DatabaseStack(url: staged, schema: TestSupport.schemaSource)
     defer { try? stack.close() }
@@ -814,13 +823,18 @@ struct ExportRoundTripPropertyTests {
     "transfers.csv:time_zone", "reconciliations.csv:time_zone",
   ]
 
+  /// The place and the category the points of a shop count at (`0035_points_scope`).
+  private static let addedByThePointsScope: Set<String> = [
+    "payment_methods.csv:points_scope_place_id", "payment_methods.csv:points_scope_category_id",
+  ]
+
   private static let addedByTheRulesOrImport: Set<String> = addedByTheRules.union(addedByTheImport)
     .union(addedByTheConditions).union(addedByTheAttachments).union(addedByThePrivacy)
     .union(addedByTheCeilings).union(addedByTheBorrowedCard).union(addedByTheReceiptsAndEnglish)
     .union(addedByThePurchases).union(addedByTheHabits).union(addedByTheCategoryMark)
     .union(addedByTheSplitDates).union(addedByTheCodeAndTheFee)
     .union(addedByTheSavingsAndPauses).union(addedByTheDeductions).union(addedByTheOpenings)
-    .union(addedByTheZones)
+    .union(addedByTheZones).union(addedByThePointsScope)
 
   /// The column the habits added (`0020_habits`).
   private static let addedByTheHabits: Set<String> = ["goals.csv:why_note"]

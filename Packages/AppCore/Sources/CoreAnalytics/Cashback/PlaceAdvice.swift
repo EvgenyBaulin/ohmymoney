@@ -61,7 +61,8 @@ public enum PlaceAdvisor {
       ledger: ledger, book: book, today: today, mainId: mainId)
     let options = CashbackAdvisor.options(
       categoryId: category, amountRub: referenceAmountRub, month: today.monthKey,
-      candidates: candidates, book: book, tracker: tracker, mcc: mostOften(codes))
+      candidates: candidates, book: book, tracker: tracker, mcc: mostOften(codes),
+      placeId: mark.placeId)
     guard let best = options.first, best.percent > .zero else { return nil }
     let usual = mostOften(holders)
     return PlaceAdvice(

@@ -162,10 +162,12 @@ public enum CashbackHints {
       guard
         let best = CashbackAdvisor.options(
           categoryId: category, amountRub: total, month: month, candidates: candidates, book: book,
-          tracker: tracker, mcc: code
+          tracker: tracker, mcc: code, placeId: slot.place
         ).first, best.candidate.holder != usualHolder
       else { continue }
-      let usualRule = book.rule(for: usualHolder, categoryId: category, month: month, mcc: code)
+      let usualRule =
+        book.earns(for: usualHolder, categoryId: category, placeId: slot.place)
+        ? book.rule(for: usualHolder, categoryId: category, month: month, mcc: code) : nil
       let usualPercent = usualRule?.percent ?? .zero
       guard best.percent > usualPercent else { continue }
       // What the usual card paid on these purchases under its ceilings; a purchase made with

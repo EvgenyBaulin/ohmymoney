@@ -51,6 +51,10 @@ struct AccountDraft: Equatable {
   /// «Баллы сгорают»: the day the nearest points burn and how many, as typed (empty — all).
   var pointsBurnOn: DateOnly?
   var pointsBurnText = ""
+  /// «Только в категории» and «Только в месте»: where the points of a shop or an app are earned
+  /// and spent; `nil` — anywhere.
+  var pointsScopeCategoryId: UUID?
+  var pointsScopePlaceId: UUID?
 
   /// The fields of an account there is.
   init(_ account: PaymentMethod) {
@@ -78,6 +82,27 @@ struct AccountDraft: Equatable {
     pointsBurnText =
       account.pointsBurn?.amountE4.map { NumberText.decimal($0.decimal, fractionDigits: 0...2) }
       ?? ""
+    pointsScopeCategoryId = account.pointsScope?.categoryId
+    pointsScopePlaceId = account.pointsScope?.placeId
+  }
+
+  /// The points are tied to a place or a category.
+  var hasPointsScope: Bool { pointsScopeCategoryId != nil || pointsScopePlaceId != nil }
+
+  /// The account holds points, so the editor shows «Баллы»: another account pays its cashback as
+  /// points to it, its points burn or are tied to a place or a category, or its main currency is
+  /// one of the owner's own that is no coin (the points of a shop or an app that no card names;
+  /// a coin priced from the network is money, not points).
+  static func holdsPoints(
+    _ draft: AccountDraft, accounts: [PaymentMethod], catalog: CurrencyCatalog
+  ) -> Bool {
+    if CashbackPoints.owners(among: accounts)[draft.id] != nil || draft.pointsBurnOn != nil
+      || draft.hasPointsScope
+    {
+      return true
+    }
+    guard let own = catalog.currency(draft.currencies.first ?? .rub) else { return false }
+    return own.coinId == nil && own.rateSource != .coingecko
   }
 
   /// A new account: a bank account in the default currency, in no group, under a bank — `bank`
@@ -114,6 +139,8 @@ struct AccountDraft: Equatable {
     account.piggy = piggy
     account.taxDeduction = iis ? .iis : nil
     account.pointsBurn = pointsBurn
+    account.pointsScope =
+      PointsScope(placeId: pointsScopePlaceId, categoryId: pointsScopeCategoryId).nonEmpty
     account.borrowed =
       isBorrowed
       ? BorrowedCardTerms(personId: borrowedPersonId, incomeCategoryId: borrowedIncomeCategoryId)
@@ -577,9 +604,8 @@ struct AccountEditor: View {
       })
   }
 
-  /// Another account pays its cashback as points to this one.
   private var holdsPoints: Bool {
-    CashbackPoints.owners(among: accounts)[draft.id] != nil || draft.pointsBurnOn != nil
+    AccountDraft.holdsPoints(draft, accounts: accounts, catalog: environment.currencyCatalog)
   }
 
   /// «Баллы сгорают»: the day and how many; the rate of a point is the rate of the currency of
@@ -609,10 +635,12 @@ struct AccountEditor: View {
           Text(verbatim: t("account.editor.pointsBurnAmount"))
         }
       }
+      PointsScopeFields(draft: $draft)
     } header: {
       Text(verbatim: t("account.editor.pointsTitle"))
     } footer: {
       Text(verbatim: t("account.editor.pointsHint")).secondaryInk()
+      Text(verbatim: t("account.editor.pointsScopeHint")).secondaryInk()
     }
   }
 

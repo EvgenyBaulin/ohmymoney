@@ -60,7 +60,7 @@ extension ReferenceRepository {
         try undo.keep(target, in: book, db: db)
       else { throw ReferenceWriteError.notFound }
       var transactions = Set<UUID>()
-      for (table, column) in mergedColumns[book.rawValue] ?? [] {
+      for (table, column) in pointing(book.rawValue) {
         let rows = try Row.fetchAll(
           db, sql: "SELECT * FROM \(table) WHERE \(column) = ?", arguments: [source.uuidString])
         for row in rows {

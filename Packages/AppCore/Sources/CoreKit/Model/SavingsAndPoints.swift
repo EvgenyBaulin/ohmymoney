@@ -14,6 +14,28 @@ public struct PointsBurn: Hashable, Sendable, Codable {
   }
 }
 
+/// Where the points on an account may be earned and spent: the points of a shop or an app that
+/// count only at one place of the books, or only on one category and its subcategories
+/// (`PaymentMethod.pointsScope`). Both said: at that place and in that category. Points without a
+/// scope are earned and spent anywhere (`PointsScope.covers` in `CoreAccounting`).
+public struct PointsScope: Hashable, Sendable, Codable {
+  /// The place (`Place.id`) the points are earned and spent at; `nil`: any place.
+  public var placeId: UUID?
+  /// The category the points are earned and spent on, a subcategory of it included; `nil`: any.
+  public var categoryId: UUID?
+
+  public init(placeId: UUID? = nil, categoryId: UUID? = nil) {
+    self.placeId = placeId
+    self.categoryId = categoryId
+  }
+
+  /// Neither a place nor a category: no scope at all.
+  public var isEmpty: Bool { placeId == nil && categoryId == nil }
+
+  /// The scope, or `nil` when it names nothing: the one form an account keeps.
+  public var nonEmpty: PointsScope? { isEmpty ? nil : self }
+}
+
 /// Why a debt pauses its payments.
 public enum DebtPauseKind: String, Hashable, Sendable, Codable, CaseIterable {
   /// A credit holiday the bank gave for some months.

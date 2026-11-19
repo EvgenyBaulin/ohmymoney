@@ -97,8 +97,10 @@ public enum ExportTables {
   /// (`min_balance`; empty — the balance of each day), the rate the bank announced and the day
   /// it holds from, the day the points on the account burn and how many (empty — all), `true` for
   /// a wallet of the digital ruble and for a piggy bank. `tax_deduction` came with
-  /// `Schema/0029_tax_deductions.sql` and goes last: `iis` for an individual investment account,
-  /// empty for none.
+  /// `Schema/0029_tax_deductions.sql`: `iis` for an individual investment account, empty for
+  /// none. `points_scope_place_id` and `points_scope_category_id` came with
+  /// `Schema/0035_points_scope.sql` and go last: the place and the category the points on the
+  /// account are earned and spent at, empty for anywhere.
   public static let paymentMethods = ExportTable(
     fileName: "payment_methods.csv",
     columns: [
@@ -112,7 +114,8 @@ public enum ExportTables {
       "credit_cash_no_grace", "main_card_id", "accent", "hidden", "cashback_monthly_cap",
       "cashback_choice_day", "borrowed", "borrowed_person_id", "borrowed_income_category_id",
       "interest_base", "interest_next_rate", "interest_next_rate_on", "points_burn_on",
-      "points_burn", "digital_ruble", "piggy", "tax_deduction",
+      "points_burn", "digital_ruble", "piggy", "tax_deduction", "points_scope_place_id",
+      "points_scope_category_id",
     ])
 
   public static let places = ExportTable(
@@ -769,6 +772,8 @@ extension ExportTables {
       CSVValue.string(bool: method.digitalRuble),
       CSVValue.string(bool: method.piggy),
       CSVValue.string(method.taxDeduction?.rawValue),
+      CSVValue.string(method.pointsScope?.placeId),
+      CSVValue.string(method.pointsScope?.categoryId),
     ]
   }
 

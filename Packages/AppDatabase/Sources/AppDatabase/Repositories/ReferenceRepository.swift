@@ -14,7 +14,8 @@ public struct ReferenceUsage: Hashable, Sendable {
   /// Operations that name it, the deleted ones in the bin included: undoing their deletion
   /// would bring them back naming a row that is not there.
   public var operations: Int
-  /// Debts, scheduled payments, expected income and import rules that name it.
+  /// Debts, scheduled payments, expected income, import rules and the scopes of points that name
+  /// it.
   public var planning: Int
 
   public init(operations: Int = 0, planning: Int = 0) {
@@ -316,6 +317,21 @@ public struct ReferenceRepository: Sendable {
     ],
   ]
 
+  /// Columns that name a row of a dictionary by a plain id, without a foreign key, and follow it
+  /// as `mergedColumns` do: a merge moves them and a row they name counts as used, so it is not
+  /// deleted from under them. The scope of the points of a shop names its place
+  /// (`Schema/0035_points_scope.sql`); a setting, not a link of the books, so no key of the
+  /// schema empties it.
+  static let followingColumns: [String: [(table: String, column: String)]] = [
+    "places": [("payment_methods", "points_scope_place_id")]
+  ]
+
+  /// Every column that points at a row of `dictionary`: the keys of the schema, then the plain ids
+  /// that follow them.
+  static func pointing(_ dictionary: String) -> [(table: String, column: String)] {
+    (mergedColumns[dictionary] ?? []) + (followingColumns[dictionary] ?? [])
+  }
+
   /// Columns that point at a row being merged and are left where they are, as its history:
   /// the balances counted on an account are what that account held at the time, and they stay
   /// with the account merged away; so do the minimum payments typed from its statements.
@@ -395,11 +411,11 @@ public struct ReferenceRepository: Sendable {
     }
   }
 
-  /// Moves every column of `mergedColumns[dictionary]` from `source` to `target`.
+  /// Moves every column that points at `dictionary` (`pointing`) from `source` to `target`.
   static func repoint(
     _ dictionary: String, from source: UUID, to target: UUID, db: Database
   ) throws {
-    for (table, column) in mergedColumns[dictionary] ?? [] {
+    for (table, column) in pointing(dictionary) {
       try db.execute(
         sql: "UPDATE \(table) SET \(column) = ? WHERE \(column) = ?",
         arguments: [target.uuidString, source.uuidString])
@@ -410,7 +426,7 @@ public struct ReferenceRepository: Sendable {
 
   /// The rows of `book` something points at, with what points at them. A row that is not
   /// here is used by nothing and can be deleted. Every column that points at the dictionary
-  /// counts (`mergedColumns`), and so do the operations in the bin.
+  /// counts (`pointing`), and so do the operations in the bin.
   public func usage(in book: ReferenceBook) throws -> [UUID: ReferenceUsage] {
     try writer.read { db in try Self.usage(in: book, only: nil, db: db) }
   }
@@ -424,7 +440,7 @@ public struct ReferenceRepository: Sendable {
   ) throws -> [UUID: ReferenceUsage] {
     var operations: [String] = []
     var planning: [String] = []
-    for (table, column) in mergedColumns[book.rawValue] ?? [] {
+    for (table, column) in pointing(book.rawValue) {
       switch table {
       case "transaction_parts":
         operations.append(

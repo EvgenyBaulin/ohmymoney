@@ -47,6 +47,11 @@ public enum DatabaseCheck {
     /// the money counts towards no deduction — and the owner marks it again. One finding per
     /// table.
     case taxDeductionUnknown
+    /// An account whose points are scoped to a place or a category no row answers to (a hand
+    /// edit, a row still on its way from another device). Only reported: the scope stays, so no
+    /// purchase earns or spends those points until the row is there, and the owner picks the
+    /// place or the category again.
+    case pointsScopeWithoutRow
   }
 
   public struct Finding: Sendable, Hashable, Codable {
@@ -280,6 +285,28 @@ public enum DatabaseCheck {
           Finding(
             rule: .taxDeductionUnknown, table: table, count: ids.count, isRepairable: false,
             ids: Array(ids.prefix(idsShown))))
+      }
+    }
+
+    // A copy of an older schema has no scope yet: nothing to check there.
+    if try db.columns(in: "payment_methods").contains(where: {
+      $0.name == "points_scope_category_id"
+    }) {
+      let ids = try String.fetchAll(
+        db,
+        sql: """
+          SELECT id FROM payment_methods
+          WHERE (points_scope_place_id IS NOT NULL
+              AND points_scope_place_id NOT IN (SELECT id FROM places))
+            OR (points_scope_category_id IS NOT NULL
+              AND points_scope_category_id NOT IN (SELECT id FROM categories))
+          ORDER BY id
+          """)
+      if !ids.isEmpty {
+        findings.append(
+          Finding(
+            rule: .pointsScopeWithoutRow, table: "payment_methods", count: ids.count,
+            isRepairable: false, ids: Array(ids.prefix(idsShown))))
       }
     }
 

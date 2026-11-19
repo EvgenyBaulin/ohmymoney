@@ -190,7 +190,7 @@ struct Migration0029Tests {
     #expect(ExportTables.all.count == 60)
     #expect(ExportTables.transactionParts.columns.last == "tax_deduction")
     #expect(ExportTables.debts.columns.dropLast(2).last == "tax_deduction")
-    #expect(ExportTables.paymentMethods.columns.last == "tax_deduction")
+    #expect(ExportTables.paymentMethods.columns.dropLast(2).last == "tax_deduction")
     let stack = try TestSupport.makeStack()
     try stack.writer.write { db in
       try db.execute(sql: Self.seed)

@@ -177,7 +177,11 @@ extension PaymentMethod: @retroactive FetchableRecord, @retroactive PersistableR
       borrowed: Self.borrowed(row), pointsBurn: Self.pointsBurn(row),
       digitalRuble: (try? RowMapping.flag(row, "digital_ruble", fallback: false)) ?? false,
       piggy: (try? RowMapping.flag(row, "piggy", fallback: false)) ?? false,
-      taxDeduction: TaxDeductionKind.account(RowMapping.text(row, "tax_deduction")))
+      taxDeduction: TaxDeductionKind.account(RowMapping.text(row, "tax_deduction")),
+      pointsScope: PointsScope(
+        placeId: RowMapping.optionalUUID(row, "points_scope_place_id"),
+        categoryId: RowMapping.optionalUUID(row, "points_scope_category_id")
+      ).nonEmpty)
   }
 
   /// The points that burn: a day, and how many if said. A day that does not read reads as none;
@@ -375,6 +379,8 @@ extension PaymentMethod: @retroactive FetchableRecord, @retroactive PersistableR
     container["digital_ruble"] = digitalRuble
     container["piggy"] = piggy
     container["tax_deduction"] = taxDeduction?.rawValue
+    container["points_scope_place_id"] = pointsScope?.placeId?.uuidString
+    container["points_scope_category_id"] = pointsScope?.categoryId?.uuidString
   }
 }
 

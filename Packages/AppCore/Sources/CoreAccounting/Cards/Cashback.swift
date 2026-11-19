@@ -75,6 +75,9 @@ public struct CashbackRuleBook: Sendable {
   /// By bank, then by category: every row of the bank's table that stands for the category,
   /// kept only for categories where at least one of those rows has a code list.
   private let codedRows: [UUID: [UUID: [BankCategoryMapping]]]
+  /// By account: the place or category its cashback is earned under, when the points it earns
+  /// count only there (`PointsScopeRules.earningScope`).
+  private let earningScopes: [UUID: PointsScope]
 
   /// `cards` tell which account a card follows, `accounts` how each rounds and which bank it
   /// is at; a card or account that is not given has no account above it, and rounds as
@@ -109,6 +112,27 @@ public struct CashbackRuleBook: Sendable {
     }
     self.codedRows = byBank.mapValues { $0.filter { $0.value.contains(where: \.hasCodes) } }
       .filter { !$0.value.isEmpty }
+    let byId = Dictionary(accounts.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    var scopes: [UUID: PointsScope] = [:]
+    for account in accounts {
+      if let scope = PointsScopeRules.earningScope(of: account.id, accounts: byId) {
+        scopes[account.id] = scope
+      }
+    }
+    self.earningScopes = scopes
+  }
+
+  /// The place or category the cashback of `holder` is earned under — the scope of the points
+  /// its account is paid in (0689); `nil`: every purchase earns.
+  public func earningScope(of holder: CashbackHolder) -> PointsScope? {
+    account(of: holder).flatMap { earningScopes[$0] }
+  }
+
+  /// Whether `holder` earns at all on a purchase of `categoryId` at `placeId`: always, unless the
+  /// points it is paid in count only elsewhere.
+  public func earns(for holder: CashbackHolder, categoryId: UUID?, placeId: UUID?) -> Bool {
+    PointsScopeRules.covers(
+      earningScope(of: holder), categoryId: categoryId, placeId: placeId, tree: tree)
   }
 
   public var isEmpty: Bool { byKey.isEmpty }
@@ -356,8 +380,13 @@ public enum CashbackMath {
     var value = Decimal(0)
     var used: [UUID] = []
     var byRule: [UUID: Decimal] = [:]
+    // Points of a shop or an app count only at their place or on their category (0689): a part
+    // outside the scope earns nothing.
+    let scope = book.earningScope(of: holder)
     for (part, base) in zip(entry.parts, bases) {
       guard !tree.isLoanCategory(part.categoryId),
+        PointsScopeRules.covers(
+          scope, categoryId: part.categoryId, placeId: transaction.placeId, tree: tree),
         let rule = book.rule(
           for: holder, categoryId: part.categoryId, month: month, mcc: transaction.mcc)
       else { continue }
