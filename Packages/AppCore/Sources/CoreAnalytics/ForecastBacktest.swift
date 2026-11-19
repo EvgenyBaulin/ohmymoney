@@ -49,17 +49,25 @@ public struct ForecastBacktest: Hashable, Sendable {
     }
   }
 
-  /// One line per way of forecasting, in the order of `MonthForecast.Method.allCases`.
+  /// The best weighting of each method, in `MonthForecast.Method.allCases` order.
+  /// `evaluation` also keeps every unweighted baseline and every recency candidate.
   public var lines: [Line]
   /// Days of history the origins were taken from.
   public var days: Int
   /// What a forecast made today would actually use.
   public var chosen: MonthForecast.Method
+  public var configuration: MonthForecast.Configuration
+  public var evaluation: Report
 
-  public init(lines: [Line] = [], days: Int = 0, chosen: MonthForecast.Method = .rate) {
+  public init(
+    lines: [Line] = [], days: Int = 0, chosen: MonthForecast.Method = .rate,
+    configuration: MonthForecast.Configuration? = nil, evaluation: Report = Report()
+  ) {
     self.lines = lines
     self.days = days
-    self.chosen = chosen
+    self.chosen = configuration?.method ?? chosen
+    self.configuration = configuration ?? .init(method: chosen)
+    self.evaluation = evaluation
   }
 
   public func metrics(of method: MonthForecast.Method) -> Metrics? {
@@ -69,8 +77,8 @@ public struct ForecastBacktest: Hashable, Sendable {
   /// Nothing was measured: too little history.
   public var isEmpty: Bool { lines.allSatisfy { $0.metrics.origins == 0 } }
 
-  /// The way the app forecasts beat the plain rate it is measured against — what has to be
-  /// true for the forecast to be worth its arithmetic.
+  /// Whether the selected method improves the middle-only MAE over the plain rate.
+  /// Selection itself minimizes pinball loss across all three quantiles.
   public var beatsTheRate: Bool {
     guard let chosen = metrics(of: chosen), let rate = metrics(of: .rate),
       chosen.origins > 0, rate.origins > 0
@@ -86,45 +94,31 @@ public struct ForecastBacktest: Hashable, Sendable {
   /// reach the two months the weekday method needs — so the three lines are scored on exactly
   /// the same days and can be compared at all.
   public static func run(
-    ledger: Ledger, today: DateOnly, days: Int = ForecastBacktest.days
+    ledger: Ledger, today: DateOnly, days: Int = ForecastBacktest.days,
+    scheduledOperations: Set<UUID> = []
   ) -> ForecastBacktest {
-    run(ledger: ledger, today: today, days: days, spending: VariableSpending(ledger: ledger))
+    run(
+      spending: VariableSpending(ledger: ledger, scheduledOperations: scheduledOperations),
+      today: today, days: days)
   }
 
   private static func run(
-    ledger: Ledger, today: DateOnly, days: Int, spending: VariableSpending
+    spending: VariableSpending, today: DateOnly, days: Int
   ) -> ForecastBacktest {
-    var samples: [MonthForecast.Method: [(forecast: MonthForecast.Remainder, actual: Decimal)]] =
-      [:]
-    for back in stride(from: days, through: 1, by: -1) {
-      let origin = today.adding(days: -back)
-      let month = origin.monthKey
-      let daysLeft = month.dayCount - origin.day
-      guard daysLeft > 0 else { continue }
-      // A month that is not over yet has no answer: the days after today hold nothing
-      // because they have not happened, and counting them as zeros would make every
-      // forecast look far too high. The month that ends today is not over either — today's
-      // spending is still being entered, and a run in the morning would score another
-      // answer than one in the evening.
-      guard month.lastDay < today else { continue }
-      let start = max(
-        origin.dayNumber - MonthForecast.windowLength, spending.firstDay ?? origin.dayNumber)
-      guard origin.dayNumber - start >= MonthForecast.weekdayWindow else { continue }
-      // What the rest of that month really cost. The last day of the month is inside it, so
-      // a forecast made on the 20th is answered by the 21st through the 30th.
-      let actual = spending.sum(
-        from: origin.dayNumber + 1, through: month.lastDay.dayNumber)
-      for method in MonthForecast.Method.allCases {
-        samples[method, default: []].append(
-          (spending.remainder(today: origin, method: method), actual))
-      }
+    let evaluation = report(spending: spending, today: today, days: days)
+    let fallback = MonthForecast.Configuration(
+      method: spending.method(
+        windowDays: spending.windowDays(today: today)))
+    let configuration =
+      spending.windowDays(today: today) < MonthForecast.minimumWindow
+      ? MonthForecast.Configuration(method: .rate) : evaluation.selected(fallback: fallback)
+    let lines = MonthForecast.Method.allCases.map { method in
+      let candidates = evaluation.overall.filter { $0.configuration.method == method }
+      let best = candidates.min { $0.meanPinball < $1.meanPinball }
+      return Line(method: method, metrics: best?.metrics ?? Metrics())
     }
-    let lines = MonthForecast.Method.allCases.map {
-      Line(method: $0, metrics: score(samples[$0] ?? []))
-    }
-    let windowDays = windowDays(of: spending, today: today)
     return ForecastBacktest(
-      lines: lines, days: days, chosen: spending.method(windowDays: windowDays))
+      lines: lines, days: days, configuration: configuration, evaluation: evaluation)
   }
 
   /// `run`, unless the same answer has been worked out already.
@@ -136,22 +130,25 @@ public struct ForecastBacktest: Hashable, Sendable {
   /// every write, leave the answer as it was, and a past month edited does not.
   public static func cached(
     ledger: Ledger, today: DateOnly, days: Int = ForecastBacktest.days,
+    scheduledOperations: Set<UUID> = [],
     cache: ForecastBacktestCache = .shared
   ) -> ForecastBacktest {
-    let spending = VariableSpending(ledger: ledger)
+    cached(
+      spending: VariableSpending(ledger: ledger, scheduledOperations: scheduledOperations),
+      today: today, days: days, cache: cache)
+  }
+
+  static func cached(
+    spending: VariableSpending, today: DateOnly, days: Int = ForecastBacktest.days,
+    cache: ForecastBacktestCache = .shared
+  ) -> ForecastBacktest {
     let key = ForecastBacktestCache.Key(
       today: today, days: days,
       history: spending.fingerprint(before: today.monthKey.firstDay.dayNumber))
     if let known = cache.answer(for: key) { return known }
-    let result = run(ledger: ledger, today: today, days: days, spending: spending)
+    let result = run(spending: spending, today: today, days: days)
     cache.keep(result, for: key)
     return result
-  }
-
-  private static func windowDays(of spending: VariableSpending, today: DateOnly) -> Int {
-    let start = max(
-      today.dayNumber - MonthForecast.windowLength, spending.firstDay ?? today.dayNumber)
-    return max(0, today.dayNumber - 1 - start + 1)
   }
 
   static func score(_ samples: [(forecast: MonthForecast.Remainder, actual: Decimal)]) -> Metrics {

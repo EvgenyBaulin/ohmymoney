@@ -25,6 +25,7 @@ let package = Package(
     // the package, so it runs on Linux today and on Windows later, exactly like the model it
     // measures.
     .executable(name: "ohmymoney-eval-model", targets: ["ohmymoney-eval-model"]),
+    .executable(name: "ohmymoney-eval-forecast", targets: ["ohmymoney-eval-forecast"]),
     // The storage layer needs the shared value types only, so it does not have to wait
     // for the other core targets to compile.
     .library(name: "CoreKit", targets: ["CoreKit"]),
@@ -72,7 +73,8 @@ let package = Package(
     // Planning and reconciliation and the debts screen read the ledger, so they build
     // on CoreAnalytics the same way it builds on CoreAccounting.
     .target(
-      name: "CorePlanning", dependencies: ["CoreKit", "CoreAccounting", "CoreAnalytics"],
+      name: "CorePlanning",
+      dependencies: ["CoreKit", "CoreAccounting", "CoreAnalytics", "CoreCSV"],
       swiftSettings: [.swiftLanguageMode(.v6)]),
     // The guide as data — cards, scenarios, tasks and the conditions that find them done — so
     // every platform shows the same guide its own way.
@@ -110,6 +112,9 @@ let package = Package(
       name: "CoreLogTests", dependencies: ["CoreLog"], swiftSettings: [.swiftLanguageMode(.v6)]),
     .executableTarget(
       name: "ohmymoney-eval-model", dependencies: ["CoreModel", "CoreCSV", "CoreKit"],
+      swiftSettings: [.swiftLanguageMode(.v6)]),
+    .executableTarget(
+      name: "ohmymoney-eval-forecast", dependencies: ["CoreAnalytics", "CorePlanning", "CoreKit"],
       swiftSettings: [.swiftLanguageMode(.v6)]),
 
     .testTarget(

@@ -337,7 +337,9 @@ struct GoldenTests {
     #expect(planned.debtsWithoutRate.isEmpty)
     #expect(PlannedPayments(ledger: ledger, today: today).debtsWithoutRate == [id(93)])
 
-    let remainder = MonthForecast.remainder(ledger: ledger, today: today)
+    // Pin the original weekday arithmetic; automatic selection is scored separately on
+    // synthetic histories because its answer depends on all completed months.
+    let remainder = MonthForecast.remainder(ledger: ledger, today: today, method: .weekday)
     #expect(
       [remainder.p10, remainder.middle, remainder.p90]
         + [

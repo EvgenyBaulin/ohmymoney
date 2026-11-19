@@ -64,7 +64,7 @@ struct ForecastBacktestTests {
   /// The one that matters: on two years of the synthetic history, the way the app forecasts
   /// has to beat the plain rate it is measured against. The measured numbers, and why the
   /// interval holds less often than its name says, are written next to the checks below.
-  @Test func theForecastBeatsThePlainRate() {
+  @Test func theForecastBeatsThePlainRate() throws {
     let set = SampleDataGenerator(seed: 20_260_918).generate(
       months: 24, endingOn: Synthetic.endingOn, calendar: Synthetic.calendar, language: "en")
     let ledger = Ledger(dataset: Synthetic.dataset(set), calendar: Synthetic.calendar)
@@ -72,14 +72,30 @@ struct ForecastBacktestTests {
 
     let backtest = ForecastBacktest.run(ledger: ledger, today: today)
 
-    #expect(backtest.chosen == .weekday)
+    // Selection follows pinball loss rather than a fixed window-length preference.
+    let selected = try #require(
+      backtest.evaluation.overall.first {
+        $0.configuration == backtest.configuration
+      })
+    #expect(
+      backtest.evaluation.overall.allSatisfy {
+        $0.meanPinball >= selected.meanPinball
+      })
     #expect((backtest.metrics(of: .weekday)?.origins ?? 0) > 100)
-    #expect(backtest.beatsTheRate, "the forecast does not beat the rate it is measured against")
+    let baselineRate = try #require(
+      backtest.evaluation.overall.first {
+        $0.configuration == MonthForecast.Configuration(method: .rate)
+      })
+    #expect(selected.meanPinball < baselineRate.meanPinball)
     // Measured 20.09.2026 on the sample as it is kept now, with the rent a scheduled
     // payment: 13 659 against 23 685 of the plain rate.
-    let weekday = backtest.metrics(of: .weekday)
-    let rate = backtest.metrics(of: .rate)
-    #expect((weekday?.mae.raw ?? 0) * 3 / 2 < (rate?.mae.raw ?? 0))
+    // Keep the original unweighted baseline checks; the selected weighting is judged by
+    // pinball above, which need not rank candidates in the same order as middle-only MAE.
+    let weekday = backtest.evaluation.overall.first {
+      $0.configuration == MonthForecast.Configuration(method: .weekday)
+    }?.metrics
+    let rate = baselineRate.metrics
+    #expect((weekday?.mae.raw ?? 0) * 3 / 2 < rate.mae.raw)
     // The interval is narrower than its name: the sample of stretches it is drawn from does
     // not know that a month can be heavier than the three before it. What the owner sees is
     // the measured figure, not the nominal 80 %.
