@@ -98,6 +98,7 @@ struct MigrationKillTests {
           "0032_asset_purchase_and_loan_opening",
           "0033_transfer_and_reconciliation_time_zone",
           "0034_expected_income_dues",
+          "0035_points_scope",
         ], "seed \(seed)")
 
     let made = UUID()

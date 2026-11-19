@@ -1,0 +1,34 @@
+-- Points of a shop or an app that are earned and spent in one place or one category only.
+-- Forward only.
+--
+-- Additive only, like 0004 to 0034: two new columns that start empty and no data step. No row is
+-- inserted or updated, so every account the update finds reads exactly as it did: points that
+-- are earned on every purchase and may be spent on anything. No CHECK on an added column: adding
+-- one checks every other CHECK of the table again, and the old rows leave the columns empty
+-- anyway; what a value may be is the rule of the app (`PointsScope`) and of the check of the
+-- database.
+--
+-- On the account that holds the points (`cashback_points_account_id` of 0006 names it, or a
+-- loyalty account of a shop that nobody names): `points_scope_place_id` is the place of the books
+-- (`places`, the place an operation names in `transactions.place_id`) the points are earned and
+-- spent at, `points_scope_category_id` the category (`categories`) they are earned and spent on;
+-- a subcategory of it counts as the category. Both set: a purchase must be at that place and in
+-- that category. Both NULL: no scope, as before.
+--
+-- Plain ids, no foreign key, the way `place_marks` keeps its `place_id` and `category_id` (0031):
+-- the scope is a setting of the account, not a link of the books, and a key would let the schema
+-- empty it on a deletion without a word. The app keeps it right itself: a merged place takes the
+-- scope along, a place a scope names counts as used and is not deleted (`ReferenceRepository`),
+-- and a category is archived, never deleted. An id that names no row (a hand edit, a row the
+-- exchange has not brought yet) is still the scope: no purchase is at that place or in that
+-- category, so nothing is earned or spent there until the row comes; the check of the database
+-- reports it. It is not the id of a mark on the map of 0031: those stay on one device, the scope
+-- travels with the account.
+--
+-- The sync triggers of `payment_methods` already write the key of a changed row to the outbox, so
+-- the new columns travel with the row and need no trigger of their own.
+--
+-- Needs SQLite 3.37 or later, as 0004 to 0034 do.
+
+ALTER TABLE payment_methods ADD COLUMN points_scope_place_id TEXT;
+ALTER TABLE payment_methods ADD COLUMN points_scope_category_id TEXT;

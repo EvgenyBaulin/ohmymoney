@@ -75,7 +75,7 @@ struct Migration0034Tests {
 
   @Test func aNewDatabaseHasTheTableWithItsKeyAndTriggers() throws {
     let stack = try TestSupport.makeStack()
-    #expect(try stack.appliedMigrations().last == Self.name)
+    #expect(try stack.appliedMigrations().contains(Self.name))
     try stack.writer.read { (db: Database) throws in
       let columns = try db.columns(in: "expected_income_dues")
       #expect(columns.map(\.name) == ["id", "expected_income_id", "due_on", "moved_to"])

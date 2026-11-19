@@ -52,14 +52,17 @@ public enum CashbackAdvisor {
   /// The ways to pay `amountRub` of `categoryId` in `month`, the best first: the rule each
   /// card would take, the room its ceilings still leave. Ties go to the order of `candidates`.
   /// `mcc` is the merchant code the place charges with, when known: a bank table with code
-  /// lists then prices by it (`CashbackRuleBook.rule`).
+  /// lists then prices by it (`CashbackRuleBook.rule`). `placeId` is where the purchase is
+  /// made, when known: a card paid in points of a shop earns only there (0689), and without a
+  /// place it is not offered.
   public static func options(
     categoryId: UUID?, amountRub: AmountE4, month: MonthKey, candidates: [CashbackCandidate],
-    book: CashbackRuleBook, tracker: CashbackCapTracker, mcc: String? = nil
+    book: CashbackRuleBook, tracker: CashbackCapTracker, mcc: String? = nil,
+    placeId: UUID? = nil
   ) -> [Option] {
     var options: [(Int, Option)] = []
     for (index, candidate) in candidates.enumerated() {
-      guard
+      guard book.earns(for: candidate.holder, categoryId: categoryId, placeId: placeId),
         let rule = book.rule(
           for: candidate.holder, categoryId: categoryId, month: month, mcc: mcc)
       else { continue }

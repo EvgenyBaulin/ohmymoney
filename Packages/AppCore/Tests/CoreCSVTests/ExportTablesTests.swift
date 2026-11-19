@@ -78,7 +78,7 @@ struct ExportTablesDescriptionTests {
       ])
     #expect(ExportTables.settings.columns == ["key", "value"])
     #expect(
-      Array(ExportTables.paymentMethods.columns.dropLast(13).suffix(16)) == [
+      Array(ExportTables.paymentMethods.columns.dropLast(15).suffix(16)) == [
         "cushion", "credit_limit", "credit_grace", "credit_statement_day", "credit_pay_days",
         "credit_grace_days", "credit_purchase_rate", "credit_cash_rate", "credit_min_percent",
         "credit_min_floor", "credit_cash_fee_percent", "credit_cash_fee_fixed",
@@ -87,15 +87,20 @@ struct ExportTablesDescriptionTests {
     // The ceilings of cashback and the day of the bank's choice came after them, then the
     // three fields of someone else's card.
     #expect(
-      Array(ExportTables.paymentMethods.columns.dropLast(8).suffix(5)) == [
+      Array(ExportTables.paymentMethods.columns.dropLast(10).suffix(5)) == [
         "cashback_monthly_cap", "cashback_choice_day", "borrowed", "borrowed_person_id",
         "borrowed_income_category_id",
       ])
     // The base and the next rate of the interest, the points that burn, the digital ruble and
-    // the piggy bank came next; the kind of tax deduction goes last.
-    #expect(ExportTables.paymentMethods.columns.last == "tax_deduction")
+    // the piggy bank came next, then the kind of tax deduction; the scope of the points goes
+    // last.
+    #expect(ExportTables.paymentMethods.columns.dropLast(2).last == "tax_deduction")
     #expect(
-      Array(ExportTables.paymentMethods.columns.dropLast(1).suffix(7)) == [
+      Array(ExportTables.paymentMethods.columns.suffix(2)) == [
+        "points_scope_place_id", "points_scope_category_id",
+      ])
+    #expect(
+      Array(ExportTables.paymentMethods.columns.dropLast(3).suffix(7)) == [
         "interest_base", "interest_next_rate", "interest_next_rate_on", "points_burn_on",
         "points_burn", "digital_ruble", "piggy",
       ])
@@ -252,7 +257,7 @@ struct ExportTablesDescriptionTests {
     }
     #expect(ExportTables.transactions.columns.count == 47)
     #expect(ExportTables.transactionParts.columns.count == 18)
-    #expect(ExportTables.paymentMethods.columns.count == 51)
+    #expect(ExportTables.paymentMethods.columns.count == 53)
     #expect(ExportTables.templates.columns.count == 8)
     #expect(ExportTables.goals.columns.count == 13)
     #expect(ExportTables.debtEntries.columns.count == 18)

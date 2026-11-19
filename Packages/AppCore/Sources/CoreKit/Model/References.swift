@@ -203,6 +203,9 @@ public struct PaymentMethod: Identifiable, Hashable, Sendable, Codable {
   /// `.iis`: an individual investment account, the money moved into it a contribution towards
   /// the deduction; `nil` — none.
   public var taxDeduction: TaxDeductionKind?
+  /// The place or the category the points on this account are earned and spent at — the points
+  /// of a shop or an app; `nil`: anywhere, as every account before schema 35.
+  public var pointsScope: PointsScope?
 
   public init(
     id: UUID = UUID(), name: String, kind: PaymentMethodKind = .card,
@@ -214,9 +217,10 @@ public struct PaymentMethod: Identifiable, Hashable, Sendable, Codable {
     credit: CreditCardTerms? = nil, mainCardId: UUID? = nil, accent: String? = nil,
     hidden: Bool = false, cashbackMonthlyCapE4: AmountE4? = nil, cashbackChoiceDay: Int? = nil,
     borrowed: BorrowedCardTerms? = nil, pointsBurn: PointsBurn? = nil, digitalRuble: Bool = false,
-    piggy: Bool = false, taxDeduction: TaxDeductionKind? = nil
+    piggy: Bool = false, taxDeduction: TaxDeductionKind? = nil, pointsScope: PointsScope? = nil
   ) {
     self.taxDeduction = taxDeduction
+    self.pointsScope = pointsScope?.nonEmpty
     self.pointsBurn = pointsBurn
     self.digitalRuble = digitalRuble
     self.piggy = piggy
