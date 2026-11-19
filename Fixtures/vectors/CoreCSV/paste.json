@@ -1,0 +1,53 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "html" : "<table>\n<tr><th>Дата</th><th>Описание\tс табом</th><th>Сумма</th></tr>\n<tr><td>2026-09-17</td><td>Кофе &lt;и&gt; &quot;чай&quot; &amp; сок</td><td align=\"right\">-1234.5678</td></tr>\n<tr><td></td><td>строка\r\nдве три\nчетыре</td><td align=\"right\">1</td></tr>\n<tr><td>&́</td><td>\t</td><td></td></tr>\n</table>\n",
+        "tab_separated" : "Дата\tОписание с табом\tСумма\n2026-09-17\tКофе <и> \"чай\" & сок\t-1234.5678\n\tстрока две три четыре\t1\n&́\t \t\n"
+      },
+      "input" : {
+        "columns" : [
+          "Дата",
+          "Описание\tс табом",
+          "Сумма"
+        ],
+        "rows" : [
+          [
+            {
+              "day" : "2026-09-17"
+            },
+            {
+              "text" : "Кофе <и> \"чай\" & сок"
+            },
+            {
+              "amount_raw" : "-12345678"
+            }
+          ],
+          [
+            {
+              "empty" : true
+            },
+            {
+              "text" : "строка\r\nдве три\nчетыре"
+            },
+            {
+              "amount_raw" : "10000"
+            }
+          ],
+          [
+            {
+              "text" : "&́"
+            },
+            {
+              "text" : "\t"
+            },
+            {
+              "empty" : true
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

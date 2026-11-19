@@ -1,0 +1,317 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "text" : "0"
+      },
+      "input" : {
+        "amount_raw" : "0"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "0.0001"
+      },
+      "input" : {
+        "amount_raw" : "1"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "-0.0001"
+      },
+      "input" : {
+        "amount_raw" : "-1"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "0.5"
+      },
+      "input" : {
+        "amount_raw" : "5000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "-1234.5678"
+      },
+      "input" : {
+        "amount_raw" : "-12345678"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1"
+      },
+      "input" : {
+        "amount_raw" : "10000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "250"
+      },
+      "input" : {
+        "amount_raw" : "2500000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "922337203685477.5807"
+      },
+      "input" : {
+        "amount_raw" : "9223372036854775807"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "-922337203685477.5808"
+      },
+      "input" : {
+        "amount_raw" : "-9223372036854775808"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "92.3456"
+      },
+      "input" : {
+        "decimal" : "92.3456"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "0.1"
+      },
+      "input" : {
+        "decimal" : "0.1"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "-0.000001"
+      },
+      "input" : {
+        "decimal" : "-0.000001"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "100"
+      },
+      "input" : {
+        "decimal" : "100"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1000"
+      },
+      "input" : {
+        "decimal" : "1e3"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "12345678901234567890.123"
+      },
+      "input" : {
+        "decimal" : "12345678901234567890.123"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1970-01-01T00:00:00Z"
+      },
+      "input" : {
+        "instant_millis" : "0"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "2026-09-17T21:30:00Z"
+      },
+      "input" : {
+        "instant_millis" : "1789680600000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "2026-09-17T21:30:00Z"
+      },
+      "input" : {
+        "instant_millis" : "1789680600999"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1969-12-31T23:59:59Z"
+      },
+      "input" : {
+        "instant_millis" : "-1"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1969-12-31T23:59:59Z"
+      },
+      "input" : {
+        "instant_millis" : "-500"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1969-12-31T00:00:00Z"
+      },
+      "input" : {
+        "instant_millis" : "-86400000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "2000-02-29T00:00:00Z"
+      },
+      "input" : {
+        "instant_millis" : "951782400000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "2100-01-01T00:00:00Z"
+      },
+      "input" : {
+        "instant_millis" : "4102444800000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1582-10-15T00:00:00Z"
+      },
+      "input" : {
+        "instant_millis" : "-12219292800000"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "1582-10-04T23:59:59Z"
+      },
+      "input" : {
+        "instant_millis" : "-12219292800001"
+      }
+    },
+    {
+      "expected" : {
+        "text" : "0001-01-01T00:00:00Z"
+      },
+      "input" : {
+        "instant_millis" : "-62135769600000"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : "1789680600000"
+      },
+      "input" : {
+        "read_instant" : "2026-09-17T21:30:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : null
+      },
+      "input" : {
+        "read_instant" : ""
+      }
+    },
+    {
+      "expected" : {
+        "millis" : null
+      },
+      "input" : {
+        "read_instant" : "2026-09-17"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : null
+      },
+      "input" : {
+        "read_instant" : "2026-13-17T21:30:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : null
+      },
+      "input" : {
+        "read_instant" : "x026-09-17T21:30:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : "1772496000000"
+      },
+      "input" : {
+        "read_instant" : "2026-02-31T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : "1798761600000"
+      },
+      "input" : {
+        "read_instant" : "2026-12-31T23:59:60Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : "-30641328000000"
+      },
+      "input" : {
+        "read_instant" : "+999-01-01T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : "-12219336000000"
+      },
+      "input" : {
+        "read_instant" : "1582-10-04T12:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : "-12219292800000"
+      },
+      "input" : {
+        "read_instant" : "1582-10-15T00:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : null
+      },
+      "input" : {
+        "read_instant" : "2026-09-17T24:00:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : null
+      },
+      "input" : {
+        "read_instant" : "２026-09-17T21:30:00Z"
+      }
+    },
+    {
+      "expected" : {
+        "millis" : null
+      },
+      "input" : {
+        "read_instant" : "2026-09-17 21:30:00Z"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

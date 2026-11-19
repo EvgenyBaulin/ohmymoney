@@ -1,0 +1,520 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "id",
+              "1"
+            ],
+            [
+              "note",
+              "plain"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "id",
+            "note"
+          ],
+          [
+            "1",
+            "plain"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "aWQsbm90ZQoxLHBsYWluCg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "id",
+              "1"
+            ],
+            [
+              "note",
+              "plain"
+            ]
+          ],
+          [
+            [
+              "id",
+              "2"
+            ],
+            [
+              "note",
+              "x"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "id",
+            "note"
+          ],
+          [
+            "1",
+            "plain"
+          ],
+          [
+            "2",
+            "x"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "aWQsbm90ZQ0KMSxwbGFpbg0KMix4"
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "a",
+              "1"
+            ],
+            [
+              "b",
+              "2"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiDTEsMg0="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "a",
+              "1"
+            ],
+            [
+              "b",
+              "2"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiCgoxLDIKCg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "a",
+              "x,y"
+            ],
+            [
+              "b",
+              "he said \"hi\""
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "x,y",
+            "he said \"hi\""
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiCiJ4LHkiLCJoZSBzYWlkICIiaGkiIiIK"
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "a",
+              "multi\nline"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "a"
+          ],
+          [
+            "multi\nline"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YQoibXVsdGkKbGluZSIK"
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "column_count_mismatch",
+          "expected" : 2,
+          "found" : 1,
+          "row" : 0
+        },
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "open,1\n2,3\n"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiCiJvcGVuLDEKMiwzCg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "column_count_mismatch",
+          "expected" : 2,
+          "found" : 1,
+          "row" : 0
+        },
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "1"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiCjEK"
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "duplicate_column",
+          "name" : "a"
+        },
+        "rows" : [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxhCjEsMgo="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "id",
+              "1"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "id"
+          ],
+          [
+            "1"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "77u/aWQKMQ=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "﻿id",
+              "1"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "﻿id"
+          ],
+          [
+            "1"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "77u/77u/aWQKMQ=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+
+        ],
+        "rows" : [
+
+        ]
+      },
+      "input" : {
+        "base64" : ""
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+
+        ],
+        "rows" : [
+
+        ]
+      },
+      "input" : {
+        "base64" : "77u/"
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+
+        ],
+        "rows" : [
+          [
+            ""
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "IiI="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "column_count_mismatch",
+          "expected" : 2,
+          "found" : 1,
+          "row" : 0
+        },
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "xy,z\n"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiCngieSx6Cg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+          [
+            [
+              "a",
+              "qtail"
+            ]
+          ]
+        ],
+        "rows" : [
+          [
+            "a"
+          ],
+          [
+            "qtail"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YQoicSJ0YWlsCg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "column_count_mismatch",
+          "expected" : 1,
+          "found" : 2,
+          "row" : 0
+        },
+        "rows" : [
+          [
+            "col"
+          ],
+          [
+            "",
+            ""
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "Y29sCiwK"
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "column_count_mismatch",
+          "expected" : 2,
+          "found" : 3,
+          "row" : 0
+        },
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiCjEsMiwzCg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+
+        ],
+        "rows" : [
+
+        ]
+      },
+      "input" : {
+        "base64" : "DQoNCg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : [
+
+        ],
+        "rows" : [
+          [
+            "x",
+            ""
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "eCwiIgo="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "column_count_mismatch",
+          "expected" : 2,
+          "found" : 1,
+          "row" : 0
+        },
+        "rows" : [
+          [
+            "a",
+            "b"
+          ],
+          [
+            ""
+          ]
+        ]
+      },
+      "input" : {
+        "base64" : "YSxiCiIiCg=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "invalid_encoding"
+        },
+        "rows" : {
+          "error" : "invalid_encoding"
+        }
+      },
+      "input" : {
+        "base64" : "77u/Qf8K"
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "invalid_encoding"
+        },
+        "rows" : {
+          "error" : "invalid_encoding"
+        }
+      },
+      "input" : {
+        "base64" : "ww=="
+      }
+    },
+    {
+      "expected" : {
+        "dictionaries" : {
+          "error" : "invalid_encoding"
+        },
+        "rows" : {
+          "error" : "invalid_encoding"
+        }
+      },
+      "input" : {
+        "base64" : "YSxiCsCA"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

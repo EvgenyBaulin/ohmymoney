@@ -31,6 +31,23 @@ income and my expenses, and account/currency balances. Rows follow Ledger
 order; months ascend; balances sort by account UUID then currency. Ledger
 identity and other transient identifiers are excluded.
 
+`CoreCSV` keys are lower-case letters and underscores only, so they sort the same
+under `JSONSerialization` (case-insensitive and numeric) and under a plain byte
+order. Bytes that need not be UTF-8 travel as base64 under `base64`. Amounts of
+statement lines are `rawE4`-style decimal integer strings without the suffix.
+Topics: `values` (amount, decimal and instant text, instants read back),
+`writer` (rows → file text), `reader` (bytes → rows and header-keyed rows as
+pairs, or the error: `invalid_encoding`, `column_count_mismatch` with
+`expected`/`found`/`row`, `duplicate_column` with `name`; an unterminated quote
+is no error), `tables` (the 60 export files in order), `paste` (a pasted table
+as tab-separated text and HTML), `regex` (every pattern of the statement
+profiles against every synthetic statement text, plus probes of ICU meanings:
+groups as text, `null` for a group that took no part, `groups: null` for no
+match, `invalid_pattern`), `statements` (the synthetic statements of
+`CoreCSVTests`, CSV bytes and PDF text lines, read into operations, head facts,
+unread lines and checks) and `migration` (other applications' exports read,
+their columns guessed and rows read; sums and dates of other applications).
+
 ## Record and verify
 
 Run from the repository root with the project's configured Swift toolchain:
@@ -41,7 +58,14 @@ OHMYMONEY_RECORD_VECTORS=1 TZ=UTC swift test --package-path Packages/AppCore --s
 
 This creates or atomically replaces all topic JSON files. Review and commit the
 resulting files together with their test changes. To verify, run the same command
-without `OHMYMONEY_RECORD_VECTORS=1`. A missing fixture fails; a differing fixture
+without `OHMYMONEY_RECORD_VECTORS=1`. One target's topics alone — for example
+`CoreCSV`, with a scratch path of its own:
+
+```sh
+OHMYMONEY_RECORD_VECTORS=1 TZ=UTC swift test --package-path Packages/AppCore --scratch-path "$HOME/Library/Developer/OhMyMoney/spm-rust-csv/appcore" --filter CoreCSVVectors
+```
+
+A missing fixture fails; a differing fixture
 reports the first zero-based byte offset, one-based line, and expected/actual
 byte values (or EOF). Verification never writes fixtures. Recording is only for
 an intentional baseline update, never a remedy for an unexplained regression.

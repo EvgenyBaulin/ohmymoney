@@ -1,0 +1,24 @@
+[package]
+name = "core-csv"
+description = "The CSV of the OhMyMoney core: the export tables, reading and writing CSV, statements of banks and the move from other apps."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+core-regex.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+unicode-segmentation.workspace = true
+unicode-normalization.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
