@@ -1,0 +1,7 @@
+# The Swift side of the bridge: a module `CoreBridge` over a C module `CoreBridgeFFI` that the
+# XCFramework carries (scripts/build-core-rust.sh).
+[bindings.swift]
+module_name = "CoreBridge"
+ffi_module_name = "CoreBridgeFFI"
+ffi_module_filename = "CoreBridgeFFI"
+generate_immutable_records = true

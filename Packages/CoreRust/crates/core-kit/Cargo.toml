@@ -1,0 +1,24 @@
+[package]
+name = "core-kit"
+description = "Shared value types and contracts of the OhMyMoney core: money, days, currencies, the model."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rust_decimal.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+uuid.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-segmentation.workspace = true
+unicode-normalization.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

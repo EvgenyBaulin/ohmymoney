@@ -1,0 +1,38 @@
+# The core in Rust (Packages/CoreRust) on Linux: the crates build and their tests pass away from
+# Apple's toolchain, the way core-linux.yml keeps AppCore honest. The compiler is the release the
+# workspace is pinned to (the Makefile's RUST_VERSION), so clippy finds here what it finds on the
+# Mac. The bridge crate is built and tested too; the XCFramework is Apple-only and stays local.
+name: Core in Rust on Linux
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: core-rust-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    container: rust:1.99.1
+    # A stuck build or test ends here, not after GitHub's six hours.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Tools of the pinned release
+        run: rustup component add rustfmt clippy
+
+      - name: Test the workspace
+        run: cargo test --manifest-path Packages/CoreRust/Cargo.toml --locked --workspace
+
+      - name: Format and lints
+        run: |
+          cargo fmt --manifest-path Packages/CoreRust/Cargo.toml --all --check
+          cargo clippy --manifest-path Packages/CoreRust/Cargo.toml --locked --workspace --all-targets -- -D warnings
