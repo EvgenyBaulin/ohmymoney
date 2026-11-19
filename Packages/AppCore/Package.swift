@@ -90,6 +90,10 @@ let package = Package(
       swiftSettings: [.swiftLanguageMode(.v6)]),
 
     .testTarget(
+      name: "VectorsTests",
+      dependencies: ["CoreKit", "CoreParse", "CoreAccounting", "CoreAnalytics", "CoreSample"],
+      path: "Tests/Vectors", swiftSettings: [.swiftLanguageMode(.v6)]),
+    .testTarget(
       name: "CoreKitTests", dependencies: ["CoreKit"], swiftSettings: [.swiftLanguageMode(.v6)]),
     .testTarget(
       name: "CoreParseTests", dependencies: ["CoreParse"], swiftSettings: [.swiftLanguageMode(.v6)]),
