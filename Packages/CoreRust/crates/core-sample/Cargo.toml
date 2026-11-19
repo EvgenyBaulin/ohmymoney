@@ -1,0 +1,22 @@
+[package]
+name = "core-sample"
+description = "The synthetic data of the OhMyMoney core: the starter catalog and sets, and a whole history with accounts and every feature, drawn from a seed byte for byte as the Swift core draws it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+core-accounting.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+core-archive.workspace = true
+serde_json.workspace = true

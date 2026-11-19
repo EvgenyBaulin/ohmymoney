@@ -1,0 +1,35 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "counts" : {
+          "accounts" : 9,
+          "banks" : 8,
+          "cards" : 7,
+          "categories" : 80,
+          "debt_entries" : 49,
+          "debts" : 6,
+          "deleted" : 104,
+          "entries" : 21069,
+          "links" : 244,
+          "parts" : 22255,
+          "reconciled_balances" : 26,
+          "reconciliations" : 7,
+          "transfers" : 55
+        },
+        "sha256" : "4543bb024386062f582b0681478bcead633d7c2491d388d0104540a5c0597ba3"
+      },
+      "input" : {
+        "demo" : false,
+        "density" : 15,
+        "history_months" : 24,
+        "language" : "en",
+        "now" : "2026-09-18T12:30:00.000Z",
+        "seed" : "20260918",
+        "time_zone" : "Europe/Moscow",
+        "today" : "2026-09-18"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}
