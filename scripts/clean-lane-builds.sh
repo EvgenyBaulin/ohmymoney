@@ -1,6 +1,7 @@
 #!/bin/sh
 # Frees disk by deleting only the temporary build folders the parallel lanes leave behind in
-# ~/Library/Developer/OhMyMoney/: DerivedData-<lane>, spm-<lane>, logs-<lane>, and the scratch-*
+# ~/Library/Developer/OhMyMoney/: DerivedData-<lane>, spm-<lane>, cargo-<lane> (the Rust target
+# folder of a lane), logs-<lane>, and the scratch-*
 # folders of fresh builds and of lanes trying things out (a scratch-<pid> of a build that is still
 # running is kept).
 # With --builds it also deletes the incremental build folders: every build and test run starts
@@ -88,7 +89,8 @@ if [ "$builds" = 1 ] && [ -d "$root/logs" ]; then
   for old in $old_logs; do delete "$old"; done
   unset IFS
 fi
-for path in "$root"/DerivedData "$root"/DerivedData-* "$root"/spm-* "$root"/logs-* "$root"/scratch-*; do
+for path in "$root"/DerivedData "$root"/DerivedData-* "$root"/spm-* "$root"/cargo "$root"/cargo-* \
+  "$root"/logs-* "$root"/scratch-*; do
   [ -e "$path" ] || continue
   name="$(basename "$path")"
   keep "$name" && continue
