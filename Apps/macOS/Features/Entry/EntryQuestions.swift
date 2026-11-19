@@ -42,31 +42,55 @@ struct AheadQuestion: Identifiable {
   }
 }
 
-/// «Выйдет за лимит карты на X»: asked once before spending that takes a credit card past its
-/// limit is written. The bank may charge a fee, but the owner can record it all the same.
-struct OverLimitQuestion: Identifiable, Equatable {
-  let over: AmountE4
-  let currency: CurrencyCode
-  var id: String { "\(over.raw)-\(currency.code)" }
-
-  @MainActor func title(_ environment: AppEnvironment) -> String {
-    environment.language.format(
-      "entry.overLimit.title", table: "Entry", environment.money.exact(over, currency: currency))
+/// What a new operation does to the money that the owner should know of, and is not asked
+/// about: it is written at once, and the line says it under itself (`EntryLineMessage.spendNotes`).
+/// Spending that takes a credit card past its limit — the bank may charge a fee — and spending
+/// that takes an account below the balance its bank asks to keep — the bank may take back a rate
+/// for the month.
+struct SpendNotes: Equatable {
+  struct OverLimit: Hashable {
+    let over: AmountE4
+    let currency: CurrencyCode
   }
-}
 
-/// «После этого остаток станет X — ниже Y»: asked once before spending that takes an account
-/// below the balance its bank asks to keep is written. The bank may take back a rate for the
-/// month, but the owner can record it all the same.
-struct MinBalanceQuestion: Identifiable, Equatable {
-  let warning: MinBalanceWarning
-  var id: String { "\(warning.afterE4.raw)-\(warning.minimumE4.raw)" }
+  /// How far past the card's limit the spending goes, with the currency of the card.
+  var overLimit: OverLimit?
+  /// The balance the account falls to and the balance to keep.
+  var belowMinimum: MinBalanceWarning?
 
-  @MainActor func title(_ environment: AppEnvironment) -> String {
-    environment.language.format(
-      "entry.minBalance.title", table: "Entry",
-      environment.money.rounded(warning.afterE4, currency: warning.currency),
-      environment.money.rounded(warning.minimumE4, currency: warning.currency))
+  var isEmpty: Bool { overLimit == nil && belowMinimum == nil }
+
+  /// The notes the draft as it stands has: read before it is written, as the draft starts over
+  /// once it is.
+  @MainActor
+  static func of(_ model: EntryDraftModel, money: EntrySaveQuestions.Money) -> SpendNotes {
+    var notes = SpendNotes()
+    if let warning = model.creditLimitWarning(cards: money.cards) {
+      notes.overLimit = OverLimit(over: warning.over, currency: warning.currency)
+    }
+    if let known = money.balances {
+      notes.belowMinimum = model.minBalanceWarning(accounts: known.accounts, bank: known.bank)
+    }
+    return notes
+  }
+
+  /// The lines on screen, the limit first.
+  @MainActor func lines(_ environment: AppEnvironment) -> [String] {
+    var lines: [String] = []
+    if let overLimit {
+      lines.append(
+        environment.language.format(
+          "entry.overLimit.note", table: "Entry",
+          environment.money.exact(overLimit.over, currency: overLimit.currency)))
+    }
+    if let belowMinimum {
+      lines.append(
+        environment.language.format(
+          "entry.minBalance.note", table: "Entry",
+          environment.money.rounded(belowMinimum.afterE4, currency: belowMinimum.currency),
+          environment.money.rounded(belowMinimum.minimumE4, currency: belowMinimum.currency)))
+    }
+    return lines
   }
 }
 
@@ -97,24 +121,22 @@ struct MileageQuestion: Identifiable, Equatable {
 }
 
 /// The questions asked before a new operation is written, in the order they are asked: a date
-/// after today, a card past its limit, an account below the balance its bank asks to keep, a
-/// repeat of the last minutes, a pause before a big purchase, the mileage of a fill-up. The line at the bottom and the form at the side both save through
-/// `EntryBar.commit`, which asks this and nothing else for these four, so the two can not drift
-/// apart. A saved operation being edited is asked only the two about money, and only when the
-/// edit makes the card's limit or the kept balance worse than the saved operation did
-/// (`TransactionEditorModel.save`, which asks this too); the date and the repeat are for a new
-/// operation (the models answer `nil` for an edit).
+/// after today, a repeat of the last minutes, a pause before a big purchase, the mileage of a
+/// fill-up. The line at the bottom and the form at the side both save through `EntryBar.commit`,
+/// which asks this and nothing else, so the two can not drift apart. A card past its limit and
+/// an account below the balance its bank asks to keep are not asked about: the operation is
+/// written, and `SpendNotes` says it afterwards. A saved operation being edited is asked only
+/// the pause (`TransactionEditorModel.save`, which asks this too); the date and the repeat are
+/// for a new operation (the models answer `nil` for an edit).
 @MainActor
 enum EntrySaveQuestions {
   /// Which question it is, for logs and tests.
   enum Kind: String, CaseIterable {
-    case ahead, overLimit, minBalance, repeated, pause, mileage
+    case ahead, repeated, pause, mileage
   }
 
   enum Question {
     case ahead(AheadQuestion)
-    case overLimit(OverLimitQuestion)
-    case minBalance(MinBalanceQuestion)
     case repeated(RepeatQuestion)
     case pause(PauseQuestion)
     case mileage(MileageQuestion)
@@ -122,8 +144,6 @@ enum EntrySaveQuestions {
     var kind: Kind {
       switch self {
       case .ahead: .ahead
-      case .overLimit: .overLimit
-      case .minBalance: .minBalance
       case .repeated: .repeated
       case .pause: .pause
       case .mileage: .mileage
@@ -177,72 +197,12 @@ enum EntrySaveQuestions {
       return .ahead(
         AheadQuestion(plan: plan, day: environment.calendar.day(of: model.draft.occurredAt)))
     }
-    if let warning = model.creditLimitWarning(cards: money.cards) {
-      return .overLimit(OverLimitQuestion(over: warning.over, currency: warning.currency))
-    }
-    if let known = money.balances,
-      let warning = model.minBalanceWarning(accounts: known.accounts, bank: known.bank)
-    {
-      return .minBalance(MinBalanceQuestion(warning: warning))
-    }
     if let same = model.repeatedOperation(now: now) {
       return .repeated(RepeatQuestion(entry: same))
     }
     if let pause = model.pauseQuestion(money: money) { return .pause(pause) }
     if let mileage = model.mileageQuestion(money: money) { return .mileage(mileage) }
     return nil
-  }
-}
-
-/// «Выйдет за лимит карты» and «Остаток станет ниже минимума» over the editor of a saved
-/// operation (window, inspector and form alike): «Записать всё равно» calls `answered`, which
-/// saves again; «Отмена» leaves the edit as typed.
-private struct EditSaveQuestionDialog: ViewModifier {
-  @Dependency(\.environment) private var environment
-  @Binding var question: EntrySaveQuestions.Question?
-  let answered: () -> Void
-
-  private var title: String {
-    switch question {
-    case .overLimit(let over): over.title(environment)
-    case .minBalance(let minimum): minimum.title(environment)
-    case .ahead, .repeated, .pause, .mileage, nil: ""
-    }
-  }
-
-  /// The two questions about money; the pause and the mileage have dialogs of their own.
-  private var isMoneyQuestion: Bool {
-    switch question {
-    case .overLimit, .minBalance: true
-    case .ahead, .repeated, .pause, .mileage, nil: false
-    }
-  }
-
-  private var prefix: String {
-    if case .minBalance = question { return "entry.minBalance" }
-    return "entry.overLimit"
-  }
-
-  func body(content: Content) -> some View {
-    content.confirmationDialog(
-      title,
-      isPresented: Binding(
-        get: { isMoneyQuestion }, set: { if !$0 && isMoneyQuestion { question = nil } }),
-      titleVisibility: .visible
-    ) {
-      Button(environment.language("\(prefix).record", table: "Entry")) { answered() }
-      Button(environment.language("action.cancel"), role: .cancel) {}
-    } message: {
-      Text(verbatim: environment.language("\(prefix).message", table: "Entry"))
-    }
-  }
-}
-
-extension View {
-  func editSaveQuestions(
-    _ question: Binding<EntrySaveQuestions.Question?>, answered: @escaping () -> Void
-  ) -> some View {
-    modifier(EditSaveQuestionDialog(question: question, answered: answered))
   }
 }
 

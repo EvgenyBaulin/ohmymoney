@@ -2709,13 +2709,6 @@ public final class EntryDraftModel {
   /// «Записать как есть» of the question about a date ahead, kept the same way.
   var aheadAnswered = false
 
-  /// «Записать всё равно» of the warning about a credit card's limit, kept the same way.
-  var overLimitAnswered = false
-
-  /// «Записать всё равно» of the warning about the balance a bank asks to keep, kept the same
-  /// way.
-  var minBalanceAnswered = false
-
   /// «Записать» of the question «Подождать?» and the answer to «Сколько проехали с прошлой
   /// заправки?» (even «Не помню»), kept the same way.
   var pauseAnswered = false
@@ -2798,15 +2791,14 @@ public final class EntryDraftModel {
   /// How far past its limit the credit card the spending is charged to would be once it is
   /// written, with the card's name and currency; `nil` when it stays within the limit, the
   /// account is no credit card, the money is in another currency than the card's, or nothing
-  /// moves (a purchase on credit, a goal, the difference of a count) — or once «Записать всё
-  /// равно» was said. A saved operation being edited is asked about only when the edit makes
-  /// things worse: the card was within its limit and the edit takes it past, or it was past
-  /// and the edit takes it further (`addedSpend`). `cards` are the cards today
-  /// (`CreditStatements.now`).
+  /// moves (a purchase on credit, a goal, the difference of a count). For a saved operation being
+  /// edited it is `nil` unless the edit makes things worse: the card was within its limit and
+  /// the edit takes it past, or it was past and the edit takes it further (`addedSpend`).
+  /// `cards` are the cards today (`CreditStatements.now`).
   public func creditLimitWarning(
     cards: [UUID: CreditCardNow]
   ) -> (account: String, over: AmountE4, currency: CurrencyCode)? {
-    guard !overLimitAnswered, draft.kind == .expense, !isOnCredit,
+    guard draft.kind == .expense, !isOnCredit,
       !isReconcileDifference, !isGoalOnly,
       let account = selectedAccount, account.credit != nil, !account.archived,
       account.mainCurrency == draft.currency, let now = cards[account.id],
@@ -2820,13 +2812,13 @@ public final class EntryDraftModel {
   /// The balance the account the spending is charged to would fall below, with what the bank
   /// asks to keep; `nil` when it stays above, the account states no minimum, the money is in
   /// another currency than the conditions, nothing moves (a purchase on credit, a goal, the
-  /// difference of a count), or once «Записать всё равно» was said. An account already below its
-  /// minimum is not asked about again at every record, nor at every edit: a saved operation
-  /// being edited is asked about only when the edit takes the account below it (`addedSpend`).
+  /// difference of a count). An account already below its minimum is not warned about again at
+  /// every record, nor at every edit: for a saved operation being edited it is `nil` unless the
+  /// edit takes the account below it (`addedSpend`).
   public func minBalanceWarning(
     accounts: AccountsSnapshot, bank: BankData
   ) -> MinBalanceWarning? {
-    guard !minBalanceAnswered, draft.kind == .expense, !isOnCredit,
+    guard draft.kind == .expense, !isOnCredit,
       !isReconcileDifference, !isGoalOnly,
       let account = selectedAccount, !account.archived,
       let conditions = bank.conditions(account: account.id),
@@ -3249,8 +3241,6 @@ public final class EntryDraftModel {
     stampedAt = nil
     repeatConfirmed = false
     aheadAnswered = false
-    overLimitAnswered = false
-    minBalanceAnswered = false
     pauseAnswered = false
     mileageAnswered = false
     closesDebtTerm = false

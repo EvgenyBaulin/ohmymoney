@@ -204,10 +204,6 @@ final class BankConditionsScenarioTests: AccountsScenarioDatabaseCase {
       model.minBalanceWarning(accounts: snapshot, bank: dataset.bankData))
     XCTAssertEqual(warning.afterE4, rub(40_000))
     XCTAssertEqual(warning.minimumE4, rub(50_000))
-    model.minBalanceAnswered = true
-    XCTAssertNil(
-      model.minBalanceWarning(accounts: snapshot, bank: dataset.bankData), "asked once")
-    model.minBalanceAnswered = false
     model.draft.kind = .income
     XCTAssertNil(model.minBalanceWarning(accounts: snapshot, bank: dataset.bankData))
     model.draft.kind = .expense
@@ -217,12 +213,11 @@ final class BankConditionsScenarioTests: AccountsScenarioDatabaseCase {
     for choice in [AppLanguage.Choice.russian, .english] {
       let words = AppEnvironment()
       words.language.choice = choice
-      let question = MinBalanceQuestion(warning: warning)
-      let title = question.title(words)
-      XCTAssertTrue(title.contains("40") && title.contains("50"), title)
-      for key in ["entry.minBalance.record", "entry.minBalance.message"] {
-        XCTAssertNotEqual(words.language(key, table: "Entry"), key, "\(choice) \(key)")
-      }
+      var notes = SpendNotes()
+      notes.belowMinimum = warning
+      let line = try XCTUnwrap(notes.lines(words).first)
+      XCTAssertTrue(line.contains("40") && line.contains("50"), line)
+      XCTAssertNotEqual(words.language("entry.minBalance.note", table: "Entry"), "entry.minBalance.note")
     }
   }
 

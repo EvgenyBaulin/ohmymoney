@@ -6014,6 +6014,125 @@
         }
       }
     },
+    "income.inflation.basis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over 12 months to %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За 12 месяцев по %@"
+          }
+        }
+      }
+    },
+    "income.inflation.mine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My spending on the same things: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мои траты на те же вещи: %@"
+          }
+        }
+      }
+    },
+    "income.inflation.notEnough": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At least 13 months of spending history are needed."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужно не меньше 13 месяцев истории трат."
+          }
+        }
+      }
+    },
+    "income.inflation.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categories and places you spent on in both years. The number of purchases counts too."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Категории и места, где вы тратили оба года. Число покупок тоже влияет."
+          }
+        }
+      }
+    },
+    "income.inflation.official": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Official (Rosstat), to %1$@: %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Официальная (Росстат), по %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "income.inflation.officialNone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Official: no data"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Официальная: данных нет"
+          }
+        }
+      }
+    },
+    "income.inflation.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My inflation"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моя инфляция"
+          }
+        }
+      }
+    },
     "income.norm.basisAll": {
       "extractionState": "manual",
       "localizations": {

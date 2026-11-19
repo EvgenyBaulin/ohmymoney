@@ -152,8 +152,6 @@ final class CreditCardDebtScenarioTests: AccountsScenarioDatabaseCase {
     let warning = try XCTUnwrap(model.creditLimitWarning(cards: cards))
     XCTAssertEqual(warning.over, AmountE4(whole: 2_500))
     XCTAssertEqual(warning.account, "Т-Банк")
-    model.overLimitAnswered = true
-    XCTAssertNil(model.creditLimitWarning(cards: cards), "asked once")
   }
 
   func testNoWarningForAnIncomeAnotherCurrencyOrAPlainAccount() async throws {

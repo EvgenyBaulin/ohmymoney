@@ -25,6 +25,8 @@ struct IncomeSavingsPage: Sendable {
   var health: FinancialHealth
   var healthSeries: [FinancialHealth.Point]
   var settings: IncomeSavingsSettings
+  /// The owner's spending on the same things over twelve months, next to the official figure.
+  var inflation: MyInflation
   /// The day the page was counted for.
   var today: DateOnly
 
@@ -60,6 +62,7 @@ struct IncomeSavingsPage: Sendable {
       series: series, fit: fit, obligatory: obligatory, cushion: cushion,
       stability: stability, trend: trend, salary: salary, health: health,
       healthSeries: healthSeries, settings: snapshot.dataset.incomeSavings,
+      inflation: MyInflation.compute(ledger: snapshot.ledger, today: snapshot.today),
       today: snapshot.today)
   }
 }

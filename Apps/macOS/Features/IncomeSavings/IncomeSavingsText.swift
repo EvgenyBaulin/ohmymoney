@@ -39,6 +39,28 @@ enum IncomeSavingsText {
     return environment.money.signedPercent(basisPoints: bp, fractionDigits: 0)
   }
 
+  // MARK: My inflation
+
+  /// A percent of the inflation, one digit, with the sign: «+9,1 %», «−0,4 %».
+  static func inflationPercent(_ percent: Decimal, _ environment: AppEnvironment) -> String {
+    let rounded = NSDecimalNumber(decimal: percent * 100).rounding(
+      accordingToBehavior: NSDecimalNumberHandler(
+        roundingMode: .plain, scale: 0, raiseOnExactness: false, raiseOnOverflow: false,
+        raiseOnUnderflow: false, raiseOnDivideByZero: false))
+    return environment.money.signedPercent(basisPoints: rounded.intValue, fractionDigits: 1)
+      .withTypographicMinus
+  }
+
+  /// The official figure beside the owner's, or the words that there is none.
+  static func inflationOfficial(_ inflation: MyInflation, _ environment: AppEnvironment) -> String {
+    guard let percent = inflation.officialPercent, let month = inflation.officialMonth else {
+      return t("income.inflation.officialNone", environment)
+    }
+    return f(
+      "income.inflation.official", environment, environment.dates.monthTitle(month),
+      inflationPercent(percent, environment))
+  }
+
   // MARK: The savings norm
 
   /// The columns of the savings-norm chart, one per month, the value in basis points. The

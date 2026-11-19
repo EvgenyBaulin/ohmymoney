@@ -85,8 +85,6 @@ struct EntryLineCommand {
       asked += 1
       switch question {
       case .ahead: model.aheadAnswered = true
-      case .overLimit: model.overLimitAnswered = true
-      case .minBalance: model.minBalanceAnswered = true
       case .repeated: model.repeatConfirmed = true
       case .pause: model.pauseAnswered = true
       case .mileage(let mileage): model.answerMileage(nil, previous: mileage.previous)
@@ -109,6 +107,7 @@ struct EntryLineCommand {
     if model.recordsThroughReimbursementSheet {
       return .refused(commands.t("mac.command.moneyBack"))
     }
+    let spendNotes = SpendNotes.of(model, money: money)
     do {
       guard let written = try EntrySave.write(model, environment: environment, store: store)
       else { return .refused(entryText("entry.error.notSaved")) }
@@ -124,7 +123,9 @@ struct EntryLineCommand {
       AppLog.info("commands.added", .db, "a command added an operation")
       let summary = QuickEntrySummary.text(of: model, environment: environment)
       model.reset()
-      return .done(commands.f("mac.command.saved", summary))
+      let saved = commands.f("mac.command.saved", summary)
+      return .done(
+        ([saved] + spendNotes.lines(environment)).joined(separator: " · "))
     } catch {
       return .refused(entryText(EntryCommit.errorKey(of: error)))
     }
@@ -199,8 +200,6 @@ struct EntryLineCommand {
     let asked: String
     switch question {
     case .ahead(let ahead): asked = ahead.title(environment)
-    case .overLimit(let over): asked = over.title(environment)
-    case .minBalance(let minimum): asked = minimum.title(environment)
     case .repeated(let same): asked = same.message(environment)
     case .pause(let pause): asked = pause.message(environment)
     case .mileage: asked = commands.t("mac.command.mileage")
