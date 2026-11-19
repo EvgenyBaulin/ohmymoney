@@ -1,0 +1,1104 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "back" : "abababababababababababababababababababababababababababababababab",
+        "path" : "attachments/ab/ab/abababababababababababababababababababababababababababababababab",
+        "valid" : true
+      },
+      "input" : {
+        "hash" : "abababababababababababababababababababababababababababababababab",
+        "kind" : "hash_path"
+      }
+    },
+    {
+      "expected" : {
+        "back" : "abababababababababababababababababababababababababababababababab",
+        "path" : "attachments/ab/ab/abababababababababababababababababababababababababababababababab",
+        "valid" : true
+      },
+      "input" : {
+        "hash" : "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+        "kind" : "hash_path"
+      }
+    },
+    {
+      "expected" : {
+        "back" : null,
+        "path" : null,
+        "valid" : false
+      },
+      "input" : {
+        "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind" : "hash_path"
+      }
+    },
+    {
+      "expected" : {
+        "back" : null,
+        "path" : null,
+        "valid" : false
+      },
+      "input" : {
+        "hash" : "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+        "kind" : "hash_path"
+      }
+    },
+    {
+      "expected" : {
+        "back" : null,
+        "path" : null,
+        "valid" : false
+      },
+      "input" : {
+        "hash" : "../abababababababababababababababababababababababababababababababab",
+        "kind" : "hash_path"
+      }
+    },
+    {
+      "expected" : {
+        "back" : null,
+        "path" : null,
+        "valid" : false
+      },
+      "input" : {
+        "hash" : "",
+        "kind" : "hash_path"
+      }
+    },
+    {
+      "expected" : {
+        "hash" : "abababababababababababababababababababababababababababababababab"
+      },
+      "input" : {
+        "kind" : "path_hash",
+        "path" : "attachments/ab/ab/abababababababababababababababababababababababababababababababab"
+      }
+    },
+    {
+      "expected" : {
+        "hash" : null
+      },
+      "input" : {
+        "kind" : "path_hash",
+        "path" : "attachments/cd/ab/abababababababababababababababababababababababababababababababab"
+      }
+    },
+    {
+      "expected" : {
+        "hash" : null
+      },
+      "input" : {
+        "kind" : "path_hash",
+        "path" : "attachments/AB/AB/ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+      }
+    },
+    {
+      "expected" : {
+        "hash" : null
+      },
+      "input" : {
+        "kind" : "path_hash",
+        "path" : "attachments/ab/AB/ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+      }
+    },
+    {
+      "expected" : {
+        "hash" : null
+      },
+      "input" : {
+        "kind" : "path_hash",
+        "path" : "attachments/../abababababababababababababababababababababababababababababababab"
+      }
+    },
+    {
+      "expected" : {
+        "hash" : null
+      },
+      "input" : {
+        "kind" : "path_hash",
+        "path" : "data/csv/x.csv"
+      }
+    },
+    {
+      "expected" : {
+        "hash" : null
+      },
+      "input" : {
+        "kind" : "path_hash",
+        "path" : "attachments/ab/ab/ab/x"
+      }
+    },
+    {
+      "expected" : {
+        "included" : [
+          [
+            "8888888888888888888888888888888888888888888888888888888888888888",
+            "2870"
+          ],
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "2114"
+          ],
+          [
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "373"
+          ],
+          [
+            "2222222222222222222222222222222222222222222222222222222222222222",
+            "1813"
+          ],
+          [
+            "6666666666666666666666666666666666666666666666666666666666666666",
+            "685"
+          ],
+          [
+            "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "1495"
+          ],
+          [
+            "1111111111111111111111111111111111111111111111111111111111111111",
+            "1849"
+          ],
+          [
+            "9999999999999999999999999999999999999999999999999999999999999999",
+            "2391"
+          ],
+          [
+            "5555555555555555555555555555555555555555555555555555555555555555",
+            "1536"
+          ],
+          [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "1304"
+          ]
+        ],
+        "skipped" : [
+          [
+            "4444444444444444444444444444444444444444444444444444444444444444",
+            "2525"
+          ],
+          [
+            "7777777777777777777777777777777777777777777777777777777777777777",
+            "1760"
+          ],
+          [
+            "3333333333333333333333333333333333333333333333333333333333333333",
+            "2690"
+          ]
+        ]
+      },
+      "input" : {
+        "base_bytes" : "0",
+        "base_entries" : 0,
+        "kind" : "plan",
+        "maximum_bytes" : "20000",
+        "maximum_entries" : 100,
+        "rows" : [
+          {
+            "added_at" : "1800582860",
+            "byte_size" : "1713",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800798987",
+            "byte_size" : "1849",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800913062",
+            "byte_size" : "1813",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800016760",
+            "byte_size" : "2802",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800541311",
+            "byte_size" : "2187",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800667508",
+            "byte_size" : "2188",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800693790",
+            "byte_size" : "901",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800236476",
+            "byte_size" : "703",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800964945",
+            "byte_size" : "2870",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800636315",
+            "byte_size" : "328",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800214586",
+            "byte_size" : "2330",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800587011",
+            "byte_size" : "1304",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800697692",
+            "byte_size" : "2219",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800492586",
+            "byte_size" : "555",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800185114",
+            "byte_size" : "1081",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800760891",
+            "byte_size" : "658",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800021801",
+            "byte_size" : "2863",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800229431",
+            "byte_size" : "155",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800071976",
+            "byte_size" : "1458",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800869340",
+            "byte_size" : "685",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800438140",
+            "byte_size" : "1760",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800648477",
+            "byte_size" : "2434",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800027695",
+            "byte_size" : "1862",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800961586",
+            "byte_size" : "2114",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800036186",
+            "byte_size" : "1868",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800841966",
+            "byte_size" : "1495",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800590795",
+            "byte_size" : "1394",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800513178",
+            "byte_size" : "2197",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800697780",
+            "byte_size" : "1641",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800149189",
+            "byte_size" : "2690",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800572021",
+            "byte_size" : "2525",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800675359",
+            "byte_size" : "1536",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800583844",
+            "byte_size" : "521",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800258553",
+            "byte_size" : "2546",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800187158",
+            "byte_size" : "2587",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800764231",
+            "byte_size" : "2391",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800888542",
+            "byte_size" : "2416",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800460951",
+            "byte_size" : "2539",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800166285",
+            "byte_size" : "455",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800925727",
+            "byte_size" : "373",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "included" : [
+          [
+            "8888888888888888888888888888888888888888888888888888888888888888",
+            "2870"
+          ],
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "2114"
+          ],
+          [
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "373"
+          ],
+          [
+            "2222222222222222222222222222222222222222222222222222222222222222",
+            "1813"
+          ]
+        ],
+        "skipped" : [
+          [
+            "6666666666666666666666666666666666666666666666666666666666666666",
+            "685"
+          ],
+          [
+            "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "1495"
+          ],
+          [
+            "1111111111111111111111111111111111111111111111111111111111111111",
+            "1849"
+          ],
+          [
+            "9999999999999999999999999999999999999999999999999999999999999999",
+            "2391"
+          ],
+          [
+            "5555555555555555555555555555555555555555555555555555555555555555",
+            "1536"
+          ],
+          [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "1304"
+          ],
+          [
+            "4444444444444444444444444444444444444444444444444444444444444444",
+            "2525"
+          ],
+          [
+            "7777777777777777777777777777777777777777777777777777777777777777",
+            "1760"
+          ],
+          [
+            "3333333333333333333333333333333333333333333333333333333333333333",
+            "2690"
+          ]
+        ]
+      },
+      "input" : {
+        "base_bytes" : "1000",
+        "base_entries" : 3,
+        "kind" : "plan",
+        "maximum_bytes" : "10000",
+        "maximum_entries" : 9,
+        "rows" : [
+          {
+            "added_at" : "1800582860",
+            "byte_size" : "1713",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800798987",
+            "byte_size" : "1849",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800913062",
+            "byte_size" : "1813",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800016760",
+            "byte_size" : "2802",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800541311",
+            "byte_size" : "2187",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800667508",
+            "byte_size" : "2188",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800693790",
+            "byte_size" : "901",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800236476",
+            "byte_size" : "703",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800964945",
+            "byte_size" : "2870",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800636315",
+            "byte_size" : "328",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800214586",
+            "byte_size" : "2330",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800587011",
+            "byte_size" : "1304",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800697692",
+            "byte_size" : "2219",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800492586",
+            "byte_size" : "555",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800185114",
+            "byte_size" : "1081",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800760891",
+            "byte_size" : "658",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800021801",
+            "byte_size" : "2863",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800229431",
+            "byte_size" : "155",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800071976",
+            "byte_size" : "1458",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800869340",
+            "byte_size" : "685",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800438140",
+            "byte_size" : "1760",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800648477",
+            "byte_size" : "2434",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800027695",
+            "byte_size" : "1862",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800961586",
+            "byte_size" : "2114",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800036186",
+            "byte_size" : "1868",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800841966",
+            "byte_size" : "1495",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800590795",
+            "byte_size" : "1394",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800513178",
+            "byte_size" : "2197",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800697780",
+            "byte_size" : "1641",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800149189",
+            "byte_size" : "2690",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800572021",
+            "byte_size" : "2525",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800675359",
+            "byte_size" : "1536",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800583844",
+            "byte_size" : "521",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800258553",
+            "byte_size" : "2546",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800187158",
+            "byte_size" : "2587",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800764231",
+            "byte_size" : "2391",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800888542",
+            "byte_size" : "2416",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800460951",
+            "byte_size" : "2539",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800166285",
+            "byte_size" : "455",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800925727",
+            "byte_size" : "373",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "included" : [
+          [
+            "8888888888888888888888888888888888888888888888888888888888888888",
+            "2870"
+          ],
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "2114"
+          ],
+          [
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "373"
+          ],
+          [
+            "2222222222222222222222222222222222222222222222222222222222222222",
+            "1813"
+          ],
+          [
+            "6666666666666666666666666666666666666666666666666666666666666666",
+            "685"
+          ],
+          [
+            "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "1495"
+          ],
+          [
+            "1111111111111111111111111111111111111111111111111111111111111111",
+            "1849"
+          ],
+          [
+            "9999999999999999999999999999999999999999999999999999999999999999",
+            "2391"
+          ],
+          [
+            "5555555555555555555555555555555555555555555555555555555555555555",
+            "1536"
+          ],
+          [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "1304"
+          ],
+          [
+            "4444444444444444444444444444444444444444444444444444444444444444",
+            "2525"
+          ],
+          [
+            "7777777777777777777777777777777777777777777777777777777777777777",
+            "1760"
+          ],
+          [
+            "3333333333333333333333333333333333333333333333333333333333333333",
+            "2690"
+          ]
+        ],
+        "skipped" : [
+
+        ]
+      },
+      "input" : {
+        "base_bytes" : "0",
+        "base_entries" : 0,
+        "kind" : "plan",
+        "maximum_bytes" : "4294967295",
+        "maximum_entries" : 65535,
+        "rows" : [
+          {
+            "added_at" : "1800582860",
+            "byte_size" : "1713",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800798987",
+            "byte_size" : "1849",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800913062",
+            "byte_size" : "1813",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800016760",
+            "byte_size" : "2802",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800541311",
+            "byte_size" : "2187",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800667508",
+            "byte_size" : "2188",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800693790",
+            "byte_size" : "901",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800236476",
+            "byte_size" : "703",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800964945",
+            "byte_size" : "2870",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800636315",
+            "byte_size" : "328",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800214586",
+            "byte_size" : "2330",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800587011",
+            "byte_size" : "1304",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800697692",
+            "byte_size" : "2219",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800492586",
+            "byte_size" : "555",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800185114",
+            "byte_size" : "1081",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800760891",
+            "byte_size" : "658",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800021801",
+            "byte_size" : "2863",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800229431",
+            "byte_size" : "155",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800071976",
+            "byte_size" : "1458",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800869340",
+            "byte_size" : "685",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800438140",
+            "byte_size" : "1760",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800648477",
+            "byte_size" : "2434",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800027695",
+            "byte_size" : "1862",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800961586",
+            "byte_size" : "2114",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800036186",
+            "byte_size" : "1868",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800841966",
+            "byte_size" : "1495",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800590795",
+            "byte_size" : "1394",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "added_at" : "1800513178",
+            "byte_size" : "2197",
+            "hash" : "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "added_at" : "1800697780",
+            "byte_size" : "1641",
+            "hash" : "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "added_at" : "1800149189",
+            "byte_size" : "2690",
+            "hash" : "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "added_at" : "1800572021",
+            "byte_size" : "2525",
+            "hash" : "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          {
+            "added_at" : "1800675359",
+            "byte_size" : "1536",
+            "hash" : "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "added_at" : "1800583844",
+            "byte_size" : "521",
+            "hash" : "6666666666666666666666666666666666666666666666666666666666666666"
+          },
+          {
+            "added_at" : "1800258553",
+            "byte_size" : "2546",
+            "hash" : "7777777777777777777777777777777777777777777777777777777777777777"
+          },
+          {
+            "added_at" : "1800187158",
+            "byte_size" : "2587",
+            "hash" : "8888888888888888888888888888888888888888888888888888888888888888"
+          },
+          {
+            "added_at" : "1800764231",
+            "byte_size" : "2391",
+            "hash" : "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "added_at" : "1800888542",
+            "byte_size" : "2416",
+            "hash" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "added_at" : "1800460951",
+            "byte_size" : "2539",
+            "hash" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "added_at" : "1800166285",
+            "byte_size" : "455",
+            "hash" : "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "added_at" : "1800925727",
+            "byte_size" : "373",
+            "hash" : "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "number" : "0",
+        "unit" : "privacy.storage.unit.bytes"
+      },
+      "input" : {
+        "bytes" : "-5",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "0",
+        "unit" : "privacy.storage.unit.bytes"
+      },
+      "input" : {
+        "bytes" : "0",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "999",
+        "unit" : "privacy.storage.unit.bytes"
+      },
+      "input" : {
+        "bytes" : "999",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "1.0",
+        "unit" : "privacy.storage.unit.kb"
+      },
+      "input" : {
+        "bytes" : "1000",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "1.0",
+        "unit" : "privacy.storage.unit.kb"
+      },
+      "input" : {
+        "bytes" : "1049",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "12.3",
+        "unit" : "privacy.storage.unit.mb"
+      },
+      "input" : {
+        "bytes" : "12345678",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "999.9",
+        "unit" : "privacy.storage.unit.mb"
+      },
+      "input" : {
+        "bytes" : "999999999",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "2.5",
+        "unit" : "privacy.storage.unit.gb"
+      },
+      "input" : {
+        "bytes" : "2560000000",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "number" : "9223372036.8",
+        "unit" : "privacy.storage.unit.gb"
+      },
+      "input" : {
+        "bytes" : "9223372036854775807",
+        "kind" : "size"
+      }
+    },
+    {
+      "expected" : {
+        "days" : 365
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : null
+      }
+    },
+    {
+      "expected" : {
+        "days" : 1
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : "0"
+      }
+    },
+    {
+      "expected" : {
+        "days" : 1
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : "-4"
+      }
+    },
+    {
+      "expected" : {
+        "days" : 1
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : "1"
+      }
+    },
+    {
+      "expected" : {
+        "days" : 90
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : "90"
+      }
+    },
+    {
+      "expected" : {
+        "days" : 3650
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : "3650"
+      }
+    },
+    {
+      "expected" : {
+        "days" : 3650
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : "3651"
+      }
+    },
+    {
+      "expected" : {
+        "days" : 3650
+      },
+      "input" : {
+        "kind" : "journal_days",
+        "stored" : "100000"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

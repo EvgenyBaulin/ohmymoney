@@ -1,0 +1,701 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "examples" : [
+          "11111111-0000-4000-8000-00000000000A"
+        ],
+        "rows" : [
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "251",
+              "day" : "2026-09-16",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "повтор строки",
+              "weekday" : 3
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "-13",
+              "day" : "2026-09-16",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "своя заметка",
+              "weekday" : 3
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000003",
+            "query" : {
+              "amount" : "100000",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "Зарплата",
+              "weekday" : 5
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "11111111-0000-4000-8000-000000000004",
+            "query" : {
+              "amount" : "1000",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "",
+              "weekday" : 5
+            },
+            "source" : "template",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000005",
+            "query" : {
+              "amount" : "7",
+              "day" : "2026-01-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "такси",
+              "weekday" : 4
+            },
+            "source" : "manual",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000007",
+            "query" : {
+              "amount" : "0",
+              "day" : "2000-01-01",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "запятая, и \"кавычки\"",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000009",
+            "query" : {
+              "amount" : "0",
+              "day" : "2026-03-29",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "возврат",
+              "weekday" : 7
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-00000000000A",
+            "query" : {
+              "amount" : "0",
+              "day" : "2000-01-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "запятая, и \"кавычки\"",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : null
+          }
+        ]
+      },
+      "input" : {
+        "calendar" : {
+          "first_weekday" : 2,
+          "unrecorded" : null,
+          "zone" : "Europe/Moscow"
+        },
+        "categories" : "id,parent_id,system_role\nc-food,,\nc-goal,,goals\nc-child-of-goal,c-goal,\nc-salary,,notARole\n22222222-0000-4000-8000-000000000001,c-child-of-goal,\n,,loans\n",
+        "kind" : "rows",
+        "name" : "with_rub",
+        "parts" : "id,transaction_id,category_id,category_source,note,for_whom,for_person_id,amount_rub,amount\n11111111-0000-4000-8000-000000000001,t1,c-food,manual,,,,250.5,1\n11111111-0000-4000-8000-000000000002,t1,c-food,model,своя заметка,partner,cccccccc-0000-4000-8000-000000000001,-12.5,\n11111111-0000-4000-8000-000000000003,t2,c-salary,history,,,,100000,\n11111111-0000-4000-8000-000000000004,t3,c-goal,template,,,,1e3,\n11111111-0000-4000-8000-000000000005,t4,c-child-of-goal,,,,, 7,\n11111111-0000-4000-8000-000000000006,t5,c-food,manual,,,,1,\n11111111-0000-4000-8000-000000000007,t6,,manual,,kids,,abc,\n11111111-0000-4000-8000-000000000008,missing,c-food,manual,,,,1,\nnot-a-uuid,t1,c-food,manual,,,,1,\n11111111-0000-4000-8000-00000000000ﬀ,t7,c-food,import,,,,0.5,\n11111111-0000-4000-8000-000000000009,t7,22222222-0000-4000-8000-000000000001,system,,,,,42\n11111111-0000-4000-8000-00000000000a,t6,22222222-0000-4000-8000-000000000002,weird,,,,999999999999999999999,\n",
+        "transactions" : "id,kind,occurred_at,time_zone,note,place_id,payment_method_id,external_id,deleted_at\nt1,expense,2026-09-17T21:30:00Z,,кофе у дома,aaaaaaaa-0000-4000-8000-000000000001,,,\nt2,income,2026-09-17T23:59:59Z,Asia/Tokyo,Зарплата,,BBBBBBBB-0000-4000-8000-000000000001,,\nt3,expense,2026-09-18T00:00:00Z,Mars/Olympus,,,,sched:1,\nt4,Income,2026-01-01T12:00:00Z,America/Los_Angeles,такси,,,,2026-02-01T00:00:00Z\nt5,expense,not a moment,,битая,,,,\nt6,expense,1999-12-31T22:00:00Z,Europe/Moscow,\"запятая, и \"\"кавычки\"\"\",,,,\nt1,expense,2026-09-16T10:00:00Z,,повтор строки,,,,\nt7,refund,2026-03-29T00:30:00Z,Europe/London,возврат,,,,\n"
+      }
+    },
+    {
+      "expected" : {
+        "examples" : [
+          "11111111-0000-4000-8000-00000000000A"
+        ],
+        "rows" : [
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "251",
+              "day" : "2026-09-16",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "повтор строки",
+              "weekday" : 3
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "-13",
+              "day" : "2026-09-16",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "своя заметка",
+              "weekday" : 3
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000003",
+            "query" : {
+              "amount" : "100000",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "Зарплата",
+              "weekday" : 5
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "11111111-0000-4000-8000-000000000004",
+            "query" : {
+              "amount" : "1000",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "",
+              "weekday" : 5
+            },
+            "source" : "template",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000005",
+            "query" : {
+              "amount" : "7",
+              "day" : "2026-01-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "такси",
+              "weekday" : 4
+            },
+            "source" : "manual",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000007",
+            "query" : {
+              "amount" : "0",
+              "day" : "2000-01-01",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "запятая, и \"кавычки\"",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000009",
+            "query" : {
+              "amount" : "0",
+              "day" : "2026-03-29",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "возврат",
+              "weekday" : 7
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-00000000000A",
+            "query" : {
+              "amount" : "0",
+              "day" : "2000-01-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "запятая, и \"кавычки\"",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : null
+          }
+        ]
+      },
+      "input" : {
+        "calendar" : {
+          "first_weekday" : 1,
+          "unrecorded" : "Asia/Tokyo",
+          "zone" : "UTC"
+        },
+        "categories" : "id,parent_id,system_role\nc-food,,\nc-goal,,goals\nc-child-of-goal,c-goal,\nc-salary,,notARole\n22222222-0000-4000-8000-000000000001,c-child-of-goal,\n,,loans\n",
+        "kind" : "rows",
+        "name" : "with_rub",
+        "parts" : "id,transaction_id,category_id,category_source,note,for_whom,for_person_id,amount_rub,amount\n11111111-0000-4000-8000-000000000001,t1,c-food,manual,,,,250.5,1\n11111111-0000-4000-8000-000000000002,t1,c-food,model,своя заметка,partner,cccccccc-0000-4000-8000-000000000001,-12.5,\n11111111-0000-4000-8000-000000000003,t2,c-salary,history,,,,100000,\n11111111-0000-4000-8000-000000000004,t3,c-goal,template,,,,1e3,\n11111111-0000-4000-8000-000000000005,t4,c-child-of-goal,,,,, 7,\n11111111-0000-4000-8000-000000000006,t5,c-food,manual,,,,1,\n11111111-0000-4000-8000-000000000007,t6,,manual,,kids,,abc,\n11111111-0000-4000-8000-000000000008,missing,c-food,manual,,,,1,\nnot-a-uuid,t1,c-food,manual,,,,1,\n11111111-0000-4000-8000-00000000000ﬀ,t7,c-food,import,,,,0.5,\n11111111-0000-4000-8000-000000000009,t7,22222222-0000-4000-8000-000000000001,system,,,,,42\n11111111-0000-4000-8000-00000000000a,t6,22222222-0000-4000-8000-000000000002,weird,,,,999999999999999999999,\n",
+        "transactions" : "id,kind,occurred_at,time_zone,note,place_id,payment_method_id,external_id,deleted_at\nt1,expense,2026-09-17T21:30:00Z,,кофе у дома,aaaaaaaa-0000-4000-8000-000000000001,,,\nt2,income,2026-09-17T23:59:59Z,Asia/Tokyo,Зарплата,,BBBBBBBB-0000-4000-8000-000000000001,,\nt3,expense,2026-09-18T00:00:00Z,Mars/Olympus,,,,sched:1,\nt4,Income,2026-01-01T12:00:00Z,America/Los_Angeles,такси,,,,2026-02-01T00:00:00Z\nt5,expense,not a moment,,битая,,,,\nt6,expense,1999-12-31T22:00:00Z,Europe/Moscow,\"запятая, и \"\"кавычки\"\"\",,,,\nt1,expense,2026-09-16T10:00:00Z,,повтор строки,,,,\nt7,refund,2026-03-29T00:30:00Z,Europe/London,возврат,,,,\n"
+      }
+    },
+    {
+      "expected" : {
+        "examples" : [
+          "11111111-0000-4000-8000-00000000000A"
+        ],
+        "rows" : [
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "251",
+              "day" : "2026-09-16",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "повтор строки",
+              "weekday" : 3
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "-13",
+              "day" : "2026-09-16",
+              "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+              "for_whom" : "partner",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "своя заметка",
+              "weekday" : 3
+            },
+            "source" : "model",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000003",
+            "query" : {
+              "amount" : "100000",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "Зарплата",
+              "weekday" : 5
+            },
+            "source" : "history",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : "sched:1",
+            "part" : "11111111-0000-4000-8000-000000000004",
+            "query" : {
+              "amount" : "1000",
+              "day" : "2026-09-17",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "",
+              "weekday" : 4
+            },
+            "source" : "template",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : true,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000005",
+            "query" : {
+              "amount" : "7",
+              "day" : "2026-01-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "такси",
+              "weekday" : 4
+            },
+            "source" : "manual",
+            "system_role" : "goals"
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000007",
+            "query" : {
+              "amount" : "0",
+              "day" : "2000-01-01",
+              "for_person" : null,
+              "for_whom" : "kids",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "запятая, и \"кавычки\"",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000001",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000009",
+            "query" : {
+              "amount" : "0",
+              "day" : "2026-03-29",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "возврат",
+              "weekday" : 7
+            },
+            "source" : "system",
+            "system_role" : null
+          },
+          {
+            "category" : "22222222-0000-4000-8000-000000000002",
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-00000000000A",
+            "query" : {
+              "amount" : "0",
+              "day" : "2000-01-01",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "запятая, и \"кавычки\"",
+              "weekday" : 6
+            },
+            "source" : "manual",
+            "system_role" : null
+          }
+        ]
+      },
+      "input" : {
+        "calendar" : {
+          "first_weekday" : 1,
+          "unrecorded" : null,
+          "zone" : "America/New_York"
+        },
+        "categories" : "id,parent_id,system_role\nc-food,,\nc-goal,,goals\nc-child-of-goal,c-goal,\nc-salary,,notARole\n22222222-0000-4000-8000-000000000001,c-child-of-goal,\n,,loans\n",
+        "kind" : "rows",
+        "name" : "with_rub",
+        "parts" : "id,transaction_id,category_id,category_source,note,for_whom,for_person_id,amount_rub,amount\n11111111-0000-4000-8000-000000000001,t1,c-food,manual,,,,250.5,1\n11111111-0000-4000-8000-000000000002,t1,c-food,model,своя заметка,partner,cccccccc-0000-4000-8000-000000000001,-12.5,\n11111111-0000-4000-8000-000000000003,t2,c-salary,history,,,,100000,\n11111111-0000-4000-8000-000000000004,t3,c-goal,template,,,,1e3,\n11111111-0000-4000-8000-000000000005,t4,c-child-of-goal,,,,, 7,\n11111111-0000-4000-8000-000000000006,t5,c-food,manual,,,,1,\n11111111-0000-4000-8000-000000000007,t6,,manual,,kids,,abc,\n11111111-0000-4000-8000-000000000008,missing,c-food,manual,,,,1,\nnot-a-uuid,t1,c-food,manual,,,,1,\n11111111-0000-4000-8000-00000000000ﬀ,t7,c-food,import,,,,0.5,\n11111111-0000-4000-8000-000000000009,t7,22222222-0000-4000-8000-000000000001,system,,,,,42\n11111111-0000-4000-8000-00000000000a,t6,22222222-0000-4000-8000-000000000002,weird,,,,999999999999999999999,\n",
+        "transactions" : "id,kind,occurred_at,time_zone,note,place_id,payment_method_id,external_id,deleted_at\nt1,expense,2026-09-17T21:30:00Z,,кофе у дома,aaaaaaaa-0000-4000-8000-000000000001,,,\nt2,income,2026-09-17T23:59:59Z,Asia/Tokyo,Зарплата,,BBBBBBBB-0000-4000-8000-000000000001,,\nt3,expense,2026-09-18T00:00:00Z,Mars/Olympus,,,,sched:1,\nt4,Income,2026-01-01T12:00:00Z,America/Los_Angeles,такси,,,,2026-02-01T00:00:00Z\nt5,expense,not a moment,,битая,,,,\nt6,expense,1999-12-31T22:00:00Z,Europe/Moscow,\"запятая, и \"\"кавычки\"\"\",,,,\nt1,expense,2026-09-16T10:00:00Z,,повтор строки,,,,\nt7,refund,2026-03-29T00:30:00Z,Europe/London,возврат,,,,\n"
+      }
+    },
+    {
+      "expected" : {
+        "examples" : [
+
+        ],
+        "rows" : [
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "251",
+              "day" : "2026-09-16",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "повтор строки",
+              "weekday" : 3
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "-1",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "Зарплата",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : null
+          }
+        ]
+      },
+      "input" : {
+        "calendar" : {
+          "first_weekday" : 2,
+          "unrecorded" : null,
+          "zone" : "Europe/Moscow"
+        },
+        "categories" : "id,parent_id,system_role\nc-food,,\nc-goal,,goals\nc-child-of-goal,c-goal,\nc-salary,,notARole\n22222222-0000-4000-8000-000000000001,c-child-of-goal,\n,,loans\n",
+        "kind" : "rows",
+        "name" : "without_rub",
+        "parts" : "id,transaction_id,category_id,category_source,note,for_whom,for_person_id,amount\n11111111-0000-4000-8000-000000000001,t1,c-food,manual,,,,250.5\n11111111-0000-4000-8000-000000000002,t2,c-salary,manual,,,,-0.5\n",
+        "transactions" : "id,kind,occurred_at,time_zone,note,place_id,payment_method_id,external_id,deleted_at\nt1,expense,2026-09-17T21:30:00Z,,кофе у дома,aaaaaaaa-0000-4000-8000-000000000001,,,\nt2,income,2026-09-17T23:59:59Z,Asia/Tokyo,Зарплата,,BBBBBBBB-0000-4000-8000-000000000001,,\nt3,expense,2026-09-18T00:00:00Z,Mars/Olympus,,,,sched:1,\nt4,Income,2026-01-01T12:00:00Z,America/Los_Angeles,такси,,,,2026-02-01T00:00:00Z\nt5,expense,not a moment,,битая,,,,\nt6,expense,1999-12-31T22:00:00Z,Europe/Moscow,\"запятая, и \"\"кавычки\"\"\",,,,\nt1,expense,2026-09-16T10:00:00Z,,повтор строки,,,,\nt7,refund,2026-03-29T00:30:00Z,Europe/London,возврат,,,,\n"
+      }
+    },
+    {
+      "expected" : {
+        "examples" : [
+
+        ],
+        "rows" : [
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "251",
+              "day" : "2026-09-16",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "повтор строки",
+              "weekday" : 3
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "-1",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "Зарплата",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : null
+          }
+        ]
+      },
+      "input" : {
+        "calendar" : {
+          "first_weekday" : 1,
+          "unrecorded" : "Asia/Tokyo",
+          "zone" : "UTC"
+        },
+        "categories" : "id,parent_id,system_role\nc-food,,\nc-goal,,goals\nc-child-of-goal,c-goal,\nc-salary,,notARole\n22222222-0000-4000-8000-000000000001,c-child-of-goal,\n,,loans\n",
+        "kind" : "rows",
+        "name" : "without_rub",
+        "parts" : "id,transaction_id,category_id,category_source,note,for_whom,for_person_id,amount\n11111111-0000-4000-8000-000000000001,t1,c-food,manual,,,,250.5\n11111111-0000-4000-8000-000000000002,t2,c-salary,manual,,,,-0.5\n",
+        "transactions" : "id,kind,occurred_at,time_zone,note,place_id,payment_method_id,external_id,deleted_at\nt1,expense,2026-09-17T21:30:00Z,,кофе у дома,aaaaaaaa-0000-4000-8000-000000000001,,,\nt2,income,2026-09-17T23:59:59Z,Asia/Tokyo,Зарплата,,BBBBBBBB-0000-4000-8000-000000000001,,\nt3,expense,2026-09-18T00:00:00Z,Mars/Olympus,,,,sched:1,\nt4,Income,2026-01-01T12:00:00Z,America/Los_Angeles,такси,,,,2026-02-01T00:00:00Z\nt5,expense,not a moment,,битая,,,,\nt6,expense,1999-12-31T22:00:00Z,Europe/Moscow,\"запятая, и \"\"кавычки\"\"\",,,,\nt1,expense,2026-09-16T10:00:00Z,,повтор строки,,,,\nt7,refund,2026-03-29T00:30:00Z,Europe/London,возврат,,,,\n"
+      }
+    },
+    {
+      "expected" : {
+        "examples" : [
+
+        ],
+        "rows" : [
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000001",
+            "query" : {
+              "amount" : "251",
+              "day" : "2026-09-16",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "expense",
+              "payment_method" : null,
+              "place" : null,
+              "text" : "повтор строки",
+              "weekday" : 3
+            },
+            "source" : "manual",
+            "system_role" : null
+          },
+          {
+            "category" : null,
+            "deleted" : false,
+            "external_id" : null,
+            "part" : "11111111-0000-4000-8000-000000000002",
+            "query" : {
+              "amount" : "-1",
+              "day" : "2026-09-18",
+              "for_person" : null,
+              "for_whom" : "me",
+              "kind" : "income",
+              "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+              "place" : null,
+              "text" : "Зарплата",
+              "weekday" : 5
+            },
+            "source" : "manual",
+            "system_role" : null
+          }
+        ]
+      },
+      "input" : {
+        "calendar" : {
+          "first_weekday" : 1,
+          "unrecorded" : null,
+          "zone" : "America/New_York"
+        },
+        "categories" : "id,parent_id,system_role\nc-food,,\nc-goal,,goals\nc-child-of-goal,c-goal,\nc-salary,,notARole\n22222222-0000-4000-8000-000000000001,c-child-of-goal,\n,,loans\n",
+        "kind" : "rows",
+        "name" : "without_rub",
+        "parts" : "id,transaction_id,category_id,category_source,note,for_whom,for_person_id,amount\n11111111-0000-4000-8000-000000000001,t1,c-food,manual,,,,250.5\n11111111-0000-4000-8000-000000000002,t2,c-salary,manual,,,,-0.5\n",
+        "transactions" : "id,kind,occurred_at,time_zone,note,place_id,payment_method_id,external_id,deleted_at\nt1,expense,2026-09-17T21:30:00Z,,кофе у дома,aaaaaaaa-0000-4000-8000-000000000001,,,\nt2,income,2026-09-17T23:59:59Z,Asia/Tokyo,Зарплата,,BBBBBBBB-0000-4000-8000-000000000001,,\nt3,expense,2026-09-18T00:00:00Z,Mars/Olympus,,,,sched:1,\nt4,Income,2026-01-01T12:00:00Z,America/Los_Angeles,такси,,,,2026-02-01T00:00:00Z\nt5,expense,not a moment,,битая,,,,\nt6,expense,1999-12-31T22:00:00Z,Europe/Moscow,\"запятая, и \"\"кавычки\"\"\",,,,\nt1,expense,2026-09-16T10:00:00Z,,повтор строки,,,,\nt7,refund,2026-03-29T00:30:00Z,Europe/London,возврат,,,,\n"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

@@ -1,0 +1,3802 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "grams" : [
+          "_ко",
+          "коф",
+          "офе",
+          "фе_"
+        ],
+        "normalized" : "кофе",
+        "words" : [
+          "кофе"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "кофе"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ко",
+          "коф",
+          "офе",
+          "фей",
+          "ейн",
+          "йня",
+          "ня_"
+        ],
+        "normalized" : "кофейня",
+        "words" : [
+          "кофейня"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Кофейня"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_та",
+          "так",
+          "акс",
+          "кси",
+          "си_"
+        ],
+        "normalized" : "такси",
+        "words" : [
+          "такси"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "такси"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ме",
+          "мет",
+          "етр",
+          "тро",
+          "ро_"
+        ],
+        "normalized" : "метро",
+        "words" : [
+          "метро"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "метро"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_пр",
+          "про",
+          "род",
+          "оду",
+          "дук",
+          "укт",
+          "кты",
+          "ты_"
+        ],
+        "normalized" : "продукты",
+        "words" : [
+          "продукты"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "продукты"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_"
+        ],
+        "normalized" : "пятерочка",
+        "words" : [
+          "пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ПЯТЁРОЧКА"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_"
+        ],
+        "normalized" : "пятерочка",
+        "words" : [
+          "пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "пятерочка"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ап",
+          "апт",
+          "пте",
+          "тек",
+          "ека",
+          "ка_"
+        ],
+        "normalized" : "аптека",
+        "words" : [
+          "аптека"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "аптека"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_кн",
+          "кни",
+          "ниг",
+          "ига",
+          "га_"
+        ],
+        "normalized" : "книга",
+        "words" : [
+          "книга"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "книга"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ки",
+          "кин",
+          "ино",
+          "но_"
+        ],
+        "normalized" : "кино",
+        "words" : [
+          "кино"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "кино"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_за",
+          "зар",
+          "арп",
+          "рпл",
+          "пла",
+          "лат",
+          "ата",
+          "та_"
+        ],
+        "normalized" : "зарплата",
+        "words" : [
+          "зарплата"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "зарплата"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_пе",
+          "пер",
+          "ере",
+          "рев",
+          "ево",
+          "вод",
+          "од_"
+        ],
+        "normalized" : "перевод",
+        "words" : [
+          "перевод"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "перевод"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ар",
+          "аре",
+          "рен",
+          "енд",
+          "нда",
+          "да_"
+        ],
+        "normalized" : "аренда",
+        "words" : [
+          "аренда"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "аренда"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_sp",
+          "spo",
+          "pot",
+          "oti",
+          "tif",
+          "ify",
+          "fy_"
+        ],
+        "normalized" : "spotify",
+        "words" : [
+          "spotify"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "spotify"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ub",
+          "ube",
+          "ber",
+          "er_"
+        ],
+        "normalized" : "uber",
+        "words" : [
+          "uber"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Uber"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_st",
+          "sta",
+          "tar",
+          "arb",
+          "rbu",
+          "buc",
+          "uck",
+          "cks",
+          "ks_"
+        ],
+        "normalized" : "starbucks",
+        "words" : [
+          "starbucks"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "STARBUCKS"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ca",
+          "caf",
+          "afé",
+          "fé_"
+        ],
+        "normalized" : "café",
+        "words" : [
+          "café"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "café"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ca",
+          "caf",
+          "afé",
+          "fé_"
+        ],
+        "normalized" : "café",
+        "words" : [
+          "café"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "café"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ел",
+          "елк",
+          "лка",
+          "ка_"
+        ],
+        "normalized" : "елка",
+        "words" : [
+          "елка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ёлка"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ел",
+          "елк",
+          "лка",
+          "ка_"
+        ],
+        "normalized" : "елка",
+        "words" : [
+          "елка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ёлка"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_οδ",
+          "οδο",
+          "δοσ",
+          "οσ_"
+        ],
+        "normalized" : "οδοσ",
+        "words" : [
+          "οδοσ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ΟΔΟΣ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_i̇s",
+          "i̇st",
+          "sta",
+          "tan",
+          "anb",
+          "nbu",
+          "bul",
+          "ul_"
+        ],
+        "normalized" : "i̇stanbul",
+        "words" : [
+          "i̇stanbul"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "İstanbul"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_st",
+          "str",
+          "tra",
+          "raß",
+          "aße",
+          "ße_"
+        ],
+        "normalized" : "straße",
+        "words" : [
+          "straße"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Straße"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_नम",
+          "नमस्ते",
+          "मस्ते_"
+        ],
+        "normalized" : "नमस्ते",
+        "words" : [
+          "नमस्ते"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "नमस्ते"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_สวั",
+          "สวัส",
+          "วัสดี",
+          "สดี_"
+        ],
+        "normalized" : "สวัสดี",
+        "words" : [
+          "สวัสดี"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "สวัสดี"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_مَرْ",
+          "مَرْحَ",
+          "رْحَبً",
+          "حَبًا",
+          "بًا_"
+        ],
+        "normalized" : "مَرْحَبًا",
+        "words" : [
+          "مَرْحَبًا"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "مَرْحَبًا"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+
+        ],
+        "normalized" : "",
+        "words" : [
+
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "👨‍👩‍👧"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+
+        ],
+        "normalized" : "",
+        "words" : [
+
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "🇷🇺"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_"
+        ],
+        "normalized" : "#",
+        "words" : [
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "₽250"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_"
+        ],
+        "normalized" : "# #",
+        "words" : [
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "12/34"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_"
+        ],
+        "normalized" : "#",
+        "words" : [
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "№7"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_x_"
+        ],
+        "normalized" : "x",
+        "words" : [
+          "x"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "x²"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ⅻ_"
+        ],
+        "normalized" : "ⅻ",
+        "words" : [
+          "ⅻ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Ⅻ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+
+        ],
+        "normalized" : "",
+        "words" : [
+
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "１２３"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+
+        ],
+        "normalized" : "",
+        "words" : [
+
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "١٢٣"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ǆe",
+          "ǆem",
+          "ema",
+          "mal",
+          "al_"
+        ],
+        "normalized" : "ǆemal",
+        "words" : [
+          "ǆemal"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ǅemal"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ﬁs",
+          "ﬁsh",
+          "sh_"
+        ],
+        "normalized" : "ﬁsh",
+        "words" : [
+          "ﬁsh"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ﬁsh"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_te",
+          "tes",
+          "est",
+          "st_"
+        ],
+        "normalized" : "ा test",
+        "words" : [
+          "ा",
+          "test"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ा test"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_á́b",
+          "á́b_"
+        ],
+        "normalized" : "á́b",
+        "words" : [
+          "á́b"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "á́b"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_한국",
+          "한국어",
+          "국어_"
+        ],
+        "normalized" : "한국어",
+        "words" : [
+          "한국어"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "한국어"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_각_"
+        ],
+        "normalized" : "각",
+        "words" : [
+          "각"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "각"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_o_",
+          "_ne",
+          "nei",
+          "eil",
+          "il_"
+        ],
+        "normalized" : "o neil",
+        "words" : [
+          "o",
+          "neil"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "o'neil"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_e_",
+          "_ma",
+          "mai",
+          "ail",
+          "il_"
+        ],
+        "normalized" : "e mail",
+        "words" : [
+          "e",
+          "mail"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "e-mail"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_sn",
+          "sna",
+          "nak",
+          "ake",
+          "ke_",
+          "_ca",
+          "cas",
+          "ase",
+          "se_"
+        ],
+        "normalized" : "snake case",
+        "words" : [
+          "snake",
+          "case"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "snake_case"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ta",
+          "tab",
+          "ab_",
+          "_he",
+          "her",
+          "ere",
+          "re_"
+        ],
+        "normalized" : "tab here",
+        "words" : [
+          "tab",
+          "here"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "tab\there"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_li",
+          "lin",
+          "ine",
+          "ne_",
+          "_br",
+          "bre",
+          "rea",
+          "eak",
+          "ak_"
+        ],
+        "normalized" : "line break",
+        "words" : [
+          "line",
+          "break"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "line\r\nbreak"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+
+        ],
+        "normalized" : "",
+        "words" : [
+
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "  "
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+
+        ],
+        "normalized" : "",
+        "words" : [
+
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ⓐ_"
+        ],
+        "normalized" : "ⓐ",
+        "words" : [
+          "ⓐ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Ⓐ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ʼn",
+          "ʼn_"
+        ],
+        "normalized" : "ʼn",
+        "words" : [
+          "ʼn"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ʼn"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ﬀ_"
+        ],
+        "normalized" : "ﬀ",
+        "words" : [
+          "ﬀ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ﬀ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ко",
+          "коф",
+          "офе",
+          "фе_",
+          "_#_",
+          "_ел",
+          "елк",
+          "лка",
+          "ка_"
+        ],
+        "normalized" : "кофе # елка",
+        "words" : [
+          "кофе",
+          "#",
+          "елка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Кофе, 250₽ — ЁЛКА!"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ta",
+          "tax",
+          "axi",
+          "xi_",
+          "_to",
+          "to_",
+          "_th",
+          "the",
+          "he_",
+          "_ai",
+          "air",
+          "irp",
+          "rpo",
+          "por",
+          "ort",
+          "rt_"
+        ],
+        "normalized" : "taxi to the airport",
+        "words" : [
+          "taxi",
+          "to",
+          "the",
+          "airport"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "  Taxi   to   the   Airport "
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_сч",
+          "сче",
+          "чет",
+          "ет_",
+          "_#_"
+        ],
+        "normalized" : "счет # #",
+        "words" : [
+          "счет",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "счёт №12/34"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_за",
+          "зак",
+          "ака",
+          "каз",
+          "аз_",
+          "_#_"
+        ],
+        "normalized" : "заказ #",
+        "words" : [
+          "заказ",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "заказ 12345"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ко",
+          "коф",
+          "офе",
+          "фе_"
+        ],
+        "normalized" : "кофе кофе кофе",
+        "words" : [
+          "кофе"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "кофе кофе кофе"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_σί",
+          "σίσ",
+          "ίσυ",
+          "συφ",
+          "υφο",
+          "φοσ",
+          "οσ_",
+          "_οδ",
+          "οδο",
+          "δοσ"
+        ],
+        "normalized" : "σίσυφοσ οδοσ",
+        "words" : [
+          "σίσυφοσ",
+          "οδοσ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ΣΊΣΥΦΟΣ ΟΔΟΣ."
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_i_",
+          "_i̇_",
+          "_ı_"
+        ],
+        "normalized" : "i i̇ ı i",
+        "words" : [
+          "i",
+          "i̇",
+          "ı"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "I İ ı i"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ǆǆ",
+          "ǆǆǆ",
+          "ǆǆ_"
+        ],
+        "normalized" : "ǆǆǆ",
+        "words" : [
+          "ǆǆǆ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Ǆǅǆ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ΐ_"
+        ],
+        "normalized" : "ΐ",
+        "words" : [
+          "ΐ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ΐ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ﬃ_"
+        ],
+        "normalized" : "ﬃ",
+        "words" : [
+          "ﬃ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ﬃ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ß_"
+        ],
+        "normalized" : "ß ß",
+        "words" : [
+          "ß"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ß ẞ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ͅx_"
+        ],
+        "normalized" : "ͅx",
+        "words" : [
+          "ͅx"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ͅx"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_wo",
+          "wor",
+          "ord",
+          "rd_"
+        ],
+        "normalized" : "ाि word",
+        "words" : [
+          "ाि",
+          "word"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ाि word"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_क्षत्रि",
+          "क्षत्रिय",
+          "त्रिय_"
+        ],
+        "normalized" : "क्षत्रिय",
+        "words" : [
+          "क्षत्रिय"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "क्षत्रिय"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ᄀ_"
+        ],
+        "normalized" : "ᄀ",
+        "words" : [
+          "ᄀ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ᄀ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_hi",
+          "hid",
+          "idd",
+          "dde",
+          "den",
+          "en_"
+        ],
+        "normalized" : "hidden",
+        "words" : [
+          "hidden"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "﻿hidden"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_zw",
+          "zwj",
+          "wj_"
+        ],
+        "normalized" : "zwj",
+        "words" : [
+          "zwj"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "‍zwj"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#a",
+          "#a#",
+          "a#b",
+          "#b#",
+          "b#c",
+          "#c_"
+        ],
+        "normalized" : "#a#b#c",
+        "words" : [
+          "#a#b#c"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "1a2b3c"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_an",
+          "and",
+          "nd_"
+        ],
+        "normalized" : "and",
+        "words" : [
+          "and"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "٣٤ and ۵۶"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ẹ́_"
+        ],
+        "normalized" : "ẹ́",
+        "words" : [
+          "ẹ́"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ẹ́"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ẛ̣_"
+        ],
+        "normalized" : "ẛ̣",
+        "words" : [
+          "ẛ̣"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ẛ̣"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_å_"
+        ],
+        "normalized" : "å",
+        "words" : [
+          "å"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Å"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_å_"
+        ],
+        "normalized" : "å",
+        "words" : [
+          "å"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Å"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#x",
+          "#x#",
+          "x#f",
+          "#f_"
+        ],
+        "normalized" : "#x#f",
+        "words" : [
+          "#x#f"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "0x1F"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_сл",
+          "сло",
+          "лов",
+          "ово",
+          "во#",
+          "о#_"
+        ],
+        "normalized" : "слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово# слово#",
+        "words" : [
+          "слово#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "слово0 слово1 слово2 слово3 слово4 слово5 слово6 слово7 слово8 слово9 слово10 слово11 слово12 слово13 слово14 слово15 слово16 слово17 слово18 слово19 слово20 слово21 слово22 слово23 слово24 слово25 слово26 слово27 слово28 слово29 слово30 слово31 слово32 слово33 слово34 слово35 слово36 слово37 слово38 слово39 слово40 слово41 слово42 слово43 слово44 слово45 слово46 слово47 слово48 слово49 слово50 слово51 слово52 слово53 слово54 слово55 слово56 слово57 слово58 слово59"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_аб",
+          "абв",
+          "бвг",
+          "вгд",
+          "где",
+          "дее",
+          "ееж",
+          "ежз",
+          "жзи",
+          "зий",
+          "ийа",
+          "йаб",
+          "ий_"
+        ],
+        "normalized" : "абвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзий",
+        "words" : [
+          "абвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзийабвгдеежзий"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "абвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзийабвгдеёжзий"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_สวั",
+          "สวัส",
+          "วัสดี",
+          "สดี_",
+          "_ар",
+          "аре",
+          "рен",
+          "енд",
+          "нда",
+          "да_",
+          "_li",
+          "lin",
+          "ine",
+          "ne_",
+          "_br",
+          "bre",
+          "rea",
+          "eak",
+          "ak_",
+          "_ап",
+          "апт",
+          "пте",
+          "тек",
+          "ека",
+          "ка_",
+          "_#_"
+        ],
+        "normalized" : "สวัสดี аренда line break аптека #",
+        "words" : [
+          "สวัสดี",
+          "аренда",
+          "line",
+          "break",
+          "аптека",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "สวัสดี аренда line\r\nbreak аптека 71798"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_кн",
+          "кни",
+          "ниг",
+          "ига",
+          "га_",
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_",
+          "_각_"
+        ],
+        "normalized" : "книга пятерочка 각",
+        "words" : [
+          "книга",
+          "пятерочка",
+          "각"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "книга ПЯТЁРОЧКА 각"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_مَرْ",
+          "مَرْحَ",
+          "رْحَبً",
+          "حَبًا",
+          "بًا_",
+          "_ки",
+          "кин",
+          "ино",
+          "но_",
+          "_ме",
+          "мет",
+          "етр",
+          "тро",
+          "ро_"
+        ],
+        "normalized" : "مَرْحَبًا кино метро",
+        "words" : [
+          "مَرْحَبًا",
+          "кино",
+          "метро"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "مَرْحَبًا кино метро"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ﬀ_",
+          "_пр",
+          "про",
+          "род",
+          "оду",
+          "дук",
+          "укт",
+          "кты",
+          "ты_"
+        ],
+        "normalized" : "ﬀ продукты",
+        "words" : [
+          "ﬀ",
+          "продукты"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ﬀ продукты    👨‍👩‍👧"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_",
+          "_ел",
+          "елк",
+          "лка",
+          "ка_",
+          "_li",
+          "lin",
+          "ine",
+          "ne_",
+          "_br",
+          "bre",
+          "rea",
+          "eak",
+          "ak_"
+        ],
+        "normalized" : "# # # елка line break #",
+        "words" : [
+          "#",
+          "елка",
+          "line",
+          "break"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "12/34 №7 ёлка line\r\nbreak 71165"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_"
+        ],
+        "normalized" : "#",
+        "words" : [
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "👨‍👩‍👧 57618"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_",
+          "_#_"
+        ],
+        "normalized" : "пятерочка #",
+        "words" : [
+          "пятерочка",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "пятерочка  34407"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ʼn",
+          "ʼn_",
+          "_ca",
+          "caf",
+          "afé",
+          "fé_",
+          "_á́b",
+          "á́b_",
+          "_#_"
+        ],
+        "normalized" : "ʼn ʼn café á́b #",
+        "words" : [
+          "ʼn",
+          "café",
+          "á́b",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ʼn ʼn café á́b 4150"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ар",
+          "аре",
+          "рен",
+          "енд",
+          "нда",
+          "да_",
+          "_ⅻ_"
+        ],
+        "normalized" : "аренда ⅻ",
+        "words" : [
+          "аренда",
+          "ⅻ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "１２３ аренда Ⅻ １２３"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_st",
+          "str",
+          "tra",
+          "raß",
+          "aße",
+          "ße_",
+          "_#_"
+        ],
+        "normalized" : "straße straße #",
+        "words" : [
+          "straße",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "👨‍👩‍👧 Straße Straße 47367"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_",
+          "_ар",
+          "аре",
+          "рен",
+          "енд",
+          "нда",
+          "да_",
+          "_ⓐ_"
+        ],
+        "normalized" : "# аренда ⓐ",
+        "words" : [
+          "#",
+          "аренда",
+          "ⓐ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "№7 аренда Ⓐ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ме",
+          "мет",
+          "етр",
+          "тро",
+          "ро_",
+          "_#_"
+        ],
+        "normalized" : "метро #",
+        "words" : [
+          "метро",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "метро 30193"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_각_",
+          "_á́b",
+          "á́b_",
+          "_sp",
+          "spo",
+          "pot",
+          "oti",
+          "tif",
+          "ify",
+          "fy_",
+          "_кн",
+          "кни",
+          "ниг",
+          "ига",
+          "га_"
+        ],
+        "normalized" : "각 á́b spotify книга",
+        "words" : [
+          "각",
+          "á́b",
+          "spotify",
+          "книга"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "각 á́b spotify книга"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ел",
+          "елк",
+          "лка",
+          "ка_",
+          "_οδ",
+          "οδο",
+          "δοσ",
+          "οσ_",
+          "_#_"
+        ],
+        "normalized" : "елка οδοσ #",
+        "words" : [
+          "елка",
+          "οδοσ",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ёлка ΟΔΟΣ 42024"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+
+        ],
+        "normalized" : "",
+        "words" : [
+
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "🇷🇺"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ⅻ_",
+          "_ﬀ_",
+          "_ﬁs",
+          "ﬁsh",
+          "sh_"
+        ],
+        "normalized" : "ⅻ ﬀ ﬁsh",
+        "words" : [
+          "ⅻ",
+          "ﬀ",
+          "ﬁsh"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Ⅻ ﬀ ﬁsh"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ʼn",
+          "ʼn_",
+          "_i̇s",
+          "i̇st",
+          "sta",
+          "tan",
+          "anb",
+          "nbu",
+          "bul",
+          "ul_",
+          "_ta",
+          "tab",
+          "ab_",
+          "_he",
+          "her",
+          "ere",
+          "re_"
+        ],
+        "normalized" : "ʼn i̇stanbul tab here",
+        "words" : [
+          "ʼn",
+          "i̇stanbul",
+          "tab",
+          "here"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ʼn İstanbul tab\there"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_",
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_"
+        ],
+        "normalized" : "# пятерочка",
+        "words" : [
+          "#",
+          "пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "№7 ПЯТЁРОЧКА"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_li",
+          "lin",
+          "ine",
+          "ne_",
+          "_br",
+          "bre",
+          "rea",
+          "eak",
+          "ak_",
+          "_ﬁs",
+          "ﬁsh",
+          "sh_",
+          "_ⅻ_"
+        ],
+        "normalized" : "line break ﬁsh ⅻ",
+        "words" : [
+          "line",
+          "break",
+          "ﬁsh",
+          "ⅻ"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "line\r\nbreak ﬁsh Ⅻ"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ко",
+          "коф",
+          "офе",
+          "фе_",
+          "_e_",
+          "_ma",
+          "mai",
+          "ail",
+          "il_",
+          "_ап",
+          "апт",
+          "пте",
+          "тек",
+          "ека",
+          "ка_",
+          "_ме",
+          "мет",
+          "етр",
+          "тро",
+          "ро_",
+          "_#_"
+        ],
+        "normalized" : "кофе e mail аптека метро #",
+        "words" : [
+          "кофе",
+          "e",
+          "mail",
+          "аптека",
+          "метро",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "кофе e-mail аптека метро 50872"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ʼn",
+          "ʼn_",
+          "_नम",
+          "नमस्ते",
+          "मस्ते_"
+        ],
+        "normalized" : "ʼn नमस्ते",
+        "words" : [
+          "ʼn",
+          "नमस्ते"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ʼn नमस्ते"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_οδ",
+          "οδο",
+          "δοσ",
+          "οσ_",
+          "_ко",
+          "коф",
+          "офе",
+          "фей",
+          "ейн",
+          "йня",
+          "ня_",
+          "_ме",
+          "мет",
+          "етр",
+          "тро",
+          "ро_",
+          "_#_"
+        ],
+        "normalized" : "οδοσ кофейня метро #",
+        "words" : [
+          "οδοσ",
+          "кофейня",
+          "метро",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ΟΔΟΣ Кофейня метро 71943"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_st",
+          "str",
+          "tra",
+          "raß",
+          "aße",
+          "ße_"
+        ],
+        "normalized" : "straße",
+        "words" : [
+          "straße"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "Straße"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_пр",
+          "про",
+          "род",
+          "оду",
+          "дук",
+          "укт",
+          "кты",
+          "ты_"
+        ],
+        "normalized" : "продукты",
+        "words" : [
+          "продукты"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "продукты"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_x_",
+          "_i̇s",
+          "i̇st",
+          "sta",
+          "tan",
+          "anb",
+          "nbu",
+          "bul",
+          "ul_",
+          "_#_"
+        ],
+        "normalized" : "x i̇stanbul #",
+        "words" : [
+          "x",
+          "i̇stanbul",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "x² İstanbul 46350"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_та",
+          "так",
+          "акс",
+          "кси",
+          "си_",
+          "_sp",
+          "spo",
+          "pot",
+          "oti",
+          "tif",
+          "ify",
+          "fy_",
+          "_ко",
+          "коф",
+          "офе",
+          "фей",
+          "ейн",
+          "йня",
+          "ня_"
+        ],
+        "normalized" : "такси spotify кофейня",
+        "words" : [
+          "такси",
+          "spotify",
+          "кофейня"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "такси spotify Кофейня"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_नम",
+          "नमस्ते",
+          "मस्ते_",
+          "_#_"
+        ],
+        "normalized" : "नमस्ते #",
+        "words" : [
+          "नमस्ते",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "नमस्ते 22387"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_สวั",
+          "สวัส",
+          "วัสดี",
+          "สดี_",
+          "_sp",
+          "spo",
+          "pot",
+          "oti",
+          "tif",
+          "ify",
+          "fy_",
+          "_te",
+          "tes",
+          "est",
+          "st_"
+        ],
+        "normalized" : "สวัสดี spotify test",
+        "words" : [
+          "สวัสดี",
+          "spotify",
+          "test"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "สวัสดี spotify ा test"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ﬁs",
+          "ﬁsh",
+          "sh_",
+          "_sn",
+          "sna",
+          "nak",
+          "ake",
+          "ke_",
+          "_ca",
+          "cas",
+          "ase",
+          "se_",
+          "_สวั",
+          "สวัส",
+          "วัสดี",
+          "สดี_",
+          "_#_"
+        ],
+        "normalized" : "ﬁsh snake case สวัสดี #",
+        "words" : [
+          "ﬁsh",
+          "snake",
+          "case",
+          "สวัสดี",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ﬁsh snake_case สวัสดี 🇷🇺 63446"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ар",
+          "аре",
+          "рен",
+          "енд",
+          "нда",
+          "да_",
+          "_#_"
+        ],
+        "normalized" : "аренда #",
+        "words" : [
+          "аренда",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "аренда 72780"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ар",
+          "аре",
+          "рен",
+          "енд",
+          "нда",
+          "да_",
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_",
+          "_#_",
+          "_пр",
+          "про",
+          "род",
+          "оду",
+          "дук",
+          "укт",
+          "кты",
+          "ты_"
+        ],
+        "normalized" : "аренда пятерочка # # продукты #",
+        "words" : [
+          "аренда",
+          "пятерочка",
+          "#",
+          "продукты"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "аренда ПЯТЁРОЧКА 12/34 продукты 33056"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_"
+        ],
+        "normalized" : "#",
+        "words" : [
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "   １２３ 66126"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ﬁs",
+          "ﬁsh",
+          "sh_",
+          "_te",
+          "tes",
+          "est",
+          "st_",
+          "_ǆe",
+          "ǆem",
+          "ema",
+          "mal",
+          "al_",
+          "_o_",
+          "_ne",
+          "nei",
+          "eil",
+          "il_"
+        ],
+        "normalized" : "ﬁsh test ǆemal o neil",
+        "words" : [
+          "ﬁsh",
+          "test",
+          "ǆemal",
+          "o",
+          "neil"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "ﬁsh ा test ǅemal o'neil"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_",
+          "_o_",
+          "_ne",
+          "nei",
+          "eil",
+          "il_",
+          "_та",
+          "так",
+          "акс",
+          "кси",
+          "си_",
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_"
+        ],
+        "normalized" : "# # o neil такси пятерочка",
+        "words" : [
+          "#",
+          "o",
+          "neil",
+          "такси",
+          "пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "12/34 o'neil такси ПЯТЁРОЧКА"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ǆe",
+          "ǆem",
+          "ema",
+          "mal",
+          "al_",
+          "_á́b",
+          "á́b_",
+          "_#_"
+        ],
+        "normalized" : "ǆemal á́b #",
+        "words" : [
+          "ǆemal",
+          "á́b",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "👨‍👩‍👧 ǅemal á́b 11640"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_مَرْ",
+          "مَرْحَ",
+          "رْحَبً",
+          "حَبًا",
+          "بًا_",
+          "_за",
+          "зар",
+          "арп",
+          "рпл",
+          "пла",
+          "лат",
+          "ата",
+          "та_",
+          "_ca",
+          "caf",
+          "afé",
+          "fé_"
+        ],
+        "normalized" : "مَرْحَبًا зарплата café",
+        "words" : [
+          "مَرْحَبًا",
+          "зарплата",
+          "café"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "مَرْحَبًا зарплата café ١٢٣"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_#_",
+          "_ʼn",
+          "ʼn_",
+          "_i̇s",
+          "i̇st",
+          "sta",
+          "tan",
+          "anb",
+          "nbu",
+          "bul",
+          "ul_",
+          "_sn",
+          "sna",
+          "nak",
+          "ake",
+          "ke_",
+          "_ca",
+          "cas",
+          "ase",
+          "se_"
+        ],
+        "normalized" : "# # ʼn i̇stanbul snake case #",
+        "words" : [
+          "#",
+          "ʼn",
+          "i̇stanbul",
+          "snake",
+          "case"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "12/34 ʼn İstanbul snake_case 61231"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_각_",
+          "_한국",
+          "한국어",
+          "국어_",
+          "_#_"
+        ],
+        "normalized" : "각 한국어 #",
+        "words" : [
+          "각",
+          "한국어",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "각 한국어 62958"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_o_",
+          "_ne",
+          "nei",
+          "eil",
+          "il_",
+          "_sp",
+          "spo",
+          "pot",
+          "oti",
+          "tif",
+          "ify",
+          "fy_",
+          "_пя",
+          "пят",
+          "яте",
+          "тер",
+          "еро",
+          "роч",
+          "очк",
+          "чка",
+          "ка_"
+        ],
+        "normalized" : "o neil spotify spotify пятерочка",
+        "words" : [
+          "o",
+          "neil",
+          "spotify",
+          "пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "o'neil spotify spotify ПЯТЁРОЧКА"
+      }
+    },
+    {
+      "expected" : {
+        "grams" : [
+          "_ta",
+          "tab",
+          "ab_",
+          "_he",
+          "her",
+          "ere",
+          "re_",
+          "_#_"
+        ],
+        "normalized" : "tab here #",
+        "words" : [
+          "tab",
+          "here",
+          "#"
+        ]
+      },
+      "input" : {
+        "kind" : "text",
+        "text" : "tab\there 40290"
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:перевод #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_пе",
+          "c:вод",
+          "c:ево",
+          "c:ере",
+          "c:од_",
+          "c:пер",
+          "c:рев",
+          "d:1",
+          "f:me",
+          "fp:CCCCCCCC-0000-4000-8000-000000000002",
+          "m:none",
+          "p:none",
+          "w:#",
+          "w:перевод"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "543564",
+          "day" : "2025-10-17",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : null,
+          "text" : "перевод 54435",
+          "weekday" : 1
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:uber #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_ub",
+          "c:ber",
+          "c:er_",
+          "c:ube",
+          "d:7",
+          "f:me",
+          "m:none",
+          "p:AAAAAAAA-0000-4000-8000-000000000001",
+          "w:#",
+          "w:uber"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "1050277",
+          "day" : "2026-02-06",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+          "text" : "Uber 18819",
+          "weekday" : 7
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:# # #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "d:7",
+          "f:partner",
+          "fp:CCCCCCCC-0000-4000-8000-000000000001",
+          "m:BBBBBBBB-0000-4000-8000-000000000002",
+          "p:none",
+          "w:#"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "857727",
+          "day" : "2026-10-06",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+          "for_whom" : "partner",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+          "place" : null,
+          "text" : "№7 ₽250 91000",
+          "weekday" : 7
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:# кофе елка",
+        "keys" : [
+          "a:12",
+          "c:_#_",
+          "c:_ел",
+          "c:_ко",
+          "c:елк",
+          "c:ка_",
+          "c:коф",
+          "c:лка",
+          "c:офе",
+          "c:фе_",
+          "d:1",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000002",
+          "p:AAAAAAAA-0000-4000-8000-000000000003",
+          "w:#",
+          "w:елка",
+          "w:кофе"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "360566",
+          "day" : "2026-01-10",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+          "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+          "text" : "№7 кофе ёлка",
+          "weekday" : 1
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:ﬀ 한국어 café #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_ca",
+          "c:_한국",
+          "c:_ﬀ_",
+          "c:afé",
+          "c:caf",
+          "c:fé_",
+          "c:국어_",
+          "c:한국어",
+          "d:2",
+          "f:me",
+          "m:none",
+          "p:none",
+          "w:#",
+          "w:café",
+          "w:한국어",
+          "w:ﬀ"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "1040409",
+          "day" : "2026-03-07",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : null,
+          "text" : "ﬀ 한국어 café 85333",
+          "weekday" : 2
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:ǆemal кино i̇stanbul",
+        "keys" : [
+          "a:12",
+          "c:_i̇s",
+          "c:_ǆe",
+          "c:_ки",
+          "c:al_",
+          "c:anb",
+          "c:bul",
+          "c:ema",
+          "c:i̇st",
+          "c:mal",
+          "c:nbu",
+          "c:sta",
+          "c:tan",
+          "c:ul_",
+          "c:ǆem",
+          "c:ино",
+          "c:кин",
+          "c:но_",
+          "d:2",
+          "f:другой",
+          "m:none",
+          "p:AAAAAAAA-0000-4000-8000-000000000001",
+          "w:i̇stanbul",
+          "w:ǆemal",
+          "w:кино"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "449777",
+          "day" : "2025-11-07",
+          "for_person" : null,
+          "for_whom" : "другой",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+          "text" : "ǅemal кино İstanbul",
+          "weekday" : 2
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:สวัสดี #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_สวั",
+          "c:วัสดี",
+          "c:สดี_",
+          "c:สวัส",
+          "d:2",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000001",
+          "p:none",
+          "w:#",
+          "w:สวัสดี"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "1195100",
+          "day" : "2026-06-12",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+          "place" : null,
+          "text" : "สวัสดี 70243",
+          "weekday" : 2
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:елка o neil",
+        "keys" : [
+          "a:12",
+          "c:_ne",
+          "c:_o_",
+          "c:_ел",
+          "c:eil",
+          "c:il_",
+          "c:nei",
+          "c:елк",
+          "c:ка_",
+          "c:лка",
+          "d:2",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:AAAAAAAA-0000-4000-8000-000000000003",
+          "w:neil",
+          "w:o",
+          "w:елка"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "251279",
+          "day" : "2025-11-13",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "income",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : "AAAAAAAA-0000-4000-8000-000000000003",
+          "text" : "ёлка    o'neil",
+          "weekday" : 2
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:метро",
+        "keys" : [
+          "a:13",
+          "c:_ме",
+          "c:етр",
+          "c:мет",
+          "c:ро_",
+          "c:тро",
+          "d:5",
+          "f:me",
+          "m:none",
+          "p:none",
+          "w:метро"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "684141",
+          "day" : "2026-10-28",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "income",
+          "payment_method" : null,
+          "place" : null,
+          "text" : "метро",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:аптека #",
+        "keys" : [
+          "a:12",
+          "c:_#_",
+          "c:_ап",
+          "c:апт",
+          "c:ека",
+          "c:ка_",
+          "c:пте",
+          "c:тек",
+          "d:2",
+          "f:partner",
+          "fp:CCCCCCCC-0000-4000-8000-000000000002",
+          "m:BBBBBBBB-0000-4000-8000-000000000001",
+          "p:AAAAAAAA-0000-4000-8000-000000000001",
+          "w:#",
+          "w:аптека"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "436933",
+          "day" : "2026-02-01",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+          "for_whom" : "partner",
+          "kind" : "income",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+          "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+          "text" : "аптека 61851",
+          "weekday" : 2
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:café line break книга #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_br",
+          "c:_ca",
+          "c:_li",
+          "c:_кн",
+          "c:afé",
+          "c:ak_",
+          "c:bre",
+          "c:caf",
+          "c:eak",
+          "c:fé_",
+          "c:ine",
+          "c:lin",
+          "c:ne_",
+          "c:rea",
+          "c:га_",
+          "c:ига",
+          "c:кни",
+          "c:ниг",
+          "d:5",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:#",
+          "w:break",
+          "w:café",
+          "w:line",
+          "w:книга"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "830094",
+          "day" : "2026-09-15",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "income",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "café line\r\nbreak книга 293",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:á́b",
+        "keys" : [
+          "a:12",
+          "c:_á́b",
+          "c:á́b_",
+          "d:5",
+          "f:me",
+          "m:none",
+          "p:AAAAAAAA-0000-4000-8000-000000000002",
+          "w:á́b"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "263683",
+          "day" : "2025-11-11",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+          "text" : "á́b",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:uber مَرْحَبًا аптека",
+        "keys" : [
+          "a:13",
+          "c:_ub",
+          "c:_ап",
+          "c:_مَرْ",
+          "c:ber",
+          "c:er_",
+          "c:ube",
+          "c:апт",
+          "c:ека",
+          "c:ка_",
+          "c:пте",
+          "c:тек",
+          "c:بًا_",
+          "c:حَبًا",
+          "c:رْحَبً",
+          "c:مَرْحَ",
+          "d:7",
+          "f:другой",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:uber",
+          "w:аптека",
+          "w:مَرْحَبًا"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "780687",
+          "day" : "2026-04-13",
+          "for_person" : null,
+          "for_whom" : "другой",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "Uber مَرْحَبًا аптека",
+          "weekday" : 7
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:елка snake case кофейня",
+        "keys" : [
+          "a:13",
+          "c:_ca",
+          "c:_sn",
+          "c:_ел",
+          "c:_ко",
+          "c:ake",
+          "c:ase",
+          "c:cas",
+          "c:ke_",
+          "c:nak",
+          "c:se_",
+          "c:sna",
+          "c:ейн",
+          "c:елк",
+          "c:йня",
+          "c:ка_",
+          "c:коф",
+          "c:лка",
+          "c:ня_",
+          "c:офе",
+          "c:фей",
+          "d:6",
+          "f:kids",
+          "fp:CCCCCCCC-0000-4000-8000-000000000002",
+          "m:none",
+          "p:none",
+          "w:case",
+          "w:snake",
+          "w:елка",
+          "w:кофейня"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "964026",
+          "day" : "2025-12-20",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+          "for_whom" : "kids",
+          "kind" : "income",
+          "payment_method" : null,
+          "place" : null,
+          "text" : "ёлка snake_case Кофейня",
+          "weekday" : 6
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:пятерочка #",
+        "keys" : [
+          "a:11",
+          "c:_#_",
+          "c:_пя",
+          "c:еро",
+          "c:ка_",
+          "c:очк",
+          "c:пят",
+          "c:роч",
+          "c:тер",
+          "c:чка",
+          "c:яте",
+          "d:5",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000002",
+          "p:none",
+          "w:#",
+          "w:пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "179275",
+          "day" : "2025-11-08",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+          "place" : null,
+          "text" : "ПЯТЁРОЧКА 50967",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:café",
+        "keys" : [
+          "a:11",
+          "c:_ca",
+          "c:afé",
+          "c:caf",
+          "c:fé_",
+          "d:5",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000002",
+          "p:none",
+          "w:café"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "136473",
+          "day" : "2026-02-05",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "income",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+          "place" : null,
+          "text" : "café",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:зарплата #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_за",
+          "c:арп",
+          "c:ата",
+          "c:зар",
+          "c:лат",
+          "c:пла",
+          "c:рпл",
+          "c:та_",
+          "d:1",
+          "f:me",
+          "fp:CCCCCCCC-0000-4000-8000-000000000001",
+          "m:none",
+          "p:none",
+          "w:#",
+          "w:зарплата"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "766280",
+          "day" : "2026-09-20",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : null,
+          "text" : "зарплата 99164",
+          "weekday" : 1
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:# #",
+        "keys" : [
+          "a:11",
+          "c:_#_",
+          "d:6",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:#"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "101615",
+          "day" : "2025-12-15",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "₽250 74236",
+          "weekday" : 6
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:ⓐ",
+        "keys" : [
+          "a:13",
+          "c:_ⓐ_",
+          "d:4",
+          "f:me",
+          "m:none",
+          "p:none",
+          "w:ⓐ"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "816812",
+          "day" : "2026-01-18",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : null,
+          "text" : "Ⓐ 🇷🇺 👨‍👩‍👧",
+          "weekday" : 4
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:مَرْحَبًا οδοσ",
+        "keys" : [
+          "a:13",
+          "c:_οδ",
+          "c:_مَرْ",
+          "c:δοσ",
+          "c:οδο",
+          "c:οσ_",
+          "c:بًا_",
+          "c:حَبًا",
+          "c:رْحَبً",
+          "c:مَرْحَ",
+          "d:5",
+          "f:partner",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:οδοσ",
+          "w:مَرْحَبًا"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "661717",
+          "day" : "2025-11-02",
+          "for_person" : null,
+          "for_whom" : "partner",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "مَرْحَبًا ΟΔΟΣ",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:οδοσ ﬁsh ﬀ",
+        "keys" : [
+          "a:12",
+          "c:_οδ",
+          "c:_ﬀ_",
+          "c:_ﬁs",
+          "c:sh_",
+          "c:δοσ",
+          "c:οδο",
+          "c:οσ_",
+          "c:ﬁsh",
+          "d:1",
+          "f:другой",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:οδοσ",
+          "w:ﬀ",
+          "w:ﬁsh"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "342468",
+          "day" : "2026-09-06",
+          "for_person" : null,
+          "for_whom" : "другой",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "ΟΔΟΣ    ﬁsh ﬀ",
+          "weekday" : 1
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:# елка",
+        "keys" : [
+          "a:12",
+          "c:_#_",
+          "c:_ел",
+          "c:елк",
+          "c:ка_",
+          "c:лка",
+          "d:1",
+          "f:partner",
+          "fp:CCCCCCCC-0000-4000-8000-000000000002",
+          "m:none",
+          "p:none",
+          "w:#",
+          "w:елка"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "380704",
+          "day" : "2026-07-23",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000002",
+          "for_whom" : "partner",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : null,
+          "text" : "№7 ёлка",
+          "weekday" : 1
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:елка x test o neil",
+        "keys" : [
+          "a:13",
+          "c:_ne",
+          "c:_o_",
+          "c:_te",
+          "c:_x_",
+          "c:_ел",
+          "c:eil",
+          "c:est",
+          "c:il_",
+          "c:nei",
+          "c:st_",
+          "c:tes",
+          "c:елк",
+          "c:ка_",
+          "c:лка",
+          "d:5",
+          "f:me",
+          "m:none",
+          "p:AAAAAAAA-0000-4000-8000-000000000005",
+          "w:neil",
+          "w:o",
+          "w:test",
+          "w:x",
+          "w:елка"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "975097",
+          "day" : "2026-07-01",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : null,
+          "place" : "AAAAAAAA-0000-4000-8000-000000000005",
+          "text" : "ёлка x² ा test o'neil",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:नमस्ते starbucks",
+        "keys" : [
+          "a:12",
+          "c:_st",
+          "c:_नम",
+          "c:arb",
+          "c:buc",
+          "c:cks",
+          "c:ks_",
+          "c:rbu",
+          "c:sta",
+          "c:tar",
+          "c:uck",
+          "c:नमस्ते",
+          "c:मस्ते_",
+          "d:2",
+          "f:другой",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:starbucks",
+          "w:नमस्ते"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "217811",
+          "day" : "2026-08-07",
+          "for_person" : null,
+          "for_whom" : "другой",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "नमस्ते STARBUCKS",
+          "weekday" : 2
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:пятерочка",
+        "keys" : [
+          "a:12",
+          "c:_пя",
+          "c:еро",
+          "c:ка_",
+          "c:очк",
+          "c:пят",
+          "c:роч",
+          "c:тер",
+          "c:чка",
+          "c:яте",
+          "d:4",
+          "f:partner",
+          "fp:CCCCCCCC-0000-4000-8000-000000000001",
+          "m:BBBBBBBB-0000-4000-8000-000000000001",
+          "p:AAAAAAAA-0000-4000-8000-000000000001",
+          "w:пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "212132",
+          "day" : "2026-05-07",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+          "for_whom" : "partner",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000001",
+          "place" : "AAAAAAAA-0000-4000-8000-000000000001",
+          "text" : "ПЯТЁРОЧКА",
+          "weekday" : 4
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:spotify ﬁsh line break",
+        "keys" : [
+          "a:13",
+          "c:_br",
+          "c:_li",
+          "c:_sp",
+          "c:_ﬁs",
+          "c:ak_",
+          "c:bre",
+          "c:eak",
+          "c:fy_",
+          "c:ify",
+          "c:ine",
+          "c:lin",
+          "c:ne_",
+          "c:oti",
+          "c:pot",
+          "c:rea",
+          "c:sh_",
+          "c:spo",
+          "c:tif",
+          "c:ﬁsh",
+          "d:1",
+          "f:kids",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:break",
+          "w:line",
+          "w:spotify",
+          "w:ﬁsh"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "583882",
+          "day" : "2026-09-25",
+          "for_person" : null,
+          "for_whom" : "kids",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "spotify ﬁsh line\r\nbreak",
+          "weekday" : 1
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:café line break line break snake case #",
+        "keys" : [
+          "a:11",
+          "c:_#_",
+          "c:_br",
+          "c:_ca",
+          "c:_li",
+          "c:_sn",
+          "c:afé",
+          "c:ak_",
+          "c:ake",
+          "c:ase",
+          "c:bre",
+          "c:caf",
+          "c:cas",
+          "c:eak",
+          "c:fé_",
+          "c:ine",
+          "c:ke_",
+          "c:lin",
+          "c:nak",
+          "c:ne_",
+          "c:rea",
+          "c:se_",
+          "c:sna",
+          "d:3",
+          "f:другой",
+          "m:BBBBBBBB-0000-4000-8000-000000000002",
+          "p:AAAAAAAA-0000-4000-8000-000000000002",
+          "w:#",
+          "w:break",
+          "w:café",
+          "w:case",
+          "w:line",
+          "w:snake"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "172039",
+          "day" : "2026-08-24",
+          "for_person" : null,
+          "for_whom" : "другой",
+          "kind" : "income",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+          "place" : "AAAAAAAA-0000-4000-8000-000000000002",
+          "text" : "café line\r\nbreak line\r\nbreak snake_case 87173",
+          "weekday" : 3
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:tab here ʼn пятерочка #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_he",
+          "c:_ta",
+          "c:_ʼn",
+          "c:_пя",
+          "c:ab_",
+          "c:ere",
+          "c:her",
+          "c:re_",
+          "c:tab",
+          "c:ʼn_",
+          "c:еро",
+          "c:ка_",
+          "c:очк",
+          "c:пят",
+          "c:роч",
+          "c:тер",
+          "c:чка",
+          "c:яте",
+          "d:6",
+          "f:другой",
+          "fp:CCCCCCCC-0000-4000-8000-000000000001",
+          "m:BBBBBBBB-0000-4000-8000-000000000002",
+          "p:none",
+          "w:#",
+          "w:here",
+          "w:tab",
+          "w:ʼn",
+          "w:пятерочка"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "945614",
+          "day" : "2026-03-23",
+          "for_person" : "CCCCCCCC-0000-4000-8000-000000000001",
+          "for_whom" : "другой",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000002",
+          "place" : null,
+          "text" : "tab\there ʼn ПЯТЁРОЧКА 76390",
+          "weekday" : 6
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:# # ﬀ #",
+        "keys" : [
+          "a:13",
+          "c:_#_",
+          "c:_ﬀ_",
+          "d:5",
+          "f:me",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:#",
+          "w:ﬀ"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "588268",
+          "day" : "2025-09-30",
+          "for_person" : null,
+          "for_whom" : "me",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "12/34 ﬀ 24693",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "exact_key" : "t:한국어 o neil ⓐ line break #",
+        "keys" : [
+          "a:12",
+          "c:_#_",
+          "c:_br",
+          "c:_li",
+          "c:_ne",
+          "c:_o_",
+          "c:_ⓐ_",
+          "c:_한국",
+          "c:ak_",
+          "c:bre",
+          "c:eak",
+          "c:eil",
+          "c:il_",
+          "c:ine",
+          "c:lin",
+          "c:ne_",
+          "c:nei",
+          "c:rea",
+          "c:국어_",
+          "c:한국어",
+          "d:5",
+          "f:partner",
+          "m:BBBBBBBB-0000-4000-8000-000000000003",
+          "p:none",
+          "w:#",
+          "w:break",
+          "w:line",
+          "w:neil",
+          "w:o",
+          "w:ⓐ",
+          "w:한국어"
+        ]
+      },
+      "input" : {
+        "kind" : "query",
+        "query" : {
+          "amount" : "381045",
+          "day" : "2025-12-04",
+          "for_person" : null,
+          "for_whom" : "partner",
+          "kind" : "expense",
+          "payment_method" : "BBBBBBBB-0000-4000-8000-000000000003",
+          "place" : null,
+          "text" : "한국어 o'neil Ⓐ line\r\nbreak 96146",
+          "weekday" : 5
+        }
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 0
+      },
+      "input" : {
+        "amount" : "-9223372036854775808",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 0
+      },
+      "input" : {
+        "amount" : "-1",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 0
+      },
+      "input" : {
+        "amount" : "0",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 0
+      },
+      "input" : {
+        "amount" : "49",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 1
+      },
+      "input" : {
+        "amount" : "50",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 1
+      },
+      "input" : {
+        "amount" : "99",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 2
+      },
+      "input" : {
+        "amount" : "100",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 12
+      },
+      "input" : {
+        "amount" : "499999",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 13
+      },
+      "input" : {
+        "amount" : "500000",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 13
+      },
+      "input" : {
+        "amount" : "9000000",
+        "kind" : "bucket"
+      }
+    },
+    {
+      "expected" : {
+        "bucket" : 13
+      },
+      "input" : {
+        "amount" : "9223372036854775807",
+        "kind" : "bucket"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

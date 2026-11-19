@@ -1,0 +1,21 @@
+[package]
+name = "core-model"
+description = "The category model of the OhMyMoney core: counts over words, places and amounts, its file and its evaluation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-kit.workspace = true
+core-archive.workspace = true
+core-csv.workspace = true
+unicode-segmentation.workspace = true
+unicode-normalization.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
