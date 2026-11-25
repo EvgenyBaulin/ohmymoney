@@ -274,6 +274,9 @@ check-appstore-clean:
 	    (echo "appstore: the bundle has no AppIcon.icns" && exit 1)
 	@if grep -q AppIconDebug "$(STORE_APP)/Contents/Resources/Assets.car"; then \
 	    echo "appstore: the Debug icon is inside the bundle"; exit 1; fi
+	@if plutil -p "$(STORE_APP)/Contents/PlugIns/OhMyMoneyShare.appex/Contents/Info.plist" 2>/dev/null \
+	    | grep -q FALSEPREDICATE; then \
+	    echo "appstore: the Share extension says FALSEPREDICATE, which the store refuses"; exit 1; fi
 	@echo "appstore: no updater inside"
 # The bundle was built to be looked at, not opened: Launch Services learnt of it during the
 # build and would offer it next to the owner's copy. Both the registration and the bundle go.
@@ -1084,13 +1087,14 @@ archive-appstore-ios: generate
 	    $(XCB_TOOLCHAIN) -allowProvisioningUpdates -scheme OhMyMoney-iOS-AppStore \
 	    -configuration AppStore -archivePath $(BUILD_DIR)/OhMyMoney-iOS-AppStore.xcarchive archive
 
-# Upload to App Store Connect with the team's API key (the file lives in
-# ~/.appstoreconnect/private_keys, outside the repository; the two ids are not secret).
-ASC_KEY_ID    := FYVG9DMUSY
+# Upload to App Store Connect. By default through the account Xcode is signed in to: it may use
+# the team's cloud-managed distribution certificate. An API key (ASC_KEY=1) needs the Admin
+# role for that; its file lives in ~/.appstoreconnect/private_keys, the two ids are not secret.
+ASC_KEY_ID    := GL7JLFSAHY
 ASC_ISSUER_ID := aa0d81b8-520d-4495-b0f5-fc7092fb0026
-ASC_AUTH       = -allowProvisioningUpdates \
+ASC_AUTH       = -allowProvisioningUpdates $(if $(ASC_KEY), \
 	    -authenticationKeyPath "$$HOME/.appstoreconnect/private_keys/AuthKey_$(ASC_KEY_ID).p8" \
-	    -authenticationKeyID $(ASC_KEY_ID) -authenticationKeyIssuerID $(ASC_ISSUER_ID)
+	    -authenticationKeyID $(ASC_KEY_ID) -authenticationKeyIssuerID $(ASC_ISSUER_ID))
 
 upload-appstore:
 	@test -d "$(BUILD_DIR)/OhMyMoney-AppStore.xcarchive" || { echo "upload: run make archive-appstore first"; exit 1; }

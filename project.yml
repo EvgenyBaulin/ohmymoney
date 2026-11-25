@@ -223,6 +223,11 @@ targets:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: io.github.EvgenyBaulin.ohmymoney.debug.share
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+        # App Store Connect refuses FALSEPREDICATE ("Invalid Info.plist value"). Until the App
+        # Group is on, the store build asks for more items than any share carries,
+        # so the extension is still never offered.
+        AppStore:
+          OHMYMONEY_SHARE_ACTIVATION_RULE: "extensionItems.@count > 1000000"
 
   OhMyMoney-Share-iOS:
     type: app-extension
@@ -324,7 +329,7 @@ targets:
         INFOPLIST_KEY_NSMicrophoneUsageDescription: OhMyMoney uses the microphone to dictate entries on this device.
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: OhMyMoney converts your speech into entry text on this device, without sending audio for cloud recognition.
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
         SDKROOT: iphoneos
