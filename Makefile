@@ -105,7 +105,7 @@ PYENV_MARKER := $(PYENV)/pandas.ok
 # `bench-app`) are left incremental: the app they open lives in the build folder.
 FRESH_GOALS := build test test-one test-ui test-solo test-slow test-core test-db bench build-ios test-ios \
 	    test-rust build-core-rust \
-	    run-ios build-appstore check-appstore-clean archive-appstore archive-appstore-ios eval-model eval-forecast migration-dry-run \
+	    run-ios build-appstore check-appstore-clean archive-appstore archive-appstore-ios upload-appstore upload-appstore-ios eval-model eval-forecast migration-dry-run \
 	    verify verify-full
 GOALS       := $(or $(MAKECMDGOALS),all)
 FRESH_WRAP  := $(if $(FRESH_ROOT)$(filter 1,$(REUSE_BUILD)),,$(if $(filter $(FRESH_GOALS),$(GOALS)),yes))
@@ -1083,6 +1083,26 @@ archive-appstore-ios: generate
 	    -derivedDataPath $(DERIVED) -clonedSourcePackagesDirPath $(SPM_PKGS) $(XCB_OFFLINE) \
 	    $(XCB_TOOLCHAIN) -allowProvisioningUpdates -scheme OhMyMoney-iOS-AppStore \
 	    -configuration AppStore -archivePath $(BUILD_DIR)/OhMyMoney-iOS-AppStore.xcarchive archive
+
+# Upload to App Store Connect with the team's API key (the file lives in
+# ~/.appstoreconnect/private_keys, outside the repository; the two ids are not secret).
+ASC_KEY_ID    := FYVG9DMUSY
+ASC_ISSUER_ID := aa0d81b8-520d-4495-b0f5-fc7092fb0026
+ASC_AUTH       = -allowProvisioningUpdates \
+	    -authenticationKeyPath "$$HOME/.appstoreconnect/private_keys/AuthKey_$(ASC_KEY_ID).p8" \
+	    -authenticationKeyID $(ASC_KEY_ID) -authenticationKeyIssuerID $(ASC_ISSUER_ID)
+
+upload-appstore:
+	@test -d "$(BUILD_DIR)/OhMyMoney-AppStore.xcarchive" || { echo "upload: run make archive-appstore first"; exit 1; }
+	xcodebuild -exportArchive -archivePath $(BUILD_DIR)/OhMyMoney-AppStore.xcarchive \
+	    -exportPath $(BUILD_DIR)/export-macos -exportOptionsPlist scripts/ExportOptions-appstore-macos.plist \
+	    $(ASC_AUTH)
+
+upload-appstore-ios:
+	@test -d "$(BUILD_DIR)/OhMyMoney-iOS-AppStore.xcarchive" || { echo "upload: run make archive-appstore-ios first"; exit 1; }
+	xcodebuild -exportArchive -archivePath $(BUILD_DIR)/OhMyMoney-iOS-AppStore.xcarchive \
+	    -exportPath $(BUILD_DIR)/export-ios -exportOptionsPlist scripts/ExportOptions-appstore-ios.plist \
+	    $(ASC_AUTH)
 
 # Everything built goes; what was downloaded stays, so the next build needs no network: Xcode's
 # packages (SourcePackages), the sources of GRDB for SwiftPM (spm-sources) and the venv of pandas.

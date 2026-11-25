@@ -32,8 +32,8 @@ settings:
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
     ENABLE_HARDENED_RUNTIME: NO
-    MARKETING_VERSION: 2.21.0
-    CURRENT_PROJECT_VERSION: 33
+    MARKETING_VERSION: 3.0.0
+    CURRENT_PROJECT_VERSION: 34
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_STRICT_CONCURRENCY: complete
     DEAD_CODE_STRIPPING: YES
@@ -293,6 +293,7 @@ targets:
       - path: Apps/macOS/Resources/Strings
       # The owner's Icon Composer icon, the same file as the Mac app: one icon on every device.
       - path: Apps/macOS/Resources/AppIcon.icon
+      - path: Apps/macOS/Resources/PrivacyInfo.xcprivacy
       - path: Schema
         type: folder
         buildPhase: resources
