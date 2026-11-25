@@ -69,6 +69,10 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
   func testMainEnglishLight() throws { try main(.english, dark: false) }
   func testMainEnglishDark() throws { try main(.english, dark: true) }
 
+  /// The App Store pictures: five sections, light, 1440 × 900 pt on a 2× display = 2880 × 1800 px.
+  func testStoreRussian() throws { try store(.russian) }
+  func testStoreEnglish() throws { try store(.english) }
+
   func testSettingsRussianLight() throws { try settings(.russian, dark: false) }
   func testSettingsRussianDark() throws { try settings(.russian, dark: true) }
   func testSettingsEnglishLight() throws { try settings(.english, dark: false) }
@@ -368,6 +372,79 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
     let whatIf = screenWindow(
       WhatIfWindow(deps: deps), idiom: .mac, width: 1_120, height: 760)
     try shoot(whatIf, "what-if", run)
+  }
+
+  /// A window that keeps exactly the frame it is given, even where the screen is smaller.
+  private final class StoreWindow: NSWindow {
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect {
+      frameRect
+    }
+  }
+
+  /// The view drawn by itself at exactly 2× (2880 × 1800 px for the 1440 × 900 pt window). The
+  /// window server's picture of the window is blank when the screen is locked or the test host
+  /// has no screen-recording right, so the store pictures do not depend on it; the glass of the
+  /// sidebar and toolbar is then drawn flat.
+  private func storePicture(of window: NSWindow, to file: URL) throws {
+    // The frame view holds the sidebar and the toolbar too, which the content view does not.
+    let view = try XCTUnwrap(window.contentView?.superview ?? window.contentView)
+    let rep = try XCTUnwrap(
+      NSBitmapImageRep(
+        bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+        bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+        colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
+    rep.size = view.bounds.size
+    view.cacheDisplay(in: view.bounds, to: rep)
+    try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: file)
+  }
+
+  /// `…/tmp/store-screens/mac/<ru|en>/0N-<section>.png`; the folder is printed in the log.
+  private func store(_ language: AppLanguage.Choice) throws {
+    guard active else { return }
+    _ = begin(language, dark: false)
+    let code = language == .english ? "en" : "ru"
+    let folder = FileManager.default.temporaryDirectory
+      .appendingPathComponent("store-screens/mac/\(code)", isDirectory: true)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    let sections: [(String, MainWindow.Section)] = [
+      ("01-overview", .overview), ("02-operations", .operations), ("03-planning", .planning),
+      ("04-capital", .capital), ("05-debts", .debts),
+    ]
+    for (name, section) in sections {
+      let actions = OperationActions()
+      let root =
+        AppScenes.root(deps, window: .main, launches: false) { deps in
+          MainWindow(
+            deps: deps, actions: actions, opensDetails: false, selection: .section(section))
+        }
+        .environment(\.windowWidth, size.width)
+        .defaultAppStorage(defaults)
+      let controller = NSHostingController(rootView: root)
+      controller.sceneBridgingOptions = [.toolbars]
+      let window = StoreWindow(
+        contentRect: CGRect(origin: .zero, size: size),
+        styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+        backing: .buffered, defer: false)
+      window.isReleasedWhenClosed = false
+      window.contentViewController = controller
+      window.toolbarStyle = .unified
+      window.setFrame(CGRect(origin: CGPoint(x: 0, y: 40), size: size), display: true)
+      window.orderFront(nil)
+      windows.append(window)
+      // Lists and charts fill in after the first layout.
+      for _ in 0..<12 {
+        RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+        settle(window, passes: 20)
+      }
+      window.appearance = NSAppearance(named: .aqua)
+      settle(window, passes: 40)
+      try storePicture(of: window, to: folder.appendingPathComponent(name + ".png"))
+      window.contentViewController = nil
+      window.contentView = nil
+      window.close()
+      windows.removeAll { $0 === window }
+    }
+    print("STORE-SCREENS: \(folder.path)")
   }
 
   private func settings(_ language: AppLanguage.Choice, dark: Bool) throws {
