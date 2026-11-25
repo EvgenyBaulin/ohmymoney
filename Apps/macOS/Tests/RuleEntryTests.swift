@@ -44,14 +44,15 @@ final class RuleEntryTests: XCTestCase {
     let late = CalendarContext.utc.moment(day, hour: 23, minute: 40)
     draft.takeTheMomentOfSaving(now: late)
     XCTAssertNil(draft.ruleSubject(calendar: .utc).minuteOfDay)
-    XCTAssertEqual(draft.draftForSaving.occurredAt, CalendarContext.utc.noon(of: day))
+    // The operation is saved at the moment of saving, so a count made before it stays before it.
+    XCTAssertEqual(draft.draftForSaving.occurredAt, late)
 
     draft.setDate(CalendarContext.utc.moment(day, hour: 22, minute: 15), today: day)
     XCTAssertEqual(draft.ruleSubject(calendar: .utc).minuteOfDay, 22 * 60 + 15)
     XCTAssertEqual(draft.draftForSaving.occurredAt, draft.draft.occurredAt)
     draft.setDate(CalendarContext.utc.noon(of: day), today: day)
     XCTAssertEqual(draft.ruleSubject(calendar: .utc).minuteOfDay, 12 * 60)
-    XCTAssertEqual(draft.draftForSaving.occurredAt, CalendarContext.utc.noon(of: day) + 1)
+    XCTAssertEqual(draft.draftForSaving.occurredAt, CalendarContext.utc.noon(of: day))
   }
 
   private func groceriesRule(_ extra: [RuleAction] = []) -> Rule {
