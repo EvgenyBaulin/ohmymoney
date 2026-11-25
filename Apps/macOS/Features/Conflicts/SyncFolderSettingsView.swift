@@ -14,6 +14,27 @@ struct SyncFolderSettingsView: View {
 
   var body: some View {
     folderSection
+    if let cloudKit = coordinator.cloudKit, cloudKit.isVisible {
+      Section {
+        Toggle(
+          ConflictText.t("sync.cloudKit.enabled", environment),
+          isOn: Binding(
+            get: { cloudKit.isEnabled },
+            set: { coordinator.setCloudKitEnabled($0) })
+        )
+        .accessibilityIdentifier("sync.cloudKit.enabled")
+        if let reason = cloudKit.unavailableReasonKey {
+          Text(verbatim: ConflictText.t(reason, environment))
+            .appFont(.caption)
+            .secondaryInk()
+            .lineLimit(1)
+            .accessibilityIdentifier("sync.cloudKit.unavailable")
+        }
+      } footer: {
+        Text(verbatim: ConflictText.t("sync.cloudKit.note", environment))
+      }
+      .task { await coordinator.refreshCloudKitAccount() }
+    }
     CloudDrivesSection(coordinator: coordinator)
     SyncBootstrapSection(coordinator: coordinator)
     SyncKeySection()

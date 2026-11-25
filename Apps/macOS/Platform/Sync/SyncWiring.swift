@@ -105,7 +105,7 @@ enum SyncWiring {
       exchange: exchange, bookmarks: bookmarks, protectedFolders: { protected.all },
       notifier: notifier ?? SystemSyncNotifier(), defaults: defaults,
       snapshotCodec: RecoveryPayloadCodec(store: keyStore, purpose: .snapshot),
-      remoteFolder: CloudKitSync.makeFolder(defaults: defaults))
+      cloudKit: CloudKitSyncSettings(defaults: defaults))
     // A drive the owner connected earlier is taken up again; its files are read lazily.
     if let drive = CloudDriveSelection.selected(in: defaults),
       let folder = CloudDriveConnection().makeFolder(drive)

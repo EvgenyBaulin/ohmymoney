@@ -2431,6 +2431,57 @@
         }
       }
     },
+    "sync.cloudKit.enabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync through iCloud"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация через iCloud"
+          }
+        }
+      }
+    },
+    "sync.cloudKit.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal files are encrypted on this device before being sent to your private iCloud database. Turn on this switch on every device."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы журнала шифруются на этом устройстве перед отправкой в вашу приватную базу iCloud. Включите этот переключатель на каждом устройстве."
+          }
+        }
+      }
+    },
+    "sync.cloudKit.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud is unavailable on this device."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud недоступен на этом устройстве."
+          }
+        }
+      }
+    },
     "sync.conflicts.banner": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",

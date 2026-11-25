@@ -18,6 +18,13 @@ configs:
   AppStore: release
 
 settings:
+  configs:
+    # The store build is signed with the team's profiles (automatic): iCloud needs one. The
+    # checks that build it without a profile turn signing off (`make build-appstore`).
+    AppStore:
+      CODE_SIGN_STYLE: Automatic
+      CODE_SIGN_IDENTITY: Apple Development
+      DEVELOPMENT_TEAM: J7PBDJNTAH
   base:
     SWIFT_VERSION: "6.0"
     MACOSX_DEPLOYMENT_TARGET: "26.0"
@@ -146,7 +153,7 @@ targets:
         Release:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DIRECT_DISTRIBUTION
         AppStore:
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE OHMYMONEY_CLOUDKIT
           CODE_SIGN_ENTITLEMENTS: Apps/macOS/Resources/OhMyMoney-AppStore.entitlements
           # Nothing here to feed, and nothing to launch.
           SU_FEED_URL: ""
@@ -327,6 +334,9 @@ targets:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG IOS_APP
         Release:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: IOS_APP
+        AppStore:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: IOS_APP OHMYMONEY_CLOUDKIT
+          CODE_SIGN_ENTITLEMENTS: Apps/iOS/Resources/OhMyMoney-iOS-AppStore.entitlements
 
   # Logic only, no windows: the lock, the two data sets, the folder. It runs inside the phone app
   # on a Simulator (`xcodebuild test -scheme OhMyMoney-iOS`).
@@ -369,6 +379,9 @@ targets:
         SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
         BUNDLE_LOADER: "$(TEST_HOST)"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/OhMyMoney.app/OhMyMoney"
+      configs:
+        AppStore:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) OHMYMONEY_CLOUDKIT"
 
   OhMyMoneyTests:
     type: bundle.unit-test
@@ -398,6 +411,9 @@ targets:
         INFOPLIST_KEY_NSPrincipalClass: OhMyMoneyTestBundlePrincipal
         BUNDLE_LOADER: "$(TEST_HOST)"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/OhMyMoney.app/Contents/MacOS/OhMyMoney"
+      configs:
+        AppStore:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) OHMYMONEY_CLOUDKIT"
 
   OhMyMoneyUITests:
     type: bundle.ui-testing
@@ -454,6 +470,15 @@ schemes:
     build:
       targets:
         OhMyMoney: all
+    run:
+      config: AppStore
+    archive:
+      config: AppStore
+
+  OhMyMoney-iOS-AppStore:
+    build:
+      targets:
+        OhMyMoney-iOS: all
     run:
       config: AppStore
     archive:

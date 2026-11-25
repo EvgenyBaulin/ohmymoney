@@ -27,13 +27,15 @@ final class SyncCoordinator {
   private(set) var bootstrap: SyncBootstrapState = .idle
 
   let exchange: SyncExchange?
+  let cloudKit: CloudKitSyncSettings?
   private let bookmarks: BookmarkStore
   private let protectedFolders: @Sendable () -> [URL]
   private let notifier: any SyncNotifying
   private let defaults: UserDefaults
   private let snapshotCodec: any PayloadCodec
   private var remoteFolder: TransportExchangeFolder?
-  private let wiredRemoteFolder: TransportExchangeFolder?
+  private var wiredRemoteFolder: TransportExchangeFolder?
+  private var folderRevision = 0
   /// A chosen cloud drive, as opposed to the CloudKit folder the wiring made.
   private(set) var usesDrive = false
   private var isRunning = false
@@ -51,9 +53,11 @@ final class SyncCoordinator {
     protectedFolders: @escaping @Sendable () -> [URL] = { [] },
     notifier: any SyncNotifying = SystemSyncNotifier(), defaults: UserDefaults = .standard,
     snapshotCodec: any PayloadCodec = IdentityCodec(),
-    remoteFolder: TransportExchangeFolder? = nil
+    remoteFolder: TransportExchangeFolder? = nil,
+    cloudKit: CloudKitSyncSettings? = nil
   ) {
     self.exchange = exchange
+    self.cloudKit = cloudKit
     self.bookmarks = bookmarks
     self.protectedFolders = protectedFolders
     self.notifier = notifier
@@ -63,6 +67,43 @@ final class SyncCoordinator {
     self.wiredRemoteFolder = remoteFolder
     self.status = .notConfigured
     refreshFolderName()
+  }
+
+  /// Replaces the optional wired transport without changing the outbox or immutable history.
+  /// A connected drive keeps priority; disconnecting it uses the latest wired transport.
+  func setWiredRemoteFolder(_ folder: TransportExchangeFolder?, thenSync: Bool = true) {
+    guard wiredRemoteFolder !== folder else { return }
+    wiredRemoteFolder = folder
+    guard !usesDrive else { return }
+    remoteFolder = folder
+    folderChanged(thenSync: thenSync)
+  }
+
+  func setCloudKitEnabled(_ enabled: Bool) {
+    guard let cloudKit, cloudKit.isVisible else { return }
+    cloudKit.setEnabled(enabled)
+    if !enabled { setWiredRemoteFolder(nil, thenSync: false) }
+    // A running exchange finishes its captured folder, then takes up the new setting.
+    folderRevision += 1
+    Task { await syncNow() }
+  }
+
+  func refreshCloudKitAccount() async {
+    guard let cloudKit else { return }
+    let folder = await cloudKit.refreshFolder()
+    setWiredRemoteFolder(folder, thenSync: false)
+  }
+
+  private func folderChanged(thenSync: Bool) {
+    folderRevision += 1
+    debounce?.cancel()
+    folderName = nil
+    refreshFolderName()
+    if !isRunning {
+      status = .notConfigured
+      refresh()
+    }
+    if thenSync { Task { await syncNow() } }
   }
 
   /// Whether this database exchanges at all.
@@ -116,16 +157,12 @@ final class SyncCoordinator {
     if let folder {
       remoteFolder = folder
       usesDrive = true
-      folderName = ""
       exchange.map { try? $0.setRecording(true) }
-      if thenSync { Task { await syncNow() } }
     } else {
       remoteFolder = wiredRemoteFolder
       usesDrive = false
-      folderName = nil
-      refreshFolderName()
-      if !hasFolder { status = .notConfigured }
     }
+    folderChanged(thenSync: thenSync)
   }
 
   /// «Не обмениваться»: the folder is forgotten. Nothing in it is deleted, and nothing that
@@ -232,13 +269,25 @@ final class SyncCoordinator {
   /// One exchange: out, in, conflicts. Does nothing while one runs or when no folder is chosen.
   func syncNow() async {
     guard let exchange, !isRunning, !isStopped else { return }
+    isRunning = true
+    var revision = folderRevision
+    let preferenceRevision = cloudKit?.preferenceRevision
+    defer {
+      isRunning = false
+      if revision != folderRevision || preferenceRevision != cloudKit?.preferenceRevision {
+        status = .notConfigured
+        refresh()
+        if !isStopped { Task { await syncNow() } }
+      }
+    }
+    if !usesDrive, cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
+    revision = folderRevision
+    guard !isStopped else { return }
     guard hasFolder else {
       status = .notConfigured
       return
     }
-    isRunning = true
     status = .running
-    defer { isRunning = false }
     guard let access = openFolder() else {
       fail(.folderMissing)
       return
@@ -350,6 +399,7 @@ final class SyncCoordinator {
     backups: BackupService, schema: any SchemaSource = BundleSchemaSource(),
     target: URL = AppPaths.pendingReplacementURL
   ) async -> BootstrapResult {
+    if !usesDrive, cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
     guard let exchange, hasFolder else { return .notConfigured }
     guard !exchange.holdsOwnerData else {
       AppLog.warning("sync.bootstrapRefused", .db, "the database holds books; no snapshot is taken")
@@ -393,6 +443,7 @@ final class SyncCoordinator {
   func lookForSnapshot() async {
     if case .loading = bootstrap { return }
     if case .staged = bootstrap { return }
+    if !usesDrive, cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
     guard let exchange, hasFolder, !exchange.holdsOwnerData else {
       bootstrap = .idle
       return

@@ -3,11 +3,13 @@ import AppDatabase
 import CloudKit
 import Foundation
 
-/// No container is constructed unless both the build and this device explicitly opt in.
-/// The container identifier is supplied after provisioning; it has no shipping default.
+/// No exchange container is constructed unless the build and this device explicitly opt in.
 enum CloudKitSync {
+  /// Device-local opt-in, absent/false by default; never carried by the exchange or archive.
   static let enabledKey = "sync.cloudKit.enabled"
+  /// Optional device-local container override for provisioning and tests.
   static let containerKey = "sync.cloudKit.container"
+  static let defaultContainerIdentifier = "iCloud.io.github.EvgenyBaulin.ohmymoney"
 
   static var isCompiledIn: Bool {
     #if OHMYMONEY_CLOUDKIT
@@ -17,11 +19,16 @@ enum CloudKitSync {
     #endif
   }
 
+  static func containerIdentifier(defaults: UserDefaults) -> String? {
+    let identifier = defaults.string(forKey: containerKey) ?? defaultContainerIdentifier
+    guard identifier.hasPrefix("iCloud."), identifier.count > "iCloud.".count else { return nil }
+    return identifier
+  }
+
   static func makeFolder(defaults: UserDefaults) -> TransportExchangeFolder? {
     #if OHMYMONEY_CLOUDKIT
       guard defaults.bool(forKey: enabledKey),
-        let identifier = defaults.string(forKey: containerKey),
-        identifier.hasPrefix("iCloud."), identifier.count > "iCloud.".count
+        let identifier = containerIdentifier(defaults: defaults)
       else { return nil }
       return TransportExchangeFolder(
         transport: CloudKitFileTransport(

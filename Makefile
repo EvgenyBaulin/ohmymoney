@@ -105,7 +105,7 @@ PYENV_MARKER := $(PYENV)/pandas.ok
 # `bench-app`) are left incremental: the app they open lives in the build folder.
 FRESH_GOALS := build test test-one test-ui test-solo test-slow test-core test-db bench build-ios test-ios \
 	    test-rust build-core-rust \
-	    run-ios build-appstore check-appstore-clean archive-appstore eval-model eval-forecast migration-dry-run \
+	    run-ios build-appstore check-appstore-clean archive-appstore archive-appstore-ios eval-model eval-forecast migration-dry-run \
 	    verify verify-full
 GOALS       := $(or $(MAKECMDGOALS),all)
 FRESH_WRAP  := $(if $(FRESH_ROOT)$(filter 1,$(REUSE_BUILD)),,$(if $(filter $(FRESH_GOALS),$(GOALS)),yes))
@@ -239,7 +239,7 @@ run-ios-go:
 # other configuration, so without this its warnings were read by nobody (`check-warnings`).
 build-appstore: generate
 	@mkdir -p $(LOGS)
-	set -o pipefail; $(XCB) -scheme $(SCHEME_STORE) -configuration AppStore build \
+	set -o pipefail; $(XCB) CODE_SIGNING_ALLOWED=NO -scheme $(SCHEME_STORE) -configuration AppStore build \
 	    2>&1 | tee $(LOGS)/build-appstore.log
 
 # «В сборке для App Store Sparkle нет вообще». Not a promise in a document
@@ -1072,9 +1072,17 @@ install: build-dir
 	    rm -rf "$(INSTALL_TMP)"; \
 	    echo "install: $$(basename "$$zip" .zip) is in /Applications, not opened"
 
+# The store archives are signed with the team of the project (automatic signing, project.yml):
+# the profile with iCloud comes from the account Xcode is signed in to.
 archive-appstore: generate
-	$(XCB) -scheme $(SCHEME_STORE) -configuration AppStore \
+	$(XCB_BASE) -allowProvisioningUpdates -scheme $(SCHEME_STORE) -configuration AppStore \
 	    -archivePath $(BUILD_DIR)/OhMyMoney-AppStore.xcarchive archive
+
+archive-appstore-ios: generate
+	$(AWAKE) $(TMO) $(XCB_TIME) xcodebuild -project $(PROJECT) -destination 'generic/platform=iOS' \
+	    -derivedDataPath $(DERIVED) -clonedSourcePackagesDirPath $(SPM_PKGS) $(XCB_OFFLINE) \
+	    $(XCB_TOOLCHAIN) -allowProvisioningUpdates -scheme OhMyMoney-iOS-AppStore \
+	    -configuration AppStore -archivePath $(BUILD_DIR)/OhMyMoney-iOS-AppStore.xcarchive archive
 
 # Everything built goes; what was downloaded stays, so the next build needs no network: Xcode's
 # packages (SourcePackages), the sources of GRDB for SwiftPM (spm-sources) and the venv of pandas.
