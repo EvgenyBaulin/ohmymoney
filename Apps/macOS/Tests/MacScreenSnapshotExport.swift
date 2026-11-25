@@ -70,8 +70,8 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
   func testMainEnglishDark() throws { try main(.english, dark: true) }
 
   /// The App Store pictures: five sections, light, 1440 × 900 pt on a 2× display = 2880 × 1800 px.
-  func testStoreRussian() throws { try store(.russian) }
-  func testStoreEnglish() throws { try store(.english) }
+  func testStoreRussian() async throws { try await store(.russian) }
+  func testStoreEnglish() async throws { try await store(.english) }
 
   func testSettingsRussianLight() throws { try settings(.russian, dark: false) }
   func testSettingsRussianDark() throws { try settings(.russian, dark: true) }
@@ -381,27 +381,68 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
     }
   }
 
-  /// The view drawn by itself at exactly 2× (2880 × 1800 px for the 1440 × 900 pt window). The
-  /// window server's picture of the window is blank when the screen is locked or the test host
-  /// has no screen-recording right, so the store pictures do not depend on it; the glass of the
-  /// sidebar and toolbar is then drawn flat.
-  private func storePicture(of window: NSWindow, to file: URL) throws {
-    // The frame view holds the sidebar and the toolbar too, which the content view does not.
-    let view = try XCTUnwrap(window.contentView?.superview ?? window.contentView)
-    let rep = try XCTUnwrap(
-      NSBitmapImageRep(
-        bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
-        bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
-        colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
-    rep.size = view.bounds.size
-    view.cacheDisplay(in: view.bounds, to: rep)
-    try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: file)
+  /// The app's own pipeline over the book, run to its end: «Можно отложить» and the other blocks
+  /// that wait for the full run would otherwise say «Считается, ожидайте» in the picture.
+  private func runPipeline() async {
+    let snapshot = book(today: environment.today)
+    compute.attach(
+      ComputeSources(
+        loadData: { mark, today, _ in
+          DataSnapshot.build(
+            dataset: snapshot.dataset, calendar: .system, today: today,
+            context: SnapshotContext(rubPerUnit: [.usd: 95, .eur: 103]),
+            version: DataVersion(load: mark))
+        },
+        refineRates: { RefinementResult() }),
+      changes: nil)
+    compute.run()
+    for _ in 0..<600 where !compute.states.run.hasEnded {
+      try? await Task.sleep(for: .milliseconds(50))
+    }
   }
 
-  /// `…/tmp/store-screens/mac/<ru|en>/0N-<section>.png`; the folder is printed in the log.
-  private func store(_ language: AppLanguage.Choice) throws {
+  /// Runs the window until a table beside the sidebar holds rows: «Операции» fills its table in
+  /// `onAppear`, after the first layout.
+  private func waitForTableRows(in window: NSWindow) async {
+    let deadline = Date().addingTimeInterval(30)
+    while Date() < deadline {
+      settle(window, passes: 2)
+      try? await Task.sleep(for: .milliseconds(50))
+      var tables: [NSTableView] = []
+      if let content = window.contentView { Self.allSubviews(of: content, into: &tables) }
+      let sidebar = window.contentView.flatMap { Self.sidebarScroll(in: $0) }
+      if tables.contains(where: { $0.enclosingScrollView !== sidebar && $0.numberOfRows > 0 }) {
+        settle(window, passes: 15)
+        return
+      }
+    }
+    XCTFail("The Operations table never got rows before the picture")
+  }
+
+  /// The window server's picture, glass and sidebar included, taken again until two in a row
+  /// agree. It needs an unlocked screen and a 2× display: 1440 × 900 pt is then 2880 × 1800 px,
+  /// the size the store takes; any other size fails rather than writing a picture it refuses.
+  private func storePicture(of window: NSWindow, to file: URL) throws {
+    var last = Data()
+    for _ in 0..<15 {
+      settle(window, passes: 15)
+      let png = try picture(of: window)
+      if png == last { break }
+      last = png
+    }
+    let rep = try XCTUnwrap(NSBitmapImageRep(data: last))
+    XCTAssertEqual(rep.pixelsWide, Int(size.width * 2), "the picture is not 2880 px wide")
+    XCTAssertEqual(rep.pixelsHigh, Int(size.height * 2), "the picture is not 1800 px high")
+    try last.write(to: file)
+  }
+
+  /// `…/tmp/store-screens/mac/<ru|en>/0N-<section>.png`; the folder is printed in the log. The
+  /// title is the plain name: the «DEBUG» badge of the test host is not the app the store sells.
+  private func store(_ language: AppLanguage.Choice) async throws {
     guard active else { return }
+    executionTimeAllowance = 600
     _ = begin(language, dark: false)
+    await runPipeline()
     let code = language == .english ? "en" : "ru"
     let folder = FileManager.default.temporaryDirectory
       .appendingPathComponent("store-screens/mac/\(code)", isDirectory: true)
@@ -415,7 +456,8 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
       let root =
         AppScenes.root(deps, window: .main, launches: false) { deps in
           MainWindow(
-            deps: deps, actions: actions, opensDetails: false, selection: .section(section))
+            deps: deps, actions: actions, opensDetails: false, selection: .section(section),
+            showsBuildBadge: false)
         }
         .environment(\.windowWidth, size.width)
         .defaultAppStorage(defaults)
@@ -429,15 +471,15 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
       window.contentViewController = controller
       window.toolbarStyle = .unified
       window.setFrame(CGRect(origin: CGPoint(x: 0, y: 40), size: size), display: true)
+      window.appearance = NSAppearance(named: .aqua)
       window.orderFront(nil)
       windows.append(window)
-      // Lists and charts fill in after the first layout.
-      for _ in 0..<12 {
-        RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+      if section == .operations { await waitForTableRows(in: window) }
+      // Charts and cards fill in after the first layout.
+      for _ in 0..<6 {
+        try? await Task.sleep(for: .milliseconds(300))
         settle(window, passes: 20)
       }
-      window.appearance = NSAppearance(named: .aqua)
-      settle(window, passes: 40)
       try storePicture(of: window, to: folder.appendingPathComponent(name + ".png"))
       window.contentViewController = nil
       window.contentView = nil

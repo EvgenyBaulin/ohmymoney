@@ -403,16 +403,19 @@ struct MainWindow: View {
   init(
     deps: AppDependencies, actions: OperationActions = OperationActions(),
     opensDetails: Bool = false, selection: SidebarItem = .section(.overview),
-    operations: OperationsScreenState = OperationsScreenState()
+    operations: OperationsScreenState = OperationsScreenState(), showsBuildBadge: Bool = true
   ) {
     self.deps = deps
     self.opensDetails = opensDetails
+    self.showsBuildBadge = showsBuildBadge
     _overviewActions = State(initialValue: actions)
     _selection = State(initialValue: selection)
     _operations = State(initialValue: operations)
   }
 
   private let opensDetails: Bool
+  /// The «DEBUG» badge of the title; the App Store pictures, taken in a Debug test host, drop it.
+  private let showsBuildBadge: Bool
 
   private var environment: AppEnvironment { deps.environment }
   private var store: TransactionsStore { deps.store }
@@ -962,7 +965,7 @@ struct MainWindow: View {
   private var windowTitle: String {
     var badges: [String] = []
     #if DEBUG
-      badges.append(environment.language("common.debugBadge"))
+      if showsBuildBadge { badges.append(environment.language("common.debugBadge")) }
     #endif
     if let dataSet = AppPaths.dataSet {
       badges.append(
