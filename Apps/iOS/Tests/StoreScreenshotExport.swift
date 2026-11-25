@@ -1,4 +1,5 @@
 import AppCore
+import AppDatabase
 import SwiftUI
 import UIKit
 import XCTest
@@ -38,21 +39,27 @@ final class StoreScreenshotExport: XCTestCase {
     ("05-debts", .more(.debts)),
   ]
 
-  private func export(_ device: Device, _ language: AppLanguage.Choice) async throws {
+  private func export(_ device: Device, _ language: AppLanguage.Choice, dark: Bool) async throws {
     guard Self.enabled else { return }
     executionTimeAllowance = 300
     let code = language == .english ? "en" : "ru"
     let folder = FileManager.default.temporaryDirectory
       .appendingPathComponent("store-screens", isDirectory: true)
       .appendingPathComponent(device.folder, isDirectory: true)
-      .appendingPathComponent(code, isDirectory: true)
+      .appendingPathComponent("\(code)-\(dark ? "dark" : "light")", isDirectory: true)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     let harness = try await PhoneHarness.make(language: language, now: ScreenSnapshots.fixedNow)
+    // «Операции» lists what the database holds, not the pipeline's book: the same book is
+    // written into the test database too, or the list would stand empty.
+    let set = SampleDataGenerator(seed: 20_261_112).generate(
+      months: 6, endingOn: harness.environment.today, calendar: .system, language: code
+    ).withEveryFeature(seed: 20_261_112, calendar: .system, language: code)
+    try XCTUnwrap(harness.environment.transactions).insert(HistoryBatch(sample: set))
     let before = harness.environment.theme.themeID
     harness.environment.theme.themeID = try XCTUnwrap(ThemeID(rawValue: "01"))
     for (name, screen) in Self.screens {
       let shown = PhoneScreenRegistry.open(
-        screen, in: harness, size: device.size, dark: false, idiom: device.idiom)
+        screen, in: harness, size: device.size, dark: dark, idiom: device.idiom)
       // Lists fill and headers fade in after the first layout: give the run loop real time.
       for _ in 0..<5 {
         try await Task.sleep(for: .milliseconds(600))
@@ -78,8 +85,12 @@ final class StoreScreenshotExport: XCTestCase {
       .image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
   }
 
-  func testPhoneRussian() async throws { try await export(Self.phone, .russian) }
-  func testPhoneEnglish() async throws { try await export(Self.phone, .english) }
-  func testPadRussian() async throws { try await export(Self.pad, .russian) }
-  func testPadEnglish() async throws { try await export(Self.pad, .english) }
+  func testPhoneRussianLight() async throws { try await export(Self.phone, .russian, dark: false) }
+  func testPhoneRussianDark() async throws { try await export(Self.phone, .russian, dark: true) }
+  func testPhoneEnglishLight() async throws { try await export(Self.phone, .english, dark: false) }
+  func testPhoneEnglishDark() async throws { try await export(Self.phone, .english, dark: true) }
+  func testPadRussianLight() async throws { try await export(Self.pad, .russian, dark: false) }
+  func testPadRussianDark() async throws { try await export(Self.pad, .russian, dark: true) }
+  func testPadEnglishLight() async throws { try await export(Self.pad, .english, dark: false) }
+  func testPadEnglishDark() async throws { try await export(Self.pad, .english, dark: true) }
 }
