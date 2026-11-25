@@ -70,8 +70,10 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
   func testMainEnglishDark() throws { try main(.english, dark: true) }
 
   /// The App Store pictures: five sections, light, 1440 × 900 pt on a 2× display = 2880 × 1800 px.
-  func testStoreRussian() async throws { try await store(.russian) }
-  func testStoreEnglish() async throws { try await store(.english) }
+  func testStoreRussianLight() async throws { try await store(.russian, dark: false) }
+  func testStoreRussianDark() async throws { try await store(.russian, dark: true) }
+  func testStoreEnglishLight() async throws { try await store(.english, dark: false) }
+  func testStoreEnglishDark() async throws { try await store(.english, dark: true) }
 
   func testSettingsRussianLight() throws { try settings(.russian, dark: false) }
   func testSettingsRussianDark() throws { try settings(.russian, dark: true) }
@@ -422,7 +424,7 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
   /// The window server's picture, glass and sidebar included, taken again until two in a row
   /// agree. It needs an unlocked screen and a 2× display: 1440 × 900 pt is then 2880 × 1800 px,
   /// the size the store takes; any other size fails rather than writing a picture it refuses.
-  private func storePicture(of window: NSWindow, to file: URL) throws {
+  private func storePicture(of window: NSWindow, dark: Bool, to file: URL) throws {
     var last = Data()
     for _ in 0..<15 {
       settle(window, passes: 15)
@@ -430,22 +432,37 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
       if png == last { break }
       last = png
     }
-    let rep = try XCTUnwrap(NSBitmapImageRep(data: last))
-    XCTAssertEqual(rep.pixelsWide, Int(size.width * 2), "the picture is not 2880 px wide")
-    XCTAssertEqual(rep.pixelsHigh, Int(size.height * 2), "the picture is not 1800 px high")
-    try last.write(to: file)
+    let captured = try XCTUnwrap(NSBitmapImageRep(data: last))
+    XCTAssertEqual(captured.pixelsWide, Int(size.width * 2), "the picture is not 2880 px wide")
+    XCTAssertEqual(captured.pixelsHigh, Int(size.height * 2), "the picture is not 1800 px high")
+    // The store refuses a picture with an alpha channel: the round corners of the window are
+    // laid on a plain ground of the theme.
+    let (width, height) = (captured.pixelsWide, captured.pixelsHigh)
+    let context = try XCTUnwrap(
+      CGContext(
+        data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+        space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+        bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+    let bounds = CGRect(x: 0, y: 0, width: width, height: height)
+    let ground: CGFloat = dark ? 0.11 : 0.95
+    context.setFillColor(CGColor(red: ground, green: ground, blue: ground, alpha: 1))
+    context.fill(bounds)
+    context.draw(try XCTUnwrap(captured.cgImage), in: bounds)
+    let flat = NSBitmapImageRep(cgImage: try XCTUnwrap(context.makeImage()))
+    try XCTUnwrap(flat.representation(using: .png, properties: [:])).write(to: file)
   }
 
   /// `…/tmp/store-screens/mac/<ru|en>/0N-<section>.png`; the folder is printed in the log. The
   /// title is the plain name: the «DEBUG» badge of the test host is not the app the store sells.
-  private func store(_ language: AppLanguage.Choice) async throws {
+  private func store(_ language: AppLanguage.Choice, dark: Bool) async throws {
     guard active else { return }
     executionTimeAllowance = 600
-    _ = begin(language, dark: false)
+    _ = begin(language, dark: dark)
     await runPipeline()
     let code = language == .english ? "en" : "ru"
     let folder = FileManager.default.temporaryDirectory
-      .appendingPathComponent("store-screens/mac/\(code)", isDirectory: true)
+      .appendingPathComponent(
+        "store-screens/mac/\(code)-\(dark ? "dark" : "light")", isDirectory: true)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     let sections: [(String, MainWindow.Section)] = [
       ("01-overview", .overview), ("02-operations", .operations), ("03-planning", .planning),
@@ -471,7 +488,7 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
       window.contentViewController = controller
       window.toolbarStyle = .unified
       window.setFrame(CGRect(origin: CGPoint(x: 0, y: 40), size: size), display: true)
-      window.appearance = NSAppearance(named: .aqua)
+      window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
       window.orderFront(nil)
       windows.append(window)
       if section == .operations { await waitForTableRows(in: window) }
@@ -480,7 +497,7 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
         try? await Task.sleep(for: .milliseconds(300))
         settle(window, passes: 20)
       }
-      try storePicture(of: window, to: folder.appendingPathComponent(name + ".png"))
+      try storePicture(of: window, dark: dark, to: folder.appendingPathComponent(name + ".png"))
       window.contentViewController = nil
       window.contentView = nil
       window.close()
