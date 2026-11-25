@@ -61,22 +61,6 @@ final class EntryPayingForTests: XCTestCase {
     XCTAssertEqual(memory.answer(for: masha.id), true)
   }
 
-  func testTheRecipientMenuSetsWhoReturnsTheMoneyAndCanMakeItAGift() throws {
-    let model = makeModel()
-    model.draft.amount = AmountE4(whole: 1_000)
-    model.setRecipient(group: .other, person: masha.id, part: 0)
-    XCTAssertEqual(model.payingForPeople, [masha.id])
-    XCTAssertEqual(model.draft.parts[0].debtorPersonId, masha.id)
-    model.setPaysBack(false)
-    XCTAssertEqual(model.draft.parts[0].forPersonId, masha.id)
-    XCTAssertFalse(model.draft.parts[0].reimbursable)
-    model.setRecipient(group: .family, person: nil, part: 0)
-    XCTAssertEqual(model.draft.parts[0].forWhom, .family)
-    XCTAssertNil(model.draft.parts[0].forPersonId)
-    XCTAssertNil(model.draft.parts[0].debtorPersonId)
-    XCTAssertEqual(model.payingForPeople, [])
-  }
-
   private func makeModel() -> EntryDraftModel {
     let model = EntryDraftModel(references: references, transactions: transactions, calendar: .utc)
     model.reload()

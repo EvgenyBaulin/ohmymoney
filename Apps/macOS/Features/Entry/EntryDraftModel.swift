@@ -1005,25 +1005,6 @@ public final class EntryDraftModel {
     }
   }
 
-  /// The recipient menu is the single place that assigns the person of a whole purchase.
-  /// Parts of a split keep their independent recipients and reimbursement settings.
-  func setRecipient(group: ForWhom, person: UUID?, part index: Int) {
-    guard draft.parts.indices.contains(index) else { return }
-    if !isSplit && draft.kind == .expense && canMarkPaidForSomeone {
-      if let person {
-        let paysBack = paysBackMemory.answer(for: person) ?? true
-        choosePayingFor(.somebody(person, paysBack: paysBack))
-      } else {
-        choosePayingFor(.me)
-        draft.parts[0].forWhom = group
-        draft.parts[0].forPersonId = nil
-      }
-    } else {
-      draft.parts[index].forWhom = group
-      draft.parts[index].forPersonId = person
-    }
-  }
-
   public func setPaysBack(_ paysBack: Bool) {
     guard case .somebody(let person, _) = payingFor else { return }
     paysBackMemory.remember(paysBack, for: person)
@@ -1106,18 +1087,6 @@ public final class EntryDraftModel {
   /// this is for a new operation only.
   public var draftForSaving: TransactionDraft {
     var written = draft
-    // Noon represents an unknown purchase time; the clock used while typing is not evidence.
-    if !editsSavedOperation && !momentIsExact && bankFields == nil
-      && stampedAt == nil && answeredCount == nil
-    {
-      written.occurredAt = calendar.noon(of: calendar.day(of: draft.occurredAt))
-    }
-    // One second distinguishes an explicitly chosen noon from the unknown-time sentinel.
-    if momentIsExact,
-      written.occurredAt == calendar.noon(of: calendar.day(of: written.occurredAt))
-    {
-      written.occurredAt = written.occurredAt.addingTimeInterval(1)
-    }
     if incomeIsMoneyBack { written.kind = .reimbursement }
     if let bank = bankFields {
       // What a pasted text of a bank said beyond the line; a field the owner set stays his.

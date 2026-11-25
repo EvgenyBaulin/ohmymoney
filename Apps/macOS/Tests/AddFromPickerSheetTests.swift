@@ -224,6 +224,11 @@ final class AddFromPickerSheetTests: XCTestCase {
       transactions: TransactionRepository(writer: empty.writer), calendar: .utc)
     model.reload()
     let window = show(model)
+    // The event and the debt wait in the block «Дополнительно» until it is opened.
+    if let block = WindowAccessibility.element(identified: "entry.additional", in: window) {
+      WindowAccessibility.press(block)
+      RunLoop.main.run(until: Date().addingTimeInterval(0.4))
+    }
 
     let dashes = menus(in: window).filter { shown($0) == "—" }
     // Category, subcategory, place, event, payment method, debt (the person is in the menu of

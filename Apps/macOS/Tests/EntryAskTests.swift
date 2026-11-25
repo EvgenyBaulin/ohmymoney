@@ -220,7 +220,9 @@ final class EntryAskTests: XCTestCase {
       try EntryHost.history("sofa", in: environment)
     }
     self.host = host
-    let editor = try host.type("sofa 250 31.12.2030", into: try host.line())
+    let soon = CalendarContext.utc.adding(days: 10, to: today)
+    let date = String(format: "%02d.%02d.%04d", soon.day, soon.month, soon.year)
+    let editor = try host.type("sofa 250 \(date)", into: try host.line())
     editor.insertNewline(nil)
     host.settle(0.3)
     let asked = try XCTUnwrap(sheet(of: host), "the question was not asked")
@@ -232,6 +234,31 @@ final class EntryAskTests: XCTestCase {
     XCTAssertEqual(saved.count, 2)
     XCTAssertEqual(saved.first?.transaction.amountE4, AmountE4(whole: 250))
     XCTAssertTrue(try host.planning.scheduled().isEmpty)
+  }
+
+  /// A date far ahead may be a typo of the year: «Да, оставить дату» writes it as it is, «Сегодня»
+  /// moves the operation to today, and the plan is offered too.
+  func testAFarDateAsksToKeepItOrTakeToday() async throws {
+    let host = try await EntryHost { environment in
+      try EntryHost.history("sofa", in: environment)
+    }
+    self.host = host
+    let editor = try host.type("sofa 250 31.12.2030", into: try host.line())
+    editor.insertNewline(nil)
+    host.settle(0.3)
+    let asked = try XCTUnwrap(sheet(of: host), "the question was not asked")
+    let titles = host.views(of: NSButton.self, in: asked.contentView).map(\.title)
+    for key in ["entry.dateConfirm.record", "entry.ahead.today", "entry.ahead.planPayment"] {
+      XCTAssertTrue(
+        titles.contains(host.environment.language(key, table: "Entry")), "\(key) among \(titles)")
+    }
+    try await click(
+      host.environment.language("entry.ahead.today", table: "Entry"), in: asked, host: host,
+      until: { try host.transactions.count() == 2 })
+    let written = try host.transactions.recentEntries(limit: 5).first
+    XCTAssertEqual(
+      written.map { CalendarContext.utc.day(of: $0.transaction.occurredAt) }, today,
+      "«Сегодня» moved the date")
   }
 
   /// «Запланировать платёж» writes a payment of one date instead of the operation, and the line

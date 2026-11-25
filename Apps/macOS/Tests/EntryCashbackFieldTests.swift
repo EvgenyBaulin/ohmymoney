@@ -291,6 +291,7 @@ final class EntryCashbackFieldTests: XCTestCase {
   /// In the window: the panel shows «Кэшбэк» with what the rules of the main account expect as
   /// its placeholder — in whole rubles, as a new account rounds.
   func testThePanelShowsTheCashbackRow() async throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
     let book = try XCTUnwrap(self.book)
     let host = try await EntryHost(prepare: { environment in
       let references = try XCTUnwrap(environment.references)
@@ -305,6 +306,11 @@ final class EntryCashbackFieldTests: XCTestCase {
     })
     self.host = host
     try host.type("350", into: try host.field(prompt: "0"))
+    host.settle()
+    // The expected cashback is no value yet, so «Кэшбэк» waits in «Дополнительно».
+    let additional = try XCTUnwrap(
+      WindowAccessibility.element(identified: "entry.additional", in: host.window))
+    WindowAccessibility.press(additional)
     host.settle()
     // «Сбер» is the main account: its 0.5 % of 350 ₽ is 1.75, which it rounds to 2.
     XCTAssertNoThrow(try host.field(prompt: "≈ 2"), "the placeholder says the expectation")

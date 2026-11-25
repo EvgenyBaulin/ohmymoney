@@ -160,6 +160,9 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     let ahead = try model(on: account, amount: 15_000)
     ahead.draft.occurredAt = noon.addingTimeInterval(61 * 86_400)
     XCTAssertEqual(asked(ahead, money), [.ahead])
+    let near = try model(on: account, amount: 15_000)
+    near.draft.occurredAt = noon.addingTimeInterval(3 * 86_400)
+    XCTAssertEqual(asked(near, money), [.ahead], "the card is only noted")
   }
 
   func testARepeatOfTheLastMinutesIsTheOnlyQuestionOverACardPastItsLimit() async throws {
@@ -169,15 +172,39 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     XCTAssertEqual(asked(again, money), [.repeated])
   }
 
-  func testNearbyFutureDatesDoNotInterruptSaving() throws {
+  /// A date after today asks whether it is a record or a plan (0290), from tomorrow to the
+  /// edge of what reads as a plan; a refund and an edit have no plan to offer, so they are not
+  /// asked until the date is far.
+  func testNearbyFutureDatesAskRecordOrPlanForAnExpense() throws {
     let account = PaymentMethod(name: "Synthetic card")
     for days in [1, 60] {
       let draft = try model(on: account, amount: 250)
       draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: days))
-      XCTAssertNil(
-        EntrySaveQuestions.next(
-          for: draft, environment: environment, money: .init(), now: noon))
+      let question = EntrySaveQuestions.next(
+        for: draft, environment: environment, money: .init(), now: noon)
+      XCTAssertEqual(question?.kind, .ahead, "\(days) days")
+      if case .ahead(let ahead) = question {
+        XCTAssertTrue(ahead.canPlan)
+        XCTAssertFalse(ahead.isFar(environment))
+      }
     }
+    let edited = try model(on: account, amount: 250, editing: true)
+    edited.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 3))
+    XCTAssertNil(
+      EntrySaveQuestions.next(
+        for: edited, environment: environment, money: .init(), now: noon),
+      "a saved operation is not asked about a plan")
+  }
+
+  func testAFarDateOfAnExpenseMayStillBecomeAPlan() throws {
+    let draft = try model(on: PaymentMethod(name: "Synthetic card"), amount: 250)
+    draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 61))
+    guard
+      case .ahead(let ahead) = EntrySaveQuestions.next(
+        for: draft, environment: environment, money: .init(), now: noon)
+    else { return XCTFail("a far date was not asked about") }
+    XCTAssertTrue(ahead.isFar(environment))
+    XCTAssertTrue(ahead.canPlan)
   }
 
   func testEveryKindAndAnEditedDateAskWhenFurtherThanSixtyDaysAway() throws {

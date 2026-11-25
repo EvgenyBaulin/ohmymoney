@@ -138,6 +138,7 @@ final class EntryReconcileDifferenceTests: XCTestCase {
     try TestEnvironment.requireSwiftUIAccessibility()
     let difference = try save(externalId: "reconcile:\(UUID().uuidString):\(UUID().uuidString)")
     let window = show(editor(of: difference))
+    openTheAdditionalFields(of: window)
     XCTAssertFalse(
       elements(in: window) { identifier($0) == "entry.reconcileDifference.locked" }.isEmpty,
       "the panel says why")
@@ -155,6 +156,7 @@ final class EntryReconcileDifferenceTests: XCTestCase {
 
     // The same debt is offered to an ordinary expense.
     let other = show(editor(of: try save(externalId: nil)))
+    openTheAdditionalFields(of: other)
     XCTAssertTrue(
       elements(in: other) { identifier($0) == "entry.reconcileDifference.locked" }.isEmpty)
     let open = try XCTUnwrap(
@@ -178,6 +180,14 @@ final class EntryReconcileDifferenceTests: XCTestCase {
   }
 
   private lazy var environment = AppEnvironment()
+
+  /// The debt and the event wait in the block «Дополнительно» until it is opened.
+  private func openTheAdditionalFields(of window: NSWindow) {
+    guard let block = WindowAccessibility.element(identified: "entry.additional", in: window)
+    else { return }
+    WindowAccessibility.press(block)
+    RunLoop.main.run(until: Date().addingTimeInterval(0.4))
+  }
 
   /// The ↓ panel of `model` in a window of its own, drawn and settled.
   private func show(_ model: EntryDraftModel) -> NSWindow {

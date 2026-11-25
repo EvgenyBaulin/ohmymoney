@@ -384,15 +384,32 @@ struct EntryBar<Accessory: View>: View {
           get: { aheadQuestion != nil }, set: { if !$0 { aheadQuestion = nil } }),
         titleVisibility: .visible, presenting: aheadQuestion
       ) { question in
-        Button(environment.language("entry.dateConfirm.record", table: "Entry")) { recordAhead() }
-        Button(environment.language("entry.ahead.today", table: "Entry")) {
-          guard let model else { return }
-          model.useToday(now: environment.now(), today: environment.today)
-          recordAhead()
+        if question.isFar(environment) {
+          Button(environment.language("entry.dateConfirm.record", table: "Entry")) {
+            recordAhead()
+          }
+          Button(environment.language("entry.ahead.today", table: "Entry")) {
+            guard let model else { return }
+            model.useToday(now: environment.now(), today: environment.today)
+            recordAhead()
+          }
+          if question.canPlan {
+            Button(environment.language(question.planKey, table: "Entry")) {
+              makeAPlan(of: question)
+            }
+          }
+        } else {
+          Button(environment.language("entry.ahead.record", table: "Entry")) { recordAhead() }
+          Button(environment.language(question.planKey, table: "Entry")) {
+            makeAPlan(of: question)
+          }
         }
         Button(environment.language("action.cancel"), role: .cancel) {}
-      } message: { _ in
-        Text(verbatim: environment.language("entry.dateConfirm.message", table: "Entry"))
+      } message: { question in
+        Text(
+          verbatim: environment.language(
+            question.isFar(environment) ? "entry.dateConfirm.message" : "entry.ahead.message",
+            table: "Entry"))
       }
     }
     .background {

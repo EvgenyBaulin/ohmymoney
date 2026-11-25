@@ -156,11 +156,16 @@ final class EntryFieldOrderPanelTests: XCTestCase {
       from: IndexSet(integer: EntryFieldOrder.standard.firstIndex(of: .cashback)!), to: 0)
     let (window, model) = panel(environment)
     XCTAssertTrue(model.showsCashback, "a purchase shows «Кэшбэк»")
+    // «Кэшбэк» is folded in «Дополнительно» while empty; the order puts it first, so the block
+    // opens for the focus.
+    XCTAssertTrue(
+      textFields(in: try XCTUnwrap(window.contentView)).filter { $0.placeholderString == "—" }
+        .isEmpty, "folded before the focus is asked for")
+    model.focusRequest = .first
+    settle(0.6)
     let cashback = try XCTUnwrap(
       textFields(in: try XCTUnwrap(window.contentView)).first { $0.placeholderString == "—" },
       "the field of «Кэшбэк»")
-    model.focusRequest = .first
-    settle()
     let focused = (window.firstResponder as? NSTextView)?.delegate as? NSTextField
     XCTAssertTrue(
       focused === cashback, "the focus is on «\(focused?.placeholderString ?? "nothing")»")

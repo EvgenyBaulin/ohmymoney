@@ -133,13 +133,26 @@ struct DetailsPanel: View {
     .task(id: model.focusRequest) {
       guard let request = model.focusRequest else { return }
       try? await Task.sleep(for: .milliseconds(30))
-      focus =
+      @MainActor func resolved(_ shown: Set<PanelFocus>) -> PanelFocus? {
         model.transfer == nil
-        ? PanelTabOrder.resolve(
-          request, order: fieldOrder ?? environment.entryFieldOrder, shown: shownControls,
-          fullKeyboardAccess: PanelTabOrder.fullKeyboardAccess)
-        : PanelTabOrder.resolveTransfer(
-          request, shown: shownControls, fullKeyboardAccess: PanelTabOrder.fullKeyboardAccess)
+          ? PanelTabOrder.resolve(
+            request, order: fieldOrder ?? environment.entryFieldOrder, shown: shown,
+            fullKeyboardAccess: PanelTabOrder.fullKeyboardAccess)
+          : PanelTabOrder.resolveTransfer(
+            request, shown: shown, fullKeyboardAccess: PanelTabOrder.fullKeyboardAccess)
+      }
+      // The field the order puts first may be in the folded block «Дополнительно»: the block
+      // opens for it, as the owner's order of fields is the one to follow.
+      if let inFold = resolved(controls(openingTheFoldedFields: true)),
+        Self.foldedControls.contains(inFold), !shownControls.contains(inFold)
+      {
+        additionalExpanded = true
+        try? await Task.sleep(for: .milliseconds(60))
+        focus = inFold
+        model.focusRequest = nil
+        return
+      }
+      focus = resolved(shownControls)
       model.focusRequest = nil
     }
     // The data was computed again — the bank's rates among it: «Списано со счёта» reads them
@@ -370,8 +383,52 @@ struct DetailsPanel: View {
       ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
         rows(for: field)
       }
-      if !model.isSplit, model.offersPayingFor, model.shownPayingForWay == .somebody {
-        fieldRow(nil, alone: true) { paysBackBlock }
+      // «За кого» after the fields of the order: Tab from the line reaches the first of them.
+      if model.offersPayingFor || model.payingForWay != nil {
+        payingForRows
+      }
+    }
+  }
+
+  // MARK: За кого
+
+  /// «За кого»: Себе, За другого, Пополам, Поровну — the people, «Вернёт?», and under them what
+  /// comes of it in plain words (`PayingForRules`).
+  @ViewBuilder
+  private var payingForRows: some View {
+    let way = model.shownPayingForWay
+    fieldRow("entry.payingFor") {
+      Picker(
+        selection: Binding(
+          get: { model.shownPayingForWay }, set: { model.choosePayingForWay($0) })
+      ) {
+        ForEach(EntryDraftModel.PayingForWay.allCases, id: \.self) { way in
+          Text(verbatim: t("entry.payingFor.\(way.rawValue)")).tag(way)
+        }
+      } label: {
+        Text(verbatim: t("entry.payingFor"))
+      }
+      .labelsHidden()
+      .modifier(
+        PayingForStyle(arrangement: arrangement, hasRoomForSegments: hasRoomForSegments)
+      )
+      .accessibilityIdentifier("entry.payingFor")
+      .guideTarget("entry.forWhom")
+    }
+    if way != .me {
+      fieldRow(way == .evenly ? "entry.payingFor.people" : "entry.payingFor.person") {
+        payingForPeople(way)
+      }
+    }
+    if way == .somebody {
+      fieldRow(nil, alone: true) { paysBackBlock }
+    } else if let sentence = payingForSentence {
+      fieldRow(nil) {
+        Text(verbatim: sentence)
+          .appFont(.caption)
+          .secondaryInk()
+          .fixedSize(horizontal: false, vertical: true)
+          .accessibilityIdentifier("entry.payingFor.outcome")
       }
     }
   }
@@ -422,6 +479,42 @@ struct DetailsPanel: View {
       case .wide where hasRoomForSegments: content.pickerStyle(.segmented).fixedSize()
       case .wide: content.pickerStyle(.menu).fixedSize()
       case .column: content.pickerStyle(.menu).buttonSizing(.flexible)
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func payingForPeople(_ way: EntryDraftModel.PayingForWay) -> some View {
+    let people = model.payingForPeople
+    let options = model.people.filter { !$0.archived }.map { ($0.id, $0.name) }
+    let slots = way == .evenly ? people.count + 1 : 1
+    buttonRow(spacing: 8).callAsFunction {
+      ForEach(0..<slots, id: \.self) { slot in
+        referencePicker(
+          selection: Binding(
+            get: { slot < people.count ? people[slot] : nil },
+            set: { model.setPayingForPerson($0, slot: slot) }),
+          options: options, adding: .payingFor(slot: slot)
+        )
+        .frame(maxWidth: 160)
+        .accessibilityIdentifier("entry.payingFor.person.\(slot)")
+      }
+    }
+  }
+
+  /// Four ways side by side want about 340 pt in Russian, more than the column has: there they
+  /// are a menu as wide as the column, and in the inspector a menu.
+  private struct PayingForStyle: ViewModifier {
+    let arrangement: Arrangement
+    let hasRoomForSegments: Bool
+
+    func body(content: Content) -> some View {
+      switch arrangement {
+      case .wide where hasRoomForSegments: content.pickerStyle(.segmented)
+      case .wide: content.pickerStyle(.menu)
+      case .column:
+        content.pickerStyle(.menu).buttonSizing(.flexible)
+          .frame(maxWidth: .infinity, alignment: .leading)
       }
     }
   }
@@ -537,13 +630,23 @@ struct DetailsPanel: View {
       }
       .padding(.top, 6)
     } label: {
+      // The identifier stands on the label: on the whole group it would replace the identifiers
+      // of the fields inside.
       Text(verbatim: t("entry.additional")).appFont(.callout)
+        .accessibilityIdentifier("entry.additional")
     }
-    .accessibilityIdentifier("entry.additional")
   }
 
   /// Which controls are on screen, for Tab: by the same conditions the rows are laid by.
-  private var shownControls: Set<PanelFocus> {
+  private var shownControls: Set<PanelFocus> { controls(openingTheFoldedFields: false) }
+
+  /// The controls of the block «Дополнительно» that the panel lays only once it is open.
+  private static let foldedControls: Set<PanelFocus> = [.event, .cashback, .debt]
+
+  /// `openingTheFoldedFields`: the controls as they would be with «Дополнительно» open, to find
+  /// out whether the field the order asks the focus for is in it.
+  private func controls(openingTheFoldedFields open: Bool) -> Set<PanelFocus> {
+    let additionalExpanded = self.additionalExpanded || open
     // Before a kind is chosen only the quick line is there.
     guard showsFields else { return quickLine == nil ? [] : [.quick] }
     if model.transfer != nil {
@@ -558,7 +661,7 @@ struct DetailsPanel: View {
     if !model.isSplit && model.hasQuality && model.has(.quality) { shown.insert(.quality) }
     if model.has(.fromPerson) {
       shown.insert(.forPerson)
-    } else if model.has(.forWhom) {
+    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
       shown.insert(.forWhom)
     }
     if model.has(.place) { shown.insert(.place) }
@@ -711,11 +814,18 @@ struct DetailsPanel: View {
         )
         .focused($focus, equals: .forPerson)
       }
-    } else if model.has(.forWhom) {
+    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
       fieldRow(forWhomKey) {
         forWhomPicker(forPartAt: 0, focusing: true)
       }
     }
+  }
+
+  /// «За кого» above already names the people when the expense is paid for somebody: a second
+  /// «На кого» under it would say the same thing twice. For «Себе» it stays, to tell which of
+  /// my own groups the money went to.
+  private var forWhomIsSaidByPayingFor: Bool {
+    model.offersPayingFor && model.shownPayingForWay != .me
   }
 
   @ViewBuilder
@@ -1729,23 +1839,18 @@ struct DetailsPanel: View {
     Binding(
       get: {
         if let id = part.wrappedValue.forPersonId { return .person(id) }
-        if !model.isSplit, part.wrappedValue.reimbursable,
-          let id = part.wrappedValue.debtorPersonId
-        {
-          return .person(id)
-        }
         return .group(part.wrappedValue.forWhom)
       },
       set: { choice in
         switch choice {
         case .group(let value):
-          guard
-            value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
-              || (!model.isSplit && part.wrappedValue.debtorPersonId != nil)
+          guard value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
           else { return }
-          model.setRecipient(group: value, person: nil, part: index)
+          part.wrappedValue.forWhom = value
+          part.wrappedValue.forPersonId = nil
         case .person(let id):
-          model.setRecipient(group: .other, person: id, part: index)
+          part.wrappedValue.forWhom = .other
+          part.wrappedValue.forPersonId = id
         case .add:
           model.adding = .person(part: index)
         }

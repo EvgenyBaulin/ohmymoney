@@ -24,6 +24,9 @@ struct RepeatQuestion: Identifiable {
 struct AheadQuestion: Identifiable {
   let plan: OperationAhead.Plan
   let day: DateOnly
+  /// The operation may become the plan; a far date of a refund or of a saved operation is asked
+  /// about only as a possible typo of the year.
+  var canPlan = true
   var id: String { "\(plan)-\(day.iso)" }
 
   @MainActor func title(_ environment: AppEnvironment) -> String {
@@ -34,6 +37,11 @@ struct AheadQuestion: Identifiable {
     }
     return environment.language.format(
       "entry.ahead.title", table: "Entry", environment.dates.longDay(day))
+  }
+
+  /// A date so far ahead that it may be a typo of the year: «Да, оставить дату» or «Сегодня».
+  @MainActor func isFar(_ environment: AppEnvironment) -> Bool {
+    OperationAhead.requiresDateConfirmation(on: day, today: environment.today)
   }
 
   /// The key of the button that makes the plan.
@@ -194,12 +202,17 @@ enum EntrySaveQuestions {
     for model: EntryDraftModel, environment: AppEnvironment, money: Money, now: Date
   ) -> Question? {
     let day = environment.calendar.day(of: model.draft.occurredAt)
+    // A date after today asks once whether it is a record or a plan (0290), and every date
+    // further than `OperationAhead.farDays` asks, even where no plan is possible, as it may be
+    // a typo of the year.
+    if let plan = model.planAhead(today: environment.today) {
+      return .ahead(AheadQuestion(plan: plan, day: day))
+    }
     if !model.aheadAnswered,
       OperationAhead.requiresDateConfirmation(on: day, today: environment.today)
     {
       let plan: OperationAhead.Plan = model.draft.kind == .income ? .income : .payment
-      return .ahead(
-        AheadQuestion(plan: plan, day: environment.calendar.day(of: model.draft.occurredAt)))
+      return .ahead(AheadQuestion(plan: plan, day: day, canPlan: false))
     }
     if let same = model.repeatedOperation(now: now) {
       return .repeated(RepeatQuestion(entry: same))

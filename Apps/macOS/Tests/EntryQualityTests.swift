@@ -111,10 +111,11 @@ final class EntryQualityTests: XCTestCase {
     let items = open(menu)
     XCTAssertEqual(items.map(\.title), names)
     XCTAssertTrue(items.allSatisfy { $0.image != nil }, "a symbol for every value")
-    // The kinds are tabs; the recipient and quality are menus.
+    // Only «За кого» of an expense is chosen by segments; the kinds are tabs, the quality is a
+    // menu.
     let typeNames = TransactionKind.allCases.map { environment.language("kind.\($0.rawValue)") }
     let groups = elements(in: window, role: "AXRadioGroup")
-    XCTAssertEqual(groups.count, 0, "The recipient is chosen in its own menu")
+    XCTAssertEqual(groups.count, 1, "«За кого» is the one segmented control")
     for kind in TransactionKind.allCases {
       XCTAssertNotNil(
         WindowAccessibility.element(identified: "entry.kind.\(kind.rawValue)", in: window),
@@ -122,7 +123,7 @@ final class EntryQualityTests: XCTestCase {
     }
     XCTAssertEqual(
       groups.filter { attribute($0, "accessibilityIdentifier") as? String == "entry.payingFor" }
-        .count, 0, "The duplicate recipient selector is absent")
+        .count, 1, "one of them is «За кого»")
     let payingForNames = EntryDraftModel.PayingForWay.allCases.map {
       environment.language("entry.payingFor.\($0.rawValue)", table: "Entry")
     }
@@ -132,7 +133,9 @@ final class EntryQualityTests: XCTestCase {
     }
   }
 
-  func testTheRecipientStaysVisibleWhenSomebodyElseIsChosen() throws {
+  /// «За кого» names the people when an expense is paid for somebody, so «На кого» is not asked
+  /// a second time; the answer of «Вернёт?» stays in the block under it.
+  func testTheRecipientMenuGivesWayToPayingForWhenSomebodyElseIsChosen() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let environment = AppEnvironment()
     let deps = AppDependencies(
@@ -142,9 +145,10 @@ final class EntryQualityTests: XCTestCase {
     model.draft.amount = AmountE4(whole: 1_000)
     model.choosePayingFor(.somebody(UUID(), paysBack: true))
     let window = show(DetailsPanel(model: model), with: deps)
-    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.forWhom", in: window))
-    XCTAssertNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
-    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.payingFor.paysBack", in: window))
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.forWhom", in: window))
+    XCTAssertNotNil(
+      WindowAccessibility.element(identified: "entry.payingFor.paysBackBlock", in: window))
   }
 
   func testTwoPartsHaveRowsWithoutASliderOrAWholeOperationCategory() throws {
@@ -160,8 +164,11 @@ final class EntryQualityTests: XCTestCase {
     XCTAssertNotNil(WindowAccessibility.element(identified: "entry.split.block", in: window))
     XCTAssertNil(WindowAccessibility.element(identified: "quick.split.bar", in: window))
     XCTAssertEqual(
+      // The block of the parts names itself for everything inside it, so the menus are told by
+      // their label.
       elements(in: window, role: "AXPopUpButton").filter {
-        attribute($0, "accessibilityIdentifier") as? String == "entry.category"
+        attribute($0, "accessibilityLabel") as? String
+          == environment.language("entry.category", table: "Entry")
       }.count, 2, "Only the two parts offer a category")
   }
 
