@@ -7,6 +7,17 @@ All notable changes to OhMyMoney are recorded here. The format follows
 The database schema and the transfer-archive format are versioned separately from the app,
 and both move forward only.
 
+## [3.0.1] — 2026-11-30
+
+The first version in the App Store, for Mac, iPhone and iPad, free. Updates come from the App Store
+only; the update feed and releases on GitHub stop.
+
+### Fixed
+
+- **iPhone and iPad: the app no longer closes on its first launch.** On a fresh install the evening
+  reminder showed its explanation before the system asks for notifications, and building that sheet
+  stopped the app. The sheet is now presented as it is, and an answer tapped twice counts once.
+
 ## [2.21.0] — 2026-11-19
 
 A credit card as its own card of a bank, a card with its own balance, partial payments of planned

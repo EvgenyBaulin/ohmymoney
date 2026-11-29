@@ -32,8 +32,8 @@ settings:
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
     ENABLE_HARDENED_RUNTIME: NO
-    MARKETING_VERSION: 3.0.0
-    CURRENT_PROJECT_VERSION: 35
+    MARKETING_VERSION: 3.0.1
+    CURRENT_PROJECT_VERSION: 36
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_STRICT_CONCURRENCY: complete
     DEAD_CODE_STRIPPING: YES
@@ -322,6 +322,8 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: OhMyMoney
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        # Only the encryption built into the system (CryptoKit, HTTPS): no export documents.
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_NSFaceIDUsageDescription: Unlock OhMyMoney with Face ID.
         INFOPLIST_KEY_NSCameraUsageDescription: OhMyMoney reads the QR code of a cash receipt and photographs receipts and warranty cards with the camera.
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: OhMyMoney reads where you are once, to mark a place you choose. The marks and your position stay on this phone.
