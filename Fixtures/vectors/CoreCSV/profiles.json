@@ -148,6 +148,26 @@
           },
           {
             "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "vtb-refund",
+            "kind" : "purchaseRefund",
+            "pattern" : "^Возврат покупки(?:\\s|$)"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "vtb-cashback-short",
+            "kind" : "cashbackPayout",
+            "pattern" : "^К[эе]шб[эе]к(?:\\s|$)"
+          },
+          {
+            "card" : "any",
             "direction" : "any",
             "groups" : [
 

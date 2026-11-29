@@ -22,6 +22,14 @@ struct BankSample: Sendable, CustomTestStringConvertible {
 
 enum BankCorpus {
   static let samples: [BankSample] = [
+    .init(
+      text: "Озон Банк: Карта *1111. Покупка 100 ₽. SAMPLE. Доступно 200 ₽",
+      bank: .ozon, operation: .purchase, amount: "100", merchant: "SAMPLE",
+      last4: "1111", balance: "200"),
+    .init(
+      text: "Яндекс Банк: Карта *1111. Покупка 100 ₽. SAMPLE. Доступно 200 ₽",
+      bank: .yandex, operation: .purchase, amount: "100", merchant: "SAMPLE",
+      last4: "1111", balance: "200"),
     // Sber
     .init(
       text: "MIR-3230 12:45 Покупка 1250р PYATEROCHKA Баланс: 52340.11р", bank: .sber,
@@ -210,5 +218,44 @@ struct BankTextCorpusTests {
       parser.parse("Покупка, карта *3230. 1\u{00A0}250\u{00A0}₽. LENTA. Доступно 9\u{202F}000 ₽"))
     #expect(message.money.amount == decimal("1250"))
     #expect(message.balance?.amount == decimal("9000"))
+  }
+}
+
+@Suite("Bank text accuracy regressions")
+struct BankAccuracyRegressionTests {
+  @Test(arguments: ["SBP", "СБП"])
+  func paymentServiceIsNotTheMerchant(service: String) {
+    let text = "ВТБ: Карта *1111. Оплата \(service) SAMPLE 100 ₽. Доступно 200 ₽"
+    let message = BankTextParser().parse(text)
+    #expect(message?.operation == .purchase)
+    #expect(message?.merchant == "SAMPLE")
+  }
+
+  @Test func phoneTransferKeepsOnlyThePayee() {
+    let text = "Карта *1111. Перевод по номеру телефона получателю Лира Ф. 100 ₽. "
+      + "Доступно 200 ₽"
+    let message = BankTextParser().parse(text)
+    #expect(message?.operation == .transferOut)
+    #expect(message?.merchant == "Лира Ф.")
+  }
+
+  @Test(arguments: ["Озон Банк", "Ozon Bank", "OZON", "Яндекс Банк", "Yandex Bank"])
+  func creditedReversalKeepsMerchant(bank: String) {
+    let text = "\(bank): Карта *1111. Отмена операции покупки 100 ₽. SAMPLE. "
+      + "Зачислено на карту. Доступно 200 ₽"
+    let message = BankTextParser().parse(text)
+    #expect(message?.operation == .refund)
+    #expect(message?.merchant == "SAMPLE")
+    let expected: BankBrand = bank.contains("ндекс") || bank.contains("Yandex") ? .yandex : .ozon
+    #expect(message?.bank == expected)
+  }
+
+  @Test func brandDecodingIsForwardCompatible() throws {
+    for brand in BankBrand.allCases {
+      let encoded = try JSONEncoder().encode(brand)
+      #expect(try JSONDecoder().decode(BankBrand.self, from: encoded) == brand)
+    }
+    let future = Data("\"future-bank\"".utf8)
+    #expect(try JSONDecoder().decode(BankBrand.self, from: future) == .unknown)
   }
 }
