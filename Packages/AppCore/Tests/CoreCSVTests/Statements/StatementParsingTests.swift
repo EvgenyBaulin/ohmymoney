@@ -536,3 +536,14 @@ struct StatementDetectionTests {
     }
   }
 }
+
+@Suite("VTB accuracy description regressions")
+struct VTBAccuracyDescriptionTests {
+  @Test func shortCreditDescriptionsHaveSpecificKinds() {
+    let rules = StatementRuleSet(StatementProfiles.vtbCSV.descriptionRules)
+    #expect(rules.read("Возврат покупки", isIncome: true, hasCard: true)?.kind == .purchaseRefund)
+    #expect(rules.read("Кэшбэк", isIncome: true, hasCard: false)?.kind == .cashbackPayout)
+    #expect(rules.read("Возврат покупки", isIncome: false, hasCard: true) == nil)
+    #expect(rules.read("Кэшбэк", isIncome: false, hasCard: false) == nil)
+  }
+}

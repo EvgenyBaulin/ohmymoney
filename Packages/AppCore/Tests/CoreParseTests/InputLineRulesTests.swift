@@ -294,3 +294,46 @@ struct InputLineRulesTests {
     #expect(result.note == "подарок для")
   }
 }
+
+@Suite("Input accuracy regressions")
+struct InputAccuracyRegressionTests {
+  @Test(arguments: ["сберик", "сберика", "сберику"])
+  func bankNicknameTransfer(source: String) {
+    let sber = UUID()
+    let tbank = UUID()
+    let vocabulary = ParserVocabulary(paymentMethods: [
+      .init(id: sber, name: "Сбер"), .init(id: tbank, name: "Т-Банк"),
+    ])
+    let parser = InputLineParser(vocabulary: vocabulary, calendar: .utc)
+    for target in ["тинёк", "тинька", "тиньку", "тинькофф", "тинькоффа"] {
+      let result = parser.parse("перевёл с \(source) на \(target) 1472",
+        today: DateOnly(year: 2026, month: 11, day: 29))
+      #expect(result.paymentMethodId == sber)
+      #expect(result.transfer?.toAccountId == tbank)
+      #expect(result.amount == Decimal(1472))
+    }
+  }
+
+  @Test func explicitAliasWinsOverBankNickname() {
+    let other = UUID()
+    let vocabulary = ParserVocabulary(paymentMethods: [
+      .init(id: UUID(), name: "Сбер"),
+      .init(id: other, name: "Other", aliases: ["сберика"]),
+    ])
+    let result = InputLineParser(vocabulary: vocabulary, calendar: .utc).parse(
+      "кофе 100 сберика", today: DateOnly(year: 2026, month: 11, day: 29))
+    #expect(result.paymentMethodId == other)
+  }
+
+  @Test func englishPaidForUsesPayingFor() {
+    let person = UUID()
+    let parser = InputLineParser(vocabulary: .init(people: [.init(id: person, name: "Masha")]),
+      calendar: .utc)
+    let today = DateOnly(year: 2026, month: 11, day: 29)
+    let result = parser.parse("coffee 406 paid for Masha", today: today)
+    #expect(result.payingFor?.personId == person)
+    #expect(result.payingFor?.way == .forSomebody)
+    #expect(result.forWhom == nil)
+    #expect(parser.parse("coffee 406 for Masha", today: today).payingFor == nil)
+  }
+}

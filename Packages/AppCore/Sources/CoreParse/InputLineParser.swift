@@ -70,10 +70,41 @@ public struct InputLineParser: Sendable {
     vocabulary: ParserVocabulary, calendar: CalendarContext, catalog: CurrencyCatalog = .empty,
     language: String = "en"
   ) {
-    self.vocabulary = vocabulary
+    self.vocabulary = Self.withBankNicknames(vocabulary)
     self.calendar = calendar
     self.catalog = catalog
     self.lexicon = EntryLexicon(language: StarterLanguage(identifier: language))
+  }
+
+  private static func withBankNicknames(_ vocabulary: ParserVocabulary) -> ParserVocabulary {
+    var result = vocabulary
+    let groups = [
+      ["сбер", "сбербанк", "sber", "сберик", "сберика", "сберику"],
+      ["т-банк", "тбанк", "tbank", "тинёк", "тинька", "тиньку", "тинькофф", "тинькоффа"],
+    ]
+    let entries = vocabulary.people + vocabulary.places + vocabulary.events
+      + vocabulary.goals + vocabulary.debts + vocabulary.paymentMethods
+      + vocabulary.cards.map(\.entry)
+    for group in groups {
+      let keys = Set(group.map(TextNormalizer.normalized))
+      let owners = vocabulary.paymentMethods.filter { entry in
+        entry.spellings.contains { keys.contains(TextNormalizer.normalized($0)) }
+      }
+      guard owners.count == 1, let owner = owners.first,
+        let index = result.paymentMethods.firstIndex(where: { $0.id == owner.id })
+      else { continue }
+      // Explicit names and aliases keep priority over controlled bank nicknames.
+      let extra = group.filter { word in
+        !entries.contains { entry in
+          entry.id != owner.id && entry.spellings.contains {
+            TextNormalizer.normalized($0) == TextNormalizer.normalized(word)
+          }
+        }
+      }
+      result.paymentMethods[index] = .init(
+        id: owner.id, name: owner.name, aliases: owner.aliases + extra)
+    }
+    return result
   }
 
   /// `kind` is the kind the operation already has — chosen in the ↓ panel — for a line that
@@ -429,6 +460,10 @@ private struct ParseSession {
     let markers =
       isMoneyBack ? Lexicon.personMarkers.union(Lexicon.fromMarkers) : Lexicon.personMarkers
     for index in words.indices where !words[index].claimed {
+      if words[index].normalized == "for", index > 0,
+        words[index - 1].normalized == "paid", !words[index - 1].claimed
+      { continue }
+
       guard markers.contains(words[index].normalized), !isInsideAKnownName(index),
         let next = nameStart(after: index)
       else { continue }
@@ -829,6 +864,11 @@ private struct ParseSession {
         nameAt = index + 2
       } else if Lexicon.giftWords.contains(word) {
         way = .gift
+      } else if word == "paid", index + 1 < words.count,
+        words[index + 1].normalized == "for", !words[index + 1].claimed
+      {
+        way = .forSomebody
+        nameAt = index + 2
       } else if Lexicon.paidForMarkers.contains(word) {
         way = .forSomebody
       }
