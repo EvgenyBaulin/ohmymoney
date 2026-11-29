@@ -69,7 +69,8 @@ final class PhoneEveningReminders: NSObject, HabitNudgeDelivering {
     var calendar: CalendarContext
   }
 
-  var permissionPrompt: (@MainActor () async -> Bool)?
+  /// `nil` from it: the explanation could not be shown — not a refusal, asked again later.
+  var permissionPrompt: (@MainActor () async -> Bool?)?
   let center: any EveningCenter
   var defaults: UserDefaults = .standard
   private let notificationCenter: NotificationCenter
@@ -195,13 +196,15 @@ final class PhoneEveningReminders: NSObject, HabitNudgeDelivering {
       calendar: inputs.calendar, now: now)
     var status = await center.permission()
     if status != .allowed, !wanted.isEmpty {
-      let allowed: Bool
+      let allowed: Bool?
       if let permissionPrompt {
         allowed = await permissionPrompt()
       } else {
-        allowed = await NotificationPermissionPrompt.request(.evening, center: center)
+        allowed = await NotificationPermissionPrompt.ask(.evening, center: center)
       }
-      if !allowed { defaults.set(false, forKey: HabitNotesOnMac.eveningEnabledKey) }
+      // Only «Не сейчас» turns the evening off; a sheet that could not be shown (the app not in
+      // front yet) leaves the choice as it was.
+      if allowed == false { defaults.set(false, forKey: HabitNotesOnMac.eveningEnabledKey) }
       status = await center.permission()
     }
     permission = status

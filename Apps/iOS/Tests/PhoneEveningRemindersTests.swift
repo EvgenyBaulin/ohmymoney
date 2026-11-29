@@ -116,6 +116,22 @@ final class PhoneEveningRemindersTests: XCTestCase {
     XCTAssertEqual(center.asked, 0)
   }
 
+  func testAnExplanationThatCouldNotBeShownIsNotARefusal() async {
+    let center = FakeCenter(status: .undetermined)
+    let value = reminders(center)
+    var explanations = 0
+    value.permissionPrompt = {
+      explanations += 1
+      return nil
+    }
+    await value.apply(now: morning)
+    XCTAssertTrue(HabitNotesOnMac.eveningEnabled(suite), "the evening stays on")
+    XCTAssertTrue(center.added.isEmpty)
+    await value.apply(now: morning)
+    XCTAssertEqual(explanations, 2, "asked again at the next pass")
+    XCTAssertEqual(center.asked, 0)
+  }
+
   func testWithPermissionTheReminderIsDelivered() async {
     let center = FakeCenter(status: .undetermined)
     let value = reminders(center)

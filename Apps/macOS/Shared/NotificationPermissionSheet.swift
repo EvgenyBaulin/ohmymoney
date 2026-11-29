@@ -68,16 +68,28 @@ enum NotificationPermissionPrompt {
   private static var presenting = false
   private static var waiting: [CheckedContinuation<Void, Never>] = []
 
+  /// `true` when notices may be posted. `false` also when nothing could be shown (no window
+  /// in front): callers that keep a setting on the answer use `ask`, which tells the two apart.
   static func request(
     _ reason: NotificationPermissionReason,
     center: any NotificationPermissionCenter = SystemPermissionCenter()
   ) async -> Bool {
+    await ask(reason, center: center) ?? false
+  }
+
+  /// The owner's answer, or `nil` when the explanation could not be shown or went away without
+  /// one (no window in front, the app was sent to the background): ask again later, and do not
+  /// take it for a refusal.
+  static func ask(
+    _ reason: NotificationPermissionReason,
+    center: any NotificationPermissionCenter = SystemPermissionCenter()
+  ) async -> Bool? {
     let gate = NotificationPermissionGate(center: center)
     let step = await gate.step()
     if step == .allowed { return true }
     if presenting {
       await withCheckedContinuation { waiting.append($0) }
-      return await request(reason, center: center)
+      return await ask(reason, center: center)
     }
     presenting = true
     defer {
@@ -86,7 +98,7 @@ enum NotificationPermissionPrompt {
       waiting.removeAll()
       for continuation in pending { continuation.resume() }
     }
-    let allow = await show(reason, settings: step == .settings)
+    guard let allow = await show(reason, settings: step == .settings) else { return nil }
     if step == .settings {
       if allow { openSettings() }
       return false
@@ -108,37 +120,28 @@ enum NotificationPermissionPrompt {
     #endif
   }
 
-  private static func show(_ reason: NotificationPermissionReason, settings: Bool) async -> Bool {
+  private static func show(_ reason: NotificationPermissionReason, settings: Bool) async -> Bool? {
     #if os(iOS)
       guard
         let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
           .first(where: { $0.activationState == .foregroundActive }),
         var parent = scene.windows.first(where: \.isKeyWindow)?.rootViewController
-      else { return false }
+      else { return nil }
       while let next = parent.presentedViewController { parent = next }
-      return await withCheckedContinuation { continuation in
-        let controller = UIViewController()
-        let host = UIHostingController(
-          rootView: NotificationPermissionSheet(
-            reason: reason, settings: settings,
-            answer: { allow in
-              controller.dismiss(animated: true) { continuation.resume(returning: allow) }
-            }))
-        controller.addChild(host)
-        controller.view = host.view
-        host.didMove(toParent: controller)
-        controller.isModalInPresentation = true
-        parent.present(controller, animated: true)
-      }
+      return await present(reason, settings: settings, on: parent)
     #else
-      guard let parent = NSApp.keyWindow ?? NSApp.mainWindow else { return false }
+      guard let parent = NSApp.keyWindow ?? NSApp.mainWindow else { return nil }
       return await withCheckedContinuation { continuation in
+        var answered = false
         let sheet = NSWindow()
         // dependencies: none — handed its reason and answer, it reads its language itself.
         sheet.contentViewController = NSHostingController(
           rootView: NotificationPermissionSheet(
             reason: reason, settings: settings,
             answer: { allow in
+              // A second click while the sheet closes must not resume the caller again.
+              guard !answered else { return }
+              answered = true
               parent.endSheet(sheet)
               continuation.resume(returning: allow)
             }))
@@ -147,4 +150,66 @@ enum NotificationPermissionPrompt {
       }
     #endif
   }
+
+  #if os(iOS)
+    /// Presents the explanation over `parent` and waits for the answer. The caller is resumed
+    /// exactly once: a second tap while the sheet goes away is ignored, and a sheet taken away
+    /// without an answer (something dismissed it, the scene went away) or never shown resumes
+    /// it with `nil`.
+    static func present(
+      _ reason: NotificationPermissionReason, settings: Bool, on parent: UIViewController
+    ) async -> Bool? {
+      await withCheckedContinuation { continuation in
+        var finished = false
+        var chosen: Bool?
+        let finish: (Bool?) -> Void = { value in
+          guard !finished else { return }
+          finished = true
+          continuation.resume(returning: value)
+        }
+        let controller = makeController(reason, settings: settings) { _ in }
+        controller.rootView = NotificationPermissionSheet(
+          reason: reason, settings: settings,
+          answer: { [weak controller] allow in
+            guard chosen == nil else { return }
+            chosen = allow
+            guard let presenting = controller?.presentingViewController else {
+              finish(allow)
+              return
+            }
+            presenting.dismiss(animated: true) { finish(allow) }
+          })
+        controller.onGone = { finish(chosen) }
+        parent.present(controller, animated: true)
+        // UIKit refuses a presentation (parent already presenting, out of the window) with only
+        // a log line: nothing would ever answer.
+        if controller.presentingViewController == nil { finish(nil) }
+      }
+    }
+
+    /// The hosting controller itself is presented. Its view must never be handed to a second
+    /// controller: UIKit throws («A view can only be associated with at most one view
+    /// controller»), and build 3.0.0 (35) died on launch that way.
+    static func makeController(
+      _ reason: NotificationPermissionReason, settings: Bool, answer: @escaping (Bool) -> Void
+    ) -> PromptHostingController {
+      let host = PromptHostingController(
+        rootView: NotificationPermissionSheet(reason: reason, settings: settings, answer: answer))
+      host.isModalInPresentation = true
+      return host
+    }
+  #endif
 }
+
+#if os(iOS)
+  /// Says when it has left the screen for good, so the prompt never waits for an answer that
+  /// cannot come.
+  final class PromptHostingController: UIHostingController<NotificationPermissionSheet> {
+    var onGone: (() -> Void)?
+
+    override func viewDidDisappear(_ animated: Bool) {
+      super.viewDidDisappear(animated)
+      if isBeingDismissed || presentingViewController == nil { onGone?() }
+    }
+  }
+#endif
