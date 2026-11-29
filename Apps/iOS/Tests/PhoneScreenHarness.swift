@@ -451,7 +451,12 @@ struct PhoneLayoutAudit {
     }
     // Rows are told apart by their lower edge, give or take the lift of the open tab's pill.
     let rows = Dictionary(grouping: candidates) { Int($0.frame.maxY / 12) }
-    let bar = rows.values.max { Set($0.map(\.label)).count < Set($1.map(\.label)).count } ?? []
+    let row = rows.values.max { Set($0.map(\.label)).count < Set($1.map(\.label)).count } ?? []
+    // A row of the page named like a section («Счета» in Settings) can scroll under the bar into
+    // the same band; the bar's own item is the narrow one of the two.
+    let bar = Dictionary(grouping: row, by: \.label).values
+      .compactMap { same in same.min { $0.frame.width < $1.frame.width } }
+      .sorted { $0.frame.minX < $1.frame.minX }
     var found: [String] = []
     if bar.count != barTitles.count {
       found.append("the bar shows \(bar.count) of \(barTitles.count) sections")
