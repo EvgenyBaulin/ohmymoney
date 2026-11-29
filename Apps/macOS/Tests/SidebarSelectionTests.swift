@@ -9,6 +9,29 @@ import XCTest
 /// plate made the chosen row of the settings sidebar blue with red text in a red theme.
 @MainActor
 final class SidebarSelectionTests: XCTestCase {
+  func testNativeSidebarAccentMatchesWindowTintInEveryAppearance() {
+    for theme in ThemeCatalog.all {
+      for scheme in [ColorScheme.light, .dark] {
+        for increasedContrast in [false, true] {
+          let colors = ThemeResolver.resolve(
+            theme: theme.id, colorScheme: scheme, increasedContrast: increasedContrast)
+          for accent in AppTheme.Accent.allCases {
+            let tint = WindowTint.color(accent: accent, colors: colors, account: nil)
+            let style = WindowAccentStyle(tint: tint)
+            XCTAssertEqual(style.sidebarAccent, accent.resolvedTint(in: colors))
+            if accent == .system { XCTAssertNil(style.sidebarAccent) }
+          }
+          for account in AccountAccent.allCases {
+            let tint = WindowTint.color(accent: .amber, colors: colors, account: account)
+            XCTAssertEqual(
+              WindowAccentStyle(tint: tint).sidebarAccent,
+              Color(WindowTint.themeColor(for: account, colors: colors)))
+          }
+        }
+      }
+    }
+  }
+
   private func allTables(in view: NSView) -> [NSTableView] {
     var found: [NSTableView] = []
     if let table = view as? NSTableView { found.append(table) }
