@@ -4,6 +4,12 @@
     "calendar.birthday": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيد ميلاد %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anniversaire de %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום ההולדת של %@"
           }
         },
         "hi": {
@@ -183,6 +195,12 @@
     "calendar.birthday.createEvent": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء حدث بالميزانية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer un événement avec le budget"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת אירוע עם התקציב"
           }
         },
         "hi": {
@@ -362,6 +386,12 @@
     "calendar.birthday.created": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إنشاء الحدث"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -402,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Événement créé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האירוע נוצר"
           }
         },
         "hi": {
@@ -541,6 +577,12 @@
     "calendar.birthday.mark": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيد ميلاد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "anniversaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום הולדת"
           }
         },
         "hi": {
@@ -720,6 +768,12 @@
     "calendar.birthday.notCreated": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم إنشاء الحدث: يوجد حدث مماثل بالفعل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'événement n'a pas été créé : un semblable existe déjà"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האירוע לא נוצר: אירוע דומה כבר קיים"
           }
         },
         "hi": {
@@ -899,6 +959,48 @@
     "calendar.birthday.turns": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبلغ %lld أعوام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبلغ %lld عامًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبلغ %lld عامًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبلغ %lld عام"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبلغ %lld عامًا"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبلغ %lld عامًا"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1056,6 +1158,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld ans"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "גיל %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "גיל %lld"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "גיל %lld"
                 }
               }
             }
@@ -1474,6 +1600,12 @@
     "calendar.birthdayBudget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيد ميلاد %1$@، الميزانية %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1514,6 +1646,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anniversaire de %1$@, budget %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום ההולדת של %1$@, תקציב %2$@"
           }
         },
         "hi": {
@@ -1653,6 +1791,12 @@
     "look.purchase.action.createEvent": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء حدث"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1693,6 +1837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer l'événement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת אירוע"
           }
         },
         "hi": {
@@ -1832,6 +1982,12 @@
     "look.purchase.action.credited": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاسترداد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1872,6 +2028,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crédité"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקבל"
           }
         },
         "hi": {
@@ -2011,6 +2173,12 @@
     "look.purchase.action.openRefunds": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبالغ المستردة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2051,6 +2219,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remboursements"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזרים"
           }
         },
         "hi": {
@@ -2190,6 +2364,12 @@
     "look.purchase.action.openWishes": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قائمة الأمنيات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2230,6 +2410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liste d'envies"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשימת משאלות"
           }
         },
         "hi": {
@@ -2369,6 +2555,12 @@
     "look.purchase.birthday": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: عيد الميلاد في %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2409,6 +2601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : anniversaire le %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: יום הולדת ב־%2$@"
           }
         },
         "hi": {
@@ -2548,6 +2746,12 @@
     "look.purchase.birthdayBudget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: عيد الميلاد في %2$@، ميزانية الهدية %3$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2588,6 +2792,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : anniversaire le %2$@, budget cadeau %3$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: יום הולדת ב־%2$@, תקציב למתנה %3$@"
           }
         },
         "hi": {
@@ -2727,6 +2937,12 @@
     "look.purchase.birthdayToday": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: عيد الميلاد اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2767,6 +2983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ : anniversaire aujourd'hui"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: יום הולדת היום"
           }
         },
         "hi": {
@@ -2906,6 +3128,12 @@
     "look.purchase.birthdayTodayBudget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: عيد الميلاد اليوم، ميزانية الهدية %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2946,6 +3174,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : anniversaire aujourd'hui, budget cadeau %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: יום הולדת היום, תקציב למתנה %2$@"
           }
         },
         "hi": {
@@ -3085,6 +3319,12 @@
     "look.purchase.eventName": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيد ميلاد: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3125,6 +3365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anniversaire : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום הולדת: %@"
           }
         },
         "hi": {
@@ -3264,6 +3510,12 @@
     "look.purchase.refund": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار استرداد مبلغ “%1$@”، %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3304,6 +3556,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le remboursement de « %1$@ », %2$@, attend d'être crédité"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההחזר על “%1$@”, בסך %2$@, ממתין לזיכוי"
           }
         },
         "hi": {
@@ -3443,6 +3701,48 @@
     "look.purchase.refundDays": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -3600,6 +3900,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld jours"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld יום"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים"
                 }
               }
             }
@@ -4018,6 +4342,12 @@
     "look.purchase.refundLate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأخر استرداد مبلغ “%1$@”، %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4058,6 +4388,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le remboursement de « %1$@ », %2$@, est en retard"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההחזר על “%1$@”, בסך %2$@, מתעכב"
           }
         },
         "hi": {
@@ -4197,6 +4533,12 @@
     "look.purchase.refundLateNoName": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأخر استرداد مبلغ %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4237,6 +4579,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le remboursement de %@ est en retard"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההחזר בסך %@ מתעכב"
           }
         },
         "hi": {
@@ -4376,6 +4724,12 @@
     "look.purchase.refundNoName": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار استرداد مبلغ %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4416,6 +4770,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le remboursement de %@ attend d'être crédité"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההחזר בסך %@ ממתין לזיכוי"
           }
         },
         "hi": {
@@ -4555,6 +4915,12 @@
     "look.purchase.regret": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل ندمت على “%1$@” (%2$@، %3$@)؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4595,6 +4961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Des regrets pour « %1$@ » (%2$@, %3$@) ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש חרטה על “%1$@” (%2$@, %3$@)?"
           }
         },
         "hi": {
@@ -4734,6 +5106,12 @@
     "look.purchase.regretCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل ندمت على الشراء في “%1$@” بتاريخ %2$@ (%3$@)؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4774,6 +5152,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Des regrets pour l'achat dans « %1$@ » du %2$@ (%3$@) ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש חרטה על הרכישה בקטגוריה “%1$@” בתאריך %2$@ (%3$@)?"
           }
         },
         "hi": {
@@ -4913,6 +5297,12 @@
     "look.purchase.regretDated": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل ندمت على الشراء بتاريخ %1$@ (%2$@)؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4953,6 +5343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Des regrets pour l'achat du %1$@ (%2$@) ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש חרטה על הרכישה מתאריך %1$@ (%2$@)?"
           }
         },
         "hi": {
@@ -5092,6 +5488,48 @@
     "look.purchase.regretMore": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات شراء أخرى بانتظار الإجابة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية شراء أخرى بانتظار الإجابة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية شراء أخرى بانتظار الإجابة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية شراء أخرى بانتظار الإجابة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليتا شراء أخريان بانتظار الإجابة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية شراء أخرى بانتظار الإجابة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -5249,6 +5687,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld autres achats attendent une réponse"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "רכישה נוספת אחת ממתינה לתשובה: %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "עוד %lld רכישות ממתינות לתשובה"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "עוד %lld רכישות ממתינות לתשובה"
                 }
               }
             }
@@ -5667,6 +6129,12 @@
     "look.purchase.regretPlace": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل ندمت على الشراء من %1$@ بتاريخ %2$@ (%3$@)؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5707,6 +6175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Des regrets pour l'achat chez %1$@ le %2$@ (%3$@) ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש חרטה על הרכישה ב־%1$@ בתאריך %2$@ (%3$@)?"
           }
         },
         "hi": {
@@ -5846,6 +6320,12 @@
     "look.purchase.untitled": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عملية شراء"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5886,6 +6366,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "un achat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רכישה"
           }
         },
         "hi": {
@@ -6025,6 +6511,12 @@
     "look.purchase.wish": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن شراء “%1$@”: تم ادخار %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6065,6 +6557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« %1$@ » peut être acheté : %2$@ épargnés"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לקנות את “%1$@”: נחסכו %2$@"
           }
         },
         "hi": {
@@ -6205,6 +6703,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيد الميلاد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6245,6 +6749,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anniversaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום הולדת"
           }
         },
         "hi": {
@@ -6384,6 +6894,12 @@
     "person.birthday.add": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد عيد الميلاد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6424,6 +6940,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Définir l'anniversaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת יום הולדת"
           }
         },
         "hi": {
@@ -6564,6 +7086,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6604,6 +7132,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום"
           }
         },
         "hi": {
@@ -6744,6 +7278,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6784,6 +7324,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש"
           }
         },
         "hi": {
@@ -6923,6 +7469,12 @@
     "person.birthday.remove": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة عيد الميلاد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6963,6 +7515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer l'anniversaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת יום הולדת"
           }
         },
         "hi": {
@@ -7102,6 +7660,12 @@
     "person.birthday.year": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنة (اختياري)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7142,6 +7706,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Année (facultatif)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה (לא חובה)"
           }
         },
         "hi": {
@@ -7282,6 +7852,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7322,6 +7898,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Année"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה"
           }
         },
         "hi": {
@@ -7461,6 +8043,12 @@
     "person.giftBudget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميزانية الهدية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7501,6 +8089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Budget cadeau"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקציב למתנה"
           }
         },
         "hi": {
@@ -7640,6 +8234,12 @@
     "person.giftBudget.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يذكّرك التطبيق قبل عيد الميلاد بأسبوع ويقترح إنشاء حدث بهذه الميزانية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7680,6 +8280,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une semaine avant l'anniversaire, l'app vous le rappelle et propose un événement avec ce budget."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שבוע לפני יום ההולדת תישלח תזכורת ותוצע יצירת אירוע עם התקציב הזה."
           }
         },
         "hi": {
@@ -7820,6 +8426,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7860,6 +8472,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
           }
         },
         "hi": {
@@ -7999,6 +8617,12 @@
     "planning.birthdays.lineBudget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@، الميزانية %3$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8039,6 +8663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : %2$@, budget %3$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@, תקציב %3$@"
           }
         },
         "hi": {
@@ -8178,6 +8808,12 @@
     "planning.birthdays.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعياد الميلاد القادمة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8218,6 +8854,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anniversaires les plus proches"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ימי הולדת קרובים"
           }
         },
         "hi": {
@@ -8357,6 +8999,12 @@
     "planning.birthdays.today": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8397,6 +9045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ : aujourd'hui"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: היום"
           }
         },
         "hi": {
@@ -8536,6 +9190,12 @@
     "purchase.discount.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصم %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8576,6 +9236,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remise %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנחה %@"
           }
         },
         "hi": {
@@ -8715,6 +9381,12 @@
     "purchase.discount.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8755,6 +9427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remise"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנחה"
           }
         },
         "hi": {
@@ -8894,6 +9572,12 @@
     "purchase.mileage.message": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل عدد الكيلومترات؛ تُحسب المسافة منذ آخر تعبئة للوقود."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8934,6 +9618,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saisissez les kilomètres ; le kilométrage se calcule depuis le dernier plein."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין את מספר הקילומטרים; המרחק מחושב מהתדלוק האחרון."
           }
         },
         "hi": {
@@ -9073,6 +9763,12 @@
     "purchase.mileage.messageFirst": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه أول تعبئة تُسجّل معها المسافة. أدخل قراءة لوحة العدادات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9113,6 +9809,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "C'est le premier plein avec un kilométrage. Saisissez ce qu'affiche le tableau de bord."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זהו התדלוק הראשון עם קריאת מד מרחק. יש להזין את המספר שמופיע בלוח המחוונים."
           }
         },
         "hi": {
@@ -9252,6 +9954,12 @@
     "purchase.mileage.prompt": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة العداد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9292,6 +10000,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilométrage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מד מרחק"
           }
         },
         "hi": {
@@ -9431,6 +10145,12 @@
     "purchase.mileage.prompt.km": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكيلومترات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9471,6 +10191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilomètres"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קילומטרים"
           }
         },
         "hi": {
@@ -9610,6 +10336,12 @@
     "purchase.mileage.question": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم قطعت منذ آخر تعبئة للوقود؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9650,6 +10382,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Combien de kilomètres avez-vous roulé depuis le dernier plein ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה המרחק שעברת מאז התדלוק האחרון?"
           }
         },
         "hi": {
@@ -9790,6 +10528,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9830,6 +10574,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה"
           }
         },
         "hi": {
@@ -9969,6 +10719,12 @@
     "purchase.mileage.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة العداد، كم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10009,6 +10765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilométrage, km"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מד מרחק, ק״מ"
           }
         },
         "hi": {
@@ -10148,6 +10910,12 @@
     "purchase.mileage.unknown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا أتذكر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10188,6 +10956,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je ne sais plus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא זוכר או זוכרת"
           }
         },
         "hi": {
@@ -10327,6 +11101,12 @@
     "purchase.pause.message": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمثل %1$@ نسبة %2$@ %% من المبلغ المتاح للإنفاق الآن. يمكنك تسجيله أو الانتظار."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10367,6 +11147,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ représente %2$@ %% de l'argent que vous pouvez dépenser maintenant. Vous pouvez le noter ou attendre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ הם %2$@ %% מהסכום שזמין להוצאות כעת. אפשר לרשום את הרכישה או להמתין."
           }
         },
         "hi": {
@@ -10506,6 +11292,12 @@
     "purchase.pause.messageNoShare": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، ولم يُحتسب أي مبلغ متاح للإنفاق. يمكنك تسجيله أو الانتظار."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10546,6 +11338,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, et aucun argent libre n'est compté. Vous pouvez le noter ou attendre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, ולא חושב סכום פנוי להוצאות. אפשר לרשום את הרכישה או להמתין."
           }
         },
         "hi": {
@@ -10686,6 +11484,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10726,6 +11530,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רישום"
           }
         },
         "hi": {
@@ -10865,6 +11675,12 @@
     "purchase.pause.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تنتظر قبل الشراء؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10905,6 +11721,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attendre avant cet achat ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להמתין עם הרכישה?"
           }
         },
         "hi": {
@@ -11044,6 +11866,12 @@
     "purchase.refund.credited": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاسترداد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11084,6 +11912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déjà crédité"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר התקבל"
           }
         },
         "hi": {
@@ -11224,6 +12058,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بانتظار المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11264,6 +12104,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En attente de l'argent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתין להחזר"
           }
         },
         "hi": {
@@ -11403,6 +12249,12 @@
     "purchase.refund.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موعد الاسترداد المتوقع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11443,6 +12295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En attente d'être crédité par"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מועד צפוי לזיכוי"
           }
         },
         "hi": {
@@ -11582,6 +12440,12 @@
     "purchase.regret.answered.no": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم أندم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11622,6 +12486,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun regret"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין חרטה"
           }
         },
         "hi": {
@@ -11761,6 +12631,12 @@
     "purchase.regret.answered.skip": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن يُسأل مجددًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11801,6 +12677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plus demandé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא תישאל שאלה נוספת"
           }
         },
         "hi": {
@@ -11940,6 +12822,12 @@
     "purchase.regret.answered.yes": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ندمت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11980,6 +12868,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Regretté"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש חרטה"
           }
         },
         "hi": {
@@ -12120,6 +13014,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12160,6 +13060,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי"
           }
         },
         "hi": {
@@ -12299,6 +13205,12 @@
     "purchase.regret.no": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم أندم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12339,6 +13251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun regret"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין חרטה"
           }
         },
         "hi": {
@@ -12478,6 +13396,12 @@
     "purchase.regret.skip": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تسأل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12518,6 +13442,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne pas demander"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא לשאול"
           }
         },
         "hi": {
@@ -12657,6 +13587,12 @@
     "purchase.regret.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل ندمت؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12697,6 +13633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Des regrets ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש חרטה?"
           }
         },
         "hi": {
@@ -12836,6 +13778,12 @@
     "purchase.regret.yes": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ندمت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12876,6 +13824,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je le regrette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש חרטה"
           }
         },
         "hi": {

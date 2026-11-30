@@ -4,6 +4,12 @@
     "income.basket.above": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعلى من الهدف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Au-dessus de la cible"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעל היעד"
           }
         },
         "hi": {
@@ -183,6 +195,12 @@
     "income.basket.automatic": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب القواعد (كالفئة الرئيسية)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selon les règles (comme le parent)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי הכללים (כמו קטגוריית האב)"
           }
         },
         "hi": {
@@ -362,6 +386,12 @@
     "income.basket.below": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقل من الهدف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -402,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En dessous de la cible"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתחת ליעד"
           }
         },
         "hi": {
@@ -541,6 +577,12 @@
     "income.basket.line": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ من هدف %3$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · %2$@ pour une cible de %3$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ מתוך יעד של %3$@"
           }
         },
         "hi": {
@@ -720,6 +768,12 @@
     "income.basket.menu": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلة الميزانية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Panier budgétaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סל תקציב"
           }
         },
         "hi": {
@@ -899,6 +959,12 @@
     "income.basket.needs": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياجات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -939,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Besoins"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צרכים"
           }
         },
         "hi": {
@@ -1078,6 +1150,12 @@
     "income.basket.noIncome": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد دخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1118,6 +1196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין הכנסות"
           }
         },
         "hi": {
@@ -1257,6 +1341,12 @@
     "income.basket.onTarget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضمن الهدف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1297,6 +1387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dans la cible"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיוק ביעד"
           }
         },
         "hi": {
@@ -1436,6 +1532,12 @@
     "income.basket.rule": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدتك %1$lld / %2$lld / %3$lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1476,6 +1578,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre règle %1$lld / %2$lld / %3$lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכלל שלך: %1$lld / %2$lld / %3$lld"
           }
         },
         "hi": {
@@ -1616,6 +1724,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدخرات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1656,6 +1770,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Épargne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיסכון"
           }
         },
         "hi": {
@@ -1795,6 +1915,12 @@
     "income.basket.wants": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرغبات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1835,6 +1961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envies"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רצונות"
           }
         },
         "hi": {
@@ -1975,6 +2107,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2012,6 +2150,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · %2$@"
@@ -2154,6 +2298,12 @@
     "income.baskets.noIncome": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يكن هناك دخل هذا الشهر لحساب النسب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2194,6 +2344,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il n'y a pas eu de revenu ce mois-ci, donc il n'y a aucune part à prendre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא היו הכנסות החודש, לכן אין סכום לחלוקה."
           }
         },
         "hi": {
@@ -2333,6 +2489,12 @@
     "income.baskets.partial": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم ينتهِ الشهر بعد، وقد تتغير النسب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2373,6 +2535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le mois n'est pas terminé : les parts vont encore changer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החודש עדיין לא הסתיים, והחלוקה עוד תשתנה."
           }
         },
         "hi": {
@@ -2512,6 +2680,12 @@
     "income.baskets.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلال الميزانية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2552,6 +2726,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paniers budgétaires"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סלי תקציב"
           }
         },
         "hi": {
@@ -2691,6 +2871,12 @@
     "income.cushion.basis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أموال حسابات الاحتياطي مقسومة على الإنفاق اليومي الضروري"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2731,6 +2917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'argent des comptes du matelas rapporté aux dépenses obligatoires d'un jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכסף בחשבונות הכרית ביחס להוצאות החובה היומיות"
           }
         },
         "hi": {
@@ -2870,6 +3062,48 @@
     "income.cushion.days": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تكفي لمدة %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تكفي لمدة %lld يومًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تكفي لمدة %lld يوم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تكفي لمدة %lld يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تكفي لمدة %lld يومين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تكفي لمدة %lld يوم"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -3027,6 +3261,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Tient %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מספיק ליום %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מספיק ל־%lld ימים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מספיק ליומיים (%lld)"
                 }
               }
             }
@@ -3445,6 +3703,12 @@
     "income.cushion.detail": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي %1$@، والإنفاق الضروري ≈ %2$@ يوميًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3485,6 +3749,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le matelas contient %1$@, dépenses obligatoires ≈ %2$@ par jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בכרית יש %1$@, הוצאות החובה הן כ־%2$@ ליום"
           }
         },
         "hi": {
@@ -3624,6 +3894,12 @@
     "income.cushion.noAccounts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحدد أي حساب احتياطي. حدّد حسابات الاحتياطي في شاشة رأس المال."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3664,6 +3940,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun compte de matelas n'est marqué : marquez-les sur l'écran « Capital »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא סומנו חשבונות כרית. אפשר לסמן אותם במסך ההון."
           }
         },
         "hi": {
@@ -3803,6 +4085,12 @@
     "income.cushion.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنفاق الشهري الضروري غير معروف بعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3843,6 +4131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les dépenses obligatoires par mois ne sont pas encore connues."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות החובה החודשיות עדיין לא ידועות."
           }
         },
         "hi": {
@@ -3982,6 +4276,12 @@
     "income.cushion.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي بالأيام"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4022,6 +4322,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matelas en jours"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון בימים"
           }
         },
         "hi": {
@@ -4161,6 +4467,12 @@
     "income.header": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر 12 شهرًا · حتى %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4201,6 +4513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "12 derniers mois · jusqu'au %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 החודשים האחרונים · עד %@"
           }
         },
         "hi": {
@@ -4340,6 +4658,12 @@
     "income.health.basis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقم واحد يتكون من خمسة عناصر، مع تفاصيل احتسابه"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4380,6 +4704,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un chiffre sur cinq parties, avec le détail dont il se compose"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ציון אחד מחמישה מרכיבים, עם פירוט החישוב"
           }
         },
         "hi": {
@@ -4519,6 +4849,12 @@
     "income.health.headline": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld من 100"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4559,6 +4895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld sur 100"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld מתוך 100"
           }
         },
         "hi": {
@@ -4698,6 +5040,12 @@
     "income.health.leftOut": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستبعد لعدم توفر البيانات: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4738,6 +5086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non pris en compte faute de données : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נכלל מחוסר נתונים: %@"
           }
         },
         "hi": {
@@ -4877,6 +5231,12 @@
     "income.health.notCounted": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحتسب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4917,6 +5277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non compté"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא חושב"
           }
         },
         "hi": {
@@ -5056,6 +5422,12 @@
     "income.health.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم توفر بيانات لاثنين على الأقل من العناصر الخمسة: الاحتياطي، وعبء الديون، ومعدل الادخار، والمستحقات المتأخرة، واستقرار الدخل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5096,6 +5468,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il faut des données pour au moins deux des cinq parties : matelas, poids des dettes, taux d'épargne, échéances en retard, stabilité des revenus."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרשים נתונים לשניים לפחות מחמשת המרכיבים: כרית ביטחון, עומס חובות, שיעור חיסכון, תשלומים באיחור ויציבות הכנסה."
           }
         },
         "hi": {
@@ -5235,6 +5613,12 @@
     "income.health.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحسب من بياناتك في كل مرة، دون مقارنة بأحد. مؤشر إرشادي، وليس تقييمًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5275,6 +5659,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calculé à chaque fois à partir de vos données, sans comparaison avec personne. Un repère, pas une note."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחושב בכל פעם לפי הנתונים שלך, ללא השוואה לאחרים. כלי עזר, לא ציון."
           }
         },
         "hi": {
@@ -5415,6 +5805,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5455,6 +5851,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matelas"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון"
           }
         },
         "hi": {
@@ -5595,6 +5997,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عبء الديون"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5635,6 +6043,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poids des dettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עומס חובות"
           }
         },
         "hi": {
@@ -5774,6 +6188,12 @@
     "income.health.part.overdue": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستحقات المتأخرة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5814,6 +6234,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échéances en retard"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלומים באיחור"
           }
         },
         "hi": {
@@ -5954,6 +6380,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الادخار"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5994,6 +6426,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux d'épargne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיעור חיסכון"
           }
         },
         "hi": {
@@ -6133,6 +6571,12 @@
     "income.health.part.stability": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استقرار الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6173,6 +6617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stabilité des revenus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יציבות הכנסה"
           }
         },
         "hi": {
@@ -6312,6 +6762,12 @@
     "income.health.points": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من %2$lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6352,6 +6808,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld sur %2$lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld מתוך %2$lld"
           }
         },
         "hi": {
@@ -6492,6 +6954,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصحة المالية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6532,6 +7000,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Santé financière"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בריאות פיננסית"
           }
         },
         "hi": {
@@ -6671,6 +7145,12 @@
     "income.inflation.basis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلال 12 شهرًا حتى %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6711,6 +7191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur 12 mois jusqu’en %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב־12 החודשים עד %@"
           }
         },
         "hi": {
@@ -6850,6 +7336,12 @@
     "income.inflation.mine": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنفاقي على الأشياء نفسها: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6890,6 +7382,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mes dépenses pour les mêmes achats : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההוצאות שלי על אותם דברים: %@"
           }
         },
         "hi": {
@@ -7029,6 +7527,12 @@
     "income.inflation.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم توفر سجل إنفاق لمدة 13 شهرًا على الأقل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7069,6 +7573,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un historique d’au moins 13 mois de dépenses est nécessaire."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרשת היסטוריית הוצאות של 13 חודשים לפחות."
           }
         },
         "hi": {
@@ -7208,6 +7718,12 @@
     "income.inflation.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئات والأماكن التي أنفقت فيها خلال العامين. يُؤخذ عدد المشتريات في الحسبان أيضًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7248,6 +7764,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégories et lieux de dépenses communs aux deux années. Le nombre d’achats compte aussi."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריות ומקומות שבהם היו לך הוצאות בשתי השנים. גם מספר הרכישות נלקח בחשבון."
           }
         },
         "hi": {
@@ -7387,6 +7909,12 @@
     "income.inflation.official": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسمي (Rosstat)، حتى %1$@: %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7427,6 +7955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Officielle (Rosstat), jusqu’en %1$@ : %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשמי (Rosstat), עד %1$@: %2$@"
           }
         },
         "hi": {
@@ -7566,6 +8100,12 @@
     "income.inflation.officialNone": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسمي: لا توجد بيانات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7606,6 +8146,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Officielle : aucune donnée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשמי: אין נתונים"
           }
         },
         "hi": {
@@ -7745,6 +8291,12 @@
     "income.inflation.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التضخم الخاص بي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7785,6 +8337,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mon inflation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האינפלציה שלי"
           }
         },
         "hi": {
@@ -7924,6 +8482,12 @@
     "income.norm.basisAll": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسبة الدخل المتبقية بعد الإنفاق · كل الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7964,6 +8528,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La part du revenu qui reste après les dépenses · tous les revenus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלק מההכנסה שנותר אחרי הוצאות · כל ההכנסות"
           }
         },
         "hi": {
@@ -8103,6 +8673,12 @@
     "income.norm.basisEarnings": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسبة الدخل المتبقية بعد الإنفاق · الدخل المكتسب فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8143,6 +8719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La part du revenu qui reste après les dépenses · les gains seulement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלק מההכנסה שנותר אחרי הוצאות · הכנסות מעבודה בלבד"
           }
         },
         "hi": {
@@ -8282,6 +8864,12 @@
     "income.norm.breakdown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل %1$@ − الإنفاق %2$@ = المتبقي %3$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8322,6 +8910,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenu %1$@ − dépenses %2$@ = gardé %3$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסות %1$@ − הוצאות %2$@ = נותרו %3$@"
           }
         },
         "hi": {
@@ -8461,6 +9055,12 @@
     "income.norm.headline": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: المتبقي %2$@ من الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8501,6 +9101,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : %2$@ du revenu gardé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: נותרו %2$@ מההכנסה"
           }
         },
         "hi": {
@@ -8640,6 +9246,12 @@
     "income.norm.noIncome": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: لا يوجد دخل لحساب المعدل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8680,6 +9292,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ : pas de revenu, donc pas de taux"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: אין הכנסות, לכן אין שיעור חיסכון"
           }
         },
         "hi": {
@@ -8819,6 +9437,12 @@
     "income.norm.none": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم توفر شهر واحد على الأقل به دخل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8859,6 +9483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il faut au moins un mois avec des revenus."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש חודש אחד לפחות עם הכנסות."
           }
         },
         "hi": {
@@ -8998,6 +9628,12 @@
     "income.norm.partialNote": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "* لم ينتهِ الشهر بعد، وسيستمر الإنفاق، لذا يبدو المعدل أفضل مما سيكون عليه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9038,6 +9674,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "* Le mois n'est pas terminé : les dépenses sont encore à venir, donc le chiffre paraît meilleur qu'il ne sera."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "* החודש עדיין לא הסתיים וצפויות עוד הוצאות, לכן הנתון נראה טוב מכפי שיהיה."
           }
         },
         "hi": {
@@ -9177,6 +9819,12 @@
     "income.norm.partialSpoken": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، لم ينتهِ بعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9217,6 +9865,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, pas encore terminé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, עדיין לא הסתיים"
           }
         },
         "hi": {
@@ -9356,6 +10010,12 @@
     "income.norm.partialValue": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (حتى الآن)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9396,6 +10056,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ (pour l'instant)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (עד כה)"
           }
         },
         "hi": {
@@ -9536,6 +10202,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الادخار"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9576,6 +10248,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux d'épargne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיעור חיסכון"
           }
         },
         "hi": {
@@ -9715,6 +10393,12 @@
     "income.nudge.done": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسنًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9755,6 +10439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compris"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבנתי"
           }
         },
         "hi": {
@@ -9894,6 +10584,12 @@
     "income.nudge.sixToSix": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلال 6 أشهر، الدخل %1$@ والإنفاق %2$@ مقارنة بالأشهر الستة السابقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9934,6 +10630,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur 6 mois, revenus %1$@, dépenses %2$@ contre les 6 précédents"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב־6 חודשים: הכנסות %1$@, הוצאות %2$@ לעומת 6 החודשים שלפניהם"
           }
         },
         "hi": {
@@ -10073,6 +10775,12 @@
     "income.nudge.stop": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف العرض"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10113,6 +10821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne plus afficher"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא להציג יותר"
           }
         },
         "hi": {
@@ -10252,6 +10966,12 @@
     "income.nudge.yearOverYear": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلال 3 أشهر، الدخل %1$@ والإنفاق %2$@ مقارنة بالأشهر نفسها قبل عام"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10292,6 +11012,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur 3 mois, revenus %1$@, dépenses %2$@ contre les mêmes mois l'an dernier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב־3 חודשים: הכנסות %1$@, הוצאות %2$@ לעומת אותם חודשים בשנה שעברה"
           }
         },
         "hi": {
@@ -10431,6 +11157,12 @@
     "income.obligatory.basis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القروض والاشتراكات والإنفاق الضروري مقارنة بالدخل المعتاد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10471,6 +11203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crédits, abonnements et dépenses nécessaires, rapportés aux revenus habituels"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הלוואות, מינויים והוצאות הכרחיות ביחס להכנסה הרגילה"
           }
         },
         "hi": {
@@ -10610,6 +11348,12 @@
     "income.obligatory.detail": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنفاق الضروري ≈ %1$@ شهريًا، ويتبقى %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10650,6 +11394,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obligatoire ≈ %1$@ par mois, reste %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות חובה: כ־%1$@ בחודש, נותרים %2$@"
           }
         },
         "hi": {
@@ -10789,6 +11539,12 @@
     "income.obligatory.headline": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُخصص %1$@ من الدخل · %2$@ متاح للتصرف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10829,6 +11585,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ du revenu est pris · %2$@ de marge"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ מההכנסה מוקדשים להוצאות חובה · %2$@ פנויים"
           }
         },
         "hi": {
@@ -10968,6 +11730,12 @@
     "income.obligatory.noIncome": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يكن هناك دخل في هذه الأشهر لحساب النسبة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11008,6 +11776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ces mois n'ont pas apporté de revenu, donc il n'y a aucune part à prendre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא היו הכנסות בחודשים האלה, לכן אין סכום לחישוב."
           }
         },
         "hi": {
@@ -11147,6 +11921,12 @@
     "income.obligatory.noObligatory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنفاق الضروري غير معروف بعد. يلزم توفر بضعة أشهر مكتملة وفئات محددة كضرورية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11187,6 +11967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les dépenses obligatoires ne sont pas encore connues : il faut quelques mois complets et des catégories marquées comme nécessaires."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות החובה עדיין לא ידועות. נדרשים כמה חודשים מלאים וקטגוריות שמסומנות כהכרחיות."
           }
         },
         "hi": {
@@ -11326,6 +12112,12 @@
     "income.obligatory.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسبة الإنفاق الضروري"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11366,6 +12158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Part des dépenses obligatoires"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיעור הוצאות החובה"
           }
         },
         "hi": {
@@ -11505,6 +12303,12 @@
     "income.salary.basis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام الثلاثة الأولى بعد استلام دخل مقارنة ببقية الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11545,6 +12349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les trois premiers jours après un revenu, comparés au reste du mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלושת הימים הראשונים אחרי קבלת הכנסה לעומת שאר החודש"
           }
         },
         "hi": {
@@ -11684,6 +12494,12 @@
     "income.salary.detail": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ يوميًا بعد استلام دخل، مقارنة بـ %2$@ في اليوم المعتاد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11724,6 +12540,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ par jour après un revenu, contre %2$@ un jour ordinaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ליום אחרי קבלת הכנסה לעומת %2$@ ביום רגיל"
           }
         },
         "hi": {
@@ -11863,6 +12685,12 @@
     "income.salary.headline": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنفق في الأيام الثلاثة الأولى %@× أكثر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11903,6 +12731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les trois premiers jours, vous dépensez %@× plus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בשלושת הימים הראשונים ההוצאות שלך גדולות פי %@"
           }
         },
         "hi": {
@@ -12042,6 +12876,12 @@
     "income.salary.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم استلام دخلين متوقعين على الأقل ومرور سبعة أيام عادية للمقارنة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12082,6 +12922,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il faut au moins deux revenus attendus terminés et sept jours ordinaires pour comparer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרשות לפחות שתי הכנסות צפויות שהתקבלו ושבעה ימים רגילים להשוואה."
           }
         },
         "hi": {
@@ -12221,6 +13067,12 @@
     "income.salary.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأثير الراتب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12261,6 +13113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Effet du salaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השפעת המשכורת"
           }
         },
         "hi": {
@@ -12400,6 +13258,12 @@
     "income.settings.earningsOnly": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب معدل الادخار من الدخل المكتسب فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12440,6 +13304,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux d'épargne sur les gains seulement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיעור חיסכון מהכנסות מעבודה בלבד"
           }
         },
         "hi": {
@@ -12579,6 +13449,12 @@
     "income.settings.earningsOnlyHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن يُحتسب الاسترداد النقدي والفوائد والفوائض كدخل لهذا المعدل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12619,6 +13495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le cashback, les intérêts et les excédents ne sont alors pas des revenus pour le taux"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר כספי, ריבית ועודפים לא ייחשבו כהכנסה בחישוב"
           }
         },
         "hi": {
@@ -12758,6 +13640,12 @@
     "income.settings.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحفظ النسب والإعدادات في قاعدة البيانات وتُضمّن في الأرشيف. تُحدد سلة كل فئة في «الفئات»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12798,6 +13686,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les proportions et les interrupteurs sont gardés dans la base et voyagent avec l'archive. Le panier d'une catégorie se règle dans « Catégories »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היחסים וההגדרות נשמרים במסד הנתונים ומועברים עם הארכיון. את הסל של כל קטגוריה מגדירים בקטגוריות."
           }
         },
         "hi": {
@@ -12937,6 +13831,12 @@
     "income.settings.needs": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياجات: %lld%%"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12977,6 +13877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Besoins : %lld%%"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צרכים: %lld%%"
           }
         },
         "hi": {
@@ -13116,6 +14022,12 @@
     "income.settings.needsLabel": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياجات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13156,6 +14068,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Besoins"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צרכים"
           }
         },
         "hi": {
@@ -13295,6 +14213,12 @@
     "income.settings.reset": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العودة إلى 50 / 30 / 20"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13335,6 +14259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenir à 50 / 30 / 20"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חזרה ל־50 / 30 / 20"
           }
         },
         "hi": {
@@ -13475,6 +14405,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدخرات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13515,6 +14451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Épargne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיסכון"
           }
         },
         "hi": {
@@ -13654,6 +14596,12 @@
     "income.settings.savingsHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسبة المتبقية لإكمال المئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13694,6 +14642,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce qui reste pour faire cent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכום הנותר להשלמה למאה"
           }
         },
         "hi": {
@@ -13834,6 +14788,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل والادخار"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13874,6 +14834,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenus et épargne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסות וחיסכון"
           }
         },
         "hi": {
@@ -14013,6 +14979,12 @@
     "income.settings.trendNudge": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التنبيه عند نمو الإنفاق أكثر من الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14053,6 +15025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Signaler quand les dépenses dépassent les revenus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להודיע כשההוצאות גדלות מהר מההכנסות"
           }
         },
         "hi": {
@@ -14192,6 +15170,12 @@
     "income.settings.trendNudgeHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سطر في «يستحق الاطلاع»، مرة واحدة كل ربع سنة كحد أقصى"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14232,6 +15216,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une ligne dans « À regarder de plus près », au plus une fois par trimestre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורה ב״כדאי לבדוק״, לכל היותר פעם ברבעון"
           }
         },
         "hi": {
@@ -14371,6 +15361,12 @@
     "income.settings.wants": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرغبات: %lld%%"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14411,6 +15407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envies : %lld%%"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רצונות: %lld%%"
           }
         },
         "hi": {
@@ -14550,6 +15552,12 @@
     "income.settings.wantsLabel": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرغبات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14590,6 +15598,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envies"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רצונות"
           }
         },
         "hi": {
@@ -14729,6 +15743,12 @@
     "income.stability.bad": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهر غير مناسب للخطط: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14769,6 +15789,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un mauvais mois pour les projets : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש לא טוב לתוכניות: %@"
           }
         },
         "hi": {
@@ -14908,6 +15934,12 @@
     "income.stability.basis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأشهر المكتملة قبل هذا الشهر، بحد أقصى 24 شهرًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14948,6 +15980,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mois complets avant celui-ci, 24 au plus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודשים מלאים לפני החודש הזה, עד 24"
           }
         },
         "hi": {
@@ -15087,6 +16125,48 @@
     "income.stability.lowData": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بيانات قليلة: %lld أشهر فقط حتى الآن"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بيانات قليلة: %lld شهرًا فقط حتى الآن"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بيانات قليلة: شهر واحد فقط حتى الآن (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بيانات قليلة: %lld شهر فقط حتى الآن"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بيانات قليلة: شهران فقط حتى الآن (%lld)"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بيانات قليلة: %lld شهر حتى الآن"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -15244,6 +16324,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Peu de données : seulement %lld mois pour l'instant"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מעט נתונים: חודש אחד בלבד עד כה (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מעט נתונים: %lld חודשים בלבד עד כה"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מעט נתונים: חודשיים בלבד עד כה (%lld)"
                 }
               }
             }
@@ -15662,6 +16766,12 @@
     "income.stability.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم توفر %1$lld شهرًا مكتملًا بالدخل على الأقل، والمتوفر حتى الآن %2$lld."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15702,6 +16812,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il faut au moins %1$lld mois complets avec des revenus, il y en a %2$lld pour l'instant."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרשים לפחות %1$lld חודשים מלאים עם הכנסה. עד כה יש %2$lld."
           }
         },
         "hi": {
@@ -15841,6 +16957,12 @@
     "income.stability.steady": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل مستقر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15881,6 +17003,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les revenus sont réguliers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההכנסה יציבה"
           }
         },
         "hi": {
@@ -16020,6 +17148,12 @@
     "income.stability.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استقرار الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16060,6 +17194,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stabilité des revenus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יציבות ההכנסה"
           }
         },
         "hi": {
@@ -16199,6 +17339,12 @@
     "income.stability.uneven": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل متقلب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16239,6 +17385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les revenus fluctuent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההכנסה משתנה"
           }
         },
         "hi": {
@@ -16378,6 +17530,12 @@
     "income.stability.usual": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهر معتاد: من %1$@ إلى %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16418,6 +17576,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un mois habituel : de %1$@ à %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש רגיל: מ־%1$@ עד %2$@"
           }
         },
         "hi": {
@@ -16557,6 +17721,12 @@
     "income.tile.health.parts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العناصر المحتسبة: %1$lld من %2$lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16597,6 +17767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parties comptées : %1$lld sur %2$lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רכיבים שנכללו: %1$lld מתוך %2$lld"
           }
         },
         "hi": {
@@ -16737,6 +17913,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16777,6 +17959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
           }
         },
         "hi": {
@@ -16916,6 +18104,12 @@
     "income.tile.norm.partial": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · حتى الآن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16956,6 +18150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · pour l'instant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · עד כה"
           }
         },
         "hi": {
@@ -17095,6 +18295,12 @@
     "income.trend.calm": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا ينمو الإنفاق أسرع من الدخل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17135,6 +18341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les dépenses ne croissent pas plus vite que les revenus."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההוצאות לא גדלות מהר יותר מההכנסה."
           }
         },
         "hi": {
@@ -17274,6 +18486,12 @@
     "income.trend.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم توفر سجل لأكثر من سنة، أو بيانات أشهر لسنة على الأقل، ودخل للمقارنة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17314,6 +18532,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il faut plus d'un an d'historique, ou au moins un an de mois, et un revenu à comparer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרשת היסטוריה של יותר משנה, או לפחות שנה של חודשים, והכנסה להשוואה."
           }
         },
         "hi": {
@@ -17453,6 +18677,12 @@
     "income.trend.outpaces": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينمو الإنفاق أسرع من الدخل. يجدر الانتباه قبل أن يصبح عادة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17493,6 +18723,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les dépenses croissent plus vite que les revenus. Mieux vaut le remarquer avant que cela devienne une habitude."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההוצאות גדלות מהר יותר מההכנסה. כדאי לשים לב לפני שזה הופך להרגל."
           }
         },
         "hi": {
@@ -17632,6 +18868,12 @@
     "income.trend.resume": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار في «يستحق الاطلاع»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17672,6 +18914,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'afficher dans « À regarder de plus près »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגה ב״כדאי לבדוק״"
           }
         },
         "hi": {
@@ -17811,6 +19059,12 @@
     "income.trend.seasonNote": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المقارنة مع الأشهر السابقة مباشرة، وليس مع السنة الماضية: فمقارنة الصيف بالشتاء ليست عادلة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17851,6 +19105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparé aux mois qui précèdent, pas à l'an dernier : l'été face à l'hiver n'est pas une comparaison équitable."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההשוואה היא לחודשים שקדמו להם, לא לשנה שעברה: השוואת קיץ לחורף אינה הוגנת."
           }
         },
         "hi": {
@@ -17990,6 +19250,12 @@
     "income.trend.sixToSix": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلال 6 أشهر، الدخل %1$@، والإنفاق %2$@ مقارنة بالأشهر الستة السابقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18030,6 +19296,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur 6 mois, revenus %1$@, dépenses %2$@ contre les 6 précédents"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב־6 החודשים האחרונים ההכנסה %1$@, ההוצאות %2$@ לעומת 6 החודשים שקדמו להם"
           }
         },
         "hi": {
@@ -18169,6 +19441,12 @@
     "income.trend.stop": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف الإظهار في «يستحق الاطلاع»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18209,6 +19487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne plus l'afficher dans « À regarder de plus près »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפסקת ההצגה ב״כדאי לבדוק״"
           }
         },
         "hi": {
@@ -18348,6 +19632,12 @@
     "income.trend.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنفاق يتبع الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18388,6 +19678,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les dépenses suivent les revenus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות ביחס להכנסה"
           }
         },
         "hi": {
@@ -18527,6 +19823,12 @@
     "income.trend.yearOverYear": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلال 3 أشهر، الدخل %1$@، والإنفاق %2$@ مقارنة بالأشهر نفسها قبل سنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18567,6 +19869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur 3 mois, revenus %1$@, dépenses %2$@ contre les mêmes mois l'an dernier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב־3 החודשים האחרונים ההכנסה %1$@, ההוצאות %2$@ לעומת אותם חודשים בשנה שעברה"
           }
         },
         "hi": {
@@ -18707,6 +20015,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18747,6 +20061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matelas"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון"
           }
         },
         "hi": {
@@ -18887,6 +20207,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عبء الديون"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18927,6 +20253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poids des dettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עומס חובות"
           }
         },
         "hi": {
@@ -19066,6 +20398,12 @@
     "why.health.left.overdue": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستحقات المتأخرة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19106,6 +20444,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échéances en retard"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלומים באיחור"
           }
         },
         "hi": {
@@ -19246,6 +20590,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الادخار"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19286,6 +20636,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux d'épargne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיעור חיסכון"
           }
         },
         "hi": {
@@ -19425,6 +20781,12 @@
     "why.health.left.stability": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استقرار الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19465,6 +20827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stabilité des revenus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יציבות ההכנסה"
           }
         },
         "hi": {
@@ -19604,6 +20972,12 @@
     "why.health.leftTitle": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير محتسب، لا توجد بيانات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19644,6 +21018,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non compté, pas de données"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נכללו, אין נתונים"
           }
         },
         "hi": {
@@ -19783,6 +21163,12 @@
     "why.health.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العناصر المتاحة غير كافية لحساب رقم."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19823,6 +21209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trop peu de parties peuvent être comptées pour donner un chiffre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש מעט מדי רכיבים לחישוב הציון."
           }
         },
         "hi": {
@@ -19962,6 +21354,12 @@
     "why.health.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تُمنح العناصر المستبعدة صفرًا، بل تُوزَّع الدرجات المتبقية على مئة. لا يُقارن الرقم بأحد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20002,6 +21400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les parties non prises en compte ne valent pas zéro : les autres sont ramenées sur cent. Le chiffre n'est comparé à personne."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרכיבים שלא נכללו אינם מקבלים ציון אפס: שאר הרכיבים מותאמים לסולם של מאה. הציון אינו מושווה לאחרים."
           }
         },
         "hi": {
@@ -20141,6 +21545,12 @@
     "why.health.part.cushion": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي (من %@)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20181,6 +21591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matelas (sur %@)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון (מתוך %@)"
           }
         },
         "hi": {
@@ -20320,6 +21736,12 @@
     "why.health.part.debtLoad": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عبء الديون (من %@)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20360,6 +21782,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poids des dettes (sur %@)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עומס חובות (מתוך %@)"
           }
         },
         "hi": {
@@ -20499,6 +21927,12 @@
     "why.health.part.overdue": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستحقات المتأخرة (من %@)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20539,6 +21973,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échéances en retard (sur %@)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלומים באיחור (מתוך %@)"
           }
         },
         "hi": {
@@ -20678,6 +22118,12 @@
     "why.health.part.savings": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الادخار (من %@)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20718,6 +22164,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux d'épargne (sur %@)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיעור חיסכון (מתוך %@)"
           }
         },
         "hi": {
@@ -20857,6 +22309,12 @@
     "why.health.part.stability": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استقرار الدخل (من %@)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20897,6 +22355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stabilité des revenus (sur %@)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יציבות ההכנסה (מתוך %@)"
           }
         },
         "hi": {
@@ -21037,6 +22501,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصحة المالية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21077,6 +22547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Santé financière"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בריאות פיננסית"
           }
         },
         "hi": {
@@ -21216,6 +22692,12 @@
     "why.norm.cushion": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحوّل إلى الاحتياطي (غير منفق)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21256,6 +22738,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mis dans le matelas (non dépensé)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הועבר לכרית הביטחון (לא הוצאה)"
           }
         },
         "hi": {
@@ -21395,6 +22883,12 @@
     "why.norm.fallback": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد فئة «الأرباح»، لذا يُحتسب الدخل كله."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21435,6 +22929,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il n'y a pas de catégorie « Gains », donc tous les revenus sont comptés."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין קטגוריה בשם ״רווחים״, לכן כל ההכנסות נכללות."
           }
         },
         "hi": {
@@ -21574,6 +23074,12 @@
     "why.norm.goals": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المخصص للأهداف (مدخر، غير منفق)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21614,6 +23120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mis dans les objectifs (mis de côté, non dépensé)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הועבר ליעדים (נחסך, לא הוצא)"
           }
         },
         "hi": {
@@ -21754,6 +23266,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21794,6 +23312,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה"
           }
         },
         "hi": {
@@ -21933,6 +23457,12 @@
     "why.norm.kept": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21973,6 +23503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gardé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נשאר"
           }
         },
         "hi": {
@@ -22112,6 +23648,12 @@
     "why.norm.noIncome": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد دخل في هذا الشهر حتى الآن، لذا لا يوجد معدل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22152,6 +23694,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il n'y a pas encore de revenu ce mois-ci, donc pas de taux."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין הכנסה בחודש הזה, לכן אין שיעור חיסכון."
           }
         },
         "hi": {
@@ -22291,6 +23839,12 @@
     "why.norm.partial": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم ينتهِ الشهر بعد، ولا يزال هناك إنفاق متوقع، لذا يبدو المعدل أفضل مما سيكون عليه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22331,6 +23885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le mois n'est pas terminé : les dépenses sont encore à venir, donc le taux paraît meilleur qu'il ne sera."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החודש עדיין לא הסתיים וצפויות עוד הוצאות, לכן שיעור החיסכון נראה גבוה מכפי שיהיה."
           }
         },
         "hi": {
@@ -22471,6 +24031,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الادخار"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22511,6 +24077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux d'épargne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיעור חיסכון"
           }
         },
         "hi": {
@@ -22650,6 +24222,12 @@
     "why.norm.spending": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنفاقي دون المساهمات في الأهداف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22690,6 +24268,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mes dépenses hors contributions aux objectifs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההוצאות שלי ללא הפקדות ליעדים"
           }
         },
         "hi": {

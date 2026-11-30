@@ -4,6 +4,12 @@
     "intent.add.description": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف عملية أو تحويلاً مكتوباً كما في سطر الإدخال، مثل “قهوة 250” أو “تحويل 5000 من Sber إلى T-Bank”. يُتحقق منه كما في سطر الإدخال، ويؤدي ⌘Z في OhMyMoney إلى التراجع عنه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoute une opération ou un virement écrits comme dans la ligne de saisie, par exemple « café 250 » ou « virement 5000 de Sber vers T-Bank ». Elle est vérifiée comme la ligne de saisie la vérifie, et ⌘Z dans OhMyMoney la retire."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת פעולה או העברה כפי שכותבים בשורת ההזנה, למשל ”קפה 250” או ”העברה 5000 מ-Sber ל-T-Bank”. הנתונים נבדקים כמו בשורת ההזנה, וניתן לבטל את הפעולה באמצעות ⌘Z ב-OhMyMoney."
           }
         },
         "hi": {
@@ -183,6 +195,12 @@
     "intent.add.description.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف عملية أو تحويلاً مكتوباً كما في سطر الإدخال، مثل “قهوة 250” أو “تحويل 5000 من Sber إلى T-Bank”. يُتحقق منه كما في سطر الإدخال، ويؤدي زر “تراجع” في OhMyMoney إلى التراجع عنه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoute une opération ou un virement écrits comme dans la ligne de saisie, par exemple « café 250 » ou « virement 5000 de Sber vers T-Bank ». Elle est vérifiée comme la ligne de saisie la vérifie, et le bouton « Annuler » dans OhMyMoney la retire."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת פעולה או העברה כפי שכותבים בשורת ההזנה, למשל ”קפה 250” או ”העברה 5000 מ-Sber ל-T-Bank”. הנתונים נבדקים כמו בשורת ההזנה, וניתן לבטל את הפעולה באמצעות הכפתור ”בטל” ב-OhMyMoney."
           }
         },
         "hi": {
@@ -362,6 +386,12 @@
     "intent.add.line": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السطر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -402,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ligne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורה"
           }
         },
         "hi": {
@@ -541,6 +577,12 @@
     "intent.add.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة عملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter une opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת פעולה"
           }
         },
         "hi": {
@@ -720,6 +768,12 @@
     "intent.delete.description": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحذف عملية، كما يفعل “حذف” في القائمة. يعيدها ⌘Z في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprime une opération, comme le fait « Supprimer » dans la liste. ⌘Z dans OhMyMoney la rétablit."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקת פעולה, כמו באמצעות ”מחק” ברשימה. ניתן לשחזר אותה באמצעות ⌘Z ב-OhMyMoney."
           }
         },
         "hi": {
@@ -899,6 +959,12 @@
     "intent.delete.description.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحذف عملية، كما يفعل “حذف” في القائمة. يعيدها زر “تراجع” في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -939,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprime une opération, comme le fait « Supprimer » dans la liste. Le bouton « Annuler » dans OhMyMoney la rétablit."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקת פעולה, כמו באמצעות ”מחק” ברשימה. ניתן לשחזר אותה באמצעות הכפתור ”בטל” ב-OhMyMoney."
           }
         },
         "hi": {
@@ -1078,6 +1150,12 @@
     "intent.delete.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف العملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1118,6 +1196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer une opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקת פעולה"
           }
         },
         "hi": {
@@ -1258,6 +1342,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1298,6 +1388,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום"
           }
         },
         "hi": {
@@ -1438,6 +1534,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1478,6 +1580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
           }
         },
         "hi": {
@@ -1617,6 +1725,12 @@
     "intent.edit.description": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يغيّر وصف العملية أو مبلغها أو فئتها. تبقى الحقول الفارغة كما هي."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1657,6 +1771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifie la description, le montant ou la catégorie d'une opération. Les champs laissés vides restent tels quels."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי התיאור, הסכום או הקטגוריה של פעולה. שדות ריקים יישארו ללא שינוי."
           }
         },
         "hi": {
@@ -1797,6 +1917,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1837,6 +1963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Description"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיאור"
           }
         },
         "hi": {
@@ -1976,6 +2108,12 @@
     "intent.edit.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير العملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2016,6 +2154,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifier une opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי פעולה"
           }
         },
         "hi": {
@@ -2155,6 +2299,12 @@
     "intent.find.description": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبحث عن العمليات بكلمة من الوصف أو المكان أو الفئة. لا تظهر عمليات الحسابات المخفية أبداً."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2195,6 +2345,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trouve des opérations par un mot de la description, du lieu ou de la catégorie. Les opérations des comptes masqués ne sont jamais trouvées."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש פעולות לפי מילה בתיאור, במקום או בקטגוריה. פעולות בחשבונות מוסתרים אינן מופיעות בתוצאות."
           }
         },
         "hi": {
@@ -2334,6 +2490,12 @@
     "intent.find.text": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النص"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2374,6 +2536,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Texte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט"
           }
         },
         "hi": {
@@ -2513,6 +2681,12 @@
     "intent.find.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن العمليات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2553,6 +2727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher des opérations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש פעולות"
           }
         },
         "hi": {
@@ -2692,6 +2872,12 @@
     "intent.focus.description": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يخفي المبالغ في OhMyMoney أثناء تشغيل نمط التركيز هذا ويعرضها مجدداً عند انتهائه. تبقى المبالغ التي أخفيتها بنفسك مخفية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2732,6 +2918,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masque les montants dans OhMyMoney tant que cette Concentration est active, et les affiche à nouveau à sa fin. Les montants que vous avez masqués vous-même restent masqués."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת הסכומים ב-OhMyMoney בזמן שמצב ריכוז זה פעיל והצגתם שוב בסיומו. סכומים שהוסתרו ידנית יישארו מוסתרים."
           }
         },
         "hi": {
@@ -2871,6 +3063,12 @@
     "intent.focus.hidden": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبالغ مخفية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2911,6 +3109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montants masqués"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכומים מוסתרים"
           }
         },
         "hi": {
@@ -3050,6 +3254,12 @@
     "intent.focus.hide": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء المبالغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3090,6 +3300,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masquer les montants"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת סכומים"
           }
         },
         "hi": {
@@ -3229,6 +3445,12 @@
     "intent.focus.shown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبالغ ظاهرة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3269,6 +3491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montants affichés"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכומים מוצגים"
           }
         },
         "hi": {
@@ -3409,6 +3637,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء المبالغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3449,6 +3683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masquer les montants"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת סכומים"
           }
         },
         "hi": {
@@ -3588,6 +3828,12 @@
     "intent.markdown.description": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص الشهر كملف Markdown. أضف “حفظ الملف” بعده لوضعه في مجلد، وشغّل الاختصار وفق جدول."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3628,6 +3874,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le récapitulatif d'un mois sous forme de fichier Markdown — ajoutez « Enregistrer le fichier » après pour le placer dans un dossier, et lancez le raccourci selon un calendrier."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכום חודשי כקובץ Markdown. יש להוסיף אחריו ”שמור קובץ” כדי לשמור אותו בתיקייה, ולהפעיל את קיצור הדרך לפי לוח זמנים."
           }
         },
         "hi": {
@@ -3767,6 +4019,12 @@
     "intent.markdown.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير الشهر بصيغة Markdown"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3807,6 +4065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporter le mois en Markdown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא חודש כ-Markdown"
           }
         },
         "hi": {
@@ -3947,6 +4211,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3987,6 +4257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש"
           }
         },
         "hi": {
@@ -4127,6 +4403,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4167,6 +4449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה"
           }
         },
         "hi": {
@@ -4307,6 +4595,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4347,6 +4641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה"
           }
         },
         "hi": {
@@ -4486,6 +4786,12 @@
     "intent.summary.description": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص الشهر كنص: الدخل والإنفاق والفئات والأماكن. إذا لم تحدد شهراً، يُستخدم آخر شهر مكتمل. عند تشغيل “إخفاء المبالغ”، لا تظهر المبالغ."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4526,6 +4832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le récapitulatif d'un mois sous forme de texte : revenus, dépenses, catégories, lieux. Sans mois — le dernier terminé. Avec « Masquer les montants » activé, sans montants."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכום חודשי כטקסט: הכנסות, הוצאות, קטגוריות ומקומות. ללא בחירת חודש יוצג החודש האחרון שהסתיים. כשהאפשרות ”הסתרת סכומים” פעילה, הסיכום יוצג ללא סכומים."
           }
         },
         "hi": {
@@ -4665,6 +4977,12 @@
     "intent.summary.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4705,6 +5023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Récapitulatif du mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכום חודשי"
           }
         },
         "hi": {
@@ -4844,6 +5168,12 @@
     "mac.command.archivedLeftovers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيترك التغيير مبلغاً في حساب مؤرشف. أكمل العملية في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4884,6 +5214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cette modification laisserait de l'argent sur un compte archivé : terminez-la dans OhMyMoney."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השינוי ישאיר כסף בחשבון שבארכיון. יש להשלים אותו ב-OhMyMoney."
           }
         },
         "hi": {
@@ -5023,6 +5359,12 @@
     "mac.command.badDate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة تاريخ السطر أو وقته."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5063,6 +5405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La date ou l'heure de la ligne ne se lit pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את התאריך או השעה שבשורה."
           }
         },
         "hi": {
@@ -5202,6 +5550,12 @@
     "mac.command.badMonth": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُكتب الشهر بصيغة YYYY-MM، مثلاً 2026-10."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5242,6 +5596,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le mois s'écrit AAAA-MM, par exemple 2026-10."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לציין חודש בתבנית YYYY-MM, למשל 2026-10."
           }
         },
         "hi": {
@@ -5381,6 +5741,12 @@
     "mac.command.categoryMissing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحدد السطر فئة. أضفها إلى السطر، مثلاً “قهوة 250 مقهى”، أو اخترها في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5421,6 +5787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La ligne ne nomme aucune catégorie : ajoutez-la à la ligne, par exemple « café 250 restaurant », ou choisissez-la dans OhMyMoney."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא צוינה קטגוריה בשורה. יש להוסיף אותה, למשל ”קפה 250 בית קפה”, או לבחור אותה ב-OhMyMoney."
           }
         },
         "hi": {
@@ -5560,6 +5932,12 @@
     "mac.command.categoryUnknown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد فئة باسم “%@”."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5600,6 +5978,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il n'y a pas de catégorie « %@ »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין קטגוריה בשם ”%@”."
           }
         },
         "hi": {
@@ -5739,6 +6123,12 @@
     "mac.command.confirm": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ هل تريد تسجيلها رغم ذلك؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5779,6 +6169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ La noter quand même ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ לרשום בכל זאת?"
           }
         },
         "hi": {
@@ -5918,6 +6314,12 @@
     "mac.command.countQuestion": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سُوّي الرصيد في ذلك اليوم. حدد في OhMyMoney ما إذا كانت العملية قبل الجرد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5958,6 +6360,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le solde a été rapproché ce jour-là : indiquez dans OhMyMoney si l'opération a eu lieu avant le comptage."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היתרה הותאמה באותו יום. יש לציין ב-OhMyMoney אם הפעולה בוצעה לפני הספירה."
           }
         },
         "hi": {
@@ -6097,6 +6505,12 @@
     "mac.command.deleteRefused": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن حذف هذه العملية من هنا. افتحها في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6137,6 +6551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cette opération ne peut pas être supprimée d'ici : ouvrez-la dans OhMyMoney."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן למחוק את הפעולה מכאן. יש לפתוח אותה ב-OhMyMoney."
           }
         },
         "hi": {
@@ -6276,6 +6696,12 @@
     "mac.command.deleted": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحذف: %@. يعيدها ⌘Z في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6316,6 +6742,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimée : %@. ⌘Z dans OhMyMoney la rétablit."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נמחקה: %@. ניתן לשחזר אותה באמצעות ⌘Z ב-OhMyMoney."
           }
         },
         "hi": {
@@ -6455,6 +6887,12 @@
     "mac.command.deleted.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحذف: %@. يعيدها زر “تراجع” في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6495,6 +6933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimée : %@. Le bouton « Annuler » dans OhMyMoney la rétablit."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נמחקה: %@. ניתן לשחזר אותה באמצעות הכפתור ”בטל” ב-OhMyMoney."
           }
         },
         "hi": {
@@ -6634,6 +7078,12 @@
     "mac.command.edited": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التغيير: %@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6674,6 +7124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifiée : %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שונתה: %@."
           }
         },
         "hi": {
@@ -6813,6 +7269,12 @@
     "mac.command.instalmentReturn": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُسجّل إرجاع مشتريات الأقساط في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6853,6 +7315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un retour d'un article acheté à crédit se note dans OhMyMoney."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזרת פריט שנרכש בתשלומים נרשמת ב-OhMyMoney."
           }
         },
         "hi": {
@@ -6992,6 +7460,12 @@
     "mac.command.locked": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OhMyMoney مقفل. افتح التطبيق وأزل القفل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7032,6 +7506,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OhMyMoney est verrouillée. Ouvrez l'app et déverrouillez-la."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OhMyMoney נעולה. יש לפתוח את היישום ולבטל את הנעילה."
           }
         },
         "hi": {
@@ -7171,6 +7651,12 @@
     "mac.command.mileage": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن تُسجّل المسافة المقطوعة منذ آخر تعبئة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7211,6 +7697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le kilométrage depuis le dernier plein ne sera pas noté."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המרחק שנסעת מאז התדלוק האחרון לא יירשם."
           }
         },
         "hi": {
@@ -7350,6 +7842,12 @@
     "mac.command.moneyBack": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُسجّل المبلغ الذي أعاده شخص في OhMyMoney، حيث تختار ما يسدده."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7390,6 +7888,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'argent rendu par une personne se note dans OhMyMoney : là-bas vous choisissez ce qu'il clôt."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר כספי מאדם אחר נרשם ב-OhMyMoney, ושם בוחרים מה הוא סוגר."
           }
         },
         "hi": {
@@ -7529,6 +8033,12 @@
     "mac.command.notFound": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُعثر على العملية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7569,6 +8079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'opération est introuvable."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה לא נמצאה."
           }
         },
         "hi": {
@@ -7708,6 +8224,12 @@
     "mac.command.notReady": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يفتح OhMyMoney بياناته بعد. افتح التطبيق وحاول مجدداً."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7748,6 +8270,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OhMyMoney n'a pas encore ouvert ses données. Ouvrez l'app et réessayez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OhMyMoney עדיין לא פתחה את הנתונים שלה. יש לפתוח את היישום ולנסות שוב."
           }
         },
         "hi": {
@@ -7887,6 +8415,12 @@
     "mac.command.prepayQuestion": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدفعة أكبر من المبلغ المستحق. اختر في OhMyMoney ما إذا كانت تقصّر المدة أو تخفّض الدفعة أو تسدد مقدماً."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7927,6 +8461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le paiement dépasse son échéance : choisissez dans OhMyMoney s'il réduit la durée, la mensualité ou paie d'avance."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התשלום גבוה מהסכום לתשלום. יש לבחור ב-OhMyMoney אם לקצר את התקופה, להקטין את התשלום או לשלם מראש."
           }
         },
         "hi": {
@@ -8066,6 +8606,12 @@
     "mac.command.readOnly": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وضع “للقراءة فقط” مفعّل. لا يمكن إضافة أي شيء أو تغييره أو حذفه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8106,6 +8652,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« Lecture seule » est activé : rien ne peut être ajouté, modifié ni supprimé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האפשרות ”לקריאה בלבד” פעילה. לא ניתן להוסיף, לשנות או למחוק דבר."
           }
         },
         "hi": {
@@ -8245,6 +8797,12 @@
     "mac.command.refundPurchase": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استرداد: اختر في OhMyMoney عملية الشراء التي يُسترد منها المبلغ."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8285,6 +8843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un remboursement : choisissez dans OhMyMoney l'achat dont il reprend l'argent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר כספי: יש לבחור ב-OhMyMoney את הרכישה שעבורה התקבל ההחזר."
           }
         },
         "hi": {
@@ -8424,6 +8988,12 @@
     "mac.command.saved": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التسجيل: %@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8464,6 +9034,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notée : %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נרשמה: %@."
           }
         },
         "hi": {
@@ -8603,6 +9179,12 @@
     "mac.command.splitAmount": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتكون العملية من عدة أجزاء. غيّر مبلغها في OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8643,6 +9225,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'opération a plusieurs parts : modifiez son montant dans OhMyMoney."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה כוללת כמה חלקים. יש לשנות את הסכום שלה ב-OhMyMoney."
           }
         },
         "hi": {
@@ -8782,6 +9370,12 @@
     "mac.command.transferIncomplete": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحويل: حدد الحسابين بعملة واحدة، مثلاً “تحويل 5000 Sber T-Bank”."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8822,6 +9416,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un virement : nommez les deux comptes dans une même devise, par exemple « virement 5000 Sber T-Bank »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה: יש לציין את שני החשבונות באותו מטבע, למשל ”העברה 5000 Sber T-Bank”."
           }
         },
         "hi": {
@@ -8961,6 +9561,12 @@
     "mac.command.unchanged": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء لتغييره: %@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9001,6 +9607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rien à modifier : %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין מה לשנות: %@."
           }
         },
         "hi": {
@@ -9141,6 +9753,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9181,6 +9799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה"
           }
         },
         "hi": {
@@ -9320,6 +9944,12 @@
     "mac.density.compact": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مضغوط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9360,6 +9990,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compact"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצומצג"
           }
         },
         "hi": {
@@ -9499,6 +10135,12 @@
     "mac.density.detailed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفصل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9539,6 +10181,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Détaillé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפורט"
           }
         },
         "hi": {
@@ -9678,6 +10326,12 @@
     "mac.markdown.button": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9715,6 +10369,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown…"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "Markdown…"
@@ -9857,6 +10517,12 @@
     "mac.notify.evening.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أو حدد في OhMyMoney أنه لم يكن هناك إنفاق اليوم."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9897,6 +10563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ou dites dans OhMyMoney qu'il n'y en a eu aucune aujourd'hui."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "או לציין ב-OhMyMoney שלא היו הוצאות היום."
           }
         },
         "hi": {
@@ -10036,6 +10708,48 @@
     "mac.notify.evening.streak": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "واصل التسجيل المتتالي لمدة %lld أيام."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "واصل التسجيل المتتالي لمدة %lld يوماً."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "واصل التسجيل المتتالي لمدة %lld يوم."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "واصل التسجيل المتتالي لمدة %lld يوم."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "واصل التسجيل المتتالي لمدة %lld يوم."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "واصل التسجيل المتتالي لمدة %lld يوم."
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -10193,6 +10907,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Gardez votre série de %lld jours."
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "כדאי לשמור על רצף של יום %lld."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "כדאי לשמור על רצף של %lld ימים."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "כדאי לשמור על רצף של %lld ימים."
                 }
               }
             }
@@ -10611,6 +11349,12 @@
     "mac.notify.evening.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل إنفاق اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10651,6 +11395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notez les dépenses du jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רישום הוצאות היום"
           }
         },
         "hi": {
@@ -10790,6 +11540,12 @@
     "mac.notify.explain.allow": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10830,6 +11586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriser…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר…"
           }
         },
         "hi": {
@@ -10970,6 +11732,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11010,6 +11778,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas maintenant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא עכשיו"
           }
         },
         "hi": {
@@ -11149,6 +11923,12 @@
     "mac.notify.explain.message": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن أن ينبهك OhMyMoney قبل يوم من موعد الدفع، مع خيار “تسجيل الدفعة” في الإشعار مباشرةً، وعندما يوشك الحد على النفاد، وعندما يصبح ملخص الأسبوع أو الشهر جاهزاً. عند تشغيل “إخفاء المبالغ”، لا تعرض الإشعارات المبالغ ولا تذكر الحسابات المخفية أبداً. يمكنك إيقاف كل نوع في الإعدادات ← الخصوصية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11189,6 +11969,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OhMyMoney peut vous prévenir la veille d'un paiement échu — avec « Noter le paiement » directement dans la notification — quand un plafond est presque atteint, et quand le récapitulatif d'une semaine ou d'un mois est prêt. Avec « Masquer les montants » activé, les notifications n'affichent aucun montant, et les comptes masqués ne sont jamais nommés. Vous pouvez désactiver chaque type dans Réglages → Confidentialité."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OhMyMoney יכולה להודיע לך יום לפני מועד התשלום, עם האפשרות ”רישום תשלום” ישירות בעדכון, כשהניצול של מגבלה מתקרב לתקרה וכשהסיכום השבועי או החודשי מוכן. כשהאפשרות ”הסתרת סכומים” פעילה, העדכונים מוצגים ללא סכומים ושמות חשבונות מוסתרים אינם מופיעים בהם. ניתן להשבית כל סוג עדכון בהגדרות → פרטיות."
           }
         },
         "hi": {
@@ -11328,6 +12114,12 @@
     "mac.notify.explain.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إشعارات من OhMyMoney؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11368,6 +12160,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notifications d'OhMyMoney ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לקבל עדכונים מ-OhMyMoney?"
           }
         },
         "hi": {
@@ -11507,6 +12305,12 @@
     "mac.notify.limit.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إنفاق %1$@ من %2$@ هذا الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11547,6 +12351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépensé %1$@ sur %2$@ ce mois-ci"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוצלו %1$@ מתוך %2$@ החודש"
           }
         },
         "hi": {
@@ -11686,6 +12496,12 @@
     "mac.notify.limit.bodyHidden": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح التخطيط لعرض الحد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11726,6 +12542,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrez « Planification » pour voir le plafond"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לפתוח את התכנון כדי לראות את המגבלה"
           }
         },
         "hi": {
@@ -11865,6 +12687,12 @@
     "mac.notify.limit.near": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوشك الحد “%@” على النفاد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11905,6 +12733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le plafond « %@ » est presque atteint"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המגבלה ”%@” כמעט נוצלה במלואה"
           }
         },
         "hi": {
@@ -12044,6 +12878,12 @@
     "mac.notify.limit.over": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تجاوز الحد “%@”"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12084,6 +12924,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le plafond « %@ » est dépassé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חרגת מהמגבלה ”%@”"
           }
         },
         "hi": {
@@ -12223,6 +13069,12 @@
     "mac.notify.payment.anonymous": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة مستحقة غداً"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12263,6 +13115,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paiement échu demain"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלום צפוי מחר"
           }
         },
         "hi": {
@@ -12402,6 +13260,12 @@
     "mac.notify.payment.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ في %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12442,6 +13306,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ le %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ בתאריך %2$@"
           }
         },
         "hi": {
@@ -12581,6 +13451,12 @@
     "mac.notify.payment.bodyHidden": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستحقة في %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12621,6 +13497,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échu le %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מועד התשלום: %@"
           }
         },
         "hi": {
@@ -12760,6 +13642,12 @@
     "mac.notify.payment.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستحقة غداً: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12800,6 +13688,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échu demain : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלום צפוי מחר: %@"
           }
         },
         "hi": {
@@ -12939,6 +13833,12 @@
     "mac.notify.record": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدفعة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12979,6 +13879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noter le paiement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רישום תשלום"
           }
         },
         "hi": {
@@ -13118,6 +14024,12 @@
     "mac.notify.summary.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح OhMyMoney للاطلاع عليه"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13158,6 +14070,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrez OhMyMoney pour le consulter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לפתוח את OhMyMoney כדי לצפות בסיכום"
           }
         },
         "hi": {
@@ -13297,6 +14215,12 @@
     "mac.print.ask": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طباعة مع المبالغ؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13337,6 +14261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Imprimer avec les montants ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להדפיס עם סכומים?"
           }
         },
         "hi": {
@@ -13476,6 +14406,12 @@
     "mac.print.askMessage": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبالغ مخفية على الشاشة. يمكن لأي شخص رؤية الصفحة المطبوعة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13516,6 +14452,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les montants sont masqués à l'écran. Une page imprimée peut être vue par n'importe qui."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכומים מוסתרים על המסך. כל מי שיראה את הדף המודפס יוכל לראות אותם."
           }
         },
         "hi": {
@@ -13656,6 +14598,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طباعة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13696,6 +14644,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Imprimer…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדפסה…"
           }
         },
         "hi": {
@@ -13836,6 +14790,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طباعة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13876,6 +14836,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Imprimer…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדפסה…"
           }
         },
         "hi": {
@@ -14016,6 +14982,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمليات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14056,6 +15028,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opérations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות"
           }
         },
         "hi": {
@@ -14195,6 +15173,12 @@
     "mac.print.with": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مع المبالغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14235,6 +15219,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec les montants"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עם סכומים"
           }
         },
         "hi": {
@@ -14374,6 +15364,12 @@
     "mac.print.without": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون المبالغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14414,6 +15410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sans les montants"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא סכומים"
           }
         },
         "hi": {
@@ -14553,6 +15555,12 @@
     "mac.quicklook.created": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ الإنشاء: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14593,6 +15601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créée : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוצר: %@"
           }
         },
         "hi": {
@@ -14732,6 +15746,12 @@
     "mac.quicklook.encrypted": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشفّر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14772,6 +15792,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chiffrée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצפן"
           }
         },
         "hi": {
@@ -14911,6 +15937,12 @@
     "mac.quicklook.encryptedHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن عرض المحتويات إلا في OhMyMoney باستخدام كلمة السر."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14951,6 +15983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le contenu ne se voit que dans OhMyMoney, avec le mot de passe."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניתן לצפות בתוכן רק ב-OhMyMoney, באמצעות הסיסמה."
           }
         },
         "hi": {
@@ -15090,6 +16128,12 @@
     "mac.quicklook.operations": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمليات: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15130,6 +16174,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opérations : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות: %@"
           }
         },
         "hi": {
@@ -15269,6 +16319,12 @@
     "mac.quicklook.tables": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجداول: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15309,6 +16365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tableaux : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלאות: %@"
           }
         },
         "hi": {
@@ -15449,6 +16511,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرشيف OhMyMoney"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15489,6 +16557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archive OhMyMoney"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ארכיון OhMyMoney"
           }
         },
         "hi": {
@@ -15628,6 +16702,12 @@
     "mac.quicklook.unreadable": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة هذا الملف كأرشيف لـ OhMyMoney."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15668,6 +16748,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce fichier ne se lit pas comme une archive d'OhMyMoney."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא קובץ זה כארכיון של OhMyMoney."
           }
         },
         "hi": {
@@ -15807,6 +16893,12 @@
     "mac.quicklook.version": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بواسطة OhMyMoney %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15847,6 +16939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par OhMyMoney %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאת OhMyMoney %@"
           }
         },
         "hi": {
@@ -15986,6 +17084,12 @@
     "mac.settings.evening": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير مسائي بتسجيل المصروفات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16026,6 +17130,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rappel du soir pour noter les dépenses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תזכורת ערב לרישום הוצאות"
           }
         },
         "hi": {
@@ -16165,6 +17275,12 @@
     "mac.settings.footer.always": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعرض الإشعارات الاسم والمبلغ دائمًا، بما في ذلك الحسابات المخفية. ويمكن لأي شخص بالقرب من الـ Mac رؤيتها على الشاشة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16205,6 +17321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les notifications affichent toujours le nom et le montant, comptes masqués compris. Chacun près du Mac peut les voir à l'écran."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההתראות תמיד מציגות את השם והסכום, גם בחשבונות מוסתרים. כל מי שנמצא ליד ה-Mac יכול לראות אותן על המסך."
           }
         },
         "hi": {
@@ -16344,6 +17466,12 @@
     "mac.settings.footer.anonymous": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند إخفاء المبالغ، لا تعرضها الإشعارات؛ وتظهر دفعة الحساب المخفي باسم «دفعة مستحقة غدًا» دون اسمها أو مبلغها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16384,6 +17512,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tant que les montants sont masqués, les notifications n'en affichent aucun ; un paiement d'un compte masqué est annoncé « Paiement échu demain », sans son nom ni son montant."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כשהסכומים מוסתרים, הם לא מוצגים בהתראות. תשלום מחשבון מוסתר יופיע כ״תשלום צפוי מחר״, ללא שם וסכום."
           }
         },
         "hi": {
@@ -16523,6 +17657,12 @@
     "mac.settings.footer.quiet": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند إخفاء المبالغ، لا تعرضها الإشعارات، ولا يُذكر الحساب المخفي أبدًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16563,6 +17703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tant que les montants sont masqués, les notifications n'en affichent aucun, et un compte masqué n'est jamais mentionné."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כשהסכומים מוסתרים, הם לא מוצגים בהתראות, וחשבונות מוסתרים לא מוזכרים כלל."
           }
         },
         "hi": {
@@ -16702,6 +17848,12 @@
     "mac.settings.limits": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقتراب بلوغ الحد أو تجاوزه"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16742,6 +17894,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plafond presque atteint ou dépassé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקרבות למגבלה או חריגה ממנה"
           }
         },
         "hi": {
@@ -16881,6 +18039,12 @@
     "mac.settings.payments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة مستحقة غدًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16921,6 +18085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paiement échu demain"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלום צפוי מחר"
           }
         },
         "hi": {
@@ -17060,6 +18230,12 @@
     "mac.settings.payments.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مع خيار «تسجيل الدفعة» في الإشعار."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17100,6 +18276,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec « Noter le paiement » dans la notification."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עם האפשרות ״רישום תשלום״ בהתראה."
           }
         },
         "hi": {
@@ -17239,6 +18421,12 @@
     "mac.settings.privacy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محتوى الإشعارات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17279,6 +18467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que disent les notifications"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכן ההתראות"
           }
         },
         "hi": {
@@ -17418,6 +18612,12 @@
     "mac.settings.privacy.always": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار المبلغ دائمًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17458,6 +18658,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toujours avec le montant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמיד עם הסכום"
           }
         },
         "hi": {
@@ -17597,6 +18803,12 @@
     "mac.settings.privacy.anonymous": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحسابات المخفية: «دفعة مستحقة غدًا» دون اسم أو مبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17637,6 +18849,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptes masqués : « Paiement échu demain » sans nom ni montant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות מוסתרים: ״תשלום צפוי מחר״ ללא שם או סכום"
           }
         },
         "hi": {
@@ -17776,6 +18994,12 @@
     "mac.settings.privacy.quiet": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء المبالغ وعدم ذكر الحسابات المخفية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17816,6 +19040,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun montant quand masqué, rien sur les comptes masqués"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא סכומים כשהם מוסתרים, וללא אזכור של חשבונות מוסתרים"
           }
         },
         "hi": {
@@ -17955,6 +19185,12 @@
     "mac.settings.spotlight": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمليات في Spotlight"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17995,6 +19231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opérations dans Spotlight"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות ב-Spotlight"
           }
         },
         "hi": {
@@ -18134,6 +19376,12 @@
     "mac.settings.spotlight.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُفهرس الوصف والمكان فقط على هذا الـ Mac، دون المبالغ. ولا تُفهرس عمليات الحسابات المخفية أبدًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18174,6 +19422,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seuls la description et le lieu entrent dans l'index de ce Mac — aucun montant. Les opérations des comptes masqués ne sont jamais indexées."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רק התיאור והמקום מתווספים לאינדקס של ה-Mac הזה, ללא סכומים. פעולות של חשבונות מוסתרים לא מתווספות לאינדקס."
           }
         },
         "hi": {
@@ -18313,6 +19567,12 @@
     "mac.settings.summaries": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملخصات جاهزة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18353,6 +19613,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Récapitulatifs prêts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכומים מוכנים"
           }
         },
         "hi": {
@@ -18492,6 +19758,12 @@
     "mac.settings.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خارج التطبيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18532,6 +19804,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hors de l'app"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחוץ לאפליקציה"
           }
         },
         "hi": {
@@ -18672,6 +19950,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18712,6 +19996,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון"
           }
         },
         "hi": {
@@ -18852,6 +20142,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18892,6 +20188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום"
           }
         },
         "hi": {
@@ -19032,6 +20334,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19072,6 +20380,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
           }
         },
         "hi": {
@@ -19212,6 +20526,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19252,6 +20572,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devise"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע"
           }
         },
         "hi": {
@@ -19392,6 +20718,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19432,6 +20764,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Date"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריך"
           }
         },
         "hi": {
@@ -19572,6 +20910,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19612,6 +20956,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Description"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיאור"
           }
         },
         "hi": {
@@ -19752,6 +21102,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19792,6 +21148,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג"
           }
         },
         "hi": {
@@ -19932,6 +21294,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصروف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19972,6 +21340,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépense"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאה"
           }
         },
         "hi": {
@@ -20112,6 +21486,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20152,6 +21532,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה"
           }
         },
         "hi": {
@@ -20292,6 +21678,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استرداد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20332,6 +21724,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remboursement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זיכוי"
           }
         },
         "hi": {
@@ -20472,6 +21870,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مبلغ مسترد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20512,6 +21916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Argent remboursé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר כספי"
           }
         },
         "hi": {
@@ -20651,6 +22061,12 @@
     "mac.table.rubles": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالروبل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20691,6 +22107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En roubles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברובלים"
           }
         },
         "hi": {
@@ -20831,6 +22253,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحسابات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20871,6 +22299,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות"
           }
         },
         "hi": {
@@ -21010,6 +22444,12 @@
     "mac.window.open": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في نافذة جديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21050,6 +22490,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir dans une nouvelle fenêtre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחה בחלון חדש"
           }
         },
         "hi": {
@@ -21189,6 +22635,12 @@
     "mac.window.section": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21229,6 +22681,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Section"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקטע"
           }
         },
         "hi": {
@@ -21369,6 +22827,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21409,6 +22873,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום"
           }
         },
         "hi": {
@@ -21549,6 +23019,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبالغ مخفية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21589,6 +23065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les montants sont masqués."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכומים מוסתרים."
           }
         },
         "hi": {
@@ -21729,6 +23211,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسترداد النقدي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21769,6 +23257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cashback"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר כספי"
           }
         },
         "hi": {
@@ -21909,6 +23403,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21949,6 +23449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריות"
           }
         },
         "hi": {
@@ -22089,6 +23595,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22129,6 +23641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
           }
         },
         "hi": {
@@ -22268,6 +23786,12 @@
     "markdown.change": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنفاق مقارنة بالشهر الماضي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22308,6 +23832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépenses par rapport au mois dernier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות לעומת החודש שעבר"
           }
         },
         "hi": {
@@ -22447,6 +23977,12 @@
     "markdown.closedDebts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الديون المسددة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22487,6 +24023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dettes clôturées"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חובות שנסגרו"
           }
         },
         "hi": {
@@ -22626,6 +24168,12 @@
     "markdown.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد عمليات هذا الشهر."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22666,6 +24214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune opération ce mois-ci."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין פעולות החודש."
           }
         },
         "hi": {
@@ -22806,6 +24360,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنفاق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22846,6 +24406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépenses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות"
           }
         },
         "hi": {
@@ -22986,6 +24552,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23026,6 +24598,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenus"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסות"
           }
         },
         "hi": {
@@ -23165,6 +24743,12 @@
     "markdown.item": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العنصر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23205,6 +24789,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Élément"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריט"
           }
         },
         "hi": {
@@ -23345,6 +24935,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23385,6 +24981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reste"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נותר"
           }
         },
         "hi": {
@@ -23525,6 +25127,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23565,6 +25173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lieu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקום"
           }
         },
         "hi": {
@@ -23705,6 +25319,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأماكن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23745,6 +25365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lieux"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקומות"
           }
         },
         "hi": {
@@ -23885,6 +25511,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدخر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23925,6 +25557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistré"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נחסך"
           }
         },
         "hi": {
@@ -24065,6 +25703,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -24105,6 +25749,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Part"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף"
           }
         },
         "hi": {
@@ -24245,6 +25895,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإجماليات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -24285,6 +25941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Totaux"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכומים"
           }
         },
         "hi": {
@@ -24424,6 +26086,12 @@
     "markdown.value": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القيمة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -24464,6 +26132,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valeur"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערך"
           }
         },
         "hi": {
@@ -24602,6 +26276,12 @@
     },
     "notify.permission.allow": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -24642,6 +26322,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriser"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר"
           }
         },
         "hi": {
@@ -24780,6 +26466,12 @@
     },
     "notify.permission.evening.body": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يساعدك التذكير على تسجيل مصروفاتك اليومية في الوقت المسائي الذي تختاره. يمكنك تغييره في إعدادات العادة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -24820,6 +26512,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un rappel vous aide à noter vos dépenses quotidiennes à l’heure du soir que vous choisissez. Vous pouvez le modifier dans les réglages des habitudes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תזכורת תעזור לך לרשום הוצאות יומיות בשעה שבחרת בערב. ניתן לשנות אותה בהגדרות ההרגל."
           }
         },
         "hi": {
@@ -24958,6 +26656,12 @@
     },
     "notify.permission.evening.example": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل مصروفات اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -24998,6 +26702,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noter les dépenses du jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רישום ההוצאות של היום"
           }
         },
         "hi": {
@@ -25136,6 +26846,12 @@
     },
     "notify.permission.evening.title": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التذكيرات المسائية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25176,6 +26892,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rappels du soir"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תזכורות ערב"
           }
         },
         "hi": {
@@ -25314,6 +27036,12 @@
     },
     "notify.permission.later": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25354,6 +27082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas maintenant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא עכשיו"
           }
         },
         "hi": {
@@ -25492,6 +27226,12 @@
     },
     "notify.permission.mac.body": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكّرك الإشعارات بالدفعات والحدود والملخصات. اختر التذكيرات في إعدادات الإشعارات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25532,6 +27272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les notifications vous rappellent les paiements, les plafonds et les récapitulatifs. Choisissez les rappels dans les réglages de notifications."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התראות מזכירות לך על תשלומים, מגבלות וסיכומים. אפשר לבחור תזכורות בהגדרות ההתראות."
           }
         },
         "hi": {
@@ -25670,6 +27416,12 @@
     },
     "notify.permission.mac.example": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستحق دفعة مجدولة غدًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25710,6 +27462,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un paiement programmé arrive à échéance demain."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלום מתוזמן צפוי מחר."
           }
         },
         "hi": {
@@ -25848,6 +27606,12 @@
     },
     "notify.permission.mac.title": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التذكيرات على الـ Mac"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25888,6 +27652,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rappels sur votre Mac"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תזכורות ב-Mac"
           }
         },
         "hi": {
@@ -26026,6 +27796,12 @@
     },
     "notify.permission.place.body": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عندما تكون بالقرب من مكان محفوظ، يقترح إشعار بطاقة للدفع. يمكنك إيقاف الاقتراحات في إعدادات المكان."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26066,6 +27842,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "À proximité d’un lieu enregistré, une notification suggère une carte à utiliser. Vous pouvez désactiver ces suggestions dans les réglages des lieux."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקרבת מקום שמור, תופיע התראה עם הצעה לכרטיס לתשלום. אפשר לכבות את ההצעות בהגדרות המקום."
           }
         },
         "hi": {
@@ -26204,6 +27986,12 @@
     },
     "notify.permission.place.example": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متجر قريب: تحقّق من بطاقة الاسترداد النقدي."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26244,6 +28032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Commerce à proximité : pensez à votre carte de cashback."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חנות בקרבת מקום: כדאי לבדוק את כרטיס ההחזר הכספי."
           }
         },
         "hi": {
@@ -26382,6 +28176,12 @@
     },
     "notify.permission.place.title": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقتراحات بالقرب من مكان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26422,6 +28222,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suggestions près d’un lieu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות בקרבת מקום"
           }
         },
         "hi": {
@@ -26560,6 +28366,12 @@
     },
     "notify.permission.settings.body": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّل إشعارات OhMyMoney في إعدادات النظام."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26600,6 +28412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activez les notifications de «OhMyMoney» dans les réglages système."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להפעיל התראות עבור OhMyMoney בהגדרות המערכת."
           }
         },
         "hi": {
@@ -26738,6 +28556,12 @@
     },
     "notify.permission.settings.open": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الإعدادات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26778,6 +28602,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir les réglages"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת ההגדרות"
           }
         },
         "hi": {
@@ -26916,6 +28746,12 @@
     },
     "notify.permission.settings.title": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفعيل الإشعارات في الإعدادات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26956,6 +28792,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activer les notifications dans les réglages"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלת התראות בהגדרות"
           }
         },
         "hi": {
@@ -27094,6 +28936,12 @@
     },
     "notify.permission.sync.body": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يخبرك إشعار عندما تحتاج السجلات المتبادلة إلى اختيارك. افتح قائمة التعارضات لمراجعتها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27134,6 +28982,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une notification vous prévient lorsque des enregistrements échangés nécessitent votre choix. Ouvrez la liste des conflits pour les examiner."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תופיע התראה כשיהיה צורך לבחור בין רשומות שהוחלפו. אפשר לפתוח את רשימת ההתנגשויות ולבדוק אותן."
           }
         },
         "hi": {
@@ -27272,6 +29126,12 @@
     },
     "notify.permission.sync.example": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبادل: سجلات تحتاج إلى اختيارك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27312,6 +29172,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échange : des enregistrements nécessitent votre choix."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפה: יש רשומות שמחייבות בחירה."
           }
         },
         "hi": {
@@ -27450,6 +29316,12 @@
     },
     "notify.permission.sync.title": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إشعارات التبادل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27490,6 +29362,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notifications d’échange"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התראות על החלפה"
           }
         },
         "hi": {

@@ -5,6 +5,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -45,6 +51,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devise"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע"
           }
         },
         "hi": {
@@ -184,6 +196,12 @@
     "travel.cards.atmFixed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السحب النقدي، رسم ثابت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -224,6 +242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retrait, frais fixes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כספומט, עמלה קבועה"
           }
         },
         "hi": {
@@ -363,6 +387,12 @@
     "travel.cards.atmPercent": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السحب النقدي، %"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -403,6 +433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retrait, %"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כספומט, %"
           }
         },
         "hi": {
@@ -542,6 +578,12 @@
     "travel.cards.badFixed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»: أدخل الرسم الثابت مع عملته (ثلاثة أحرف)، أو اتركهما فارغين."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -582,6 +624,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« %@ » : saisissez les frais fixes avec leur devise (trois lettres), ou aucun des deux."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»: יש להזין את העמלה הקבועה ואת המטבע שלה (שלוש אותיות), או להשאיר את שניהם ריקים."
           }
         },
         "hi": {
@@ -721,6 +769,12 @@
     "travel.cards.badPercent": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»: أدخل نسبة من 0 إلى 100، بما يصل إلى أربع خانات عشرية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -761,6 +815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« %@ » : un pourcentage va de 0 à 100, avec quatre décimales au plus."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»: האחוז צריך להיות בין 0 ל-100, עם עד ארבע ספרות אחרי הנקודה."
           }
         },
         "hi": {
@@ -900,6 +960,12 @@
     "travel.cards.best": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل بطاقة في الخارج: %1$@ — %2$@ للتحويل؛ عند %3$@ تبلغ التكلفة %4$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -940,6 +1006,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meilleure carte à l'étranger : %1$@ — %2$@ pour la conversion ; sur %3$@ elle coûte %4$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכרטיס המשתלם בחו״ל: %1$@ — %2$@ להמרה; על %3$@ העלות היא %4$@"
           }
         },
         "hi": {
@@ -1079,6 +1151,12 @@
     "travel.cards.button": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقات في الخارج…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1119,6 +1197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cartes à l'étranger…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיסים בחו״ל…"
           }
         },
         "hi": {
@@ -1258,6 +1342,12 @@
     "travel.cards.fx": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحويل، %"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1298,6 +1388,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conversion, %"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המרה, %"
           }
         },
         "hi": {
@@ -1437,6 +1533,12 @@
     "travel.cards.loss": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ — عند %3$@ تبلغ التكلفة %4$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1477,6 +1579,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ : %2$@ — sur %3$@ elle coûte %4$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ — על %3$@ העלות היא %4$@"
           }
         },
         "hi": {
@@ -1616,6 +1724,12 @@
     "travel.cards.noBest": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل رسوم تحويل إحدى البطاقات لمقارنة البطاقات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1656,6 +1770,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saisissez les frais de conversion d'une carte pour comparer les cartes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין עמלת המרה של כרטיס כדי להשוות בין הכרטיסים."
           }
         },
         "hi": {
@@ -1795,6 +1915,12 @@
     "travel.cards.notTyped": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشروط غير مدخلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1835,6 +1961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "conditions non saisies"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התנאים לא הוזנו"
           }
         },
         "hi": {
@@ -1974,6 +2106,12 @@
     "travel.cards.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقات في الخارج"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2014,6 +2152,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cartes à l'étranger"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיסים בחו״ל"
           }
         },
         "hi": {
@@ -2153,6 +2297,12 @@
     "travel.day.exhausted": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نفدت ميزانية الرحلة · أُنفِق اليوم %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2193,6 +2343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le budget du voyage est épuisé · dépensé aujourd'hui %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקציב הנסיעה נוצל · הוצא היום %@"
           }
         },
         "hi": {
@@ -2332,6 +2488,12 @@
     "travel.day.left": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُنفِق اليوم %1$@ · المتبقي لليوم %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2372,6 +2534,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépensé aujourd'hui %1$@ · reste pour la journée %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצא היום %1$@ · נותר להיום %2$@"
           }
         },
         "hi": {
@@ -2511,6 +2679,12 @@
     "travel.day.over": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُنفِق اليوم %1$@ · تجاوز حصة اليوم بمقدار %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2551,6 +2725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépensé aujourd'hui %1$@ · %2$@ au-delà de la part de la journée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצא היום %1$@ · חריגה של %2$@ מהתקציב היומי"
           }
         },
         "hi": {
@@ -2690,6 +2870,12 @@
     "travel.export.choose": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ هنا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2730,6 +2916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer ici"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה כאן"
           }
         },
         "hi": {
@@ -2869,6 +3061,12 @@
     "travel.export.done": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملفات المحفوظة: %d."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2909,6 +3107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichiers écrits : %d."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר הקבצים שנשמרו: %d."
           }
         },
         "hi": {
@@ -3048,6 +3252,12 @@
     "travel.export.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ الملفات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3088,6 +3298,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les fichiers n'ont pas été enregistrés."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבצים לא נשמרו."
           }
         },
         "hi": {
@@ -3228,6 +3444,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3268,6 +3490,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remplacer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפה"
           }
         },
         "hi": {
@@ -3407,6 +3635,12 @@
     "travel.export.replace.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي المجلد بالفعل على ملفات بهذه الأسماء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3447,6 +3681,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le dossier contient déjà des fichiers portant ces noms."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בתיקייה כבר קיימים קבצים בשמות האלה."
           }
         },
         "hi": {
@@ -3586,6 +3826,12 @@
     "travel.export.replace.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد استبدال %d من الملفات؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3626,6 +3872,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remplacer %d fichiers ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להחליף %d קבצים?"
           }
         },
         "hi": {
@@ -3765,6 +4017,12 @@
     "travel.export.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أين تريد حفظ الملفات؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3805,6 +4063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Où mettre les fichiers ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "איפה לשמור את הקבצים?"
           }
         },
         "hi": {
@@ -3944,6 +4208,12 @@
     "travel.extend.confirm": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمديد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3984,6 +4254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prolonger"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הארכה"
           }
         },
         "hi": {
@@ -4123,6 +4399,12 @@
     "travel.extend.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمديد الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4163,6 +4445,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prolonger le voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הארכת הנסיעה"
           }
         },
         "hi": {
@@ -4302,6 +4590,12 @@
     "travel.extend.until": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم الأخير الجديد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4342,6 +4636,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau dernier jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום אחרון חדש"
           }
         },
         "hi": {
@@ -4482,6 +4782,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4522,6 +4828,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש"
           }
         },
         "hi": {
@@ -4661,6 +4973,12 @@
     "travel.gain.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقدار ربح أو خسارة الأموال بالعملات الأجنبية بالروبل نتيجة تغير سعر الصرف فقط. لا يُعد دخلاً أو مصروفاً."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4701,6 +5019,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que l'argent en devises étrangères a gagné ou perdu en roubles seulement parce que le cours a bougé. Ce n'est ni un revenu ni une dépense."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השינוי בשווי הכסף במטבעות זרים ברובלים, שנובע רק משינוי בשער החליפין. זהו אינו סכום של הכנסה או הוצאה."
           }
         },
         "hi": {
@@ -4841,6 +5165,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4881,6 +5211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Période"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקופה"
           }
         },
         "hi": {
@@ -5020,6 +5356,12 @@
     "travel.gain.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فرق سعر الصرف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5060,6 +5402,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Écart de change"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפרשי שער"
           }
         },
         "hi": {
@@ -5199,6 +5547,48 @@
     "travel.gain.uncounted": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات لم تُحتسب بعد، وهي مستبعَدة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات لم تُحتسب بعد، وهي مستبعَدة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات لم يُحتسب بعد، وهو مستبعَد"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات لم تُحتسب بعد، وهي مستبعَدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات لم يُحتسب بعد، وهو مستبعَد"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات لم يُحتسب بعد، وهو مستبعَد"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -5356,6 +5746,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld paires ne sont pas encore comptées et sont laissées de côté"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "צמד מטבעות %lld עדיין לא חושב ואינו נכלל"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld צמדי מטבעות עדיין לא חושבו ואינם נכללים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld צמדי מטבעות עדיין לא חושבו ואינם נכללים"
                 }
               }
             }
@@ -5774,6 +6188,48 @@
     "travel.gain.unpriced": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات بلا سعر صرف، وهي مستبعَدة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات بلا سعر صرف، وهي مستبعَدة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات بلا سعر صرف، وهو مستبعَد"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات بلا سعر صرف، وهي مستبعَدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات بلا سعر صرف، وهو مستبعَد"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld من أزواج العملات بلا سعر صرف، وهو مستبعَد"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -5931,6 +6387,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld paires n'ont pas de cours et sont laissées de côté"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "אין שער לצמד מטבעות %lld והוא אינו נכלל"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "אין שער ל-%lld צמדי מטבעות והם אינם נכללים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "אין שער ל-%lld צמדי מטבעות והם אינם נכללים"
                 }
               }
             }
@@ -6350,6 +6830,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6390,6 +6876,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Année"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה"
           }
         },
         "hi": {
@@ -6529,6 +7021,12 @@
     "travel.goal.help": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتمل مبلغ الهدف: أنشئ رحلة بهذه الميزانية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6569,6 +7067,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'objectif a atteint sa cible : faites un voyage avec ce budget."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היעד הושג: אפשר ליצור נסיעה עם הסכום שנחסך כתקציב."
           }
         },
         "hi": {
@@ -6708,6 +7212,12 @@
     "travel.goal.make": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء رحلة من الهدف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6748,6 +7258,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En faire un voyage…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת נסיעה מהיעד…"
           }
         },
         "hi": {
@@ -6887,6 +7403,12 @@
     "travel.goal.notGathered": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يكتمل مبلغ الهدف بعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6927,6 +7449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'objectif n'a pas encore atteint sa cible."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום היעד עדיין לא הושג."
           }
         },
         "hi": {
@@ -7067,6 +7595,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الميزانية %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7107,6 +7641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "budget %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקציב %@"
           }
         },
         "hi": {
@@ -7246,6 +7786,12 @@
     "travel.mode.currency": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملة %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7286,6 +7832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "devise %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע %@"
           }
         },
         "hi": {
@@ -7425,6 +7977,12 @@
     "travel.mode.off": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف نمط الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7465,6 +8023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Désactiver le mode voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כיבוי מצב נסיעה"
           }
         },
         "hi": {
@@ -7604,6 +8168,12 @@
     "travel.mode.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرحلة: %1$@ حتى %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7644,6 +8214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voyage : %1$@ jusqu'au %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נסיעה: %1$@ עד %2$@"
           }
         },
         "hi": {
@@ -7784,6 +8360,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الميزانية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7824,6 +8406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Budget"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקציב"
           }
         },
         "hi": {
@@ -7964,6 +8552,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8004,6 +8598,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירה"
           }
         },
         "hi": {
@@ -8143,6 +8743,12 @@
     "travel.new.currency": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عملة الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8183,6 +8789,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devise du voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע הנסיעה"
           }
         },
         "hi": {
@@ -8322,6 +8934,12 @@
     "travel.new.currencyNone": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تركها كما هي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8362,6 +8980,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laisser tel quel"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא שינוי"
           }
         },
         "hi": {
@@ -8501,6 +9125,12 @@
     "travel.new.end": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم الأخير"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8541,6 +9171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dernier jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום אחרון"
           }
         },
         "hi": {
@@ -8680,6 +9316,12 @@
     "travel.new.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ الرحلة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8720,6 +9362,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le voyage n'a pas été enregistré."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנסיעה לא נשמרה."
           }
         },
         "hi": {
@@ -8859,6 +9507,12 @@
     "travel.new.issue.alreadyOver": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت الرحلة بالفعل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8899,6 +9553,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le voyage est déjà terminé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנסיעה כבר הסתיימה."
           }
         },
         "hi": {
@@ -9038,6 +9698,12 @@
     "travel.new.issue.emptyName": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل بلداً أو اسماً."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9078,6 +9744,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saisissez un pays ou un nom."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין מדינה או שם."
           }
         },
         "hi": {
@@ -9217,6 +9889,12 @@
     "travel.new.issue.endsBeforeItStarts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم الأخير يسبق اليوم الأول."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9257,6 +9935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le dernier jour est avant le premier."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היום האחרון חל לפני היום הראשון."
           }
         },
         "hi": {
@@ -9396,6 +10080,12 @@
     "travel.new.issue.negativeBudget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن أن تكون الميزانية سالبة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9436,6 +10126,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le budget ne peut pas être négatif."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקציב לא יכול להיות שלילי."
           }
         },
         "hi": {
@@ -9575,6 +10271,12 @@
     "travel.new.name": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البلد أو الاسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9615,6 +10317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pays ou nom"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מדינה או שם"
           }
         },
         "hi": {
@@ -9754,6 +10462,12 @@
     "travel.new.start": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم الأول"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9794,6 +10508,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Premier jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום ראשון"
           }
         },
         "hi": {
@@ -9933,6 +10653,12 @@
     "travel.new.switchOn": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل نمط الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9973,6 +10699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activer le mode voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלת מצב נסיעה"
           }
         },
         "hi": {
@@ -10112,6 +10844,12 @@
     "travel.new.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رحلة جديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10152,6 +10890,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נסיעה חדשה"
           }
         },
         "hi": {
@@ -10291,6 +11035,12 @@
     "travel.start.back": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10331,6 +11081,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je suis rentré"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חזרתי"
           }
         },
         "hi": {
@@ -10470,6 +11226,12 @@
     "travel.start.button": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في رحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10510,6 +11272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בנסיעה"
           }
         },
         "hi": {
@@ -10649,6 +11417,12 @@
     "travel.start.days": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10686,6 +11460,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ – %2$@"
@@ -10828,6 +11608,12 @@
     "travel.start.extend": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمديد…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10868,6 +11654,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prolonger…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הארכה…"
           }
         },
         "hi": {
@@ -11007,6 +11799,12 @@
     "travel.start.help": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل نمط الرحلة أو إيقافه"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11047,6 +11845,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activer ou désactiver le mode voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלה או כיבוי של מצב נסיעה"
           }
         },
         "hi": {
@@ -11186,6 +11990,12 @@
     "travel.start.menu": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في رحلة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11226,6 +12036,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En voyage…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בנסיעה…"
           }
         },
         "hi": {
@@ -11365,6 +12181,12 @@
     "travel.start.new": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رحلة جديدة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11405,6 +12227,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau voyage…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נסיעה חדשה…"
           }
         },
         "hi": {
@@ -11544,6 +12372,12 @@
     "travel.start.none": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد رحلة قادمة. أنشئ رحلة جديدة أدناه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11584,6 +12418,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas de voyage à venir. Créez-en un ci-dessous."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין נסיעה מתוכננת. אפשר ליצור נסיעה חדשה למטה."
           }
         },
         "hi": {
@@ -11723,6 +12563,12 @@
     "travel.start.on": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الآن: %1$@، حتى %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11763,6 +12609,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maintenant : %1$@, jusqu'au %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עכשיו: %1$@, עד %2$@"
           }
         },
         "hi": {
@@ -11902,6 +12754,12 @@
     "travel.start.onHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبدأ العمليات الجديدة بعملة الرحلة وتُسجّل ضمنها. اضغط على «عدت» عند وصولك إلى المنزل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11942,6 +12800,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les nouvelles opérations se font dans la devise du voyage et y sont classées. Appuyez sur « Je suis rentré » quand vous êtes de retour."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות חדשות נוצרות במטבע הנסיעה ומשויכות אליה. כשחוזרים הביתה, יש להקיש על «חזרתי»."
           }
         },
         "hi": {
@@ -12081,6 +12945,12 @@
     "travel.start.pick": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر رحلتك الحالية:"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12121,6 +12991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez le voyage en cours :"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור את הנסיעה הנוכחית:"
           }
         },
         "hi": {
@@ -12260,6 +13136,12 @@
     "travel.start.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في رحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12300,6 +13182,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בנסיעה"
           }
         },
         "hi": {
@@ -12440,6 +13328,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي %1$@ من %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12480,6 +13374,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ restants sur %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נותרו %1$@ מתוך %2$@"
           }
         },
         "hi": {
@@ -12619,6 +13519,12 @@
     "travel.summary.budget.none": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد ميزانية لهذه الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12659,6 +13565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas de budget pour ce voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תקציב לנסיעה הזו"
           }
         },
         "hi": {
@@ -12798,6 +13710,12 @@
     "travel.summary.budget.over": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاوز الميزانية بمقدار %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12838,6 +13756,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ au-delà du budget"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חריגה של %@ מהתקציב"
           }
         },
         "hi": {
@@ -12977,6 +13901,12 @@
     "travel.summary.budgetCard": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميزانية الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13017,6 +13947,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Budget du voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקציב הנסיעה"
           }
         },
         "hi": {
@@ -13156,6 +14092,12 @@
     "travel.summary.byCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13196,6 +14138,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי קטגוריה"
           }
         },
         "hi": {
@@ -13335,6 +14283,12 @@
     "travel.summary.byCurrency": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب العملة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13375,6 +14329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par devise"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי מטבע"
           }
         },
         "hi": {
@@ -13514,6 +14474,12 @@
     "travel.summary.byDay": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13554,6 +14520,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי יום"
           }
         },
         "hi": {
@@ -13693,6 +14665,12 @@
     "travel.summary.export": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير CSV"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13733,6 +14711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporter le CSV"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא CSV"
           }
         },
         "hi": {
@@ -13872,6 +14856,12 @@
     "travel.summary.forOthers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للآخرين"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13912,6 +14902,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pour d'autres"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עבור אחרים"
           }
         },
         "hi": {
@@ -14051,6 +15047,12 @@
     "travel.summary.missing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تعد هذه الرحلة موجودة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14091,6 +15093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce voyage n'est plus là."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנסיעה הזו כבר לא קיימת."
           }
         },
         "hi": {
@@ -14230,6 +15238,12 @@
     "travel.summary.noCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا فئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14270,6 +15284,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sans catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא קטגוריה"
           }
         },
         "hi": {
@@ -14409,6 +15429,12 @@
     "travel.summary.settlement": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسوية الحساب مع الرفاق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14449,6 +15475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Règlement avec la société"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחשבנות עם החברים"
           }
         },
         "hi": {
@@ -14588,6 +15620,12 @@
     "travel.summary.settlement.none": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يدين لك أحد بشيء في هذه الرحلة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14628,6 +15666,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Personne ne doit rien pour ce voyage."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אף אחד לא חייב דבר עבור הנסיעה הזו."
           }
         },
         "hi": {
@@ -14767,6 +15811,12 @@
     "travel.summary.settlement.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُعرض المبالغ المستحقة لك فقط؛ لا تُسجّل الديون بين الأصدقاء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14807,6 +15857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seulement ce qui vous est dû ; les dettes entre amis ne sont pas tenues."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רק סכומים שחייבים לך; חובות בין חברים אינם נשמרים."
           }
         },
         "hi": {
@@ -14946,6 +16002,12 @@
     "travel.summary.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص الرحلة: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14986,6 +16048,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Récapitulatif du voyage : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכום נסיעה: %@"
           }
         },
         "hi": {
@@ -15125,6 +16193,12 @@
     "travel.summary.total": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكلفة الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15165,6 +16239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le voyage a coûté"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עלות הנסיעה"
           }
         },
         "hi": {
@@ -15304,6 +16384,12 @@
     "travel.welcome.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكلفة رحلة «%1$@» هي %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15344,6 +16430,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le voyage « %1$@ » a coûté %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנסיעה «%1$@» עלתה %2$@"
           }
         },
         "hi": {
@@ -15484,6 +16576,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15524,6 +16622,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fermer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סגירה"
           }
         },
         "hi": {
@@ -15663,6 +16767,12 @@
     "travel.welcome.extend": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمديد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15703,6 +16813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prolonger"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הארכה"
           }
         },
         "hi": {
@@ -15842,6 +16958,12 @@
     "travel.welcome.summary": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص الرحلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15882,6 +17004,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Récapitulatif du voyage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכום הנסיעה"
           }
         },
         "hi": {
@@ -16021,6 +17149,12 @@
     "travel.welcome.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرحبًا بعودتك!"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16061,6 +17195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bon retour !"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברוך שובך!"
           }
         },
         "hi": {

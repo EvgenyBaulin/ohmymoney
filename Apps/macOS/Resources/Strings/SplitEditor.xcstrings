@@ -4,6 +4,12 @@
     "editor.recorded": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · سُجّل %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · enregistré le %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · נרשם ב־%2$@"
           }
         },
         "hi": {
@@ -183,6 +195,12 @@
     "entry.payingFor.paysBack.segment.no": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا، هدية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non, c’est un cadeau"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא, זו מתנה"
           }
         },
         "hi": {
@@ -362,6 +386,12 @@
     "entry.payingFor.paysBack.segment.yes": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نعم، سيرد المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -402,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oui, remboursement prévu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כן, יוחזר לי"
           }
         },
         "hi": {
@@ -541,6 +577,12 @@
     "entry.payingFor.paysBack.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل سيرد لك المبلغ؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cette personne vous remboursera-t-elle ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האם הכסף יוחזר לך?"
           }
         },
         "hi": {
@@ -720,6 +768,12 @@
     "entry.split.addPart": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ جزء"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "+ Part"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ חלק"
           }
         },
         "hi": {
@@ -899,6 +959,12 @@
     "entry.split.giveRemainder": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إسناد المتبقي إلى “%@”"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -939,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attribuer le reste à “%@”"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברת היתרה אל “%@”"
           }
         },
         "hi": {
@@ -1078,6 +1150,12 @@
     "entry.split.overshoot": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتجاوز الأجزاء الإجمالي بمقدار %@ — لا يمكن الحفظ إلا عند بلوغ الصفر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1118,6 +1196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les parts dépassent le total de %@ — l’écart doit être nul pour enregistrer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום החלקים גבוה ב־%@ מהסכום הכולל — ניתן לשמור רק כשההפרש הוא אפס"
           }
         },
         "hi": {
@@ -1257,6 +1341,12 @@
     "entry.split.remainder": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي %@ — لا يمكن الحفظ إلا عند بلوغ الصفر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1297,6 +1387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il reste %@ — l’écart doit être nul pour enregistrer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נותרו %@ — ניתן לשמור רק כשהיתרה היא אפס"
           }
         },
         "hi": {
@@ -1436,6 +1532,12 @@
     "entry.split.sharing.apply": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقسيم بالتساوي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1476,6 +1578,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partager à parts égales"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלוקה שווה"
           }
         },
         "hi": {
@@ -1615,6 +1723,12 @@
     "entry.split.sharing.byCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقسيم حسب الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1655,6 +1769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Répartir par catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלוקה לפי קטגוריה"
           }
         },
         "hi": {
@@ -1794,6 +1914,12 @@
     "entry.split.sharing.mine": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصتي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1834,6 +1960,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ma part"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלק שלי"
           }
         },
         "hi": {
@@ -1973,6 +2105,12 @@
     "entry.split.sharing.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقسيم الفاتورة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2013,6 +2151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partager l’addition"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלוקת החשבון"
           }
         },
         "hi": {
@@ -2152,6 +2296,12 @@
     "entry.split.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقسيم — أجزاء المشتريات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2192,6 +2342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Répartition de l’achat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פיצול — חלקי הרכישה"
           }
         },
         "hi": {

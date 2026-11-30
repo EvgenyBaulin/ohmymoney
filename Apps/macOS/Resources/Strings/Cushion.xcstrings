@@ -52,6 +52,12 @@
             "value": "%1$@ sur %2$@ mois"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ מתוך %2$@ חודשים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -235,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas moins que les paiements obligatoires d'aujourd'hui : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא פחות מתשלומי החובה להיום: %@"
           }
         },
         "hi": {
@@ -422,6 +434,12 @@
             "value": "Mois complets jusqu'ici : %lld."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודשים מלאים עד כה: %lld."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -605,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Objectif — %1$@ (%2$@) : mettre de côté %3$@ par mois jusqu'au %4$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יעד — %1$@ (%2$@): להפריש %3$@ בחודש עד %4$@"
           }
         },
         "hi": {
@@ -792,6 +816,12 @@
             "value": "Atteindre pour"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשלים עד"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -976,6 +1006,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש"
           }
         },
         "hi": {
@@ -1314,6 +1350,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Un matelas pour %lld mois"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "כרית ביטחון לחודש %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "כרית ביטחון ל־%lld חודשים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "כרית ביטחון ל־%lld חודשים"
                 }
               }
             }
@@ -1780,6 +1840,12 @@
             "value": "Pas encore d'objectif : indiquez pour combien de mois le matelas doit tenir."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין יעד עדיין: יש לציין לכמה חודשים כרית הביטחון אמורה להספיק."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -1964,6 +2030,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Objectif…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יעד…"
           }
         },
         "hi": {
@@ -2151,6 +2223,12 @@
             "value": "au rythme actuel — d'ici le %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקצב הנוכחי — עד %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2334,6 +2412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "au rythme actuel il n'est jamais atteint"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקצב הנוכחי לא ניתן להגיע ליעד"
           }
         },
         "hi": {
@@ -2521,6 +2605,12 @@
             "value": "Objectif — %1$@ (%2$@) : %3$@ par mois suffisent pour y arriver en un an"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יעד — %1$@ (%2$@): הפרשה של %3$@ בחודש תביא להשגתו בתוך שנה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2704,6 +2794,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Objectif — %1$@ (%2$@) : atteint"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יעד — %1$@ (%2$@): הושג"
           }
         },
         "hi": {
@@ -2891,6 +2987,12 @@
             "value": "Supprimer l'objectif"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת היעד"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3074,6 +3176,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Objectif du matelas"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יעד כרית הביטחון"
           }
         },
         "hi": {
@@ -3412,6 +3520,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Sans revenu, vous tiendriez %lld mois"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ללא הכנסה, הכסף יספיק לחודש %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ללא הכנסה, הכסף יספיק ל־%lld חודשים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ללא הכנסה, הכסף יספיק ל־%lld חודשים"
                 }
               }
             }
@@ -3878,6 +4010,12 @@
             "value": "Sans revenu, vous tiendriez %@ mois"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא הכנסה, הכסף יספיק ל־%@ חודשים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4062,6 +4200,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "janvier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ינואר"
           }
         },
         "hi": {
@@ -4250,6 +4394,12 @@
             "value": "octobre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוקטובר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4434,6 +4584,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "novembre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נובמבר"
           }
         },
         "hi": {
@@ -4622,6 +4778,12 @@
             "value": "décembre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דצמבר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4806,6 +4968,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "février"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פברואר"
           }
         },
         "hi": {
@@ -4994,6 +5162,12 @@
             "value": "mars"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מרץ"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5178,6 +5352,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "avril"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפריל"
           }
         },
         "hi": {
@@ -5366,6 +5546,12 @@
             "value": "mai"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5550,6 +5736,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "juin"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יוני"
           }
         },
         "hi": {
@@ -5738,6 +5930,12 @@
             "value": "juillet"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יולי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5922,6 +6120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "août"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוגוסט"
           }
         },
         "hi": {
@@ -6110,6 +6314,12 @@
             "value": "septembre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספטמבר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6294,6 +6504,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "janvier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ינואר"
           }
         },
         "hi": {
@@ -6482,6 +6698,12 @@
             "value": "octobre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוקטובר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6666,6 +6888,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "novembre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נובמבר"
           }
         },
         "hi": {
@@ -6854,6 +7082,12 @@
             "value": "décembre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דצמבר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7038,6 +7272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "février"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פברואר"
           }
         },
         "hi": {
@@ -7226,6 +7466,12 @@
             "value": "mars"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מרץ"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7410,6 +7656,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "avril"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפריל"
           }
         },
         "hi": {
@@ -7598,6 +7850,12 @@
             "value": "mai"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7782,6 +8040,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "juin"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יוני"
           }
         },
         "hi": {
@@ -7970,6 +8234,12 @@
             "value": "juillet"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יולי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8156,6 +8426,12 @@
             "value": "août"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוגוסט"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8340,6 +8616,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "septembre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספטמבר"
           }
         },
         "hi": {
@@ -8678,6 +8960,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld mois"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "חודש %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld חודשים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld חודשים"
                 }
               }
             }
@@ -9144,6 +9450,12 @@
             "value": "Marquez les comptes du matelas : ici s'affichera combien de mois il tient sans revenu."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לסמן את חשבונות כרית הביטחון כדי לראות לכמה חודשים היא תספיק ללא הכנסה."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9327,6 +9639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Données insuffisantes : les dépenses obligatoires demandent 3 mois complets."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין מספיק נתונים: לחישוב הוצאות החובה נדרשים 3 חודשים מלאים."
           }
         },
         "hi": {
@@ -9515,6 +9833,12 @@
             "value": "Dettes"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חובות"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9698,6 +10022,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégories essentielles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריות חיוניות"
           }
         },
         "hi": {
@@ -9886,6 +10216,12 @@
             "value": "Paiements et abonnements"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלומים ומינויים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10070,6 +10406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matelas de sécurité"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון"
           }
         },
         "hi": {
@@ -10257,6 +10599,12 @@
             "value": "Matelas de sécurité : pas encore assez de données"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון: אין מספיק נתונים עדיין"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10440,6 +10788,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matelas de sécurité : aucun compte marqué pour l'instant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון: לא סומן חשבון עדיין"
           }
         },
         "hi": {
@@ -10627,6 +10981,12 @@
             "value": "Ouvrir Capital"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת הון"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10810,6 +11170,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matelas de sécurité : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון: %@"
           }
         },
         "hi": {
@@ -10997,6 +11363,12 @@
             "value": "Comptes du matelas"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות כרית הביטחון"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11180,6 +11552,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'argent de ces comptes, dans toutes ses devises, est le matelas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל הכסף בחשבונות האלה, בכל המטבעות, נכלל בכרית הביטחון."
           }
         },
         "hi": {
@@ -11368,6 +11746,12 @@
             "value": "Dépenses essentielles"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות חיוניות"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11551,6 +11935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les dépenses qui ne peuvent pas s'arrêter. Avec les paiements, abonnements et dettes, elles forment les dépenses obligatoires d'un mois."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות שאי אפשר להפסיק. יחד עם תשלומים, מינויים וחובות, הן מהוות את הוצאות החובה החודשיות."
           }
         },
         "hi": {
@@ -11738,6 +12128,12 @@
             "value": "Pas encore de compte."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין חשבונות עדיין."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11921,6 +12317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune catégorie de dépenses à vous."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין קטגוריות הוצאה משלך."
           }
         },
         "hi": {
@@ -12108,6 +12510,12 @@
             "value": "Comptes et catégories…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות וקטגוריות…"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -12291,6 +12699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les catégories essentielles habituelles sont cochées : vérifiez-les et enregistrez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטגוריות החיוניות הנפוצות סומנו. יש לבדוק ולשמור."
           }
         },
         "hi": {
@@ -12479,6 +12893,12 @@
             "value": "Matelas de sécurité"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -12664,6 +13084,12 @@
             "value": "Matelas %1$@ · dépenses obligatoires ≈ %2$@ par mois"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון %1$@ · הוצאות חובה ≈ %2$@ בחודש"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -12847,6 +13273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ חודשים"
           }
         },
         "hi": {
@@ -13035,6 +13467,12 @@
             "value": "Matelas de sécurité"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרית ביטחון"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -13218,6 +13656,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas encore compté : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טרם נכלל בחישוב: %@"
           }
         },
         "hi": {

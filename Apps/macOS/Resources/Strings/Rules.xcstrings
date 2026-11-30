@@ -4,6 +4,12 @@
     "backfill.apply": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق (%lld)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appliquer (%lld)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלה (%lld)"
           }
         },
         "hi": {
@@ -183,6 +195,12 @@
     "backfill.conflicts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعارضت القواعد %lld مرة؛ طُبّقت القاعدة الأعلى في القائمة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les règles se sont contredites %lld fois ; c'est la règle la plus haute de la liste qui l'a emporté."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכללים לא הסכימו %lld פעמים; הכלל העליון ברשימה קבע."
           }
         },
         "hi": {
@@ -362,6 +386,12 @@
     "backfill.editedByHand": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدّلتها يدويًا بعد تسجيلها"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -402,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vous l'avez modifiée à la main après l'avoir notée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכת ידנית לאחר הרישום"
           }
         },
         "hi": {
@@ -541,6 +577,12 @@
     "backfill.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة السجل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'historique n'a pas pu être lu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את ההיסטוריה."
           }
         },
         "hi": {
@@ -720,6 +768,12 @@
     "backfill.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه التغييرات التي ستجريها القواعد على العمليات المسجّلة. لن يُحفظ شيء حتى تختار «تطبيق»؛ ويمكن التراجع عن الكل بضغطة ⌘Z واحدة. العمليات التي عدّلتها يدويًا غير محددة، احترامًا لقرارك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voici ce que les règles changeraient dans les opérations déjà notées. Rien n'est écrit tant que vous n'appuyez pas sur « Appliquer » ; un seul ⌘Z reprend tout. Les opérations que vous avez modifiées à la main sont décochées : votre choix vaut plus qu'une règle."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אלה השינויים שהכללים יחילו על פעולות שכבר נרשמו. לא יישמר דבר עד לבחירה ב״החלה״; הקשה אחת על ⌘Z תבטל הכול. פעולות שערכת ידנית אינן מסומנות: ההחלטה שלך חשובה יותר מכל כלל."
           }
         },
         "hi": {
@@ -899,6 +959,12 @@
     "backfill.hint.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه التغييرات التي ستجريها القواعد على العمليات المسجّلة. لن يُحفظ شيء حتى تختار «تطبيق»؛ ويمكن التراجع عن الكل بضغطة “تراجع” واحدة. العمليات التي عدّلتها يدويًا غير محددة، احترامًا لقرارك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -939,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voici ce que les règles changeraient dans les opérations déjà notées. Rien n'est écrit tant que vous n'appuyez pas sur « Appliquer » ; un seul « Annuler » reprend tout. Les opérations que vous avez modifiées à la main sont décochées : votre choix vaut plus qu'une règle."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אלה השינויים שהכללים יחילו על פעולות שכבר נרשמו. לא יישמר דבר עד לבחירה ב״החלה״; בחירה אחת ב״ביטול״ תחזיר הכול לקדמותו. פעולות שערכת ידנית אינן מסומנות: ההחלטה שלך חשובה יותר מכל כלל."
           }
         },
         "hi": {
@@ -1078,6 +1150,12 @@
     "backfill.line.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة: %@ → %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1118,6 +1196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégorie : %@ → %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה: %@ → %@"
           }
         },
         "hi": {
@@ -1257,6 +1341,12 @@
     "backfill.line.forWhom": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لمن: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1297,6 +1387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pour qui : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עבור מי: %@"
           }
         },
         "hi": {
@@ -1436,6 +1532,12 @@
     "backfill.line.place": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1476,6 +1578,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lieu : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקום: %@"
           }
         },
         "hi": {
@@ -1615,6 +1723,12 @@
     "backfill.line.quality": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقييم: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1655,6 +1769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Utilité : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דירוג: %@"
           }
         },
         "hi": {
@@ -1794,6 +1914,12 @@
     "backfill.notLanded": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزال الحفظ جاريًا. ستظهر التغييرات بعد قليل؛ اضغط ⌘Z للتراجع عنها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1834,6 +1960,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'écriture est encore en route. Elle apparaîtra dans un instant ; ⌘Z la reprend."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השמירה עדיין מתבצעת. השינויים יופיעו בעוד רגע; ⌘Z יבטל אותם."
           }
         },
         "hi": {
@@ -1973,6 +2105,12 @@
     "backfill.notLanded.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزال الحفظ جاريًا. ستظهر التغييرات بعد قليل؛ اضغط “تراجع” للتراجع عنها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2013,6 +2151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'écriture est encore en route. Elle apparaîtra dans un instant ; « Annuler » la reprend."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השמירה עדיין מתבצעת. השינויים יופיעו בעוד רגע; ״ביטול״ יחזיר אותם לקדמותם."
           }
         },
         "hi": {
@@ -2152,6 +2296,12 @@
     "backfill.nothing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن تغيّر القواعد شيئًا؛ كل شيء مطابق لها بالفعل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2192,6 +2342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les règles ne changeraient rien : tout est déjà comme elles le veulent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכללים לא ישנו דבר: הכול כבר תואם להם."
           }
         },
         "hi": {
@@ -2331,6 +2487,12 @@
     "backfill.planning": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ مراجعة السجل…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2371,6 +2533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parcours de l'historique…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בודק את ההיסטוריה…"
           }
         },
         "hi": {
@@ -2511,6 +2679,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد الكل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2551,6 +2725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout cocher"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימון הכול"
           }
         },
         "hi": {
@@ -2690,6 +2870,12 @@
     "backfill.selectNone": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء تحديد الكل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2730,6 +2916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout décocher"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול כל הסימונים"
           }
         },
         "hi": {
@@ -2869,6 +3061,48 @@
     "backfill.stale": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّرت %lld عمليات منذ المعاينة، وتُركت كما هي."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّرت %lld عملية منذ المعاينة، وتُركت كما هي."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّرت عملية واحدة (%lld) منذ المعاينة، وتُركت كما هي."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر %lld من العمليات منذ المعاينة، وتُرك كما هو."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّرت عمليتان (%lld) منذ المعاينة، وتُركتا كما هما."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر %lld من العمليات منذ المعاينة، وتُرك كما هو."
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -3026,6 +3260,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld opérations ont été modifiées depuis l'aperçu et ont été laissées telles quelles."
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) השתנתה מאז התצוגה המקדימה ולא שונתה."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות השתנו מאז התצוגה המקדימה ולא שונו."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי פעולות (%lld) השתנו מאז התצוגה המקדימה ולא שונו."
                 }
               }
             }
@@ -3444,6 +3702,12 @@
     "backfill.summary": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت مراجعة: %lld · المطابق: %lld · سيتغير: %lld · مطابق بالفعل: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3484,6 +3748,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Examinées : %lld · trouvées : %lld · à changer : %lld · déjà conformes : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נבדקו: %lld · התאימו: %lld · ישתנו: %lld · כבר תואמות: %lld"
           }
         },
         "hi": {
@@ -3623,6 +3893,12 @@
     "backfill.ticked": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحدد: %lld من %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3663,6 +3939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cochées : %lld sur %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסומנות: %lld מתוך %lld"
           }
         },
         "hi": {
@@ -3802,6 +4084,12 @@
     "backfill.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق القواعد على العمليات السابقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3842,6 +4130,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appliquer les règles au passé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלת הכללים על העבר"
           }
         },
         "hi": {
@@ -3982,6 +4276,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تراجع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4022,6 +4322,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול"
           }
         },
         "hi": {
@@ -4161,6 +4467,12 @@
     "backfill.undoHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط ⌘Z للتراجع عن الكل بخطوة واحدة، مع استعادة تواريخ آخر تعديل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4201,6 +4513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘Z reprend tout en une seule étape, avec les dates de la dernière modification telles qu'elles étaient."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘Z יחזיר הכול לקדמותו בצעד אחד, כולל תאריכי העריכה האחרונה."
           }
         },
         "hi": {
@@ -4340,6 +4658,12 @@
     "backfill.undoHint.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط “تراجع” للتراجع عن الكل بخطوة واحدة، مع استعادة تواريخ آخر تعديل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4380,6 +4704,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« Annuler » reprend tout en une seule étape, avec les dates de la dernière modification telles qu'elles étaient."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "״ביטול״ יחזיר הכול לקדמותו בצעד אחד, כולל תאריכי העריכה האחרונה."
           }
         },
         "hi": {
@@ -4519,6 +4849,12 @@
     "backfill.undone": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عاد كل شيء إلى ما كان عليه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4559,6 +4895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout est revenu comme avant."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכול חזר לקדמותו."
           }
         },
         "hi": {
@@ -4698,6 +5040,12 @@
     "backfill.wrote": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ: %lld من العمليات، %lld من روابط الوسوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4738,6 +5086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notées : %lld opérations, %lld liens d'étiquettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נשמרו: %lld פעולות, %lld קישורים לתגיות"
           }
         },
         "hi": {
@@ -4877,6 +5231,12 @@
     "backfill.wroteNothing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يكن هناك ما يلزم حفظه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4917,6 +5277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rien à noter."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא היה צורך לשמור דבר."
           }
         },
         "hi": {
@@ -5056,6 +5422,12 @@
     "entryrule.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب القاعدة %@: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5096,6 +5468,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selon la règle %@ : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי הכלל %@: %@"
           }
         },
         "hi": {
@@ -5235,6 +5613,12 @@
     "entryrule.tag.fromLine": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُدخل في السطر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5275,6 +5659,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "saisi dans la ligne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוקלדה בשורה"
           }
         },
         "hi": {
@@ -5414,6 +5804,12 @@
     "entryrule.tag.fromPanel": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُضيف هنا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5454,6 +5850,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ajouté ici"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוספה כאן"
           }
         },
         "hi": {
@@ -5593,6 +5995,12 @@
     "entryrule.tag.fromRule": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُضيف بواسطة القاعدة %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5633,6 +6041,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ajouté par la règle %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוספה לפי הכלל %@"
           }
         },
         "hi": {
@@ -5772,6 +6186,12 @@
     "entryrule.tag.prompt": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#وسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5812,6 +6232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "#étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#תגית"
           }
         },
         "hi": {
@@ -5951,6 +6377,12 @@
     "entryrule.tag.remove": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة الوسم #%@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5991,6 +6423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer l'étiquette #%@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת התגית #%@"
           }
         },
         "hi": {
@@ -6131,6 +6569,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6171,6 +6615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étiquettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגיות"
           }
         },
         "hi": {
@@ -6310,6 +6760,12 @@
     "exchange.error.newerFormat": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُنشئ الملف بإصدار أحدث من التطبيق. حدّث التطبيق لفتحه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6350,6 +6806,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier a été créé par une version plus récente de l'app. Mettez l'app à jour pour l'ouvrir."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ נוצר בגרסה חדשה יותר של היישום. יש לעדכן את היישום כדי לפתוח אותו."
           }
         },
         "hi": {
@@ -6489,6 +6951,12 @@
     "exchange.error.notABundle": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ليس ملف قواعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6529,6 +6997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce n'est pas un fichier de règles."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זה אינו קובץ כללים."
           }
         },
         "hi": {
@@ -6668,6 +7142,12 @@
     "exchange.error.tooLarge": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف القواعد كبير جدًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6708,6 +7188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier est trop volumineux pour un fichier de règles."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ גדול מדי עבור קובץ כללים."
           }
         },
         "hi": {
@@ -6847,6 +7333,12 @@
     "exchange.error.tooManyRules": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي الملف على قواعد كثيرة جدًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6887,6 +7379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier contient trop de règles."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ מכיל יותר מדי כללים."
           }
         },
         "hi": {
@@ -7026,6 +7524,12 @@
     "exchange.error.unreadable": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة الملف."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7066,6 +7570,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier n'a pas pu être lu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את הקובץ."
           }
         },
         "hi": {
@@ -7205,6 +7715,12 @@
     "exchange.export": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ القواعد في ملف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7245,6 +7761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer les règles dans un fichier…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת כללים לקובץ…"
           }
         },
         "hi": {
@@ -7384,6 +7906,12 @@
     "exchange.export.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحفظ الملف."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7424,6 +7952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier n'a pas été enregistré."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ לא נשמר."
           }
         },
         "hi": {
@@ -7563,6 +8097,12 @@
     "exchange.export.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد القواعد لإضافتها إلى الملف. القواعد التي تتضمن حسابًا أو بطاقة أو شخصًا غير محددة تلقائيًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7603,6 +8143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cochez les règles à mettre dans le fichier. Les règles qui nomment un compte, une carte ou une personne sont décochées au départ."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לסמן את הכללים שייכללו בקובץ. כללים שמציינים חשבון, כרטיס או אדם אינם מסומנים כברירת מחדל."
           }
         },
         "hi": {
@@ -7742,6 +8288,12 @@
     "exchange.export.name": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم الملف (اختياري)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7782,6 +8334,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Titre du fichier (facultatif)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם הקובץ (לא חובה)"
           }
         },
         "hi": {
@@ -7921,6 +8479,12 @@
     "exchange.export.personal": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتضمن حسابًا أو بطاقة أو شخصًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7961,6 +8525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "nomme un compte, une carte ou une personne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מציין חשבון, כרטיס או אדם"
           }
         },
         "hi": {
@@ -8101,6 +8671,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8141,6 +8717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה…"
           }
         },
         "hi": {
@@ -8280,6 +8862,12 @@
     "exchange.export.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ القواعد في ملف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8320,6 +8908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer les règles dans un fichier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת כללים לקובץ"
           }
         },
         "hi": {
@@ -8459,6 +9053,12 @@
     "exchange.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي ملف القواعد (.ohmymoneyrules) على القواعد والفئات والوسوم التي تحتاج إليها بأسمائها. عند فتحه، ستظهر أولًا معاينة لما ستتم إضافته؛ لن يُزال شيء أو يتغير اسمه. لا تُضاف قواعد الأشخاص والحسابات إلى الملف إلا إذا حددتها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8499,6 +9099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un fichier de règles (.ohmymoneyrules) transporte les règles avec les catégories et étiquettes dont elles ont besoin, par leur nom. L'ouvrir montre d'abord ce qui serait ajouté ; rien n'est jamais supprimé ni renommé. Les règles sur les personnes et les comptes restent hors du fichier, sauf si vous les cochez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ כללים (.ohmymoneyrules) מכיל כללים עם שמות הקטגוריות והתגיות הדרושות להם. פתיחת הקובץ מציגה תחילה מה יתווסף; דבר לא יוסר או ישנה את שמו. כללים הנוגעים לאנשים ולחשבונות לא ייכללו בקובץ אלא אם יסומנו."
           }
         },
         "hi": {
@@ -8639,6 +9245,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8679,6 +9291,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספה"
           }
         },
         "hi": {
@@ -8818,6 +9436,12 @@
     "exchange.import.already": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القواعد الموجودة لديك"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8858,6 +9482,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Règles que vous avez déjà"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כללים שכבר קיימים אצלך"
           }
         },
         "hi": {
@@ -8997,6 +9627,12 @@
     "exchange.import.done": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت الإضافة: الفئات: %lld · الوسوم: %lld · القواعد: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9037,6 +9673,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouté : catégories : %lld · étiquettes : %lld · règles : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוספו: קטגוריות: %lld · תגיות: %lld · כללים: %lld"
           }
         },
         "hi": {
@@ -9176,6 +9818,12 @@
     "exchange.import.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت إضافة بعض العناصر. ستبقى العناصر التي أُضيفت؛ افتح الملف مجددًا لإضافة الباقي."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9216,6 +9864,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout n'a pas pu être ajouté. Ce qui a été ajouté reste ; rouvrez le fichier pour ajouter le reste."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להוסיף הכול. מה שנוסף יישאר; יש לפתוח שוב את הקובץ כדי להוסיף את השאר."
           }
         },
         "hi": {
@@ -9355,6 +10009,12 @@
     "exchange.import.invalid": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتعذر حفظ القاعدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9395,6 +10055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "la règle ne peut pas être enregistrée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לשמור את הכלל"
           }
         },
         "hi": {
@@ -9534,6 +10200,12 @@
     "exchange.import.matched": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطابق لما لديك (ستستخدم القواعد العناصر الموجودة لديك)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9574,6 +10246,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Identique à la vôtre (les règles pointeront vers la vôtre)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר קיימים אצלך (הכללים ישתמשו בקיימים)"
           }
         },
         "hi": {
@@ -9713,6 +10391,12 @@
     "exchange.import.missing.account": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس لديك حساب «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9753,6 +10437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "vous n'avez pas de compte « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החשבון «%@» לא קיים אצלך"
           }
         },
         "hi": {
@@ -9892,6 +10582,12 @@
     "exchange.import.missing.card": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس لديك بطاقة «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9932,6 +10628,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "vous n'avez pas de carte « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכרטיס «%@» לא קיים אצלך"
           }
         },
         "hi": {
@@ -10071,6 +10773,12 @@
     "exchange.import.missing.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد فئة «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10111,6 +10819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pas de catégorie « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטגוריה «%@» לא קיימת"
           }
         },
         "hi": {
@@ -10250,6 +10964,12 @@
     "exchange.import.missing.person": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس لديك شخص باسم «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10290,6 +11010,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "vous n'avez pas de personne « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האדם «%@» לא קיים אצלך"
           }
         },
         "hi": {
@@ -10429,6 +11155,12 @@
     "exchange.import.missing.place": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس لديك مكان «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10469,6 +11201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "vous n'avez pas de lieu « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקום «%@» לא קיים אצלך"
           }
         },
         "hi": {
@@ -10608,6 +11346,12 @@
     "exchange.import.missing.tag": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد وسم «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10648,6 +11392,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pas d'étiquette « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התגית «%@» לא קיימת"
           }
         },
         "hi": {
@@ -10787,6 +11537,12 @@
     "exchange.import.newCategories": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئات الجديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10827,6 +11583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouvelles catégories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריות חדשות"
           }
         },
         "hi": {
@@ -10966,6 +11728,12 @@
     "exchange.import.newTags": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسوم الجديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11006,6 +11774,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouvelles étiquettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגיות חדשות"
           }
         },
         "hi": {
@@ -11145,6 +11919,12 @@
     "exchange.import.promise": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن يُزال أي من عناصرك أو يتغير اسمه."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11185,6 +11965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rien de ce qui est à vous n'est supprimé ni renommé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דבר מהנתונים שלך לא יוסר או ישנה את שמו."
           }
         },
         "hi": {
@@ -11324,6 +12110,12 @@
     "exchange.import.rejected": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تتم إضافتها"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11364,6 +12156,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laissé de côté"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נכללו"
           }
         },
         "hi": {
@@ -11503,6 +12301,12 @@
     "exchange.import.sections": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي الملف أيضًا على بيانات لميزات أخرى؛ ستُحفظ لاستخدامها مع تلك الميزات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11543,6 +12347,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier transporte aussi des parties pour d'autres fonctions ; elles sont gardées pour elles."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ מכיל גם חלקים לתכונות אחרות; הם יישמרו עבורן."
           }
         },
         "hi": {
@@ -11682,6 +12492,12 @@
     "exchange.import.summary": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستتم إضافة: الفئات: %lld · الوسوم: %lld · القواعد: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11722,6 +12538,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sera ajouté : catégories : %lld · étiquettes : %lld · règles : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יתווספו: קטגוריות: %lld · תגיות: %lld · כללים: %lld"
           }
         },
         "hi": {
@@ -11862,6 +12684,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف القواعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11902,6 +12730,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichier de règles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ כללים"
           }
         },
         "hi": {
@@ -12041,6 +12875,12 @@
     "exchange.import.undoHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط ⌘Z للتراجع عن إضافة القواعد، ثم الوسوم. ستبقى الفئات المضافة؛ أزلها من الإعدادات إذا لم تكن بحاجة إليها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12081,6 +12921,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘Z reprend les règles, puis les étiquettes. Les catégories ajoutées restent : supprimez-les dans les réglages si vous n'en avez pas besoin."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘Z יבטל את הוספת הכללים ואחריהם את הוספת התגיות. הקטגוריות שנוספו יישארו: אפשר להסיר אותן בהגדרות אם אין בהן צורך."
           }
         },
         "hi": {
@@ -12220,6 +13066,12 @@
     "exchange.import.undoHint.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط “تراجع” للتراجع عن إضافة القواعد، ثم الوسوم. ستبقى الفئات المضافة؛ أزلها من الإعدادات إذا لم تكن بحاجة إليها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12260,6 +13112,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« Annuler » reprend les règles, puis les étiquettes. Les catégories ajoutées restent : supprimez-les dans les réglages si vous n'en avez pas besoin."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "״ביטול״ יבטל את הוספת הכללים ואחריהם את הוספת התגיות. הקטגוריות שנוספו יישארו: אפשר להסיר אותן בהגדרות אם אין בהן צורך."
           }
         },
         "hi": {
@@ -12399,6 +13257,12 @@
     "exchange.open": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح ملف قواعد…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12439,6 +13303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir un fichier de règles…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת קובץ כללים…"
           }
         },
         "hi": {
@@ -12579,6 +13449,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف القواعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12619,6 +13495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichier de règles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ כללים"
           }
         },
         "hi": {
@@ -12758,6 +13640,12 @@
     "rules.act.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12798,6 +13686,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "catégorie %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה %@"
           }
         },
         "hi": {
@@ -12937,6 +13831,12 @@
     "rules.act.forWhom": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لمن: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12977,6 +13877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pour qui : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עבור מי: %@"
           }
         },
         "hi": {
@@ -13116,6 +14022,12 @@
     "rules.act.kind.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعيين الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13156,6 +14068,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Définir la catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת הקטגוריה"
           }
         },
         "hi": {
@@ -13295,6 +14213,12 @@
     "rules.act.kind.forWhom": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعيين «لمن»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13335,6 +14259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Définir « pour qui »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת «עבור מי»"
           }
         },
         "hi": {
@@ -13474,6 +14404,12 @@
     "rules.act.kind.person": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعيين شخص"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13514,6 +14450,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Définir une personne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת אדם"
           }
         },
         "hi": {
@@ -13653,6 +14595,12 @@
     "rules.act.kind.place": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعيين المكان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13693,6 +14641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Définir le lieu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת המקום"
           }
         },
         "hi": {
@@ -13832,6 +14786,12 @@
     "rules.act.kind.quality": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعيين التقييم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13872,6 +14832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Définir l'utilité"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת הדירוג"
           }
         },
         "hi": {
@@ -14011,6 +14977,12 @@
     "rules.act.kind.tag": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة وسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14051,6 +15023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter une étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת תגית"
           }
         },
         "hi": {
@@ -14190,6 +15168,12 @@
     "rules.act.place": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14230,6 +15214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "lieu %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקום %@"
           }
         },
         "hi": {
@@ -14369,6 +15359,12 @@
     "rules.act.quality": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقييم «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14409,6 +15405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "utilité « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דירוג «%@»"
           }
         },
         "hi": {
@@ -14548,6 +15550,12 @@
     "rules.and": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " و "
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14588,6 +15596,12 @@
           "stringUnit": {
             "state": "translated",
             "value": " et "
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " וגם "
           }
         },
         "hi": {
@@ -14727,6 +15741,12 @@
     "rules.backfill": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق على العمليات السابقة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14767,6 +15787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appliquer au passé…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלה על העבר…"
           }
         },
         "hi": {
@@ -14906,6 +15932,12 @@
     "rules.cond.above": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ أكبر من %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14946,6 +15978,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "le montant est supérieur à %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכום גדול מ־%@"
           }
         },
         "hi": {
@@ -15085,6 +16123,12 @@
     "rules.cond.account": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب هو %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15125,6 +16169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "le compte est %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החשבון הוא %@"
           }
         },
         "hi": {
@@ -15264,6 +16314,12 @@
     "rules.cond.below": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ أقل من %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15304,6 +16360,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "le montant est inférieur à %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכום קטן מ־%@"
           }
         },
         "hi": {
@@ -15443,6 +16505,12 @@
     "rules.cond.card": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقة هي %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15483,6 +16551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "la carte est %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכרטיס הוא %@"
           }
         },
         "hi": {
@@ -15622,6 +16696,12 @@
     "rules.cond.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة هي %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15662,6 +16742,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "la catégorie est %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטגוריה היא %@"
           }
         },
         "hi": {
@@ -15801,6 +16887,12 @@
     "rules.cond.kind": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوع هو %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15841,6 +16933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "le type est %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסוג הוא %@"
           }
         },
         "hi": {
@@ -15981,6 +17079,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16021,6 +17125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון"
           }
         },
         "hi": {
@@ -16160,6 +17270,12 @@
     "rules.cond.kind.amountAbove": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ أكبر من"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16200,6 +17316,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant supérieur à"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום גדול מ־"
           }
         },
         "hi": {
@@ -16339,6 +17461,12 @@
     "rules.cond.kind.amountBelow": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ أقل من"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16379,6 +17507,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant inférieur à"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום קטן מ־"
           }
         },
         "hi": {
@@ -16519,6 +17653,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16559,6 +17699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיס"
           }
         },
         "hi": {
@@ -16699,6 +17845,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16739,6 +17891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
           }
         },
         "hi": {
@@ -16878,6 +18036,12 @@
     "rules.cond.kind.kind": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع العملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16918,6 +18082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type d'opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג הפעולה"
           }
         },
         "hi": {
@@ -17058,6 +18228,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17098,6 +18274,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lieu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקום"
           }
         },
         "hi": {
@@ -17237,6 +18419,12 @@
     "rules.cond.kind.text": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان أو الوصف يحتوي على"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17277,6 +18465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le lieu ou la description contient"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקום או התיאור מכילים"
           }
         },
         "hi": {
@@ -17416,6 +18610,12 @@
     "rules.cond.kind.time": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت من اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17456,6 +18656,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heure de la journée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שעה ביום"
           }
         },
         "hi": {
@@ -17595,6 +18801,12 @@
     "rules.cond.kind.weekdays": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم الأسبوع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17635,6 +18847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jour de la semaine"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום בשבוע"
           }
         },
         "hi": {
@@ -17774,6 +18992,12 @@
     "rules.cond.place": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان هو %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17814,6 +19038,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "le lieu est %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקום הוא %@"
           }
         },
         "hi": {
@@ -17953,6 +19183,12 @@
     "rules.cond.text": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان أو الوصف يحتوي على «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17993,6 +19229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "le lieu ou la description contient « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקום או התיאור מכילים «%@»"
           }
         },
         "hi": {
@@ -18132,6 +19374,12 @@
     "rules.cond.time": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت من %1$@ إلى %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18172,6 +19420,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "heure de %1$@ à %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השעה היא בין %1$@ ל־%2$@"
           }
         },
         "hi": {
@@ -18311,6 +19565,12 @@
     "rules.cond.weekdays": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم الأسبوع هو %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18351,6 +19611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "le jour de la semaine est %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היום בשבוע הוא %@"
           }
         },
         "hi": {
@@ -18491,6 +19757,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18531,6 +19803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקה"
           }
         },
         "hi": {
@@ -18671,6 +19949,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحرير…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18711,6 +19995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifier…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכה…"
           }
         },
         "hi": {
@@ -18850,6 +20140,12 @@
     "rules.editor.addAction": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إجراء"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18890,6 +20186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter une action"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת פעולה"
           }
         },
         "hi": {
@@ -19029,6 +20331,12 @@
     "rules.editor.addCondition": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة شرط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19069,6 +20377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter une condition"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת תנאי"
           }
         },
         "hi": {
@@ -19209,6 +20523,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19249,6 +20569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום"
           }
         },
         "hi": {
@@ -19389,6 +20715,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19429,6 +20761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisir…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירה…"
           }
         },
         "hi": {
@@ -19568,6 +20906,12 @@
     "rules.editor.enabled": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القاعدة مفعّلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19608,6 +20952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La règle est active"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכלל מופעל"
           }
         },
         "hi": {
@@ -19747,6 +21097,12 @@
     "rules.editor.existingTags": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسوم الموجودة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19787,6 +21143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étiquettes existantes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגיות קיימות"
           }
         },
         "hi": {
@@ -19926,6 +21288,12 @@
     "rules.editor.if": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19966,6 +21334,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אם"
           }
         },
         "hi": {
@@ -20105,6 +21479,12 @@
     "rules.editor.ifHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب استيفاء جميع الشروط معًا («و»). لاستخدام «أو»، أنشئ قاعدتين."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20145,6 +21525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toutes les conditions doivent être vraies à la fois (« et »). Pour « ou », faites deux règles."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל התנאים צריכים להתקיים יחד («וגם»). כדי להשתמש ב־«או», יש ליצור שני כללים."
           }
         },
         "hi": {
@@ -20284,6 +21670,12 @@
     "rules.editor.name": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم (اختياري)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20324,6 +21716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nom (facultatif)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם (לא חובה)"
           }
         },
         "hi": {
@@ -20463,6 +21861,12 @@
     "rules.editor.newTag": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وسم جديد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20503,6 +21907,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "nouvelle étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגית חדשה"
           }
         },
         "hi": {
@@ -20642,6 +22052,12 @@
     "rules.editor.refused": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُحفظ القاعدة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20682,6 +22098,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La règle n'a pas été enregistrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכלל לא נשמר."
           }
         },
         "hi": {
@@ -20821,6 +22243,12 @@
     "rules.editor.remove": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة الصف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20861,6 +22289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer la ligne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת השורה"
           }
         },
         "hi": {
@@ -21001,6 +22435,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21041,6 +22481,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגית"
           }
         },
         "hi": {
@@ -21180,6 +22626,12 @@
     "rules.editor.text": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكلمات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21220,6 +22672,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mots"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מילים"
           }
         },
         "hi": {
@@ -21359,6 +22817,12 @@
     "rules.editor.then": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فإن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21399,6 +22863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alors"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אז"
           }
         },
         "hi": {
@@ -21538,6 +23008,12 @@
     "rules.editor.thenHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُضاف الوسوم معًا. إذا عيّنت قاعدتان فئة، تكون الأولوية للقاعدة الأعلى في القائمة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21578,6 +23054,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les étiquettes s'ajoutent. Entre deux règles qui fixent une catégorie, c'est la plus haute de la liste qui l'emporte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התגיות מצטברות. כששני כללים קובעים קטגוריה, הכלל העליון ברשימה גובר."
           }
         },
         "hi": {
@@ -21718,6 +23200,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21758,6 +23246,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "à"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עד"
           }
         },
         "hi": {
@@ -21897,6 +23391,12 @@
     "rules.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد قواعد بعد. أضف قاعدة، مثلًا: «المكان يحتوي على Yandex Go والمبلغ أكبر من 1,000 ← الوسم #work»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21937,6 +23437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas encore de règle. Ajoutez-en une : par exemple, « lieu contient Yandex Go et montant supérieur à 1 000 → étiquette #travail »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין כללים. אפשר להוסיף כלל, למשל: «המקום מכיל Yandex Go והסכום גדול מ־1,000 ← תגית #work»."
           }
         },
         "hi": {
@@ -22076,6 +23582,12 @@
     "rules.field.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22116,6 +23628,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
           }
         },
         "hi": {
@@ -22255,6 +23773,12 @@
     "rules.field.forWhom": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لمن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22295,6 +23819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pour qui"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עבור מי"
           }
         },
         "hi": {
@@ -22434,6 +23964,12 @@
     "rules.field.place": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22474,6 +24010,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "lieu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקום"
           }
         },
         "hi": {
@@ -22613,6 +24155,12 @@
     "rules.field.quality": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقييم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22653,6 +24201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "utilité"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דירוג"
           }
         },
         "hi": {
@@ -22793,6 +24347,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22833,6 +24393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגית"
           }
         },
         "hi": {
@@ -22972,6 +24538,12 @@
     "rules.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تملأ القاعدة السطر تلقائيًا قبل الضغط على Enter: «Pyaterochka ← البقالة». تُطبّق القواعد من الأعلى؛ إذا عيّنت قاعدتان الحقل نفسه، تكون الأولوية للقاعدة الأعلى، وتُضاف الوسوم معًا. اختيارك اليدوي له الأولوية دائمًا. لا تغيّر القاعدة المبلغ أو الحساب أو التاريخ."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23012,6 +24584,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une règle remplit la ligne à votre place avant Entrée : « Pyaterochka → Courses ». Les règles se lisent de haut en bas ; quand deux règles fixent le même champ, la plus haute l'emporte, et les étiquettes s'additionnent. Ce que vous choisissez à la main l'emporte toujours sur une règle. Une règle ne touche jamais à l'argent, au compte ni à la date."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלל ממלא את השורה עבורך לפני הלחיצה על Enter: «Pyaterochka → מצרכי מזון». הכללים נקראים מלמעלה למטה; כששני כללים קובעים את אותו שדה, הכלל העליון גובר והתגיות מצטברות. בחירה ידנית תמיד גוברת על כלל. כלל לא משנה את הסכום, החשבון או התאריך."
           }
         },
         "hi": {
@@ -23152,6 +24730,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القواعد والوسوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23192,6 +24776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Règles et étiquettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כללים ותגיות"
           }
         },
         "hi": {
@@ -23331,6 +24921,12 @@
     "rules.hub.enabled": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld مفعّلة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23371,6 +24967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld actives"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld מופעלים"
           }
         },
         "hi": {
@@ -23510,6 +25112,12 @@
     "rules.hub.exchange": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير أو استيراد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23550,6 +25158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "export ou import"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא או ייבוא"
           }
         },
         "hi": {
@@ -23689,6 +25303,12 @@
     "rules.hub.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعيّن القواعد الفئة والوسوم والتقييم عند إدخال عملية. عند تطبيقها على العمليات السابقة، تظهر لك التغييرات أولًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -23729,6 +25349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les règles fixent la catégorie, les étiquettes et l'utilité lorsque vous saisissez une opération. Les appliquer au passé montre d'abord ce qui changerait."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כללים קובעים את הקטגוריה, התגיות והדירוג בעת הזנת פעולה. לפני החלתם על העבר, אפשר לראות מה ישתנה."
           }
         },
         "hi": {
@@ -23868,6 +25494,48 @@
     "rules.hub.rules": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld قواعد"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld قاعدة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld قاعدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld قاعدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld قاعدتان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld قاعدة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -24025,6 +25693,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld règles"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "כלל אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld כללים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שני כללים (%lld)"
                 }
               }
             }
@@ -24443,6 +26135,48 @@
     "rules.hub.tags": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld وسوم"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld وسمًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld وسم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld وسم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld وسمان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld وسم"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -24600,6 +26334,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld étiquettes"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "תגית אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld תגיות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי תגיות (%lld)"
                 }
               }
             }
@@ -25019,6 +26777,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصروف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25059,6 +26823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "dépense"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאה"
           }
         },
         "hi": {
@@ -25199,6 +26969,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25239,6 +27015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה"
           }
         },
         "hi": {
@@ -25378,6 +27160,12 @@
     "rules.kind.refund": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استرداد قيمة مشتريات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25418,6 +27206,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "remboursement d'un achat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר על רכישה"
           }
         },
         "hi": {
@@ -25557,6 +27351,12 @@
     "rules.kind.reimbursement": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استرداد مبلغ من شخص"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25597,6 +27397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "argent rendu par une personne"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר מאדם"
           }
         },
         "hi": {
@@ -25736,6 +27542,12 @@
     "rules.more": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المزيد عن القاعدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25776,6 +27588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plus sur la règle"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מידע נוסף על הכלל"
           }
         },
         "hi": {
@@ -25916,6 +27734,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل إلى أسفل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -25956,6 +27780,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descendre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה למטה"
           }
         },
         "hi": {
@@ -26096,6 +27926,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل إلى أعلى"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26136,6 +27972,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה למעלה"
           }
         },
         "hi": {
@@ -26275,6 +28117,12 @@
     "rules.new": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة جديدة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26315,6 +28163,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouvelle règle…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלל חדש…"
           }
         },
         "hi": {
@@ -26454,6 +28308,12 @@
     "rules.origin.exchange": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من ملف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26494,6 +28354,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "depuis un fichier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקובץ"
           }
         },
         "hi": {
@@ -26633,6 +28499,12 @@
     "rules.origin.import": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من عملية استيراد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26673,6 +28545,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "depuis un import"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מייבוא"
           }
         },
         "hi": {
@@ -26813,6 +28691,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -26853,6 +28737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ"
           }
         },
         "hi": {
@@ -26992,6 +28882,12 @@
     "rules.pane.rules": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القواعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27032,6 +28928,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Règles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כללים"
           }
         },
         "hi": {
@@ -27172,6 +29074,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27212,6 +29120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étiquettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגיות"
           }
         },
         "hi": {
@@ -27351,6 +29265,12 @@
     "rules.problem.badTime": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب أن يختلف وقت البداية عن وقت النهاية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27391,6 +29311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'heure « de » et « à » doivent différer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שעות ההתחלה והסיום חייבות להיות שונות."
           }
         },
         "hi": {
@@ -27530,6 +29456,12 @@
     "rules.problem.badWeekdays": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر يومًا واحدًا على الأقل من الأسبوع."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27570,6 +29502,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez au moins un jour de la semaine."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור לפחות יום אחד בשבוע."
           }
         },
         "hi": {
@@ -27709,6 +29647,12 @@
     "rules.problem.contradictoryAmounts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدود المبلغ متعارضة: لا يمكن أن يكون المبلغ أكبر من أحدهما وأقل من الآخر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27749,6 +29693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les limites de montant se contredisent : aucun montant n’est supérieur à l’une et inférieur à l’autre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גבולות הסכום סותרים זה את זה: אין סכום שגדול מגבול אחד וקטן מהשני."
           }
         },
         "hi": {
@@ -27888,6 +29838,12 @@
     "rules.problem.contradictoryKinds": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوجد نوعان مختلفان من العمليات في قاعدة واحدة: للعملية نوع واحد فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -27928,6 +29884,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deux types d’opération différents dans une même règle : une opération ne peut avoir qu’un seul type"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכלל מכיל שני סוגי פעולה שונים: לכל פעולה יש סוג אחד בלבד."
           }
         },
         "hi": {
@@ -28067,6 +30029,12 @@
     "rules.problem.emptyText": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمات الشرط فارغة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -28107,6 +30075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les mots de la condition sont vides."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוזנו מילים לתנאי."
           }
         },
         "hi": {
@@ -28246,6 +30220,12 @@
     "rules.problem.mixedKinds": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن أن تتضمن العملية فئة دخل وفئة مصروف معًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -28286,6 +30266,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une catégorie de revenus et une de dépenses ne se rencontrent jamais dans une même opération."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לשייך לאותה פעולה גם קטגוריית הכנסה וגם קטגוריית הוצאה."
           }
         },
         "hi": {
@@ -28425,6 +30411,12 @@
     "rules.problem.negativeAmount": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن أن يكون المبلغ سالبًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -28465,6 +30457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un montant ne peut pas être négatif."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכום לא יכול להיות שלילי."
           }
         },
         "hi": {
@@ -28604,6 +30602,12 @@
     "rules.problem.neverFits": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن إسناد هذه الفئة إلى هذا النوع من العمليات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -28644,6 +30648,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce type d'opération ne prend jamais cette catégorie."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לשייך קטגוריה זו לסוג פעולה זה."
           }
         },
         "hi": {
@@ -28783,6 +30793,12 @@
     "rules.problem.noActions": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف إجراءً للقاعدة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -28823,6 +30839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoutez ce que fait la règle."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להוסיף פעולה לכלל."
           }
         },
         "hi": {
@@ -28962,6 +30984,12 @@
     "rules.problem.noConditions": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف شرطًا: القاعدة بلا شرط تطابق كل العمليات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -29002,6 +31030,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoutez une condition : une règle sans condition correspondrait à tout."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להוסיף תנאי: כלל ללא תנאי יחול על הכול."
           }
         },
         "hi": {
@@ -29141,6 +31175,12 @@
     "rules.problem.retiredCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة «%@» مؤرشفة: لا يمكن إسناد عمليات إليها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -29181,6 +31221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La catégorie « %@ » est archivée : rien ne peut y être classé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטגוריה «%@» הועברה לארכיון: לא ניתן לשייך אליה פעולות."
           }
         },
         "hi": {
@@ -29320,6 +31366,12 @@
     "rules.problem.systemCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة «%@» تابعة للتطبيق: لا يمكن للقاعدة إسناد عمليات إليها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -29360,6 +31412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« %@ » appartient à l'app : une règle ne peut pas y classer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» שייכת ליישום: כלל לא יכול לשייך אליה פעולות."
           }
         },
         "hi": {
@@ -29499,6 +31557,12 @@
     "rules.problem.twoActions": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوجد إجراءان يعيّنان «%@»: سيُطبّق الأول فقط."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -29539,6 +31603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deux actions fixent « %@ » : seule la première compterait."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שתי פעולות קובעות את «%@»: רק הראשונה תיחשב."
           }
         },
         "hi": {
@@ -29678,6 +31748,12 @@
     "rules.problem.unfinished": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعض الصفوف غير مكتملة: أكملها أو أزلها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -29718,6 +31794,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Certaines lignes ne sont pas finies : remplissez-les ou supprimez-les."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מהשורות לא הושלמו: יש למלא או להסיר אותן."
           }
         },
         "hi": {
@@ -29857,6 +31939,12 @@
     "rules.problem.unknownCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تعد فئة القاعدة موجودة في القاموس."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -29897,6 +31985,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une catégorie de la règle ne figure plus dans le dictionnaire."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה של הכלל כבר לא קיימת במילון."
           }
         },
         "hi": {
@@ -30036,6 +32130,12 @@
     "rules.problem.unknownTag": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وسم القاعدة غير موجود."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -30076,6 +32176,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une étiquette de la règle n'existe pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגית של הכלל לא קיימת."
           }
         },
         "hi": {
@@ -30215,6 +32321,12 @@
     "rules.problem.wontFire": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن تُطبّق القاعدة لأن مكانًا أو حسابًا أو بطاقة أو شخصًا فيها قد حُذف أو أُرشف."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -30255,6 +32367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne se déclenchera pas : la règle désigne un lieu, un compte, une carte ou une personne supprimé ou archivé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא יופעל: מקום, חשבון, כרטיס או אדם שהוגדרו בכלל נמחקו או הועברו לארכיון."
           }
         },
         "hi": {
@@ -30395,6 +32513,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحفظ التغيير."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -30435,6 +32559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La modification n'a pas été enregistrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השינוי לא נשמר."
           }
         },
         "hi": {
@@ -30574,6 +32704,12 @@
     "rules.summary": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا كان %1$@، فـ%2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -30614,6 +32750,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si %1$@, alors %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אם %1$@, אז %2$@"
           }
         },
         "hi": {
@@ -30753,6 +32895,12 @@
     "rules.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قواعدي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -30793,6 +32941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mes règles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכללים שלי"
           }
         },
         "hi": {
@@ -30933,6 +33087,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا وصف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -30973,6 +33133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "sans description"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא תיאור"
           }
         },
         "hi": {
@@ -31112,6 +33278,12 @@
     "rules.trial.none": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد عملية في السجل تطابق هذه القاعدة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -31152,6 +33324,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune opération de l'historique ne correspond à cette règle."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין פעולות בהיסטוריה שתואמות לכלל הזה."
           }
         },
         "hi": {
@@ -31291,6 +33469,12 @@
     "rules.trial.summary": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المطابق: %lld من %lld عملية · سيتغير: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -31331,6 +33515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Correspondent : %lld opérations sur %lld · changeraient : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התאמות: %lld מתוך %lld פעולות · ישתנו: %lld"
           }
         },
         "hi": {
@@ -31470,6 +33660,12 @@
     "rules.trial.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار على السجل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -31510,6 +33706,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Essai sur l'historique"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקה בהיסטוריה"
           }
         },
         "hi": {
@@ -31649,6 +33851,12 @@
     "rules.trial.waiting": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف شرطًا وإجراءً لمعرفة عدد العمليات التي ستتأثر بالقاعدة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -31689,6 +33897,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoutez une condition et une action pour voir combien d'opérations la règle toucherait."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להוסיף תנאי ופעולה כדי לראות על כמה פעולות הכלל ישפיע."
           }
         },
         "hi": {
@@ -31829,6 +34043,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ العد…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -31869,6 +34089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptage…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתבצעת ספירה…"
           }
         },
         "hi": {
@@ -32008,6 +34234,12 @@
     "tagreport.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مصروفات موسومة في هذه الفترة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -32048,6 +34280,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune dépense étiquetée sur cette période."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין הוצאות עם תגיות בתקופה הזו."
           }
         },
         "hi": {
@@ -32187,6 +34425,12 @@
     "tagreport.found": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النتائج: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -32227,6 +34471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trouvées : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נמצאו: %lld"
           }
         },
         "hi": {
@@ -32366,6 +34616,12 @@
     "tagreport.mode.all": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلها"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -32406,6 +34662,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toutes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל התגיות"
           }
         },
         "hi": {
@@ -32545,6 +34807,12 @@
     "tagreport.mode.any": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أي منها"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -32585,6 +34853,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'une d'elles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגית כלשהי"
           }
         },
         "hi": {
@@ -32724,6 +34998,12 @@
     "tagreport.open": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقرير والعمليات حسب الوسم…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -32764,6 +35044,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rapport et opérations par étiquette…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דוח ופעולות לפי תגית…"
           }
         },
         "hi": {
@@ -32903,6 +35189,12 @@
     "tagreport.overlap": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحتسب العملية ذات الوسوم المتعددة تحت كل وسم منها، لذا يبلغ مجموع الوسوم %@، وهو أكثر من %@ التي تغطيها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -32943,6 +35235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une opération à plusieurs étiquettes compte sous chacune d'elles ; les étiquettes s'additionnent donc à %@, plus que les %@ qu'elles couvrent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה עם כמה תגיות נספרת תחת כל אחת מהן, לכן סכום התגיות הוא %@, יותר מ־%@ שהן מכסות."
           }
         },
         "hi": {
@@ -33083,6 +35381,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الوقت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -33123,6 +35427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toute la période"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל הזמנים"
           }
         },
         "hi": {
@@ -33263,6 +35573,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -33303,6 +35619,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש"
           }
         },
         "hi": {
@@ -33443,6 +35765,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -33483,6 +35811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Année"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה"
           }
         },
         "hi": {
@@ -33622,6 +35956,12 @@
     "tagreport.pick": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد الوسوم لعرض عملياتها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -33662,6 +36002,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cochez des étiquettes pour voir leurs opérations."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לסמן תגיות כדי לראות את הפעולות שלהן."
           }
         },
         "hi": {
@@ -33801,6 +36147,12 @@
     "tagreport.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب الوسوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -33841,6 +36193,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par étiquettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי תגיות"
           }
         },
         "hi": {
@@ -33981,6 +36339,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرشفة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -34021,6 +36385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archiver"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה לארכיון"
           }
         },
         "hi": {
@@ -34161,6 +36531,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مؤرشف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -34201,6 +36577,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "archivée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בארכיון"
           }
         },
         "hi": {
@@ -34340,6 +36722,12 @@
     "tags.collision.merge": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دمج #%@ في #%@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -34380,6 +36768,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fusionner #%@ dans #%@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיזוג #%@ לתוך #%@"
           }
         },
         "hi": {
@@ -34519,6 +36913,12 @@
     "tags.collision.message": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن أن يحمل وسمان الاسم نفسه. يمكن دمجهما في وسم واحد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -34559,6 +36959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deux étiquettes ne peuvent pas porter le même nom. Elles peuvent être fusionnées en une seule."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לתת לשתי תגיות את אותו שם. אפשר למזג אותן."
           }
         },
         "hi": {
@@ -34698,6 +37104,12 @@
     "tags.collision.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم مستخدم لوسم آخر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -34738,6 +37150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce nom appartient à une autre étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השם הזה שייך לתגית אחרת"
           }
         },
         "hi": {
@@ -34878,6 +37296,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -34918,6 +37342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקה…"
           }
         },
         "hi": {
@@ -35057,6 +37487,12 @@
     "tags.delete.confirm": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف الوسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -35097,6 +37533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer l'étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקת התגית"
           }
         },
         "hi": {
@@ -35236,6 +37678,12 @@
     "tags.delete.message": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيُزال من %lld جزء من العمليات. ستبقى العمليات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -35276,6 +37724,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elle est retirée de %lld parties d'opérations. Les opérations restent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התגית תוסר מ־%lld חלקי פעולות. הפעולות יישארו."
           }
         },
         "hi": {
@@ -35415,6 +37869,12 @@
     "tags.delete.rules": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيُزال هذا الإجراء من القواعد التي تستخدمه (%lld)، وستُحذف القواعد التي لم يعد لها إجراء (%lld)."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -35455,6 +37915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les règles qui la nommaient perdent cette action (%lld) ; les règles qui ne font plus rien sont supprimées (%lld)."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה שמוסיפה את התגית תוסר מהכללים שהשתמשו בה (%lld); כללים שלא תישאר בהם פעולה יימחקו (%lld)."
           }
         },
         "hi": {
@@ -35594,6 +38060,12 @@
     "tags.delete.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف الوسم؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -35634,6 +38106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer l'étiquette ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "למחוק את התגית?"
           }
         },
         "hi": {
@@ -35773,6 +38251,12 @@
     "tags.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد وسوم بعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -35813,6 +38297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas encore d'étiquette."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין תגיות."
           }
         },
         "hi": {
@@ -35952,6 +38442,12 @@
     "tags.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسم كلمة حرة: اكتب «#vacation» في سطر الإدخال. ليس حدثًا، فلا تواريخ أو ميزانية له. يمكن إضافة عدة وسوم إلى العملية؛ وتُحتسب في التقرير تحت كل منها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -35992,6 +38488,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une étiquette est un mot libre : tapez « #vacances » dans la ligne de saisie. Ce n'est pas un événement : ni dates ni budget. Une opération peut en porter plusieurs ; dans un rapport, elle compte sous chacune."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגית היא מילה חופשית: יש להקליד «#vacation» בשורת ההזנה. היא אינה אירוע: אין לה תאריכים או תקציב. אפשר להוסיף כמה תגיות לפעולה; בדוח היא תיספר תחת כל אחת מהן."
           }
         },
         "hi": {
@@ -36131,6 +38633,12 @@
     "tags.invalidName": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتكون الوسم من أحرف وأرقام و«-» و«_»، ويجب أن يحتوي على حرف واحد على الأقل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -36171,6 +38679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une étiquette se compose de lettres, de chiffres, de « - » et de « _ », avec au moins une lettre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגית יכולה להכיל אותיות, ספרות, «-» ו־«_», ולפחות אות אחת."
           }
         },
         "hi": {
@@ -36310,6 +38824,12 @@
     "tags.menu": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجراءات الوسم #%@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -36350,6 +38870,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actions pour l'étiquette #%@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות עבור התגית #%@"
           }
         },
         "hi": {
@@ -36489,6 +39015,12 @@
     "tags.merge": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دمج في وسم آخر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -36529,6 +39061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fusionner dans une autre…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיזוג לתגית אחרת…"
           }
         },
         "hi": {
@@ -36669,6 +39207,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دمج"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -36709,6 +39253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fusionner"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיזוג"
           }
         },
         "hi": {
@@ -36848,6 +39398,12 @@
     "tags.merge.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستنتقل عمليات هذا الوسم إلى الوسم الآخر، وسيختفي هذا الوسم، وستستخدم القواعد الوسم الآخر."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -36888,6 +39444,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les opérations de cette étiquette passent sur l'autre, l'étiquette disparaît, et les règles qui la nommaient nomment l'autre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולות של התגית הזו יעברו לתגית האחרת, התגית תיעלם, והכללים שהשתמשו בה ישתמשו בתגית האחרת."
           }
         },
         "hi": {
@@ -37027,6 +39589,12 @@
     "tags.merge.into": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دمج في"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -37067,6 +39635,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fusionner dans"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיזוג לתוך"
           }
         },
         "hi": {
@@ -37206,6 +39780,12 @@
     "tags.merge.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دمج #%@ في"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -37246,6 +39826,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fusionner #%@ dans"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיזוג #%@ לתוך"
           }
         },
         "hi": {
@@ -37386,6 +39972,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحفظ التغيير."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -37426,6 +40018,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La modification n'a pas été enregistrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השינוי לא נשמר."
           }
         },
         "hi": {
@@ -37565,6 +40163,12 @@
     "tags.rename": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة تسمية…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -37605,6 +40209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Renommer…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי שם…"
           }
         },
         "hi": {
@@ -37744,6 +40354,12 @@
     "tags.rename.field": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم الجديد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -37784,6 +40400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau nom"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם חדש"
           }
         },
         "hi": {
@@ -37923,6 +40545,12 @@
     "tags.rename.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة تسمية الوسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -37963,6 +40591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Renommer l'étiquette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי שם התגית"
           }
         },
         "hi": {
@@ -38103,6 +40737,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -38143,6 +40783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rétablir"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שחזור"
           }
         },
         "hi": {
@@ -38282,6 +40928,12 @@
     "tags.showArchive": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار الأرشيف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -38322,6 +40974,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher les archives"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת הארכיון"
           }
         },
         "hi": {
@@ -38462,6 +41120,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -38502,6 +41166,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étiquettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תגיות"
           }
         },
         "hi": {
@@ -38641,6 +41311,12 @@
     "tags.unused": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مستخدم بعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -38681,6 +41357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "sur rien pour l'instant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין לא בשימוש"
           }
         },
         "hi": {
@@ -38821,6 +41503,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عملية واحدة (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عمليتان (%lld)"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -38978,6 +41702,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld opérations"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי פעולות (%lld)"
                 }
               }
             }

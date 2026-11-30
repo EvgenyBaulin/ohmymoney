@@ -5,6 +5,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld أسطر كما كتبتها سابقًا"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطرًا كما كتبتها سابقًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطر كما كتبته سابقًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطر كما كتبتها سابقًا"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطرين كما كتبتهما سابقًا"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطر كما كتبته سابقًا"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -162,6 +204,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld lignes remplies comme vous les aviez écrites avant"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שורה אחת מולאה כפי שכתבת בעבר (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות מולאו כפי שכתבת בעבר"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי שורות מולאו כפי שכתבת בעבר (%lld)"
                 }
               }
             }
@@ -581,6 +647,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كما كتبته سابقًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -621,6 +693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comme vous l'aviez écrit avant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כפי שכתבת בעבר"
           }
         },
         "hi": {
@@ -761,6 +839,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الملء من عملية أدخلتها يدويًا للنص نفسه من هذا البنك. غيّر العملية بعد التحميل لتتبع الأسطر التالية تغييرك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -801,6 +885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rempli d'après une opération que vous avez saisie à la main pour le même texte de cette banque. Modifiez l'opération après le chargement, et les lignes suivantes suivront votre modification."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מולא לפי פעולה שהזנת ידנית עבור אותו טקסט מהבנק הזה. שינוי הפעולה לאחר הטעינה יחול גם על השורות הבאות."
           }
         },
         "hi": {

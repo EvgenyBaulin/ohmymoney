@@ -4,6 +4,12 @@
     "migration.account.new": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب جديد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "nouveau compte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון חדש"
           }
         },
         "hi": {
@@ -184,6 +196,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدم النقل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -224,6 +242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne pas déplacer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא להעביר"
           }
         },
         "hi": {
@@ -364,6 +388,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب بلا اسم في الملف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -404,6 +434,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compte non nommé dans le fichier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ללא שם בקובץ"
           }
         },
         "hi": {
@@ -544,6 +580,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحسابات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -584,6 +626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות"
           }
         },
         "hi": {
@@ -724,6 +772,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد وجهة معاملات كل حساب من التطبيق الآخر. يستثني «عدم النقل» المعاملات. لا تظهر الحسابات المخفية إلا عند إظهارها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -764,6 +818,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Où vont les opérations de chaque compte de l'autre app. « Ne pas déplacer » les laisse de côté. Les comptes masqués ne sont proposés que lorsqu'ils sont affichés."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאן יועברו הפעולות של כל חשבון מהיישום האחר. בחירה ב״לא להעביר״ תשאיר אותן בחוץ. חשבונות מוסתרים מוצעים רק כשהם מוצגים."
           }
         },
         "hi": {
@@ -904,6 +964,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف آخر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -944,6 +1010,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un autre fichier…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ אחר…"
           }
         },
         "hi": {
@@ -1084,6 +1156,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1124,6 +1202,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה"
           }
         },
         "hi": {
@@ -1264,6 +1348,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1304,6 +1394,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריות"
           }
         },
         "hi": {
@@ -1444,6 +1540,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئات مفقودة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1601,6 +1739,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Créer %lld catégories manquantes"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יצירת קטגוריה חסרה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יצירת %lld קטגוריות חסרות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יצירת %lld קטגוריות חסרות"
                 }
               }
             }
@@ -2020,6 +2182,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُطابق الفئات حسب الاسم والمعنى («تناول الطعام بالخارج» ← «المقاهي»). تُنشأ فئة جديدة فقط عند اختيار «إنشاء»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2060,6 +2228,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appariées par nom et sens (« Restaurants » → « Cafés »). Une nouvelle catégorie n'est créée que là où vous choisissez « Créer »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטגוריות מותאמות לפי שם ומשמעות («אכילה בחוץ» → «בתי קפה»). קטגוריה חדשה נוצרת רק כשבוחרים ב״יצירה״."
           }
         },
         "hi": {
@@ -2200,6 +2374,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي الملف على فئات: ستُنقل جميع المعاملات إلى «غير مصنف»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2240,6 +2420,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier n'a pas de catégories : tout va dans « Non classées »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין קטגוריות בקובץ: הכל יועבר ל״לא ממוין״."
           }
         },
         "hi": {
@@ -2380,6 +2566,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2420,6 +2612,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer « %@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת «%@»"
           }
         },
         "hi": {
@@ -2560,6 +2758,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مصنف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2600,6 +2804,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non classées"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ממוין"
           }
         },
         "hi": {
@@ -2740,6 +2950,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار ملف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2780,6 +2996,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisir le fichier…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת קובץ…"
           }
         },
         "hi": {
@@ -2920,6 +3142,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2960,6 +3188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום"
           }
         },
         "hi": {
@@ -3100,6 +3334,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد محتوى كل عمود. سيُحفظ اختيارك للملف التالي ذي الأعمدة نفسها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3140,6 +3380,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que contient chaque colonne. Votre choix est retenu pour le prochain fichier aux mêmes colonnes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה מכילה כל עמודה. הבחירה תישמר לקובץ הבא עם אותן עמודות."
           }
         },
         "hi": {
@@ -3280,6 +3526,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر عمود التاريخ والمبلغ (أو عمودي الدخل والمصروف)."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3320,6 +3572,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez la colonne de date et le montant (ou les colonnes revenus et dépenses)."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור את עמודת התאריך ואת עמודת הסכום (או את עמודות ההכנסה וההוצאה)."
           }
         },
         "hi": {
@@ -3460,6 +3718,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعاملات المقروءة: %lld · الأسطر غير المقروءة: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3500,6 +3764,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opérations lues : %lld · lignes non lues : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות שנקראו: %lld · שורות שלא נקראו: %lld"
           }
         },
         "hi": {
@@ -3640,6 +3910,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تواريخ مثل 03/04"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3680,6 +3956,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dates du type 03/04"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריכים כמו 03/04"
           }
         },
         "hi": {
@@ -3820,6 +4102,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم، ثم الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3860,6 +4148,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "jour, puis mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום, ואז חודש"
           }
         },
         "hi": {
@@ -4000,6 +4294,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر، ثم اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4040,6 +4340,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "mois, puis jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש, ואז יום"
           }
         },
         "hi": {
@@ -4180,6 +4486,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موجودة بالفعل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4220,6 +4532,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "déjà présente"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר קיימת"
           }
         },
         "hi": {
@@ -4360,6 +4678,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُدخلت يدويًا؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4400,6 +4724,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "saisie à la main ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוזנה ידנית?"
           }
         },
         "hi": {
@@ -4540,6 +4870,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقرب سعر صرف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4580,6 +4916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "taux le plus proche"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השער הקרוב ביותר"
           }
         },
         "hi": {
@@ -4720,6 +5062,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4760,6 +5108,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "nouvelle"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חדשה"
           }
         },
         "hi": {
@@ -4900,6 +5254,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد سعر صرف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4940,6 +5300,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pas de taux"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין שער"
           }
         },
         "hi": {
@@ -5080,6 +5446,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئات جديدة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -5237,6 +5645,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld nouvelles catégories créées"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "נוצרה קטגוריה חדשה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "נוצרו %lld קטגוריות חדשות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "נוצרו %lld קטגוריות חדשות"
                 }
               }
             }
@@ -5655,6 +6087,12 @@
     "migration.done.reconcile": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقق من الأرصدة: قد تختلف عن أرصدة البنك بعد النقل. طابق كل حساب مرة واحدة في «الحسابات»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5695,6 +6133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vérifiez les soldes : après un transfert, ils peuvent différer de ceux de la banque. Ne comptez chaque compte qu’une fois dans Comptes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את היתרות: לאחר ההעברה הן עשויות להיות שונות מהיתרות בבנק. יש לספור כל חשבון פעם אחת ב״חשבונות״."
           }
         },
         "hi": {
@@ -5835,6 +6279,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -5992,6 +6478,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld opérations importées"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "הועברה פעולה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "הועברו %lld פעולות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "הועברו %lld פעולות"
                 }
               }
             }
@@ -6411,6 +6921,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر تحرير ← تراجع (⌘Z) للتراجع عن النقل بالكامل. تتوفر نسخة قاعدة البيانات التي أُنشئت قبل النقل ضمن النسخ الاحتياطية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6451,6 +6967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifier → Annuler (⌘Z) reprend tout l'import. La copie de la base faite avant figure parmi les sauvegardes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכה → ביטול (⌘Z) מבטל את כל ההעברה. העותק של מסד הנתונים שנוצר לפני ההעברה נמצא בין הגיבויים."
           }
         },
         "hi": {
@@ -6591,6 +7113,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر «تراجع» للتراجع عن النقل بالكامل. تتوفر نسخة قاعدة البيانات التي أُنشئت قبل النقل ضمن النسخ الاحتياطية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6631,6 +7159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« Annuler » reprend tout l'import. La copie de la base faite avant figure parmi les sauvegardes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "״ביטול״ מבטל את כל ההעברה. העותק של מסד הנתונים שנוצר לפני ההעברה נמצא בין הגיבויים."
           }
         },
         "hi": {
@@ -6771,6 +7305,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف CSV أو Excel (.xlsx) من CoinKeeper أو Zenmoney أو Money Manager، أو أي جدول يحتوي على تاريخ ومبلغ. لجدول Numbers، صدّره أولًا إلى CSV أو Excel."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6811,6 +7351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CSV ou Excel (.xlsx) de CoinKeeper, Zenmoney, Money Manager, ou tout tableau avec une date et un montant. Un tableau Numbers : exportez-le d'abord en CSV ou Excel."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ CSV או Excel ‏(.xlsx) מ-CoinKeeper, Zenmoney, Money Manager או כל טבלה עם תאריך וסכום. יש לייצא טבלת Numbers תחילה ל-CSV או ל-Excel."
           }
         },
         "hi": {
@@ -6951,6 +7497,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر ملفًا مُصدّرًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6991,6 +7543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez un fichier d'export"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת קובץ לייבוא"
           }
         },
         "hi": {
@@ -7131,6 +7689,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم النقل ولم تُكتب أي بيانات. راجع السجل لمعرفة السبب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7171,6 +7735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rien n'a été importé, rien n'a été écrit. Le journal indique pourquoi."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההעברה נכשלה ולא נכתב דבר. הסיבה מופיעה ביומן."
           }
         },
         "hi": {
@@ -7311,6 +7881,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا مستند Numbers وتنسيقه مغلق. في Numbers، اختر ملف ← تصدير إلى ← CSV أو Excel، ثم اختر الملف هنا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7351,6 +7927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "C'est un document Numbers, dont le format est fermé. Dans Numbers, choisissez Fichier → Exporter vers → CSV ou Excel, puis choisissez ce fichier ici."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זהו מסמך Numbers בתבנית סגורה. ב-Numbers יש לבחור ״קובץ״ → ״ייצוא אל״ → CSV או Excel, ואז לבחור כאן את הקובץ שיוצא."
           }
         },
         "hi": {
@@ -7491,6 +8073,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة الملف كجدول بأسماء أعمدة. صدّره بتنسيق CSV أو .xlsx."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7531,6 +8119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier ne se lit pas comme un tableau avec des noms de colonnes. Exportez-le en CSV ou .xlsx."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את הקובץ כטבלה עם שמות עמודות. יש לייצא אותו כ-CSV או כ-.xlsx."
           }
         },
         "hi": {
@@ -7671,6 +8265,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ملف Excel أقدم من 2007 (.xls). احفظه مجددًا بتنسيق .xlsx أو CSV واختره هنا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7711,6 +8311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "C'est un fichier Excel antérieur à 2007 (.xls). Enregistrez-le à nouveau en .xlsx ou CSV et choisissez-le ici."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זהו קובץ Excel מלפני 2007 ‏(.xls). יש לשמור אותו מחדש כ-.xlsx או כ-CSV ולבחור אותו כאן."
           }
         },
         "hi": {
@@ -7851,6 +8457,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصروف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7891,6 +8503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépense"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאה"
           }
         },
         "hi": {
@@ -8031,6 +8649,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8071,6 +8695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה"
           }
         },
         "hi": {
@@ -8211,6 +8841,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملف بترميز windows-1251 وقد قُرئ بهذا الترميز."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8251,6 +8887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier est en windows-1251 et a été lu comme tel."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ מקודד ב-windows-1251 ונקרא בהתאם."
           }
         },
         "hi": {
@@ -8391,6 +9033,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل من تطبيق آخر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8431,6 +9079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importer depuis une autre app…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה מיישום אחר…"
           }
         },
         "hi": {
@@ -8571,6 +9225,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8611,6 +9271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suivant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבא"
           }
         },
         "hi": {
@@ -8751,6 +9417,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُنشأ نسخة من قاعدة البيانات قبل النقل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8791,6 +9463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une copie de la base est faite avant l'import."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק של מסד הנתונים ייווצר לפני ההעברה."
           }
         },
         "hi": {
@@ -8931,6 +9609,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -9088,6 +9808,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld sont déjà dans les comptes — ignorées"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) כבר קיימת בספרים — דולגה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות כבר קיימות בספרים — דולגו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות כבר קיימות בספרים — דולגו"
                 }
               }
             }
@@ -9507,6 +10251,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ طلب أسعار الصرف لتلك الأيام من بنك روسيا…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9547,6 +10297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demande à la Banque de Russie les taux de ces jours…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מבקש את שערי אותם ימים מ-Bank of Russia…"
           }
         },
         "hi": {
@@ -9687,6 +10443,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -9844,6 +10642,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld ressemblent à des opérations saisies à la main — laissées de côté"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) נראית כאילו הוזנה ידנית — לא תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות נראות כאילו הוזנו ידנית — לא יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות נראות כאילו הוזנו ידנית — לא יועברו"
                 }
               }
             }
@@ -10263,6 +11085,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل هذه أيضًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10303,6 +11131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les importer quand même"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להעביר גם אותן"
           }
         },
         "hi": {
@@ -10443,6 +11277,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -10600,6 +11476,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "et %lld de plus"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ועוד אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ועוד %lld"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ועוד %lld"
                 }
               }
             }
@@ -11019,6 +11919,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -11176,6 +12118,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld au taux le plus proche disponible, marquées provisoires — précisées quand le taux du jour arrive"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) לפי השער הזמין הקרוב ביותר, מסומנת כזמנית — תעודכן כשיתקבל שער אותו יום"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות לפי השער הזמין הקרוב ביותר, מסומנות כזמניות — יעודכנו כשיתקבל שער אותו יום"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות לפי השער הזמין הקרוב ביותר, מסומנות כזמניות — יעודכנו כשיתקבל שער אותו יום"
                 }
               }
             }
@@ -11595,6 +12561,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من %1$@ إلى %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11635,6 +12607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du %1$@ au %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מ-%1$@ עד %2$@"
           }
         },
         "hi": {
@@ -11775,6 +12753,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -11932,6 +12952,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld dans des devises sans aucun taux disponible — non importées"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) במטבע שאין לו שער זמין — לא תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות במטבע שאין לו שער זמין — לא יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות במטבע שאין לו שער זמין — לא יועברו"
                 }
               }
             }
@@ -12351,6 +13395,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -12508,6 +13594,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld opérations seront importées"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות יועברו"
                 }
               }
             }
@@ -12927,6 +14037,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلات بين حسابات التطبيق — لم تُنقل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلًا بين حسابات التطبيق — لم تُنقل"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم يُنقل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم تُنقل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم يُنقل"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم يُنقل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -13084,6 +14236,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld virements entre les comptes propres de l'app — non importés"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "העברה אחת (%lld) בין חשבונות היישום — לא תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בין חשבונות היישום — לא יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בין חשבונות היישום — לא יועברו"
                 }
               }
             }
@@ -13503,6 +14679,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أسطر غير مقروءة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطرًا غير مقروء"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -13660,6 +14878,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld lignes non lues"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שורה אחת (%lld) לא נקראה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות לא נקראו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות לא נקראו"
                 }
               }
             }
@@ -14079,6 +15321,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ قراءة الملف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14119,6 +15367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lecture du fichier…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ נקרא…"
           }
         },
         "hi": {
@@ -14259,6 +15513,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14299,6 +15559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון"
           }
         },
         "hi": {
@@ -14439,6 +15705,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ (مع الإشارة)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14479,6 +15751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant (signé)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום (עם סימן)"
           }
         },
         "hi": {
@@ -14619,6 +15897,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14659,6 +15943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
           }
         },
         "hi": {
@@ -14799,6 +16089,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14839,6 +16135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Commentaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערה"
           }
         },
         "hi": {
@@ -14979,6 +16281,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15019,6 +16327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devise"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע"
           }
         },
         "hi": {
@@ -15159,6 +16473,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15199,6 +16519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Date"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריך"
           }
         },
         "hi": {
@@ -15339,6 +16665,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15379,6 +16711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Description"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיאור"
           }
         },
         "hi": {
@@ -15519,6 +16857,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصروف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15559,6 +16903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépense"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאה"
           }
         },
         "hi": {
@@ -15699,6 +17049,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15739,6 +17095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאת"
           }
         },
         "hi": {
@@ -15879,6 +17241,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15919,6 +17287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה"
           }
         },
         "hi": {
@@ -16059,6 +17433,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16099,6 +17479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compte du revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ההכנסה"
           }
         },
         "hi": {
@@ -16239,6 +17625,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عملة الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16279,6 +17671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devise du revenu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע ההכנסה"
           }
         },
         "hi": {
@@ -16419,6 +17817,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوع (مصروف، دخل، تحويل)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16459,6 +17863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type (dépense, revenu, virement)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג (הוצאה, הכנסה, העברה)"
           }
         },
         "hi": {
@@ -16599,6 +18009,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مقروء"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16639,6 +18055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non lu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נקרא"
           }
         },
         "hi": {
@@ -16779,6 +18201,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستفيد أو المتجر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16819,6 +18247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bénéficiaire ou magasin"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוטב או חנות"
           }
         },
         "hi": {
@@ -16959,6 +18393,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة الفرعية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16999,6 +18439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sous-catégorie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריית משנה"
           }
         },
         "hi": {
@@ -17139,6 +18585,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17179,6 +18631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אל"
           }
         },
         "hi": {
@@ -17319,6 +18777,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل من تطبيق آخر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17359,6 +18823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importer depuis une autre app…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה מיישום אחר…"
           }
         },
         "hi": {
@@ -17499,6 +18969,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أنه ملف مُصدّر من CoinKeeper"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17539,6 +19015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ressemble à un export CoinKeeper"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נראה כמו קובץ ייצוא של CoinKeeper"
           }
         },
         "hi": {
@@ -17679,6 +19161,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أنه ملف مُصدّر من Money Manager"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17719,6 +19207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ressemble à un export Money Manager"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נראה כמו קובץ ייצוא של Money Manager"
           }
         },
         "hi": {
@@ -17859,6 +19353,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17899,6 +19399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un tableau"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלה"
           }
         },
         "hi": {
@@ -18039,6 +19545,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أنه ملف مُصدّر من Zenmoney"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18079,6 +19591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ressemble à un export Zenmoney"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נראה כמו קובץ ייצוא של Zenmoney"
           }
         },
         "hi": {
@@ -18219,6 +19737,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأعمدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18259,6 +19783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Colonnes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמודות"
           }
         },
         "hi": {
@@ -18399,6 +19929,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحسابات والفئات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18439,6 +19975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptes et catégories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות וקטגוריות"
           }
         },
         "hi": {
@@ -18579,6 +20121,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معاينة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18619,6 +20167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aperçu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצוגה מקדימה"
           }
         },
         "hi": {
@@ -18759,6 +20313,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول مُصدَّر من CoinKeeper أو Zenmoney أو Money Manager أو Excel أو Numbers. لا تُكتب أي بيانات قبل «نقل البيانات»؛ تُنشأ أولًا نسخة من قاعدة البيانات، ويؤدي الضغط على ⌘Z إلى التراجع عن النقل بالكامل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18799,6 +20359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un tableau exporté de CoinKeeper, Zenmoney, Money Manager, Excel ou Numbers. Rien n'est écrit avant « Importer » ; une copie de la base est faite d'abord, et ⌘Z reprend tout l'import."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלה שיוצאה מ‑CoinKeeper, Zenmoney, Money Manager, Excel או Numbers. דבר לא נכתב לפני «Move In»; תחילה נוצר עותק של מסד הנתונים, ו‑⌘Z מבטל את כל המעבר."
           }
         },
         "hi": {
@@ -18939,6 +20505,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول مُصدَّر من CoinKeeper أو Zenmoney أو Money Manager أو Excel أو Numbers. لا تُكتب أي بيانات قبل «نقل البيانات»؛ تُنشأ أولًا نسخة من قاعدة البيانات، ويؤدي اختيار «تراجع» إلى التراجع عن النقل بالكامل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18979,6 +20551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un tableau exporté de CoinKeeper, Zenmoney, Money Manager, Excel ou Numbers. Rien n'est écrit avant « Importer » ; une copie de la base est faite d'abord, et « Annuler » reprend tout l'import."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלה שיוצאה מ‑CoinKeeper, Zenmoney, Money Manager, Excel או Numbers. דבר לא נכתב לפני «Move In»; תחילה נוצר עותק של מסד הנתונים, ו״ביטול״ מבטל את כל המעבר."
           }
         },
         "hi": {
@@ -19119,6 +20697,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات للنقل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -19276,6 +20896,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld opérations à importer"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת להעברה: %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות להעברה"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי פעולות להעברה: %lld"
                 }
               }
             }
@@ -19695,6 +21339,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل البيانات من تطبيق آخر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19735,6 +21385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importer depuis une autre app"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעבר מאפליקציה אחרת"
           }
         },
         "hi": {

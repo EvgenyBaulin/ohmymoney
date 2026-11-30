@@ -4,6 +4,12 @@
     "places.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُحفظ العلامة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le repère n’a pas été enregistré."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסימון לא נשמר."
           }
         },
         "hi": {
@@ -183,6 +195,12 @@
     "places.hints.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقفة افتراضيًا. عند اقترابك من مكان حددته، يخبرك الهاتف بالبطاقة الأفضل للدفع فيه. يُتحقق من موقعك على هذا الهاتف ولا يُرسل إلى أي مكان."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Désactivé par défaut. À proximité d’un lieu marqué, le téléphone indique la carte la plus avantageuse. Votre position est vérifiée sur ce téléphone et n’est jamais envoyée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי כברירת מחדל. בקרבת מקום שסימנת, הטלפון יציג איזה כרטיס הכי משתלם שם. המיקום נבדק בטלפון הזה בלבד ולא נשלח לשום מקום."
           }
         },
         "hi": {
@@ -362,6 +386,12 @@
     "places.hints.toggle": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلميحات بالقرب من الأماكن المحددة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -402,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conseils près des lieux marqués"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות ליד מקומות שסומנו"
           }
         },
         "hi": {
@@ -541,6 +577,12 @@
     "places.map.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد مكانًا أولًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marquez d’abord un lieu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לסמן מקום תחילה."
           }
         },
         "hi": {
@@ -720,6 +768,12 @@
     "places.map.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُعرض العلامات ومبالغ إنفاقك فيها على هذا الهاتف. لا يُرسل أي شيء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les repères et vos dépenses associées sont affichés sur ce téléphone. Rien n’est envoyé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסימונים וההוצאות בהם מוצגים בטלפון הזה. לא נשלח מידע."
           }
         },
         "hi": {
@@ -899,6 +959,12 @@
     "places.map.toggle": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خريطة الإنفاق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -939,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carte des dépenses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפת הוצאות"
           }
         },
         "hi": {
@@ -1078,6 +1150,12 @@
     "places.mark.cannotLocate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على الهاتف تحديد موقعك. اسمح لـ OhMyMoney بالوصول إلى الموقع في الإعدادات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1118,6 +1196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossible de vous localiser. Autorisez OhMyMoney à accéder à votre position dans Réglages."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לאתר את המיקום שלך. יש לאפשר גישה למיקום עבור OhMyMoney בהגדרות."
           }
         },
         "hi": {
@@ -1257,6 +1341,12 @@
     "places.mark.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما تشتريه هنا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1297,6 +1387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vos achats ici"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה קונים כאן"
           }
         },
         "hi": {
@@ -1436,6 +1532,12 @@
     "places.mark.categoryFooter": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُستخدم ما دام المكان بلا مشتريات؛ وبعد ذلك تُستخدم الفئة التي تشتري منها غالبًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1476,6 +1578,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Utilisé tant qu’aucun achat n’est enregistré ici. Ensuite, la catégorie la plus fréquente est utilisée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בשימוש עד לרכישה הראשונה במקום. לאחר מכן תיבחר הקטגוריה שבה קונים שם הכי הרבה."
           }
         },
         "hi": {
@@ -1615,6 +1723,12 @@
     "places.mark.here": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد هذا المكان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1655,6 +1769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marquer ce lieu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימון המקום"
           }
         },
         "hi": {
@@ -1794,6 +1914,12 @@
     "places.mark.name": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1834,6 +1960,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nom"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם"
           }
         },
         "hi": {
@@ -1973,6 +2105,12 @@
     "places.mark.new": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "علامة جديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2013,6 +2151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau repère"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימון חדש"
           }
         },
         "hi": {
@@ -2152,6 +2296,12 @@
     "places.mark.noCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير محددة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2192,6 +2342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non définie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוגדר"
           }
         },
         "hi": {
@@ -2331,6 +2487,12 @@
     "places.mark.radius": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضمن %lld م"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2371,6 +2533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dans un rayon de %lld m"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בטווח של %lld מ׳"
           }
         },
         "hi": {
@@ -2510,6 +2678,12 @@
     "places.marks.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد علامات بعد. قف في مكان الدفع واضغط على «تحديد هذا المكان»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2550,6 +2724,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun repère. Placez-vous à l’endroit où vous payez et touchez «Marquer ce lieu»."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין סימונים עדיין. יש לעמוד במקום התשלום ולהקיש על «סימון המקום»."
           }
         },
         "hi": {
@@ -2689,6 +2869,12 @@
     "places.marks.header": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلامات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2729,6 +2915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repères"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימונים"
           }
         },
         "hi": {
@@ -2868,6 +3060,12 @@
     "places.notice.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادفع بـ «%@» هنا: %@ مقابل «%@»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2908,6 +3106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Payez ici avec «%@» : %@ pour «%@»."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדאי לשלם כאן בכרטיס «%@»: ‏%@ עבור «%@»."
           }
         },
         "hi": {
@@ -3047,6 +3251,12 @@
     "places.notice.bodyNoCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادفع بـ «%@» هنا: %@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3087,6 +3297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Payez ici avec «%@» : %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדאי לשלם כאן בכרטיס «%@»: ‏%@."
           }
         },
         "hi": {
@@ -3226,6 +3442,12 @@
     "places.notice.someCard": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطاقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3266,6 +3488,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "une carte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיס"
           }
         },
         "hi": {
@@ -3405,6 +3633,12 @@
     "places.notice.usual": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه هي البطاقة التي تستخدمها عادةً."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3445,6 +3679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "C’est la carte que vous utilisez habituellement."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זה הכרטיס שבדרך כלל משמש אותך."
           }
         },
         "hi": {
@@ -3584,6 +3824,12 @@
     "places.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأماكن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3624,6 +3870,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lieux"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקומות"
           }
         },
         "hi": {

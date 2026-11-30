@@ -52,6 +52,12 @@
             "value": "Par rapport aux périodes précédentes : %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לעומת הסכום הרגיל בתקופות קודמות: %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -235,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par rapport au montant indiqué : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לעומת הסכום שהזנת: %@"
           }
         },
         "hi": {
@@ -422,6 +434,12 @@
             "value": "Échoué le %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הופר בתאריך %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -605,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre propre défi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אתגר משלך"
           }
         },
         "hi": {
@@ -792,6 +816,12 @@
             "value": "Jour %lld sur %lld"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום %lld מתוך %lld"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -975,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun défi pour le moment. Lancez-en un ci-dessous."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין אתגרים. אפשר להתחיל אתגר למטה."
           }
         },
         "hi": {
@@ -1162,6 +1198,12 @@
             "value": "Vos dépenses habituelles sur cette durée"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההוצאה הרגילה שלך בפרק זמן כזה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -1345,6 +1387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laissez vide pour utiliser la médiane des périodes précédentes de même durée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר להשאיר ריק כדי להשתמש בחציון התקופות הקודמות באותו אורך."
           }
         },
         "hi": {
@@ -1532,6 +1580,12 @@
             "value": "Catégorie"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -1715,6 +1769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toutes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכל"
           }
         },
         "hi": {
@@ -1902,6 +1962,12 @@
             "value": "Jours : %lld"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ימים: %lld"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2085,6 +2151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sans mots ni catégorie, toutes mes dépenses comptent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא מילים וקטגוריה, כל ההוצאות שלי ייכללו."
           }
         },
         "hi": {
@@ -2272,6 +2344,12 @@
             "value": "Type"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2455,6 +2533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limite"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מגבלה"
           }
         },
         "hi": {
@@ -2642,6 +2726,12 @@
             "value": "Nom"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2827,6 +2917,12 @@
             "value": "Début"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחלה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3010,6 +3106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mots à rechercher, séparés par des virgules"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מילים לחיפוש, מופרדות בפסיקים"
           }
         },
         "hi": {
@@ -3348,6 +3450,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld jours tenus"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יום %lld של עמידה באתגר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים של עמידה באתגר"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים של עמידה באתגר"
                 }
               }
             }
@@ -3814,6 +3940,12 @@
             "value": "Ne rien acheter de ce type"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא לקנות דברים מסוג זה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3997,6 +4129,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Respecter une limite"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לעמוד במגבלה"
           }
         },
         "hi": {
@@ -4184,6 +4322,12 @@
             "value": "Aucun nouvel abonnement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא מינויים חדשים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4367,6 +4511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reste avant la limite : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נותר מהמגבלה: %@"
           }
         },
         "hi": {
@@ -4554,6 +4704,12 @@
             "value": "Le montant maximal à dépenser pendant la période. Un défi sans limite ne peut pas échouer."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסכום המרבי שאפשר להוציא בתקופה. לא ניתן להפר אתגר ללא מגבלה."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4737,6 +4893,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limite non définie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוגדרה מגבלה"
           }
         },
         "hi": {
@@ -4924,6 +5086,12 @@
             "value": "Définir une limite"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת מגבלה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5107,6 +5275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limite du défi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מגבלת האתגר"
           }
         },
         "hi": {
@@ -5294,6 +5468,12 @@
             "value": "Nouveau défi"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אתגר חדש"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5477,6 +5657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prêts à l’emploi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אתגרים מוכנים"
           }
         },
         "hi": {
@@ -5815,6 +6001,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld nouveaux abonnements souscrits"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "התחיל מינוי חדש %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "התחילו %lld מינויים חדשים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "התחילו %lld מינויים חדשים"
                 }
               }
             }
@@ -6281,6 +6491,12 @@
             "value": "%@ – %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6464,6 +6680,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cafés : pas plus de %@ en 30 jours"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בתי קפה: עד %@ ב־30 יום"
           }
         },
         "hi": {
@@ -6651,6 +6873,12 @@
             "value": "Une semaine sans livraison"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שבוע ללא משלוחים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6834,6 +7062,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un défi prêt à l’emploi recherche ses mots dans la description, le lieu et la catégorie d’une opération. Choisissez une catégorie pour plus de précision."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אתגר מוכן מחפש את המילים שלו בתיאור הפעולה, במקום ובקטגוריה. לתוצאה מדויקת, אפשר לבחור קטגוריה."
           }
         },
         "hi": {
@@ -7021,6 +7255,12 @@
             "value": "Un mois sans nouvel abonnement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש ללא מינויים חדשים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7204,6 +7444,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer de la liste"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרה מהרשימה"
           }
         },
         "hi": {
@@ -7391,6 +7637,12 @@
             "value": "Économisé : %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נחסך: %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7574,6 +7826,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune base pour calculer les économies : indiquez vos dépenses habituelles ou attendez les périodes précédentes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין בסיס לחישוב החיסכון. אפשר להזין את ההוצאה הרגילה או להמתין להצטברות תקופות קודמות."
           }
         },
         "hi": {
@@ -7761,6 +8019,12 @@
             "value": "Économies des défis terminés : %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נחסך באתגרים שהסתיימו: %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7944,6 +8208,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En cours"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בביצוע"
           }
         },
         "hi": {
@@ -8131,6 +8401,12 @@
             "value": "Terminés"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתיימו"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8314,6 +8590,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partager le résultat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף התוצאה"
           }
         },
         "hi": {
@@ -8501,6 +8783,12 @@
             "value": "%@ : %lld jours tenus sur %lld."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: עמידה באתגר במשך %lld מתוך %lld ימים."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8684,6 +8972,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ : %lld jours tenus sur %lld, %@ économisés."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: עמידה באתגר במשך %lld מתוך %lld ימים, נחסכו %@."
           }
         },
         "hi": {
@@ -8871,6 +9165,12 @@
             "value": "Dépensé : %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאות: %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9054,6 +9354,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Commencer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחלה"
           }
         },
         "hi": {
@@ -9241,6 +9547,12 @@
             "value": "Échoué"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הופר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9424,6 +9736,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En cours"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בביצוע"
           }
         },
         "hi": {
@@ -9611,6 +9929,12 @@
             "value": "Abandonné"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הופסק"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9794,6 +10118,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réussi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הושלם בהצלחה"
           }
         },
         "hi": {
@@ -9981,6 +10311,12 @@
             "value": "À venir"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טרם התחיל"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10164,6 +10500,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abandonner"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ויתור על האתגר"
           }
         },
         "hi": {
@@ -10502,6 +10844,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Série : %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "רצף: יום %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "רצף: %lld ימים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "רצף: %lld ימים"
                 }
               }
             }
@@ -10968,6 +11334,12 @@
             "value": "Vos dépenses uniquement, sans comparaison avec les autres."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רק ההוצאות שלך, ללא השוואה לאחרים."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11151,6 +11523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun défi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין אתגרים"
           }
         },
         "hi": {
@@ -11338,6 +11716,12 @@
             "value": "Défis"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אתגרים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11523,6 +11907,12 @@
             "value": "se termine le %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסתיים ב־%@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11706,6 +12096,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun défi en cours"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין אתגר פעיל"
           }
         },
         "hi": {

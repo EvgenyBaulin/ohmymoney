@@ -4,6 +4,12 @@
     "privacy.copy.anonymize": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة المعلومات الشخصية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -44,6 +50,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anonymiser"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת פרטים מזהים"
           }
         },
         "hi": {
@@ -183,6 +195,12 @@
     "privacy.copy.anonymize.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحذف الأوصاف والتعليقات والأماكن والأسماء من النسخة. تبقى المبالغ والتواريخ والفئات. لا تتغير البيانات الأصلية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les descriptions, commentaires, lieux et noms sont effacés dans la copie. Les montants, dates et catégories restent. L'original ne change pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיאורים, הערות, מקומות ושמות יוסרו מהעותק. סכומים, תאריכים וקטגוריות יישארו. המקור לא ישתנה."
           }
         },
         "hi": {
@@ -362,6 +386,12 @@
     "privacy.copy.attachments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين المرفقات (%@)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -402,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inclure les pièces jointes (%@)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כולל קבצים מצורפים (%@)"
           }
         },
         "hi": {
@@ -541,6 +577,12 @@
     "privacy.copy.done": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخة جاهزة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La copie est prête"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק מוכן"
           }
         },
         "hi": {
@@ -720,6 +768,12 @@
     "privacy.copy.done.attachments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرفقات: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pièces jointes : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים: %lld"
           }
         },
         "hi": {
@@ -899,6 +959,12 @@
     "privacy.copy.done.locked": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقفلة بكلمة السر."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -939,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verrouillée par votre mot de passe."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעול באמצעות הסיסמה שלך."
           }
         },
         "hi": {
@@ -1078,6 +1150,48 @@
     "privacy.copy.done.operations": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات في النسخة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليتان في النسخة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1235,6 +1349,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld opérations dans la copie"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולה בעותק"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות בעותק"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות בעותק"
                 }
               }
             }
@@ -1653,6 +1791,48 @@
     "privacy.copy.done.transfers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلات في النسخة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلًا في النسخة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل في النسخة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل في النسخة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلان في النسخة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل في النسخة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1810,6 +1990,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld virements dans la copie"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברה בעותק"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בעותק"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בעותק"
                 }
               }
             }
@@ -2228,6 +2432,12 @@
     "privacy.copy.error.anonymizerMissing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة المعلومات الشخصية غير متاحة في هذا الإصدار، لذا لم تُنشأ النسخة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2268,6 +2478,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'anonymisation n'est pas disponible dans cette version, donc la copie n'a pas été faite."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת פרטים מזהים אינה זמינה בגרסה זו, ולכן העותק לא נוצר."
           }
         },
         "hi": {
@@ -2407,6 +2623,12 @@
     "privacy.copy.error.hiddenInUse": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزال حساب مخفي مستخدمًا في بيانات ستبقى في النسخة، لذا لا يمكن استبعاده. ضمّن الحسابات المخفية أو أظهر الحساب مجددًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2447,6 +2669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un compte masqué est encore utilisé par quelque chose que la copie garde, donc il ne peut pas être laissé de côté. Incluez les comptes masqués, ou réaffichez le compte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון מוסתר עדיין נמצא בשימוש של פריט שנכלל בעותק, ולכן אי אפשר להשמיט אותו. יש לכלול חשבונות מוסתרים או להציג שוב את החשבון."
           }
         },
         "hi": {
@@ -2586,6 +2814,12 @@
     "privacy.copy.error.other": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُنشأ النسخة. لم يتغير أي شيء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2626,6 +2860,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La copie n'a pas été faite. Rien n'a été modifié."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק לא נוצר. לא בוצעו שינויים."
           }
         },
         "hi": {
@@ -2765,6 +3005,12 @@
     "privacy.copy.error.passwordMissing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل كلمة سر؛ لا يمكن إنشاء نسخة بدونها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2805,6 +3051,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saisissez un mot de passe : une copie sans mot de passe n'est pas faite."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין סיסמה. אי אפשר ליצור עותק ללא סיסמה."
           }
         },
         "hi": {
@@ -2944,6 +3196,12 @@
     "privacy.copy.error.periodEmpty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة فارغة: تاريخ الانتهاء يسبق تاريخ البدء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2984,6 +3242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La période est vide : la fin est avant le début."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טווח התאריכים ריק: תאריך הסיום מוקדם מתאריך ההתחלה."
           }
         },
         "hi": {
@@ -3123,6 +3387,12 @@
     "privacy.copy.format": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التنسيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3163,6 +3433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט"
           }
         },
         "hi": {
@@ -3302,6 +3578,12 @@
     "privacy.copy.format.archive": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرشيف النقل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3342,6 +3624,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archive de transfert"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ארכיון להעברה"
           }
         },
         "hi": {
@@ -3481,6 +3769,12 @@
     "privacy.copy.format.csv": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3521,6 +3815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CSV seulement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV בלבד"
           }
         },
         "hi": {
@@ -3661,6 +3961,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3701,6 +4007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתאריך"
           }
         },
         "hi": {
@@ -3840,6 +4152,12 @@
     "privacy.copy.hidden": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين الحسابات المخفية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3880,6 +4198,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inclure les comptes masqués"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כולל חשבונות מוסתרים"
           }
         },
         "hi": {
@@ -4019,6 +4343,12 @@
     "privacy.copy.hidden.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند إيقاف هذا الخيار، تُستبعد الحسابات المخفية وجميع عملياتها وتحويلاتها ودفعاتها المخططة ودخولها المتوقعة ودفعات ديونها وأهدافها من النسخة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4059,6 +4389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sans cela, la copie n'a aucun compte masqué, ni aucune de leurs opérations ou virements."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא אפשרות זו, העותק לא יכלול חשבונות מוסתרים או את הפעולות, ההעברות, התשלומים המתוכננים, ההכנסות הצפויות, תשלומי החובות והיעדים שלהם."
           }
         },
         "hi": {
@@ -4198,6 +4534,12 @@
     "privacy.copy.hidden.warning": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستتضمن النسخة الحسابات المخفية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4238,6 +4580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La copie comprendra les comptes masqués."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק יכלול חשבונות מוסתרים."
           }
         },
         "hi": {
@@ -4377,6 +4725,12 @@
     "privacy.copy.leftOut": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستبعد: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4417,6 +4771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laissé de côté : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נכללו: %lld"
           }
         },
         "hi": {
@@ -4556,6 +4916,12 @@
     "privacy.copy.originalStays": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخة تبقى بياناتها الأصلية لديك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4596,6 +4962,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une copie — l'original reste chez vous."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זהו עותק — המקור נשאר אצלך."
           }
         },
         "hi": {
@@ -4736,6 +5108,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4776,6 +5154,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mot de passe"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיסמה"
           }
         },
         "hi": {
@@ -4916,6 +5300,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعد إدخال كلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4956,6 +5346,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Répétez le mot de passe"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין שוב את הסיסמה"
           }
         },
         "hi": {
@@ -5095,6 +5491,12 @@
     "privacy.copy.passwordHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقفل النسخة بكلمة السر هذه. لا يمكن فتحها بدونها أو استعادة كلمة السر. تبقى البيانات الأصلية لديك دون تغيير."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5135,6 +5537,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La copie est verrouillée par ce mot de passe. Personne ne peut l'ouvrir sans lui, et il ne peut pas être récupéré. L'original reste chez vous, inchangé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק נעול באמצעות סיסמה זו. אי אפשר לפתוח אותו בלעדיה או לשחזר אותה. המקור נשאר אצלך ללא שינוי."
           }
         },
         "hi": {
@@ -5274,6 +5682,12 @@
     "privacy.copy.plansLeftOut": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطط ودفعات الديون وأهداف الحسابات المخفية المستبعدة: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5314,6 +5728,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Projets, remboursements de dettes et objectifs des comptes masqués exclus : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכניות, תשלומי חובות ויעדים של חשבונות מוסתרים שלא נכללו: %lld"
           }
         },
         "hi": {
@@ -5453,6 +5873,12 @@
     "privacy.copy.preview.attachments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرفقات: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5493,6 +5919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pièces jointes : %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים: %lld"
           }
         },
         "hi": {
@@ -5633,6 +6065,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ العد…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5673,6 +6111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptage…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתבצעת ספירה…"
           }
         },
         "hi": {
@@ -5812,6 +6256,12 @@
     "privacy.copy.preview.lead": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستتضمن:"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5852,6 +6302,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprendra :"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק יכלול:"
           }
         },
         "hi": {
@@ -5992,6 +6448,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليتان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -6149,6 +6647,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld opérations"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות"
                 }
               }
             }
@@ -6567,6 +7089,48 @@
     "privacy.copy.preview.transfers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -6724,6 +7288,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld virements"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות"
                 }
               }
             }
@@ -7142,6 +7730,12 @@
     "privacy.copy.problem.passwordEmpty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل كلمة سر؛ لا يمكن إنشاء نسخة بدونها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7182,6 +7776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saisissez un mot de passe : une copie sans mot de passe n'est pas faite."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין סיסמה. אי אפשר ליצור עותק ללא סיסמה."
           }
         },
         "hi": {
@@ -7321,6 +7921,12 @@
     "privacy.copy.problem.passwordMismatch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمتا السر غير متطابقتين."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7361,6 +7967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les mots de passe ne concordent pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסיסמאות אינן תואמות."
           }
         },
         "hi": {
@@ -7500,6 +8112,12 @@
     "privacy.copy.problem.periodEmpty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة فارغة: تاريخ الانتهاء يسبق تاريخ البدء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7540,6 +8158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La période est vide : la fin est avant le début."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טווח התאריכים ריק: תאריך הסיום מוקדם מתאריך ההתחלה."
           }
         },
         "hi": {
@@ -7679,6 +8303,12 @@
     "privacy.copy.save": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ النسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7719,6 +8349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer la copie…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת עותק…"
           }
         },
         "hi": {
@@ -7858,6 +8494,12 @@
     "privacy.copy.scope": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جزء من السجل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7898,6 +8540,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une partie de l'historique"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מההיסטוריה"
           }
         },
         "hi": {
@@ -8037,6 +8685,12 @@
     "privacy.copy.scope.period": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لفترة محددة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8077,6 +8731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pour une période"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי תקופה"
           }
         },
         "hi": {
@@ -8216,6 +8876,12 @@
     "privacy.copy.scope.period.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا ينطبق فلتر التاريخ على ملاحظات اليوم أو الدفعات المخططة أو دفعات الديون أو الأهداف أو التسويات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8256,6 +8922,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le filtre de dates ne s'applique pas aux notes de jour, aux paiements planifiés, aux remboursements de dettes, aux objectifs ni aux rapprochements."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סינון לפי תאריך לא חל על הערות יומיות, תשלומים מתוכננים, תשלומי חובות, יעדים או התאמות חשבון."
           }
         },
         "hi": {
@@ -8395,6 +9067,12 @@
     "privacy.copy.scope.whole": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة البيانات بالكامل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8435,6 +9113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toute la base"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסד הנתונים כולו"
           }
         },
         "hi": {
@@ -8574,6 +9258,12 @@
     "privacy.copy.showPassword": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار كلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8614,6 +9304,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher le mot de passe"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת הסיסמה"
           }
         },
         "hi": {
@@ -8753,6 +9449,12 @@
     "privacy.copy.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير نسخة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8793,6 +9495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporter une copie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא עותק"
           }
         },
         "hi": {
@@ -8933,6 +9641,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8973,6 +9687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Au"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עד תאריך"
           }
         },
         "hi": {
@@ -9112,6 +9832,12 @@
     "privacy.copy.working": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ إنشاء النسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9152,6 +9878,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Création de la copie…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק נוצר…"
           }
         },
         "hi": {
@@ -9291,6 +10023,12 @@
     "privacy.demo.back": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العودة إلى بياناتي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9331,6 +10069,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retour à mes données"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חזרה לנתונים שלי"
           }
         },
         "hi": {
@@ -9470,6 +10214,12 @@
     "privacy.demo.banner": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات تدريبية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9510,6 +10260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Données d'entraînement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נתוני תרגול"
           }
         },
         "hi": {
@@ -9649,6 +10405,12 @@
     "privacy.demo.banner.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الأرقام افتراضية. قاعدة بياناتك غير مفتوحة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9689,6 +10451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ces chiffres sont inventés. Votre propre base n'est pas ouverte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המספרים האלה בדויים. מסד הנתונים שלך אינו פתוח."
           }
         },
         "hi": {
@@ -9829,6 +10597,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9869,6 +10643,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגה"
           }
         },
         "hi": {
@@ -10008,6 +10788,12 @@
     "privacy.demo.confirm.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُعاد تشغيل التطبيق ببيانات افتراضية. لا تتغير قاعدة بياناتك، ويمكنك العودة بضغطة زر."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10048,6 +10834,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'app redémarre sur des données fictives. Votre propre base n'est pas touchée, et un bouton vous ramène."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האפליקציה תיפתח מחדש עם נתונים בדויים. מסד הנתונים שלך לא ישתנה, ואפשר לחזור אליו בלחיצת כפתור."
           }
         },
         "hi": {
@@ -10187,6 +10979,12 @@
     "privacy.demo.confirm.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار التطبيق ببيانات تدريبية؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10227,6 +11025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher l'app sur des données d'entraînement ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להציג את האפליקציה עם נתוני תרגול?"
           }
         },
         "hi": {
@@ -10366,6 +11170,12 @@
     "privacy.export.lock": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشفير (يفتح في OhMyMoney)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10406,6 +11216,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chiffrer (s'ouvre dans OhMyMoney)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצפנה (נפתח ב-OhMyMoney)"
           }
         },
         "hi": {
@@ -10545,6 +11361,12 @@
     "privacy.journal.clear": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح السجل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10585,6 +11407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vider le journal"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניקוי היומן"
           }
         },
         "hi": {
@@ -10725,6 +11553,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10765,6 +11599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vider"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניקוי"
           }
         },
         "hi": {
@@ -10904,6 +11744,12 @@
     "privacy.journal.clear.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُزال جميع الإدخالات من سجل الفتح."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10944,6 +11790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toutes les entrées du journal d'ouverture seront supprimées."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל הרשומות ביומן הפתיחות יוסרו."
           }
         },
         "hi": {
@@ -11083,6 +11935,12 @@
     "privacy.journal.clear.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح السجل؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11123,6 +11981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vider le journal ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לנקות את היומן?"
           }
         },
         "hi": {
@@ -11262,6 +12126,12 @@
     "privacy.journal.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد إدخالات بعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11302,6 +12172,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas encore de lignes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין רשומות."
           }
         },
         "hi": {
@@ -11441,6 +12317,12 @@
     "privacy.journal.event.exportedCopy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تصدير نسخة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11481,6 +12363,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une copie a été exportée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק יוצא"
           }
         },
         "hi": {
@@ -11620,6 +12508,12 @@
     "privacy.journal.event.hiddenShown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إظهار الحسابات المخفية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11660,6 +12554,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptes masqués affichés"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות מוסתרים הוצגו"
           }
         },
         "hi": {
@@ -11799,6 +12699,12 @@
     "privacy.journal.event.locked": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم القفل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11839,6 +12745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verrouillée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ננעל"
           }
         },
         "hi": {
@@ -11978,6 +12890,12 @@
     "privacy.journal.event.opened": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم فتح التطبيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12018,6 +12936,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "App ouverte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האפליקציה נפתחה"
           }
         },
         "hi": {
@@ -12157,6 +13081,12 @@
     "privacy.journal.event.readOnlyOff": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إيقاف نمط العرض فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12197,6 +13127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mode lecture seule désactivé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב צפייה בלבד כובה"
           }
         },
         "hi": {
@@ -12336,6 +13272,12 @@
     "privacy.journal.event.readOnlyOn": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تشغيل نمط العرض فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12376,6 +13318,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mode lecture seule activé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב צפייה בלבד הופעל"
           }
         },
         "hi": {
@@ -12515,6 +13463,12 @@
     "privacy.journal.event.unlockedPassword": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم فتح القفل بكلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12555,6 +13509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déverrouillée avec le mot de passe"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנעילה בוטלה באמצעות סיסמה"
           }
         },
         "hi": {
@@ -12694,6 +13654,12 @@
     "privacy.journal.event.unlockedTouchID": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم فتح القفل باستخدام Touch ID"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12734,6 +13700,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déverrouillée avec Touch ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנעילה בוטלה באמצעות Touch ID"
           }
         },
         "hi": {
@@ -12873,6 +13845,12 @@
     "privacy.journal.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحفظ السجل على هذا الـ Mac فقط. يتضمن أوقات الأحداث وأنواعها، دون مبالغ أو أسماء أو عناوين، ولا يُضمّن في النسخ أو الأرشيفات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12913,6 +13891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le journal ne vit que sur ce Mac. Il contient des moments et des types d'événements — ni montants, ni noms, ni titres — et il n'entre ni dans une copie ni dans une archive."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היומן נשמר רק ב-Mac הזה. הוא כולל את מועדי האירועים וסוגיהם, ללא סכומים, שמות או כותרות, ואינו נכלל בעותק או בארכיון."
           }
         },
         "hi": {
@@ -13052,6 +14036,12 @@
     "privacy.journal.keep": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتفاظ لمدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13092,6 +14082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conserver pendant"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה למשך"
           }
         },
         "hi": {
@@ -13231,6 +14227,48 @@
     "privacy.journal.term": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -13388,6 +14426,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld jours"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld יום"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים"
                 }
               }
             }
@@ -13806,6 +14868,12 @@
     "privacy.journal.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل الفتح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13846,6 +14914,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Journal des ouvertures"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומן פתיחות"
           }
         },
         "hi": {
@@ -13985,6 +15059,12 @@
     "privacy.lockedFile.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج أي شخص يفتح الملف إلى كلمة السر هذه. لا يمكن استعادتها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14025,6 +15105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quiconque ouvre le fichier a besoin de ce mot de passe. Il ne peut pas être récupéré."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסיסמה תידרש לפתיחת הקובץ. אי אפשר לשחזר אותה."
           }
         },
         "hi": {
@@ -14164,6 +15250,12 @@
     "privacy.lockedFile.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قفل الملف بكلمة سر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14204,6 +15296,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verrouiller le fichier par un mot de passe"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעילת הקובץ באמצעות סיסמה"
           }
         },
         "hi": {
@@ -14343,6 +15441,12 @@
     "privacy.menu.exportCopy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير نسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14383,6 +15487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporter une copie…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא עותק…"
           }
         },
         "hi": {
@@ -14522,6 +15632,12 @@
     "privacy.menu.storage": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يعرفه التطبيق…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14562,6 +15678,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que sait l'app…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה האפליקציה יודעת…"
           }
         },
         "hi": {
@@ -14701,6 +15823,12 @@
     "privacy.settings.autoHide": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء المبالغ أثناء تسجيل الشاشة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14741,6 +15869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masquer les montants pendant l'enregistrement de l'écran"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת סכומים בזמן הקלטת המסך"
           }
         },
         "hi": {
@@ -14880,6 +16014,12 @@
     "privacy.settings.autoHide.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وكذلك أثناء انعكاس الشاشة أو مشاركتها في مكالمة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14920,6 +16060,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aussi pendant la recopie de l'écran ou un partage dans un appel."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גם בזמן שיקוף המסך או שיתופו בשיחה."
           }
         },
         "hi": {
@@ -15059,6 +16205,12 @@
     "privacy.settings.demo": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار ببيانات تدريبية…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15099,6 +16251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher les données d'entraînement…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגה עם נתוני תרגול…"
           }
         },
         "hi": {
@@ -15238,6 +16396,12 @@
     "privacy.settings.exportCopy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير نسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15278,6 +16442,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporter une copie…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא עותק…"
           }
         },
         "hi": {
@@ -15417,6 +16587,12 @@
     "privacy.settings.hand": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15457,6 +16633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remise à quelqu'un"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסירת נתונים"
           }
         },
         "hi": {
@@ -15596,6 +16778,12 @@
     "privacy.settings.hand.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقفل النسخة بكلمة سر؛ وتبقى البيانات الأصلية دون تغيير. البيانات التدريبية أرقام افتراضية، ولا تُفتح قاعدة بياناتك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15636,6 +16824,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une copie est verrouillée par un mot de passe ; l'original reste inchangé. Les données d'entraînement sont des chiffres inventés, et votre propre base n'est pas ouverte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק נעול באמצעות סיסמה והמקור נשאר ללא שינוי. נתוני התרגול הם מספרים בדויים, ומסד הנתונים שלך אינו נפתח."
           }
         },
         "hi": {
@@ -15775,6 +16969,12 @@
     "privacy.settings.journal": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل الفتح…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15815,6 +17015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Journal des ouvertures…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומן פתיחות…"
           }
         },
         "hi": {
@@ -15954,6 +17160,12 @@
     "privacy.settings.knows": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يعرفه التطبيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15994,6 +17206,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que sait l'app"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה האפליקציה יודעת"
           }
         },
         "hi": {
@@ -16133,6 +17351,12 @@
     "privacy.settings.knows.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يظهر السجل والأعداد هنا فقط؛ ولا تُرسل إلى أي مكان."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16173,6 +17397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le journal et les compteurs ne sont affichés qu'ici ; ils ne sont envoyés nulle part."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היומן והספירות מוצגים כאן בלבד ואינם נשלחים לשום מקום."
           }
         },
         "hi": {
@@ -16312,6 +17542,12 @@
     "privacy.settings.lock": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القفل وكلمة السر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16352,6 +17588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verrou et mot de passe…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעילה וסיסמה…"
           }
         },
         "hi": {
@@ -16491,6 +17733,12 @@
     "privacy.settings.readOnly": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16531,6 +17779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Consultation seule"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צפייה בלבד"
           }
         },
         "hi": {
@@ -16670,6 +17924,12 @@
     "privacy.settings.readOnly.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض التطبيق كل شيء دون تغيير أي شيء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16710,6 +17970,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'app affiche tout et ne modifie rien."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היישום מציג הכול ואינו משנה דבר."
           }
         },
         "hi": {
@@ -16850,6 +18116,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشاشة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16890,6 +18162,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Écran"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסך"
           }
         },
         "hi": {
@@ -17029,6 +18307,12 @@
     "privacy.settings.storage": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البيانات المخزنة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17069,6 +18353,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce qui est stocké…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה נשמר…"
           }
         },
         "hi": {
@@ -17209,6 +18499,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرفقات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17249,6 +18545,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pièces jointes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים"
           }
         },
         "hi": {
@@ -17388,6 +18690,12 @@
     "privacy.storage.backups": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17428,6 +18736,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copies"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותקים"
           }
         },
         "hi": {
@@ -17568,6 +18882,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخ"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسختان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -17725,6 +19081,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld copies"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "עותק אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld עותקים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שני עותקים (%lld)"
                 }
               }
             }
@@ -18143,6 +19523,48 @@
     "privacy.storage.count.files": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملف"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملف"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملف"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -18300,6 +19722,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld fichiers"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "קובץ אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld קבצים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שני קבצים (%lld)"
                 }
               }
             }
@@ -18718,6 +20164,48 @@
     "privacy.storage.count.lines": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أسطر"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطرًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطران"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -18875,6 +20363,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld lignes"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שורה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי שורות (%lld)"
                 }
               }
             }
@@ -19293,6 +20805,48 @@
     "privacy.storage.count.records": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجلات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجلًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجلان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -19450,6 +21004,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld enregistrements"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "רשומה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld רשומות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי רשומות (%lld)"
                 }
               }
             }
@@ -19868,6 +21446,12 @@
     "privacy.storage.database": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة البيانات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19908,6 +21492,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Base de données"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסד נתונים"
           }
         },
         "hi": {
@@ -20047,6 +21637,12 @@
     "privacy.storage.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تظهر الأعداد والأحجام فقط هنا. لا يُرسل أي شيء إلى أي مكان."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20087,6 +21683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seuls les compteurs et les tailles sont affichés ici. Rien n'est envoyé nulle part."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצגים כאן רק מספרים וגדלים. שום דבר לא נשלח לשום מקום."
           }
         },
         "hi": {
@@ -20226,6 +21828,12 @@
     "privacy.storage.journal": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل مرات الفتح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20266,6 +21874,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Journal des ouvertures"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומן פתיחות"
           }
         },
         "hi": {
@@ -20405,6 +22019,12 @@
     "privacy.storage.records": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السجلات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20445,6 +22065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrements"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשומות"
           }
         },
         "hi": {
@@ -20584,6 +22210,12 @@
     "privacy.storage.tables": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب الجدول"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20624,6 +22256,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par table"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי טבלה"
           }
         },
         "hi": {
@@ -20763,6 +22401,12 @@
     "privacy.storage.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يعرفه التطبيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20803,6 +22447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que sait l'app"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה היישום יודע"
           }
         },
         "hi": {
@@ -20942,6 +22592,12 @@
     "privacy.storage.total": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإجمالي على القرص"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20982,6 +22638,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total sur le disque"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סה״כ בדיסק"
           }
         },
         "hi": {
@@ -21121,6 +22783,12 @@
     "privacy.storage.unit.bytes": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بايت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21161,6 +22829,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "o"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
           }
         },
         "hi": {
@@ -21300,6 +22974,12 @@
     "privacy.storage.unit.gb": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غ.ب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21340,6 +23020,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Go"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
           }
         },
         "hi": {
@@ -21479,6 +23165,12 @@
     "privacy.storage.unit.kb": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ك.ب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21519,6 +23211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ko"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KB"
           }
         },
         "hi": {
@@ -21658,6 +23356,12 @@
     "privacy.storage.unit.mb": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "م.ب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21698,6 +23402,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mo"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
           }
         },
         "hi": {
@@ -21837,6 +23547,12 @@
     "privacy.storage.where": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموقع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -21877,6 +23593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Où il se trouve"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום"
           }
         },
         "hi": {
@@ -22016,6 +23738,12 @@
     "privacy.storage.where.backups": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22056,6 +23784,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copies"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותקים"
           }
         },
         "hi": {
@@ -22195,6 +23929,12 @@
     "privacy.storage.where.data": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجلد البيانات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22235,6 +23975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dossier des données"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיקיית הנתונים"
           }
         },
         "hi": {
@@ -22374,6 +24120,12 @@
     "privacy.storage.where.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُعرض المسارات فقط؛ ولا تُحفظ في قاعدة البيانات أو الأرشيف."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22414,6 +24166,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les chemins ne sont qu'affichés : la base et l'archive ne les contiennent pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנתיבים מוצגים בלבד; הם אינם נשמרים במסד הנתונים או בארכיון."
           }
         },
         "hi": {
@@ -22553,6 +24311,12 @@
     "privacy.storage.where.mirror": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجلد النسخ المطابقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -22593,6 +24357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dossier des copies miroir"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיקיית עותקים משוקפים"
           }
         },
         "hi": {

@@ -52,6 +52,12 @@
             "value": "Le nom sous lequel CoinGecko connaît la pièce : bitcoin, ethereum, tether. Pas plus de 4 chiffres après la virgule : l'argent est gardé au 1/10 000."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השם שבו המטבע מוכר ב-CoinGecko: bitcoin, ethereum, tether. עד 4 ספרות אחרי הנקודה: הסכום נשמר בדיוק של 1/10,000."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -237,6 +243,12 @@
             "value": "Identifiant de la pièce"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה מטבע"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -420,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'identifiant de la pièce : lettres latines minuscules, chiffres et tirets."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה המטבע מכיל אותיות לטיניות קטנות, ספרות ומקפים."
           }
         },
         "hi": {
@@ -608,6 +626,12 @@
             "value": "Cours"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שער"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -791,6 +815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cours des cryptomonnaies"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שערי קריפטו"
           }
         },
         "hi": {
@@ -978,6 +1008,12 @@
             "value": "Depuis le réseau (CoinGecko)"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהרשת (CoinGecko)"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -1161,6 +1197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seuls l'identifiant de la pièce et la devise (roubles) sont envoyés à api.coingecko.com. Sans réseau, le dernier cours reste, avec sa date."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רק מזהה המטבע והמטבע הנבחר (רובל) נשלחים אל api.coingecko.com. ללא חיבור לרשת, השער האחרון והתאריך שלו נשמרים."
           }
         },
         "hi": {
@@ -1348,6 +1390,12 @@
             "value": "À la main"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ידני"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -1531,6 +1579,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter une offre…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת הצעה…"
           }
         },
         "hi": {
@@ -1719,6 +1773,12 @@
             "value": "à partir de %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מ-%@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -1899,6 +1959,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – %@"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ – %@"
@@ -2089,6 +2155,12 @@
             "value": "jusqu'à %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עד %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2272,6 +2344,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux maximal moyen sur les dépôts en roubles des dix banques qui en ont le plus : %1$@ %% par an, au %2$@. Un repère pour le marché, pas le taux d'une banque."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממוצע הריביות המרביות על פיקדונות ברובל בעשרת הבנקים עם היקף הפיקדונות הגדול ביותר: %1$@%% לשנה, נכון ל-%2$@. מדד למצב השוק, לא ריבית של בנק מסוים."
           }
         },
         "hi": {
@@ -2459,6 +2537,12 @@
             "value": "Selon la Banque de Russie"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי הבנק המרכזי של רוסיה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2642,6 +2726,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les taux diffèrent : %1$@ — %2$@ %%, %3$@ — %4$@ %%. À vérifier sur le site de la banque."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הריביות שונות: %1$@ — %2$@%%, %3$@ — %4$@%%. כדאי לבדוק באתר הבנק."
           }
         },
         "hi": {
@@ -2830,6 +2920,12 @@
             "value": "Montant"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3014,6 +3110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tous"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכול"
           }
         },
         "hi": {
@@ -3201,6 +3303,12 @@
             "value": "Durée, mois"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקופה בחודשים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3384,6 +3492,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec versements complémentaires"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עם אפשרות להפקדה נוספת"
           }
         },
         "hi": {
@@ -3572,6 +3686,12 @@
             "value": "Banque"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בנק"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3755,6 +3875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifier l'offre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכת ההצעה"
           }
         },
         "hi": {
@@ -3942,6 +4068,12 @@
             "value": "Montant maximal"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום מרבי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4125,6 +4257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant minimal"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום מזערי"
           }
         },
         "hi": {
@@ -4312,6 +4450,12 @@
             "value": "Nouvelle offre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעה חדשה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4495,6 +4639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveaux clients seulement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללקוחות חדשים בלבד"
           }
         },
         "hi": {
@@ -4683,6 +4833,12 @@
             "value": "Remarque"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4867,6 +5023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux, % par an"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ריבית שנתית, %"
           }
         },
         "hi": {
@@ -5054,6 +5216,12 @@
             "value": "Le taux est un nombre positif, par exemple 15,5."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הריבית היא מספר חיובי, לדוגמה 15.5."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5237,6 +5405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taux au"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הריבית נכונה לתאריך"
           }
         },
         "hi": {
@@ -5424,6 +5598,12 @@
             "value": "Demande un abonnement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש מינוי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5607,6 +5787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durée, mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תקופה בחודשים"
           }
         },
         "hi": {
@@ -5794,6 +5980,12 @@
             "value": "Versements complémentaires possibles"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניתן להפקיד סכום נוסף"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5977,6 +6169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actuellement : %1$@%% (depuis le %2$@)."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כעת %1$@%% (מ-%2$@)."
           }
         },
         "hi": {
@@ -6164,6 +6362,12 @@
             "value": "%1$@%% depuis le %2$@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@%% מ-%2$@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6347,6 +6551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le tableau des décisions est inclus dans l’app. Si les sources ouvertes sont activées, il est complété à partir de la page de la Bank of Russia."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלת ההחלטות כלולה ביישום. כשהשימוש במקורות פתוחים מופעל, היא מתעדכנת מדף הבנק המרכזי של רוסיה."
           }
         },
         "hi": {
@@ -6534,6 +6744,12 @@
             "value": "Taux directeur de la Bank of Russia"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ריבית הבסיס של הבנק המרכזי של רוסיה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6717,6 +6933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "nouveaux clients"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לקוחות חדשים"
           }
         },
         "hi": {
@@ -6904,6 +7126,12 @@
             "value": "Rien ne correspond au filtre."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תוצאות התואמות לסינון."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7087,6 +7315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vitrine des dépôts…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות לפיקדונות…"
           }
         },
         "hi": {
@@ -7274,6 +7508,12 @@
             "value": "mon offre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההצעה שלי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7457,6 +7697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prendre les taux de sources ouvertes (seule la requête de la page quitte le Mac)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלת ריביות ממקורות פתוחים (רק הבקשה לדף נשלחת מה-Mac)"
           }
         },
         "hi": {
@@ -7644,6 +7890,12 @@
             "value": "Impossible de mettre à jour les taux"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לעדכן את הריביות"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7827,6 +8079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "pour %@ : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עבור %@: %@"
           }
         },
         "hi": {
@@ -8014,6 +8272,12 @@
             "value": "pour %lld mois : %@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ל-%lld חודשים: %@"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8197,6 +8461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "avec versements complémentaires : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עם הפקדה נוספת: %@"
           }
         },
         "hi": {
@@ -8385,6 +8655,12 @@
             "value": "%@ %%"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%%"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8568,6 +8844,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voir le site de la banque"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק באתר הבנק"
           }
         },
         "hi": {
@@ -8755,6 +9037,12 @@
             "value": "jusqu'à %@ %%"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עד %@%%"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8938,6 +9226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "taux au %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הריבית נכונה ל-%@"
           }
         },
         "hi": {
@@ -9125,6 +9419,12 @@
             "value": "la liste de l'application"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשימת היישום"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9308,6 +9608,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "la Banque de Russie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבנק המרכזי של רוסיה"
           }
         },
         "hi": {
@@ -9495,6 +9801,12 @@
             "value": "mon offre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההצעה שלי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9678,6 +9990,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "peut avoir changé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייתכן שהשתנה"
           }
         },
         "hi": {
@@ -9865,6 +10183,12 @@
             "value": "demande un abonnement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש מינוי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10048,6 +10372,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que publient les banques aujourd'hui, par taux. Ce n'est pas un conseil financier : vérifiez les conditions sur le site de la banque."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות הבנקים העדכניות, לפי ריבית. אין לראות בכך ייעוץ פיננסי. יש לבדוק את התנאים באתר הבנק."
           }
         },
         "hi": {
@@ -10235,6 +10565,12 @@
             "value": "à partir de %lld mois"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החל מ-%lld חודשים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10418,6 +10754,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld חודשים"
           }
         },
         "hi": {
@@ -10605,6 +10947,12 @@
             "value": "%lld–%lld mois"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld–%lld חודשים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10788,6 +11136,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "jusqu'à %lld mois"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עד %lld חודשים"
           }
         },
         "hi": {
@@ -10975,6 +11329,12 @@
             "value": "Vitrine des dépôts"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות לפיקדונות"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11158,6 +11518,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "sans versement complémentaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא הפקדה נוספת"
           }
         },
         "hi": {
@@ -11345,6 +11711,12 @@
             "value": "versement complémentaire autorisé"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניתן להפקיד סכום נוסף"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11528,6 +11900,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liste des banques lue le %@ ; elle est mise à jour à chaque version."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשימת הבנקים נקראה ב-%@ ומתעדכנת בכל גרסה."
           }
         },
         "hi": {
@@ -11715,6 +12093,12 @@
             "value": "Le dépôt « %1$@ » arrive à échéance le %2$@. À la vitrine aujourd'hui (ce n'est pas un conseil financier) :"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפיקדון „%1$@” מסתיים ב-%2$@. ההצעות הזמינות כעת (אין לראות בכך ייעוץ פיננסי):"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11898,6 +12282,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le taux directeur est passé de %2$@%% à %3$@%% le %1$@ : les nouveaux dépôts seront probablement moins rémunérateurs."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ריבית הבסיס ירדה מ-%2$@%% ל-%3$@%% ב-%1$@: סביר שפיקדונות חדשים יניבו פחות מבעבר."
           }
         },
         "hi": {
@@ -12085,6 +12475,12 @@
             "value": "Le taux directeur est passé de %1$@%% à %2$@%% — « %3$@ » est à %4$@%%. Vérifiez si un refinancement serait moins coûteux (ceci n’est pas un conseil financier)."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ריבית הבסיס ירדה מ-%1$@%% ל-%2$@%% — הריבית של „%3$@” היא %4$@%%. כדאי לבדוק אם מיחזור ההלוואה יעלה פחות (אין לראות בכך ייעוץ פיננסי)."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -12268,6 +12664,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Placement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזקה"
           }
         },
         "hi": {
@@ -12455,6 +12857,12 @@
             "value": "Coupon"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קופון"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -12640,6 +13048,12 @@
             "value": "Dividendes"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דיבידנדים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -12823,6 +13237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versement attendu…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלום צפוי…"
           }
         },
         "hi": {
@@ -13011,6 +13431,12 @@
             "value": "Versement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלום"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -13194,6 +13620,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau versement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשלום חדש"
           }
         },
         "hi": {
@@ -13381,6 +13813,12 @@
             "value": "Pas encore de placement dans « Capital » : ajoutez-en un là-bas."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין השקעות בהון. אפשר להוסיף שם השקעה."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -13564,6 +14002,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenu ordinaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה רגילה"
           }
         },
         "hi": {
@@ -13751,6 +14195,12 @@
             "value": "Un coupon qui revient chaque semestre est un revenu régulier : choisissez « Régulier » ci-dessus."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קופון שמתקבל מדי חצי שנה הוא הכנסה קבועה. יש לבחור באפשרות „קבועה” למעלה."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -13936,6 +14386,12 @@
             "value": "coupon"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קופון"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -14119,6 +14575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "dividendes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דיבידנדים"
           }
         },
         "hi": {

@@ -53,6 +53,12 @@
             "value": "Ajouter"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוסף"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -237,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prendre une photo"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צלם תמונה"
           }
         },
         "hi": {
@@ -425,6 +437,12 @@
             "value": "Fichier…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ…"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -608,6 +626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photos et vidéos…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונות וסרטונים…"
           }
         },
         "hi": {
@@ -796,6 +820,12 @@
             "value": "Photo depuis la photothèque"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונה מהספרייה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -980,6 +1010,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec les pièces jointes (%@, pas toutes ne tiennent)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עם קבצים מצורפים (%@, לא כולם נכנסו)"
           }
         },
         "hi": {
@@ -1168,6 +1204,12 @@
             "value": "Avec les pièces jointes (%@)"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עם קבצים מצורפים (%@)"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -1352,6 +1394,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun fichier pour l'instant. Glissez ici un ticket, une carte de garantie ou un contrat, ou appuyez sur « Ajouter »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין קבצים. אפשר לגרור לכאן קבלה, תעודת אחריות או חוזה, או ללחוץ על ״הוסף״."
           }
         },
         "hi": {
@@ -1691,6 +1739,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld fichiers n'ont pas pu être joints"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "לא ניתן לצרף קובץ אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "לא ניתן לצרף %lld קבצים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "לא ניתן לצרף שני קבצים (%lld)"
                 }
               }
             }
@@ -2158,6 +2230,12 @@
             "value": "Cette archive ne contient pas de fichiers joints. Leurs lignes indiqueront « supprimé par la règle de conservation »."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין בארכיון הזה קבצים מצורפים. בשורות שלהם יופיע ״הוסר לפי כלל השמירה״."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2342,6 +2420,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garder à jamais"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמור לתמיד"
           }
         },
         "hi": {
@@ -2530,6 +2614,12 @@
             "value": "Type"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -2714,6 +2804,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Document"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסמך"
           }
         },
         "hi": {
@@ -2902,6 +2998,12 @@
             "value": "Autre"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3086,6 +3188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ticket"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלה"
           }
         },
         "hi": {
@@ -3274,6 +3382,12 @@
             "value": "Garantie"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחריות"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3458,6 +3572,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichier introuvable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ לא נמצא"
           }
         },
         "hi": {
@@ -3646,6 +3766,12 @@
             "value": "Actions sur le fichier"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות קובץ"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -3830,6 +3956,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הודבק"
           }
         },
         "hi": {
@@ -4018,6 +4150,12 @@
             "value": "Photo"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4202,6 +4340,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "désactivé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי"
           }
         },
         "hi": {
@@ -4390,6 +4534,12 @@
             "value": "activé"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעיל"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4574,6 +4724,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתח"
           }
         },
         "hi": {
@@ -4762,6 +4918,12 @@
             "value": "Bien"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נכס"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -4946,6 +5108,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dette"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חוב"
           }
         },
         "hi": {
@@ -5134,6 +5302,12 @@
             "value": "Abonnement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מינוי"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5318,6 +5492,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opération"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה"
           }
         },
         "hi": {
@@ -5506,6 +5686,12 @@
             "value": "Les fichiers sont joints à l'enregistrement."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבצים יצורפו בעת השמירה."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -5690,6 +5876,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mettre à la corbeille"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העבר לאשפה"
           }
         },
         "hi": {
@@ -5878,6 +6070,12 @@
             "value": "Supprimé par la règle de conservation"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוסר לפי כלל השמירה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6062,6 +6260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Joindre les pièces aux archives de transfert"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלול קבצים מצורפים בארכיון ההעברה"
           }
         },
         "hi": {
@@ -6250,6 +6454,12 @@
             "value": "Le réglage par défaut de la case « Avec les pièces jointes » lors de l'enregistrement de vos données."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב ברירת המחדל של התיבה «עם קבצים מצורפים» בעת שמירת הנתונים."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6434,6 +6644,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichiers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים"
           }
         },
         "hi": {
@@ -6622,6 +6838,12 @@
             "value": "Les fichiers sont conservés tels qu'ils ont été ajoutés : rien n'est compressé ni modifié, quelle que soit leur taille."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבצים נשמרים בדיוק כפי שנוספו, ללא דחיסה או שינוי, בכל גודל."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -6806,6 +7028,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dans la corbeille"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "באשפה"
           }
         },
         "hi": {
@@ -6994,6 +7222,12 @@
             "value": "Garder les photos de tickets à jamais"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמור תמונות של קבלות לתמיד"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7178,6 +7412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Désactivé : une photo de ticket part à la corbeille une semaine après son ajout. Les garanties et documents ne sont jamais touchés."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כשהאפשרות כבויה, תמונת קבלה תועבר לאשפה שבוע לאחר הוספתה. תעודות אחריות ומסמכים לא יוסרו."
           }
         },
         "hi": {
@@ -7366,6 +7606,12 @@
             "value": "Mettre les pièces jointes dans le dossier miroir"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלול קבצים מצורפים בתיקיית העותקים"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7550,6 +7796,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les fichiers vont dans le dossier des copies avec la copie du jour."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבצים יישמרו בתיקיית העותקים יחד עם העותק היומי."
           }
         },
         "hi": {
@@ -7738,6 +7990,12 @@
             "value": "Corbeille des pièces jointes…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אשפת הקבצים המצורפים…"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -7924,6 +8182,12 @@
             "value": "Taille sur le disque"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל בדיסק"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -8108,6 +8372,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pièces jointes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים"
           }
         },
         "hi": {
@@ -8447,6 +8717,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "La corbeille garde un fichier pendant %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "קובץ נשמר באשפה למשך יום אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "קובץ נשמר באשפה למשך %lld ימים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "קובץ נשמר באשפה למשך יומיים (%lld)"
                 }
               }
             }
@@ -8914,6 +9208,12 @@
             "value": "Corbeille"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אשפה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9098,6 +9398,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pièces jointes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים"
           }
         },
         "hi": {
@@ -9286,6 +9592,12 @@
             "value": "Supprimer définitivement ces fichiers ?"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "למחוק את הקבצים האלה לצמיתות?"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9472,6 +9784,12 @@
             "value": "Les fichiers sélectionnés seront supprimés définitivement."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבצים שנבחרו יימחקו לצמיתות."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -9656,6 +9974,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer définitivement ce fichier ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "למחוק את הקובץ הזה לצמיתות?"
           }
         },
         "hi": {
@@ -9995,6 +10319,30 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "suppression dans %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יימחק בעוד יום אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יימחק בעוד %lld ימים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יימחק בעוד יומיים (%lld)"
                 }
               }
             }
@@ -10462,6 +10810,12 @@
             "value": "Supprimer maintenant"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחק כעת"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -10646,6 +11000,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La corbeille est vide."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האשפה ריקה."
           }
         },
         "hi": {
@@ -10834,6 +11194,12 @@
             "value": "Vider la corbeille"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רוקן את האשפה"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11020,6 +11386,12 @@
             "value": "Restaurer"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שחזר"
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
@@ -11204,6 +11576,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corbeille des pièces jointes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אשפת הקבצים המצורפים"
           }
         },
         "hi": {
