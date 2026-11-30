@@ -428,4 +428,47 @@ extension MoneyBackFlowTests {
     XCTAssertEqual(undone.upserted.first { $0.id == purchase.id }?.transaction.rate, 90)
     XCTAssertTrue(undone.planningChanged)
   }
+
+  func testClarifyingASavedRefundUsesMoneyBackAndUndoRestoresTheRefund() throws {
+    let purchase = try dinner("coffee", owed: AmountE4(whole: 432), by: anya, daysAgo: 1)
+    var draft = TransactionDraft(
+      kind: .refund, occurredAt: noon(today), amount: AmountE4(whole: 432),
+      note: "coffee", paymentMethodId: card.id)
+    draft.normalizeSinglePart()
+    let refund = try transactions.save(try draft.materialize(now: noon(today)))
+    let count = try transactions.count()
+    draft.kind = .reimbursement
+    draft.parts[0].forPersonId = anya.id
+    var confirmation = try MoneyBackConfirmation.make(
+      draft: draft, owed: transactions.owedParts(), debts: [],
+      rates: RateTable(), calendar: calendar, id: refund.id, now: noon(today))
+    confirmation.entry.transaction.createdAt = refund.transaction.createdAt
+    confirmation.entry.parts[0].id = refund.parts[0].id
+    let drawn = try XCTUnwrap(confirmation.recording(setting: setting, now: noon(today)))
+    let write = try transactions.apply(
+      drawn.outcome, reimbursement: drawn.reimbursement, extra: drawn.extra,
+      calendar: calendar, at: noon(today), replacingRefund: refund.id)
+    XCTAssertEqual(try transactions.count(), count, "no duplicate receipt")
+    XCTAssertEqual(try transactions.entry(id: refund.id)?.transaction.kind, .reimbursement)
+    XCTAssertEqual(try transactions.entry(id: refund.id)?.parts.first?.forPersonId, anya.id)
+    XCTAssertFalse(try transactions.owedParts().contains { $0.transactionId == purchase.id })
+
+    let store = TransactionsStore(repository: transactions, references: references)
+    store.attach(transactions, references: references)
+    let replay = TransactionsStore.MoneyBackReplay(
+      outcome: drawn.outcome, reimbursement: drawn.reimbursement, extra: drawn.extra,
+      debt: .none, repricing: [:], settlement: SettlementSetting(surplusNote: nil),
+      calendar: calendar, replacingRefund: refund.id)
+    store.recordedMoneyBack(write, replay: replay)
+    store.undo()
+    XCTAssertEqual(try transactions.entry(id: refund.id), refund)
+    XCTAssertEqual(try transactions.count(), count)
+    XCTAssertTrue(try transactions.owedParts().contains { $0.transactionId == purchase.id })
+    store.redo()
+    XCTAssertEqual(try transactions.entry(id: refund.id)?.transaction.kind, .reimbursement)
+    XCTAssertEqual(try transactions.count(), count)
+    store.undo()
+    XCTAssertEqual(try transactions.entry(id: refund.id), refund)
+  }
+
 }

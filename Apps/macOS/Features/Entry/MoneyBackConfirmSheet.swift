@@ -7,6 +7,8 @@ import SwiftUI
 struct MoneyBackPrefill: Identifiable, Equatable {
   let id = UUID()
   var draft: TransactionDraft
+  /// A return already saved without a sender: confirmation replaces that row atomically.
+  var savedRefund: TransactionEntry? = nil
 
   /// Whom the line or the panel named, if anyone.
   var personId: UUID? { draft.parts.first?.forPersonId }
@@ -26,7 +28,7 @@ struct MoneyBackConfirmation {
   }
 
   /// The money back as it will be written: kind, amount, currency, rubles, account, person.
-  let entry: TransactionEntry
+  var entry: TransactionEntry
   let plan: MoneyBackPlan
   /// What the person owes, oldest first, as read when the confirmation was made.
   let owed: [OwedPart]
@@ -458,9 +460,11 @@ struct MoneyBackConfirmSheet: View {
       // Nobody picked — perhaps a name the dictionaries do not know: it can still be income.
       VStack(alignment: .leading, spacing: 8) {
         caption("moneyBack.choosePerson")
-        Button(t("moneyBack.asIncome")) {
-          recordAsIncome(draft)
-          dismiss()
+        if prefill.savedRefund == nil {
+          Button(t("moneyBack.asIncome")) {
+            recordAsIncome(draft)
+            dismiss()
+          }
         }
       }
     case .failure(.rateMissing):
@@ -599,7 +603,7 @@ struct MoneyBackConfirmSheet: View {
       switch refusal {
       case .owesNothing:
         if confirmation.offersIncome {
-          Button(t("moneyBack.asIncome")) {
+          Button(t(prefill.savedRefund == nil ? "moneyBack.asIncome" : "entry.return.record")) {
             recordAsIncome(draft)
             dismiss()
           }
@@ -817,10 +821,15 @@ struct MoneyBackConfirmSheet: View {
 
   private var confirmation: Result<MoneyBackConfirmation, MoneyBackConfirmation.Problem> {
     do {
-      return .success(
-        try MoneyBackConfirmation.make(
-          draft: draft, owed: repricedOwed, debts: debts, rates: rates,
-          calendar: environment.calendar, debtBalances: debtBalances))
+      var result = try MoneyBackConfirmation.make(
+        draft: draft, owed: repricedOwed, debts: debts, rates: rates,
+        calendar: environment.calendar, id: prefill.savedRefund?.id ?? UUID(),
+        debtBalances: debtBalances)
+      if let saved = prefill.savedRefund {
+        result.entry.transaction.createdAt = saved.transaction.createdAt
+        if let part = saved.parts.first { result.entry.parts[0].id = part.id }
+      }
+      return .success(result)
     } catch let problem as MoneyBackConfirmation.Problem {
       return .failure(problem)
     } catch {
@@ -884,11 +893,11 @@ struct MoneyBackConfirmSheet: View {
         outcome: written.outcome, reimbursement: written.reimbursement, extra: written.extra,
         debt: settling, repricing: repricing,
         settlement: SettlementSetting(surplusNote: t("reimbursement.surplus")),
-        calendar: environment.calendar)
+        calendar: environment.calendar, replacingRefund: prefill.savedRefund?.id)
       let write = try repository.apply(
         replay.outcome, reimbursement: replay.reimbursement, extra: replay.extra,
         debt: replay.debt, repricing: replay.repricing, settlement: replay.settlement,
-        calendar: replay.calendar)
+        calendar: replay.calendar, replacingRefund: replay.replacingRefund)
       if !write.repricedBefore.isEmpty {
         AppLog.info(
           "moneyBack.repriced", .db, "purchases were written at a rate typed for money back",

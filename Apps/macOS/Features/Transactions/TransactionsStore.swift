@@ -261,6 +261,7 @@ public final class TransactionsStore {
     var repricing: [UUID: Decimal]
     var settlement: SettlementSetting
     var calendar: CalendarContext
+    var replacingRefund: UUID? = nil
   }
 
   /// What «Дополнить» was given, so ⇧⌘Z can supplement the operation again.
@@ -1795,7 +1796,8 @@ public final class TransactionsStore {
   /// The operations the undo of a money back writes back: the purchases repriced, their
   /// refunds, and the surpluses and the owner's own spending balanced again.
   private nonisolated static func broughtBack(by write: MoneyBackWrite) -> [UUID] {
-    write.repricedBefore.map(\.id) + write.refundsBefore.map(\.id)
+    [write.refundBefore].compactMap { $0?.id }
+      + write.repricedBefore.map(\.id) + write.refundsBefore.map(\.id)
       + write.settlement.operationsBefore.map(\.id)
   }
 
@@ -1807,7 +1809,8 @@ public final class TransactionsStore {
   ) -> StoreWrite {
     StoreWrite(
       upserted: readBack.filter { !$0.transaction.isDeleted },
-      removed: write.created + write.settlement.createdOperations
+      removed: write.created.filter { $0 != write.refundBefore?.id }
+        + write.settlement.createdOperations
         + readBack.filter(\.transaction.isDeleted).map(\.id),
       partStatuses: statuses(write.closedPartIds, .expected), planningChanged: true)
   }
@@ -1834,7 +1837,7 @@ public final class TransactionsStore {
       let write = try repository.apply(
         replay.outcome, reimbursement: replay.reimbursement, extra: replay.extra,
         debt: replay.debt, repricing: replay.repricing, settlement: replay.settlement,
-        calendar: replay.calendar)
+        calendar: replay.calendar, replacingRefund: replay.replacingRefund)
       push(.moneyBack(write, replay: replay))
       let touched =
         write.created + write.repricedBefore.map(\.id) + write.refundsBefore.map(\.id)

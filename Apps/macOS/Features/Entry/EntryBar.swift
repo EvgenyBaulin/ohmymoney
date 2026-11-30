@@ -148,6 +148,9 @@ struct EntryBar<Accessory: View>: View {
   @State private var model: EntryDraftModel?
   /// Money back from a person, waiting in its confirmation.
   @State private var moneyBack: MoneyBackPrefill?
+  @State private var returnQuestion: ReturnQuestion?
+  @State private var clarifiedReturn: TransactionEntry?
+  @State private var pendingReturn: TransactionEntry?
   /// The payment form of a debt the money back repays in another currency than the debt's:
   /// waiting for the confirmation to close, then open.
   @State private var pendingRepayment: DebtSheet?
@@ -301,6 +304,19 @@ struct EntryBar<Accessory: View>: View {
       fast.drafts.reload()
       questions.askWaiting(compute: compute)
     }
+    .returnQuestion(
+      $returnQuestion,
+      onDismiss: {
+        if let saved = pendingReturn {
+          pendingReturn = nil
+          clarifiedReturn = saved
+          var draft = TransactionDraft(entry: saved)
+          draft.kind = .reimbursement
+          draft.parts = [PartDraft(amount: draft.amount)]
+          moneyBack = MoneyBackPrefill(draft: draft, savedRefund: saved)
+        }
+      },
+      fromPerson: { pendingReturn = $0 })
     // Cancelled, the confirmation leaves the line as it was; recorded, it clears it like a
     // save. A person who owes nothing, or owes on a debt, sends the money back to the line as
     // income or as that debt's repayment.
@@ -310,13 +326,16 @@ struct EntryBar<Accessory: View>: View {
         // One sheet at a time: the payment form of the debt opens once the confirmation is gone.
         repayment = pendingRepayment
         pendingRepayment = nil
+        clarifiedReturn = nil
       }
     ) { prefill in
       MoneyBackConfirmSheet(
         prefill: prefill,
         recordAsIncome: { recordMoneyBack(.income, from: $0) },
         recordAsDebtRepayment: { recordMoneyBack(.debtRepayment($0), from: $1) },
-        recorded: { if let model { finishSaving(model) } }
+        recorded: {
+          if prefill.savedRefund == nil, let model { finishSaving(model) }
+        }
       )
       .handingOver(dependencies)
     }
@@ -1139,6 +1158,10 @@ struct EntryBar<Accessory: View>: View {
   private func recordMoneyBack(
     _ route: EntryDraftModel.MoneyBackInstead, from sheet: TransactionDraft
   ) {
+    if let saved = clarifiedReturn {
+      clarifyReturn(saved, route: route, from: sheet)
+      return
+    }
     guard let model else { return }
     if case .debtRepayment(let debtId) = route,
       let form = MoneyBackConfirmation.repaymentForm(
@@ -1155,6 +1178,41 @@ struct EntryBar<Accessory: View>: View {
       today: environment.today)
     // The owner has just confirmed a form: nothing more is asked about the category.
     Task { @MainActor in commit(model, askingForGaps: false) }
+  }
+
+  /// A sender chosen after saving edits the saved row, never writes a second receipt.
+  /// With no outstanding parts it still remains money back, not earned income (0081).
+  private func clarifyReturn(
+    _ saved: TransactionEntry, route: EntryDraftModel.MoneyBackInstead,
+    from sheet: TransactionDraft
+  ) {
+    guard sheet.parts.first?.forPersonId != nil else {
+      message = .error("moneyBack.choosePerson")
+      return
+    }
+    var draft = sheet
+    draft.kind = .reimbursement
+    if case .debtRepayment(let id) = route {
+      guard let debt = (try? environment.references?.debts())?.first(where: { $0.id == id }),
+        debt.currency == draft.currency
+      else {
+        message = .error("entry.error.debtCurrency")
+        return
+      }
+      draft.debtId = id
+    }
+    do {
+      var updated = try draft.materialize(
+        id: saved.id, rublesConverter: environment.rublesConverter(for: draft))
+      updated.transaction.createdAt = saved.transaction.createdAt
+      if let part = saved.parts.first { updated.parts[0].id = part.id }
+      guard store.saveEdit(updated, calendar: environment.calendar) == .saved else {
+        message = .error("entry.error.notSaved")
+        return
+      }
+    } catch {
+      message = .error(EntryCommit.errorKey(of: error))
+    }
   }
 
   /// Hangs a view over the top edge of whatever it is put on, one `spacing` clear of it, and
@@ -1876,7 +1934,10 @@ struct EntryBar<Accessory: View>: View {
       if !spendNotes.isEmpty {
         AppLog.info("entry.spendNoted", .ui, "spending past a limit or a minimum was noted")
       }
+      let question = ReturnQuestion.afterSaving(
+        written.entry, unclearReturn: model.lineHasUnclearReturn)
       finishSaving(model, then: spendNotes.isEmpty ? notice : .spendNotes(spendNotes))
+      returnQuestion = question
     } catch {
       message = .error(EntryCommit.errorKey(of: error))
     }

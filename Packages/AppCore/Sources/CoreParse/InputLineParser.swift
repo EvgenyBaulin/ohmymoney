@@ -20,8 +20,8 @@ import Foundation
 ///     a marker ("for my wife", "для моей мамы", "at the Ritz") goes with the marker. Money
 ///     back also reads "от <имя>" / "from <name>": whom the money came from;
 ///  4. **place** behind "в" / "at" — unless a known event or payment method stands there
-///     ("в День рождения", "in cash"), which then takes the marker, or a time ("в среду",
-///     "at 9am"), which stays in the note with it —, then known places,
+///     ("в День рождения", "in cash"), which then takes the marker, or a time phrase;
+///     weekdays become dates before this pass, clock times stay in the note. Then known places,
 ///     events and payment methods anywhere in the line. Inside one pass the longest
 ///     dictionary spelling wins; on equal length the order is place, event, payment method.
 ///     A card names its account as well; it wins only with a longer spelling than the
@@ -209,9 +209,11 @@ private struct ParseSession {
     // Before the kind: «возврат 14д» is a term, while «возврат» alone is a refund.
     if readingTimeAndCashback { readTerms() }
     readKind()
+    readReturnSender()
     readSelfEmployed()
     readGoalAndDebt()
     readPeople()
+    readWeekday()
     readMarkedPlace()
     readTransfer()
     readWithoutCard()
@@ -305,10 +307,144 @@ private struct ParseSession {
           continue
         }
         if isInsideALongerName(index..<(index + phrase.words.count)) { continue }
+        if phrase.words == ["refunded"] { continue }
         result.kind = phrase.meaning
         claim(index..<(index + phrase.words.count), as: .kind)
         return
       }
+    }
+  }
+
+  /// A return verb alone cannot tell a shop refund from a person's repayment (0699).
+  /// A refund is the safer temporary record: it reduces this month's spending rather than
+  /// inventing income or leaving the returned money counted as another purchase.
+  mutating func readReturnSender() {
+    let verbs = ["вернул", "вернула", "вернули", "вернуло", "refunded"]
+    for index in words.indices where !words[index].claimed {
+      let count: Int
+      var separatedBack: Int?
+      if verbs.contains(words[index].normalized) {
+        count = 1
+      } else if matches(["paid", "back"], at: index, loose: false) {
+        count = 2
+      } else if words[index].normalized == "got",
+        let back = words.indices.first(where: {
+          $0 > index && !words[$0].claimed && words[$0].normalized == "back"
+        }), back > index + 1,
+        words[(index + 1)..<back].allSatisfy({
+          !$0.claimed && (isAmountish($0) || currencyAffix(in: $0.amountText) != nil
+            || lexicon.currencyWords[$0.normalized] != nil)
+        }), words[(index + 1)..<back].contains(where: {
+          $0.amountText.contains(where: ExpressionLexer.isDigit)
+        }), !isInsideALongerName(back..<(back + 1))
+      {
+        count = 1
+        separatedBack = back
+      } else {
+        continue
+      }
+      let verb = index..<(index + count)
+      guard !isInsideALongerName(verb) else { continue }
+      // Only the subject next to the verb is a sender. «за Машу» names what was paid for.
+      var sender: (entry: ParserVocabulary.Entry, range: Range<Int>)?
+      if index > 0 {
+        for start in 0..<index {
+          if let match = bestMatch(vocabulary.people, at: start, loose: true),
+            match.range.upperBound == index
+          {
+            sender = match
+            break
+          }
+        }
+      }
+      if sender == nil {
+        sender = bestMatch(vocabulary.people, at: verb.upperBound, loose: true)
+      }
+      var unknown: Int?
+      if sender == nil {
+        let adjacent = [index - 1, verb.upperBound]
+        unknown = adjacent.first { next in
+          guard words.indices.contains(next), !words[next].claimed else { return false }
+          let name = TextNormalizer.trimmingEdgePunctuation(words[next].original)
+          return name.first?.isUppercase == true && name.allSatisfy(\.isLetter)
+            && !Lexicon.timeWords.contains(words[next].normalized)
+            && lexicon.currencyWords[words[next].normalized] == nil
+            && !knowsOtherName(behind: index, from: next)
+        }
+      }
+      // A descriptive subject is not a named sender: «друг вернул ...» keeps its narrative.
+      // Subjectless returns and an explicit «от/from» still follow the return path (0699).
+      if sender == nil, unknown == nil,
+        ["вернул", "вернула", "вернуло"].contains(words[index].normalized), index > 0,
+        !words[index - 1].claimed, words[index - 1].original.contains(where: \.isLetter),
+        !isAmountish(words[index - 1]),
+        !words.indices.contains(where: { isReturnSenderMarker($0) && nameStart(after: $0) != nil })
+      {
+        continue
+      }
+      claim(verb, as: .kind)
+      if let separatedBack { claim(separatedBack, as: .kind) }
+      if let sender {
+        result.kind = .reimbursement
+        result.personId = sender.entry.id
+        result.forWhom = .other
+        claim(sender.range, as: .person)
+      } else if let unknown {
+        result.kind = .reimbursement
+        result.unknownPersonName = words[unknown].original
+        result.unknownPersonPhrase = words[unknown].original
+        result.forWhom = .other
+        claim(unknown, as: .person)
+      } else {
+        result.kind = .refund
+        result.unclearReturn = true
+      }
+      // «за кофе» / "for coffee" describes the purchase, not a new person.
+      if let marker = words.indices.first(where: {
+        $0 >= verb.upperBound && !words[$0].claimed
+          && ["за", "for"].contains(words[$0].normalized)
+      }) {
+        claim(marker, as: nil)
+      }
+      return
+    }
+  }
+
+  /// Weekdays describe purchases already made (0698), including today's weekday.
+  /// Read before marked places so «в прошлую пятницу» cannot create a place «прошлую».
+  mutating func readWeekday() {
+    let russian = [
+      "понедельник", "вторник", "среду", "четверг", "пятницу", "субботу", "воскресенье",
+    ]
+    let english = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    for index in words.indices where !words[index].claimed {
+      let word = words[index].normalized
+      let ru = russian.firstIndex(of: word)
+      guard let day = ru ?? english.firstIndex(of: word),
+        !isInsideALongerName(index..<(index + 1))
+      else { continue }
+      var start = index
+      var last = false
+      if start > 0, !words[start - 1].claimed {
+        let before = words[start - 1].normalized
+        if ["прошлую", "прошлый", "прошлое", "last"].contains(before) {
+          last = true
+          start -= 1
+        } else if ["эту", "этот", "это"].contains(before) {
+          start -= 1
+        }
+      }
+      if start > 0, !words[start - 1].claimed,
+        ["в", "во", "on"].contains(words[start - 1].normalized)
+      {
+        start -= 1
+      }
+      // Russian accusative weekday forms are only dates behind «в/во».
+      if ru != nil, !["в", "во"].contains(words[start].normalized) { continue }
+      let back = (calendar.weekdayIndex(today) - (day + 1) + 7) % 7
+      result.date = calendar.adding(days: -back - (last ? 7 : 0), to: today)
+      claim(start..<(index + 1), as: .date)
+      return
     }
   }
 
@@ -453,12 +589,14 @@ private struct ParseSession {
   }
 
   mutating func readPeople() {
+    guard result.personId == nil, result.unknownPersonName == nil else { return }
     // Money back names whom it came from — «от Ани», "from Anya" — as well as «для Ани»,
     // whether the line says it is money back or the panel chose it for a line that names no
     // kind. In any other line «от» is a word of the note.
     let namesKind = claims.contains { $0.role == .kind }
     let isMoneyBack =
-      result.kind == .reimbursement || (!namesKind && panelKind == .reimbursement)
+      result.kind == .reimbursement || result.unclearReturn
+      || (!namesKind && panelKind == .reimbursement)
     let markers =
       isMoneyBack ? Lexicon.personMarkers.union(Lexicon.fromMarkers) : Lexicon.personMarkers
     for index in words.indices where !words[index].claimed {
@@ -468,6 +606,11 @@ private struct ParseSession {
         continue
       }
 
+      if result.unclearReturn, Lexicon.fromMarkers.contains(words[index].normalized),
+        !isReturnSenderMarker(index)
+      {
+        continue
+      }
       guard markers.contains(words[index].normalized), !isInsideAKnownName(index),
         let next = nameStart(after: index)
       else { continue }
@@ -479,6 +622,7 @@ private struct ParseSession {
       if let match = bestMatch(vocabulary.people, behind: index, from: next) {
         result.personId = match.entry.id
         result.forWhom = result.forWhom ?? .other
+        clarifyReturnSender(at: index)
         let phrase = index..<match.range.upperBound
         claim(phrase, as: .person, text: marked(phrase))
         break
@@ -500,6 +644,7 @@ private struct ParseSession {
       result.unknownPersonName = name
       result.unknownPersonPhrase = phrase(from: index, to: next, name: name)
       result.forWhom = result.forWhom ?? .other
+      clarifyReturnSender(at: index)
       claim(index..<(next + 1), as: .person, text: marked(index..<(next + 1)))
       break
     }
@@ -510,6 +655,21 @@ private struct ParseSession {
       claim(index, as: .forWhom, text: words[index].original)
       return
     }
+  }
+
+  /// A sender marker must not steal an account phrase or a word inside a known name.
+  private func isReturnSenderMarker(_ index: Int) -> Bool {
+    !words[index].claimed && Lexicon.fromMarkers.contains(words[index].normalized)
+      && !isInsideAKnownName(index)
+      && !Lexicon.withoutCardPhrases.contains { matches($0, at: index, loose: false) }
+  }
+
+  /// A return without a subject becomes money back once «от/from» actually names a person.
+  /// Explicit purchase-refund phrases keep their existing meaning and leave «от/from» alone.
+  private mutating func clarifyReturnSender(at marker: Int) {
+    guard result.unclearReturn, isReturnSenderMarker(marker) else { return }
+    result.kind = .reimbursement
+    result.unclearReturn = false
   }
 
   /// The words from the marker to an unknown name, as typed: «для Пети», «at the Ritz» —
