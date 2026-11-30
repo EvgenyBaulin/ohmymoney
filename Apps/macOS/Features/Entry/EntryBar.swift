@@ -316,7 +316,8 @@ struct EntryBar<Accessory: View>: View {
           moneyBack = MoneyBackPrefill(draft: draft, savedRefund: saved)
         }
       },
-      fromPerson: { pendingReturn = $0 })
+      fromPerson: { pendingReturn = $0 }
+    )
     // Cancelled, the confirmation leaves the line as it was; recorded, it clears it like a
     // save. A person who owes nothing, or owes on a debt, sends the money back to the line as
     // income or as that debt's repayment.

@@ -22,7 +22,8 @@ struct WeekdayLineTests {
       for phrase in [ru, "on \(en)", en] {
         for readingTime in [false, true] {
           let line = "coffee 354 \(phrase)"
-          let result = readingTime
+          let result =
+            readingTime
             ? Fixture.parser.read(line, today: today).parsed
             : Fixture.parser.parse(line, today: today)
           #expect(result.date == DateOnly(year: 2026, month: 9, day: day), "\(line)")

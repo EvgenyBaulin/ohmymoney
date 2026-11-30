@@ -44,7 +44,8 @@ struct ReturnVerbLineTests {
       ("got 432 back from Anya for coffee", "coffee"),
     ] {
       for readingTime in [false, true] {
-        let result = readingTime
+        let result =
+          readingTime
           ? parser.read(line, today: Fixture.today).parsed
           : parser.parse(line, today: Fixture.today)
         #expect(result.kind == .reimbursement, "\(line)")
@@ -120,7 +121,8 @@ struct ReturnVerbLineTests {
       "got 432 back for кофе",
     ] {
       for readingTime in [false, true] {
-        let result = readingTime
+        let result =
+          readingTime
           ? parser.read(line, today: Fixture.today).parsed
           : parser.parse(line, today: Fixture.today)
         #expect(result.kind == .refund, "\(line)")

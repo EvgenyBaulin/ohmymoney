@@ -332,9 +332,11 @@ private struct ParseSession {
           $0 > index && !words[$0].claimed && words[$0].normalized == "back"
         }), back > index + 1,
         words[(index + 1)..<back].allSatisfy({
-          !$0.claimed && (isAmountish($0) || currencyAffix(in: $0.amountText) != nil
-            || lexicon.currencyWords[$0.normalized] != nil)
-        }), words[(index + 1)..<back].contains(where: {
+          !$0.claimed
+            && (isAmountish($0) || currencyAffix(in: $0.amountText) != nil
+              || lexicon.currencyWords[$0.normalized] != nil)
+        }),
+        words[(index + 1)..<back].contains(where: {
           $0.amountText.contains(where: ExpressionLexer.isDigit)
         }), !isInsideALongerName(back..<(back + 1))
       {
