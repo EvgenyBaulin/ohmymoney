@@ -835,7 +835,7 @@ private struct ParseSession {
       let word = words.indices.first(where: { index in
         lexicon.transferPhrases.contains { matches($0, at: index, loose: false) }
       }),
-      result.personId == nil, result.unknownPersonName == nil, result.goalId == nil,
+      result.goalId == nil,
       result.debtId == nil, !claims.contains(where: { $0.role == .kind })
     else { return }
 
@@ -892,6 +892,18 @@ private struct ParseSession {
       }
     }
     guard !sides.isEmpty else { return }
+
+    // Two known accounts with explicit directions win over a recipient in the note,
+    // such as «перевёл с сберика на тинёк 1472 корм для кота».
+    let hasExplicitDirections =
+      sides.contains { side in
+        side.marker.map { lexicon.transferFromMarkers.contains(words[$0].normalized) } ?? false
+      }
+      && sides.contains { side in
+        side.marker.map { lexicon.transferToMarkers.contains(words[$0].normalized) } ?? false
+      }
+    guard hasExplicitDirections || (result.personId == nil && result.unknownPersonName == nil)
+    else { return }
 
     var unknown: (index: Int, marker: Int?)?
     if sides.count == 1 {
@@ -959,6 +971,25 @@ private struct ParseSession {
     result.transfer = reading
     result.paymentMethodId = from?.account
     result.cardId = from?.card
+    if hasExplicitDirections { releasePersonReading() }
+  }
+
+  /// A transfer is for nobody: «для кота» after it goes back to the note, and no person or
+  /// «for whom» rides along with money moved between the owner's own accounts.
+  private mutating func releasePersonReading() {
+    guard result.personId != nil || result.unknownPersonName != nil || result.forWhom != nil
+    else { return }
+    let roles: [ParsedRole] = [.person, .forWhom]
+    for claim in claims where roles.contains(claim.role) {
+      guard let first = words.firstIndex(where: { $0.start == claim.start }) else { continue }
+      let count = claim.text.split(separator: " ").count
+      for index in first..<min(words.count, first + count) { words[index].claimed = false }
+    }
+    claims.removeAll { roles.contains($0.role) }
+    result.personId = nil
+    result.unknownPersonName = nil
+    result.unknownPersonPhrase = nil
+    result.forWhom = nil
   }
 
   /// The person whose name starts at `index`, in any case (`TextNormalizer.samePerson`).
