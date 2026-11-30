@@ -4,6 +4,12 @@
     "places.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُحفظ العلامة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,28 @@
             "value": "Le repère n’a pas été enregistré."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסימון לא נשמר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निशान सहेजा नहीं गया।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշումը չպահվեց։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penanda tidak disimpan."
           }
         },
         "it": {
@@ -124,6 +148,12 @@
             "value": "Нишона захира нашуд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกหมุดไม่ได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -165,6 +195,12 @@
     "places.hints.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقفة افتراضيًا. عند اقترابك من مكان حددته، يخبرك الهاتف بالبطاقة الأفضل للدفع فيه. يُتحقق من موقعك على هذا الهاتف ولا يُرسل إلى أي مكان."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -207,10 +243,28 @@
             "value": "Désactivé par défaut. À proximité d’un lieu marqué, le téléphone indique la carte la plus avantageuse. Votre position est vérifiée sur ce téléphone et n’est jamais envoyée."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי כברירת מחדל. בקרבת מקום שסימנת, הטלפון יציג איזה כרטיס הכי משתלם שם. המיקום נבדק בטלפון הזה בלבד ולא נשלח לשום מקום."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिफ़ॉल्ट रूप से बंद। किसी चिह्नित जगह के पास आने पर फ़ोन बताता है कि वहाँ किस कार्ड से भुगतान करना सबसे फ़ायदेमंद है। आपकी लोकेशन इसी फ़ोन पर जाँची जाती है और कहीं भेजी नहीं जाती।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Լռելյայն անջատված է։ Երբ մոտենաք նշված վայրին, հեռախոսը կհուշի՝ որ քարտով է այնտեղ առավել շահավետ վճարել։ Ձեր տեղադրությունը ստուգվում է այս հեռախոսում և ոչ մի տեղ չի ուղարկվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nonaktif secara default. Saat Anda mendekati tempat yang ditandai, ponsel memberi tahu kartu dengan keuntungan terbaik di sana. Lokasi Anda diperiksa di ponsel ini dan tidak pernah dikirim ke mana pun."
           }
         },
         "it": {
@@ -285,6 +339,12 @@
             "value": "Бо нобаёнӣ хомӯш аст. Вақте ба ҷои нишондодашуда наздик мешавед, телефон мегӯяд, ки кадом корт барои пардохт беҳтар аст. Ҷойгиршавӣ танҳо дар ҳамин телефон санҷида мешавад ва ба ҳеҷ куҷо фиристода намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิดอยู่ตามค่าเริ่มต้น เมื่อคุณเข้าใกล้สถานที่ที่ปักหมุดไว้ โทรศัพท์จะแนะนำบัตรที่คุ้มที่สุดสำหรับที่นั่น โดยจะตรวจสอบตำแหน่งบนโทรศัพท์เครื่องนี้เท่านั้นและไม่ส่งไปที่ใด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -326,6 +386,12 @@
     "places.hints.toggle": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلميحات بالقرب من الأماكن المحددة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -368,10 +434,28 @@
             "value": "Conseils près des lieux marqués"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות ליד מקומות שסומנו"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चिह्नित जगहों के पास सुझाव"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հուշումներ նշված վայրերի մոտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saran di dekat tempat yang ditandai"
           }
         },
         "it": {
@@ -446,6 +530,12 @@
             "value": "Маслиҳатҳо дар наздикии ҷойҳои нишондодашуда"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำแนะนำใกล้สถานที่ที่ปักหมุด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -487,6 +577,12 @@
     "places.map.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد مكانًا أولًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -529,10 +625,28 @@
             "value": "Marquez d’abord un lieu."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לסמן מקום תחילה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले कोई जगह चिह्नित करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նախ նշեք որևէ վայր։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandai tempat terlebih dahulu."
           }
         },
         "it": {
@@ -607,6 +721,12 @@
             "value": "Аввал ҷойеро нишон кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปักหมุดสถานที่ก่อน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -648,6 +768,12 @@
     "places.map.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُعرض العلامات ومبالغ إنفاقك فيها على هذا الهاتف. لا يُرسل أي شيء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -690,10 +816,28 @@
             "value": "Les repères et vos dépenses associées sont affichés sur ce téléphone. Rien n’est envoyé."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסימונים וההוצאות בהם מוצגים בטלפון הזה. לא נשלח מידע."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निशान और वहाँ के ख़र्च इसी फ़ोन पर दिखाए जाते हैं। कुछ भी भेजा नहीं जाता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշումներն ու դրանցում կատարած ծախսերը ցուցադրվում են այս հեռախոսում։ Ոչինչ չի ուղարկվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penanda dan pengeluaran Anda di tempat tersebut ditampilkan di ponsel ini. Tidak ada data yang dikirim."
           }
         },
         "it": {
@@ -768,6 +912,12 @@
             "value": "Нишонаҳо ва хароҷоти шумо дар ин ҷойҳо дар ҳамин телефон нишон дода мешаванд. Ҳеҷ чиз фиристода намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมุดและยอดใช้จ่ายในแต่ละสถานที่จะแสดงบนโทรศัพท์เครื่องนี้ โดยไม่มีการส่งข้อมูลออกไป"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -809,6 +959,12 @@
     "places.map.toggle": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خريطة الإنفاق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -851,10 +1007,28 @@
             "value": "Carte des dépenses"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפת הוצאות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ख़र्च का नक़्शा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծախսերի քարտեզ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peta pengeluaran"
           }
         },
         "it": {
@@ -929,6 +1103,12 @@
             "value": "Харитаи хароҷот"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แผนที่การใช้จ่าย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -970,6 +1150,12 @@
     "places.mark.cannotLocate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على الهاتف تحديد موقعك. اسمح لـ OhMyMoney بالوصول إلى الموقع في الإعدادات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1012,10 +1198,28 @@
             "value": "Impossible de vous localiser. Autorisez OhMyMoney à accéder à votre position dans Réglages."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לאתר את המיקום שלך. יש לאפשר גישה למיקום עבור OhMyMoney בהגדרות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन आपकी लोकेशन नहीं जान सका। सेटिंग्ज़ में OhMyMoney को लोकेशन की अनुमति दें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հեռախոսին չհաջողվեց որոշել ձեր տեղադրությունը։ Կարգավորումներում թույլատրեք OhMyMoney-ին օգտվել տեղադրությունից։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponsel tidak dapat menentukan lokasi Anda. Izinkan akses lokasi untuk OhMyMoney di Pengaturan."
           }
         },
         "it": {
@@ -1090,6 +1294,12 @@
             "value": "Телефон ҷойгиршавии шуморо муайян карда натавонист. Дар Танзимот ба OhMyMoney дастрасӣ ба ҷойгиршавиро иҷозат диҳед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โทรศัพท์ระบุตำแหน่งของคุณไม่ได้ อนุญาตให้ OhMyMoney ใช้ตำแหน่งที่ตั้งในการตั้งค่า"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1131,6 +1341,12 @@
     "places.mark.category": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما تشتريه هنا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1173,10 +1389,28 @@
             "value": "Vos achats ici"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה קונים כאן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप यहाँ क्या ख़रीदते हैं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինչ եք գնում այստեղ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang Anda beli di sini"
           }
         },
         "it": {
@@ -1251,6 +1485,12 @@
             "value": "Дар ин ҷо чӣ мехаред"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สิ่งที่คุณซื้อที่นี่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1292,6 +1532,12 @@
     "places.mark.categoryFooter": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُستخدم ما دام المكان بلا مشتريات؛ وبعد ذلك تُستخدم الفئة التي تشتري منها غالبًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1334,10 +1580,28 @@
             "value": "Utilisé tant qu’aucun achat n’est enregistré ici. Ensuite, la catégorie la plus fréquente est utilisée."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בשימוש עד לרכישה הראשונה במקום. לאחר מכן תיבחר הקטגוריה שבה קונים שם הכי הרבה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब तक यहाँ कोई ख़रीदारी नहीं होती, इसका उपयोग होता है। बाद में आपकी सबसे अधिक ख़रीदी गई श्रेणी चुनी जाती है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Օգտագործվում է, քանի դեռ վայրում գնումներ չկան։ Հետագայում ընտրվում է այն կատեգորիան, որից այստեղ ամենից հաճախ եք գնում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan saat belum ada pembelian di tempat ini. Setelah itu, kategori yang paling sering dibeli akan digunakan."
           }
         },
         "it": {
@@ -1412,6 +1676,12 @@
             "value": "То замоне истифода мешавад, ки дар ин ҷой харид надоред; баъд категорияи харидҳои маъмултарини шумо интихоб мешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เมื่อสถานที่นี้ยังไม่มีรายการซื้อ หลังจากนั้นจะใช้หมวดหมู่ที่คุณซื้อบ่อยที่สุดที่นี่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1453,6 +1723,12 @@
     "places.mark.here": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد هذا المكان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1495,10 +1771,28 @@
             "value": "Marquer ce lieu"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימון המקום"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह जगह चिह्नित करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշել այս վայրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandai tempat ini"
           }
         },
         "it": {
@@ -1573,6 +1867,12 @@
             "value": "Ин ҷойро нишон кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปักหมุดที่นี่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1614,6 +1914,12 @@
     "places.mark.name": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1656,10 +1962,28 @@
             "value": "Nom"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाम"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անուն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama"
           }
         },
         "it": {
@@ -1734,6 +2058,12 @@
             "value": "Ном"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชื่อ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1775,6 +2105,12 @@
     "places.mark.new": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "علامة جديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1817,10 +2153,28 @@
             "value": "Nouveau repère"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימון חדש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया निशान"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նոր նշում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penanda baru"
           }
         },
         "it": {
@@ -1895,6 +2249,12 @@
             "value": "Нишонаи нав"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมุดใหม่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1936,6 +2296,12 @@
     "places.mark.noCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير محددة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1978,10 +2344,28 @@
             "value": "Non définie"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוגדר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेट नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշված չէ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum diatur"
           }
         },
         "it": {
@@ -2056,6 +2440,12 @@
             "value": "Танзим нашудааст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้ตั้งค่า"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2097,6 +2487,12 @@
     "places.mark.radius": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضمن %lld م"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2139,10 +2535,28 @@
             "value": "Dans un rayon de %lld m"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בטווח של %lld מ׳"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld मीटर के भीतर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld մ շառավղով"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalam %lld m"
           }
         },
         "it": {
@@ -2217,6 +2631,12 @@
             "value": "Дар масофаи %lld м"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภายใน %lld ม."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2258,6 +2678,12 @@
     "places.marks.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد علامات بعد. قف في مكان الدفع واضغط على «تحديد هذا المكان»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2300,10 +2726,28 @@
             "value": "Aucun repère. Placez-vous à l’endroit où vous payez et touchez «Marquer ce lieu»."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין סימונים עדיין. יש לעמוד במקום התשלום ולהקיש על «סימון המקום»."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई निशान नहीं है। जहाँ आप भुगतान करते हैं, वहाँ खड़े होकर «यह जगह चिह्नित करें» पर टैप करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշումներ դեռ չկան։ Գնացեք վճարման վայր և հպեք «Նշել այս վայրը»։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada penanda. Berdiri di tempat Anda membayar, lalu ketuk «Tandai tempat ini»."
           }
         },
         "it": {
@@ -2378,6 +2822,12 @@
             "value": "Ҳоло нишонае нест. Дар ҷои пардохт истода, «Ин ҷойро нишон кунед»-ро пахш кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีหมุด ไปยังสถานที่ที่คุณจ่ายเงินแล้วแตะ «ปักหมุดที่นี่»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2419,6 +2869,12 @@
     "places.marks.header": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلامات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2461,10 +2917,28 @@
             "value": "Repères"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימונים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निशान"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշումներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penanda"
           }
         },
         "it": {
@@ -2539,6 +3013,12 @@
             "value": "Нишонаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมุด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2580,6 +3060,12 @@
     "places.notice.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادفع بـ «%@» هنا: %@ مقابل «%@»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2622,10 +3108,28 @@
             "value": "Payez ici avec «%@» : %@ pour «%@»."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדאי לשלם כאן בכרטיס «%@»: ‏%@ עבור «%@»."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यहाँ «%@» से भुगतान करें: «%@» के लिए %@।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այստեղ վճարեք «%@» քարտով՝ %@՝ «%@»-ի համար։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bayar dengan «%@» di sini: %@ untuk «%@»."
           }
         },
         "it": {
@@ -2700,6 +3204,12 @@
             "value": "Дар ин ҷо бо «%@» пардохт кунед: %@ барои «%@»."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จ่ายด้วย «%@» ที่นี่: %@ สำหรับ «%@»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2741,6 +3251,12 @@
     "places.notice.bodyNoCategory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادفع بـ «%@» هنا: %@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2783,10 +3299,28 @@
             "value": "Payez ici avec «%@» : %@."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדאי לשלם כאן בכרטיס «%@»: ‏%@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यहाँ «%@» से भुगतान करें: %@।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այստեղ վճարեք «%@» քարտով՝ %@։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bayar dengan «%@» di sini: %@."
           }
         },
         "it": {
@@ -2861,6 +3395,12 @@
             "value": "Дар ин ҷо бо «%@» пардохт кунед: %@."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จ่ายด้วย «%@» ที่นี่: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2902,6 +3442,12 @@
     "places.notice.someCard": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطاقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2944,10 +3490,28 @@
             "value": "une carte"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיס"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक कार्ड"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "քարտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kartu"
           }
         },
         "it": {
@@ -3022,6 +3586,12 @@
             "value": "корт"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัตร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3063,6 +3633,12 @@
     "places.notice.usual": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه هي البطاقة التي تستخدمها عادةً."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3105,10 +3681,28 @@
             "value": "C’est la carte que vous utilisez habituellement."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זה הכרטיס שבדרך כלל משמש אותך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आपका आम तौर पर इस्तेमाल किया जाने वाला कार्ड है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սա այն քարտն է, որը սովորաբար օգտագործում եք։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini kartu yang biasa Anda gunakan."
           }
         },
         "it": {
@@ -3183,6 +3777,12 @@
             "value": "Ин кортест, ки шумо одатан истифода мебаред."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป็นบัตรที่คุณใช้เป็นประจำ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3224,6 +3824,12 @@
     "places.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأماكن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3266,10 +3872,28 @@
             "value": "Lieux"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקומות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जगहें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վայրեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempat"
           }
         },
         "it": {
@@ -3342,6 +3966,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ҷойҳо"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สถานที่"
           }
         },
         "tr": {

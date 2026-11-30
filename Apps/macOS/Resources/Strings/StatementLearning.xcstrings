@@ -5,6 +5,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld أسطر كما كتبتها سابقًا"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطرًا كما كتبتها سابقًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطر كما كتبته سابقًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطر كما كتبتها سابقًا"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطرين كما كتبتهما سابقًا"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم ملء %lld سطر كما كتبته سابقًا"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -167,6 +209,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שורה אחת מולאה כפי שכתבת בעבר (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות מולאו כפי שכתבת בעבר"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי שורות מולאו כפי שכתבת בעבר (%lld)"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्ति पहले की तरह भरी गई"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्तियाँ पहले की तरह भरी गईं"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -180,6 +264,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld տող լրացվել է ձեր նախորդ գրառումների համաձայն"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld baris diisi sesuai tulisan Anda sebelumnya"
                 }
               }
             }
@@ -431,6 +527,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "กรอก %lld รายการตามที่คุณเคยป้อนไว้"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -539,6 +647,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كما كتبته سابقًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -581,10 +695,28 @@
             "value": "Comme vous l'aviez écrit avant"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כפי שכתבת בעבר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले की तरह"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ձեր նախորդ գրառման համաձայն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesuai tulisan Anda sebelumnya"
           }
         },
         "it": {
@@ -659,6 +791,12 @@
             "value": "Мисли пештара"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตามที่คุณเคยป้อนไว้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -701,6 +839,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الملء من عملية أدخلتها يدويًا للنص نفسه من هذا البنك. غيّر العملية بعد التحميل لتتبع الأسطر التالية تغييرك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -743,10 +887,28 @@
             "value": "Rempli d'après une opération que vous avez saisie à la main pour le même texte de cette banque. Modifiez l'opération après le chargement, et les lignes suivantes suivront votre modification."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מולא לפי פעולה שהזנת ידנית עבור אותו טקסט מהבנק הזה. שינוי הפעולה לאחר הטעינה יחול גם על השורות הבאות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस बैंक के इसी विवरण के लिए आपके पहले दर्ज किए गए लेन-देन से भरा गया। लोड करने के बाद लेन-देन बदलें, तो अगली पंक्तियों में वही बदलाव लागू होगा।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Լրացվել է այս բանկի նույն տեքստի համար ձեր ձեռքով մուտքագրած գործարքից։ Ներմուծումից հետո փոխեք գործարքը, և հաջորդ տողերը կհետևեն ձեր փոփոխությանը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diisi dari transaksi yang Anda masukkan secara manual untuk teks yang sama dari bank ini. Ubah transaksi setelah dimuat, dan baris berikutnya akan mengikuti perubahan Anda."
           }
         },
         "it": {
@@ -819,6 +981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аз амалиёти дастӣ барои ҳамин матни бонк пур шуд. Пас аз боркунӣ амалиётро тағйир диҳед, то сатрҳои оянда бо тағйироти шумо пур шаванд."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กรอกจากรายการที่คุณป้อนเองสำหรับข้อความเดียวกันของธนาคารนี้ หากเปลี่ยนรายการหลังโหลด รายการถัดไปจะเปลี่ยนตาม"
           }
         },
         "tr": {

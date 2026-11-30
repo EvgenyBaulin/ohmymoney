@@ -4,6 +4,12 @@
     "privacy.copy.anonymize": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة المعلومات الشخصية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,28 @@
             "value": "Anonymiser"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת פרטים מזהים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहचान हटाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անանունացնել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonimkan"
           }
         },
         "it": {
@@ -124,6 +148,12 @@
             "value": "Беном кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบข้อมูลระบุตัวตน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -165,6 +195,12 @@
     "privacy.copy.anonymize.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحذف الأوصاف والتعليقات والأماكن والأسماء من النسخة. تبقى المبالغ والتواريخ والفئات. لا تتغير البيانات الأصلية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -207,10 +243,28 @@
             "value": "Les descriptions, commentaires, lieux et noms sont effacés dans la copie. Les montants, dates et catégories restent. L'original ne change pas."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיאורים, הערות, מקומות ושמות יוסרו מהעותק. סכומים, תאריכים וקטגוריות יישארו. המקור לא ישתנה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी से विवरण, टिप्पणियाँ, स्थान और नाम मिटा दिए जाते हैं। राशियाँ, तारीखें और श्रेणियाँ बनी रहती हैं। मूल में कोई बदलाव नहीं होता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենից հեռացվում են նկարագրությունները, մեկնաբանությունները, վայրերն ու անունները։ Գումարները, ամսաթվերն ու կատեգորիաները մնում են։ Բնօրինակը չի փոխվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deskripsi, komentar, tempat, dan nama dihapus dari salinan. Jumlah, tanggal, dan kategori tetap ada. Data asli tidak berubah."
           }
         },
         "it": {
@@ -285,6 +339,12 @@
             "value": "Тавсифҳо, шарҳҳо, ҷойҳо ва номҳо аз нусха тоза мешаванд. Маблағҳо, санаҳо ва категорияҳо мемонанд. Асл тағйир намеёбад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบคำอธิบาย ความคิดเห็น สถานที่ และชื่อออกจากสำเนา โดยเก็บจำนวนเงิน วันที่ และหมวดหมู่ไว้ ต้นฉบับจะไม่เปลี่ยนแปลง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -326,6 +386,12 @@
     "privacy.copy.attachments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين المرفقات (%@)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -368,10 +434,28 @@
             "value": "Inclure les pièces jointes (%@)"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כולל קבצים מצורפים (%@)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अटैचमेंट शामिल करें (%@)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ներառել կցորդները (%@)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertakan lampiran (%@)"
           }
         },
         "it": {
@@ -446,6 +530,12 @@
             "value": "Замимаҳо дохил шаванд (%@)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รวมไฟล์แนบ (%@)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -487,6 +577,12 @@
     "privacy.copy.done": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخة جاهزة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -529,10 +625,28 @@
             "value": "La copie est prête"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק מוכן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी तैयार है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենը պատրաստ է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan siap"
           }
         },
         "it": {
@@ -607,6 +721,12 @@
             "value": "Нусха омода аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนาพร้อมแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -648,6 +768,12 @@
     "privacy.copy.done.attachments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرفقات: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -690,10 +816,28 @@
             "value": "Pièces jointes : %lld"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים: %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अटैचमेंट: %lld"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կցորդներ՝ %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lampiran: %lld"
           }
         },
         "it": {
@@ -768,6 +912,12 @@
             "value": "Замимаҳо: %lld"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์แนบ: %lld"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -809,6 +959,12 @@
     "privacy.copy.done.locked": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقفلة بكلمة السر."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -851,10 +1007,28 @@
             "value": "Verrouillée par votre mot de passe."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעול באמצעות הסיסמה שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके पासवर्ड से लॉक है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կողպված է ձեր գաղտնաբառով։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikunci dengan kata sandi Anda."
           }
         },
         "it": {
@@ -929,6 +1103,12 @@
             "value": "Бо пароли шумо қулф шудааст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล็อคด้วยรหัสผ่านของคุณแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -970,6 +1150,48 @@
     "privacy.copy.done.operations": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات في النسخة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليتان في النسخة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية في النسخة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1132,6 +1354,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולה בעותק"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות בעותק"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות בעותק"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "कॉपी में %lld लेन-देन"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "कॉपी में %lld लेन-देन"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -1145,6 +1409,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld գործարք պատճենում"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transaksi dalam salinan"
                 }
               }
             }
@@ -1396,6 +1672,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "รายการในสำเนา %lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -1503,6 +1791,48 @@
     "privacy.copy.done.transfers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلات في النسخة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلًا في النسخة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل في النسخة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل في النسخة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلان في النسخة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل في النسخة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1665,6 +1995,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברה בעותק"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בעותק"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בעותק"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "कॉपी में %lld ट्रांसफ़र"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "कॉपी में %lld ट्रांसफ़र"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -1678,6 +2050,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld փոխանցում պատճենում"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transfer dalam salinan"
                 }
               }
             }
@@ -1929,6 +2313,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "รายการโอนในสำเนา %lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -2036,6 +2432,12 @@
     "privacy.copy.error.anonymizerMissing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة المعلومات الشخصية غير متاحة في هذا الإصدار، لذا لم تُنشأ النسخة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2078,10 +2480,28 @@
             "value": "L'anonymisation n'est pas disponible dans cette version, donc la copie n'a pas été faite."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת פרטים מזהים אינה זמינה בגרסה זו, ולכן העותק לא נוצר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस बिल्ड में पहचान हटाने की सुविधा उपलब्ध नहीं है, इसलिए कॉपी नहीं बनाई गई।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս տարբերակում անանունացումը հասանելի չէ, ուստի պատճենը չի ստեղծվել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonimisasi tidak tersedia di versi ini, jadi salinan tidak dibuat."
           }
         },
         "it": {
@@ -2156,6 +2576,12 @@
             "value": "Беномсозӣ дар ин версия дастрас нест, бинобар ин нусха сохта нашуд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บิลด์นี้ไม่รองรับการลบข้อมูลระบุตัวตน จึงไม่ได้สร้างสำเนา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2197,6 +2623,12 @@
     "privacy.copy.error.hiddenInUse": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزال حساب مخفي مستخدمًا في بيانات ستبقى في النسخة، لذا لا يمكن استبعاده. ضمّن الحسابات المخفية أو أظهر الحساب مجددًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2239,10 +2671,28 @@
             "value": "Un compte masqué est encore utilisé par quelque chose que la copie garde, donc il ne peut pas être laissé de côté. Incluez les comptes masqués, ou réaffichez le compte."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון מוסתר עדיין נמצא בשימוש של פריט שנכלל בעותק, ולכן אי אפשר להשמיט אותו. יש לכלול חשבונות מוסתרים או להציג שוב את החשבון."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी में रखी गई किसी चीज़ में अब भी छिपे खाते का उपयोग हो रहा है, इसलिए उसे छोड़ा नहीं जा सकता। छिपे खाते शामिल करें या खाते को फिर दिखाएँ।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Թաքցված հաշիվը դեռ օգտագործվում է պատճենում պահպանվող տվյալների կողմից, ուստի այն չի կարելի բաց թողնել։ Ներառեք թաքցված հաշիվները կամ կրկին ցուցադրեք հաշիվը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun tersembunyi masih digunakan oleh data yang disertakan dalam salinan, sehingga tidak dapat dikecualikan. Sertakan akun tersembunyi atau tampilkan kembali akun tersebut."
           }
         },
         "it": {
@@ -2317,6 +2767,12 @@
             "value": "Ҳисоби пинҳонӣ ҳоло ҳам дар маълумоти нусха истифода мешавад, бинобар ин онро хориҷ кардан мумкин нест. Ҳисобҳои пинҳониро дохил кунед ё ҳисобро дубора намоён кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลที่เก็บไว้ในสำเนายังใช้บัญชีที่ซ่อนอยู่ จึงไม่สามารถละเว้นบัญชีนั้นได้ ให้รวมบัญชีที่ซ่อนอยู่หรือแสดงบัญชีนั้นอีกครั้ง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2358,6 +2814,12 @@
     "privacy.copy.error.other": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُنشأ النسخة. لم يتغير أي شيء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2400,10 +2862,28 @@
             "value": "La copie n'a pas été faite. Rien n'a été modifié."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק לא נוצר. לא בוצעו שינויים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी नहीं बनाई गई। कुछ भी नहीं बदला गया।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենը չի ստեղծվել։ Ոչինչ չի փոխվել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan tidak dibuat. Tidak ada yang diubah."
           }
         },
         "it": {
@@ -2478,6 +2958,12 @@
             "value": "Нусха сохта нашуд. Ҳеҷ чиз тағйир наёфт."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้สร้างสำเนา ไม่มีข้อมูลใดเปลี่ยนแปลง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2519,6 +3005,12 @@
     "privacy.copy.error.passwordMissing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل كلمة سر؛ لا يمكن إنشاء نسخة بدونها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2561,10 +3053,28 @@
             "value": "Saisissez un mot de passe : une copie sans mot de passe n'est pas faite."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין סיסמה. אי אפשר ליצור עותק ללא סיסמה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड दर्ज करें: इसके बिना कॉपी नहीं बनती।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մուտքագրեք գաղտնաբառ․ առանց դրա պատճեն չի ստեղծվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan kata sandi: salinan tidak dapat dibuat tanpa kata sandi."
           }
         },
         "it": {
@@ -2639,6 +3149,12 @@
             "value": "Паролро ворид кунед: нусха бе парол сохта намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนรหัสผ่านเพื่อสร้างสำเนา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2680,6 +3196,12 @@
     "privacy.copy.error.periodEmpty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة فارغة: تاريخ الانتهاء يسبق تاريخ البدء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2722,10 +3244,28 @@
             "value": "La période est vide : la fin est avant le début."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טווח התאריכים ריק: תאריך הסיום מוקדם מתאריך ההתחלה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अवधि खाली है: समाप्ति, शुरुआत से पहले है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ժամանակահատվածը դատարկ է․ ավարտը սկզբից առաջ է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periode kosong: tanggal akhir lebih awal dari tanggal mulai."
           }
         },
         "it": {
@@ -2800,6 +3340,12 @@
             "value": "Давра холӣ аст: анҷом пеш аз оғоз аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ช่วงเวลาว่างเปล่า: วันที่สิ้นสุดอยู่ก่อนวันที่เริ่มต้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2841,6 +3387,12 @@
     "privacy.copy.format": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التنسيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2883,10 +3435,28 @@
             "value": "Format"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ॉर्मैट"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ձևաչափ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
           }
         },
         "it": {
@@ -2961,6 +3531,12 @@
             "value": "Формат"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รูปแบบ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3002,6 +3578,12 @@
     "privacy.copy.format.archive": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرشيف النقل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3044,10 +3626,28 @@
             "value": "Archive de transfert"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ארכיון להעברה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ट्रांसफ़र आर्काइव"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոխանցման արխիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arsip transfer"
           }
         },
         "it": {
@@ -3122,6 +3722,12 @@
             "value": "Бойгонии интиқол"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์ถ่ายโอน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3163,6 +3769,12 @@
     "privacy.copy.format.csv": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3205,10 +3817,28 @@
             "value": "CSV seulement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV בלבד"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "केवल CSV"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միայն CSV"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya CSV"
           }
         },
         "it": {
@@ -3283,6 +3913,12 @@
             "value": "Танҳо CSV"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV เท่านั้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3325,6 +3961,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3367,10 +4009,28 @@
             "value": "Du"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתאריך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "से"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սկիզբ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dari"
           }
         },
         "it": {
@@ -3445,6 +4105,12 @@
             "value": "Аз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จาก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3486,6 +4152,12 @@
     "privacy.copy.hidden": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين الحسابات المخفية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3528,10 +4200,28 @@
             "value": "Inclure les comptes masqués"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כולל חשבונות מוסתרים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छिपे खाते शामिल करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ներառել թաքցված հաշիվները"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertakan akun tersembunyi"
           }
         },
         "it": {
@@ -3606,6 +4296,12 @@
             "value": "Ҳисобҳои пинҳонӣ дохил шаванд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รวมบัญชีที่ซ่อนอยู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3647,6 +4343,12 @@
     "privacy.copy.hidden.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند إيقاف هذا الخيار، تُستبعد الحسابات المخفية وجميع عملياتها وتحويلاتها ودفعاتها المخططة ودخولها المتوقعة ودفعات ديونها وأهدافها من النسخة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3689,10 +4391,28 @@
             "value": "Sans cela, la copie n'a aucun compte masqué, ni aucune de leurs opérations ou virements."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא אפשרות זו, העותק לא יכלול חשבונות מוסתרים או את הפעולות, ההעברות, התשלומים המתוכננים, ההכנסות הצפויות, תשלומי החובות והיעדים שלהם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसके बिना कॉपी में छिपे खाते और उनके लेन-देन, ट्रांसफ़र, नियोजित भुगतान, अपेक्षित आय, कर्ज़ भुगतान या लक्ष्य शामिल नहीं होंगे।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հակառակ դեպքում պատճենում չեն լինի թաքցված հաշիվները և դրանց գործարքներն ու փոխանցումները։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika dimatikan, salinan tidak akan menyertakan akun tersembunyi beserta transaksi, transfer, pembayaran terencana, pendapatan yang diharapkan, pembayaran utang, atau tujuannya."
           }
         },
         "it": {
@@ -3767,6 +4487,12 @@
             "value": "Дар акси ҳол, ҳисобҳои пинҳонӣ ва амалиёту интиқолҳои онҳо ба нусха дохил намешаванд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากไม่เลือก สำเนาจะไม่มีบัญชีที่ซ่อนอยู่ รวมถึงรายการ การโอน การชำระเงินที่วางแผนไว้ รายได้ที่คาดไว้ การชำระหนี้ และเป้าหมายของบัญชีเหล่านั้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3808,6 +4534,12 @@
     "privacy.copy.hidden.warning": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستتضمن النسخة الحسابات المخفية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3850,10 +4582,28 @@
             "value": "La copie comprendra les comptes masqués."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק יכלול חשבונות מוסתרים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी में छिपे खाते शामिल होंगे।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենը կներառի թաքցված հաշիվները։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan akan menyertakan akun tersembunyi."
           }
         },
         "it": {
@@ -3928,6 +4678,12 @@
             "value": "Ҳисобҳои пинҳонӣ ба нусха дохил мешаванд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนาจะรวมบัญชีที่ซ่อนอยู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3969,6 +4725,12 @@
     "privacy.copy.leftOut": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستبعد: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4011,10 +4773,28 @@
             "value": "Laissé de côté : %lld"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נכללו: %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छोड़े गए: %lld"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բաց է թողնվել՝ %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikecualikan: %lld"
           }
         },
         "it": {
@@ -4089,6 +4869,12 @@
             "value": "Хориҷ шуд: %lld"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ละเว้น: %lld"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4130,6 +4916,12 @@
     "privacy.copy.originalStays": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخة تبقى بياناتها الأصلية لديك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4172,10 +4964,28 @@
             "value": "Une copie — l'original reste chez vous."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זהו עותק — המקור נשאר אצלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक कॉपी — मूल आपके पास रहता है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սա պատճեն է․ բնօրինակը մնում է ձեզ մոտ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan dibuat—data asli tetap bersama Anda."
           }
         },
         "it": {
@@ -4250,6 +5060,12 @@
             "value": "Ин нусха аст — асл назди шумо мемонад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป็นเพียงสำเนา ต้นฉบับยังคงอยู่กับคุณ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4292,6 +5108,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4334,10 +5156,28 @@
             "value": "Mot de passe"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיסמה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գաղտնաբառ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata Sandi"
           }
         },
         "it": {
@@ -4412,6 +5252,12 @@
             "value": "Парол"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รหัสผ่าน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4454,6 +5300,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعد إدخال كلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4496,10 +5348,28 @@
             "value": "Répétez le mot de passe"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין שוב את הסיסמה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड दोबारा दर्ज करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կրկնեք գաղտնաբառը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulangi kata sandi"
           }
         },
         "it": {
@@ -4574,6 +5444,12 @@
             "value": "Паролро такрор кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนรหัสผ่านอีกครั้ง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4615,6 +5491,12 @@
     "privacy.copy.passwordHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقفل النسخة بكلمة السر هذه. لا يمكن فتحها بدونها أو استعادة كلمة السر. تبقى البيانات الأصلية لديك دون تغيير."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4657,10 +5539,28 @@
             "value": "La copie est verrouillée par ce mot de passe. Personne ne peut l'ouvrir sans lui, et il ne peut pas être récupéré. L'original reste chez vous, inchangé."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק נעול באמצעות סיסמה זו. אי אפשר לפתוח אותו בלעדיה או לשחזר אותה. המקור נשאר אצלך ללא שינוי."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी इस पासवर्ड से लॉक है। इसके बिना कोई इसे खोल नहीं सकता और इसे वापस नहीं पाया जा सकता। मूल आपके पास बिना बदले रहता है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենը կկողպվի այս գաղտնաբառով։ Առանց դրա ոչ ոք չի կարող բացել պատճենը, իսկ գաղտնաբառը վերականգնել հնարավոր չէ։ Բնօրինակը մնում է ձեզ մոտ՝ անփոփոխ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan dikunci dengan kata sandi ini. Tidak ada yang dapat membukanya tanpa kata sandi, dan kata sandi tidak dapat dipulihkan. Data asli tetap bersama Anda dan tidak berubah."
           }
         },
         "it": {
@@ -4735,6 +5635,12 @@
             "value": "Нусха бо ин парол қулф мешавад. Бе он касе нусхаро кушода наметавонад ва паролро барқарор кардан мумкин нест. Асл назди шумо бетағйир мемонад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนาจะล็อคด้วยรหัสผ่านนี้ หากไม่มีรหัสผ่านจะไม่สามารถเปิดได้ และไม่สามารถกู้คืนรหัสผ่านได้ ต้นฉบับยังคงอยู่กับคุณโดยไม่เปลี่ยนแปลง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4776,6 +5682,12 @@
     "privacy.copy.plansLeftOut": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطط ودفعات الديون وأهداف الحسابات المخفية المستبعدة: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4818,10 +5730,28 @@
             "value": "Projets, remboursements de dettes et objectifs des comptes masqués exclus : %lld"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכניות, תשלומי חובות ויעדים של חשבונות מוסתרים שלא נכללו: %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छिपे खातों की छोड़ी गई योजनाएँ, कर्ज़ भुगतान और लक्ष्य: %lld"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Թաքցված հաշիվների պլանները, պարտքի վճարումները և նպատակները չեն ներառվել՝ %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rencana, pembayaran utang, dan tujuan akun tersembunyi yang dikecualikan: %lld"
           }
         },
         "it": {
@@ -4896,6 +5826,12 @@
             "value": "Нақшаҳо, пардохтҳои қарз ва ҳадафҳои ҳисобҳои пинҳоншуда дохил нашуданд: %lld"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แผน การชำระหนี้ และเป้าหมายของบัญชีที่ซ่อนอยู่ซึ่งละเว้น: %lld"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4937,6 +5873,12 @@
     "privacy.copy.preview.attachments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرفقات: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4979,10 +5921,28 @@
             "value": "pièces jointes : %lld"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים: %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अटैचमेंट: %lld"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "կցորդներ՝ %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lampiran: %lld"
           }
         },
         "it": {
@@ -5057,6 +6017,12 @@
             "value": "замимаҳо: %lld"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์แนบ: %lld"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5099,6 +6065,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ العد…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5141,10 +6113,28 @@
             "value": "Comptage…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתבצעת ספירה…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गिनती हो रही है…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշվում է…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menghitung…"
           }
         },
         "it": {
@@ -5219,6 +6209,12 @@
             "value": "Ҳисоб шуда истодааст…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังนับ…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5260,6 +6256,12 @@
     "privacy.copy.preview.lead": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستتضمن:"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5302,10 +6304,28 @@
             "value": "Comprendra :"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק יכלול:"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शामिल होंगे:"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կներառի՝"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akan disertakan:"
           }
         },
         "it": {
@@ -5380,6 +6400,12 @@
             "value": "Дохил мешавад:"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะรวม:"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5422,6 +6448,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليتان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -5584,6 +6652,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld लेन-देन"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld लेन-देन"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -5597,6 +6707,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld գործարք"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transaksi"
                 }
               }
             }
@@ -5848,6 +6970,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -5955,6 +7089,48 @@
     "privacy.copy.preview.transfers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -6117,6 +7293,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ट्रांसफ़र"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ट्रांसफ़र"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -6130,6 +7348,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld փոխանցում"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transfer"
                 }
               }
             }
@@ -6381,6 +7611,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "การโอน %lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -6488,6 +7730,12 @@
     "privacy.copy.problem.passwordEmpty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل كلمة سر؛ لا يمكن إنشاء نسخة بدونها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6530,10 +7778,28 @@
             "value": "Saisissez un mot de passe : une copie sans mot de passe n'est pas faite."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין סיסמה. אי אפשר ליצור עותק ללא סיסמה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड दर्ज करें: इसके बिना कॉपी नहीं बनती।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մուտքագրեք գաղտնաբառ․ առանց դրա պատճեն չի ստեղծվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan kata sandi: salinan tidak dapat dibuat tanpa kata sandi."
           }
         },
         "it": {
@@ -6608,6 +7874,12 @@
             "value": "Паролро ворид кунед: нусха бе парол сохта намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนรหัสผ่านเพื่อสร้างสำเนา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6649,6 +7921,12 @@
     "privacy.copy.problem.passwordMismatch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمتا السر غير متطابقتين."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6691,10 +7969,28 @@
             "value": "Les mots de passe ne concordent pas."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסיסמאות אינן תואמות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड मेल नहीं खाते।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գաղտնաբառերը չեն համընկնում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata sandi tidak cocok."
           }
         },
         "it": {
@@ -6769,6 +8065,12 @@
             "value": "Паролҳо мувофиқат намекунанд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รหัสผ่านไม่ตรงกัน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6810,6 +8112,12 @@
     "privacy.copy.problem.periodEmpty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة فارغة: تاريخ الانتهاء يسبق تاريخ البدء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6852,10 +8160,28 @@
             "value": "La période est vide : la fin est avant le début."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טווח התאריכים ריק: תאריך הסיום מוקדם מתאריך ההתחלה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अवधि खाली है: समाप्ति, शुरुआत से पहले है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ժամանակահատվածը դատարկ է․ ավարտը սկզբից առաջ է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periode kosong: tanggal akhir lebih awal dari tanggal mulai."
           }
         },
         "it": {
@@ -6930,6 +8256,12 @@
             "value": "Давра холӣ аст: анҷом пеш аз оғоз аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ช่วงเวลาว่างเปล่า: วันที่สิ้นสุดอยู่ก่อนวันที่เริ่มต้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6971,6 +8303,12 @@
     "privacy.copy.save": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ النسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7013,10 +8351,28 @@
             "value": "Enregistrer la copie…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת עותק…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी सहेजें…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահել պատճենը…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan Salinan…"
           }
         },
         "it": {
@@ -7091,6 +8447,12 @@
             "value": "Нусхаро нигоҳ доштан…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกสำเนา…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7132,6 +8494,12 @@
     "privacy.copy.scope": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جزء من السجل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7174,10 +8542,28 @@
             "value": "Une partie de l'historique"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מההיסטוריה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास का हिस्सा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատմության մաս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian riwayat"
           }
         },
         "it": {
@@ -7252,6 +8638,12 @@
             "value": "Қисми таърих"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่วนของประวัติ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7293,6 +8685,12 @@
     "privacy.copy.scope.period": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لفترة محددة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7335,10 +8733,28 @@
             "value": "Pour une période"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי תקופה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी अवधि के लिए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ժամանակահատվածի համար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk periode tertentu"
           }
         },
         "it": {
@@ -7413,6 +8829,12 @@
             "value": "Барои давра"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตามช่วงเวลา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7454,6 +8876,12 @@
     "privacy.copy.scope.period.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا ينطبق فلتر التاريخ على ملاحظات اليوم أو الدفعات المخططة أو دفعات الديون أو الأهداف أو التسويات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7496,10 +8924,28 @@
             "value": "Le filtre de dates ne s'applique pas aux notes de jour, aux paiements planifiés, aux remboursements de dettes, aux objectifs ni aux rapprochements."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סינון לפי תאריך לא חל על הערות יומיות, תשלומים מתוכננים, תשלומי חובות, יעדים או התאמות חשבון."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तारीख फ़िल्टर दिन के नोट्स, नियोजित भुगतान, कर्ज़ भुगतान, लक्ष्यों या मिलान पर लागू नहीं होता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամսաթվի ֆիլտրը չի կիրառվում օրվա նշումների, պլանավորված վճարումների, պարտքերի մարումների, նպատակների և հաշտեցումների նկատմամբ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter tanggal tidak berlaku untuk catatan harian, pembayaran terencana, pembayaran utang, tujuan, atau rekonsiliasi."
           }
         },
         "it": {
@@ -7574,6 +9020,12 @@
             "value": "Фильтри сана барои ёддоштҳои рӯз, пардохтҳои нақшавӣ, пардохтҳои қарз, мақсадҳо ва мувофиқатсияҳо татбиқ намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตัวกรองวันที่ไม่ใช้กับบันทึกประจำวัน การชำระเงินที่วางแผนไว้ การชำระหนี้ เป้าหมาย หรือการกระทบยอด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7615,6 +9067,12 @@
     "privacy.copy.scope.whole": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة البيانات بالكامل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7657,10 +9115,28 @@
             "value": "Toute la base"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסד הנתונים כולו"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा डेटाबेस"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամբողջ տվյալների բազան"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seluruh basis data"
           }
         },
         "it": {
@@ -7735,6 +9211,12 @@
             "value": "Тамоми пойгоҳи додаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ฐานข้อมูลทั้งหมด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7776,6 +9258,12 @@
     "privacy.copy.showPassword": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار كلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7818,10 +9306,28 @@
             "value": "Afficher le mot de passe"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת הסיסמה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड दिखाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ցուցադրել գաղտնաբառը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan kata sandi"
           }
         },
         "it": {
@@ -7896,6 +9402,12 @@
             "value": "Намоиши парол"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงรหัสผ่าน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7937,6 +9449,12 @@
     "privacy.copy.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير نسخة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7979,10 +9497,28 @@
             "value": "Exporter une copie"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא עותק"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी निर्यात करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Արտահանել պատճենը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor salinan"
           }
         },
         "it": {
@@ -8057,6 +9593,12 @@
             "value": "Содироти нусха"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งออกสำเนา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8099,6 +9641,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8141,10 +9689,28 @@
             "value": "Au"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עד תאריך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तक"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ավարտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hingga"
           }
         },
         "it": {
@@ -8219,6 +9785,12 @@
             "value": "То"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถึง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8260,6 +9832,12 @@
     "privacy.copy.working": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ إنشاء النسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8302,10 +9880,28 @@
             "value": "Création de la copie…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק נוצר…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी बनाई जा रही है…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենը ստեղծվում է…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membuat salinan…"
           }
         },
         "it": {
@@ -8380,6 +9976,12 @@
             "value": "Нусха сохта шуда истодааст…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังสร้างสำเนา…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8421,6 +10023,12 @@
     "privacy.demo.back": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العودة إلى بياناتي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8463,10 +10071,28 @@
             "value": "Retour à mes données"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חזרה לנתונים שלי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरे डेटा पर वापस जाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վերադառնալ իմ տվյալներին"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kembali ke Data Saya"
           }
         },
         "it": {
@@ -8541,6 +10167,12 @@
             "value": "Бозгашт ба додаҳои ман"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กลับไปยังข้อมูลของฉัน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8582,6 +10214,12 @@
     "privacy.demo.banner": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات تدريبية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8624,10 +10262,28 @@
             "value": "Données d'entraînement"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נתוני תרגול"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभ्यास डेटा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ուսումնական տվյալներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data latihan"
           }
         },
         "it": {
@@ -8702,6 +10358,12 @@
             "value": "Додаҳои омӯзишӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลฝึกใช้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8743,6 +10405,12 @@
     "privacy.demo.banner.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الأرقام افتراضية. قاعدة بياناتك غير مفتوحة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8785,10 +10453,28 @@
             "value": "Ces chiffres sont inventés. Votre propre base n'est pas ouverte."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המספרים האלה בדויים. מסד הנתונים שלך אינו פתוח."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये आँकड़े काल्पनिक हैं। आपका अपना डेटाबेस खुला नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս թվերը հորինված են։ Ձեր տվյալների բազան բացված չէ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angka ini adalah contoh. Basis data Anda tidak terbuka."
           }
         },
         "it": {
@@ -8863,6 +10549,12 @@
             "value": "Ин рақамҳо сохтаанд. Пойгоҳи додаҳои шумо кушода нест."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตัวเลขเหล่านี้เป็นข้อมูลสมมติ ฐานข้อมูลของคุณไม่ได้เปิดอยู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8905,6 +10597,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8947,10 +10645,28 @@
             "value": "Afficher"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिखाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ցուցադրել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan"
           }
         },
         "it": {
@@ -9025,6 +10741,12 @@
             "value": "Намоиш додан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9066,6 +10788,12 @@
     "privacy.demo.confirm.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُعاد تشغيل التطبيق ببيانات افتراضية. لا تتغير قاعدة بياناتك، ويمكنك العودة بضغطة زر."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9108,10 +10836,28 @@
             "value": "L'app redémarre sur des données fictives. Votre propre base n'est pas touchée, et un bouton vous ramène."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האפליקציה תיפתח מחדש עם נתונים בדויים. מסד הנתונים שלך לא ישתנה, ואפשר לחזור אליו בלחיצת כפתור."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप काल्पनिक डेटा के साथ फिर शुरू होता है। आपके डेटाबेस में कोई बदलाव नहीं होता और एक बटन से आप वापस आ सकते हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հավելվածը կվերագործարկվի հորինված տվյալներով։ Ձեր տվյալների բազան չի փոխվի, և կարող եք վերադառնալ մեկ կոճակով։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App akan dimulai ulang dengan data contoh. Basis data Anda tidak diubah, dan Anda dapat kembali dengan satu tombol."
           }
         },
         "it": {
@@ -9186,6 +10932,12 @@
             "value": "Барнома бо додаҳои сохта аз нав оғоз мешавад. Пойгоҳи додаҳои шумо тағйир намеёбад ва шумо метавонед бо як тугма баргардед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปจะเริ่มใหม่ด้วยข้อมูลสมมติ ฐานข้อมูลของคุณจะไม่เปลี่ยนแปลง และคุณสามารถกลับมาได้ด้วยปุ่มเดียว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9227,6 +10979,12 @@
     "privacy.demo.confirm.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار التطبيق ببيانات تدريبية؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9269,10 +11027,28 @@
             "value": "Afficher l'app sur des données d'entraînement ?"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להציג את האפליקציה עם נתוני תרגול?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभ्यास डेटा पर ऐप दिखाएँ?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ցուցադրե՞լ հավելվածն ուսումնական տվյալներով։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan app dengan data latihan?"
           }
         },
         "it": {
@@ -9347,6 +11123,12 @@
             "value": "Барнома бо додаҳои омӯзишӣ намоиш дода шавад?"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงแอปด้วยข้อมูลฝึกใช้หรือไม่?"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9388,6 +11170,12 @@
     "privacy.export.lock": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشفير (يفتح في OhMyMoney)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9430,10 +11218,28 @@
             "value": "Chiffrer (s'ouvre dans OhMyMoney)"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצפנה (נפתח ב-OhMyMoney)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एन्क्रिप्ट करें (OhMyMoney में खुलता है)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գաղտնագրել (բացվում է OhMyMoney-ում)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enkripsi (dibuka di OhMyMoney)"
           }
         },
         "it": {
@@ -9508,6 +11314,12 @@
             "value": "Рамзгузорӣ кардан (дар OhMyMoney кушода мешавад)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เข้ารหัส (เปิดใน OhMyMoney)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9549,6 +11361,12 @@
     "privacy.journal.clear": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح السجل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9591,10 +11409,28 @@
             "value": "Vider le journal"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניקוי היומן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जर्नल साफ़ करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մաքրել մատյանը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus jurnal"
           }
         },
         "it": {
@@ -9669,6 +11505,12 @@
             "value": "Тоза кардани журнал"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล้างบันทึก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9711,6 +11553,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9753,10 +11601,28 @@
             "value": "Vider"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניקוי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साफ़ करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մաքրել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
           }
         },
         "it": {
@@ -9831,6 +11697,12 @@
             "value": "Тоза кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล้าง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9872,6 +11744,12 @@
     "privacy.journal.clear.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُزال جميع الإدخالات من سجل الفتح."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9914,10 +11792,28 @@
             "value": "Toutes les entrées du journal d'ouverture seront supprimées."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל הרשומות ביומן הפתיחות יוסרו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खोले जाने के जर्नल की सभी प्रविष्टियाँ हटा दी जाएँगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բացումների մատյանի բոլոր գրառումները կհեռացվեն։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua entri dalam jurnal pembukaan akan dihapus."
           }
         },
         "it": {
@@ -9992,6 +11888,12 @@
             "value": "Ҳамаи сабтҳои журнали кушодан тоза мешаванд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการทั้งหมดในบันทึกการเปิดจะถูกลบ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10033,6 +11935,12 @@
     "privacy.journal.clear.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح السجل؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10075,10 +11983,28 @@
             "value": "Vider le journal ?"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לנקות את היומן?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जर्नल साफ़ करें?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մաքրե՞լ մատյանը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus jurnal?"
           }
         },
         "it": {
@@ -10153,6 +12079,12 @@
             "value": "Журнал тоза карда шавад?"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล้างบันทึกหรือไม่?"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10194,6 +12126,12 @@
     "privacy.journal.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد إدخالات بعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10236,10 +12174,28 @@
             "value": "Pas encore de lignes."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין רשומות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई प्रविष्टि नहीं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Դեռ գրառումներ չկան։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada entri."
           }
         },
         "it": {
@@ -10314,6 +12270,12 @@
             "value": "Ҳоло сабте нест."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีรายการ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10355,6 +12317,12 @@
     "privacy.journal.event.exportedCopy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تصدير نسخة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10397,10 +12365,28 @@
             "value": "Une copie a été exportée"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק יוצא"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी निर्यात की गई"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենն արտահանվել է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan diekspor"
           }
         },
         "it": {
@@ -10475,6 +12461,12 @@
             "value": "Нусха содир шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งออกสำเนาแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10516,6 +12508,12 @@
     "privacy.journal.event.hiddenShown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إظهار الحسابات المخفية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10558,10 +12556,28 @@
             "value": "Comptes masqués affichés"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות מוסתרים הוצגו"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छिपे खाते दिखाए गए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Թաքցված հաշիվները ցուցադրվել են"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun tersembunyi ditampilkan"
           }
         },
         "it": {
@@ -10636,6 +12652,12 @@
             "value": "Ҳисобҳои пинҳонӣ намоён шуданд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงบัญชีที่ซ่อนอยู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10677,6 +12699,12 @@
     "privacy.journal.event.locked": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم القفل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10719,10 +12747,28 @@
             "value": "Verrouillée"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ננעל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉक किया गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կողպվել է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikunci"
           }
         },
         "it": {
@@ -10797,6 +12843,12 @@
             "value": "Қулф шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล็อคแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10838,6 +12890,12 @@
     "privacy.journal.event.opened": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم فتح التطبيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10880,10 +12938,28 @@
             "value": "App ouverte"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האפליקציה נפתחה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप खोला गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հավելվածը բացվել է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App dibuka"
           }
         },
         "it": {
@@ -10958,6 +13034,12 @@
             "value": "Барнома кушода шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดแอปแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10999,6 +13081,12 @@
     "privacy.journal.event.readOnlyOff": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إيقاف نمط العرض فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11041,10 +13129,28 @@
             "value": "Mode lecture seule désactivé"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב צפייה בלבד כובה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "केवल देखने का मोड बंद किया गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միայն դիտման ռեժիմն անջատվել է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode hanya lihat dimatikan"
           }
         },
         "it": {
@@ -11119,6 +13225,12 @@
             "value": "Ҳолати танҳо намоиш хомӯш шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิดโหมดดูอย่างเดียวแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11160,6 +13272,12 @@
     "privacy.journal.event.readOnlyOn": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تشغيل نمط العرض فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11202,10 +13320,28 @@
             "value": "Mode lecture seule activé"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב צפייה בלבד הופעל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "केवल देखने का मोड चालू किया गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միայն դիտման ռեժիմը միացվել է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode hanya lihat dinyalakan"
           }
         },
         "it": {
@@ -11280,6 +13416,12 @@
             "value": "Ҳолати танҳо намоиш фаъол шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดโหมดดูอย่างเดียวแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11321,6 +13463,12 @@
     "privacy.journal.event.unlockedPassword": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم فتح القفل بكلمة السر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11363,10 +13511,28 @@
             "value": "Déverrouillée avec le mot de passe"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנעילה בוטלה באמצעות סיסמה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड से अनलॉक किया गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ապակողպվել է գաղտնաբառով"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuka dengan kata sandi"
           }
         },
         "it": {
@@ -11441,6 +13607,12 @@
             "value": "Бо парол кушода шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปลดล็อคด้วยรหัสผ่าน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11482,6 +13654,12 @@
     "privacy.journal.event.unlockedTouchID": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم فتح القفل باستخدام Touch ID"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11524,10 +13702,28 @@
             "value": "Déverrouillée avec Touch ID"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנעילה בוטלה באמצעות Touch ID"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch ID से अनलॉक किया गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ապակողպվել է Touch ID-ով"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuka dengan Touch ID"
           }
         },
         "it": {
@@ -11602,6 +13798,12 @@
             "value": "Бо Touch ID кушода шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปลดล็อคด้วย Touch ID"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11643,6 +13845,12 @@
     "privacy.journal.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحفظ السجل على هذا الـ Mac فقط. يتضمن أوقات الأحداث وأنواعها، دون مبالغ أو أسماء أو عناوين، ولا يُضمّن في النسخ أو الأرشيفات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11685,10 +13893,28 @@
             "value": "Le journal ne vit que sur ce Mac. Il contient des moments et des types d'événements — ni montants, ni noms, ni titres — et il n'entre ni dans une copie ni dans une archive."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היומן נשמר רק ב-Mac הזה. הוא כולל את מועדי האירועים וסוגיהם, ללא סכומים, שמות או כותרות, ואינו נכלל בעותק או בארכיון."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जर्नल केवल इस Mac पर रहता है। इसमें घटनाओं का समय और प्रकार दर्ज होता है — राशियाँ, नाम या शीर्षक नहीं — और यह कॉपी या आर्काइव में शामिल नहीं होता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մատյանը պահվում է միայն այս Mac-ում։ Այն պարունակում է իրադարձությունների ժամանակն ու տեսակը՝ առանց գումարների, անունների կամ վերնագրերի, և չի ներառվում պատճենում կամ արխիվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jurnal hanya disimpan di Mac ini. Jurnal mencatat waktu dan jenis kejadian, tanpa jumlah, nama, atau judul, dan tidak disertakan dalam salinan atau arsip."
           }
         },
         "it": {
@@ -11763,6 +13989,12 @@
             "value": "Журнал танҳо дар ин Mac нигоҳ дошта мешавад. Он вақт ва навъи рӯйдодҳоро бе маблағҳо ва номҳо сабт мекунад ва ба нусха ё бойгонӣ дохил намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกนี้อยู่บน Mac เครื่องนี้เท่านั้น โดยเก็บเวลาและประเภทของเหตุการณ์ โดยไม่มีจำนวนเงิน ชื่อ หรือชื่อรายการ และจะไม่รวมอยู่ในสำเนาหรือไฟล์เก็บถาวร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11804,6 +14036,12 @@
     "privacy.journal.keep": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتفاظ لمدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11846,10 +14084,28 @@
             "value": "Conserver pendant"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה למשך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतने समय तक रखें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan selama"
           }
         },
         "it": {
@@ -11924,6 +14180,12 @@
             "value": "Муҳлати нигоҳдорӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เก็บไว้เป็นเวลา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11965,6 +14227,48 @@
     "privacy.journal.term": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -12127,6 +14431,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld יום"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ימים"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिन"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिन"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -12140,6 +14486,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld օր"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hari"
                 }
               }
             }
@@ -12391,6 +14749,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld วัน"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -12498,6 +14868,12 @@
     "privacy.journal.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل الفتح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12540,10 +14916,28 @@
             "value": "Journal des ouvertures"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומן פתיחות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खोले जाने का जर्नल"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բացումների մատյան"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jurnal pembukaan"
           }
         },
         "it": {
@@ -12618,6 +15012,12 @@
             "value": "Журнали кушодан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกการเปิด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12659,6 +15059,12 @@
     "privacy.lockedFile.body": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج أي شخص يفتح الملف إلى كلمة السر هذه. لا يمكن استعادتها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12701,10 +15107,28 @@
             "value": "Quiconque ouvre le fichier a besoin de ce mot de passe. Il ne peut pas être récupéré."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסיסמה תידרש לפתיחת הקובץ. אי אפשר לשחזר אותה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल खोलने वाले को इस पासवर्ड की ज़रूरत होगी। इसे वापस नहीं पाया जा सकता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ֆայլը բացելու համար անհրաժեշտ է այս գաղտնաբառը։ Այն հնարավոր չէ վերականգնել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siapa pun yang membuka file ini memerlukan kata sandi ini. Kata sandi tidak dapat dipulihkan."
           }
         },
         "it": {
@@ -12779,6 +15203,12 @@
             "value": "Барои кушодани файл ин парол лозим аст. Онро барқарор кардан мумкин нест."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผู้ที่จะเปิดไฟล์ต้องใช้รหัสผ่านนี้ โดยไม่สามารถกู้คืนรหัสผ่านได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12820,6 +15250,12 @@
     "privacy.lockedFile.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قفل الملف بكلمة سر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12862,10 +15298,28 @@
             "value": "Verrouiller le fichier par un mot de passe"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעילת הקובץ באמצעות סיסמה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल को पासवर्ड से लॉक करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կողպել ֆայլը գաղտնաբառով"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci file dengan kata sandi"
           }
         },
         "it": {
@@ -12940,6 +15394,12 @@
             "value": "Қулф кардани файл бо парол"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล็อคไฟล์ด้วยรหัสผ่าน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12981,6 +15441,12 @@
     "privacy.menu.exportCopy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير نسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13023,10 +15489,28 @@
             "value": "Exporter une copie…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא עותק…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी निर्यात करें…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Արտահանել պատճենը…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor Salinan…"
           }
         },
         "it": {
@@ -13101,6 +15585,12 @@
             "value": "Содироти нусха…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งออกสำเนา…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13142,6 +15632,12 @@
     "privacy.menu.storage": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يعرفه التطبيق…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13184,10 +15680,28 @@
             "value": "Ce que sait l'app…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה האפליקציה יודעת…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप क्या जानता है…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինչ գիտի հավելվածը…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang Diketahui App…"
           }
         },
         "it": {
@@ -13262,6 +15776,12 @@
             "value": "Барнома чӣ медонад…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลที่แอปทราบ…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13303,6 +15823,12 @@
     "privacy.settings.autoHide": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء المبالغ أثناء تسجيل الشاشة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13345,10 +15871,28 @@
             "value": "Masquer les montants pendant l'enregistrement de l'écran"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת סכומים בזמן הקלטת המסך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्क्रीन रिकॉर्ड होने पर राशियाँ छिपाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Թաքցնել գումարները էկրանի ձայնագրման ընթացքում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan jumlah saat layar direkam"
           }
         },
         "it": {
@@ -13423,6 +15967,12 @@
             "value": "Пинҳон кардани маблағҳо ҳангоми сабти экран"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซ่อนจำนวนเงินขณะบันทึกหน้าจอ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13464,6 +16014,12 @@
     "privacy.settings.autoHide.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وكذلك أثناء انعكاس الشاشة أو مشاركتها في مكالمة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13506,10 +16062,28 @@
             "value": "Aussi pendant la recopie de l'écran ou un partage dans un appel."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גם בזמן שיקוף המסך או שיתופו בשיחה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्क्रीन मिरर करने या कॉल में शेयर करने पर भी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նաև էկրանի արտապատկերման կամ զանգի ընթացքում ցուցադրման ժամանակ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juga saat layar dicerminkan atau dibagikan dalam panggilan."
           }
         },
         "it": {
@@ -13584,6 +16158,12 @@
             "value": "Инчунин ҳангоми намоиши экран дар дастгоҳи дигар ё мубодилаи он дар занг."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รวมถึงขณะสะท้อนภาพหน้าจอหรือแชร์หน้าจอในการโทร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13625,6 +16205,12 @@
     "privacy.settings.demo": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار ببيانات تدريبية…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13667,10 +16253,28 @@
             "value": "Afficher les données d'entraînement…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגה עם נתוני תרגול…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभ्यास डेटा पर दिखाएँ…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ցուցադրել ուսումնական տվյալներով…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan dengan Data Latihan…"
           }
         },
         "it": {
@@ -13745,6 +16349,12 @@
             "value": "Намоиш бо додаҳои омӯзишӣ…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงด้วยข้อมูลฝึกใช้…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13786,6 +16396,12 @@
     "privacy.settings.exportCopy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير نسخة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13828,10 +16444,28 @@
             "value": "Exporter une copie…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא עותק…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी निर्यात करें…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Արտահանել պատճենը…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor Salinan…"
           }
         },
         "it": {
@@ -13906,6 +16540,12 @@
             "value": "Содироти нусха…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งออกสำเนา…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13947,6 +16587,12 @@
     "privacy.settings.hand": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13989,10 +16635,28 @@
             "value": "Remise à quelqu'un"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסירת נתונים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सौंपना"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոխանցում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyerahan"
           }
         },
         "it": {
@@ -14067,6 +16731,12 @@
             "value": "Супоридан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การส่งต่อ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14108,6 +16778,12 @@
     "privacy.settings.hand.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقفل النسخة بكلمة سر؛ وتبقى البيانات الأصلية دون تغيير. البيانات التدريبية أرقام افتراضية، ولا تُفتح قاعدة بياناتك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14150,10 +16826,28 @@
             "value": "Une copie est verrouillée par un mot de passe ; l'original reste inchangé. Les données d'entraînement sont des chiffres inventés, et votre propre base n'est pas ouverte."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העותק נעול באמצעות סיסמה והמקור נשאר ללא שינוי. נתוני התרגול הם מספרים בדויים, ומסד הנתונים שלך אינו נפתח."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉपी पासवर्ड से लॉक होती है; मूल में कोई बदलाव नहीं होता। अभ्यास डेटा काल्पनिक आँकड़े हैं और आपका डेटाबेस नहीं खोला जाता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճենը կողպվում է գաղտնաբառով, իսկ բնօրինակը մնում է անփոփոխ։ Ուսումնական տվյալները հորինված են, իսկ ձեր տվյալների բազան չի բացվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan dikunci dengan kata sandi; data asli tidak berubah. Data latihan berisi angka contoh, dan basis data Anda tidak dibuka."
           }
         },
         "it": {
@@ -14228,6 +16922,12 @@
             "value": "Нусха бо парол қулф мешавад; асл бетағйир мемонад. Додаҳои омӯзишӣ рақамҳои сохтаанд ва пойгоҳи додаҳои шумо кушода намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนาจะล็อคด้วยรหัสผ่าน ส่วนต้นฉบับจะไม่เปลี่ยนแปลง ข้อมูลฝึกใช้เป็นตัวเลขสมมติ และจะไม่เปิดฐานข้อมูลของคุณ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14269,6 +16969,12 @@
     "privacy.settings.journal": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل الفتح…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14311,10 +17017,28 @@
             "value": "Journal des ouvertures…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומן פתיחות…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खोले जाने का जर्नल…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բացումների մատյան…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jurnal pembukaan…"
           }
         },
         "it": {
@@ -14389,6 +17113,12 @@
             "value": "Журнали кушодан…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกการเปิด…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14430,6 +17160,12 @@
     "privacy.settings.knows": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يعرفه التطبيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14472,10 +17208,28 @@
             "value": "Ce que sait l'app"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה האפליקציה יודעת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप क्या जानता है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինչ գիտի հավելվածը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang diketahui app"
           }
         },
         "it": {
@@ -14550,6 +17304,12 @@
             "value": "Барнома чӣ медонад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลที่แอปทราบ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14591,6 +17351,12 @@
     "privacy.settings.knows.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يظهر السجل والأعداد هنا فقط؛ ولا تُرسل إلى أي مكان."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14633,10 +17399,28 @@
             "value": "Le journal et les compteurs ne sont affichés qu'ici ; ils ne sont envoyés nulle part."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היומן והספירות מוצגים כאן בלבד ואינם נשלחים לשום מקום."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जर्नल और गिनतियाँ केवल यहाँ दिखाई जाती हैं; इन्हें कहीं भेजा नहीं जाता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մատյանն ու քանակները ցուցադրվում են միայն այստեղ և ոչ մի տեղ չեն ուղարկվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jurnal dan jumlah hanya ditampilkan di sini; tidak dikirim ke mana pun."
           }
         },
         "it": {
@@ -14711,6 +17495,12 @@
             "value": "Журнал ва шумораҳо танҳо дар ин ҷо намоиш дода мешаванд; онҳо ба ҳеҷ ҷо фиристода намешаванд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกและจำนวนจะแสดงที่นี่เท่านั้น โดยไม่มีการส่งไปที่ใด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14752,6 +17542,12 @@
     "privacy.settings.lock": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القفل وكلمة السر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14794,10 +17590,28 @@
             "value": "Verrou et mot de passe…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעילה וסיסמה…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉक और पासवर्ड…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կողպում և գաղտնաբառ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci dan kata sandi…"
           }
         },
         "it": {
@@ -14872,6 +17686,12 @@
             "value": "Қулф ва парол…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การล็อกและรหัสผ่าน…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14913,6 +17733,12 @@
     "privacy.settings.readOnly": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض فقط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14955,10 +17781,28 @@
             "value": "Consultation seule"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צפייה בלבד"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "केवल देखें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միայն դիտում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya lihat"
           }
         },
         "it": {
@@ -15033,6 +17877,12 @@
             "value": "Танҳо намоиш"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดูอย่างเดียว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15074,6 +17924,12 @@
     "privacy.settings.readOnly.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض التطبيق كل شيء دون تغيير أي شيء."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15116,10 +17972,28 @@
             "value": "L'app affiche tout et ne modifie rien."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היישום מציג הכול ואינו משנה דבר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप सब कुछ दिखाता है और कुछ भी नहीं बदलता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հավելվածը ցույց է տալիս ամեն ինչ՝ առանց փոփոխելու։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi menampilkan semuanya tanpa mengubah apa pun."
           }
         },
         "it": {
@@ -15194,6 +18068,12 @@
             "value": "Барнома ҳама чизро нишон медиҳад ва чизеро тағйир намедиҳад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปแสดงข้อมูลทั้งหมดโดยไม่เปลี่ยนแปลง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15236,6 +18116,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشاشة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15278,10 +18164,28 @@
             "value": "Écran"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्क्रीन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Էկրան"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layar"
           }
         },
         "it": {
@@ -15356,6 +18260,12 @@
             "value": "Экран"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หน้าจอ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15397,6 +18307,12 @@
     "privacy.settings.storage": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البيانات المخزنة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15439,10 +18355,28 @@
             "value": "Ce qui est stocké…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה נשמר…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या संग्रहित है…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինչ է պահվում…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang disimpan…"
           }
         },
         "it": {
@@ -15517,6 +18451,12 @@
             "value": "Чӣ нигоҳ дошта мешавад…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลที่จัดเก็บ…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15559,6 +18499,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرفقات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15601,10 +18547,28 @@
             "value": "Pièces jointes"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अटैचमेंट"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կցորդներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lampiran"
           }
         },
         "it": {
@@ -15679,6 +18643,12 @@
             "value": "Замимаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์แนบ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15720,6 +18690,12 @@
     "privacy.storage.backups": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15762,10 +18738,28 @@
             "value": "Copies"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותקים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रतियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճեններ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan"
           }
         },
         "it": {
@@ -15840,6 +18834,12 @@
             "value": "Нусхаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15882,6 +18882,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخ"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسختان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نسخة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -16044,6 +19086,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "עותק אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld עותקים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שני עותקים (%lld)"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld प्रति"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld प्रतियाँ"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -16057,6 +19141,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld պատճեն"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld salinan"
                 }
               }
             }
@@ -16308,6 +19404,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld สำเนา"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -16415,6 +19523,48 @@
     "privacy.storage.count.files": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملف"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملف"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملف"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -16577,6 +19727,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "קובץ אחד (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld קבצים"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שני קבצים (%lld)"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld फ़ाइल"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld फ़ाइलें"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -16590,6 +19782,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld ֆայլ"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file"
                 }
               }
             }
@@ -16841,6 +20045,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ไฟล์"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -16948,6 +20164,48 @@
     "privacy.storage.count.lines": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أسطر"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطرًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطران"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -17110,6 +20368,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שורה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי שורות (%lld)"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्ति"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्तियाँ"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -17123,6 +20423,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld տող"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld baris"
                 }
               }
             }
@@ -17374,6 +20686,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld บรรทัด"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -17481,6 +20805,48 @@
     "privacy.storage.count.records": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجلات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجلًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجلان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سجل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -17643,6 +21009,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "רשומה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld רשומות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי רשומות (%lld)"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld रिकॉर्ड"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld रिकॉर्ड"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -17656,6 +21064,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld գրառում"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld catatan"
                 }
               }
             }
@@ -17907,6 +21327,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -18014,6 +21446,12 @@
     "privacy.storage.database": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة البيانات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18056,10 +21494,28 @@
             "value": "Base de données"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסד נתונים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटाबेस"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տվյալների բազա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basis data"
           }
         },
         "it": {
@@ -18134,6 +21590,12 @@
             "value": "Пойгоҳи додаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ฐานข้อมูล"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -18175,6 +21637,12 @@
     "privacy.storage.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تظهر الأعداد والأحجام فقط هنا. لا يُرسل أي شيء إلى أي مكان."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18217,10 +21685,28 @@
             "value": "Seuls les compteurs et les tailles sont affichés ici. Rien n'est envoyé nulle part."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצגים כאן רק מספרים וגדלים. שום דבר לא נשלח לשום מקום."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यहाँ केवल संख्या और आकार दिखाए जाते हैं। कुछ भी कहीं भेजा नहीं जाता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այստեղ ցուցադրվում են միայն քանակներն ու չափերը։ Ոչինչ ոչ մի տեղ չի ուղարկվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya jumlah dan ukuran yang ditampilkan di sini. Tidak ada yang dikirim ke mana pun."
           }
         },
         "it": {
@@ -18295,6 +21781,12 @@
             "value": "Дар ин ҷо танҳо шумора ва ҳаҷм нишон дода мешаванд. Ҳеҷ чиз ба ҷое фиристода намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงเฉพาะจำนวนและขนาด ไม่มีการส่งข้อมูลออกไป"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -18336,6 +21828,12 @@
     "privacy.storage.journal": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل مرات الفتح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18378,10 +21876,28 @@
             "value": "Journal des ouvertures"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומן פתיחות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खोलने का लॉग"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բացումների մատյան"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat pembukaan"
           }
         },
         "it": {
@@ -18456,6 +21972,12 @@
             "value": "Журнали кушоданҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกการเปิด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -18497,6 +22019,12 @@
     "privacy.storage.records": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السجلات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18539,10 +22067,28 @@
             "value": "Enregistrements"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשומות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्ड"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գրառումներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan"
           }
         },
         "it": {
@@ -18617,6 +22163,12 @@
             "value": "Сабтҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -18658,6 +22210,12 @@
     "privacy.storage.tables": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب الجدول"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18700,10 +22258,28 @@
             "value": "Par table"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי טבלה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टेबल के अनुसार"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ըստ աղյուսակի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menurut tabel"
           }
         },
         "it": {
@@ -18778,6 +22354,12 @@
             "value": "Аз рӯи ҷадвал"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แยกตามตาราง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -18819,6 +22401,12 @@
     "privacy.storage.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يعرفه التطبيق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -18861,10 +22449,28 @@
             "value": "Ce que sait l'app"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה היישום יודע"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप क्या जानता है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինչ գիտի հավելվածը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang diketahui aplikasi"
           }
         },
         "it": {
@@ -18939,6 +22545,12 @@
             "value": "Барнома чӣ медонад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลที่แอปมี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -18980,6 +22592,12 @@
     "privacy.storage.total": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإجمالي على القرص"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19022,10 +22640,28 @@
             "value": "Total sur le disque"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סה״כ בדיסק"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिस्क पर कुल"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ընդամենը սկավառակի վրա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total di disk"
           }
         },
         "it": {
@@ -19100,6 +22736,12 @@
             "value": "Ҳамагӣ дар диск"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พื้นที่ที่ใช้ทั้งหมด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -19141,6 +22783,12 @@
     "privacy.storage.unit.bytes": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بايت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19183,10 +22831,28 @@
             "value": "o"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
           }
         },
         "it": {
@@ -19261,6 +22927,12 @@
             "value": "B"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -19302,6 +22974,12 @@
     "privacy.storage.unit.gb": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غ.ب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19344,10 +23022,28 @@
             "value": "Go"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "ԳԲ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
           }
         },
         "it": {
@@ -19422,6 +23118,12 @@
             "value": "GB"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -19463,6 +23165,12 @@
     "privacy.storage.unit.kb": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ك.ب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19505,10 +23213,28 @@
             "value": "Ko"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KB"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KB"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "ԿԲ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KB"
           }
         },
         "it": {
@@ -19583,6 +23309,12 @@
             "value": "KB"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KB"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -19624,6 +23356,12 @@
     "privacy.storage.unit.mb": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "م.ب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19666,10 +23404,28 @@
             "value": "Mo"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "ՄԲ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
           }
         },
         "it": {
@@ -19744,6 +23500,12 @@
             "value": "MB"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -19785,6 +23547,12 @@
     "privacy.storage.where": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموقع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19827,10 +23595,28 @@
             "value": "Où il se trouve"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कहाँ रखा है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Որտեղ է պահվում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi"
           }
         },
         "it": {
@@ -19905,6 +23691,12 @@
             "value": "Ҷойгиршавӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตำแหน่งที่จัดเก็บ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -19946,6 +23738,12 @@
     "privacy.storage.where.backups": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -19988,10 +23786,28 @@
             "value": "Copies"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותקים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रतियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատճեններ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan"
           }
         },
         "it": {
@@ -20066,6 +23882,12 @@
             "value": "Нусхаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -20107,6 +23929,12 @@
     "privacy.storage.where.data": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجلد البيانات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20149,10 +23977,28 @@
             "value": "Dossier des données"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיקיית הנתונים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटा फ़ोल्डर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տվյալների պանակ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder data"
           }
         },
         "it": {
@@ -20227,6 +24073,12 @@
             "value": "Ҷузвдони додаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โฟลเดอร์ข้อมูล"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -20268,6 +24120,12 @@
     "privacy.storage.where.footer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُعرض المسارات فقط؛ ولا تُحفظ في قاعدة البيانات أو الأرشيف."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20310,10 +24168,28 @@
             "value": "Les chemins ne sont qu'affichés : la base et l'archive ne les contiennent pas."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנתיבים מוצגים בלבד; הם אינם נשמרים במסד הנתונים או בארכיון."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पाथ केवल दिखाए जाते हैं; वे डेटाबेस और आर्काइव में नहीं रखे जाते।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ուղիները միայն ցուցադրվում են․ դրանք չեն պահվում տվյալների բազայում կամ արխիվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jalur hanya ditampilkan; basis data dan arsip tidak menyimpannya."
           }
         },
         "it": {
@@ -20388,6 +24264,12 @@
             "value": "Масирҳо танҳо нишон дода мешаванд: онҳо дар пойгоҳи додаҳо ва бойгонӣ нигоҳ дошта намешаванд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เส้นทางจะแสดงไว้เท่านั้น โดยไม่ได้จัดเก็บไว้ในฐานข้อมูลหรือไฟล์เก็บถาวร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -20429,6 +24311,12 @@
     "privacy.storage.where.mirror": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجلد النسخ المطابقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -20471,10 +24359,28 @@
             "value": "Dossier des copies miroir"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיקיית עותקים משוקפים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिरर प्रतियों का फ़ोल्डर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հայելային պատճենների պանակ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder salinan cermin"
           }
         },
         "it": {
@@ -20547,6 +24453,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ҷузвдони нусхаҳои оинавӣ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โฟลเดอร์สำเนามิเรอร์"
           }
         },
         "tr": {

@@ -4,6 +4,12 @@
     "migration.account.new": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب جديد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,28 @@
             "value": "nouveau compte"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון חדש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया खाता"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "նոր հաշիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "akun baru"
           }
         },
         "it": {
@@ -124,6 +148,12 @@
             "value": "ҳисоби нав"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีใหม่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -166,6 +196,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدم النقل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -208,10 +244,28 @@
             "value": "Ne pas déplacer"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא להעביר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "न लाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չտեղափոխել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan pindahkan"
           }
         },
         "it": {
@@ -286,6 +340,12 @@
             "value": "Интиқол надиҳед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ย้าย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -328,6 +388,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب بلا اسم في الملف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -370,10 +436,28 @@
             "value": "Compte non nommé dans le fichier"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ללא שם בקובץ"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल में खाते का नाम नहीं है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշվի անունը ֆայլում նշված չէ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun tanpa nama di file"
           }
         },
         "it": {
@@ -448,6 +532,12 @@
             "value": "Ҳисоб дар файл ном надорад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีที่ไม่มีชื่อในไฟล์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -490,6 +580,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحسابات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -532,10 +628,28 @@
             "value": "Comptes"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाते"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշիվներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun"
           }
         },
         "it": {
@@ -610,6 +724,12 @@
             "value": "Ҳисобҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -652,6 +772,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد وجهة معاملات كل حساب من التطبيق الآخر. يستثني «عدم النقل» المعاملات. لا تظهر الحسابات المخفية إلا عند إظهارها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -694,10 +820,28 @@
             "value": "Où vont les opérations de chaque compte de l'autre app. « Ne pas déplacer » les laisse de côté. Les comptes masqués ne sont proposés que lorsqu'ils sont affichés."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאן יועברו הפעולות של כל חשבון מהיישום האחר. בחירה ב״לא להעביר״ תשאיר אותן בחוץ. חשבונות מוסתרים מוצעים רק כשהם מוצגים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे ऐप के प्रत्येक खाते के लेन-देन कहाँ जाएँगे। «न लाएँ» चुनने पर वे छोड़ दिए जाएँगे। छिपे खाते केवल दिखाए जाने पर उपलब्ध होते हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Որ հաշիվ տեղափոխել մյուս հավելվածի յուրաքանչյուր հաշվի գործարքները։ «Չտեղափոխել» ընտրելու դեպքում դրանք բաց կթողնվեն։ Թաքցված հաշիվներն առաջարկվում են միայն ցուցադրման ժամանակ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan transaksi dari setiap akun di app lain. «Jangan pindahkan» mengecualikannya. Akun tersembunyi hanya tersedia saat ditampilkan."
           }
         },
         "it": {
@@ -772,6 +916,12 @@
             "value": "Амалиёти ҳар ҳисоби барномаи дигар ба куҷо мегузарад. «Интиқол надиҳед» онҳоро сарфи назар мекунад. Ҳисобҳои пинҳон танҳо ҳангоми намоён буданашон пешниҳод мешаванд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกบัญชีที่จะรับรายการจากแต่ละบัญชีในแอปอื่น เลือก «ไม่ย้าย» เพื่อข้ามรายการ บัญชีที่ซ่อนอยู่จะเลือกได้เมื่อแสดงอยู่เท่านั้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -814,6 +964,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف آخر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -856,10 +1012,28 @@
             "value": "Un autre fichier…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ אחר…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरी फ़ाइल…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այլ ֆայլ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Lain…"
           }
         },
         "it": {
@@ -934,6 +1108,12 @@
             "value": "Файли дигар…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์อื่น…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -976,6 +1156,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1018,10 +1204,28 @@
             "value": "Importer"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ले आएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տեղափոխել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan"
           }
         },
         "it": {
@@ -1096,6 +1300,12 @@
             "value": "Ворид кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายเข้า"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1138,6 +1348,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1180,10 +1396,28 @@
             "value": "Catégories"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "श्रेणियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կատեգորիաներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori"
           }
         },
         "it": {
@@ -1258,6 +1492,12 @@
             "value": "Категорияҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมวดหมู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1300,6 +1540,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئات مفقودة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إنشاء %lld فئة مفقودة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1462,6 +1744,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יצירת קטגוריה חסרה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יצירת %lld קטגוריות חסרות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יצירת %lld קטגוריות חסרות"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld अनुपलब्ध श्रेणी बनाएँ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld अनुपलब्ध श्रेणियाँ बनाएँ"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -1475,6 +1799,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Ստեղծել %lld բացակայող կատեգորիա"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Buat %lld kategori yang belum ada"
                 }
               }
             }
@@ -1726,6 +2062,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "สร้างหมวดหมู่ที่ขาดไป %lld หมวดหมู่"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -1834,6 +2182,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُطابق الفئات حسب الاسم والمعنى («تناول الطعام بالخارج» ← «المقاهي»). تُنشأ فئة جديدة فقط عند اختيار «إنشاء»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1876,10 +2230,28 @@
             "value": "Appariées par nom et sens (« Restaurants » → « Cafés »). Une nouvelle catégorie n'est créée que là où vous choisissez « Créer »."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטגוריות מותאמות לפי שם ומשמעות («אכילה בחוץ» → «בתי קפה»). קטגוריה חדשה נוצרת רק כשבוחרים ב״יצירה״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाम और अर्थ के आधार पर जोड़ी गईं («बाहर खाना» → «कैफ़े»)। नई श्रेणी केवल वहाँ बनती है जहाँ आप «बनाएँ» चुनते हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Համադրվում են ըստ անվան և իմաստի («Սնունդ դրսում» → «Սրճարաններ»)։ Նոր կատեգորիա ստեղծվում է միայն «Ստեղծել» ընտրելու դեպքում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipadankan berdasarkan nama dan arti («Makan di luar» → «Kafe»). Kategori baru hanya dibuat saat Anda memilih «Buat»."
           }
         },
         "it": {
@@ -1954,6 +2326,12 @@
             "value": "Аз рӯи ном ва маъно мувофиқ карда шудаанд («Хӯрок берун аз хона» → «Қаҳвахонаҳо»). Категорияи нав танҳо дар ҷое сохта мешавад, ки «Эҷод кардан»-ро интихоб мекунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จับคู่ตามชื่อและความหมาย («Eating out» → «Cafes») จะสร้างหมวดหมู่ใหม่เฉพาะที่คุณเลือก «สร้าง»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1996,6 +2374,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي الملف على فئات: ستُنقل جميع المعاملات إلى «غير مصنف»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2038,10 +2422,28 @@
             "value": "Le fichier n'a pas de catégories : tout va dans « Non classées »."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין קטגוריות בקובץ: הכל יועבר ל״לא ממוין״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल में कोई श्रेणी नहीं है: सब कुछ «अवर्गीकृत» में जाएगा।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ֆայլում կատեգորիաներ չկան․ ամեն ինչ կտեղափոխվի «Չդասակարգված»։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File tidak memiliki kategori: semua masuk ke «Belum Dikategorikan»."
           }
         },
         "it": {
@@ -2116,6 +2518,12 @@
             "value": "Дар файл категория нест: ҳамааш ба «Бе категория» мегузарад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์ไม่มีหมวดหมู่ ทุกรายการจะไปอยู่ใน «ยังไม่จัดหมวดหมู่»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2158,6 +2566,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2200,10 +2614,28 @@
             "value": "Créer « %@ »"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת «%@»"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» बनाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ստեղծել «%@»"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat «%@»"
           }
         },
         "it": {
@@ -2278,6 +2710,12 @@
             "value": "Эҷоди «%@»"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้าง «%@»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2320,6 +2758,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مصنف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2362,10 +2806,28 @@
             "value": "Non classées"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ממוין"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अवर्गीकृत"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չդասակարգված"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum Dikategorikan"
           }
         },
         "it": {
@@ -2440,6 +2902,12 @@
             "value": "Бе категория"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่จัดหมวดหมู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2482,6 +2950,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار ملف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2524,10 +2998,28 @@
             "value": "Choisir le fichier…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת קובץ…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल चुनें…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ընտրել ֆայլ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih File…"
           }
         },
         "it": {
@@ -2602,6 +3094,12 @@
             "value": "Интихоби файл…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกไฟล์…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2644,6 +3142,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2686,10 +3190,28 @@
             "value": "Terminé"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ण"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատրաստ է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesai"
           }
         },
         "it": {
@@ -2764,6 +3286,12 @@
             "value": "Тайёр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสร็จสิ้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2806,6 +3334,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد محتوى كل عمود. سيُحفظ اختيارك للملف التالي ذي الأعمدة نفسها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2848,10 +3382,28 @@
             "value": "Ce que contient chaque colonne. Votre choix est retenu pour le prochain fichier aux mêmes colonnes."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה מכילה כל עמודה. הבחירה תישמר לקובץ הבא עם אותן עמודות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर कॉलम में क्या है। समान कॉलम वाली अगली फ़ाइल के लिए आपकी पसंद याद रखी जाएगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինչ տվյալներ է պարունակում յուրաքանչյուր սյունակ։ Ընտրությունը կհիշվի նույն սյունակներով հաջորդ ֆայլի համար։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isi setiap kolom. Pilihan Anda diingat untuk file berikutnya dengan kolom yang sama."
           }
         },
         "it": {
@@ -2926,6 +3478,12 @@
             "value": "Мазмуни ҳар сутун. Интихоби шумо барои файли навбатӣ бо ҳамин сутунҳо нигоҳ дошта мешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกข้อมูลในแต่ละคอลัมน์ ระบบจะจำตัวเลือกสำหรับไฟล์ถัดไปที่มีคอลัมน์เหมือนกัน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2968,6 +3526,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر عمود التاريخ والمبلغ (أو عمودي الدخل والمصروف)."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3010,10 +3574,28 @@
             "value": "Choisissez la colonne de date et le montant (ou les colonnes revenus et dépenses)."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור את עמודת התאריך ואת עמודת הסכום (או את עמודות ההכנסה וההוצאה)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तारीख़ और राशि का कॉलम चुनें (या आय और व्यय के कॉलम चुनें)।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ընտրեք ամսաթվի և գումարի սյունակները կամ եկամտի և ծախսի սյունակները։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih kolom tanggal dan jumlah (atau kolom pemasukan dan pengeluaran)."
           }
         },
         "it": {
@@ -3088,6 +3670,12 @@
             "value": "Сутуни сана ва маблағро (ё сутунҳои даромад ва хароҷотро) интихоб кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกคอลัมน์วันที่และจำนวนเงิน หรือคอลัมน์รายรับและรายจ่าย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3130,6 +3718,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعاملات المقروءة: %lld · الأسطر غير المقروءة: %lld"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3172,10 +3766,28 @@
             "value": "Opérations lues : %lld · lignes non lues : %lld"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות שנקראו: %lld · שורות שלא נקראו: %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पढ़े गए लेन-देन: %lld · न पढ़ी गई पंक्तियाँ: %lld"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կարդացված գործարքներ՝ %lld · չկարդացված տողեր՝ %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transaksi terbaca: %lld · baris tidak terbaca: %lld"
           }
         },
         "it": {
@@ -3250,6 +3862,12 @@
             "value": "Амалиёти хондашуда: %lld · сатрҳои хонданашуда: %lld"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่านรายการแล้ว: %lld · อ่านบรรทัดไม่ได้: %lld"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3292,6 +3910,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تواريخ مثل 03/04"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3334,10 +3958,28 @@
             "value": "Dates du type 03/04"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריכים כמו 03/04"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "03/04 जैसी तारीख़ें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "03/04 ձևաչափով ամսաթվեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanggal seperti 03/04"
           }
         },
         "it": {
@@ -3412,6 +4054,12 @@
             "value": "Санаҳо ба монанди 03/04"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันที่แบบ 03/04"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3454,6 +4102,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم، ثم الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3496,10 +4150,28 @@
             "value": "jour, puis mois"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יום, ואז חודש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले दिन, फिर महीना"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "նախ՝ օրը, ապա՝ ամիսը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hari, lalu bulan"
           }
         },
         "it": {
@@ -3574,6 +4246,12 @@
             "value": "аввал рӯз, баъд моҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันก่อนเดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3616,6 +4294,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر، ثم اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3658,10 +4342,28 @@
             "value": "mois, puis jour"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש, ואז יום"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले महीना, फिर दिन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "նախ՝ ամիսը, ապա՝ օրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bulan, lalu hari"
           }
         },
         "it": {
@@ -3736,6 +4438,12 @@
             "value": "аввал моҳ, баъд рӯз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เดือนก่อนวัน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3778,6 +4486,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موجودة بالفعل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3820,10 +4534,28 @@
             "value": "déjà présente"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר קיימת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले से मौजूद"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "արդեն կա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sudah ada"
           }
         },
         "it": {
@@ -3898,6 +4630,12 @@
             "value": "аллакай мавҷуд аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีอยู่แล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3940,6 +4678,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُدخلت يدويًا؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3982,10 +4726,28 @@
             "value": "saisie à la main ?"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוזנה ידנית?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हाथ से दर्ज?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "մուտքագրվա՞ծ է ձեռքով"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dimasukkan manual?"
           }
         },
         "it": {
@@ -4060,6 +4822,12 @@
             "value": "дастӣ ворид шудааст?"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนเองหรือไม่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4102,6 +4870,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقرب سعر صرف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4144,10 +4918,28 @@
             "value": "taux le plus proche"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השער הקרוב ביותר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निकटतम दर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "մոտակա փոխարժեք"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kurs terdekat"
           }
         },
         "it": {
@@ -4222,6 +5014,12 @@
             "value": "қурби наздиктарин"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัตราที่ใกล้ที่สุด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4264,6 +5062,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جديدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4306,10 +5110,28 @@
             "value": "nouvelle"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חדשה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "նոր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baru"
           }
         },
         "it": {
@@ -4384,6 +5206,12 @@
             "value": "нав"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใหม่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4426,6 +5254,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد سعر صرف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4468,10 +5302,28 @@
             "value": "pas de taux"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין שער"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दर उपलब्ध नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "փոխարժեք չկա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak ada kurs"
           }
         },
         "it": {
@@ -4546,6 +5398,12 @@
             "value": "қурб нест"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีอัตรา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4588,6 +5446,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئات جديدة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئت %lld فئة جديدة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -4750,6 +5650,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "נוצרה קטגוריה חדשה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "נוצרו %lld קטגוריות חדשות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "נוצרו %lld קטגוריות חדשות"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld नई श्रेणी बनाई गई"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld नई श्रेणियाँ बनाई गईं"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -4763,6 +5705,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Ստեղծվել է %lld նոր կատեգորիա"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kategori baru dibuat"
                 }
               }
             }
@@ -5014,6 +5968,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "สร้างหมวดหมู่ใหม่ %lld หมวดหมู่แล้ว"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -5121,6 +6087,12 @@
     "migration.done.reconcile": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقق من الأرصدة: قد تختلف عن أرصدة البنك بعد النقل. طابق كل حساب مرة واحدة في «الحسابات»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5163,10 +6135,28 @@
             "value": "Vérifiez les soldes : après un transfert, ils peuvent différer de ceux de la banque. Ne comptez chaque compte qu’une fois dans Comptes."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את היתרות: לאחר ההעברה הן עשויות להיות שונות מהיתרות בבנק. יש לספור כל חשבון פעם אחת ב״חשבונות״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेष राशि जाँचें: लेन-देन लाने के बाद यह बैंक से अलग हो सकती है। खातों में हर खाते की एक बार गणना करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ստուգեք մնացորդները․ տեղափոխումից հետո դրանք կարող են տարբերվել բանկի տվյալներից։ «Հաշիվներ» բաժնում յուրաքանչյուր հաշիվ հաշվեք մեկ անգամ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa saldo: setelah dipindahkan, saldo mungkin berbeda dari bank. Hitung setiap akun sekali di Akun."
           }
         },
         "it": {
@@ -5241,6 +6231,12 @@
             "value": "Бақияи ҳисобҳоро санҷед: пас аз интиқол онҳо метавонанд аз бақияи бонк фарқ кунанд. Ҳар ҳисобро дар «Ҳисобҳо» як бор ҳисоб кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบยอดคงเหลือ หลังย้าย ยอดอาจต่างจากธนาคาร ให้นับยอดแต่ละบัญชีหนึ่งครั้งในบัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5283,6 +6279,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نُقلت %lld معاملة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -5445,6 +6483,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "הועברה פעולה אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "הועברו %lld פעולות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "הועברו %lld פעולות"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld लेन-देन लाया गया"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld लेन-देन लाए गए"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -5458,6 +6538,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Տեղափոխվել է %lld գործարք"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transaksi dipindahkan"
                 }
               }
             }
@@ -5709,6 +6801,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ย้ายเข้าแล้ว %lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -5817,6 +6921,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر تحرير ← تراجع (⌘Z) للتراجع عن النقل بالكامل. تتوفر نسخة قاعدة البيانات التي أُنشئت قبل النقل ضمن النسخ الاحتياطية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5859,10 +6969,28 @@
             "value": "Modifier → Annuler (⌘Z) reprend tout l'import. La copie de la base faite avant figure parmi les sauvegardes."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכה → ביטול (⌘Z) מבטל את כל ההעברה. העותק של מסד הנתונים שנוצר לפני ההעברה נמצא בין הגיבויים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संपादन → पूर्ववत करें (⌘Z) से पूरा आयात पूर्ववत हो जाएगा। इससे पहले बनाई गई डेटाबेस की प्रति बैकअप में है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Խմբագրել → Հետարկել (⌘Z) հրամանով կարող եք հետարկել ամբողջ տեղափոխումը։ Մինչ տեղափոխումը ստեղծված տվյալների շտեմարանի պատճենը պահուստային պատճենների թվում է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit → Urungkan (⌘Z) membatalkan seluruh pemindahan. Salinan basis data sebelum pemindahan tersedia di cadangan."
           }
         },
         "it": {
@@ -5937,6 +7065,12 @@
             "value": "Таҳрир → Бекор кардан (⌘Z) тамоми воридкуниро бекор мекунад. Нусхаи пойгоҳи додаҳо, ки пеш аз воридкунӣ сохта шудааст, дар нусхаҳои эҳтиётӣ аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือก แก้ไข → เลิกทำ (⌘Z) เพื่อย้อนการย้ายทั้งหมด สำเนาฐานข้อมูลก่อนย้ายอยู่ในข้อมูลสำรอง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5979,6 +7113,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر «تراجع» للتراجع عن النقل بالكامل. تتوفر نسخة قاعدة البيانات التي أُنشئت قبل النقل ضمن النسخ الاحتياطية."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6021,10 +7161,28 @@
             "value": "« Annuler » reprend tout l'import. La copie de la base faite avant figure parmi les sauvegardes."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "״ביטול״ מבטל את כל ההעברה. העותק של מסד הנתונים שנוצר לפני ההעברה נמצא בין הגיבויים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“पूर्ववत करें” से पूरा आयात पूर्ववत हो जाएगा। इससे पहले बनाई गई डेटाबेस की प्रति बैकअप में है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«Հետարկել» հրամանով կարող եք հետարկել ամբողջ տեղափոխումը։ Մինչ տեղափոխումը ստեղծված տվյալների շտեմարանի պատճենը պահուստային պատճենների թվում է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Urungkan” membatalkan seluruh pemindahan. Salinan basis data sebelum pemindahan tersedia di cadangan."
           }
         },
         "it": {
@@ -6099,6 +7257,12 @@
             "value": "“Бекор кардан” тамоми воридкуниро бекор мекунад. Нусхаи пойгоҳи додаҳо, ки пеш аз воридкунӣ сохта шудааст, дар нусхаҳои эҳтиётӣ аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือก “เลิกทำ” เพื่อย้อนการย้ายทั้งหมด สำเนาฐานข้อมูลก่อนย้ายอยู่ในข้อมูลสำรอง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6141,6 +7305,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف CSV أو Excel (.xlsx) من CoinKeeper أو Zenmoney أو Money Manager، أو أي جدول يحتوي على تاريخ ومبلغ. لجدول Numbers، صدّره أولًا إلى CSV أو Excel."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6183,10 +7353,28 @@
             "value": "CSV ou Excel (.xlsx) de CoinKeeper, Zenmoney, Money Manager, ou tout tableau avec une date et un montant. Un tableau Numbers : exportez-le d'abord en CSV ou Excel."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ CSV או Excel ‏(.xlsx) מ-CoinKeeper, Zenmoney, Money Manager או כל טבלה עם תאריך וסכום. יש לייצא טבלת Numbers תחילה ל-CSV או ל-Excel."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CoinKeeper, Zenmoney, Money Manager से CSV या Excel (.xlsx), या तारीख़ और राशि वाली कोई भी तालिका चुनें। Numbers तालिका को पहले CSV या Excel में निर्यात करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "CSV կամ Excel (.xlsx) ֆայլ CoinKeeper-ից, Zenmoney-ից, Money Manager-ից կամ ամսաթիվ և գումար պարունակող ցանկացած աղյուսակ։ Numbers աղյուսակը նախ արտահանեք CSV կամ Excel ձևաչափով։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV atau Excel (.xlsx) dari CoinKeeper, Zenmoney, Money Manager, atau tabel apa pun dengan tanggal dan jumlah. Untuk tabel Numbers, ekspor dahulu ke CSV atau Excel."
           }
         },
         "it": {
@@ -6261,6 +7449,12 @@
             "value": "CSV ё Excel (.xlsx) аз CoinKeeper, Zenmoney, Money Manager ё ҳар ҷадвале бо сана ва маблағ. Ҷадвали Numbers-ро аввал ба CSV ё Excel содир кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์ CSV หรือ Excel (.xlsx) จาก CoinKeeper, Zenmoney, Money Manager หรือตารางใดๆ ที่มีวันที่และจำนวนเงิน สำหรับตาราง Numbers ให้ส่งออกเป็น CSV หรือ Excel ก่อน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6303,6 +7497,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر ملفًا مُصدّرًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6345,10 +7545,28 @@
             "value": "Choisissez un fichier d'export"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת קובץ לייבוא"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निर्यात की गई फ़ाइल चुनें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ընտրեք արտահանված ֆայլը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih file ekspor"
           }
         },
         "it": {
@@ -6423,6 +7641,12 @@
             "value": "Файли содиршударо интихоб кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกไฟล์ที่ส่งออก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6465,6 +7689,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم النقل ولم تُكتب أي بيانات. راجع السجل لمعرفة السبب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6507,10 +7737,28 @@
             "value": "Rien n'a été importé, rien n'a été écrit. Le journal indique pourquoi."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההעברה נכשלה ולא נכתב דבר. הסיבה מופיעה ביומן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आयात नहीं हुआ, कुछ भी सहेजा नहीं गया। कारण जर्नल में है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տեղափոխումը չկատարվեց, ոչինչ չգրվեց։ Պատճառը նշված է մատյանում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dipindahkan, tidak ada yang disimpan. Lihat alasannya di jurnal."
           }
         },
         "it": {
@@ -6585,6 +7833,12 @@
             "value": "Ворид нашуд, чизе сабт нашуд. Сабаб дар гузориш аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายเข้าไม่สำเร็จ ไม่มีการบันทึกข้อมูล ดูสาเหตุได้ในบันทึก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6627,6 +7881,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا مستند Numbers وتنسيقه مغلق. في Numbers، اختر ملف ← تصدير إلى ← CSV أو Excel، ثم اختر الملف هنا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6669,10 +7929,28 @@
             "value": "C'est un document Numbers, dont le format est fermé. Dans Numbers, choisissez Fichier → Exporter vers → CSV ou Excel, puis choisissez ce fichier ici."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זהו מסמך Numbers בתבנית סגורה. ב-Numbers יש לבחור ״קובץ״ → ״ייצוא אל״ → CSV או Excel, ואז לבחור כאן את הקובץ שיוצא."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह Numbers दस्तावेज़ है और इसका फ़ॉर्मैट बंद है। Numbers में फ़ाइल → इसमें निर्यात करें → CSV या Excel चुनें, फिर यहाँ वह फ़ाइल चुनें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սա Numbers փաստաթուղթ է, որի ձևաչափը փակ է։ Numbers-ում ընտրեք Ֆայլ → Արտահանել որպես → CSV կամ Excel, ապա ընտրեք այդ ֆայլն այստեղ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah dokumen Numbers dengan format tertutup. Di Numbers, pilih File → Ekspor Ke → CSV atau Excel, lalu pilih file tersebut di sini."
           }
         },
         "it": {
@@ -6747,6 +8025,12 @@
             "value": "Ин ҳуҷҷати Numbers аст ва формати он пӯшида аст. Дар Numbers Файл → Содирот ба → CSV ё Excel-ро интихоб кунед, сипас он файлро дар ин ҷо интихоб кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นี่คือเอกสาร Numbers ซึ่งใช้รูปแบบปิด ใน Numbers ให้เลือก ไฟล์ → ส่งออกไปยัง → CSV หรือ Excel แล้วเลือกไฟล์นั้นที่นี่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6789,6 +8073,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة الملف كجدول بأسماء أعمدة. صدّره بتنسيق CSV أو .xlsx."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6831,10 +8121,28 @@
             "value": "Le fichier ne se lit pas comme un tableau avec des noms de colonnes. Exportez-le en CSV ou .xlsx."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את הקובץ כטבלה עם שמות עמודות. יש לייצא אותו כ-CSV או כ-.xlsx."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल कॉलम नामों वाली तालिका के रूप में नहीं पढ़ी जा सकी। इसे CSV या .xlsx के रूप में निर्यात करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ֆայլը չի կարդացվում որպես սյունակների անուններով աղյուսակ։ Արտահանեք այն CSV կամ .xlsx ձևաչափով։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File tidak dapat dibaca sebagai tabel dengan nama kolom. Ekspor sebagai CSV atau .xlsx."
           }
         },
         "it": {
@@ -6909,6 +8217,12 @@
             "value": "Файл ҳамчун ҷадвал бо номҳои сутунҳо хонда намешавад. Онро ба CSV ё .xlsx содир кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่านไฟล์เป็นตารางที่มีชื่อคอลัมน์ไม่ได้ ให้ส่งออกเป็น CSV หรือ .xlsx"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6951,6 +8265,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ملف Excel أقدم من 2007 (.xls). احفظه مجددًا بتنسيق .xlsx أو CSV واختره هنا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6993,10 +8313,28 @@
             "value": "C'est un fichier Excel antérieur à 2007 (.xls). Enregistrez-le à nouveau en .xlsx ou CSV et choisissez-le ici."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זהו קובץ Excel מלפני 2007 ‏(.xls). יש לשמור אותו מחדש כ-.xlsx או כ-CSV ולבחור אותו כאן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह 2007 से पुरानी Excel फ़ाइल (.xls) है। इसे .xlsx या CSV के रूप में फिर से सहेजें और यहाँ चुनें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սա 2007-ից հին Excel ֆայլ է (.xls)։ Կրկին պահեք այն .xlsx կամ CSV ձևաչափով և ընտրեք այստեղ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah file Excel sebelum 2007 (.xls). Simpan ulang sebagai .xlsx atau CSV, lalu pilih di sini."
           }
         },
         "it": {
@@ -7071,6 +8409,12 @@
             "value": "Ин файли Excel-и пеш аз соли 2007 (.xls) аст. Онро ҳамчун .xlsx ё CSV аз нав захира кунед ва дар ин ҷо интихоб кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นี่คือไฟล์ Excel ก่อนปี 2007 (.xls) ให้บันทึกใหม่เป็น .xlsx หรือ CSV แล้วเลือกไฟล์ที่นี่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7113,6 +8457,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصروف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7155,10 +8505,28 @@
             "value": "Dépense"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्यय"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծախս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengeluaran"
           }
         },
         "it": {
@@ -7233,6 +8601,12 @@
             "value": "Хароҷот"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายจ่าย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7275,6 +8649,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7317,10 +8697,28 @@
             "value": "Revenu"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամուտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasukan"
           }
         },
         "it": {
@@ -7395,6 +8793,12 @@
             "value": "Даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายรับ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7437,6 +8841,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملف بترميز windows-1251 وقد قُرئ بهذا الترميز."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7479,10 +8889,28 @@
             "value": "Le fichier est en windows-1251 et a été lu comme tel."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ מקודד ב-windows-1251 ונקרא בהתאם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल windows-1251 में है और उसी तरह पढ़ी गई है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ֆայլը windows-1251 կոդավորմամբ է և այդպես էլ կարդացվել է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File menggunakan windows-1251 dan telah dibaca dengan pengodean tersebut."
           }
         },
         "it": {
@@ -7557,6 +8985,12 @@
             "value": "Файл дар windows-1251 аст ва бо ҳамин рамзгузорӣ хонда шуд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์ใช้รหัส windows-1251 และอ่านด้วยรหัสดังกล่าวแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7599,6 +9033,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل من تطبيق آخر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7641,10 +9081,28 @@
             "value": "Importer depuis une autre app…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה מיישום אחר…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे ऐप से ले आएँ…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տեղափոխել այլ հավելվածից…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan dari App Lain…"
           }
         },
         "it": {
@@ -7719,6 +9177,12 @@
             "value": "Воридот аз барномаи дигар…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายเข้าจากแอปอื่น…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7761,6 +9225,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7803,10 +9273,28 @@
             "value": "Suivant"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבא"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आगे"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաջորդը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berikutnya"
           }
         },
         "it": {
@@ -7881,6 +9369,12 @@
             "value": "Баъдӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถัดไป"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7923,6 +9417,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُنشأ نسخة من قاعدة البيانات قبل النقل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7965,10 +9465,28 @@
             "value": "Une copie de la base est faite avant l'import."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק של מסד הנתונים ייווצר לפני ההעברה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आयात से पहले डेटाबेस की एक प्रति बनाई जाती है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տեղափոխումից առաջ ստեղծվում է տվյալների շտեմարանի պատճենը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan basis data dibuat sebelum pemindahan."
           }
         },
         "it": {
@@ -8043,6 +9561,12 @@
             "value": "Пеш аз воридкунӣ нусхаи пойгоҳи додаҳо сохта мешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะสร้างสำเนาฐานข้อมูลก่อนย้าย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8085,6 +9609,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld موجودة بالفعل في السجلات — تم تخطيها"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -8247,6 +9813,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) כבר קיימת בספרים — דולגה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות כבר קיימות בספרים — דולגו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות כבר קיימות בספרים — דולגו"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पहले से दर्ज है — छोड़ दिया गया"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पहले से दर्ज हैं — छोड़ दिए गए"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -8260,6 +9868,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld-ն արդեն գրանցված են՝ բաց են թողնվել"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sudah tercatat — dilewati"
                 }
               }
             }
@@ -8511,6 +10131,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการมีอยู่แล้ว — ข้าม"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -8619,6 +10251,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ طلب أسعار الصرف لتلك الأيام من بنك روسيا…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8661,10 +10299,28 @@
             "value": "Demande à la Banque de Russie les taux de ces jours…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מבקש את שערי אותם ימים מ-Bank of Russia…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank of Russia से उन दिनों की दरें प्राप्त की जा रही हैं…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ստացվում են այդ օրերի փոխարժեքները Ռուսաստանի Բանկից…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meminta kurs untuk tanggal tersebut dari Bank of Russia…"
           }
         },
         "it": {
@@ -8739,6 +10395,12 @@
             "value": "Гирифтани қурбҳои он рӯзҳо аз Бонки Русия…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังขออัตราแลกเปลี่ยนของวันเหล่านั้นจาก Bank of Russia…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8781,6 +10443,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يبدو أن %lld أُدخلت يدويًا — مستثناة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -8943,6 +10647,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) נראית כאילו הוזנה ידנית — לא תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות נראות כאילו הוזנו ידנית — לא יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות נראות כאילו הוזנו ידנית — לא יועברו"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld हाथ से दर्ज किया गया लेन-देन लगता है — छोड़ दिया गया"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld हाथ से दर्ज किए गए लेन-देन लगते हैं — छोड़ दिए गए"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -8956,6 +10702,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld-ը նման են ձեռքով մուտքագրված գործարքների՝ բաց են թողնվել"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld tampaknya dimasukkan manual — tidak disertakan"
                 }
               }
             }
@@ -9207,6 +10965,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการดูเหมือนป้อนเอง — ไม่รวม"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -9315,6 +11085,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل هذه أيضًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9357,10 +11133,28 @@
             "value": "Les importer quand même"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להעביר גם אותן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इन्हें भी ले आएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սրանք էլ տեղափոխել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan juga"
           }
         },
         "it": {
@@ -9435,6 +11229,12 @@
             "value": "Инҳоро ҳам ворид кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายรายการเหล่านี้เข้าด้วย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9477,6 +11277,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "و%lld أخرى"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -9639,6 +11481,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ועוד אחת (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ועוד %lld"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ועוד %lld"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "और %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "और %lld"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -9652,6 +11536,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "և ևս %lld"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dan %lld lainnya"
                 }
               }
             }
@@ -9903,6 +11799,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "และอีก %lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -10011,6 +11919,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بأقرب سعر صرف متاح، ومميزة كمؤقتة — تُحدّث عند توفر سعر اليوم"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -10173,6 +12123,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) לפי השער הזמין הקרוב ביותר, מסומנת כזמנית — תעודכן כשיתקבל שער אותו יום"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות לפי השער הזמין הקרוב ביותר, מסומנות כזמניות — יעודכנו כשיתקבל שער אותו יום"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות לפי השער הזמין הקרוב ביותר, מסומנות כזמניות — יעודכנו כשיתקבל שער אותו יום"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld उपलब्ध निकटतम दर पर, अनंतिम चिह्नित — उस दिन की दर आने पर अपडेट होगा"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld उपलब्ध निकटतम दर पर, अनंतिम चिह्नित — उस दिन की दर आने पर अपडेट होंगे"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -10186,6 +12178,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld՝ առկա մոտակա փոխարժեքով, նշված են որպես ժամանակավոր․ կճշգրտվեն օրվա փոխարժեքը ստանալուց հետո"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld menggunakan kurs terdekat yang tersedia, ditandai sementara — diperbarui saat kurs hari tersebut tersedia"
                 }
               }
             }
@@ -10437,6 +12441,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการใช้อัตราที่ใกล้ที่สุดที่มี โดยระบุว่าเป็นอัตราชั่วคราว และจะปรับเมื่อได้รับอัตราของวันนั้น"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -10545,6 +12561,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من %1$@ إلى %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10587,10 +12609,28 @@
             "value": "Du %1$@ au %2$@"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מ-%1$@ עד %2$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ से %2$@ तक"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@–%2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dari %1$@ hingga %2$@"
           }
         },
         "it": {
@@ -10665,6 +12705,12 @@
             "value": "Аз %1$@ то %2$@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งแต่ %1$@ ถึง %2$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10707,6 +12753,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld بعملة لا يتوفر لها سعر صرف — لم تُنقل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -10869,6 +12957,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) במטבע שאין לו שער זמין — לא תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות במטבע שאין לו שער זמין — לא יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות במטבע שאין לו שער זמין — לא יועברו"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ऐसी मुद्रा में है जिसकी कोई दर उपलब्ध नहीं है — नहीं लाया गया"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ऐसी मुद्रा में हैं जिसकी कोई दर उपलब्ध नहीं है — नहीं लाए गए"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -10882,6 +13012,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld՝ արժույթներով, որոնց փոխարժեքներն առկա չեն․ չեն տեղափոխվել"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dalam mata uang tanpa kurs yang tersedia — tidak dipindahkan"
                 }
               }
             }
@@ -11133,6 +13275,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการใช้สกุลเงินที่ไม่มีอัตราแลกเปลี่ยน — ไม่ย้าย"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -11241,6 +13395,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتم نقل %lld معاملة"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -11403,6 +13599,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת (%lld) תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות יועברו"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld लेन-देन लाया जाएगा"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld लेन-देन लाए जाएँगे"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -11416,6 +13654,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Կտեղափոխվի %lld գործարք"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transaksi akan dipindahkan"
                 }
               }
             }
@@ -11667,6 +13917,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "จะย้ายเข้า %lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -11775,6 +14037,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلات بين حسابات التطبيق — لم تُنقل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويلًا بين حسابات التطبيق — لم تُنقل"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم يُنقل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم تُنقل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم يُنقل"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تحويل بين حسابات التطبيق — لم يُنقل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -11937,6 +14241,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "העברה אחת (%lld) בין חשבונות היישום — לא תועבר"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בין חשבונות היישום — לא יועברו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld העברות בין חשבונות היישום — לא יועברו"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ऐप के अपने खातों के बीच %lld अंतरण — नहीं लाया गया"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ऐप के अपने खातों के बीच %lld अंतरण — नहीं लाए गए"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -11950,6 +14296,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld փոխանցում հավելվածի սեփական հաշիվների միջև՝ չի տեղափոխվել"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transfer antar akun di app — tidak dipindahkan"
                 }
               }
             }
@@ -12201,6 +14559,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการเป็นการโอนระหว่างบัญชีในแอป — ไม่ย้าย"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -12309,6 +14679,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أسطر غير مقروءة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطرًا غير مقروء"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld سطر غير مقروء"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -12471,6 +14883,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שורה אחת (%lld) לא נקראה"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות לא נקראו"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld שורות לא נקראו"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्ति नहीं पढ़ी गई"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्तियाँ नहीं पढ़ी गईं"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -12484,6 +14938,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld տող չի կարդացվել"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld baris tidak terbaca"
                 }
               }
             }
@@ -12735,6 +15201,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "อ่านไม่ได้ %lld บรรทัด"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -12843,6 +15321,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ قراءة الملف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12885,10 +15369,28 @@
             "value": "Lecture du fichier…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ נקרא…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल पढ़ी जा रही है…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ֆայլը կարդացվում է…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membaca file…"
           }
         },
         "it": {
@@ -12963,6 +15465,12 @@
             "value": "Хондани файл…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังอ่านไฟล์…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13005,6 +15513,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13047,10 +15561,28 @@
             "value": "Compte"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun"
           }
         },
         "it": {
@@ -13125,6 +15657,12 @@
             "value": "Ҳисоб"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13167,6 +15705,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ (مع الإشارة)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13209,10 +15753,28 @@
             "value": "Montant (signé)"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכום (עם סימן)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "राशि (चिह्न सहित)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գումար (նշանով)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah (bertanda)"
           }
         },
         "it": {
@@ -13287,6 +15849,12 @@
             "value": "Маблағ (бо аломат)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำนวนเงิน (มีเครื่องหมาย)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13329,6 +15897,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13371,10 +15945,28 @@
             "value": "Catégorie"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "श्रेणी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կատեգորիա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori"
           }
         },
         "it": {
@@ -13449,6 +16041,12 @@
             "value": "Категория"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมวดหมู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13491,6 +16089,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13533,10 +16137,28 @@
             "value": "Commentaire"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टिप्पणी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մեկնաբանություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komentar"
           }
         },
         "it": {
@@ -13611,6 +16233,12 @@
             "value": "Шарҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความคิดเห็น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13653,6 +16281,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13695,10 +16329,28 @@
             "value": "Devise"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुद्रा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Արժույթ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mata Uang"
           }
         },
         "it": {
@@ -13773,6 +16425,12 @@
             "value": "Асъор"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สกุลเงิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13815,6 +16473,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13857,10 +16521,28 @@
             "value": "Date"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तारीख़"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամսաթիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanggal"
           }
         },
         "it": {
@@ -13935,6 +16617,12 @@
             "value": "Сана"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันที่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13977,6 +16665,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14019,10 +16713,28 @@
             "value": "Description"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיאור"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विवरण"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նկարագրություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deskripsi"
           }
         },
         "it": {
@@ -14097,6 +16809,12 @@
             "value": "Тавсиф"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายละเอียด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14139,6 +16857,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصروف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14181,10 +16905,28 @@
             "value": "Dépense"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוצאה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्यय"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծախս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengeluaran"
           }
         },
         "it": {
@@ -14259,6 +17001,12 @@
             "value": "Хароҷот"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายจ่าย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14301,6 +17049,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14343,10 +17097,28 @@
             "value": "De"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "से"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ումից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dari"
           }
         },
         "it": {
@@ -14421,6 +17193,12 @@
             "value": "Аз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จาก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14463,6 +17241,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14505,10 +17289,28 @@
             "value": "Revenu"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנסה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամուտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasukan"
           }
         },
         "it": {
@@ -14583,6 +17385,12 @@
             "value": "Даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายรับ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14625,6 +17433,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14667,10 +17481,28 @@
             "value": "Compte du revenu"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ההכנסה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय का खाता"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամտի հաշիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun pemasukan"
           }
         },
         "it": {
@@ -14745,6 +17577,12 @@
             "value": "Ҳисоби даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีรับเงิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14787,6 +17625,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عملة الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14829,10 +17673,28 @@
             "value": "Devise du revenu"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מטבע ההכנסה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय की मुद्रा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամտի արժույթ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mata uang pemasukan"
           }
         },
         "it": {
@@ -14907,6 +17769,12 @@
             "value": "Асъори даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สกุลเงินของรายรับ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14949,6 +17817,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوع (مصروف، دخل، تحويل)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14991,10 +17865,28 @@
             "value": "Type (dépense, revenu, virement)"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג (הוצאה, הכנסה, העברה)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रकार (व्यय, आय, अंतरण)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տեսակ (ծախս, եկամուտ, փոխանցում)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jenis (pengeluaran, pemasukan, transfer)"
           }
         },
         "it": {
@@ -15069,6 +17961,12 @@
             "value": "Навъ (хароҷот, даромад, интиқол)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ประเภท (รายจ่าย รายรับ โอน)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15111,6 +18009,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مقروء"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15153,10 +18057,28 @@
             "value": "Non lu"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נקרא"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नहीं पढ़ा गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չկարդալ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dibaca"
           }
         },
         "it": {
@@ -15231,6 +18153,12 @@
             "value": "Хонда нашавад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่อ่าน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15273,6 +18201,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستفيد أو المتجر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15315,10 +18249,28 @@
             "value": "Bénéficiaire ou magasin"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוטב או חנות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्राप्तकर्ता या दुकान"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ստացող կամ խանութ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penerima atau toko"
           }
         },
         "it": {
@@ -15393,6 +18345,12 @@
             "value": "Гиранда ё мағоза"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผู้รับเงินหรือร้านค้า"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15435,6 +18393,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئة الفرعية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15477,10 +18441,28 @@
             "value": "Sous-catégorie"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריית משנה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपश्रेणी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ենթակատեգորիա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subkategori"
           }
         },
         "it": {
@@ -15555,6 +18537,12 @@
             "value": "Зеркатегория"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมวดหมู่ย่อย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15597,6 +18585,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15639,10 +18633,28 @@
             "value": "Vers"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "को"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ke"
           }
         },
         "it": {
@@ -15717,6 +18729,12 @@
             "value": "Ба"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไปยัง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15759,6 +18777,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل من تطبيق آخر…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15801,10 +18825,28 @@
             "value": "Importer depuis une autre app…"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברה מיישום אחר…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे ऐप से ले आएँ…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տեղափոխել այլ հավելվածից…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan dari App Lain…"
           }
         },
         "it": {
@@ -15879,6 +18921,12 @@
             "value": "Воридот аз барномаи дигар…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายเข้าจากแอปอื่น…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -15921,6 +18969,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أنه ملف مُصدّر من CoinKeeper"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -15963,10 +19017,28 @@
             "value": "Ressemble à un export CoinKeeper"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נראה כמו קובץ ייצוא של CoinKeeper"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CoinKeeper से निर्यात की गई फ़ाइल लगती है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նման է CoinKeeper-ից արտահանված ֆայլի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampaknya ekspor CoinKeeper"
           }
         },
         "it": {
@@ -16041,6 +19113,12 @@
             "value": "Ба файли содиршудаи CoinKeeper монанд аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดูเหมือนเป็นไฟล์ส่งออกจาก CoinKeeper"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -16083,6 +19161,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أنه ملف مُصدّر من Money Manager"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16125,10 +19209,28 @@
             "value": "Ressemble à un export Money Manager"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נראה כמו קובץ ייצוא של Money Manager"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money Manager से निर्यात की गई फ़ाइल लगती है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նման է Money Manager-ից արտահանված ֆայլի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampaknya ekspor Money Manager"
           }
         },
         "it": {
@@ -16203,6 +19305,12 @@
             "value": "Ба файли содиршудаи Money Manager монанд аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดูเหมือนเป็นไฟล์ส่งออกจาก Money Manager"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -16245,6 +19353,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16287,10 +19401,28 @@
             "value": "Un tableau"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तालिका"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Աղյուսակ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabel"
           }
         },
         "it": {
@@ -16365,6 +19497,12 @@
             "value": "Ҷадвал"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตาราง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -16407,6 +19545,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أنه ملف مُصدّر من Zenmoney"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16449,10 +19593,28 @@
             "value": "Ressemble à un export Zenmoney"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נראה כמו קובץ ייצוא של Zenmoney"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zenmoney से निर्यात की गई फ़ाइल लगती है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նման է Zenmoney-ից արտահանված ֆայլի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampaknya ekspor Zenmoney"
           }
         },
         "it": {
@@ -16527,6 +19689,12 @@
             "value": "Ба файли содиршудаи Zenmoney монанд аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดูเหมือนเป็นไฟล์ส่งออกจาก Zenmoney"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -16569,6 +19737,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأعمدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16611,10 +19785,28 @@
             "value": "Colonnes"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמודות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉलम"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սյունակներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolom"
           }
         },
         "it": {
@@ -16689,6 +19881,12 @@
             "value": "Сутунҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คอลัมน์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -16731,6 +19929,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحسابات والفئات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16773,10 +19977,28 @@
             "value": "Comptes et catégories"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבונות וקטגוריות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाते और श्रेणियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշիվներ և կատեգորիաներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun dan kategori"
           }
         },
         "it": {
@@ -16851,6 +20073,12 @@
             "value": "Ҳисобҳо ва категорияҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีและหมวดหมู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -16893,6 +20121,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معاينة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -16935,10 +20169,28 @@
             "value": "Aperçu"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצוגה מקדימה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्वावलोकन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նախադիտում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pratinjau"
           }
         },
         "it": {
@@ -17013,6 +20265,12 @@
             "value": "Пешнамоиш"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงตัวอย่าง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -17055,6 +20313,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول مُصدَّر من CoinKeeper أو Zenmoney أو Money Manager أو Excel أو Numbers. لا تُكتب أي بيانات قبل «نقل البيانات»؛ تُنشأ أولًا نسخة من قاعدة البيانات، ويؤدي الضغط على ⌘Z إلى التراجع عن النقل بالكامل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17097,10 +20361,28 @@
             "value": "Un tableau exporté de CoinKeeper, Zenmoney, Money Manager, Excel ou Numbers. Rien n'est écrit avant « Importer » ; une copie de la base est faite d'abord, et ⌘Z reprend tout l'import."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלה שיוצאה מ‑CoinKeeper, Zenmoney, Money Manager, Excel או Numbers. דבר לא נכתב לפני «Move In»; תחילה נוצר עותק של מסד הנתונים, ו‑⌘Z מבטל את כל המעבר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CoinKeeper, Zenmoney, Money Manager, Excel या Numbers से निर्यात की गई तालिका। «Move In» से पहले कुछ भी नहीं लिखा जाता; पहले डेटाबेस की एक कॉपी बनाई जाती है और ⌘Z से पूरा स्थानांतरण पूर्ववत हो जाता है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "CoinKeeper-ից, Zenmoney-ից, Money Manager-ից, Excel-ից կամ Numbers-ից արտահանված աղյուսակ։ Մինչ «Տեղափոխել» ընտրելը ոչինչ չի գրվում․ նախ ստեղծվում է տվյալների շտեմարանի պատճենը, իսկ ⌘Z-ը հետարկում է ամբողջ տեղափոխումը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabel yang diekspor dari CoinKeeper, Zenmoney, Money Manager, Excel, atau Numbers. Tidak ada yang ditulis sebelum «Pindahkan»; salinan basis data dibuat terlebih dahulu, dan ⌘Z membatalkan seluruh pemindahan."
           }
         },
         "it": {
@@ -17175,6 +20457,12 @@
             "value": "Ҷадвали аз CoinKeeper, Zenmoney, Money Manager, Excel ё Numbers содиршуда. То пахши «Ворид кардан» чизе сабт намешавад; аввал нусхаи пойгоҳи додаҳо сохта мешавад ва ⌘Z тамоми воридкуниро бекор мекунад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตารางที่ส่งออกจาก CoinKeeper, Zenmoney, Money Manager, Excel หรือ Numbers จะไม่มีการบันทึกจนกว่าจะกด «ย้ายเข้า» โดยจะสำเนาฐานข้อมูลก่อน และกด ⌘Z เพื่อเลิกทำการย้ายทั้งหมดได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -17217,6 +20505,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول مُصدَّر من CoinKeeper أو Zenmoney أو Money Manager أو Excel أو Numbers. لا تُكتب أي بيانات قبل «نقل البيانات»؛ تُنشأ أولًا نسخة من قاعدة البيانات، ويؤدي اختيار «تراجع» إلى التراجع عن النقل بالكامل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17259,10 +20553,28 @@
             "value": "Un tableau exporté de CoinKeeper, Zenmoney, Money Manager, Excel ou Numbers. Rien n'est écrit avant « Importer » ; une copie de la base est faite d'abord, et « Annuler » reprend tout l'import."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טבלה שיוצאה מ‑CoinKeeper, Zenmoney, Money Manager, Excel או Numbers. דבר לא נכתב לפני «Move In»; תחילה נוצר עותק של מסד הנתונים, ו״ביטול״ מבטל את כל המעבר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CoinKeeper, Zenmoney, Money Manager, Excel या Numbers से निर्यात की गई तालिका। «Move In» से पहले कुछ भी नहीं लिखा जाता; पहले डेटाबेस की एक कॉपी बनाई जाती है और “Undo” से पूरा स्थानांतरण पूर्ववत हो जाता है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "CoinKeeper-ից, Zenmoney-ից, Money Manager-ից, Excel-ից կամ Numbers-ից արտահանված աղյուսակ։ Մինչ «Տեղափոխել» ընտրելը ոչինչ չի գրվում․ նախ ստեղծվում է տվյալների շտեմարանի պատճենը, իսկ «Հետարկել» հրամանը հետարկում է ամբողջ տեղափոխումը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabel yang diekspor dari CoinKeeper, Zenmoney, Money Manager, Excel, atau Numbers. Tidak ada yang ditulis sebelum «Pindahkan»; salinan basis data dibuat terlebih dahulu, dan “Urungkan” membatalkan seluruh pemindahan."
           }
         },
         "it": {
@@ -17337,6 +20649,12 @@
             "value": "Ҷадвали аз CoinKeeper, Zenmoney, Money Manager, Excel ё Numbers содиршуда. То пахши «Ворид кардан» чизе сабт намешавад; аввал нусхаи пойгоҳи додаҳо сохта мешавад ва “Бекор кардан” тамоми воридкуниро бекор мекунад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตารางที่ส่งออกจาก CoinKeeper, Zenmoney, Money Manager, Excel หรือ Numbers จะไม่มีการบันทึกจนกว่าจะกด «ย้ายเข้า» โดยจะสำเนาฐานข้อมูลก่อน และกด “เลิกทำ” เพื่อเลิกทำการย้ายทั้งหมดได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -17379,6 +20697,48 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عمليات للنقل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld عملية للنقل"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -17541,6 +20901,48 @@
             }
           }
         },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "פעולה אחת להעברה: %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld פעולות להעברה"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי פעולות להעברה: %lld"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "स्थानांतरित करने के लिए %lld लेनदेन"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "स्थानांतरित करने के लिए %lld लेनदेन"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -17554,6 +20956,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld գործարք՝ տեղափոխելու համար"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld transaksi untuk dipindahkan"
                 }
               }
             }
@@ -17805,6 +21219,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld รายการที่จะย้ายเข้า"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -17913,6 +21339,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل البيانات من تطبيق آخر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -17955,10 +21387,28 @@
             "value": "Importer depuis une autre app"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעבר מאפליקציה אחרת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे ऐप से स्थानांतरित करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տեղափոխել այլ հավելվածից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan dari app lain"
           }
         },
         "it": {
@@ -18031,6 +21481,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Интиқол аз барномаи дигар"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายเข้าจากแอปอื่น"
           }
         },
         "tr": {
