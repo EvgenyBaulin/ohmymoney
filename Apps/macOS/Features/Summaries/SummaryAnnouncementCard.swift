@@ -37,7 +37,14 @@ struct SummaryAnnouncementCard: View {
         Text(verbatim: headline(of: id))
           .appFont(.headline)
           .frame(maxWidth: .infinity, alignment: .leading)
-        Button(t("summaries.ready.open")) { open(id) }
+        Button { open(id) } label: {
+          Text(verbatim: t("summaries.ready.open"))
+            #if os(iOS)
+              // The label owns the accessible touch target; keep the existing text size.
+              .frame(minWidth: 44, minHeight: 44)
+              .contentShape(Rectangle())
+            #endif
+        }
           .buttonStyle(.borderedProminent)
           .controlSize(.small)
           .accessibilityIdentifier("summaries.open")
@@ -73,7 +80,11 @@ struct SummaryAnnouncementCard: View {
         .appFont(.caption)
         .secondaryInk()
     }
-    .buttonStyle(.plain)
+    #if os(iOS)
+      .buttonStyle(PhoneTouchButtonStyle())
+    #else
+      .buttonStyle(.plain)
+    #endif
     .accessibilityLabel(t("summaries.ready.dismiss"))
   }
 

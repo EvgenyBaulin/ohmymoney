@@ -677,7 +677,11 @@ struct PlanningFreeLine: View {
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
-    .buttonStyle(.plain)
+    #if os(iOS)
+      .buttonStyle(PhoneTouchButtonStyle())
+    #else
+      .buttonStyle(.plain)
+    #endif
     .accessibilityIdentifier("planning.free.line")
   }
 }

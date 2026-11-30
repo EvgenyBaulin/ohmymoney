@@ -379,7 +379,11 @@ struct OverviewGroupHeader: View {
         }
         .contentShape(Rectangle())
       }
-      .buttonStyle(.plain)
+      #if os(iOS)
+        .buttonStyle(PhoneTouchButtonStyle())
+      #else
+        .buttonStyle(.plain)
+      #endif
       .accessibilityAddTraits(.isHeader)
       .accessibilityValue(
         Text(verbatim: t(collapsed ? "overview.group.collapsed" : "overview.group.open"))
@@ -470,7 +474,11 @@ struct OverviewTileFrame: View {
           .symbolRenderingMode(.palette)
           .foregroundStyle(.white, canHide ? Color.red : Color.secondary)
       }
-      .buttonStyle(.plain)
+      #if os(iOS)
+        .buttonStyle(PhoneTouchButtonStyle())
+      #else
+        .buttonStyle(.plain)
+      #endif
       .disabled(!canHide)
       .help(environment.format("overview.edit.hide", table: "Overview", name))
       .accessibilityLabel(

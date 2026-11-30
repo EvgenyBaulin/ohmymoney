@@ -256,7 +256,11 @@ struct SectionSegments<Value: Hashable>: View {
             )
             .contentShape(.rect(cornerRadius: SectionMetrics.segmentRadius))
         }
-        .buttonStyle(.plain)
+        #if os(iOS)
+          .buttonStyle(PhoneTouchButtonStyle())
+        #else
+          .buttonStyle(.plain)
+        #endif
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier(identifier(option.value) ?? "")
       }
@@ -283,7 +287,11 @@ struct SectionSegments<Value: Hashable>: View {
             .background(selected ? theme.accentDefault : theme.fillNeutral, in: Capsule())
             .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
+        #if os(iOS)
+          .buttonStyle(PhoneTouchButtonStyle())
+        #else
+          .buttonStyle(.plain)
+        #endif
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier(identifier(option.value) ?? "")
       }
@@ -357,3 +365,15 @@ struct SectionPage<Content: View>: View {
     .background(surfaces.background)
   }
 }
+
+#if os(iOS)
+/// Size the label inside the control so VoiceOver and hit testing share the same bounds.
+struct PhoneTouchButtonStyle: ButtonStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .frame(minWidth: 44, minHeight: 44)
+      .contentShape(Rectangle())
+      .opacity(configuration.isPressed ? 0.7 : 1)
+  }
+}
+#endif

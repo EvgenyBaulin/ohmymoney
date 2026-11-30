@@ -38,8 +38,15 @@ struct OwedCard: View {
               .secondaryInk()
           }
           // Content, not a floating control: a plain small button, never glass.
-          Button(environment.language("reimbursement.title", table: "Entry")) {
+          Button {
             actions.recordingReimbursement = true
+          } label: {
+            Text(verbatim: environment.language("reimbursement.title", table: "Entry"))
+              #if os(iOS)
+                // The label owns the accessible touch target; keep the existing text size.
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+              #endif
           }
           .buttonStyle(.bordered)
           .controlSize(.small)

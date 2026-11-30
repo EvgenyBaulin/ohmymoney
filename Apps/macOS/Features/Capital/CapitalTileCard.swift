@@ -47,7 +47,11 @@ struct CapitalTileCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
       }
-      .buttonStyle(.plain)
+      #if os(iOS)
+        .buttonStyle(PhoneTouchButtonStyle())
+      #else
+        .buttonStyle(.plain)
+      #endif
       .accessibilityElement(children: .combine)
       .accessibilityIdentifier("overview.capital")
     }

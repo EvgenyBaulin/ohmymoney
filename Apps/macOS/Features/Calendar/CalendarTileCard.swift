@@ -47,7 +47,11 @@ struct CalendarTileCard: View {
             NotificationCenter.default.post(
               name: .selectSection, object: MainWindow.Section.calendar.shortcutIndex)
           }
-          .buttonStyle(.link)
+          #if os(iOS)
+            .buttonStyle(PhoneTouchButtonStyle())
+          #else
+            .buttonStyle(.link)
+          #endif
           .accessibilityIdentifier("overview.calendar.open")
         }
       }

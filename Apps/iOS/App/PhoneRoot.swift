@@ -542,13 +542,21 @@ struct OverviewTitleActions: View {
       // «Изменить» of the frame (5:8097): 15 medium in the primary ink.
       if screen.isEditing {
         Button(environment.language("overview.edit.done", table: "Overview")) { screen.done() }
-          .buttonStyle(.plain)
+          #if os(iOS)
+            .buttonStyle(PhoneTouchButtonStyle())
+          #else
+            .buttonStyle(.plain)
+          #endif
           .appFont(OverviewTitleType.phoneDone)
           .foregroundStyle(surfaces.primary)
           .accessibilityIdentifier("overview.edit.done")
       } else {
         Button(environment.language("overview.edit", table: "Overview")) { screen.edit() }
-          .buttonStyle(.plain)
+          #if os(iOS)
+            .buttonStyle(PhoneTouchButtonStyle())
+          #else
+            .buttonStyle(.plain)
+          #endif
           .appFont(OverviewTitleType.phoneAction)
           .foregroundStyle(surfaces.primary)
           .accessibilityIdentifier("overview.edit")
