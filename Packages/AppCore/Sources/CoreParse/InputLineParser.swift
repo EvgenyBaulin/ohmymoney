@@ -82,7 +82,8 @@ public struct InputLineParser: Sendable {
       ["сбер", "сбербанк", "sber", "сберик", "сберика", "сберику"],
       ["т-банк", "тбанк", "tbank", "тинёк", "тинька", "тиньку", "тинькофф", "тинькоффа"],
     ]
-    let entries = vocabulary.people + vocabulary.places + vocabulary.events
+    let entries =
+      vocabulary.people + vocabulary.places + vocabulary.events
       + vocabulary.goals + vocabulary.debts + vocabulary.paymentMethods
       + vocabulary.cards.map(\.entry)
     for group in groups {
@@ -96,9 +97,10 @@ public struct InputLineParser: Sendable {
       // Explicit names and aliases keep priority over controlled bank nicknames.
       let extra = group.filter { word in
         !entries.contains { entry in
-          entry.id != owner.id && entry.spellings.contains {
-            TextNormalizer.normalized($0) == TextNormalizer.normalized(word)
-          }
+          entry.id != owner.id
+            && entry.spellings.contains {
+              TextNormalizer.normalized($0) == TextNormalizer.normalized(word)
+            }
         }
       }
       result.paymentMethods[index] = .init(
@@ -462,7 +464,9 @@ private struct ParseSession {
     for index in words.indices where !words[index].claimed {
       if words[index].normalized == "for", index > 0,
         words[index - 1].normalized == "paid", !words[index - 1].claimed
-      { continue }
+      {
+        continue
+      }
 
       guard markers.contains(words[index].normalized), !isInsideAKnownName(index),
         let next = nameStart(after: index)

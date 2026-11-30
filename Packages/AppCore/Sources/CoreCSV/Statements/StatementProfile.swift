@@ -201,9 +201,11 @@ public enum StatementProfiles {
       rule("vtb-sbp-in", #"^Входящий перевод СБП\s*\|\s*(.*)$"#, .sbpTransferIn, ["name"]),
       rule("vtb-cash-in", #"^Внесение наличных"#, .cashDeposit),
       rule("vtb-cashback", #"^Зачисление ке[шэ]бэка"#, .cashbackPayout),
-      rule("vtb-refund", #"^Возврат покупки(?:\s|$)"#, .purchaseRefund,
+      rule(
+        "vtb-refund", #"^Возврат покупки(?:\s|$)"#, .purchaseRefund,
         direction: .income),
-      rule("vtb-cashback-short", #"^К[эе]шб[эе]к(?:\s|$)"#, .cashbackPayout,
+      rule(
+        "vtb-cashback-short", #"^К[эе]шб[эе]к(?:\s|$)"#, .cashbackPayout,
         direction: .income),
       rule("vtb-fee", #"^Комиссия"#, .bankFee),
       rule("vtb-purchase", #"^Оплата товаров и услуг"#, .purchase),

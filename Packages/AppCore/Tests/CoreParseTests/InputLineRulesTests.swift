@@ -306,7 +306,8 @@ struct InputAccuracyRegressionTests {
     ])
     let parser = InputLineParser(vocabulary: vocabulary, calendar: .utc)
     for target in ["тинёк", "тинька", "тиньку", "тинькофф", "тинькоффа"] {
-      let result = parser.parse("перевёл с \(source) на \(target) 1472",
+      let result = parser.parse(
+        "перевёл с \(source) на \(target) 1472",
         today: DateOnly(year: 2026, month: 11, day: 29))
       #expect(result.paymentMethodId == sber)
       #expect(result.transfer?.toAccountId == tbank)
@@ -327,7 +328,8 @@ struct InputAccuracyRegressionTests {
 
   @Test func englishPaidForUsesPayingFor() {
     let person = UUID()
-    let parser = InputLineParser(vocabulary: .init(people: [.init(id: person, name: "Masha")]),
+    let parser = InputLineParser(
+      vocabulary: .init(people: [.init(id: person, name: "Masha")]),
       calendar: .utc)
     let today = DateOnly(year: 2026, month: 11, day: 29)
     let result = parser.parse("coffee 406 paid for Masha", today: today)

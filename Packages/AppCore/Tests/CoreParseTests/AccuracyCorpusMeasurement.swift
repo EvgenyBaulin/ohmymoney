@@ -17,8 +17,9 @@ struct AccuracyMeasurement {
       if got[field] == expected[field] {
         correct[field, default: 0] += 1
       } else {
-        misses.append("\(line) → got \(field)=\(got[field] ?? "nil") "
-          + "expected \(expected[field]!)")
+        misses.append(
+          "\(line) → got \(field)=\(got[field] ?? "nil") "
+            + "expected \(expected[field]!)")
       }
     }
   }

@@ -67,24 +67,28 @@ struct AccuracyCorpusInputTests {
         "merchant": read.placeId == nil ? (read.unknownPlaceName ?? "nil") : name(read.placeId),
         "payingFor": paying, "destination": name(read.transfer?.toAccountId),
       ]
-      report.record(item.line, got: got, expected: [
-        "amount": item.amount, "currency": item.currency, "type": item.kind,
-        "day": item.day, "account": item.account, "card": item.card,
-        "merchant": item.merchant, "payingFor": item.payingFor,
-        "destination": item.destination,
-      ])
+      report.record(
+        item.line, got: got,
+        expected: [
+          "amount": item.amount, "currency": item.currency, "type": item.kind,
+          "day": item.day, "account": item.account, "card": item.card,
+          "merchant": item.merchant, "payingFor": item.payingFor,
+          "destination": item.destination,
+        ])
     }
-    report.finish("input", floors: [
-      "account": 259,
-      "amount": 260,
-      "card": 260,
-      "currency": 260,
-      "day": 250,
-      "destination": 259,
-      "merchant": 260,
-      "payingFor": 257,
-      "type": 252,
-    ])
+    report.finish(
+      "input",
+      floors: [
+        "account": 259,
+        "amount": 260,
+        "card": 260,
+        "currency": 260,
+        "day": 250,
+        "destination": 259,
+        "merchant": 260,
+        "payingFor": 257,
+        "type": 252,
+      ])
   }
 
   private static let lines: [AccuracyLine] = [
@@ -105,7 +109,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "кофе с овсяным 419 пополам с Машей", amount: "419", payingFor: "half:Masha"),
     .init(line: "вернули 432 за кофе с овсяным", amount: "432", kind: "refund"),
     .init(line: "зарплата 445 за ночную смену", amount: "445", kind: "income"),
-    .init(line: "перевёл с сберика на тинёк 458 кофе с овсяным", amount: "458",
+    .init(
+      line: "перевёл с сберика на тинёк 458 кофе с овсяным", amount: "458",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -134,7 +139,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "таксос домой 757 пополам с Машей", amount: "757", payingFor: "half:Masha"),
     .init(line: "вернули 770 за таксос домой", amount: "770", kind: "refund"),
     .init(line: "зарплата 783 за ночную смену", amount: "783", kind: "income"),
-    .init(line: "перевёл с сберика на тинёк 796 таксос домой", amount: "796",
+    .init(
+      line: "перевёл с сберика на тинёк 796 таксос домой", amount: "796",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -160,11 +166,13 @@ struct AccuracyCorpusInputTests {
     .init(line: "перекус после смены 1056 сберик", amount: "1056", account: "sber"),
     .init(line: "перекус после смены 1069 синяя", amount: "1069", account: "sber", card: "blue"),
     .init(line: "перекус после смены 1082 за Машу", amount: "1082", payingFor: "forSomebody:Masha"),
-    .init(line: "перекус после смены 1095 пополам с Машей", amount: "1095",
+    .init(
+      line: "перекус после смены 1095 пополам с Машей", amount: "1095",
       payingFor: "half:Masha"),
     .init(line: "вернули 1108 за перекус после смены", amount: "1108", kind: "refund"),
     .init(line: "зарплата 1121 за ночную смену", amount: "1121", kind: "income"),
-    .init(line: "перевёл с сберика на тинёк 1134 перекус после смены", amount: "1134",
+    .init(
+      line: "перевёл с сберика на тинёк 1134 перекус после смены", amount: "1134",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -193,7 +201,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "корм для кота 1433 пополам с Машей", amount: "1433", payingFor: "half:Masha"),
     .init(line: "вернули 1446 за корм для кота", amount: "1446", kind: "refund"),
     .init(line: "зарплата 1459 за ночную смену", amount: "1459", kind: "income"),
-    .init(line: "перевёл с сберика на тинёк 1472 корм для кота", amount: "1472",
+    .init(
+      line: "перевёл с сберика на тинёк 1472 корм для кота", amount: "1472",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -222,7 +231,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "булочки к чаю 1771 пополам с Машей", amount: "1771", payingFor: "half:Masha"),
     .init(line: "вернули 1784 за булочки к чаю", amount: "1784", kind: "refund"),
     .init(line: "зарплата 1797 за ночную смену", amount: "1797", kind: "income"),
-    .init(line: "перевёл с сберика на тинёк 1810 булочки к чаю", amount: "1810",
+    .init(
+      line: "перевёл с сберика на тинёк 1810 булочки к чаю", amount: "1810",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -251,7 +261,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "ремонт зонта 2109 пополам с Машей", amount: "2109", payingFor: "half:Masha"),
     .init(line: "вернули 2122 за ремонт зонта", amount: "2122", kind: "refund"),
     .init(line: "зарплата 2135 за ночную смену", amount: "2135", kind: "income"),
-    .init(line: "перевёл с сберика на тинёк 2148 ремонт зонта", amount: "2148",
+    .init(
+      line: "перевёл с сберика на тинёк 2148 ремонт зонта", amount: "2148",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -280,7 +291,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "проезд на работу 2447 пополам с Машей", amount: "2447", payingFor: "half:Masha"),
     .init(line: "вернули 2460 за проезд на работу", amount: "2460", kind: "refund"),
     .init(line: "зарплата 2473 за ночную смену", amount: "2473", kind: "income"),
-    .init(line: "перевёл с сберика на тинёк 2486 проезд на работу", amount: "2486",
+    .init(
+      line: "перевёл с сберика на тинёк 2486 проезд на работу", amount: "2486",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -309,7 +321,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "oat latte 419 split with Masha", amount: "419", payingFor: "half:Masha"),
     .init(line: "refund 432 oat latte", amount: "432", kind: "refund"),
     .init(line: "salary 445 weekend shift", amount: "445", kind: "income"),
-    .init(line: "transfer from sber to tbank 458 oat latte", amount: "458",
+    .init(
+      line: "transfer from sber to tbank 458 oat latte", amount: "458",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -338,7 +351,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "cab home 757 split with Masha", amount: "757", payingFor: "half:Masha"),
     .init(line: "refund 770 cab home", amount: "770", kind: "refund"),
     .init(line: "salary 783 weekend shift", amount: "783", kind: "income"),
-    .init(line: "transfer from sber to tbank 796 cab home", amount: "796",
+    .init(
+      line: "transfer from sber to tbank 796 cab home", amount: "796",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -364,11 +378,13 @@ struct AccuracyCorpusInputTests {
     .init(line: "late snack 1056 sber", amount: "1056", account: "sber"),
     .init(line: "late snack 1069 blue", amount: "1069", account: "sber", card: "blue"),
     .init(line: "late snack 1082 paid for Masha", amount: "1082", payingFor: "forSomebody:Masha"),
-    .init(line: "late snack 1095 split with Masha", amount: "1095",
+    .init(
+      line: "late snack 1095 split with Masha", amount: "1095",
       payingFor: "half:Masha"),
     .init(line: "refund 1108 late snack", amount: "1108", kind: "refund"),
     .init(line: "salary 1121 weekend shift", amount: "1121", kind: "income"),
-    .init(line: "transfer from sber to tbank 1134 late snack", amount: "1134",
+    .init(
+      line: "transfer from sber to tbank 1134 late snack", amount: "1134",
       kind: "transfer",
       account: "sber",
       destination: "tbank"),
@@ -380,9 +396,11 @@ struct AccuracyCorpusInputTests {
     .init(line: "late snack 1212,75", amount: "1212.75"),
     .init(line: "late snack 1225 today", amount: "1225"),
     .init(line: "late snack 1238 tbank", amount: "1238", account: "tbank"),
-    .init(line: "вернули 318 за Машу", amount: "318",
+    .init(
+      line: "вернули 318 за Машу", amount: "318",
       ambiguous: "Could be a merchant refund or repayment by a person."),
-    .init(line: "dinner 642 split", amount: "642",
+    .init(
+      line: "dinner 642 split", amount: "642",
       ambiguous: "No people or split ratio specified."),
   ]
 }

@@ -232,7 +232,8 @@ struct BankAccuracyRegressionTests {
   }
 
   @Test func phoneTransferKeepsOnlyThePayee() {
-    let text = "Карта *1111. Перевод по номеру телефона получателю Лира Ф. 100 ₽. "
+    let text =
+      "Карта *1111. Перевод по номеру телефона получателю Лира Ф. 100 ₽. "
       + "Доступно 200 ₽"
     let message = BankTextParser().parse(text)
     #expect(message?.operation == .transferOut)
@@ -241,7 +242,8 @@ struct BankAccuracyRegressionTests {
 
   @Test(arguments: ["Озон Банк", "Ozon Bank", "OZON", "Яндекс Банк", "Yandex Bank"])
   func creditedReversalKeepsMerchant(bank: String) {
-    let text = "\(bank): Карта *1111. Отмена операции покупки 100 ₽. SAMPLE. "
+    let text =
+      "\(bank): Карта *1111. Отмена операции покупки 100 ₽. SAMPLE. "
       + "Зачислено на карту. Доступно 200 ₽"
     let message = BankTextParser().parse(text)
     #expect(message?.operation == .refund)

@@ -64,7 +64,8 @@ public struct BankTextParser: Sendable {
   private static let phrases: [Phrase] = [
     Phrase(
       words: [
-        "отмена операции покупки", "возврат", "отмена покупки", "отмена оплаты", "refund", "reversal", "purchase return",
+        "отмена операции покупки", "возврат", "отмена покупки", "отмена оплаты", "refund",
+        "reversal", "purchase return",
       ],
       operation: .refund),
     Phrase(
@@ -169,9 +170,10 @@ public struct BankTextParser: Sendable {
     times.forEach { take($0.span) }
     operationSpans.forEach(take)
     // Complete service phrases carry no merchant information.
-    for phrase in ["оплата сбп", "оплата sbp", "по номеру телефона получателю",
-      "зачислено на карту"]
-    {
+    for phrase in [
+      "оплата сбп", "оплата sbp", "по номеру телефона получателю",
+      "зачислено на карту",
+    ] {
       if let span = scan.find(phrase) { take(span) }
     }
 
