@@ -791,6 +791,7 @@ public final class EntryDraftModel {
       lastLine = parsed
       lastLineText = text
     }
+    lineHasUnclearReturn = parsed.unclearReturn
     takeBackWhatTheTypedLineNoLongerSays(parsed)
     let before = TypedState(of: self)
     // A kind chosen in the panel is not overwritten by a line that says nothing about it:
@@ -2639,7 +2640,7 @@ public final class EntryDraftModel {
   /// asked once per line: the same line again saves the draft in its category. Nil for a saved
   /// operation, which may stay as it is.
   public func gapToAsk() -> EntryGap? {
-    guard !editsSavedOperation,
+    guard !editsSavedOperation, !lineHasUnclearReturn,
       let gap = EntryCompleteness.gap(of: draftForSaving, tree: categoryTree)
     else { return nil }
     if let gapStop, isTheLine(of: gapStop), gapStop.waived || gap == .subcategory { return nil }
@@ -3186,6 +3187,7 @@ public final class EntryDraftModel {
   public func reset() {
     // A transfer written or thrown away: the next entry is an operation again.
     transfer = nil
+    lineHasUnclearReturn = false
     bankFields = nil
     ruleState = EntryRuleState()
     // The figure typed for the operation just saved is not the next one's.
@@ -3513,9 +3515,13 @@ public final class EntryDraftModel {
   /// keeps the purchase it was recorded against.
   public var offersRefundPurchase: Bool { !editsSavedOperation && draft.kind == .refund }
 
-  /// A new refund that has not been told its purchase yet: Enter opens the picker first.
+  /// An unnamed return is clarified only after saving, so purchase and category pickers wait.
+  public private(set) var lineHasUnclearReturn = false
+
+  /// A new explicit refund that has not been told its purchase: Enter opens the picker first.
   public var needsRefundPurchase: Bool {
-    !editsSavedOperation && draft.kind == .refund && refundTarget == nil && !refundWithoutPurchase
+    !lineHasUnclearReturn && !editsSavedOperation && draft.kind == .refund
+      && refundTarget == nil && !refundWithoutPurchase
   }
 
   /// What the picker narrows the purchases by: the words, the place and the amount of the line.

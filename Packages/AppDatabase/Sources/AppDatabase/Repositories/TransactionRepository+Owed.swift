@@ -25,6 +25,8 @@ public struct DebtSettling: Hashable, Sendable {
 public struct MoneyBackWrite: Hashable, Sendable {
   /// The money back, its surplus and its shortfalls.
   public var created: [UUID]
+  /// The saved refund clarified as money back; undo restores it instead of deleting it.
+  public var refundBefore: TransactionEntry? = nil
   /// The parts it closed.
   public var closedPartIds: [UUID]
   /// Its links.
@@ -148,7 +150,7 @@ extension TransactionRepository {
     repricing: [UUID: Decimal] = [:],
     settlement: SettlementSetting = SettlementSetting(surplusNote: nil),
     calendar: CalendarContext = .system,
-    at instant: Date = Date()
+    at instant: Date = Date(), replacingRefund: UUID? = nil
   ) throws -> MoneyBackWrite {
     guard reimbursement.isBalanced else { throw DatabaseError.unbalancedParts }
     // The surplus and the shortfalls are operations like any other: their parts have to
@@ -157,6 +159,14 @@ extension TransactionRepository {
     let context = liveCounts
     return try writer.write { db in
       var write = MoneyBackWrite()
+      if let replacingRefund {
+        guard replacingRefund == reimbursement.id,
+          let fresh = try Self.entry(id: replacingRefund, db: db),
+          !fresh.transaction.isDeleted, fresh.transaction.kind == .refund,
+          fresh.parts.allSatisfy({ $0.refundOfPartId == nil })
+        else { throw RefundError.notRefundable }
+        write.refundBefore = fresh
+      }
       // Read before anything is written, a repriced purchase's included: ⌘Z gives them back.
       write.updatedAtBefore = try Self.stamps(ofOperationsOfParts: outcome.closedPartIds, db: db)
       let planned = Set(outcome.closedPartIds + outcome.links.map(\.partId))
@@ -228,7 +238,8 @@ extension TransactionRepository {
       try Self.stampOperations(ofParts: outcome.closedPartIds, at: instant, db: db)
       let now = try Self.entries(ids: write.touchedIds, db: db)
       let touch = try LiveCountsWriter.touch(
-        entries: (write.repricedBefore + write.refundsBefore + write.settlement.operationsBefore)
+        entries: (write.repricedBefore + write.refundsBefore + write.settlement.operationsBefore
+          + [write.refundBefore].compactMap { $0 })
           .map { ($0, nil) } + now.map { (nil, $0) },
         calendar: context.calendar, lookups: WriteLookups(), db: db)
       write.counts = try LiveCountsWriter.settle(touch, context: context, now: instant, db: db)
@@ -259,7 +270,9 @@ extension TransactionRepository {
           arguments: StatementArguments(chunk))
       }
       for before in write.debtsBefore { try before.save(db) }
-      _ = try CoreKit.Transaction.deleteAll(db, keys: write.created.map(\.uuidString))
+      _ = try ReimbursementLink.deleteAll(db, keys: write.links.map(\.uuidString))
+      _ = try CoreKit.Transaction.deleteAll(
+        db, keys: write.created.filter { $0 != write.refundBefore?.id }.map(\.uuidString))
       let reopening = try write.closedPartIds.filter {
         try String.fetchOne(
           db, sql: "SELECT reimbursement_status FROM transaction_parts WHERE id = ?",
@@ -284,6 +297,11 @@ extension TransactionRepository {
       for entry in write.refundsBefore + write.repricedBefore {
         guard let current = try Self.entry(id: entry.id, db: db) else { continue }
         try Self.write(entry, over: current, db: db)
+      }
+      if let refund = write.refundBefore,
+        let current = try Self.entry(id: refund.id, db: db)
+      {
+        try Self.write(refund, over: current, db: db)
       }
       let back = try Self.entries(ids: write.touchedIds, db: db)
       let touch = try LiveCountsWriter.touch(

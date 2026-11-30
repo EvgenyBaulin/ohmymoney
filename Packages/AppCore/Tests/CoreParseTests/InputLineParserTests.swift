@@ -117,14 +117,14 @@ struct InputLineParserTests {
     LineCase("торт 3000 в День рождения").amount("3000").event(Fixture.birthday).note("торт"),
     LineCase("торт 3000 в День рождения в Пятёрочке")
       .amount("3000").event(Fixture.birthday).place(Fixture.pyaterochka).note("торт"),
-    // День недели, месяц и время за «в» — не место: они остаются в описании.
-    LineCase("обед 500 в среду").amount("500").note("обед в среду"),
+    // Weekdays become past dates; months and clock times stay in the note.
+    LineCase("обед 500 в среду").amount("500").date("2026-09-16").note("обед"),
     LineCase("отпуск 50000 в январе").amount("50000").note("отпуск в январе"),
     LineCase("обед 500 в 12:30").amount("500").note("обед в 12:30"),
     LineCase("кофе 250 в обед").amount("250").note("кофе в обед"),
-    LineCase("такси 900 в эту пятницу").amount("900").note("такси в эту пятницу"),
+    LineCase("такси 900 в эту пятницу").amount("900").date("2026-09-18").note("такси"),
     LineCase("обед 800 во вторник в Пятёрочке")
-      .amount("800").place(Fixture.pyaterochka).note("обед во вторник"),
+      .amount("800").date("2026-09-15").place(Fixture.pyaterochka).note("обед"),
     // Всё вместе.
     LineCase("торт 2 500 вчера в Пятёрочке для Ани День рождения тинек")
       .amount("2500").date("2026-09-17").place(Fixture.pyaterochka).person(Fixture.anya)
@@ -202,7 +202,7 @@ struct InputLineParserTests {
     LineCase("rent 45000 in January").amount("45000").note("rent in January"),
     LineCase("sandwich 300 for lunch").amount("300").note("sandwich for lunch"),
     LineCase("dinner 900 on Friday at Starbucks")
-      .amount("900").place(Fixture.starbucks).note("dinner on Friday"),
+      .amount("900").date("2026-09-18").place(Fixture.starbucks).note("dinner"),
     // Всё вместе.
     LineCase("cake 2 500 yesterday at Starbucks for Anya birthday cash")
       .amount("2500").date("2026-09-17").place(Fixture.starbucks).person(Fixture.anya)

@@ -266,4 +266,54 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
       XCTAssertEqual(try host.transactions.count(), 1, "\(style): nothing written yet")
     }
   }
+
+  func testUnnamedReturnSkipsPurchaseAndCategoryQuestionsAndSavesFirst() async throws {
+    let account = try await make(PaymentMethod(name: "Synthetic cash", kind: .cash))
+    let parser = InputLineParser(vocabulary: .init(), calendar: .utc)
+    for line in ["вернули 432 за кофе", "refunded 432 for coffee"] {
+      let draft = try model(on: account, amount: 432)
+      let reading = parser.read(line, today: today)
+      draft.apply(reading, amount: rub(432), today: today, text: line)
+      XCTAssertTrue(draft.lineHasUnclearReturn)
+      XCTAssertFalse(draft.needsRefundPurchase)
+      XCTAssertNil(draft.gapToAsk())
+      XCTAssertNil(draft.saveRefusalKey)
+      let written = try XCTUnwrap(
+        EntrySave.write(draft, environment: environment, store: store))
+      let saved = try XCTUnwrap(try environment.transactions?.entry(id: written.entry.id))
+      XCTAssertEqual(saved.transaction.kind, .refund)
+      XCTAssertEqual(saved.transaction.amountE4, rub(432))
+      XCTAssertEqual(saved.transaction.note, reading.parsed.note)
+      let question = ReturnQuestion.afterSaving(saved, unclearReturn: draft.lineHasUnclearReturn)
+      XCTAssertEqual(question?.id, saved.id, "the question refers to the row already saved")
+      XCTAssertNil(ReturnQuestion.afterSaving(saved, unclearReturn: false))
+      draft.reset()
+      XCTAssertFalse(draft.lineHasUnclearReturn)
+    }
+  }
+
+  func testRemovingTheReturnWordsTakesBackTheUnclearFlag() throws {
+    let draft = try model(on: PaymentMethod(name: "Synthetic cash"), amount: 432)
+    let parser = InputLineParser(vocabulary: .init(), calendar: .utc)
+    draft.apply(parser.read("вернули 432 за кофе", today: today), amount: rub(432), today: today)
+    XCTAssertTrue(draft.lineHasUnclearReturn)
+    draft.apply(parser.read("coffee 432", today: today), amount: rub(432), today: today)
+    XCTAssertFalse(draft.lineHasUnclearReturn)
+  }
+
+  func testUnnamedReturnIsAlreadySavedWhenItsQuestionAppears() async throws {
+    for line in ["вернули 432 за кофе", "refunded 432 for coffee"] {
+      let host = try await EntryHost(opensDetails: false)
+      defer { host.close() }
+      try host.type(line, into: try host.line())
+      host.pressReturn()
+      XCTAssertTrue(host.settle(until: { host.window.attachedSheet != nil }))
+      let saved = try host.transactions.recentEntries(limit: 5)
+      XCTAssertEqual(saved.count, 1, "the question never holds the save")
+      XCTAssertEqual(saved.first?.transaction.kind, .refund)
+      XCTAssertEqual(saved.first?.transaction.amountE4, rub(432))
+      XCTAssertEqual(saved.first?.transaction.note, line.hasPrefix("вернули") ? "кофе" : "coffee")
+    }
+  }
+
 }

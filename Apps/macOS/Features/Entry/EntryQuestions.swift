@@ -318,3 +318,52 @@ enum EntryAfterSaving {
       entry.id, money.rounded(entry.transaction.amountE4, currency: entry.transaction.currency))
   }
 }
+
+/// An unnamed return is already in the book as a refund. Its answer changes that record;
+/// dismissing the question leaves the safe default and never prevents saving (0560, 0699).
+struct ReturnQuestion: Identifiable {
+  let entry: TransactionEntry
+  var id: UUID { entry.id }
+
+  static func afterSaving(_ entry: TransactionEntry, unclearReturn: Bool) -> ReturnQuestion? {
+    guard unclearReturn, entry.transaction.kind == .refund else { return nil }
+    return ReturnQuestion(entry: entry)
+  }
+}
+
+private struct ReturnQuestionSheet: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.dismiss) private var dismiss
+  let question: ReturnQuestion
+  let fromPerson: (TransactionEntry) -> Void
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      Text(verbatim: environment.language("entry.return.question", table: "Entry"))
+        .appFont(.headline)
+      if let note = question.entry.transaction.note, !note.isEmpty {
+        Text(verbatim: note).appFont(.body)
+      }
+      Button(environment.language("entry.return.purchase", table: "Entry")) { dismiss() }
+        .accessibilityIdentifier("entry.return.purchase")
+      Button(environment.language("entry.return.person", table: "Entry")) {
+        fromPerson(question.entry)
+        dismiss()
+      }
+      .accessibilityIdentifier("entry.return.person")
+    }
+    .padding(24)
+    .accessibilityIdentifier("entry.return.question")
+  }
+}
+
+extension View {
+  func returnQuestion(
+    _ question: Binding<ReturnQuestion?>, onDismiss: @escaping () -> Void,
+    fromPerson: @escaping (TransactionEntry) -> Void
+  ) -> some View {
+    sheet(item: question, onDismiss: onDismiss) { question in
+      ReturnQuestionSheet(question: question, fromPerson: fromPerson)
+    }
+  }
+}

@@ -172,6 +172,9 @@ public struct ParsedInput: Hashable, Sendable {
     case notInYear(day: Int, month: Int, year: Int)
   }
 
+  /// A return with no named sender: save as a refund, then ask what came back (0699).
+  public var unclearReturn = false
+
   public var kind: TransactionKind
   public var amount: Decimal?
   /// The expression exactly as typed, kept when the amount was a formula.
