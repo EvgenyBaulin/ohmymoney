@@ -46,6 +46,22 @@ enum WindowTint {
   }
 }
 
+/// macOS source lists still read the legacy accent channel for selection and symbols.
+/// Keep it paired with tint so native hosts and SwiftUI controls use the same choice.
+struct WindowAccentStyle: ViewModifier {
+  let tint: Color?
+
+  var sidebarAccent: Color? { tint }
+
+  func body(content: Content) -> some View {
+    #if os(macOS)
+      content.tint(tint).accentColor(sidebarAccent)
+    #else
+      content.tint(tint)
+    #endif
+  }
+}
+
 /// Gives the whole window, toolbar included, the tint of the account on its screen; the columns
 /// get it through `appDependencies(_:account:)`, which sits closer to them than this does.
 private struct AccountWindowTint: ViewModifier {
@@ -54,7 +70,8 @@ private struct AccountWindowTint: ViewModifier {
 
   func body(content: Content) -> some View {
     if let account {
-      content.tint(Color(WindowTint.themeColor(for: account, colors: colors)))
+      content.modifier(WindowAccentStyle(
+        tint: Color(WindowTint.themeColor(for: account, colors: colors))))
     } else {
       content
     }
