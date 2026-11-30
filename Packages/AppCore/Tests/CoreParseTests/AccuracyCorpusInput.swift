@@ -83,15 +83,15 @@ struct AccuracyCorpusInputTests {
     report.finish(
       "input",
       floors: [
-        "account": 260,
+        "account": 261,
         "amount": 261,
         "card": 261,
         "currency": 261,
         "day": 261,
-        "destination": 260,
+        "destination": 261,
         "merchant": 261,
-        "payingFor": 258,
-        "type": 260,
+        "payingFor": 261,
+        "type": 261,
         "unclearReturn": 261,
       ])
   }

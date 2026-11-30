@@ -18,6 +18,48 @@ struct InputLineParserTests {
     check(testCase)
   }
 
+  @Test(arguments: [
+    "перевёл с сберика на тинёк 1472 корм для кота",
+    "перевёл с сберика на тинёк 500 подарок для мамы",
+    "перевёл с сберика на тинёк 500 подарок для Ани",
+    "перевёл с сберика на тинёк 500 подарок для Пети",
+  ])
+  func explicitTransferWithRecipientNote(_ text: String) {
+    var vocabulary = Fixture.vocabulary
+    let sber = Fixture.id("82")
+    vocabulary.paymentMethods.append(.init(id: sber, name: "Сбер", aliases: ["сберик"]))
+    let parser = InputLineParser(vocabulary: vocabulary, calendar: .utc)
+    let result = parser.parse(text, today: Fixture.today)
+    #expect(result.transfer == TransferReading(fromAccountId: sber, toAccountId: Fixture.tinkoff))
+    #expect(result.paymentMethodId == sber)
+    #expect(result.amount == (text.contains("1472") ? 1472 : 500))
+    // Money between the owner's own accounts is for nobody; the words stay in the note.
+    #expect(result.personId == nil)
+    #expect(result.unknownPersonName == nil)
+    #expect(result.forWhom == nil)
+    #expect(result.note.contains("для"))
+  }
+
+  @Test func catFoodExpenseKeepsItsRecipientReading() {
+    let result = Fixture.parse("корм для кота 300")
+    #expect(result.kind == .expense)
+    #expect(result.transfer == nil)
+    #expect(result.amount == 300)
+    #expect(result.unknownPersonName == "кота")
+    #expect(result.unknownPersonPhrase == "для кота")
+    #expect(result.forWhom == .other)
+    #expect(result.personId == nil)
+    #expect(result.note == "корм")
+  }
+
+  @Test func recipientStillBlocksTransferWithoutExplicitDirections() {
+    let result = Fixture.parse("перевёл наличные тинёк 500 подарок для Пети")
+    #expect(result.kind == .expense)
+    #expect(result.transfer == nil)
+    #expect(result.unknownPersonName == "Пети")
+    #expect(result.forWhom == .other)
+  }
+
   /// «1,500к» is shown before Enter: it reads as 1 500, and the app writes it «1.500к».
   @Test("A comma before к is shown before Enter")
   func aCommaBeforeKIsPreviewed() {
