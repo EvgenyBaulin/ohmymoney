@@ -36,8 +36,9 @@ extension View {
       .environment(\.appAccent, accountTint.map { Color($0) } ?? accent.resolved(in: colors))
       .environment(\.windowTint, accountTint ?? accent.paletteColor)
       .environment(\.themeSurfaces, ThemeSurfaces(colors))
-      .modifier(WindowAccentStyle(
-        tint: WindowTint.color(accent: accent, colors: colors, account: account)))
+      .modifier(
+        WindowAccentStyle(
+          tint: WindowTint.color(accent: accent, colors: colors, account: account)))
   }
 }
 

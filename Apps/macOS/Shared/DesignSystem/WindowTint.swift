@@ -70,8 +70,9 @@ private struct AccountWindowTint: ViewModifier {
 
   func body(content: Content) -> some View {
     if let account {
-      content.modifier(WindowAccentStyle(
-        tint: Color(WindowTint.themeColor(for: account, colors: colors))))
+      content.modifier(
+        WindowAccentStyle(
+          tint: Color(WindowTint.themeColor(for: account, colors: colors))))
     } else {
       content
     }
