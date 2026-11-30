@@ -4,6 +4,12 @@
     "cloud.connect.action": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,22 @@
             "value": "Connecter"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कनेक्ट करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միացնել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan"
           }
         },
         "it": {
@@ -124,6 +142,12 @@
             "value": "Пайваст кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เชื่อมต่อ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -165,6 +189,12 @@
     "cloud.connect.unavailable": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتعذر الاتصال بمحرك الأقراص هذا حاليًا: لم يُضبط مفتاح التطبيق في هذا الإصدار."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -207,10 +237,22 @@
             "value": "Ce stockage ne peut pas encore être connecté : la clé de l’application n’est pas définie dans cette version."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह ड्राइव अभी कनेक्ट नहीं हो सकती: इस बिल्ड में ऐप की कुंजी सेट नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս պահոցը դեռ հնարավոր չէ միացնել․ հավելվածի բանալին այս տարբերակում սահմանված չէ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drive ini belum dapat dihubungkan: kunci aplikasi belum diatur di versi ini."
           }
         },
         "it": {
@@ -285,6 +327,12 @@
             "value": "Ин дискро ҳоло пайваст кардан мумкин нест: калиди барнома дар ин версия танзим нашудааст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังเชื่อมต่อไดรฟ์นี้ไม่ได้: ไม่ได้ตั้งค่าคีย์แอปพลิเคชันในบิลด์นี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -326,6 +374,12 @@
     "cloud.disconnect.action": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قطع الاتصال"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -368,10 +422,22 @@
             "value": "Déconnecter"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिस्कनेक्ट करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անջատել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Putuskan"
           }
         },
         "it": {
@@ -446,6 +512,12 @@
             "value": "Қатъ кардани пайваст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยกเลิกการเชื่อมต่อ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -487,6 +559,12 @@
     "cloud.drive.dropbox": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -529,7 +607,19 @@
             "value": "Dropbox"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox"
+          }
+        },
         "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Dropbox"
@@ -602,6 +692,12 @@
           }
         },
         "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox"
+          }
+        },
+        "th": {
           "stringUnit": {
             "state": "translated",
             "value": "Dropbox"
@@ -648,6 +744,12 @@
     "cloud.drive.google": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -690,7 +792,19 @@
             "value": "Google Drive"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive"
+          }
+        },
         "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Google Drive"
@@ -763,6 +877,12 @@
           }
         },
         "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive"
+          }
+        },
+        "th": {
           "stringUnit": {
             "state": "translated",
             "value": "Google Drive"
@@ -809,6 +929,12 @@
     "cloud.drive.mailru": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail.ru Cloud"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -851,7 +977,19 @@
             "value": "Mail.ru Cloud"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail.ru Cloud"
+          }
+        },
         "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail.ru Cloud"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Mail.ru Cloud"
@@ -924,6 +1062,12 @@
           }
         },
         "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail.ru Cloud"
+          }
+        },
+        "th": {
           "stringUnit": {
             "state": "translated",
             "value": "Mail.ru Cloud"
@@ -970,6 +1114,12 @@
     "cloud.drive.onedrive": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDrive"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1012,7 +1162,19 @@
             "value": "OneDrive"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDrive"
+          }
+        },
         "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDrive"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "OneDrive"
@@ -1085,6 +1247,12 @@
           }
         },
         "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDrive"
+          }
+        },
+        "th": {
           "stringUnit": {
             "state": "translated",
             "value": "OneDrive"
@@ -1131,6 +1299,12 @@
     "cloud.drive.supabase": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supabase"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1173,7 +1347,19 @@
             "value": "Supabase"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supabase"
+          }
+        },
         "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supabase"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Supabase"
@@ -1246,6 +1432,12 @@
           }
         },
         "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supabase"
+          }
+        },
+        "th": {
           "stringUnit": {
             "state": "translated",
             "value": "Supabase"
@@ -1292,6 +1484,12 @@
     "cloud.drive.yandex": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yandex.Disk"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1334,7 +1532,19 @@
             "value": "Yandex.Disk"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yandex.Disk"
+          }
+        },
         "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yandex.Disk"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Yandex.Disk"
@@ -1412,6 +1622,12 @@
             "value": "Yandex.Disk"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yandex.Disk"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1453,6 +1669,12 @@
     "cloud.encrypted.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُشفّر الملفات على هذا الجهاز قبل رفعها؛ ولا ترى الخدمة سوى ملفات غير قابلة للقراءة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1495,10 +1717,22 @@
             "value": "Les fichiers sont chiffrés sur cet appareil avant leur transfert ; le service ne voit que des fichiers illisibles."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें अपलोड होने से पहले इस डिवाइस पर एन्क्रिप्ट की जाती हैं; सेवा उन्हें पढ़ नहीं सकती।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ֆայլերը գաղտնագրվում են այս սարքում՝ վերբեռնելուց առաջ․ ծառայությունը տեսնում է միայն անընթեռնելի ֆայլեր։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File dienkripsi di perangkat ini sebelum diunggah; layanan hanya melihat file yang tidak dapat dibaca."
           }
         },
         "it": {
@@ -1573,6 +1807,12 @@
             "value": "Файлҳо пеш аз боргузорӣ дар ин дастгоҳ рамзгузорӣ мешаванд; хидмат танҳо файлҳои хонданашавандаро мебинад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์จะถูกเข้ารหัสบนอุปกรณ์นี้ก่อนอัปโหลด ผู้ให้บริการจะเห็นเฉพาะไฟล์ที่อ่านไม่ได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1614,6 +1854,12 @@
     "cloud.input.invalid": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقق من البيانات المدخلة: يجب أن يبدأ العنوان بـ https://، وأن يكون اسم الدخول بريدًا إلكترونيًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1656,10 +1902,22 @@
             "value": "Vérifiez les données saisies : l’adresse doit commencer par https:// et l’identifiant doit être une adresse e-mail."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दर्ज जानकारी जाँचें: पता https:// से शुरू होना चाहिए और लॉगिन एक ईमेल होना चाहिए।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ստուգեք մուտքագրված տվյալները․ հասցեն պետք է սկսվի https://-ով, իսկ մուտքանունը պետք է լինի էլ. հասցե։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa data yang dimasukkan: alamat harus diawali dengan https://, dan login harus berupa e-mail."
           }
         },
         "it": {
@@ -1734,6 +1992,12 @@
             "value": "Маълумоти воридшударо санҷед: суроға бояд бо https:// оғоз шавад, логин бояд почтаи электронӣ бошад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบข้อมูลที่ป้อน: ที่อยู่ต้องขึ้นต้นด้วย https:// และบัญชีเข้าสู่ระบบต้องเป็นอีเมล"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1775,6 +2039,12 @@
     "cloud.mailru.appPassword": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمة سر التطبيق من إعدادات Mail.ru"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1817,10 +2087,22 @@
             "value": "Mot de passe d’application défini dans vos réglages Mail.ru"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी Mail.ru सेटिंग से ऐप पासवर्ड"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հավելվածի գաղտնաբառը Mail.ru-ի կարգավորումներից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata sandi aplikasi dari pengaturan Mail.ru"
           }
         },
         "it": {
@@ -1895,6 +2177,12 @@
             "value": "Пароли барнома аз танзимоти Mail.ru"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รหัสผ่านแอปจากการตั้งค่า Mail.ru"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1936,6 +2224,12 @@
     "cloud.mailru.login": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البريد الإلكتروني في Mail.ru"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1978,10 +2272,22 @@
             "value": "Adresse e-mail Mail.ru"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail.ru ईमेल"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Mail.ru-ի էլ. հասցե"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail Mail.ru"
           }
         },
         "it": {
@@ -2056,6 +2362,12 @@
             "value": "Почтаи электронии Mail.ru"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อีเมล Mail.ru"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2097,6 +2409,12 @@
     "cloud.section.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التخزين السحابي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2139,10 +2457,22 @@
             "value": "Stockage cloud"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्लाउड ड्राइव"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամպային պահոց"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drive cloud"
           }
         },
         "it": {
@@ -2217,6 +2547,12 @@
             "value": "Диски абрӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไดรฟ์บนคลาวด์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2258,6 +2594,12 @@
     "cloud.signIn.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تسجيل الدخول إلى محرك الأقراص."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2300,10 +2642,22 @@
             "value": "Impossible de se connecter au stockage."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ड्राइव में साइन इन नहीं हो सका।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չհաջողվեց մուտք գործել պահոց։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat masuk ke drive."
           }
         },
         "it": {
@@ -2378,6 +2732,12 @@
             "value": "Ворид шудан ба диск муяссар нашуд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่สามารถลงชื่อเข้าใช้ไดรฟ์ได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2419,6 +2779,12 @@
     "cloud.status.connected": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متصل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2461,10 +2827,22 @@
             "value": "Connecté"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कनेक्टेड"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միացված է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terhubung"
           }
         },
         "it": {
@@ -2539,6 +2917,12 @@
             "value": "Пайваст шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เชื่อมต่อแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2580,6 +2964,12 @@
     "cloud.status.notConnected": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متصل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2622,10 +3012,22 @@
             "value": "Non connecté"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कनेक्ट नहीं है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միացված չէ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak terhubung"
           }
         },
         "it": {
@@ -2700,6 +3102,12 @@
             "value": "Пайваст нест"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้เชื่อมต่อ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2741,6 +3149,12 @@
     "cloud.status.signInAgain": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل الدخول مجددًا لمتابعة تبادل الملفات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2783,10 +3197,22 @@
             "value": "Reconnectez-vous pour poursuivre les échanges."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटा का आदान-प्रदान जारी रखने के लिए फिर से साइन इन करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տվյալների փոխանակումը շարունակելու համար կրկին մուտք գործեք։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk lagi untuk melanjutkan pertukaran data."
           }
         },
         "it": {
@@ -2861,6 +3287,12 @@
             "value": "Барои идомаи мубодила дубора ворид шавед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลงชื่อเข้าใช้อีกครั้งเพื่อแลกเปลี่ยนข้อมูลต่อ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2902,6 +3334,12 @@
     "cloud.supabase.key": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح مشروع Supabase"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2944,10 +3382,22 @@
             "value": "Clé du projet Supabase"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supabase प्रोजेक्ट कुंजी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Supabase նախագծի բանալի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci proyek Supabase"
           }
         },
         "it": {
@@ -3022,6 +3472,12 @@
             "value": "Калиди лоиҳаи Supabase"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คีย์โปรเจกต์ Supabase"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3063,6 +3519,12 @@
     "cloud.supabase.url": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عنوان URL لمشروع Supabase"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3105,10 +3567,22 @@
             "value": "URL du projet Supabase"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supabase प्रोजेक्ट URL"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Supabase նախագծի URL"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL proyek Supabase"
           }
         },
         "it": {
@@ -3181,6 +3655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "URL-и лоиҳаи Supabase"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL โปรเจกต์ Supabase"
           }
         },
         "tr": {

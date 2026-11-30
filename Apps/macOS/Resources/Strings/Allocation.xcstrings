@@ -4,6 +4,12 @@
     "allocation.base": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضريبة العمل الحر ≈ %@ أولًا؛ تأخذ القواعد حصتها من %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,22 @@
             "value": "D'abord l'impôt sur l'activité ≈ %@ ; les règles prennent leur part de %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले स्व-रोज़गार कर ≈ %@; नियमों के अनुसार %@ में से आवंटन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նախ՝ ինքնազբաղվածության հարկը՝ ≈ %@, ապա %@-ից՝ ըստ կանոնների"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak pekerja mandiri ≈ %@ terlebih dahulu; aturan membagi %@"
           }
         },
         "it": {
@@ -124,6 +142,12 @@
             "value": "Аввал андози худмашғулият ≈ %@; ҳиссаи қоидаҳо аз %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หักภาษีอาชีพอิสระ ≈ %@ ก่อน แล้วแบ่ง %@ ตามกฎ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -166,6 +190,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -208,10 +238,22 @@
             "value": "Pas maintenant"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ոչ հիմա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nanti"
           }
         },
         "it": {
@@ -286,6 +328,12 @@
             "value": "Ҳоло не"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไว้ก่อน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -327,6 +375,12 @@
     "allocation.deleteWith": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف مع التوزيع (المساهمات: %ld، التحويلات: %ld)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -369,10 +423,22 @@
             "value": "Supprimer avec sa répartition (cotisations : %ld, virements : %ld)"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवंटन सहित हटाएँ (योगदान: %ld, ट्रांसफ़र: %ld)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ջնջել բաշխման հետ (մուտքեր՝ %ld, փոխանցումներ՝ %ld)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus beserta alokasinya (setoran: %ld, transfer: %ld)"
           }
         },
         "it": {
@@ -447,6 +513,12 @@
             "value": "Бо тақсимоташ нест шавад (саҳмҳо: %ld, интиқолҳо: %ld)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบพร้อมการจัดสรร (เงินสมทบ: %ld, การโอน: %ld)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -488,6 +560,12 @@
     "allocation.earlier": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم توزيع %@ من %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -530,10 +608,22 @@
             "value": "Réparti %@ sur %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ आवंटित, कुल %@ में से"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բաշխված է %@՝ %@-ից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dialokasikan %@ dari %@"
           }
         },
         "it": {
@@ -608,6 +698,12 @@
             "value": "Аз %@ маблағи %@ тақсим шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จัดสรรแล้ว %@ จาก %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -649,6 +745,12 @@
     "allocation.failed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تسجيل التوزيع. حاول مجددًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -691,10 +793,22 @@
             "value": "Impossible d'enregistrer la répartition. Réessayez."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवंटन दर्ज नहीं हो सका। फिर कोशिश करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չհաջողվեց գրանցել բաշխումը։ Կրկին փորձեք։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alokasi tidak dapat dicatat. Coba lagi."
           }
         },
         "it": {
@@ -769,6 +883,12 @@
             "value": "Тақсимот сабт нашуд. Дубора кӯшиш кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกการจัดสรรไม่ได้ ลองอีกครั้ง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -810,6 +930,12 @@
     "allocation.gone": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يعد هذا الدخل موجودًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -852,10 +978,22 @@
             "value": "Ce revenu n'est plus là."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आय अब मौजूद नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս եկամուտն այլևս չկա։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasukan ini sudah tidak ada."
           }
         },
         "it": {
@@ -930,6 +1068,12 @@
             "value": "Ин даромад дигар вуҷуд надорад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีรายได้นี้แล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -972,6 +1116,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احتياطي الأمان"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1014,10 +1164,22 @@
             "value": "Matelas de sécurité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपातकालीन निधि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ֆինանսական պահուստ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana darurat"
           }
         },
         "it": {
@@ -1092,6 +1254,12 @@
             "value": "Захираи эҳтиётӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองฉุกเฉิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1133,6 +1301,12 @@
     "allocation.line.cushionAccount": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب الاحتياطي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1175,10 +1349,22 @@
             "value": "Compte du matelas"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपातकालीन निधि खाता"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահուստի հաշիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekening dana darurat"
           }
         },
         "it": {
@@ -1253,6 +1439,12 @@
             "value": "Ҳисоби захиравӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีเงินสำรอง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1294,6 +1486,12 @@
     "allocation.line.tax": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضريبة العمل الحر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1336,10 +1534,22 @@
             "value": "Impôt sur l'activité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्व-रोज़गार कर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինքնազբաղվածության հարկ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak pekerja mandiri"
           }
         },
         "it": {
@@ -1414,6 +1624,12 @@
             "value": "Андози худмашғулият"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีอาชีพอิสระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1455,6 +1671,12 @@
     "allocation.line.transfer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل المال أيضًا إلى «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1497,10 +1719,22 @@
             "value": "Transférer aussi l'argent vers « %@ »"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "राशि «%@» में भी ट्रांसफ़र करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոխանցել գումարը նաև «%@»"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan juga uang ke «%@»"
           }
         },
         "it": {
@@ -1575,6 +1809,12 @@
             "value": "Маблағ ҳам ба «%@» интиқол шавад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โอนเงินไปยัง «%@» ด้วย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1616,6 +1856,12 @@
     "allocation.loanHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سداد القرض “%@” أجدى: تكلفته %@ سنويًا مقابل %@ تجنيها المدخرات بعد الضريبة، مما يوفر نحو %@ سنويًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1658,10 +1904,22 @@
             "value": "Rembourser le prêt « %@ » est plus avantageux : il coûte %@ par an, contre %@ de rendement après impôt sur l’épargne, soit environ %@ économisés par an"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लोन “%@” चुकाना अधिक फ़ायदेमंद है: इसका सालाना खर्च %@ है, जबकि बचत से कर के बाद %@ मिलता है। इससे सालाना लगभग %@ की बचत होगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«%@» վարկը մարելն ավելի շահավետ է․ այն արժե տարեկան %@, իսկ խնայողությունները հարկից հետո բերում են %@։ Տարեկան տնտեսումը՝ մոտ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melunasi pinjaman “%@” lebih menguntungkan: biayanya %@ per tahun, sedangkan tabungan menghasilkan %@ setelah pajak. Hemat sekitar %@ per tahun"
           }
         },
         "it": {
@@ -1736,6 +1994,12 @@
             "value": "Пардохти қарзи “%@” фоидаовартар аст: хароҷоти он %@ дар як сол аст, пасандоз пас аз андоз %@ меорад; сарфа тақрибан %@ дар як сол"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชำระเงินกู้ “%@” คุ้มกว่า: ดอกเบี้ย %@ ต่อปี เทียบกับผลตอบแทนเงินออมหลังหักภาษี %@ ประหยัดได้ประมาณ %@ ต่อปี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1777,6 +2041,12 @@
     "allocation.loanHint.pay": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخصيص للسداد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1819,10 +2089,22 @@
             "value": "Affecter au remboursement"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुकौती के लिए रखें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ուղղել մարմանը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan untuk melunasi"
           }
         },
         "it": {
@@ -1897,6 +2179,12 @@
             "value": "Барои пардохти қарз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำไปชำระเงินกู้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1938,6 +2226,12 @@
     "allocation.note.cushionLeft": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزال الاحتياطي يحتاج إلى %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1980,10 +2274,22 @@
             "value": "Il manque encore %@ au matelas"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपातकालीन निधि में अभी %@ कम है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահուստին դեռ պակասում է %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana darurat masih kurang %@"
           }
         },
         "it": {
@@ -2058,6 +2364,12 @@
             "value": "Ба захира боз %@ намерасад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองยังขาดอีก %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2099,6 +2411,12 @@
     "allocation.note.dropRule": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة القاعدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2141,10 +2459,22 @@
             "value": "Supprimer la règle"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम हटाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հեռացնել կանոնը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus aturan"
           }
         },
         "it": {
@@ -2219,6 +2549,12 @@
             "value": "Қоидаро нест кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบกฎ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2260,6 +2596,12 @@
     "allocation.note.goalComplete": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتمل الهدف — هل تريد إزالة قاعدته؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2302,10 +2644,22 @@
             "value": "L'objectif est atteint — supprimer sa règle ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य पूरा हुआ — उसका नियम हटाएँ?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակն իրագործված է։ Հեռացնե՞լ կանոնը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan tercapai — hapus aturannya?"
           }
         },
         "it": {
@@ -2380,6 +2734,12 @@
             "value": "Ҳадаф иҷро шуд — қоидааш нест шавад?"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บรรลุเป้าหมายแล้ว ลบกฎหรือไม่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2421,6 +2781,12 @@
     "allocation.note.goalPlan": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتطلب خطة الشهر %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2463,10 +2829,22 @@
             "value": "Le plan du mois demande %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "महीने की योजना के लिए %@ चाहिए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամսվա պլանով՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rencana bulan ini membutuhkan %@"
           }
         },
         "it": {
@@ -2541,6 +2919,12 @@
             "value": "Барои нақшаи моҳ %@ лозим аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แผนเดือนนี้ต้องใช้ %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2582,6 +2966,12 @@
     "allocation.note.noCushion": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد حساب الاحتياطي في رأس المال"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2624,10 +3014,22 @@
             "value": "Marquez le compte du matelas dans « Capital »"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूँजी में आपातकालीन निधि का खाता चिह्नित करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«Կապիտալ» բաժնում նշեք պահուստի հաշիվը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandai rekening dana darurat di Modal"
           }
         },
         "it": {
@@ -2702,6 +3104,12 @@
             "value": "Ҳисоби захиравиро дар «Сармоя» қайд кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระบุบัญชีเงินสำรองในทุน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2743,6 +3151,12 @@
     "allocation.note.noRate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد سعر صرف لهذا اليوم؛ الحقل فارغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2785,10 +3199,22 @@
             "value": "Aucun taux de change pour ce jour : la ligne est vide"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस दिन की विनिमय दर नहीं है: पंक्ति खाली है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս օրվա փոխարժեքը չկա․ տողը դատարկ է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada kurs untuk hari ini: baris dikosongkan"
           }
         },
         "it": {
@@ -2863,6 +3289,12 @@
             "value": "Қурби асъор барои ин рӯз нест: хат холӣ аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีอัตราแลกเปลี่ยนสำหรับวันนี้ จึงเว้นรายการนี้ว่างไว้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2904,6 +3336,12 @@
     "allocation.over": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ الموزع يتجاوز الدخل: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2946,10 +3384,22 @@
             "value": "Réparti plus que ce qui est entré : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय से अधिक आवंटित: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բաշխվել է մուտքից ավելի՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alokasi melebihi pemasukan: %@"
           }
         },
         "it": {
@@ -3024,6 +3474,12 @@
             "value": "Аз даромад бештар тақсим шуд: %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จัดสรรเกินรายรับ: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3065,6 +3521,12 @@
     "allocation.overBudget": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ الموزع يتجاوز المتاح بمقدار %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3107,10 +3569,22 @@
             "value": "Vous répartissez plus que disponible : %@ en trop"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपलब्ध राशि से %@ अधिक आवंटित कर रहे हैं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բաշխում եք առկա գումարից ավելի՝ %@-ով"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alokasi melebihi dana yang tersedia sebesar %@"
           }
         },
         "it": {
@@ -3185,6 +3659,12 @@
             "value": "Шумо аз маблағи мавҷуда %@ зиёд ҷудо мекунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จัดสรรเกินจำนวนที่มี: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3226,6 +3706,12 @@
     "allocation.raise": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر من المعتاد بمقدار %@. هل تريد توزيع الفرق؟"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3268,10 +3754,22 @@
             "value": "%@ de plus que d'habitude. Répartir l'écart ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सामान्य से %@ अधिक। अंतर बाँटें?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սովորականից %@ ավելի։ Բաշխե՞լ տարբերությունը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ lebih banyak dari biasanya. Bagikan selisihnya?"
           }
         },
         "it": {
@@ -3346,6 +3844,12 @@
             "value": "Аз маъмулӣ %@ бештар. Фарқ тақсим шавад?"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มากกว่าปกติ %@ จัดสรรส่วนต่างหรือไม่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3387,6 +3891,12 @@
     "allocation.raise.spread": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توزيع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3429,10 +3939,22 @@
             "value": "Répartir"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाँटें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բաշխել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagikan"
           }
         },
         "it": {
@@ -3507,6 +4029,12 @@
             "value": "Тақсим кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จัดสรร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3548,6 +4076,12 @@
     "allocation.rules": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القواعد…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3590,10 +4124,22 @@
             "value": "Règles…"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կանոններ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan…"
           }
         },
         "it": {
@@ -3668,6 +4214,12 @@
             "value": "Қоидаҳо…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กฎ…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3709,6 +4261,12 @@
     "allocation.shown.due": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3751,7 +4309,19 @@
             "value": "%@ · %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
         "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -3829,6 +4399,12 @@
             "value": "%@ · %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3870,6 +4446,12 @@
     "allocation.shown.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للعرض فقط: لا تُسجّل المدفوعات والمستحقات والحدود هنا. غيّر الحدود في التخطيط."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3912,10 +4494,22 @@
             "value": "Simplement affiché : les paiements, échéances et plafonds ne sont pas notés ici. Modifiez les plafonds dans « Planification »."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ दिखाने के लिए: भुगतान, देय राशि और सीमाएँ यहाँ दर्ज नहीं होतीं। सीमाएँ योजना में बदलें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միայն ցուցադրվում է․ վճարումները, պարտքերը և սահմանաչափերը այստեղ չեն գրանցվում։ Սահմանաչափերը փոխեք «Պլանավորում» բաժնում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya ditampilkan: pembayaran, tagihan, dan batas tidak dicatat di sini. Ubah batas di Perencanaan."
           }
         },
         "it": {
@@ -3990,6 +4584,12 @@
             "value": "Танҳо намоиш дода мешавад: пардохтҳо, қарзҳо ва лимитҳо дар ин ҷо сабт намешаванд. Лимитҳоро дар «Банақшагирӣ» тағйир диҳед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงเพื่อทราบเท่านั้น โดยไม่บันทึกการชำระ ยอดที่ต้องจ่าย และวงเงิน เปลี่ยนวงเงินได้ในแผน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4031,6 +4631,12 @@
     "allocation.shown.limit": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي من حد «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4073,10 +4679,22 @@
             "value": "Reste du plafond « %@ »"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीमा «%@» में शेष"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«%@» սահմանաչափի մնացորդը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa batas «%@»"
           }
         },
         "it": {
@@ -4151,6 +4769,12 @@
             "value": "Бақияи лимити «%@»"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วงเงิน «%@» ที่เหลือ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4192,6 +4816,12 @@
     "allocation.shown.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مخصص حتى %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4234,10 +4864,22 @@
             "value": "Déjà réservé jusqu'au %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ तक के लिए तय"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նախատեսված է մինչև %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah dialokasikan hingga %@"
           }
         },
         "it": {
@@ -4312,6 +4954,12 @@
             "value": "То %@ пешбинӣ шудааст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยอดที่จัดไว้จนถึง %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4353,6 +5001,12 @@
     "allocation.shownNotWritten": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منه معروض وغير مسجّل: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4395,10 +5049,22 @@
             "value": "Dont affiché mais non noté : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसमें दिखाया गया, पर दर्ज नहीं: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ցուցադրված է, բայց գրանցված չէ՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditampilkan, tetapi tidak dicatat: %@"
           }
         },
         "it": {
@@ -4473,6 +5139,12 @@
             "value": "Аз ин маблағ намоиш дода шуд, вале сабт нашуд: %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในจำนวนนี้แสดงไว้แต่ยังไม่บันทึก: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4514,6 +5186,12 @@
     "allocation.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توزيع %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4556,10 +5234,22 @@
             "value": "Répartir %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ आवंटित करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բաշխել %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alokasikan %@"
           }
         },
         "it": {
@@ -4634,6 +5324,12 @@
             "value": "Тақсими %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จัดสรร %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4676,6 +5372,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير موزع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4718,10 +5420,22 @@
             "value": "Non réparti"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवंटन शेष"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չբաշխված"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum dialokasikan"
           }
         },
         "it": {
@@ -4796,6 +5510,12 @@
             "value": "Тақсимнашуда"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่ได้จัดสรร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4838,6 +5558,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4880,10 +5606,22 @@
             "value": "Noter"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दर्ज करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գրանցել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catat"
           }
         },
         "it": {
@@ -4958,6 +5696,12 @@
             "value": "Сабт кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4999,6 +5743,12 @@
     "allocation.write.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للتسجيل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5041,10 +5791,22 @@
             "value": "À noter"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दर्ज करने के लिए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գրանցման ենթակա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akan dicatat"
           }
         },
         "it": {
@@ -5119,6 +5881,12 @@
             "value": "Барои сабт"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ที่จะบันทึก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5161,6 +5929,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5203,10 +5977,22 @@
             "value": "Somme"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "राशि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գումար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah"
           }
         },
         "it": {
@@ -5281,6 +6067,12 @@
             "value": "Маблағ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำนวน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5322,6 +6114,12 @@
     "monthRest.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتاح للإنفاق الآن بعد خصم المدفوعات القادمة. يؤدي اختيار «ليس الآن» إلى تأجيله حتى الشهر القادم."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5364,10 +6162,22 @@
             "value": "Ce qui peut être dépensé maintenant, moins les paiements à venir. « Pas maintenant » le met de côté jusqu'au mois prochain."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी खर्च की जा सकने वाली राशि में से आगामी भुगतान घटाकर। «अभी नहीं» चुनने पर राशि अगले महीने तक रखी जाएगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այժմ ծախսելու համար հասանելի գումարը՝ հանած առաջիկա վճարումները։ «Ոչ հիմա» ընտրելիս այն հետաձգվում է մինչև հաջորդ ամիս։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana yang dapat dibelanjakan sekarang setelah dikurangi pembayaran mendatang. «Nanti» menyimpannya hingga bulan depan."
           }
         },
         "it": {
@@ -5442,6 +6252,12 @@
             "value": "Маблағи дастрас бо тарҳи пардохтҳои дарпешистода. «Ҳоло не» онро то моҳи оянда нигоҳ медорад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยอดที่ใช้ได้ตอนนี้หลังหักรายการที่ต้องจ่าย เลือก «ไว้ก่อน» เพื่อเก็บไว้จนถึงเดือนหน้า"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5484,6 +6300,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي من %@ — %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5526,10 +6348,22 @@
             "value": "Ce qui reste de %@ — %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ में शेष — %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ մնացորդը՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa %@ — %@"
           }
         },
         "it": {
@@ -5604,6 +6438,12 @@
             "value": "Бақияи %@ — %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยอดที่เหลือจาก %@ — %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5645,6 +6485,12 @@
     "monthRest.where": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوجهة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5687,10 +6533,22 @@
             "value": "Vers"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कहाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Որտեղ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan"
           }
         },
         "it": {
@@ -5765,6 +6623,12 @@
             "value": "Ба куҷо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไปยัง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5806,6 +6670,12 @@
     "npd.gap.less": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فرضت مصلحة الضرائب مبلغًا أقل بمقدار %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5848,10 +6718,22 @@
             "value": "Le fisc a prélevé %@ de moins"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर कार्यालय ने %@ कम कर लगाया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հարկայինը հաշվարկել է %@-ով պակաս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kantor pajak menagih %@ lebih sedikit"
           }
         },
         "it": {
@@ -5926,6 +6808,12 @@
             "value": "Идораи андоз %@ камтар ҳисоб кард"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำนักงานภาษีเรียกเก็บน้อยกว่า %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5967,6 +6855,12 @@
     "npd.gap.more": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فرضت مصلحة الضرائب مبلغًا أكبر بمقدار %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6009,10 +6903,22 @@
             "value": "Le fisc a prélevé %@ de plus"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर कार्यालय ने %@ अधिक कर लगाया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հարկայինը հաշվարկել է %@-ով ավելի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kantor pajak menagih %@ lebih banyak"
           }
         },
         "it": {
@@ -6087,6 +6993,12 @@
             "value": "Идораи андоз %@ бештар ҳисоб кард"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำนักงานภาษีเรียกเก็บมากกว่า %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6129,6 +7041,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من حساب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6171,10 +7089,22 @@
             "value": "Depuis le compte"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाते से"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշվից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dari rekening"
           }
         },
         "it": {
@@ -6249,6 +7179,12 @@
             "value": "Аз ҳисоб"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จากบัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6291,6 +7227,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6333,10 +7275,22 @@
             "value": "Somme"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "राशि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գումար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah"
           }
         },
         "it": {
@@ -6411,6 +7365,12 @@
             "value": "Маблағ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำนวน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6452,6 +7412,12 @@
     "npd.pay.check": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ المحسوب: %@. تحقّق منه في «Мой налог»؛ القرار النهائي لمصلحة الضرائب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6494,10 +7460,22 @@
             "value": "Calculé : %@. Vérifiez-le dans « Mon impôt » — le dernier mot revient au fisc."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गणना: %@। «Мой налог» में जाँचें — अंतिम राशि कर कार्यालय तय करता है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշվարկված է՝ %@։ Ստուգեք «Мой налог»-ում․ վերջնական գումարը որոշում է հարկայինը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasil perhitungan: %@. Periksa di «Мой налог» — kantor pajak menentukan jumlah akhir."
           }
         },
         "it": {
@@ -6572,6 +7550,12 @@
             "value": "Ҳисоб шуд: %@. Дар «Мой налог» санҷед — қарори ниҳоӣ аз они идораи андоз аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำนวณได้: %@ ตรวจสอบใน «Мой налог» โดยยึดยอดจากสำนักงานภาษี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6614,6 +7598,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6656,10 +7646,22 @@
             "value": "Jour"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Օր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanggal"
           }
         },
         "it": {
@@ -6734,6 +7736,12 @@
             "value": "Рӯз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันที่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6776,6 +7784,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفع…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6818,10 +7832,22 @@
             "value": "Payer…"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भुगतान करें…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարել…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bayar…"
           }
         },
         "it": {
@@ -6896,6 +7922,12 @@
             "value": "Пардохт кардан…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชำระ…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6937,6 +7969,12 @@
     "npd.pay.save": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدفعة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6979,10 +8017,22 @@
             "value": "Noter le paiement"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भुगतान दर्ज करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գրանցել վճարումը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catat pembayaran"
           }
         },
         "it": {
@@ -7057,6 +8107,12 @@
             "value": "Сабти пардохт"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกการชำระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7098,6 +8154,12 @@
     "npd.pay.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضريبة العمل الحر لـ %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7140,10 +8202,22 @@
             "value": "Impôt sur l'activité pour %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ का स्व-रोज़गार कर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինքնազբաղվածության հարկ՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak pekerja mandiri untuk %@"
           }
         },
         "it": {
@@ -7218,6 +8292,12 @@
             "value": "Андози худмашғулият барои %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีอาชีพอิสระสำหรับ %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7259,6 +8339,12 @@
     "rules.add": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة قاعدة…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7301,10 +8387,22 @@
             "value": "Ajouter une règle…"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम जोड़ें…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ավելացնել կանոն…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah aturan…"
           }
         },
         "it": {
@@ -7379,6 +8477,12 @@
             "value": "Иловаи қоида…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่มกฎ…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7420,6 +8524,12 @@
     "rules.amount.percent": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ % من الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7462,10 +8572,22 @@
             "value": "%@ %% du revenu"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय का %@ %"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամտի %@ %-ը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ % dari pemasukan"
           }
         },
         "it": {
@@ -7540,6 +8662,12 @@
             "value": "%@ % аз даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ % ของรายได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7582,6 +8710,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحرير…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7624,10 +8758,22 @@
             "value": "Modifier…"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संपादित करें…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Խմբագրել…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit…"
           }
         },
         "it": {
@@ -7702,6 +8848,12 @@
             "value": "Таҳрир…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แก้ไข…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7743,6 +8895,12 @@
     "rules.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد قواعد بعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7785,10 +8943,22 @@
             "value": "Pas encore de règle"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई नियम नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կանոններ դեռ չկան"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada aturan"
           }
         },
         "it": {
@@ -7863,6 +9033,12 @@
             "value": "Ҳанӯз қоидае нест"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีกฎ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7905,6 +9081,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7947,10 +9129,22 @@
             "value": "Compte"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekening"
           }
         },
         "it": {
@@ -8025,6 +9219,12 @@
             "value": "Ҳисоб"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8066,6 +9266,12 @@
     "rules.form.cushionHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى الحساب المحدد للاحتياطي؛ إذا تعددت الحسابات، سيُطلب منك الاختيار."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8108,10 +9314,22 @@
             "value": "Vers le compte marqué comme matelas ; s'il y en a plusieurs, la feuille demande lequel."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपातकालीन निधि के लिए चिह्नित खाते में; कई खाते होने पर पूछा जाएगा।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Դեպի պահուստ նշված հաշիվը։ Մի քանիսի դեպքում ընտրեք ցանկից։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ke rekening yang ditandai sebagai dana darurat; jika ada beberapa, Anda akan diminta memilih."
           }
         },
         "it": {
@@ -8186,6 +9404,12 @@
             "value": "Ба ҳисоби захиравӣ; агар чандто бошад, интихоб пурсида мешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไปยังบัญชีที่ระบุเป็นเงินสำรอง หากมีหลายบัญชีจะให้เลือก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8227,6 +9451,12 @@
     "rules.form.fixed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مبلغ ثابت"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8269,10 +9499,22 @@
             "value": "Somme fixe"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निश्चित राशि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաստատուն գումար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah tetap"
           }
         },
         "it": {
@@ -8347,6 +9589,12 @@
             "value": "Маблағи муқаррарӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำนวนคงที่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8389,6 +9637,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8431,10 +9685,22 @@
             "value": "Objectif"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan"
           }
         },
         "it": {
@@ -8509,6 +9775,12 @@
             "value": "Ҳадаф"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป้าหมาย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8550,6 +9822,12 @@
     "rules.form.how": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8592,10 +9870,22 @@
             "value": "Combien"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कितना"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Որքան"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah"
           }
         },
         "it": {
@@ -8670,6 +9960,12 @@
             "value": "Чӣ қадар"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำนวน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8712,6 +10008,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسبة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8754,10 +10056,22 @@
             "value": "Pourcentage"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रतिशत"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տոկոս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persen"
           }
         },
         "it": {
@@ -8832,6 +10146,12 @@
             "value": "Фоиз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปอร์เซ็นต์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8873,6 +10193,12 @@
     "rules.form.percentOfBase": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8915,10 +10241,22 @@
             "value": "Du revenu"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय का"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամտից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dari pemasukan"
           }
         },
         "it": {
@@ -8993,6 +10331,12 @@
             "value": "Аз даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ของรายได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9035,6 +10379,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9077,10 +10427,22 @@
             "value": "Somme"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "राशि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գումար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah"
           }
         },
         "it": {
@@ -9155,6 +10517,12 @@
             "value": "Маблағ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำนวน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9196,6 +10564,12 @@
     "rules.form.target": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوجهة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9238,10 +10612,22 @@
             "value": "Vers"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कहाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Որտեղ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan"
           }
         },
         "it": {
@@ -9316,6 +10702,12 @@
             "value": "Ба куҷо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไปยัง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9357,6 +10749,12 @@
     "rules.form.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9399,10 +10797,22 @@
             "value": "Règle"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կանոն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan"
           }
         },
         "it": {
@@ -9477,6 +10887,12 @@
             "value": "Қоида"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กฎ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9518,6 +10934,12 @@
     "rules.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحسب النسبة من الدخل بعد ضريبة العمل الحر. القواعد مجرد اقتراحات؛ لا يُسجّل شيء دون اختيار «تسجيل»."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9560,10 +10982,22 @@
             "value": "Le pourcentage se prend sur le revenu après l'impôt sur l'activité. Les règles ne font que proposer : rien n'est noté sans « Noter »."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रतिशत की गणना स्व-रोज़गार कर के बाद की आय पर होती है। नियम केवल सुझाव देते हैं: «दर्ज करें» चुने बिना कुछ दर्ज नहीं होता।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տոկոսը հաշվարկվում է եկամտից՝ ինքնազբաղվածության հարկը հանելուց հետո։ Կանոնները միայն առաջարկում են․ առանց «Գրանցել» ընտրելու ոչինչ չի գրանցվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persentase dihitung dari pemasukan setelah pajak pekerja mandiri. Aturan hanya memberi saran: tidak ada yang dicatat tanpa «Catat»."
           }
         },
         "it": {
@@ -9638,6 +11072,12 @@
             "value": "Фоиз аз даромад пас аз андози худмашғулият ҳисоб мешавад. Қоидаҳо танҳо пешниҳод мекунанд: бе «Сабт кардан» чизе сабт намешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำนวณเปอร์เซ็นต์จากรายได้หลังหักภาษีอาชีพอิสระ กฎเป็นเพียงข้อเสนอ จะไม่มีการบันทึกจนกว่าจะเลือก «บันทึก»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9679,6 +11119,12 @@
     "rules.refusal.amount": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل نسبة من 0 إلى 100 أو مبلغًا أكبر من صفر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9721,10 +11167,22 @@
             "value": "Saisissez un pourcentage de 0 à 100 ou une somme supérieure à zéro"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 से 100 तक प्रतिशत या शून्य से अधिक राशि दर्ज करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մուտքագրեք 0-ից 100 տոկոս կամ զրոյից մեծ գումար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan persentase dari 0 hingga 100 atau jumlah di atas nol"
           }
         },
         "it": {
@@ -9799,6 +11257,12 @@
             "value": "Фоиз аз 0 то 100 ё маблағи аз сифр зиёдро ворид кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนเปอร์เซ็นต์ตั้งแต่ 0 ถึง 100 หรือจำนวนที่มากกว่าศูนย์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9840,6 +11304,12 @@
     "rules.refusal.cushionTaken": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للاحتياطي قاعدة بالفعل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9882,10 +11352,22 @@
             "value": "Le matelas a déjà une règle"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपातकालीन निधि के लिए पहले से नियम है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահուստն արդեն կանոն ունի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana darurat sudah memiliki aturan"
           }
         },
         "it": {
@@ -9960,6 +11442,12 @@
             "value": "Барои захира аллакай қоида ҳаст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีกฎสำหรับเงินสำรองแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10001,6 +11489,12 @@
     "rules.refusal.goalTaken": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لهذا الهدف قاعدة بالفعل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10043,10 +11537,22 @@
             "value": "Cet objectif a déjà une règle"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस लक्ष्य के लिए पहले से नियम है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս նպատակն արդեն կանոն ունի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan ini sudah memiliki aturan"
           }
         },
         "it": {
@@ -10121,6 +11627,12 @@
             "value": "Барои ин ҳадаф аллакай қоида ҳаст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีกฎสำหรับเป้าหมายนี้แล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10162,6 +11674,12 @@
     "rules.target.account": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10204,10 +11722,22 @@
             "value": "Vers « %@ »"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» में"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Դեպի «%@»"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ke «%@»"
           }
         },
         "it": {
@@ -10282,6 +11812,12 @@
             "value": "Ба «%@»"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไปยัง «%@»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10323,6 +11859,12 @@
     "rules.target.goal": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف «%@»"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10365,10 +11907,22 @@
             "value": "Objectif « %@ »"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य «%@»"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակ՝ «%@»"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan «%@»"
           }
         },
         "it": {
@@ -10443,6 +11997,12 @@
             "value": "Ҳадафи «%@»"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป้าหมาย «%@»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10485,6 +12045,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قواعد التوزيع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10527,10 +12093,22 @@
             "value": "Règles de répartition"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवंटन नियम"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բաշխման կանոններ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan alokasi"
           }
         },
         "it": {
@@ -10605,6 +12183,12 @@
             "value": "Қоидаҳои тақсимот"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กฎการจัดสรร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10646,6 +12230,12 @@
     "selfEmployed.block.deduction": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصم المتبقي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10688,10 +12278,22 @@
             "value": "Déduction restante"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेष कटौती"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մնացած նվազեցումը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa pengurangan pajak"
           }
         },
         "it": {
@@ -10766,6 +12368,12 @@
             "value": "Бақияи тарҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ค่าลดหย่อนที่เหลือ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10807,6 +12415,12 @@
     "selfEmployed.block.deductionUnknown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير محدد — حُسب المبلغ دونه"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10849,10 +12463,22 @@
             "value": "non précisée — calculé sans elle"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नहीं बताई गई — इसके बिना गणना की गई"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "նշված չէ․ հաշվարկված է առանց դրա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak disebutkan — dihitung tanpa pengurangan"
           }
         },
         "it": {
@@ -10927,6 +12553,12 @@
             "value": "нишон дода нашудааст — бе он ҳисоб шуд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้ระบุ จึงคำนวณโดยไม่หัก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10968,6 +12600,12 @@
     "selfEmployed.block.due": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بحلول %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11010,10 +12648,22 @@
             "value": "avant le %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ तक"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "մինչև %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sebelum %@"
           }
         },
         "it": {
@@ -11088,6 +12738,12 @@
             "value": "то %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภายใน %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11129,6 +12785,12 @@
     "selfEmployed.block.exceeded": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاوز الحد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11171,10 +12833,22 @@
             "value": "Plafond dépassé"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीमा से अधिक"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սահմանաչափը գերազանցված է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melebihi batas"
           }
         },
         "it": {
@@ -11249,6 +12923,12 @@
             "value": "Аз лимит зиёд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เกินวงเงิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11290,6 +12970,12 @@
     "selfEmployed.block.income": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل هذا الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11332,10 +13018,22 @@
             "value": "Revenu de ce mois"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस महीने की आय"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս ամսվա եկամուտը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasukan bulan ini"
           }
         },
         "it": {
@@ -11410,6 +13108,12 @@
             "value": "Даромади ин моҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายได้เดือนนี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11451,6 +13155,12 @@
     "selfEmployed.block.tax": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الضريبة المستحقة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11493,10 +13203,22 @@
             "value": "Impôt à payer"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "देय कर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարման ենթակա հարկ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak terutang"
           }
         },
         "it": {
@@ -11571,6 +13293,12 @@
             "value": "Андоз барои пардохт"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีที่ต้องชำระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11613,6 +13341,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمل الحر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11655,10 +13389,22 @@
             "value": "Activité indépendante"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्व-रोज़गार"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինքնազբաղվածություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pekerja mandiri"
           }
         },
         "it": {
@@ -11733,6 +13479,12 @@
             "value": "Худмашғулият"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อาชีพอิสระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11774,6 +13526,12 @@
     "selfEmployed.block.yearLeft": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي حتى الحد السنوي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11816,10 +13574,22 @@
             "value": "Reste jusqu'au plafond annuel"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वार्षिक सीमा में शेष"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարեկան սահմանաչափի մնացորդը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa batas tahunan"
           }
         },
         "it": {
@@ -11894,6 +13664,12 @@
             "value": "Бақияи лимити солона"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วงเงินรายปีที่เหลือ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11935,6 +13711,12 @@
     "selfEmployed.category.earnings": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإيرادات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11977,10 +13759,22 @@
             "value": "Gains"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कमाई"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամուտներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghasilan"
           }
         },
         "it": {
@@ -12055,6 +13849,12 @@
             "value": "Даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12096,6 +13896,12 @@
     "selfEmployed.category.individuals": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الأفراد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12138,10 +13944,22 @@
             "value": "de particuliers"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्यक्तियों से"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "ֆիզիկական անձանցից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dari perorangan"
           }
         },
         "it": {
@@ -12216,6 +14034,12 @@
             "value": "аз шахсони воқеӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จากบุคคลธรรมดา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12257,6 +14081,12 @@
     "selfEmployed.category.organizations": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من المؤسسات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12299,10 +14129,22 @@
             "value": "d'organisations"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संस्थाओं से"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "կազմակերպություններից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dari organisasi"
           }
         },
         "it": {
@@ -12377,6 +14219,12 @@
             "value": "аз ташкилотҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จากองค์กร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12418,6 +14266,12 @@
     "selfEmployed.category.returns": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رد مبلغ إلى عميل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12460,10 +14314,22 @@
             "value": "Retour à un client"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ग्राहक को वापसी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վերադարձ հաճախորդին"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengembalian ke klien"
           }
         },
         "it": {
@@ -12538,6 +14404,12 @@
             "value": "Бозгашт ба муштарӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คืนเงินให้ลูกค้า"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12580,6 +14452,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمل الحر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12622,10 +14500,22 @@
             "value": "Activité indépendante"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्व-रोज़गार"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինքնազբաղվածություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pekerja mandiri"
           }
         },
         "it": {
@@ -12700,6 +14590,12 @@
             "value": "Худмашғулият"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อาชีพอิสระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12741,6 +14637,12 @@
     "selfEmployed.category.tax": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضريبة العمل الحر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12783,10 +14685,22 @@
             "value": "Impôt sur l'activité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्व-रोज़गार कर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինքնազբաղվածության հարկ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak pekerja mandiri"
           }
         },
         "it": {
@@ -12861,6 +14775,12 @@
             "value": "Андози худмашғулият"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีอาชีพอิสระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -12902,6 +14822,12 @@
     "selfEmployed.category.taxes": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الضرائب والرسوم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -12944,10 +14870,22 @@
             "value": "Impôts et taxes"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर और शुल्क"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հարկեր և վճարներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak dan biaya"
           }
         },
         "it": {
@@ -13022,6 +14960,12 @@
             "value": "Андозҳо ва боҷҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีและค่าธรรมเนียม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13063,6 +15007,12 @@
     "selfEmployed.setup.enable": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13105,10 +15055,22 @@
             "value": "Activer"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चालू करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միացնել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan"
           }
         },
         "it": {
@@ -13183,6 +15145,12 @@
             "value": "Фаъол кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13224,6 +15192,12 @@
     "selfEmployed.setup.own": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فئاتي الخاصة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13266,10 +15240,22 @@
             "value": "Mes propres catégories"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरी श्रेणियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Իմ կատեգորիաները"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori saya"
           }
         },
         "it": {
@@ -13344,6 +15330,12 @@
             "value": "Категорияҳои ман"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมวดหมู่ของฉัน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13385,6 +15377,12 @@
     "selfEmployed.setup.ownHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد معدل كل فئة من فئاتك في الإعدادات → الفئات."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13427,10 +15425,22 @@
             "value": "Indiquez le taux de chacune de vos catégories dans Réglages → Catégories."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटिंग्ज़ → श्रेणियाँ में हर श्रेणी की दर तय करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Յուրաքանչյուր կատեգորիայի դրույքաչափը նշեք «Կարգավորումներ» → «Կատեգորիաներ» բաժնում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentukan tarif setiap kategori di Pengaturan → Kategori."
           }
         },
         "it": {
@@ -13505,6 +15515,12 @@
             "value": "Меъёри ҳар категорияро дар «Танзимот» → «Категорияҳо» қайд кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระบุอัตราของแต่ละหมวดหมู่ใน การตั้งค่า → หมวดหมู่"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13546,6 +15562,12 @@
     "selfEmployed.setup.ready": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاهز: الدخل → العمل الحر → من الأفراد (4 %) ومن المؤسسات (6 %)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13588,10 +15610,22 @@
             "value": "Prêt : Gains → Activité indépendante → de particuliers (4 %) et d'organisations (6 %)"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तैयार: आय → स्वरोज़गार → व्यक्तियों से (4 %) और संगठनों से (6 %)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պատրաստ է․ Եկամուտներ → Ինքնազբաղվածություն → ֆիզիկական անձանցից (4 %) և կազմակերպություններից (6 %)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap: Penghasilan → Pekerjaan mandiri → dari perorangan (4 %) dan dari organisasi (6 %)"
           }
         },
         "it": {
@@ -13666,6 +15700,12 @@
             "value": "Тайёр: Даромад → Худмашғулӣ → аз шахсони воқеӣ (4 %) ва аз ташкилотҳо (6 %)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเร็จรูป: รายได้ → อาชีพอิสระ → จากบุคคลธรรมดา (4 %) และจากองค์กร (6 %)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13707,6 +15747,12 @@
     "selfEmployed.setup.readyHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إنشاء الفئات أو تعيين معدلاتها إذا كانت موجودة بالفعل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13749,10 +15795,22 @@
             "value": "Les catégories sont créées, ou reçoivent leurs taux là où elles existent déjà."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "श्रेणियाँ बन जाएँगी या मौजूदा श्रेणियों में उनकी दरें जुड़ जाएँगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կատեգորիաները ստեղծվել են, իսկ գոյություն ունեցողներին ավելացվել են դրույքաչափերը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori dibuat, atau tarifnya ditetapkan jika sudah ada."
           }
         },
         "it": {
@@ -13827,6 +15885,12 @@
             "value": "Категорияҳо сохта шуданд ё меъёрҳояшон нав шуданд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระบบจะสร้างหมวดหมู่หรือกำหนดอัตราให้หมวดหมู่ที่มีอยู่แล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13868,6 +15932,12 @@
     "selfEmployed.setup.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فئات العمل الحر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -13910,10 +15980,22 @@
             "value": "Catégories d'activité indépendante"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्वरोज़गार की श्रेणियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինքնազբաղվածության կատեգորիաներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori pekerjaan mandiri"
           }
         },
         "it": {
@@ -13988,6 +16070,12 @@
             "value": "Категорияҳои худмашғулӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมวดหมู่อาชีพอิสระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14029,6 +16117,12 @@
     "selfEmployed.tile.off": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شغّل «أنا أعمل لحسابي الخاص» في الإعدادات → التخطيط"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14071,10 +16165,22 @@
             "value": "Activez « Je suis indépendant » dans Réglages → Planification"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटिंग्ज़ → योजना में «मैं स्वरोज़गार करता/करती हूँ» चालू करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Միացրեք «Ես ինքնազբաղված եմ» տարբերակը Կարգավորումներ → Պլանավորում բաժնում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan «Saya bekerja mandiri» di Pengaturan → Perencanaan"
           }
         },
         "it": {
@@ -14149,6 +16255,12 @@
             "value": "Дар Танзимот → Банақшагирӣ «Ман худмашғулам»-ро фаъол кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด «ฉันประกอบอาชีพอิสระ» ใน การตั้งค่า → การวางแผน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14190,6 +16302,12 @@
     "tax.pay.check": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ المحسوب: %@ — حسب معدل الفئة على دخل الربع. تحقّق منه لدى مصلحة الضرائب، فهي صاحبة القرار النهائي."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14232,10 +16350,22 @@
             "value": "Calculé : %@ — le taux de la catégorie sur le revenu du trimestre. Vérifiez-le auprès du fisc — le dernier mot lui revient."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गणना: %@ — तिमाही की आय पर श्रेणी की दर। कर कार्यालय से जाँचें — उसका निर्णय अंतिम है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշվարկված է՝ %@՝ եռամսյակի եկամտի նկատմամբ կատեգորիայի դրույքաչափով։ Ստուգեք հարկային ծառայությունում․ վերջնական որոշումը նրանն է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dihitung: %@ — tarif kategori atas penghasilan kuartal ini. Periksa ke kantor pajak — keputusan akhir ada pada mereka."
           }
         },
         "it": {
@@ -14310,6 +16440,12 @@
             "value": "Ҳисоб шуд: %@ — меъёри категория аз даромади семоҳа. Бо идораи андоз санҷед — қарори ниҳоӣ аз они он аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำนวณได้: %@ — อัตราของหมวดหมู่คูณกับรายได้ในไตรมาส ตรวจสอบกับสำนักงานภาษี ซึ่งเป็นผู้กำหนดยอดสุดท้าย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -14351,6 +16487,12 @@
     "tax.pay.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الضريبة المبسطة (USN) لـ %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -14393,10 +16535,22 @@
             "value": "Impôt simplifié (USN) pour %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ के लिए सरलीकृत कर (USN)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պարզեցված հարկ (USN)՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak sederhana (USN) untuk %@"
           }
         },
         "it": {
@@ -14469,6 +16623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Андози содашуда (УСН) барои %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีแบบง่าย (USN) สำหรับ %@"
           }
         },
         "tr": {

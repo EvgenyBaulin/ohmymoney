@@ -4,6 +4,12 @@
     "deductions.account.field": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب الاستثمار الفردي (IIS): تُحتسب التحويلات إليه للخصم الضريبي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,22 @@
             "value": "Compte d’investissement individuel (IIS) : les versements donnent droit à une déduction fiscale"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्यक्तिगत निवेश खाता (IIS): इसमें जमा रकम पर कर कटौती मिलती है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անհատական ներդրումային հաշիվ (IIS)․ փոխանցումները ներառվում են հարկային նվազեցման մեջ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekening investasi individu (IIS): setoran diperhitungkan untuk pengurangan pajak"
           }
         },
         "it": {
@@ -124,6 +142,12 @@
             "value": "Ҳисоби инфиродии сармоягузорӣ (ИИС): маблағгузорӣ ба тарҳи андоз дохил мешавад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีลงทุนส่วนบุคคล (IIS): เงินที่โอนเข้าบัญชีใช้ลดหย่อนภาษีได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -165,6 +189,12 @@
     "deductions.claimable": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ القابل للخصم للسنة: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -207,10 +237,22 @@
             "value": "Déductible pour l’année : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल की कटौती योग्य रकम: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարվա նվազեցումը՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dapat dikurangkan tahun ini: %@"
           }
         },
         "it": {
@@ -285,6 +327,12 @@
             "value": "Тарҳ барои сол: %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลดหย่อนได้ในปีนี้: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -326,6 +374,12 @@
     "deductions.debt.field": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرهن العقاري: تُحتسب الفوائد للخصم الضريبي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -368,10 +422,22 @@
             "value": "Prêt immobilier : les intérêts donnent droit à une déduction fiscale"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम लोन: ब्याज पर कर कटौती मिलती है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հիփոթեք․ տոկոսները ներառվում են հարկային նվազեցման մեջ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KPR: bunganya diperhitungkan untuk pengurangan pajak"
           }
         },
         "it": {
@@ -446,6 +512,12 @@
             "value": "Ипотека: фоизҳо ба тарҳи андоз дохил мешаванд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สินเชื่อที่อยู่อาศัย: ดอกเบี้ยใช้ลดหย่อนภาษีได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -487,6 +559,12 @@
     "deductions.document.bankInterestCertificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة الفوائد المدفوعة من البنك"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -529,10 +607,22 @@
             "value": "Attestation bancaire des intérêts payés"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुकाए गए ब्याज का बैंक प्रमाणपत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարված տոկոսների մասին բանկի տեղեկանքը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surat keterangan bunga yang dibayar dari bank"
           }
         },
         "it": {
@@ -607,6 +697,12 @@
             "value": "Маълумотномаи бонк дар бораи фоизҳои пардохтшуда"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนังสือรับรองดอกเบี้ยที่ชำระจากธนาคาร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -648,6 +744,12 @@
     "deductions.document.birthCertificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة ميلاد الطفل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -690,10 +792,22 @@
             "value": "Acte de naissance de l’enfant"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बच्चे का जन्म प्रमाणपत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Երեխայի ծննդյան վկայականը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akta kelahiran anak"
           }
         },
         "it": {
@@ -768,6 +882,12 @@
             "value": "Шаҳодатномаи таваллуди фарзанд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สูติบัตรของบุตร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -809,6 +929,12 @@
     "deductions.document.brokerStatement": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كشف من الوسيط بالمبالغ المودعة في IIS"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -851,10 +977,22 @@
             "value": "Relevé du courtier des versements sur l’IIS"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IIS में जमा रकम का ब्रोकर विवरण"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "IIS-ին փոխանցված գումարի մասին բրոքերի քաղվածքը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporan setoran IIS dari broker"
           }
         },
         "it": {
@@ -929,6 +1067,12 @@
             "value": "Ҳисоботи брокер дар бораи маблағҳои ба ИИС воридшуда"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการเงินที่ฝากเข้า IIS จากโบรกเกอร์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -970,6 +1114,12 @@
     "deductions.document.clinicContract": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العقد مع العيادة، إذا طلبته مصلحة الضرائب"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1012,10 +1162,22 @@
             "value": "Contrat avec la clinique, si le fisc le demande"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्लिनिक से अनुबंध, अगर कर कार्यालय माँगे"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պայմանագիրը կլինիկայի հետ, եթե հարկայինը պահանջի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrak dengan klinik, jika diminta kantor pajak"
           }
         },
         "it": {
@@ -1090,6 +1252,12 @@
             "value": "Шартнома бо клиника, агар идораи андоз талаб кунад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สัญญากับคลินิก หากสำนักงานภาษีร้องขอ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1131,6 +1299,12 @@
     "deductions.document.declaration": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإقرار الضريبي 3-NDFL"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1173,10 +1347,22 @@
             "value": "Déclaration fiscale 3-NDFL"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर रिटर्न 3-NDFL"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "3-NDFL հարկային հայտարարագիրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surat pemberitahuan pajak 3-NDFL"
           }
         },
         "it": {
@@ -1251,6 +1437,12 @@
             "value": "Эъломияи андози 3-NDFL"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แบบแสดงรายการภาษี 3-NDFL"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1292,6 +1484,12 @@
     "deductions.document.educationContract": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عقد التعليم والترخيص إذا لم يُذكر في العقد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1334,10 +1532,22 @@
             "value": "Contrat de formation et licence si elle n’y est pas mentionnée"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिक्षा अनुबंध और लाइसेंस, अगर अनुबंध में उसका उल्लेख न हो"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կրթության պայմանագիրը և լիցենզիան, եթե այն նշված չէ պայմանագրում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrak pendidikan dan izin jika tidak disebutkan dalam kontrak"
           }
         },
         "it": {
@@ -1412,6 +1622,12 @@
             "value": "Шартномаи таҳсил ва иҷозатнома, агар дар шартнома зикр нашуда бошад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สัญญาการศึกษา และใบอนุญาตหากไม่ได้ระบุไว้ในสัญญา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1453,6 +1669,12 @@
     "deductions.document.educationPaymentCertificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة مصروفات التعليم المدفوعة من المؤسسة التعليمية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1495,10 +1717,22 @@
             "value": "Attestation de paiement des frais de scolarité, délivrée par l’établissement"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्कूल से शिक्षा शुल्क के भुगतान का प्रमाणपत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարված կրթության մասին ուսումնական հաստատության տեղեկանքը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surat keterangan pembayaran pendidikan dari sekolah"
           }
         },
         "it": {
@@ -1573,6 +1807,12 @@
             "value": "Маълумотнома аз муассисаи таълимӣ дар бораи пардохти таҳсил"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนังสือรับรองค่าเล่าเรียนที่ชำระจากสถานศึกษา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1614,6 +1854,12 @@
     "deductions.document.fullTimeStudyCertificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة الدراسة بدوام كامل للطفل من 18 إلى 24 سنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1656,10 +1902,22 @@
             "value": "Certificat de scolarité à temps plein, pour un enfant de 18 à 24 ans"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "18 से 24 साल के बच्चे की पूर्णकालिक पढ़ाई का प्रमाणपत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Առկա ուսուցման տեղեկանքը՝ 18-ից 24 տարեկան երեխայի համար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surat keterangan studi penuh waktu untuk anak usia 18 hingga 24 tahun"
           }
         },
         "it": {
@@ -1734,6 +1992,12 @@
             "value": "Маълумотнома дар бораи таҳсили рӯзона барои фарзанди аз 18 то 24-сола"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนังสือรับรองการศึกษาเต็มเวลาสำหรับบุตรอายุ 18 ถึง 24 ปี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1775,6 +2039,12 @@
     "deductions.document.iisContract": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عقد IIS"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1817,10 +2087,22 @@
             "value": "Contrat de l’IIS"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IIS अनुबंध"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "IIS-ի պայմանագիրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perjanjian IIS"
           }
         },
         "it": {
@@ -1895,6 +2177,12 @@
             "value": "Шартномаи ИИС"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สัญญา IIS"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1936,6 +2224,12 @@
     "deductions.document.incomeCertificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة الدخل والضريبة من جهة العمل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1978,10 +2272,22 @@
             "value": "Attestation de revenus et d’impôt, délivrée par l’employeur"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियोक्ता से आय और कर का प्रमाणपत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամտի և հարկի մասին գործատուի տեղեկանքը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surat keterangan penghasilan dan pajak dari pemberi kerja"
           }
         },
         "it": {
@@ -2056,6 +2362,12 @@
             "value": "Маълумотнома аз корфармо дар бораи даромад ва андоз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนังสือรับรองรายได้และภาษีจากนายจ้าง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2097,6 +2409,12 @@
     "deductions.document.loanContract": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عقد القرض"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2139,10 +2457,22 @@
             "value": "Contrat de prêt"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लोन अनुबंध"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վարկային պայմանագիրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perjanjian pinjaman"
           }
         },
         "it": {
@@ -2217,6 +2547,12 @@
             "value": "Шартномаи қарз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สัญญาเงินกู้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2258,6 +2594,12 @@
     "deductions.document.medicalPaymentCertificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة الخدمات الطبية المدفوعة للضرائب، من العيادة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2300,10 +2642,22 @@
             "value": "Attestation de paiement des soins pour le fisc, délivrée par la clinique"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर कार्यालय के लिए क्लिनिक से चिकित्सा सेवाओं के भुगतान का प्रमाणपत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարված բժշկական ծառայությունների մասին կլինիկայի տեղեկանքը՝ հարկայինի համար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surat keterangan pembayaran layanan medis dari klinik untuk kantor pajak"
           }
         },
         "it": {
@@ -2378,6 +2732,12 @@
             "value": "Маълумотнома аз клиника дар бораи пардохти хизматрасониҳои тиббӣ барои идораи андоз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนังสือรับรองค่าบริการทางการแพทย์จากคลินิกสำหรับสำนักงานภาษี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2419,6 +2779,12 @@
     "deductions.document.ownershipExtract": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستخرج من سجل العقارات، أو عقد البناء المشترك مع محضر التسليم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2461,10 +2827,22 @@
             "value": "Extrait du registre immobilier ou contrat de construction participative et son acte"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संपत्ति रजिस्टर का अंश या साझा निर्माण अनुबंध और उसका स्वीकृति पत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անշարժ գույքի ռեգիստրի քաղվածքը կամ համատեղ շինարարության պայմանագիրն ու ակտը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kutipan daftar properti atau kontrak pembangunan bersama beserta berita acaranya"
           }
         },
         "it": {
@@ -2539,6 +2917,12 @@
             "value": "Иқтибос аз феҳристи амвол ё шартномаи сохтмони муштарак бо санади он"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เอกสารจากทะเบียนอสังหาริมทรัพย์ หรือสัญญาร่วมก่อสร้างพร้อมเอกสารส่งมอบ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2580,6 +2964,12 @@
     "deductions.document.paymentDocuments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستندات الدفع: كشوف الحساب والإيصالات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2622,10 +3012,22 @@
             "value": "Justificatifs de paiement : relevés et reçus"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भुगतान के दस्तावेज़: विवरण और रसीदें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարման փաստաթղթեր՝ քաղվածքներ և անդորրագրեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumen pembayaran: laporan dan kuitansi"
           }
         },
         "it": {
@@ -2700,6 +3102,12 @@
             "value": "Ҳуҷҷатҳои пардохт: иқтибосҳо ва расидҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หลักฐานการชำระเงิน: รายการเดินบัญชีและใบเสร็จ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2741,6 +3149,12 @@
     "deductions.document.prescription": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصفة طبية تحمل عبارة «for the tax authorities» وإيصالات الأدوية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2783,10 +3197,22 @@
             "value": "Ordonnance portant la mention «for the tax authorities» et reçus des médicaments"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«for the tax authorities» अंकित पर्चा और दवाओं की रसीदें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«հարկային մարմինների համար» նշումով դեղատոմսն ու դեղերի անդորրագրերը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resep bertanda «untuk otoritas pajak» dan kuitansi obat"
           }
         },
         "it": {
@@ -2861,6 +3287,12 @@
             "value": "Дорухат бо қайди «барои мақомоти андоз» ва расидҳои доруҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใบสั่งยาที่ระบุ «for the tax authorities» และใบเสร็จค่ายา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2902,6 +3334,12 @@
     "deductions.document.sportPaymentCertificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة خدمات الرياضة واللياقة المدفوعة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2944,10 +3382,22 @@
             "value": "Attestation de paiement des activités sportives et de remise en forme"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेल और फ़िटनेस सेवाओं के भुगतान का प्रमाणपत्र"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարված մարզական ծառայությունների մասին տեղեկանքը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surat keterangan pembayaran layanan olahraga dan kebugaran"
           }
         },
         "it": {
@@ -3022,6 +3472,12 @@
             "value": "Маълумотнома дар бораи пардохти хизматрасониҳои варзишӣ ва солимгардонӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนังสือรับรองค่าบริการกีฬาและฟิตเนส"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3063,6 +3519,12 @@
     "deductions.documents": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستندات المطلوبة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3105,10 +3567,22 @@
             "value": "Documents nécessaires"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़रूरी दस्तावेज़"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անհրաժեշտ փաստաթղթեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumen yang diperlukan"
           }
         },
         "it": {
@@ -3183,6 +3657,12 @@
             "value": "Ҳуҷҷатҳои зарурӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เอกสารที่ต้องใช้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3224,6 +3704,12 @@
     "deductions.empty": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد عناصر محددة لهذه السنة. حدّد العمليات باستخدام «الخصم الضريبي»، والرهن العقاري في الدين، وIIS في الحساب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3266,10 +3752,22 @@
             "value": "Rien n’est indiqué pour cette année. Marquez les opérations avec «Tax deduction», le prêt immobilier dans sa dette et l’IIS dans son compte."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस साल के लिए कुछ भी चिह्नित नहीं है। लेन-देन में «Tax deduction», ऋण में होम लोन और खाते में IIS चिह्नित करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս տարվա համար ոչինչ նշված չէ։ Գործարքներում նշեք «Հարկային նվազեցում», պարտքում՝ հիփոթեքը, իսկ հաշվում՝ IIS-ը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada yang ditandai untuk tahun ini. Tandai transaksi dengan «Pengurangan Pajak», KPR di utang, dan IIS di rekening."
           }
         },
         "it": {
@@ -3344,6 +3842,12 @@
             "value": "Барои ин сол чизе қайд нашудааст. Амалиётҳоро бо «Тарҳи андоз», ипотекаро дар қарз ва ИИС-ро дар ҳисоб қайд кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีรายการที่ระบุไว้สำหรับปีนี้ ระบุ «Tax deduction» ในรายการ ระบุสินเชื่อที่อยู่อาศัยในหนี้ และ IIS ในบัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3385,6 +3889,12 @@
     "deductions.field": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصم الضريبي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3427,10 +3937,22 @@
             "value": "Déduction fiscale"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर कटौती"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հարկային նվազեցում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengurangan Pajak"
           }
         },
         "it": {
@@ -3505,6 +4027,12 @@
             "value": "Тарҳи андоз"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลดหย่อนภาษี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3546,6 +4074,12 @@
     "deductions.field.split": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لكل جزء من العملية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3588,10 +4122,22 @@
             "value": "Pour chaque partie de l’opération"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लेन-देन के हर हिस्से के लिए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գործարքի յուրաքանչյուր մասի համար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk setiap bagian transaksi"
           }
         },
         "it": {
@@ -3666,6 +4212,12 @@
             "value": "Барои ҳар қисми амалиёт"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำหรับแต่ละส่วนของรายการ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3707,6 +4259,12 @@
     "deductions.group.child": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليم الطفل: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3749,10 +4307,22 @@
             "value": "Études d’un enfant : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बच्चे की शिक्षा: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Երեխայի կրթություն՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendidikan anak: %@"
           }
         },
         "it": {
@@ -3827,6 +4397,12 @@
             "value": "Таҳсили фарзанд: %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การศึกษาของบุตร: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3868,6 +4444,12 @@
     "deductions.group.childUnnamed": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليم الطفل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3910,10 +4492,22 @@
             "value": "Études d’un enfant"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बच्चे की शिक्षा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Երեխայի կրթություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendidikan anak"
           }
         },
         "it": {
@@ -3988,6 +4582,12 @@
             "value": "Таҳсили фарзанд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การศึกษาของบุตร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4029,6 +4629,12 @@
     "deductions.group.claimable": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القابل للخصم %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4071,10 +4677,22 @@
             "value": "déductible : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कटौती योग्य %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "նվազեցում՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dapat dikurangkan %@"
           }
         },
         "it": {
@@ -4149,6 +4767,12 @@
             "value": "тарҳ %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลดหย่อนได้ %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4190,6 +4814,12 @@
     "deductions.group.iis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب الاستثمار الفردي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4232,10 +4862,22 @@
             "value": "Compte d’investissement individuel"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्यक्तिगत निवेश खाता"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անհատական ներդրումային հաշիվ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekening investasi individu"
           }
         },
         "it": {
@@ -4310,6 +4952,12 @@
             "value": "Ҳисоби инфиродии сармоягузорӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีลงทุนส่วนบุคคล"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4351,6 +4999,12 @@
     "deductions.group.limit": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحد %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4393,10 +5047,22 @@
             "value": "plafond : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीमा %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "սահմանաչափ՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "batas %@"
           }
         },
         "it": {
@@ -4471,6 +5137,12 @@
             "value": "маҳдудият %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วงเงิน %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4512,6 +5184,12 @@
     "deductions.group.medicalExpensive": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلاج الباهظ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4554,10 +5232,22 @@
             "value": "Soins coûteux"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "महँगा इलाज"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Թանկարժեք բուժում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perawatan mahal"
           }
         },
         "it": {
@@ -4632,6 +5322,12 @@
             "value": "Табобати гарон"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การรักษาที่มีค่าใช้จ่ายสูง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4673,6 +5369,12 @@
     "deductions.group.mortgage": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فوائد الرهن العقاري"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4715,10 +5417,22 @@
             "value": "Intérêts du prêt immobilier"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम लोन का ब्याज"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հիփոթեքի տոկոսներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunga KPR"
           }
         },
         "it": {
@@ -4793,6 +5507,12 @@
             "value": "Фоизҳои ипотека"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดอกเบี้ยสินเชื่อที่อยู่อาศัย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4834,6 +5554,12 @@
     "deductions.group.mortgageNote": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينطبق الحد مدى الحياة وعلى منزل واحد؛ لا يعرف التطبيق المبالغ المطالب بها سابقًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4876,10 +5602,22 @@
             "value": "Le plafond s’applique à vie pour un seul logement ; l’app ne connaît pas les déductions déjà demandées."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह सीमा जीवन भर में एक घर के लिए है; ऐप को पिछली कटौतियों की जानकारी नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սահմանաչափը գործում է ողջ կյանքի ընթացքում՝ մեկ բնակարանի համար։ Հավելվածը չգիտի, թե նախկինում որքան նվազեցում է ստացվել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batas berlaku seumur hidup untuk satu rumah; app tidak mengetahui klaim sebelumnya."
           }
         },
         "it": {
@@ -4954,6 +5692,12 @@
             "value": "Маҳдудият барои тамоми умр ва як манзил аст; барнома намедонад, ки қаблан чӣ қадар тарҳ гирифта шудааст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วงเงินนี้ใช้ได้ตลอดชีวิตสำหรับบ้านหนึ่งหลัง แอปไม่ทราบยอดที่เคยขอลดหย่อนไปแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4995,6 +5739,12 @@
     "deductions.group.noLimit": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا حد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5037,10 +5787,22 @@
             "value": "sans plafond"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई सीमा नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "առանց սահմանաչափի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tanpa batas"
           }
         },
         "it": {
@@ -5115,6 +5877,12 @@
             "value": "бе маҳдудият"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่จำกัด"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5156,6 +5924,12 @@
     "deductions.group.social": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلاج والتعليم والرياضة — حد واحد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5198,10 +5972,22 @@
             "value": "Soins, études et sport — plafond commun"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इलाज, शिक्षा और खेल — एक सीमा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բուժում, կրթություն և սպորտ՝ մեկ սահմանաչափ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perawatan, pendidikan, dan olahraga — satu batas"
           }
         },
         "it": {
@@ -5276,6 +6062,12 @@
             "value": "Табобат, таҳсил ва варзиш — як маҳдудият"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การรักษา การศึกษา และกีฬา — วงเงินร่วม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5317,6 +6109,12 @@
     "deductions.group.spent": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ المنفق %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5359,10 +6157,22 @@
             "value": "Dépensé : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खर्च %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծախսվել է՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikeluarkan %@"
           }
         },
         "it": {
@@ -5437,6 +6247,12 @@
             "value": "Харҷ шуд %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ไป %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5478,6 +6294,12 @@
     "deductions.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دليل وليس نصيحة: قدّم الطلب إلى مصلحة الضرائب عبر حسابك الشخصي أو على Gosuslugi."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5520,10 +6342,22 @@
             "value": "Guide indicatif : la demande se fait auprès du fisc, dans votre espace personnel ou sur Gosuslugi."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह मार्गदर्शन है, सलाह नहीं। दावा कर कार्यालय में, उसके व्यक्तिगत खाते से या Gosuslugi पर करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սա ուղեցույց է, ոչ թե խորհրդատվություն։ Դիմումը ներկայացվում է հարկային՝ անձնական հաշվի կամ Gosuslugi-ի միջոցով։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panduan, bukan nasihat: ajukan klaim ke kantor pajak melalui akun pribadi atau Gosuslugi."
           }
         },
         "it": {
@@ -5598,6 +6432,12 @@
             "value": "Ин роҳнамо аст, на маслиҳат: дархост ба идораи андоз, дар кабинети шахсӣ ё дар Gosuslugi фиристода мешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลประกอบเท่านั้น ยื่นขอลดหย่อนกับสำนักงานภาษีผ่านบัญชีส่วนตัวหรือ Gosuslugi"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5639,6 +6479,12 @@
     "deductions.income": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدخل الخاضع للضريبة للسنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5681,10 +6527,22 @@
             "value": "Revenu imposable de l’année"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल की कर योग्य आय"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարվա հարկվող եկամուտը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghasilan kena pajak tahun ini"
           }
         },
         "it": {
@@ -5759,6 +6617,12 @@
             "value": "Даромади андозбандишаванда барои сол"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายได้ที่ต้องเสียภาษีในปีนี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5800,6 +6664,12 @@
     "deductions.income.clear": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5842,10 +6712,22 @@
             "value": "Effacer"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साफ़ करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մաքրել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
           }
         },
         "it": {
@@ -5920,6 +6802,12 @@
             "value": "Тоза кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล้าง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5961,6 +6849,12 @@
     "deductions.income.prompt": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من شهادة الدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6003,10 +6897,22 @@
             "value": "d’après l’attestation de revenus"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय प्रमाणपत्र से"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "եկամտի տեղեկանքից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dari surat keterangan penghasilan"
           }
         },
         "it": {
@@ -6081,6 +6987,12 @@
             "value": "аз маълумотномаи даромад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จากหนังสือรับรองรายได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6122,6 +7034,12 @@
     "deductions.income.save": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6164,10 +7082,22 @@
             "value": "Enregistrer"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan"
           }
         },
         "it": {
@@ -6242,6 +7172,12 @@
             "value": "Захира кардан"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6283,6 +7219,12 @@
     "deductions.kind.education": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليمك"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6325,10 +7267,22 @@
             "value": "Vos études"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी शिक्षा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սեփական կրթություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendidikan sendiri"
           }
         },
         "it": {
@@ -6403,6 +7357,12 @@
             "value": "Таҳсили худ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การศึกษาของตนเอง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6444,6 +7404,12 @@
     "deductions.kind.education_child": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليم الطفل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6486,10 +7452,22 @@
             "value": "Études d’un enfant"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बच्चे की शिक्षा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Երեխայի կրթություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendidikan anak"
           }
         },
         "it": {
@@ -6564,6 +7542,12 @@
             "value": "Таҳсили фарзанд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การศึกษาของบุตร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6605,6 +7589,12 @@
     "deductions.kind.iis": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساهمة في IIS"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6647,10 +7637,22 @@
             "value": "Versement sur un IIS"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IIS में योगदान"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ներդրում IIS-ում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setoran ke IIS"
           }
         },
         "it": {
@@ -6725,6 +7727,12 @@
             "value": "Саҳм ба ИИС"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินฝากเข้า IIS"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6766,6 +7774,12 @@
     "deductions.kind.medical": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلاج والأدوية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6808,10 +7822,22 @@
             "value": "Soins et médicaments"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इलाज और दवाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բուժում և դեղեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perawatan dan obat"
           }
         },
         "it": {
@@ -6886,6 +7912,12 @@
             "value": "Табобат ва доруҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การรักษาและยา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6927,6 +7959,12 @@
     "deductions.kind.medical_expensive": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلاج الباهظ"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6969,10 +8007,22 @@
             "value": "Soins coûteux"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "महँगा इलाज"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Թանկարժեք բուժում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perawatan mahal"
           }
         },
         "it": {
@@ -7047,6 +8097,12 @@
             "value": "Табобати гарон"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การรักษาที่มีค่าใช้จ่ายสูง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7088,6 +8144,12 @@
     "deductions.kind.mortgage_interest": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فوائد الرهن العقاري"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7130,10 +8192,22 @@
             "value": "Intérêts du prêt immobilier"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम लोन का ब्याज"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հիփոթեքի տոկոսներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunga KPR"
           }
         },
         "it": {
@@ -7208,6 +8282,12 @@
             "value": "Фоизҳои ипотека"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดอกเบี้ยสินเชื่อที่อยู่อาศัย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7249,6 +8329,12 @@
     "deductions.kind.none": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا خصم"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7291,10 +8377,22 @@
             "value": "Aucune déduction"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई कटौती नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Առանց նվազեցման"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanpa pengurangan"
           }
         },
         "it": {
@@ -7369,6 +8467,12 @@
             "value": "Бе тарҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ลดหย่อน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7410,6 +8514,12 @@
     "deductions.kind.sport": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرياضة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7452,10 +8562,22 @@
             "value": "Sport"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेल"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սպորտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olahraga"
           }
         },
         "it": {
@@ -7530,6 +8652,12 @@
             "value": "Варзиш"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กีฬา"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7571,6 +8699,12 @@
     "deductions.mortgage.priorUnknown": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحسب الحد دون السنوات السابقة؛ إذا سبق أن حصلت على خصم للفوائد، فسيكون المتبقي أقل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7613,10 +8747,22 @@
             "value": "Le plafond est calculé sans les années précédentes : si vous avez déjà déduit des intérêts, il est réduit."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीमा की गणना में पिछले साल शामिल नहीं हैं। अगर आपने पहले ब्याज पर कटौती ली है, तो शेष सीमा कम होगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սահմանաչափը հաշվարկված է առանց նախորդ տարիների։ Եթե արդեն ստացել եք տոկոսների նվազեցում, մնացորդն ավելի փոքր է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batas dihitung tanpa tahun sebelumnya: jika Anda sudah mengklaim pengurangan bunga, sisanya lebih kecil."
           }
         },
         "it": {
@@ -7691,6 +8837,12 @@
             "value": "Маҳдудият бидуни солҳои пеш ҳисоб шудааст: агар аллакай барои фоизҳо тарҳ гирифта бошед, он камтар аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วงเงินนี้ยังไม่หักยอดของปีก่อน หากเคยลดหย่อนดอกเบี้ยแล้ว วงเงินคงเหลือจะน้อยกว่านี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7732,6 +8884,12 @@
     "deductions.noRules": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد قواعد لهذه السنة في جدول الحدود."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7774,10 +8932,22 @@
             "value": "Aucun plafond n’est défini pour cette année."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस साल के लिए सीमा तालिका में कोई नियम नहीं हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս տարվա համար սահմանաչափերի աղյուսակում կանոններ չկան։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabel batas tidak memiliki aturan untuk tahun ini."
           }
         },
         "it": {
@@ -7852,6 +9022,12 @@
             "value": "Дар ҷадвали маҳдудиятҳо барои ин сол қоидаҳо нестанд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีเกณฑ์สำหรับปีนี้ในตารางวงเงิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7893,6 +9069,12 @@
     "deductions.open": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصومات…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7935,10 +9117,22 @@
             "value": "Déductions…"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कटौतियाँ…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նվազեցումներ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengurangan Pajak…"
           }
         },
         "it": {
@@ -8013,6 +9207,12 @@
             "value": "Тарҳҳо…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการลดหย่อน…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8054,6 +9254,12 @@
     "deductions.open.help": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ الذي يمكن استرداده من الضرائب للسنة والمستندات المطلوبة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8096,10 +9302,22 @@
             "value": "Montant remboursable par le fisc pour l’année et documents nécessaires"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल के लिए कर कार्यालय से कितनी रकम वापस मिल सकती है और कौन से दस्तावेज़ चाहिए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ինչ գումար կարող է հարկայինը վերադարձնել տարվա համար և ինչ փաստաթղթեր են անհրաժեշտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah yang dapat dikembalikan kantor pajak tahun ini dan dokumen yang diperlukan"
           }
         },
         "it": {
@@ -8174,6 +9392,12 @@
             "value": "Чӣ қадар андозро барои сол баргардондан мумкин аст ва кадом ҳуҷҷатҳо лозиманд"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีที่อาจได้รับคืนในปีนี้และเอกสารที่สำนักงานภาษีต้องใช้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8215,6 +9439,12 @@
     "deductions.refund": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ المسترد: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8257,10 +9487,22 @@
             "value": "Remboursement : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वापस मिलेगी: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կվերադարձվի՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikembalikan: %@"
           }
         },
         "it": {
@@ -8335,6 +9577,12 @@
             "value": "Баргардонда мешавад: %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ได้รับคืน: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8376,6 +9624,12 @@
     "deductions.refund.exactHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزيد عن ضريبة الدخل، ويُحسب كل روبل بمعدل شريحته."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8418,10 +9672,22 @@
             "value": "Au maximum l’impôt sur le revenu, chaque rouble étant calculé au taux de sa tranche."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आय पर चुकाए गए कर से अधिक नहीं; हर रूबल पर उसके कर स्लैब की दर लागू है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Եկամտի հարկից ոչ ավելի․ յուրաքանչյուր ռուբլին հաշվարկվում է սանդղակի համապատասխան աստիճանի դրույքաչափով։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak melebihi pajak penghasilan, dengan setiap rubel dihitung sesuai tarif lapisannya."
           }
         },
         "it": {
@@ -8496,6 +9762,12 @@
             "value": "На бештар аз андози даромад; ҳар рубл бо меъёри зинаи дахлдор ҳисоб мешавад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่เกินภาษีที่ชำระจากรายได้ โดยคำนวณแต่ละรูเบิลตามอัตราภาษีขั้นนั้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8537,6 +9809,12 @@
     "deductions.refund.upTo": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ المسترد حتى %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8579,10 +9857,22 @@
             "value": "Jusqu’à %@ remboursés"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ तक वापस मिलेंगे"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կվերադարձվի մինչև %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hingga %@ dikembalikan"
           }
         },
         "it": {
@@ -8657,6 +9947,12 @@
             "value": "То %@ баргардонда мешавад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ได้รับคืนสูงสุด %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8698,6 +9994,12 @@
     "deductions.refund.upToHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحدّد دخل للسنة: حُسب المبلغ بمعدل %@، على افتراض دفع ضريبة دخل بهذا المبلغ على الأقل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8740,10 +10042,22 @@
             "value": "Aucun revenu annuel indiqué : calcul à %@, sous réserve d’avoir payé au moins ce montant d’impôt."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल की आय नहीं दी गई है। गणना %@ की दर से है, बशर्ते कम से कम इतना आयकर चुकाया गया हो।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարվա եկամուտը նշված չէ․ հաշվարկված է %@ դրույքաչափով, եթե վճարվել է առնվազն այդքան եկամտահարկ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghasilan tahun ini belum diisi: dihitung sebesar %@, jika pajak penghasilan yang dibayar setidaknya sebesar itu."
           }
         },
         "it": {
@@ -8818,6 +10132,12 @@
             "value": "Даромади солона нишон дода нашудааст: бо меъёри %@ ҳисоб шудааст, агар на камтар аз ин маблағ андози даромад пардохт шуда бошад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่ได้ระบุรายได้ในปีนี้ คำนวณที่ %@ โดยถือว่าชำระภาษีรายได้แล้วอย่างน้อยเท่ายอดนี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8859,6 +10179,12 @@
     "deductions.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصومات الضريبية للسنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8901,10 +10227,22 @@
             "value": "Déductions fiscales annuelles"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल की कर कटौतियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարվա հարկային նվազեցումներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengurangan pajak tahunan"
           }
         },
         "it": {
@@ -8977,6 +10315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тарҳҳои андоз барои сол"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการลดหย่อนภาษีรายปี"
           }
         },
         "tr": {

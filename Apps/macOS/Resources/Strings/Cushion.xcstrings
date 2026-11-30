@@ -4,6 +4,12 @@
     "cushion.bar": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ من %2$@ شهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,22 @@
             "value": "%1$@ sur %2$@ mois"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ में से %1$@ माह"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@՝ %2$@ ամսից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dari %2$@ bln."
           }
         },
         "it": {
@@ -124,6 +142,12 @@
             "value": "%1$@ аз %2$@ моҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ จาก %2$@ เดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -165,6 +189,12 @@
     "cushion.floor": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تقل عن المدفوعات الإلزامية اليوم: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -207,10 +237,22 @@
             "value": "Pas moins que les paiements obligatoires d'aujourd'hui : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज के ज़रूरी भुगतानों से कम नहीं: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ոչ պակաս, քան այսօրվա պարտադիր վճարումները՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak kurang dari pembayaran wajib hari ini: %@"
           }
         },
         "it": {
@@ -285,6 +327,12 @@
             "value": "На камтар аз пардохтҳои ҳатмии имрӯза: %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่น้อยกว่ายอดที่ต้องจ่ายวันนี้: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -326,6 +374,12 @@
     "cushion.fullMonths": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأشهر الكاملة حتى الآن: %lld."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -368,10 +422,22 @@
             "value": "Mois complets jusqu'ici : %lld."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अब तक पूरे महीने: %lld."
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամբողջական ամիսներ առայժմ՝ %lld։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulan penuh sejauh ini: %lld."
           }
         },
         "it": {
@@ -446,6 +512,12 @@
             "value": "Моҳҳои пурра то имрӯз: %lld."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ครบแล้ว %lld เดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -487,6 +559,12 @@
     "cushion.goal.byMonth": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف — %1$@ (%2$@): ادّخر %3$@ شهريًا حتى %4$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -529,10 +607,22 @@
             "value": "Objectif — %1$@ (%2$@) : mettre de côté %3$@ par mois jusqu'au %4$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य — %1$@ (%2$@): %4$@ तक हर महीने %3$@ बचाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակ՝ %1$@ (%2$@)․ մի կողմ դրեք %3$@ ամսական՝ մինչև %4$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target — %1$@ (%2$@): sisihkan %3$@ per bulan hingga %4$@"
           }
         },
         "it": {
@@ -607,6 +697,12 @@
             "value": "Ҳадаф — %1$@ (%2$@): то %4$@ ҳар моҳ %3$@ ҷудо кунед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป้าหมาย — %1$@ (%2$@): เก็บเดือนละ %3$@ จนถึง %4$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -648,6 +744,12 @@
     "cushion.goal.byMonthToggle": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإكمال بحلول"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -690,10 +792,22 @@
             "value": "Atteindre pour"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस तारीख तक पूरा करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ավարտել մինչև"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesaikan pada"
           }
         },
         "it": {
@@ -768,6 +882,12 @@
             "value": "То санаи"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ให้ครบภายใน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -810,6 +930,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -852,10 +978,22 @@
             "value": "Mois"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "महीना"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulan"
           }
         },
         "it": {
@@ -930,6 +1068,12 @@
             "value": "Моҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -971,6 +1115,48 @@
     "cushion.goal.months": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "احتياطي لمدة %lld أشهر"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "احتياطي لمدة %lld شهرًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "احتياطي لمدة %lld شهر"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "احتياطي لمدة %lld شهر"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "احتياطي لمدة %lld شهر"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "احتياطي لمدة %lld شهر"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -1133,6 +1319,24 @@
             }
           }
         },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld महीने की सुरक्षा निधि"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld महीनों की सुरक्षा निधि"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -1146,6 +1350,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld ամսվա պահուստ"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dana cadangan untuk %lld bulan"
                 }
               }
             }
@@ -1397,6 +1613,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "เงินสำรองสำหรับ %lld เดือน"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -1504,6 +1732,12 @@
     "cushion.goal.none": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد هدف بعد: حدد عدد الأشهر التي يجب أن يغطيها الاحتياطي."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1546,10 +1780,22 @@
             "value": "Pas encore d'objectif : indiquez pour combien de mois le matelas doit tenir."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई लक्ष्य नहीं: चुनें कि सुरक्षा निधि कितने महीनों के लिए हो।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակ դեռ չկա․ նշեք, թե քանի ամսվա համար է պետք պահուստը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada target: tentukan berapa bulan yang harus dicakup dana cadangan."
           }
         },
         "it": {
@@ -1624,6 +1870,12 @@
             "value": "Ҳадаф ҳанӯз нест: шумораи моҳҳоеро, ки захира бояд пӯшонад, нишон диҳед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีเป้าหมาย: ระบุจำนวนเดือนที่เงินสำรองควรครอบคลุม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1666,6 +1918,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1708,10 +1966,22 @@
             "value": "Objectif…"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target…"
           }
         },
         "it": {
@@ -1786,6 +2056,12 @@
             "value": "Ҳадаф…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป้าหมาย…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1827,6 +2103,12 @@
     "cushion.goal.pace": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالوتيرة الحالية — بحلول %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1869,10 +2151,22 @@
             "value": "au rythme actuel — d'ici le %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौजूदा रफ़्तार से — %@ तक"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "ներկա տեմպով՝ մինչև %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dengan laju saat ini — pada %@"
           }
         },
         "it": {
@@ -1947,6 +2241,12 @@
             "value": "бо суръати ҷорӣ — то %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ด้วยอัตราปัจจุบัน — ภายใน %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1988,6 +2288,12 @@
     "cushion.goal.paceNever": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالوتيرة الحالية لن يتحقق الهدف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2030,10 +2336,22 @@
             "value": "au rythme actuel il n'est jamais atteint"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौजूदा रफ़्तार से लक्ष्य कभी पूरा नहीं होगा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "ներկա տեմպով նպատակին հասնել հնարավոր չէ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dengan laju saat ini target tidak akan tercapai"
           }
         },
         "it": {
@@ -2108,6 +2426,12 @@
             "value": "бо суръати ҷорӣ ҳадаф дастнорас аст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ด้วยอัตราปัจจุบัน จะไม่ถึงเป้าหมาย"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2149,6 +2473,12 @@
     "cushion.goal.perMonth": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف — %1$@ (%2$@): ادّخار %3$@ شهريًا يحقق الهدف خلال سنة"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2191,10 +2521,22 @@
             "value": "Objectif — %1$@ (%2$@) : %3$@ par mois suffisent pour y arriver en un an"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य — %1$@ (%2$@): हर महीने %3$@ से एक साल में पूरा होगा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակ՝ %1$@ (%2$@)․ %3$@ ամսական՝ մեկ տարում հասնելու համար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target — %1$@ (%2$@): %3$@ per bulan untuk mencapainya dalam setahun"
           }
         },
         "it": {
@@ -2269,6 +2611,12 @@
             "value": "Ҳадаф — %1$@ (%2$@): бо %3$@ дар як моҳ дар як сол мерасед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป้าหมาย — %1$@ (%2$@): เก็บเดือนละ %3$@ จะครบในหนึ่งปี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2310,6 +2658,12 @@
     "cushion.goal.reached": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف — %1$@ (%2$@): تحقق"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2352,10 +2706,22 @@
             "value": "Objectif — %1$@ (%2$@) : atteint"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य — %1$@ (%2$@): पूरा हुआ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նպատակ՝ %1$@ (%2$@)․ ձեռք է բերված"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target — %1$@ (%2$@): tercapai"
           }
         },
         "it": {
@@ -2430,6 +2796,12 @@
             "value": "Ҳадаф — %1$@ (%2$@): расидед"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป้าหมาย — %1$@ (%2$@): ถึงแล้ว"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2471,6 +2843,12 @@
     "cushion.goal.remove": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة الهدف"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2513,10 +2891,22 @@
             "value": "Supprimer l'objectif"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य हटाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հեռացնել նպատակը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus target"
           }
         },
         "it": {
@@ -2591,6 +2981,12 @@
             "value": "Нест кардани ҳадаф"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เอาเป้าหมายออก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2632,6 +3028,12 @@
     "cushion.goal.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هدف الاحتياطي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2674,10 +3076,22 @@
             "value": "Objectif du matelas"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि का लक्ष्य"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահուստի նպատակը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target dana cadangan"
           }
         },
         "it": {
@@ -2752,6 +3166,12 @@
             "value": "Ҳадафи захира"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป้าหมายเงินสำรอง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2793,6 +3213,48 @@
     "cushion.lasts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بدون دخل، يكفيك الاحتياطي لمدة %lld أشهر"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بدون دخل، يكفيك الاحتياطي لمدة %lld شهرًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بدون دخل، يكفيك الاحتياطي لمدة %lld شهر"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بدون دخل، يكفيك الاحتياطي لمدة %lld شهر"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بدون دخل، يكفيك الاحتياطي لمدة %lld شهر"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بدون دخل، يكفيك الاحتياطي لمدة %lld شهر"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -2955,6 +3417,24 @@
             }
           }
         },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "बिना आय के आप %lld महीना चला पाएँगे"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "बिना आय के आप %lld महीने चला पाएँगे"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -2968,6 +3448,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Առանց եկամտի կբավականացնի %lld ամիս"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tanpa penghasilan, dana Anda bertahan %lld bulan"
                 }
               }
             }
@@ -3219,6 +3711,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "หากไม่มีรายได้ เงินจะพอใช้ %lld เดือน"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -3326,6 +3830,12 @@
     "cushion.lastsFraction": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون دخل، يكفيك الاحتياطي لمدة %@ شهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3368,10 +3878,22 @@
             "value": "Sans revenu, vous tiendriez %@ mois"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिना आय के आप %@ महीने चला पाएँगे"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Առանց եկամտի կբավականացնի %@ ամիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanpa penghasilan, dana Anda bertahan %@ bulan"
           }
         },
         "it": {
@@ -3446,6 +3968,12 @@
             "value": "Бе даромад захира ба %@ моҳ мерасад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากไม่มีรายได้ เงินจะพอใช้ %@ เดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3488,6 +4016,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يناير"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3530,10 +4064,22 @@
             "value": "janvier"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जनवरी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հունվար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Januari"
           }
         },
         "it": {
@@ -3608,6 +4154,12 @@
             "value": "Январ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มกราคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3650,6 +4202,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكتوبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3692,10 +4250,22 @@
             "value": "octobre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अक्टूबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հոկտեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oktober"
           }
         },
         "it": {
@@ -3770,6 +4340,12 @@
             "value": "Октябр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตุลาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3812,6 +4388,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوفمبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3854,10 +4436,22 @@
             "value": "novembre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नवंबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նոյեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "November"
           }
         },
         "it": {
@@ -3932,6 +4526,12 @@
             "value": "Ноябр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พฤศจิกายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3974,6 +4574,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ديسمبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4016,10 +4622,22 @@
             "value": "décembre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिसंबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Դեկտեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desember"
           }
         },
         "it": {
@@ -4094,6 +4712,12 @@
             "value": "Декабр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ธันวาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4136,6 +4760,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فبراير"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4178,10 +4808,22 @@
             "value": "février"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़रवरी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փետրվար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Februari"
           }
         },
         "it": {
@@ -4256,6 +4898,12 @@
             "value": "Феврал"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กุมภาพันธ์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4298,6 +4946,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مارس"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4340,10 +4994,22 @@
             "value": "mars"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मार्च"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մարտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maret"
           }
         },
         "it": {
@@ -4418,6 +5084,12 @@
             "value": "Март"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีนาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4460,6 +5132,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبريل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4502,10 +5180,22 @@
             "value": "avril"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अप्रैल"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ապրիլ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "April"
           }
         },
         "it": {
@@ -4580,6 +5270,12 @@
             "value": "Апрел"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เมษายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4622,6 +5318,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مايو"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4664,10 +5366,22 @@
             "value": "mai"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मई"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մայիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mei"
           }
         },
         "it": {
@@ -4742,6 +5456,12 @@
             "value": "Май"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พฤษภาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4784,6 +5504,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يونيو"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4826,10 +5552,22 @@
             "value": "juin"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जून"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հունիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juni"
           }
         },
         "it": {
@@ -4904,6 +5642,12 @@
             "value": "Июн"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มิถุนายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -4946,6 +5690,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوليو"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -4988,10 +5738,22 @@
             "value": "juillet"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जुलाई"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հուլիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juli"
           }
         },
         "it": {
@@ -5066,6 +5828,12 @@
             "value": "Июл"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กรกฎาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5108,6 +5876,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أغسطس"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5150,10 +5924,22 @@
             "value": "août"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगस्त"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Օգոստոս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agustus"
           }
         },
         "it": {
@@ -5228,6 +6014,12 @@
             "value": "Август"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สิงหาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5270,6 +6062,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبتمبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5312,10 +6110,22 @@
             "value": "septembre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सितंबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սեպտեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "September"
           }
         },
         "it": {
@@ -5390,6 +6200,12 @@
             "value": "Сентябр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กันยายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5432,6 +6248,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يناير"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5474,10 +6296,22 @@
             "value": "janvier"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जनवरी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հունվար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Januari"
           }
         },
         "it": {
@@ -5552,6 +6386,12 @@
             "value": "Январ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มกราคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5594,6 +6434,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكتوبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5636,10 +6482,22 @@
             "value": "octobre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अक्टूबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հոկտեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oktober"
           }
         },
         "it": {
@@ -5714,6 +6572,12 @@
             "value": "Октябр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตุลาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5756,6 +6620,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوفمبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5798,10 +6668,22 @@
             "value": "novembre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नवंबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նոյեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "November"
           }
         },
         "it": {
@@ -5876,6 +6758,12 @@
             "value": "Ноябр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พฤศจิกายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -5918,6 +6806,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ديسمبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -5960,10 +6854,22 @@
             "value": "décembre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिसंबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Դեկտեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desember"
           }
         },
         "it": {
@@ -6038,6 +6944,12 @@
             "value": "Декабр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ธันวาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6080,6 +6992,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فبراير"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6122,10 +7040,22 @@
             "value": "février"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़रवरी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փետրվար"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Februari"
           }
         },
         "it": {
@@ -6200,6 +7130,12 @@
             "value": "Феврал"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กุมภาพันธ์"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6242,6 +7178,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مارس"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6284,10 +7226,22 @@
             "value": "mars"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मार्च"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մարտ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maret"
           }
         },
         "it": {
@@ -6362,6 +7316,12 @@
             "value": "Март"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีนาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6404,6 +7364,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبريل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6446,10 +7412,22 @@
             "value": "avril"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अप्रैल"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ապրիլ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "April"
           }
         },
         "it": {
@@ -6524,6 +7502,12 @@
             "value": "Апрел"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เมษายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6566,6 +7550,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مايو"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6608,10 +7598,22 @@
             "value": "mai"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मई"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մայիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mei"
           }
         },
         "it": {
@@ -6686,6 +7688,12 @@
             "value": "Май"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พฤษภาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6728,6 +7736,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يونيو"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6770,10 +7784,22 @@
             "value": "juin"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जून"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հունիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juni"
           }
         },
         "it": {
@@ -6848,6 +7874,12 @@
             "value": "Июн"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มิถุนายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -6890,6 +7922,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوليو"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -6932,10 +7970,22 @@
             "value": "juillet"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जुलाई"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հուլիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juli"
           }
         },
         "it": {
@@ -7010,6 +8060,12 @@
             "value": "Июл"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กรกฎาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7052,6 +8108,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أغسطس"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7094,10 +8156,22 @@
             "value": "août"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगस्त"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Օգոստոս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agustus"
           }
         },
         "it": {
@@ -7172,6 +8246,12 @@
             "value": "Август"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สิงหาคม"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7214,6 +8294,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبتمبر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7256,10 +8342,22 @@
             "value": "septembre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सितंबर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սեպտեմբեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "September"
           }
         },
         "it": {
@@ -7334,6 +8432,12 @@
             "value": "Сентябр"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กันยายน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -7375,6 +8479,48 @@
     "cushion.monthsCount": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أشهر"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld شهرًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld شهر"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld شهر"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld شهر"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld شهر"
+                }
+              }
+            }
+          }
+        },
         "az": {
           "variations": {
             "plural": {
@@ -7537,6 +8683,24 @@
             }
           }
         },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld महीना"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld महीने"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -7550,6 +8714,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld ամիս"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bulan"
                 }
               }
             }
@@ -7801,6 +8977,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld เดือน"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -7908,6 +9096,12 @@
     "cushion.noAccounts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد حسابات الاحتياطي لعرض عدد الأشهر التي يكفيك فيها بدون دخل."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -7950,10 +9144,22 @@
             "value": "Marquez les comptes du matelas : ici s'affichera combien de mois il tient sans revenu."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि के खाते चुनें। इससे दिखेगा कि बिना आय के यह कितने महीने चलेगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշեք պահուստի հաշիվները՝ տեսնելու համար, թե քանի ամիս այն կբավականացնի առանց եկամտի։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandai rekening dana cadangan untuk melihat berapa bulan dana bertahan tanpa penghasilan."
           }
         },
         "it": {
@@ -8028,6 +9234,12 @@
             "value": "Ҳисобҳои захираро интихоб кунед, то бинед, ки он бе даромад ба чанд моҳ мерасад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกบัญชีเงินสำรองเพื่อดูว่าเงินจะพอใช้กี่เดือนหากไม่มีรายได้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8069,6 +9281,12 @@
     "cushion.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد بيانات كافية: يتطلب حساب الإنفاق الإلزامي 3 أشهر كاملة."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8111,10 +9329,22 @@
             "value": "Données insuffisantes : les dépenses obligatoires demandent 3 mois complets."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पर्याप्त डेटा नहीं है: ज़रूरी ख़र्च के लिए पूरे 3 महीनों का डेटा चाहिए।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տվյալները բավարար չեն․ պարտադիր ծախսերի համար անհրաժեշտ է 3 ամբողջական ամիս։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data tidak cukup: pengeluaran wajib memerlukan data 3 bulan penuh."
           }
         },
         "it": {
@@ -8189,6 +9419,12 @@
             "value": "Маълумот кофӣ нест: барои ҳисоб кардани хароҷоти ҳатмӣ 3 моҳи пурра лозим аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลไม่เพียงพอ: ต้องมีรายจ่ายจำเป็นครบ 3 เดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8231,6 +9467,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الديون"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8273,10 +9515,22 @@
             "value": "Dettes"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर्ज़"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պարտքեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utang"
           }
         },
         "it": {
@@ -8351,6 +9605,12 @@
             "value": "Қарзҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8392,6 +9652,12 @@
     "cushion.part.essential": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئات الأساسية"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8434,10 +9700,22 @@
             "value": "Catégories essentielles"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़रूरी श्रेणियाँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անհրաժեշտ կատեգորիաներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori penting"
           }
         },
         "it": {
@@ -8512,6 +9790,12 @@
             "value": "Категорияҳои зарурӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หมวดหมู่ที่จำเป็น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8554,6 +9838,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدفوعات والاشتراكات"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8596,10 +9886,22 @@
             "value": "Paiements et abonnements"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भुगतान और सब्सक्रिप्शन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վճարումներ և բաժանորդագրություններ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembayaran dan langganan"
           }
         },
         "it": {
@@ -8674,6 +9976,12 @@
             "value": "Пардохтҳо ва обунаҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การชำระเงินและการสมัครรับ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8716,6 +10024,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي المالي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8758,10 +10072,22 @@
             "value": "Matelas de sécurité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անվտանգության պահուստ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana cadangan"
           }
         },
         "it": {
@@ -8836,6 +10162,12 @@
             "value": "Захираи эҳтиётӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองฉุกเฉิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -8877,6 +10209,12 @@
     "cushion.planning.notEnough": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي المالي: لا توجد بيانات كافية بعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -8919,10 +10257,22 @@
             "value": "Matelas de sécurité : pas encore assez de données"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि: अभी पर्याप्त डेटा नहीं है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անվտանգության պահուստ․ տվյալները դեռ բավարար չեն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana cadangan: data belum cukup"
           }
         },
         "it": {
@@ -8997,6 +10347,12 @@
             "value": "Захираи эҳтиётӣ: маълумот ҳанӯз кофӣ нест"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองฉุกเฉิน: ข้อมูลยังไม่เพียงพอ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9038,6 +10394,12 @@
     "cushion.planning.notSet": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي المالي: لم تُحدد حسابات بعد"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9080,10 +10442,22 @@
             "value": "Matelas de sécurité : aucun compte marqué pour l'instant"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि: अभी कोई खाता नहीं चुना गया है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անվտանգության պահուստ․ հաշիվ դեռ նշված չէ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana cadangan: belum ada rekening yang ditandai"
           }
         },
         "it": {
@@ -9158,6 +10532,12 @@
             "value": "Захираи эҳтиётӣ: ҳанӯз ҳисобе интихоб нашудааст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองฉุกเฉิน: ยังไม่ได้เลือกบัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9199,6 +10579,12 @@
     "cushion.planning.open": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح رأس المال"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9241,10 +10627,22 @@
             "value": "Ouvrir Capital"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूँजी खोलें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բացել կապիտալը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Modal"
           }
         },
         "it": {
@@ -9319,6 +10717,12 @@
             "value": "Кушодани сармоя"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดเงินทุน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9360,6 +10764,12 @@
     "cushion.planning.row": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي المالي: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9402,10 +10812,22 @@
             "value": "Matelas de sécurité : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անվտանգության պահուստ՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana cadangan: %@"
           }
         },
         "it": {
@@ -9480,6 +10902,12 @@
             "value": "Захираи эҳтиётӣ: %@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองฉุกเฉิน: %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9521,6 +10949,12 @@
     "cushion.setup.accounts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسابات الاحتياطي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9563,10 +10997,22 @@
             "value": "Comptes du matelas"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि के खाते"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահուստի հաշիվներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekening dana cadangan"
           }
         },
         "it": {
@@ -9641,6 +11087,12 @@
             "value": "Ҳисобҳои захира"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีเงินสำรอง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9682,6 +11134,12 @@
     "cushion.setup.accountsHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشكل أموال هذه الحسابات، بجميع عملاتها، الاحتياطي."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9724,10 +11182,22 @@
             "value": "L'argent de ces comptes, dans toutes ses devises, est le matelas."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इन खातों का सारा पैसा, हर मुद्रा में, सुरक्षा निधि है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս հաշիվների գումարը՝ բոլոր արժույթներով, կազմում է պահուստը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua uang di rekening ini, dalam semua mata uang, menjadi dana cadangan."
           }
         },
         "it": {
@@ -9802,6 +11272,12 @@
             "value": "Тамоми маблағи ин ҳисобҳо, бо ҳар асъор, захираро ташкил медиҳад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินทุกสกุลในบัญชีเหล่านี้จะนับเป็นเงินสำรอง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -9844,6 +11320,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنفاق الأساسي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -9886,10 +11368,22 @@
             "value": "Dépenses essentielles"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़रूरी ख़र्च"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անհրաժեշտ ծախսեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengeluaran penting"
           }
         },
         "it": {
@@ -9964,6 +11458,12 @@
             "value": "Хароҷоти зарурӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายจ่ายจำเป็น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10005,6 +11505,12 @@
     "cushion.setup.essentialHint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النفقات التي لا يمكن إيقافها. تشكل مع المدفوعات والاشتراكات والديون الإنفاق الإلزامي الشهري."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10047,10 +11553,22 @@
             "value": "Les dépenses qui ne peuvent pas s'arrêter. Avec les paiements, abonnements et dettes, elles forment les dépenses obligatoires d'un mois."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐसे ख़र्च जो बंद नहीं हो सकते। ये भुगतान, सब्सक्रिप्शन और कर्ज़ के साथ महीने के अनिवार्य ख़र्च बनाते हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծախսեր, որոնցից հնարավոր չէ հրաժարվել։ Վճարումների, բաժանորդագրությունների և պարտքերի հետ դրանք կազմում են ամսվա պարտադիր ծախսերը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengeluaran yang tidak dapat dihentikan. Bersama pembayaran, langganan, dan utang, ini membentuk pengeluaran wajib bulanan."
           }
         },
         "it": {
@@ -10125,6 +11643,12 @@
             "value": "Хароҷоте, ки қатъ кардан мумкин нест. Онҳо бо пардохтҳо, обунаҳо ва қарзҳо хароҷоти ҳатмии моҳро ташкил медиҳанд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายจ่ายที่ขาดไม่ได้ รวมกับการชำระเงิน การสมัครรับ และหนี้เป็นรายจ่ายจำเป็นต่อเดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10166,6 +11690,12 @@
     "cushion.setup.noAccounts": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد حسابات بعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10208,10 +11738,22 @@
             "value": "Pas encore de compte."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई खाता नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշիվներ դեռ չկան։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada rekening."
           }
         },
         "it": {
@@ -10286,6 +11828,12 @@
             "value": "Ҳанӯз ҳисобе нест."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีบัญชี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10327,6 +11875,12 @@
     "cushion.setup.noCategories": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد فئات نفقات خاصة بك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10369,10 +11923,22 @@
             "value": "Aucune catégorie de dépenses à vous."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी अपनी कोई ख़र्च श्रेणी नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ձեր ծախսերի կատեգորիաները չկան։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada kategori pengeluaran Anda."
           }
         },
         "it": {
@@ -10447,6 +12013,12 @@
             "value": "Категорияҳои шахсии хароҷот нестанд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีหมวดหมู่รายจ่ายที่คุณสร้าง"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10488,6 +12060,12 @@
     "cushion.setup.open": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحسابات والفئات…"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10530,10 +12108,22 @@
             "value": "Comptes et catégories…"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाते और श्रेणियाँ…"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշիվներ և կատեգորիաներ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekening dan kategori…"
           }
         },
         "it": {
@@ -10608,6 +12198,12 @@
             "value": "Ҳисобҳо ва категорияҳо…"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีและหมวดหมู่…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10649,6 +12245,12 @@
     "cushion.setup.suggested": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تحديد الفئات الأساسية المعتادة. راجعها واحفظها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10691,10 +12293,22 @@
             "value": "Les catégories essentielles habituelles sont cochées : vérifiez-les et enregistrez."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आम ज़रूरी श्रेणियाँ चुनी गई हैं: जाँचें और सहेजें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սովորական անհրաժեշտ կատեգորիաներն ընտրված են․ ստուգեք և պահեք։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori penting yang umum telah dipilih: periksa dan simpan."
           }
         },
         "it": {
@@ -10769,6 +12383,12 @@
             "value": "Категорияҳои маъмулии зарурӣ интихоб шудаанд: онҳоро санҷед ва захира кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกหมวดหมู่จำเป็นทั่วไปไว้แล้ว ตรวจสอบและบันทึก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10811,6 +12431,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي المالي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -10853,10 +12479,22 @@
             "value": "Matelas de sécurité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անվտանգության պահուստ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana cadangan"
           }
         },
         "it": {
@@ -10931,6 +12569,12 @@
             "value": "Захираи эҳтиётӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองฉุกเฉิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -10972,6 +12616,12 @@
     "cushion.summary": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي %1$@ · الإنفاق الإلزامي ≈ %2$@ شهريًا"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11014,10 +12664,22 @@
             "value": "Matelas %1$@ · dépenses obligatoires ≈ %2$@ par mois"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि %1$@ · ज़रूरी ख़र्च ≈ %2$@ प्रति माह"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահուստ՝ %1$@ · պարտադիր ծախսեր՝ ≈ %2$@ ամսական"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana cadangan %1$@ · pengeluaran wajib ≈ %2$@ per bulan"
           }
         },
         "it": {
@@ -11092,6 +12754,12 @@
             "value": "Захира %1$@ · хароҷоти ҳатмӣ ≈ %2$@ дар як моҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรอง %1$@ · รายจ่ายจำเป็น ≈ %2$@ ต่อเดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11133,6 +12801,12 @@
     "cushion.tile.months": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ شهر"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11175,10 +12849,22 @@
             "value": "%@ mois"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ माह"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ ամիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bln."
           }
         },
         "it": {
@@ -11253,6 +12939,12 @@
             "value": "%@ моҳ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ เดือน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11295,6 +12987,12 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتياطي المالي"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11337,10 +13035,22 @@
             "value": "Matelas de sécurité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षा निधि"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անվտանգության պահուստ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dana cadangan"
           }
         },
         "it": {
@@ -11415,6 +13125,12 @@
             "value": "Захираи эҳтиётӣ"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินสำรองฉุกเฉิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -11456,6 +13172,12 @@
     "cushion.unanchored": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحتسب بعد: %@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -11498,10 +13220,22 @@
             "value": "Pas encore compté : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी गिना नहीं गया: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Դեռ հաշվարկված չէ՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum dihitung: %@"
           }
         },
         "it": {
@@ -11574,6 +13308,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ҳанӯз ҳисоб нашудааст: %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่นับ: %@"
           }
         },
         "tr": {

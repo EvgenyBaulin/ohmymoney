@@ -167,6 +167,24 @@
             }
           }
         },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्ति पहले की तरह भरी गई"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld पंक्तियाँ पहले की तरह भरी गईं"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -180,6 +198,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld տող լրացվել է ձեր նախորդ գրառումների համաձայն"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld baris diisi sesuai tulisan Anda sebelumnya"
                 }
               }
             }
@@ -431,6 +461,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "กรอก %lld รายการตามที่คุณเคยป้อนไว้"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -581,10 +623,22 @@
             "value": "Comme vous l'aviez écrit avant"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले की तरह"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ձեր նախորդ գրառման համաձայն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesuai tulisan Anda sebelumnya"
           }
         },
         "it": {
@@ -657,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Мисли пештара"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตามที่คุณเคยป้อนไว้"
           }
         },
         "tr": {
@@ -743,10 +803,22 @@
             "value": "Rempli d'après une opération que vous avez saisie à la main pour le même texte de cette banque. Modifiez l'opération après le chargement, et les lignes suivantes suivront votre modification."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस बैंक के इसी विवरण के लिए आपके पहले दर्ज किए गए लेन-देन से भरा गया। लोड करने के बाद लेन-देन बदलें, तो अगली पंक्तियों में वही बदलाव लागू होगा।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Լրացվել է այս բանկի նույն տեքստի համար ձեր ձեռքով մուտքագրած գործարքից։ Ներմուծումից հետո փոխեք գործարքը, և հաջորդ տողերը կհետևեն ձեր փոփոխությանը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diisi dari transaksi yang Anda masukkan secara manual untuk teks yang sama dari bank ini. Ubah transaksi setelah dimuat, dan baris berikutnya akan mengikuti perubahan Anda."
           }
         },
         "it": {
@@ -819,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аз амалиёти дастӣ барои ҳамин матни бонк пур шуд. Пас аз боркунӣ амалиётро тағйир диҳед, то сатрҳои оянда бо тағйироти шумо пур шаванд."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กรอกจากรายการที่คุณป้อนเองสำหรับข้อความเดียวกันของธนาคารนี้ หากเปลี่ยนรายการหลังโหลด รายการถัดไปจะเปลี่ยนตาม"
           }
         },
         "tr": {

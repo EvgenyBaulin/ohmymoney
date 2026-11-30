@@ -46,10 +46,22 @@
             "value": "Anniversaire de %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ का जन्मदिन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@-ի ծննդյան օրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulang tahun %@"
           }
         },
         "it": {
@@ -122,6 +134,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зодрӯзи %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันเกิดของ %@"
           }
         },
         "tr": {
@@ -207,10 +225,22 @@
             "value": "Créer un événement avec le budget"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बजट के साथ इवेंट बनाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ստեղծել բյուջեով իրադարձություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat acara dengan anggaran"
           }
         },
         "it": {
@@ -283,6 +313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Эҷоди рӯйдод бо буҷет"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้างกิจกรรมพร้อมงบประมาณ"
           }
         },
         "tr": {
@@ -368,10 +404,22 @@
             "value": "Événement créé"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इवेंट बन गया"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Իրադարձությունը ստեղծված է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acara dibuat"
           }
         },
         "it": {
@@ -444,6 +492,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рӯйдод эҷод шуд"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้างกิจกรรมแล้ว"
           }
         },
         "tr": {
@@ -529,10 +583,22 @@
             "value": "anniversaire"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जन्मदिन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "ծննդյան օր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ulang tahun"
           }
         },
         "it": {
@@ -605,6 +671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "зодрӯз"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันเกิด"
           }
         },
         "tr": {
@@ -690,10 +762,22 @@
             "value": "L'événement n'a pas été créé : un semblable existe déjà"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इवेंट नहीं बना: ऐसा इवेंट पहले से मौजूद है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Իրադարձությունը չստեղծվեց․ նմանն արդեն կա"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acara tidak dibuat: acara serupa sudah ada"
           }
         },
         "it": {
@@ -766,6 +850,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рӯйдод эҷод нашуд: чунин рӯйдод аллакай вуҷуд дорад"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้สร้างกิจกรรม: มีกิจกรรมนี้อยู่แล้ว"
           }
         },
         "tr": {
@@ -971,6 +1061,24 @@
             }
           }
         },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld साल के हो रहे हैं"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld साल के हो रहे हैं"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -984,6 +1092,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "լրանում է %lld տարեկանը"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "berusia %lld"
                 }
               }
             }
@@ -1235,6 +1355,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "อายุครบ %lld ปี"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -1384,10 +1516,22 @@
             "value": "Anniversaire de %1$@, budget %2$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ का जन्मदिन, बजट %2$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@-ի ծննդյան օրը, բյուջեն՝ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulang tahun %1$@, anggaran %2$@"
           }
         },
         "it": {
@@ -1460,6 +1604,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зодрӯзи %1$@, буҷет %2$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันเกิดของ %1$@ งบประมาณ %2$@"
           }
         },
         "tr": {
@@ -1545,10 +1695,22 @@
             "value": "Créer l'événement"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इवेंट बनाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ստեղծել իրադարձություն"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat Acara"
           }
         },
         "it": {
@@ -1621,6 +1783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Эҷоди рӯйдод"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้างกิจกรรม"
           }
         },
         "tr": {
@@ -1706,10 +1874,22 @@
             "value": "Crédité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैसे मिल गए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մուտքագրված է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah Masuk"
           }
         },
         "it": {
@@ -1782,6 +1962,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ворид шуд"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ได้รับเงินแล้ว"
           }
         },
         "tr": {
@@ -1867,10 +2053,22 @@
             "value": "Remboursements"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिफ़ंड"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վերադարձներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengembalian Dana"
           }
         },
         "it": {
@@ -1943,6 +2141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Бозгашти маблағ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินคืน"
           }
         },
         "tr": {
@@ -2028,10 +2232,22 @@
             "value": "Liste d'envies"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विशलिस्ट"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ցանկությունների ցանկ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar Keinginan"
           }
         },
         "it": {
@@ -2104,6 +2320,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рӯйхати хоҳишҳо"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการที่อยากได้"
           }
         },
         "tr": {
@@ -2189,10 +2411,22 @@
             "value": "%1$@ : anniversaire le %2$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: जन्मदिन %2$@ को"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@․ ծննդյան օրը՝ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: ulang tahun pada %2$@"
           }
         },
         "it": {
@@ -2265,6 +2499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: зодрӯз %2$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: วันเกิด %2$@"
           }
         },
         "tr": {
@@ -2350,10 +2590,22 @@
             "value": "%1$@ : anniversaire le %2$@, budget cadeau %3$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: जन्मदिन %2$@ को, उपहार का बजट %3$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@․ ծննդյան օրը՝ %2$@, նվերի բյուջեն՝ %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: ulang tahun pada %2$@, anggaran hadiah %3$@"
           }
         },
         "it": {
@@ -2426,6 +2678,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: зодрӯз %2$@, буҷети туҳфа %3$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: วันเกิด %2$@ งบของขวัญ %3$@"
           }
         },
         "tr": {
@@ -2511,10 +2769,22 @@
             "value": "%@ : anniversaire aujourd'hui"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: आज जन्मदिन है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@․ ծննդյան օրն այսօր է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: ulang tahun hari ini"
           }
         },
         "it": {
@@ -2587,6 +2857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@: зодрӯз имрӯз"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: วันเกิดวันนี้"
           }
         },
         "tr": {
@@ -2672,10 +2948,22 @@
             "value": "%1$@ : anniversaire aujourd'hui, budget cadeau %2$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: आज जन्मदिन है, उपहार का बजट %2$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@․ ծննդյան օրն այսօր է, նվերի բյուջեն՝ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: ulang tahun hari ini, anggaran hadiah %2$@"
           }
         },
         "it": {
@@ -2748,6 +3036,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: зодрӯз имрӯз, буҷети туҳфа %2$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: วันเกิดวันนี้ งบของขวัญ %2$@"
           }
         },
         "tr": {
@@ -2833,10 +3127,22 @@
             "value": "Anniversaire : %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जन्मदिन: %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծննդյան օր․ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulang Tahun: %@"
           }
         },
         "it": {
@@ -2909,6 +3215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зодрӯз: %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันเกิด: %@"
           }
         },
         "tr": {
@@ -2994,10 +3306,22 @@
             "value": "Le remboursement de « %1$@ », %2$@, attend d'être crédité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” का रिफ़ंड, %2$@, मिलने की प्रतीक्षा में है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«%1$@»-ի վերադարձը՝ %2$@, սպասում է մուտքագրման"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengembalian dana “%1$@”, %2$@, belum masuk"
           }
         },
         "it": {
@@ -3070,6 +3394,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Бозгашти маблағи “%1$@”, %2$@, дар интизори воридшавӣ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินคืนสำหรับ “%1$@” จำนวน %2$@ กำลังรอเข้าบัญชี"
           }
         },
         "tr": {
@@ -3275,6 +3605,24 @@
             }
           }
         },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिन"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिन"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -3288,6 +3636,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld օր"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hari"
                 }
               }
             }
@@ -3539,6 +3899,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld วัน"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -3688,10 +4060,22 @@
             "value": "Le remboursement de « %1$@ », %2$@, est en retard"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” के रिफ़ंड, %2$@, में देरी है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«%1$@»-ի վերադարձը՝ %2$@, ուշանում է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengembalian dana “%1$@”, %2$@, terlambat"
           }
         },
         "it": {
@@ -3764,6 +4148,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Бозгашти маблағи “%1$@”, %2$@, ба таъхир афтод"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินคืนสำหรับ “%1$@” จำนวน %2$@ ล่าช้า"
           }
         },
         "tr": {
@@ -3849,10 +4239,22 @@
             "value": "Le remboursement de %@ est en retard"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ के रिफ़ंड में देरी है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@-ի վերադարձն ուշանում է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengembalian dana %@ terlambat"
           }
         },
         "it": {
@@ -3925,6 +4327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Бозгашти %@ ба таъхир афтод"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินคืนจำนวน %@ ล่าช้า"
           }
         },
         "tr": {
@@ -4010,10 +4418,22 @@
             "value": "Le remboursement de %@ attend d'être crédité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ का रिफ़ंड मिलने की प्रतीक्षा में है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@-ի վերադարձը սպասում է մուտքագրման"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengembalian dana %@ belum masuk"
           }
         },
         "it": {
@@ -4086,6 +4506,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Бозгашти %@ дар интизори воридшавӣ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินคืนจำนวน %@ กำลังรอเข้าบัญชี"
           }
         },
         "tr": {
@@ -4171,10 +4597,22 @@
             "value": "Des regrets pour « %1$@ » (%2$@, %3$@) ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आपको “%1$@” (%2$@, %3$@) खरीदने का पछतावा है?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոշմանե՞լ եք «%1$@»-ի համար (%2$@, %3$@)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyesali “%1$@” (%2$@, %3$@)?"
           }
         },
         "it": {
@@ -4247,6 +4685,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аз “%1$@” (%2$@, %3$@) пушаймонед?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียดายที่ซื้อ “%1$@” ไหม (%2$@, %3$@)?"
           }
         },
         "tr": {
@@ -4332,10 +4776,22 @@
             "value": "Des regrets pour l'achat dans « %1$@ » du %2$@ (%3$@) ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आपको %2$@ को “%1$@” में की गई खरीदारी (%3$@) का पछतावा है?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոշմանե՞լ եք %2$@-ին «%1$@» կատեգորիայում կատարած գնման համար (%3$@)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyesali pembelian di “%1$@” pada %2$@ (%3$@)?"
           }
         },
         "it": {
@@ -4408,6 +4864,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аз харид дар “%1$@” дар санаи %2$@ (%3$@) пушаймонед?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียดายที่ซื้อใน “%1$@” เมื่อ %2$@ ไหม (%3$@)?"
           }
         },
         "tr": {
@@ -4493,10 +4955,22 @@
             "value": "Des regrets pour l'achat du %1$@ (%2$@) ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आपको %1$@ को की गई खरीदारी (%2$@) का पछतावा है?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոշմանե՞լ եք %1$@-ին կատարած գնման համար (%2$@)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyesali pembelian pada %1$@ (%2$@)?"
           }
         },
         "it": {
@@ -4569,6 +5043,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аз харид дар санаи %1$@ (%2$@) пушаймонед?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียดายที่ซื้อเมื่อ %1$@ ไหม (%2$@)?"
           }
         },
         "tr": {
@@ -4774,6 +5254,24 @@
             }
           }
         },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld और खरीदारी पर जवाब बाकी है"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld और खरीदारी पर जवाब बाकी है"
+                }
+              }
+            }
+          }
+        },
         "hy": {
           "variations": {
             "plural": {
@@ -4787,6 +5285,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Եվս %lld գնում սպասում է պատասխանի"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pembelian lainnya menunggu jawaban"
                 }
               }
             }
@@ -5038,6 +5548,18 @@
             }
           }
         },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "มีรายการซื้ออีกรอคำตอบ %lld รายการ"
+                }
+              }
+            }
+          }
+        },
         "tr": {
           "variations": {
             "plural": {
@@ -5187,10 +5709,22 @@
             "value": "Des regrets pour l'achat chez %1$@ le %2$@ (%3$@) ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आपको %2$@ को %1$@ पर की गई खरीदारी (%3$@) का पछतावा है?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոշմանե՞լ եք %2$@-ին %1$@-ում կատարած գնման համար (%3$@)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyesali pembelian di %1$@ pada %2$@ (%3$@)?"
           }
         },
         "it": {
@@ -5263,6 +5797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аз харид дар %1$@ дар санаи %2$@ (%3$@) пушаймонед?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียดายที่ซื้อที่ %1$@ เมื่อ %2$@ ไหม (%3$@)?"
           }
         },
         "tr": {
@@ -5348,10 +5888,22 @@
             "value": "un achat"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक खरीदारी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "գնում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembelian"
           }
         },
         "it": {
@@ -5424,6 +5976,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "харид"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการซื้อ"
           }
         },
         "tr": {
@@ -5509,10 +6067,22 @@
             "value": "« %1$@ » peut être acheté : %2$@ épargnés"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” खरीद सकते हैं: %2$@ बचाए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "«%1$@»-ը կարելի է գնել․ խնայված է %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” dapat dibeli: %2$@ terkumpul"
           }
         },
         "it": {
@@ -5585,6 +6155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%1$@”-ро харидан мумкин аст: %2$@ ҷамъ шуд"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซื้อ “%1$@” ได้แล้ว: เก็บเงินแล้ว %2$@"
           }
         },
         "tr": {
@@ -5671,10 +6247,22 @@
             "value": "Anniversaire"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जन्मदिन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծննդյան օր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulang Tahun"
           }
         },
         "it": {
@@ -5747,6 +6335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зодрӯз"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันเกิด"
           }
         },
         "tr": {
@@ -5832,10 +6426,22 @@
             "value": "Définir l'anniversaire"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जन्मदिन सेट करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նշել ծննդյան օրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atur Ulang Tahun"
           }
         },
         "it": {
@@ -5908,6 +6514,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Танзими зодрӯз"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งวันเกิด"
           }
         },
         "tr": {
@@ -5994,10 +6606,22 @@
             "value": "Jour"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Օր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari"
           }
         },
         "it": {
@@ -6070,6 +6694,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рӯз"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วัน"
           }
         },
         "tr": {
@@ -6156,10 +6786,22 @@
             "value": "Mois"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "महीना"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ամիս"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulan"
           }
         },
         "it": {
@@ -6232,6 +6874,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Моҳ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เดือน"
           }
         },
         "tr": {
@@ -6317,10 +6965,22 @@
             "value": "Supprimer l'anniversaire"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जन्मदिन हटाएँ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հեռացնել ծննդյան օրը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Ulang Tahun"
           }
         },
         "it": {
@@ -6393,6 +7053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нест кардани зодрӯз"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบวันเกิด"
           }
         },
         "tr": {
@@ -6478,10 +7144,22 @@
             "value": "Année (facultatif)"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल (वैकल्पिक)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարի (ըստ ցանկության)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahun (opsional)"
           }
         },
         "it": {
@@ -6554,6 +7232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сол (ихтиёрӣ)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปี (ไม่บังคับ)"
           }
         },
         "tr": {
@@ -6640,10 +7324,22 @@
             "value": "Année"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahun"
           }
         },
         "it": {
@@ -6716,6 +7412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сол"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปี"
           }
         },
         "tr": {
@@ -6801,10 +7503,22 @@
             "value": "Budget cadeau"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपहार का बजट"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Նվերի բյուջե"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anggaran Hadiah"
           }
         },
         "it": {
@@ -6877,6 +7591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Буҷети туҳфа"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "งบของขวัญ"
           }
         },
         "tr": {
@@ -6962,10 +7682,22 @@
             "value": "Une semaine avant l'anniversaire, l'app vous le rappelle et propose un événement avec ce budget."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जन्मदिन से एक हफ़्ते पहले ऐप याद दिलाएगा और इस बजट के साथ इवेंट बनाने का सुझाव देगा।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ծննդյան օրից մեկ շաբաթ առաջ հավելվածը կհիշեցնի և կառաջարկի այս բյուջեով իրադարձություն ստեղծել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seminggu sebelum ulang tahun, aplikasi akan mengingatkan Anda dan menawarkan acara dengan anggaran ini."
           }
         },
         "it": {
@@ -7038,6 +7770,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Барнома як ҳафта пеш аз зодрӯз ёдрас мекунад ва рӯйдодеро бо ин буҷет пешниҳод мекунад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปจะเตือนหนึ่งสัปดาห์ก่อนวันเกิดและเสนอกิจกรรมพร้อมงบนี้"
           }
         },
         "tr": {
@@ -7124,10 +7862,22 @@
             "value": "%1$@ : %2$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@․ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
           }
         },
         "it": {
@@ -7197,6 +7947,12 @@
           }
         },
         "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "th": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: %2$@"
@@ -7285,10 +8041,22 @@
             "value": "%1$@ : %2$@, budget %3$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@, बजट %3$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@․ %2$@, բյուջեն՝ %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@, anggaran %3$@"
           }
         },
         "it": {
@@ -7361,6 +8129,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: %2$@, буҷет %3$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ งบประมาณ %3$@"
           }
         },
         "tr": {
@@ -7446,10 +8220,22 @@
             "value": "Anniversaires les plus proches"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आने वाले जन्मदिन"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մոտակա ծննդյան օրերը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulang Tahun Terdekat"
           }
         },
         "it": {
@@ -7522,6 +8308,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зодрӯзҳои наздик"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันเกิดที่ใกล้ถึง"
           }
         },
         "tr": {
@@ -7607,10 +8399,22 @@
             "value": "%@ : aujourd'hui"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: आज"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@․ այսօր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: hari ini"
           }
         },
         "it": {
@@ -7683,6 +8487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@: имрӯз"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: วันนี้"
           }
         },
         "tr": {
@@ -7768,10 +8578,22 @@
             "value": "Remise %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छूट %@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Զեղչ՝ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diskon %@"
           }
         },
         "it": {
@@ -7844,6 +8666,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тахфиф %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่วนลด %@"
           }
         },
         "tr": {
@@ -7929,10 +8757,22 @@
             "value": "Remise"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छूट"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Զեղչ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diskon"
           }
         },
         "it": {
@@ -8005,6 +8845,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тахфиф"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่วนลด"
           }
         },
         "tr": {
@@ -8090,10 +8936,22 @@
             "value": "Saisissez les kilomètres ; le kilométrage se calcule depuis le dernier plein."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किलोमीटर दर्ज करें; दूरी पिछली बार ईंधन भरने के बाद से गिनी जाएगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մուտքագրեք կիլոմետրերը․ վազքը հաշվարկվում է վերջին լիցքավորումից։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan jarak dalam kilometer; jarak dihitung sejak pengisian terakhir."
           }
         },
         "it": {
@@ -8166,6 +9024,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Километрҳоро ворид кунед; масофа аз сӯзишгирии охирин ҳисоб мешавад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนระยะทางเป็นกิโลเมตร โดยนับจากการเติมน้ำมันครั้งล่าสุด"
           }
         },
         "tr": {
@@ -8251,10 +9115,22 @@
             "value": "C'est le premier plein avec un kilométrage. Saisissez ce qu'affiche le tableau de bord."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूरी के साथ ईंधन भरने की यह पहली एंट्री है। डैशबोर्ड पर दिख रहे किलोमीटर दर्ज करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սա վազքի ցուցումով առաջին լիցքավորումն է։ Մուտքագրեք վահանակի ցուցմունքը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini pengisian pertama dengan jarak tempuh. Masukkan angka di dasbor."
           }
         },
         "it": {
@@ -8327,6 +9203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ин аввалин сӯзишгирӣ бо нишондиҳандаи масофа аст. Нишондиҳандаи ҳисобкунакро ворид кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นี่เป็นการเติมน้ำมันครั้งแรกที่บันทึกระยะทาง ป้อนตัวเลขบนหน้าปัด"
           }
         },
         "tr": {
@@ -8412,10 +9294,22 @@
             "value": "Kilométrage"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूरी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վազք"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jarak Tempuh"
           }
         },
         "it": {
@@ -8488,6 +9382,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Масофаи тайшуда"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระยะทาง"
           }
         },
         "tr": {
@@ -8573,10 +9473,22 @@
             "value": "Kilomètres"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किलोमीटर"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կիլոմետր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometer"
           }
         },
         "it": {
@@ -8649,6 +9561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Километр"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กิโลเมตร"
           }
         },
         "tr": {
@@ -8734,10 +9652,22 @@
             "value": "Combien de kilomètres avez-vous roulé depuis le dernier plein ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछली बार ईंधन भरने के बाद से कितनी दूरी तय की?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Որքա՞ն եք անցել վերջին լիցքավորումից հետո։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berapa jauh Anda berkendara sejak pengisian terakhir?"
           }
         },
         "it": {
@@ -8810,6 +9740,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аз сӯзишгирии охирин чӣ қадар роҳ тай кардед?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ขับไปไกลเท่าไรตั้งแต่เติมน้ำมันครั้งล่าสุด?"
           }
         },
         "tr": {
@@ -8896,10 +9832,22 @@
             "value": "Enregistrer"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պահել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan"
           }
         },
         "it": {
@@ -8972,6 +9920,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Захира"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึก"
           }
         },
         "tr": {
@@ -9057,10 +10011,22 @@
             "value": "Kilométrage, km"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूरी, किमी"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Վազք, կմ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jarak Tempuh, km"
           }
         },
         "it": {
@@ -9133,6 +10099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Масофаи тайшуда, км"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระยะทาง (กม.)"
           }
         },
         "tr": {
@@ -9218,10 +10190,22 @@
             "value": "Je ne sais plus"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "याद नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չեմ հիշում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Ingat"
           }
         },
         "it": {
@@ -9294,6 +10278,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дар ёд надорам"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำไม่ได้"
           }
         },
         "tr": {
@@ -9379,10 +10369,22 @@
             "value": "%1$@ représente %2$@ %% de l'argent que vous pouvez dépenser maintenant. Vous pouvez le noter ou attendre."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ अभी खर्च के लिए उपलब्ध रकम का %2$@ %% है। आप इसे दर्ज कर सकते हैं या इंतज़ार कर सकते हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@-ը այժմ ծախսելու համար հասանելի գումարի %2$@ %%-ն է։ Կարող եք գրանցել գնումը կամ սպասել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ adalah %2$@ %% dari uang yang dapat Anda belanjakan sekarang. Anda dapat mencatatnya atau menunggu."
           }
         },
         "it": {
@@ -9455,6 +10457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ — %2$@ %% аз маблағест, ки ҳоло метавонед сарф кунед. Метавонед онро сабт кунед ё интизор шавед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ คิดเป็น %2$@ %% ของเงินที่ใช้ได้ตอนนี้ คุณจะบันทึกหรือรอก่อนได้"
           }
         },
         "tr": {
@@ -9540,10 +10548,22 @@
             "value": "%@, et aucun argent libre n'est compté. Vous pouvez le noter ou attendre."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, और खर्च के लिए कोई रकम नहीं गिनी गई है। आप इसे दर्ज कर सकते हैं या इंतज़ार कर सकते हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%@․ ազատ գումար հաշվարկված չէ։ Կարող եք գրանցել գնումը կամ սպասել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, dan tidak ada uang bebas yang dihitung. Anda dapat mencatatnya atau menunggu."
           }
         },
         "it": {
@@ -9616,6 +10636,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@. Маблағи озод ҳисоб нашудааст. Метавонед онро сабт кунед ё интизор шавед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ และยังไม่มีการคำนวณเงินที่ใช้ได้ คุณจะบันทึกหรือรอก่อนได้"
           }
         },
         "tr": {
@@ -9702,10 +10728,22 @@
             "value": "Noter"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दर्ज करें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Գրանցել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catat"
           }
         },
         "it": {
@@ -9778,6 +10816,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сабт"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึก"
           }
         },
         "tr": {
@@ -9863,10 +10907,22 @@
             "value": "Attendre avant cet achat ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीदारी के लिए इंतज़ार करें?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սպասե՞լ գնման հետ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunda pembelian?"
           }
         },
         "it": {
@@ -9939,6 +10995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Бо харид интизор мешавед?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รอก่อนซื้อไหม?"
           }
         },
         "tr": {
@@ -10024,10 +11086,22 @@
             "value": "Déjà crédité"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैसे मिल गए"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Արդեն մուտքագրված է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah Masuk"
           }
         },
         "it": {
@@ -10100,6 +11174,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аллакай ворид шуд"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ได้รับเงินแล้ว"
           }
         },
         "tr": {
@@ -10186,10 +11266,22 @@
             "value": "En attente de l'argent"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैसे मिलने की प्रतीक्षा है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սպասում եմ գումարին"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu Dana"
           }
         },
         "it": {
@@ -10262,6 +11354,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дар интизори маблағ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รอรับเงิน"
           }
         },
         "tr": {
@@ -10347,10 +11445,22 @@
             "value": "En attente d'être crédité par"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैसे मिलने की अपेक्षित तारीख"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Սպասվող մուտքագրման ամսաթիվը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu Dana Masuk pada"
           }
         },
         "it": {
@@ -10423,6 +11533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дар интизори воридшавӣ то"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คาดว่าจะได้รับเงินภายใน"
           }
         },
         "tr": {
@@ -10508,10 +11624,22 @@
             "value": "Aucun regret"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई पछतावा नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չի փոշմանել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Menyesal"
           }
         },
         "it": {
@@ -10584,6 +11712,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пушаймон нест"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่เสียดาย"
           }
         },
         "tr": {
@@ -10669,10 +11803,22 @@
             "value": "Plus demandé"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दोबारा नहीं पूछा जाएगा"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այլևս չի հարցվի"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Ditanyakan Lagi"
           }
         },
         "it": {
@@ -10745,6 +11891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дигар пурсида намешавад"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะไม่ถามอีก"
           }
         },
         "tr": {
@@ -10830,10 +11982,22 @@
             "value": "Regretté"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पछतावा है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոշմանել է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disesali"
           }
         },
         "it": {
@@ -10906,6 +12070,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пушаймон шуд"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียดาย"
           }
         },
         "tr": {
@@ -10992,10 +12162,22 @@
             "value": "Modifier"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոխել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubah"
           }
         },
         "it": {
@@ -11068,6 +12250,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тағйир додан"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปลี่ยน"
           }
         },
         "tr": {
@@ -11153,10 +12341,22 @@
             "value": "Aucun regret"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई पछतावा नहीं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չեմ փոշմանել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Menyesal"
           }
         },
         "it": {
@@ -11229,6 +12429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пушаймон нестам"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่เสียดาย"
           }
         },
         "tr": {
@@ -11314,10 +12520,22 @@
             "value": "Ne pas demander"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मत पूछें"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Չհարցնել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan Tanya"
           }
         },
         "it": {
@@ -11390,6 +12608,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Напурсед"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ต้องถาม"
           }
         },
         "tr": {
@@ -11475,10 +12699,22 @@
             "value": "Des regrets ?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई पछतावा है?"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոշմանե՞լ եք"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyesal?"
           }
         },
         "it": {
@@ -11551,6 +12787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пушаймонед?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียดายไหม?"
           }
         },
         "tr": {
@@ -11636,10 +12878,22 @@
             "value": "Je le regrette"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पछतावा है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Փոշմանել եմ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya Menyesal"
           }
         },
         "it": {
@@ -11712,6 +12966,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пушаймонам"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียดาย"
           }
         },
         "tr": {

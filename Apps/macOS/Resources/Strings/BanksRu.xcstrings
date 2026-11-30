@@ -4,6 +4,12 @@
     "banksRu.cardCount.after": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لديك %1$@ من أصل %2$@ بطاقة يُسمح للشخص بامتلاكها في جميع البنوك. يسري الحد منذ %3$@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -46,10 +52,22 @@
             "value": "Vous détenez %1$@ cartes sur les %2$@ autorisées par personne, toutes banques confondues. Ce plafond s’applique depuis le %3$@."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी बैंकों में आपके पास अधिकतम %2$@ में से %1$@ कार्ड हैं। यह सीमा %3$@ से लागू है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բոլոր բանկերում ունեք թույլատրելի %2$@ քարտից %1$@-ը։ Սահմանաչափը գործում է %3$@-ից։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda memiliki %1$@ dari %2$@ kartu yang boleh dimiliki di semua bank. Batas berlaku sejak %3$@."
           }
         },
         "it": {
@@ -124,6 +142,12 @@
             "value": "Шумо %1$@ аз %2$@ корти иҷозатдодашударо дар ҳамаи бонкҳо доред. Маҳдудият аз %3$@ амал мекунад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณมีบัตร %1$@ จาก %2$@ ใบที่แต่ละคนมีได้ในทุกธนาคาร โดยจำกัดจำนวนตั้งแต่ %3$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -165,6 +189,12 @@
     "banksRu.cardCount.before": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لديك %1$@ من أصل %2$@ بطاقة يُسمح للشخص بامتلاكها في جميع البنوك. يسري الحد اعتبارًا من %3$@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -207,10 +237,22 @@
             "value": "Vous détenez %1$@ cartes sur les %2$@ autorisées par personne, toutes banques confondues. Ce plafond s’applique à partir du %3$@."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी बैंकों में आपके पास अधिकतम %2$@ में से %1$@ कार्ड हैं। यह सीमा %3$@ से लागू होगी।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բոլոր բանկերում ունեք թույլատրելի %2$@ քարտից %1$@-ը։ Սահմանաչափը կգործի %3$@-ից։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda memiliki %1$@ dari %2$@ kartu yang boleh dimiliki di semua bank. Batas mulai berlaku pada %3$@."
           }
         },
         "it": {
@@ -285,6 +327,12 @@
             "value": "Шумо %1$@ аз %2$@ корти иҷозатдодашударо дар ҳамаи бонкҳо доред. Маҳдудият аз %3$@ амал мекунад."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณมีบัตร %1$@ จาก %2$@ ใบที่แต่ละคนมีได้ในทุกธนาคาร โดยจะจำกัดจำนวนตั้งแต่ %3$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -326,6 +374,12 @@
     "banksRu.cardCount.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحتسب البطاقات المسجلة في التطبيق فقط؛ والمرجع النهائي هو سجل البنك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -368,10 +422,22 @@
             "value": "Seules les cartes enregistrées dans l’app sont comptées. Le registre de la banque fait foi."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ ऐप में दर्ज कार्ड गिने जाते हैं; बैंक का रिकॉर्ड अंतिम माना जाएगा।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հաշվվում են միայն հավելվածում գրանցված քարտերը։ Վերջնական տվյալները բանկի գրանցամատյանում են։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya kartu yang dicatat di app yang dihitung; data bank menjadi acuan akhir."
           }
         },
         "it": {
@@ -446,6 +512,12 @@
             "value": "Танҳо кортҳои дар барнома сабтшуда ҳисоб мешаванд; маълумоти бонк дақиқтар аст."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นับเฉพาะบัตรที่บันทึกในแอป โดยยึดข้อมูลของธนาคารเป็นหลัก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -487,6 +559,12 @@
     "banksRu.cardCount.line": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقات: %1$@ من %2$@ · يمكنك إضافة %3$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -529,10 +607,22 @@
             "value": "Cartes : %1$@ sur %2$@ · encore %3$@ possibles"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कार्ड: %2$@ में से %1$@ · %3$@ और रख सकते हैं"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Քարտեր՝ %1$@ / %2$@ · կարելի է ունենալ ևս %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu: %1$@ dari %2$@ · dapat menambah %3$@"
           }
         },
         "it": {
@@ -607,6 +697,12 @@
             "value": "Кортҳо: %1$@ аз %2$@ · боз %3$@ ҷой ҳаст"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัตร: %1$@ จาก %2$@ ใบ · เพิ่มได้อีก %3$@ ใบ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -648,6 +744,12 @@
     "banksRu.cardCount.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقات في جميع البنوك"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -690,10 +792,22 @@
             "value": "Cartes dans toutes les banques"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी बैंकों में कार्ड"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Քարտերը բոլոր բանկերում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu di semua bank"
           }
         },
         "it": {
@@ -768,6 +882,12 @@
             "value": "Кортҳо дар ҳамаи бонкҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัตรในทุกธนาคาร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -809,6 +929,12 @@
     "banksRu.cardCount.unused": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ بطاقة لم تُستخدم للدفع منذ %2$@ يومًا أو أكثر: أغلقها أو استخدمها."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -851,10 +977,22 @@
             "value": "%1$@ cartes inutilisées depuis au moins %2$@ jours : fermez-les ou utilisez-les."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ कार्ड से %2$@ या अधिक दिनों से कोई भुगतान नहीं हुआ: इन्हें बंद करें या इस्तेमाल करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ քարտով %2$@ օր կամ ավելի վճարում չի արվել․ փակեք կամ օգտագործեք դրանք։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kartu tidak digunakan untuk membayar selama %2$@ hari atau lebih: tutup atau gunakan kartu tersebut."
           }
         },
         "it": {
@@ -929,6 +1067,12 @@
             "value": "Бо %1$@ корт дар давоми %2$@ рӯз ё бештар пардохт нашудааст: онҳоро бандед ё истифода баред."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีบัตร %1$@ ใบที่ไม่ได้ใช้ชำระเงินมาแล้ว %2$@ วันขึ้นไป: ปิดหรือใช้บัตรเหล่านั้น"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -970,6 +1114,12 @@
     "banksRu.cardCount.unusedNone": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُخدمت جميع البطاقات مؤخرًا."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1012,10 +1162,22 @@
             "value": "Toutes les cartes ont été utilisées récemment."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी कार्ड हाल ही में इस्तेमाल हुए हैं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Բոլոր քարտերը վերջերս օգտագործվել են։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua kartu telah digunakan baru-baru ini."
           }
         },
         "it": {
@@ -1090,6 +1252,12 @@
             "value": "Ҳамаи кортҳо ба наздикӣ истифода шудаанд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัตรทุกใบมีการใช้งานเมื่อเร็วๆ นี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1131,6 +1299,12 @@
     "banksRu.cashback.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسترداد النقدي المسجل هذا العام: نحو %1$@. لا يخضع الاسترداد النقدي العادي للضريبة، لكن الجوائز والهدايا من البنك التي تتجاوز %2$@ سنويًا تخضع لها، وقد يُحتسب الاسترداد الكبير دخلًا. لا يحسب التطبيق الضريبة — تحقق لدى مصلحة الضرائب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1173,10 +1347,22 @@
             "value": "Cashback enregistré cette année : environ %1$@. Le cashback ordinaire n’est pas imposable, mais les prix et cadeaux d’une banque dépassant %2$@ par an le sont. Un cashback important a déjà été considéré comme un revenu. L’app ne calcule aucun impôt : vérifiez auprès du fisc."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस साल दर्ज कैशबैक: लगभग %1$@। आम कैशबैक पर टैक्स नहीं लगता, लेकिन बैंक से एक साल में %2$@ से अधिक के इनाम और उपहार पर लगता है। बड़े कैशबैक को भी आय माना गया है। ऐप टैक्स की गणना नहीं करता — कर सेवा से जाँचें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Այս տարի գրանցված քեշբեքը՝ մոտ %1$@։ Սովորական քեշբեքը չի հարկվում, սակայն բանկի մրցանակներն ու նվերները հարկվում են, եթե տարեկան գերազանցում են %2$@-ը։ Խոշոր քեշբեքը կարող է համարվել եկամուտ։ Հավելվածը հարկ չի հաշվարկում․ ճշտեք հարկային ծառայությունից։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cashback yang dicatat tahun ini: sekitar %1$@. Cashback biasa tidak dikenai pajak, tetapi hadiah dari bank di atas %2$@ per tahun dikenai pajak, dan cashback besar pernah dianggap sebagai penghasilan. App tidak menghitung pajak — periksa ke layanan pajak."
           }
         },
         "it": {
@@ -1251,6 +1437,12 @@
             "value": "Кэшбэки имсол сабтшуда: тақрибан %1$@. Кэшбэки одӣ андоз надорад, аммо бурдҳо ва туҳфаҳои бонк аз %2$@ дар як сол зиёд бошанд, андоз доранд. Кэшбэки калон низ метавонад даромад ҳисоб шавад. Барнома андозро ҳисоб намекунад — аз хадамоти андоз пурсед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เงินคืนที่บันทึกในปีนี้: ประมาณ %1$@ โดยทั่วไปเงินคืนไม่ต้องเสียภาษี แต่รางวัลและของขวัญจากธนาคารที่เกิน %2$@ ต่อปีต้องเสียภาษี และเงินคืนจำนวนมากเคยถูกนับเป็นรายได้ แอปไม่ได้คำนวณภาษี โปรดตรวจสอบกับหน่วยงานภาษี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1292,6 +1484,12 @@
     "banksRu.interest.due": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترسل مصلحة الضرائب إشعارًا؛ ادفع بحلول %1$@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1334,10 +1532,22 @@
             "value": "Le fisc envoie un avis ; payez avant le %1$@."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर सेवा नोटिस भेजती है; %1$@ तक भुगतान करें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Հարկային ծառայությունը ծանուցում կուղարկի․ վճարեք մինչև %1$@։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layanan pajak akan mengirimkan pemberitahuan; bayar paling lambat %1$@."
           }
         },
         "it": {
@@ -1412,6 +1622,12 @@
             "value": "Хадамоти андоз огоҳинома мефиристад; то %1$@ пардохт кунед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หน่วยงานภาษีจะส่งหนังสือแจ้ง ชำระภายใน %1$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1453,6 +1669,12 @@
     "banksRu.interest.forecast": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حتى نهاية العام: ≈ %1$@ · الضريبة ≈ %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1495,10 +1717,22 @@
             "value": "D’ici la fin de l’année : ≈ %1$@ · impôt ≈ %2$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल के अंत तक: ≈ %1$@ · टैक्स ≈ %2$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մինչև տարեվերջ՝ ≈ %1$@ · հարկ՝ ≈ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hingga akhir tahun: ≈ %1$@ · pajak ≈ %2$@"
           }
         },
         "it": {
@@ -1573,6 +1807,12 @@
             "value": "То охири сол: ≈ %1$@ · андоз ≈ %2$@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถึงสิ้นปี: ≈ %1$@ · ภาษี ≈ %2$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1614,6 +1854,12 @@
     "banksRu.interest.freeSum": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفوائد لعام %1$@ معفاة من الضريبة حتى %2$@."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1656,10 +1902,22 @@
             "value": "Les intérêts de %1$@ sont exonérés d’impôt jusqu’à %2$@."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ के लिए %2$@ तक का ब्याज टैक्स मुक्त है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ թ. տոկոսները չեն հարկվում մինչև %2$@։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunga untuk %1$@ bebas pajak hingga %2$@."
           }
         },
         "it": {
@@ -1734,6 +1992,12 @@
             "value": "Фоизҳо барои %1$@ то %2$@ аз андоз озоданд."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดอกเบี้ยสำหรับ %1$@ ได้รับการยกเว้นภาษีสูงสุด %2$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1775,6 +2039,12 @@
     "banksRu.interest.freeSumEstimate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفوائد لعام %1$@ معفاة من الضريبة حتى ≈ %2$@ (غير نهائي حتى يُعرف سعر الفائدة الرئيسي لشهر ديسمبر)."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1817,10 +2087,22 @@
             "value": "Les intérêts de %1$@ sont exonérés d’impôt jusqu’à ≈ %2$@ (montant provisoire jusqu’à la publication du taux directeur de décembre)."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ के लिए लगभग %2$@ तक का ब्याज टैक्स मुक्त है (दिसंबर की प्रमुख दर पता चलने पर अंतिम राशि तय होगी)।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ թ. տոկոսները չեն հարկվում մինչև ≈ %2$@ (վերջնական կդառնա, երբ հայտնի լինի դեկտեմբերի հիմնական դրույքաչափը)։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunga untuk %1$@ bebas pajak hingga ≈ %2$@ (belum final hingga suku bunga acuan Desember diketahui)."
           }
         },
         "it": {
@@ -1895,6 +2177,12 @@
             "value": "Фоизҳо барои %1$@ то ≈ %2$@ аз андоз озоданд (то маълум шудани меъёри асосии моҳи декабр маблағ ниҳоӣ нест)."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดอกเบี้ยสำหรับ %1$@ ได้รับการยกเว้นภาษีสูงสุด ≈ %2$@ (ยังไม่แน่นอนจนกว่าจะทราบอัตราดอกเบี้ยนโยบายเดือนธันวาคม)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1936,6 +2224,12 @@
     "banksRu.interest.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعدل 13 %% على فوائد تصل إلى 2.4 مليون روبل سنويًا، و15 %% على ما يزيد؛ وتُجمع الفوائد من جميع البنوك. تحقق من الأرقام لدى مصلحة الضرائب."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -1978,10 +2272,22 @@
             "value": "Le taux est de 13 %% jusqu’à 2,4 millions de roubles d’intérêts par an, puis de 15 %% au-delà. Les intérêts de toutes les banques sont cumulés. Vérifiez les montants auprès du fisc."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सालाना 24 लाख रूबल तक के ब्याज पर दर 13 %% और उससे अधिक पर 15 %% है; सभी बैंकों का ब्याज जोड़ा जाता है। कर सेवा से आँकड़े जाँचें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տարեկան մինչև 2,4 միլիոն ռուբլի տոկոսների համար դրույքաչափը 13 %% է, ավել մասի համար՝ 15 %%։ Բոլոր բանկերի տոկոսները գումարվում են։ Տվյալները ճշտեք հարկային ծառայությունից։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarifnya 13 %% untuk bunga hingga 2,4 juta rubel per tahun dan 15 %% untuk kelebihannya; bunga dari semua bank dijumlahkan. Periksa angkanya ke layanan pajak."
           }
         },
         "it": {
@@ -2056,6 +2362,12 @@
             "value": "Меъёр барои фоизҳои то 2,4 миллион рубл дар як сол 13 %% ва барои қисми зиёдтар 15 %% аст; фоизҳои ҳамаи бонкҳо ҷамъ мешаванд. Маблағҳоро бо хадамоти андоз санҷед."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัตราภาษีคือ 13 %% สำหรับดอกเบี้ยไม่เกิน 2.4 ล้านรูเบิลต่อปี และ 15 %% สำหรับส่วนที่เกิน โดยรวมดอกเบี้ยจากทุกธนาคาร โปรดตรวจสอบตัวเลขกับหน่วยงานภาษี"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2097,6 +2409,12 @@
     "banksRu.interest.noRate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُحتسب الفوائد في %1$@: لا يتوفر سعر اليوم."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2139,10 +2457,22 @@
             "value": "Intérêts de %1$@ exclus : aucun taux disponible aujourd’hui."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ का ब्याज शामिल नहीं है: आज की दर उपलब्ध नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ թ. տոկոսները ներառված չեն․ այսօրվա դրույքաչափը հայտնի չէ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunga dalam %1$@ tidak disertakan: suku bunga saat ini tidak tersedia."
           }
         },
         "it": {
@@ -2217,6 +2547,12 @@
             "value": "Фоизҳо бо асъори %1$@ ҳисоб нашудаанд: қурби имрӯза нест."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่รวมดอกเบี้ยใน %1$@: ไม่มีอัตราสำหรับวันนี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2258,6 +2594,12 @@
     "banksRu.interest.noTax": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفوائد أقل من المبلغ المعفى من الضريبة: لا شيء مستحق."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2300,10 +2642,22 @@
             "value": "Les intérêts sont inférieurs au montant exonéré : rien à payer."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ब्याज टैक्स मुक्त सीमा से कम है: कोई भुगतान नहीं करना है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տոկոսները հարկից ազատված գումարից պակաս են․ վճարելու բան չկա։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunga di bawah batas bebas pajak: tidak ada yang perlu dibayar."
           }
         },
         "it": {
@@ -2378,6 +2732,12 @@
             "value": "Фоизҳо аз маблағи аз андоз озод камтаранд: пардохт лозим нест."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดอกเบี้ยต่ำกว่ายอดที่ได้รับการยกเว้นภาษี จึงไม่ต้องชำระ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2419,6 +2779,12 @@
     "banksRu.interest.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الضريبة على فوائد %1$@: نحو %2$@ — ادفع بحلول %3$@ وفق إشعار مصلحة الضرائب. تقدير."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2461,10 +2827,22 @@
             "value": "Impôt sur les intérêts de %1$@ : environ %2$@, à payer avant le %3$@ sur avis du fisc. Estimation."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ के ब्याज पर टैक्स: लगभग %2$@ — कर सेवा के नोटिस पर %3$@ तक भुगतान करें। यह अनुमान है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ թ. տոկոսների հարկը՝ մոտ %2$@։ Վճարեք մինչև %3$@՝ հարկային ծառայության ծանուցմամբ։ Գումարը մոտավոր է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak bunga untuk %1$@: sekitar %2$@ — bayar paling lambat %3$@ sesuai pemberitahuan layanan pajak. Ini adalah perkiraan."
           }
         },
         "it": {
@@ -2539,6 +2917,12 @@
             "value": "Андоз аз фоизҳо барои %1$@: тақрибан %2$@ — тибқи огоҳиномаи хадамоти андоз то %3$@ пардохт кунед. Ҳисоби тахминӣ."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีดอกเบี้ยสำหรับ %1$@: ประมาณ %2$@ ชำระภายใน %3$@ ตามหนังสือแจ้งของหน่วยงานภาษี ตัวเลขนี้เป็นการประมาณ"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2580,6 +2964,12 @@
     "banksRu.interest.sofar": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكتسب حتى اليوم: %1$@ · الضريبة عليه ≈ %2$@"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2622,10 +3012,22 @@
             "value": "Perçus à ce jour : %1$@ · impôt correspondant ≈ %2$@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज तक अर्जित: %1$@ · इस पर टैक्स ≈ %2$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Մինչ օրս ստացվել է՝ %1$@ · հարկը՝ ≈ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diperoleh hingga hari ini: %1$@ · pajak ≈ %2$@"
           }
         },
         "it": {
@@ -2700,6 +3102,12 @@
             "value": "То имрӯз гирифта шудааст: %1$@ · андоз ≈ %2$@"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ได้รับถึงวันนี้: %1$@ · ภาษี ≈ %2$@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2741,6 +3149,12 @@
     "banksRu.interest.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الضريبة على فوائد الودائع"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2783,10 +3197,22 @@
             "value": "Impôt sur les intérêts des dépôts"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जमा ब्याज पर टैक्स"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Ավանդի տոկոսների հարկ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak bunga deposito"
           }
         },
         "it": {
@@ -2861,6 +3287,12 @@
             "value": "Андоз аз фоизи пасандозҳо"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีดอกเบี้ยเงินฝาก"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -2902,6 +3334,12 @@
     "banksRu.pdn.bank": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ — مدفوعات القروض والبطاقات (تُحتسب البطاقة بنسبة 5 %% من حدها) مقارنة بالدخل"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -2944,10 +3382,22 @@
             "value": "%1$@ : rapport entre les remboursements de crédits et de cartes (5 %% du plafond d’une carte) et les revenus"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ — आय के अनुपात में कर्ज़ और कार्ड के भुगतान (कार्ड की सीमा का 5 %% गिना जाता है)"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@՝ վարկերի և քարտերի վճարումների հարաբերակցությունը եկամտին (քարտի համար հաշվվում է սահմանաչափի 5 %%-ը)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ — rasio pembayaran kredit dan kartu terhadap penghasilan (kartu dihitung 5 %% dari limitnya)"
           }
         },
         "it": {
@@ -3022,6 +3472,12 @@
             "value": "%1$@ — таносуби пардохтҳои қарзу кортҳо ба даромад (барои корт 5 %% аз лимит ҳисоб мешавад)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ — ยอดชำระสินเชื่อและบัตรเทียบกับรายได้ (คิดบัตรที่ 5 %% ของวงเงิน)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3063,6 +3519,12 @@
     "banksRu.pdn.cautious": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ إذا احتسب البنك 90 %% من دخلك (%2$@) — للاسترشاد، والقرار للبنك"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3105,10 +3567,22 @@
             "value": "%1$@ si la banque retient 90 %% de vos revenus (%2$@). À titre indicatif ; la banque décide."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर बैंक आपकी आय (%2$@) का 90 %% माने तो %1$@ — यह केवल संदर्भ है, फ़ैसला बैंक करता है"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@, եթե բանկը հաշվի առնի ձեր եկամտի 90 %%-ը (%2$@)։ Սա կողմնորոշիչ է․ որոշումը բանկինն է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ jika bank menghitung 90 %% dari penghasilan Anda (%2$@) — sebagai acuan, bank yang menentukan"
           }
         },
         "it": {
@@ -3183,6 +3657,12 @@
             "value": "%1$@ агар бонк 90 %% даромади шуморо (%2$@) ба ҳисоб гирад — тахмин аст, бонк қарор мекунад"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ หากธนาคารคิดรายได้ 90 %% ของคุณ (%2$@) ใช้เป็นข้อมูลอ้างอิง โดยธนาคารเป็นผู้ตัดสิน"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3224,6 +3704,12 @@
     "banksRu.pdn.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للاسترشاد فقط؛ القرار للبنك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3266,10 +3752,22 @@
             "value": "À titre indicatif ; la banque décide."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह एक अनुमान है, बैंक का फ़ैसला नहीं।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Կողմնորոշիչ տվյալ է․ որոշումը բանկինն է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya acuan, bukan keputusan bank."
           }
         },
         "it": {
@@ -3344,6 +3842,12 @@
             "value": "Тахмин аст, на қарори бонк."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เป็นแนวทาง ผลขึ้นอยู่กับธนาคาร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3385,6 +3889,12 @@
     "banksRu.pdn.noIncome": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البيانات غير كافية: لا يوجد دخل في «Earnings» بعد."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3427,10 +3937,22 @@
             "value": "Données insuffisantes : aucun revenu dans «Earnings» pour le moment."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पर्याप्त डेटा नहीं: «कमाई» में अभी कोई आय नहीं है।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Տվյալները բավարար չեն․ «Earnings» տեսակի եկամուտ դեռ չկա։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data tidak cukup: belum ada penghasilan di «Earnings»."
           }
         },
         "it": {
@@ -3505,6 +4027,12 @@
             "value": "Маълумот кофӣ нест: ҳоло даромад дар «Earnings» нест."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลไม่เพียงพอ: ยังไม่มีรายได้ใน «Earnings»"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3546,6 +4074,12 @@
     "banksRu.pdn.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عبء الديون كما يراه البنك"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3588,10 +4122,22 @@
             "value": "Endettement selon la banque"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैंक के अनुसार कर्ज़ का बोझ"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Պարտքային բեռը՝ բանկի հաշվարկով"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beban utang menurut bank"
           }
         },
         "it": {
@@ -3666,6 +4212,12 @@
             "value": "Бори қарз аз назари бонк"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาระหนี้ในมุมมองธนาคาร"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3707,6 +4259,12 @@
     "banksRu.pdn.withInstalments": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ مع احتساب الأقساط (Split وما شابهه)"
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3749,10 +4307,22 @@
             "value": "%1$@ avec les paiements en plusieurs fois (Split et similaires)"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किश्तें (Split आदि) शामिल करने पर %1$@"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@՝ ներառյալ տարաժամկետ վճարումները (Split և նման ծառայություններ)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ termasuk cicilan (Split dan sejenisnya)"
           }
         },
         "it": {
@@ -3827,6 +4397,12 @@
             "value": "%1$@ бо назардошти пардохтҳои қисм-қисм (Split ва монанди он)"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ เมื่อรวมยอดผ่อนชำระ (Split และบริการคล้ายกัน)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -3868,6 +4444,12 @@
     "banksRu.sbp.fee": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد تجاوز الحد المجاني، قد يتقاضى البنك نحو %1$@ (0.5 %% من الجزء المتجاوز للحد في كل تحويل، وبحد أقصى %2$@ لكل تحويل). تحقق من شروط البنك."
+          }
+        },
         "az": {
           "stringUnit": {
             "state": "translated",
@@ -3910,10 +4492,22 @@
             "value": "Au-delà du plafond gratuit, la banque peut prélever environ %1$@ (0,5 %% de la part de chaque virement dépassant le plafond, avec un maximum de %2$@ par virement). Vérifiez les conditions de votre banque."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त सीमा के बाद बैंक लगभग %1$@ शुल्क ले सकता है (हर ट्रांसफ़र के सीमा से अधिक हिस्से का 0.5 %%, प्रति ट्रांसफ़र अधिकतम %2$@)। अपने बैंक की शर्तें जाँचें।"
+          }
+        },
         "hy": {
           "stringUnit": {
             "state": "translated",
             "value": "Անվճար սահմանաչափը գերազանցելու դեպքում բանկը կարող է գանձել մոտ %1$@ (յուրաքանչյուր փոխանցման՝ սահմանաչափը գերազանցող մասի 0,5 %%-ը, բայց ոչ ավելի, քան %2$@՝ մեկ փոխանցման համար)։ Ստուգեք ձեր բանկի պայմանները։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setelah batas gratis terlampaui, bank dapat mengenakan biaya sekitar %1$@ (0,5 %% dari bagian setiap transfer yang melebihi batas, maksimal %2$@ per transfer). Periksa ketentuan bank Anda."
           }
         },
         "it": {
@@ -3986,6 +4580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Баъд аз лимити ройгон бонк метавонад тақрибан %1$@ ситонад (0,5 %% аз қисми ҳар интиқол, ки аз лимит зиёд аст, то %2$@ барои як интиқол). Шартҳои бонкатонро санҷед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เมื่อเกินวงเงินฟรี ธนาคารอาจคิดค่าธรรมเนียมประมาณ %1$@ (0.5 %% ของส่วนที่เกินในแต่ละรายการ สูงสุด %2$@ ต่อรายการ) โปรดตรวจสอบเงื่อนไขของธนาคาร"
           }
         },
         "tr": {
