@@ -3574,6 +3574,1796 @@
       },
       "input" : {
         "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "SAMPLE CAFE"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "SAMPLE CAFE"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "SAMPLE SHOP"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Телефон получателя 79001112233 Сообщение Идентификатор операции СБП A123456 Банк получателя Яндекс"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Анна Ивановна Т На отпуск На отпуск На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Перевели: Иван П. Перевод средств по номеру телефона На счет: *3333 Со счета: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "КИОН Оплата услуг КИОН Оплата услуг Со счета: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Провайдер услуг Мобильная связь Телефон 79001112233"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Кэшбэк за сентябрь На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Возврат от SAMPLE SHOP"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Вознагр.по дог.ГПХ за 09.2026 ООО Пример"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Т-Банк"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "CARD **1111 11AUG RUB 946.40 SAMPLESHOP"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Пришел перевод: Алексей В."
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Рублевый перевод между счетами"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Кэшбэк от SAMPLE MARKET На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Мария А Мария Мария На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Телефон получателя 79001112233 Банк получателя Сбербанк"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Телефон получателя 79001112233 Сообщение За обед Идентификатор операции СБП X9 Банк получателя Т-Банк"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | АЗС"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Входящий перевод СБП | Анна Ивановна Т"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Исходящий перевод СБП | Исходящий"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | Покупки"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | Кафе"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "\"Внесение наличных через ATM \" | Наличные"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | Снятие"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Мастер-счёт в рублях;;40817810000000000402;08.09.2026 10:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "АО «ТБанк»"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "г. Москва, ул. Пример, д. 1"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Справка о движении средств"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Номер договора: 1000000001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Дата заключения договора: 01.01.2026"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Номер лицевого счета: 40817810000000000001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Движение средств за период с 01.09.2026 по 30.09.2026"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Дата и время       Дата и время        Сумма в валюте     Сумма операции     Описание операции             Номер карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "операции           списания            операции           в валюте карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          +50 000.00 ₽              +50 000.00 ₽             Пополнение. Система быстрых платежей    1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "10:15               10:20"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -3 014.00 ₽               -3 014.00 ₽              Оплата в SAMPLE SHOP MOSCOW RUS    1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "11:00               11:05"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -1 000.00 ₽               -1 000.00 ₽              Внешний перевод по    —"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "12:00               12:00                                                                  номеру телефона"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "+70001112233"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -841.00 ₽                 -841.00 ₽                Оплата в SAMPLE.TECH G TULA 1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "13:00               13:01"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "АО «ТБанк» универсальная лицензия № 2673, р/с 30101810145250000974 в ГУ Банка России"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "БИК 044525974 ИНН 7710140679 КПП 771301001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "2"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Дата и время       Дата и время        Сумма в валюте     Сумма операции     Описание операции             Номер карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "операции           списания            операции           в валюте карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          +12.34 ₽                  +12.34 ₽                 Кэшбэк за обычные покупки    1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "14:00               14:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -59.00 ₽                  -59.00 ₽                 Комиссия за использование Кубышки    —"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "03:00               03:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -10 000.00 ₽              -10 000.00 ₽             Внутренний перевод на договор 1000000002    —"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "16:00               16:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Пополнения:    50 012,34 ₽"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Расходы:       14 914,00 ₽"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "С уважением,"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Руководитель дополнительного офиса                                  Т.Т. Пример"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "АО «ТБанк» универсальная лицензия № 2673, р/с 30101810145250000974 в ГУ Банка России"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "БИК 044525974 ИНН 7710140679 КПП 771301001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "2"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Пополнение. Система быстрых платежей"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Оплата в SAMPLE SHOP MOSCOW RUS"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Внешний перевод по"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Оплата в SAMPLE.TECH G TULA"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Кэшбэк за обычные покупки"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Комиссия за использование Кубышки"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Внутренний перевод на договор 1000000002"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Исходящий остаток: 1 234,56 ₽"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "остаток на конец периода 500 USD"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Closing balance: -12.00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Кешбэк от Shop"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Кэшбэк за Октябрь"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "ВНЕСЕНИЕ НАЛИЧНЫХ"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "иван петрович с На счет:"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Иван Петрович С. Подарок На счет: *1"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Анна-Мария Ф На счет: *2"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "   "
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Оплата в SAMPLE café"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Перевод себе"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "перевод себе"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "Ёлка Ёж ёж"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^Возврат покупки(?:\\s|$)",
+        "text" : "CARD *1 1JAN RUB 1.00 X"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "SAMPLE CAFE"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "SAMPLE CAFE"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "SAMPLE SHOP"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Телефон получателя 79001112233 Сообщение Идентификатор операции СБП A123456 Банк получателя Яндекс"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Анна Ивановна Т На отпуск На отпуск На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Перевели: Иван П. Перевод средств по номеру телефона На счет: *3333 Со счета: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "КИОН Оплата услуг КИОН Оплата услуг Со счета: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Провайдер услуг Мобильная связь Телефон 79001112233"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : [
+          "Кэшбэк "
+        ]
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Кэшбэк за сентябрь На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Возврат от SAMPLE SHOP"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Вознагр.по дог.ГПХ за 09.2026 ООО Пример"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Т-Банк"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "CARD **1111 11AUG RUB 946.40 SAMPLESHOP"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Пришел перевод: Алексей В."
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Рублевый перевод между счетами"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : [
+          "Кэшбэк "
+        ]
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Кэшбэк от SAMPLE MARKET На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Мария А Мария Мария На счет: *2222"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Телефон получателя 79001112233 Банк получателя Сбербанк"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Телефон получателя 79001112233 Сообщение За обед Идентификатор операции СБП X9 Банк получателя Т-Банк"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | АЗС"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Входящий перевод СБП | Анна Ивановна Т"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Исходящий перевод СБП | Исходящий"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | Покупки"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | Кафе"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "\"Внесение наличных через ATM \" | Наличные"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Оплата товаров и услуг | Снятие"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Мастер-счёт в рублях;;40817810000000000402;08.09.2026 10:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "АО «ТБанк»"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "г. Москва, ул. Пример, д. 1"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Справка о движении средств"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Номер договора: 1000000001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Дата заключения договора: 01.01.2026"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Номер лицевого счета: 40817810000000000001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Движение средств за период с 01.09.2026 по 30.09.2026"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Дата и время       Дата и время        Сумма в валюте     Сумма операции     Описание операции             Номер карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "операции           списания            операции           в валюте карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          +50 000.00 ₽              +50 000.00 ₽             Пополнение. Система быстрых платежей    1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "10:15               10:20"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -3 014.00 ₽               -3 014.00 ₽              Оплата в SAMPLE SHOP MOSCOW RUS    1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "11:00               11:05"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -1 000.00 ₽               -1 000.00 ₽              Внешний перевод по    —"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "12:00               12:00                                                                  номеру телефона"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "+70001112233"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -841.00 ₽                 -841.00 ₽                Оплата в SAMPLE.TECH G TULA 1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "13:00               13:01"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "АО «ТБанк» универсальная лицензия № 2673, р/с 30101810145250000974 в ГУ Банка России"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "БИК 044525974 ИНН 7710140679 КПП 771301001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "2"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Дата и время       Дата и время        Сумма в валюте     Сумма операции     Описание операции             Номер карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "операции           списания            операции           в валюте карты"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          +12.34 ₽                  +12.34 ₽                 Кэшбэк за обычные покупки    1111"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "14:00               14:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -59.00 ₽                  -59.00 ₽                 Комиссия за использование Кубышки    —"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "03:00               03:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "15.09.2026          15.09.2026          -10 000.00 ₽              -10 000.00 ₽             Внутренний перевод на договор 1000000002    —"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "16:00               16:00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Пополнения:    50 012,34 ₽"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Расходы:       14 914,00 ₽"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "С уважением,"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Руководитель дополнительного офиса                                  Т.Т. Пример"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "АО «ТБанк» универсальная лицензия № 2673, р/с 30101810145250000974 в ГУ Банка России"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "БИК 044525974 ИНН 7710140679 КПП 771301001"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "2"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Пополнение. Система быстрых платежей"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Оплата в SAMPLE SHOP MOSCOW RUS"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Внешний перевод по"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Оплата в SAMPLE.TECH G TULA"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : [
+          "Кэшбэк "
+        ]
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Кэшбэк за обычные покупки"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Комиссия за использование Кубышки"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Внутренний перевод на договор 1000000002"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Исходящий остаток: 1 234,56 ₽"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "остаток на конец периода 500 USD"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Closing balance: -12.00"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : [
+          "Кешбэк "
+        ]
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Кешбэк от Shop"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : [
+          "Кэшбэк "
+        ]
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Кэшбэк за Октябрь"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "ВНЕСЕНИЕ НАЛИЧНЫХ"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "иван петрович с На счет:"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Иван Петрович С. Подарок На счет: *1"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Анна-Мария Ф На счет: *2"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : ""
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "   "
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Оплата в SAMPLE café"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Перевод себе"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "перевод себе"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "Ёлка Ёж ёж"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
+        "pattern" : "^К[эе]шб[эе]к(?:\\s|$)",
+        "text" : "CARD *1 1JAN RUB 1.00 X"
+      }
+    },
+    {
+      "expected" : {
+        "groups" : null
+      },
+      "input" : {
+        "insensitive" : true,
         "pattern" : "^Комиссия",
         "text" : "SAMPLE CAFE"
       }

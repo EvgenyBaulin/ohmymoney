@@ -290,6 +290,22 @@ pub fn vtb_csv() -> StatementProfile {
                 Dir::Any,
                 CardCondition::Any,
             ),
+            rule(
+                "vtb-refund",
+                r#"^Возврат покупки(?:\s|$)"#,
+                StatementOperationKind::PurchaseRefund,
+                &[],
+                Dir::Income,
+                CardCondition::Any,
+            ),
+            rule(
+                "vtb-cashback-short",
+                r#"^К[эе]шб[эе]к(?:\s|$)"#,
+                StatementOperationKind::CashbackPayout,
+                &[],
+                Dir::Income,
+                CardCondition::Any,
+            ),
             rule("vtb-fee", r#"^Комиссия"#, StatementOperationKind::BankFee, &[], Dir::Any, CardCondition::Any),
             rule(
                 "vtb-purchase",

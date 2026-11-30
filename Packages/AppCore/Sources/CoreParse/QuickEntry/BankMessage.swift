@@ -11,7 +11,15 @@ public enum BankBrand: String, Hashable, Sendable, CaseIterable, Codable {
   case vtb
   case raiffeisen
   case alfa
+  case ozon
+  case yandex
   case unknown
+
+  public init(from decoder: Decoder) throws {
+    let value = try decoder.singleValueContainer().decode(String.self)
+    // A newer sender's brand must not make an older archive unreadable.
+    self = Self(rawValue: value) ?? .unknown
+  }
 }
 
 /// What the bank says happened.

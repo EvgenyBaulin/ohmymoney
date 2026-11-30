@@ -64,7 +64,8 @@ public struct BankTextParser: Sendable {
   private static let phrases: [Phrase] = [
     Phrase(
       words: [
-        "возврат", "отмена покупки", "отмена оплаты", "refund", "reversal", "purchase return",
+        "отмена операции покупки", "возврат", "отмена покупки", "отмена оплаты", "refund",
+        "reversal", "purchase return",
       ],
       operation: .refund),
     Phrase(
@@ -113,6 +114,9 @@ public struct BankTextParser: Sendable {
           if found == nil { found = group.operation }
         }
       }
+    }
+    if scan.find("оплата сбп") != nil || scan.find("оплата sbp") != nil {
+      found = .purchase
     }
     // «Иван И. перевёл(а) вам 3000р»: a transfer that came, not one that left.
     if found == .transferOut, scan.find("вам") != nil, scan.find("перевел") != nil {
@@ -165,6 +169,13 @@ public struct BankTextParser: Sendable {
     cards.forEach { take($0.span) }
     times.forEach { take($0.span) }
     operationSpans.forEach(take)
+    // Complete service phrases carry no merchant information.
+    for phrase in [
+      "оплата сбп", "оплата sbp", "по номеру телефона получателю",
+      "зачислено на карту",
+    ] {
+      if let span = scan.find(phrase) { take(span) }
+    }
 
     let date = BankDates.find(in: scan, taken: taken, today: today)
     if let date { take(date.span) }
@@ -200,7 +211,8 @@ public struct BankTextParser: Sendable {
   private static let bankNames: Set<String> = [
     "сбер", "сбербанк", "sber", "sberbank", "втб", "vtb", "vtbbank", "тбанк", "тинькофф",
     "тинькоффбанк", "tinkoff", "tinkoffbank", "райффайзен", "райффайзенбанк", "raiffeisen",
-    "raiffeisenbank", "альфа", "альфабанк", "alfa", "alfabank", "банк", "bank",
+    "raiffeisenbank", "озонбанк", "ozonbank", "яндексбанк", "yandexbank",
+    "альфа", "альфабанк", "alfa", "alfabank", "банк", "bank",
   ]
   private static let noise: Set<String> = [
     "rub", "rur", "руб", "р", "usd", "eur", "карта", "счет", "магазин",
@@ -240,6 +252,7 @@ public struct BankTextParser: Sendable {
     flush()
     let usable = pieces.compactMap { piece -> (Int, String)? in
       guard let text = Self.withoutPreposition(piece.text) else { return nil }
+      if BankMerchants.squeezed(text) == "ozon", piece.start == 0 { return nil }
       return (piece.start, text)
     }
     let chosen = usable.first(where: { $0.0 > amountStart }) ?? usable.first
@@ -277,11 +290,14 @@ public struct BankTextParser: Sendable {
       (.tbank, ["т-банк", "тбанк", "тинькофф", "tinkoff", "t-bank"]),
       (.vtb, ["втб", "vtb"]),
       (.raiffeisen, ["райффайзен", "raiffeisen", "raiff"]),
+      (.ozon, ["озон банк", "ozon bank"]),
+      (.yandex, ["яндекс банк", "yandex bank"]),
       (.alfa, ["альфа", "alfa"]),
     ]
     for (brand, names) in named where names.contains(where: { scan.find($0) != nil }) {
       return brand
     }
+    if let ozon = scan.find("ozon"), ozon.start == 0 { return .ozon }
     // Sber: «MIR-3230 12:45 Покупка 1250р …» — the card and the time first, rubles as «р».
     if let card = cards.first, card.span.start <= 1,
       let time = times.first, time.span.start - card.span.end <= 2
