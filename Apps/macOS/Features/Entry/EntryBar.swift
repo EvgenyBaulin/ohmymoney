@@ -302,197 +302,197 @@ struct EntryBar<Accessory: View>: View {
 
   var body: some View {
     observedBody
-    .onChange(of: environment.entryAppleHintsEnabled) { _, enabled in
-      inputHints.cancel()
-      model?.clearAppleHints(retract: true)
-      if enabled {
+      .onChange(of: environment.entryAppleHintsEnabled) { _, enabled in
+        inputHints.cancel()
+        model?.clearAppleHints(retract: true)
+        if enabled {
+          readTheLineIntoThePanel()
+          scheduleInputHints()
+        }
+      }
+      .onDisappear {
+        inputHints.cancel()
+        dictation.stop()
+        if style == .form { operations?.opensEditor = nil }
+      }
+      .modifier(
+        DictationStops(
+          dictation: dictation, scenePhase: scenePhase,
+          language: environment.language.resolvedCode, style: style)
+      )
+      .onChange(of: compute.generation) { _, _ in
+        inputHints.cancel()
+        model?.clearAppleHints(retract: true)
+        followTheEditedOperation()
+        if showsDetails || environment.entryAppleHintsEnabled { model?.reload() }
         readTheLineIntoThePanel()
         scheduleInputHints()
+        // The chips too: a restore or an archive brought in replaces them.
+        templates.reload()
+        fast.drafts.reload()
+        questions.askWaiting(compute: compute)
       }
-    }
-    .onDisappear {
-      inputHints.cancel()
-      dictation.stop()
-      if style == .form { operations?.opensEditor = nil }
-    }
-    .modifier(
-      DictationStops(
-        dictation: dictation, scenePhase: scenePhase,
-        language: environment.language.resolvedCode, style: style)
-    )
-    .onChange(of: compute.generation) { _, _ in
-      inputHints.cancel()
-      model?.clearAppleHints(retract: true)
-      followTheEditedOperation()
-      if showsDetails || environment.entryAppleHintsEnabled { model?.reload() }
-      readTheLineIntoThePanel()
-      scheduleInputHints()
-      // The chips too: a restore or an archive brought in replaces them.
-      templates.reload()
-      fast.drafts.reload()
-      questions.askWaiting(compute: compute)
-    }
-    .returnQuestion(
-      $returnQuestion,
-      onDismiss: {
-        if let saved = pendingReturn {
-          pendingReturn = nil
-          clarifiedReturn = saved
-          var draft = TransactionDraft(entry: saved)
-          draft.kind = .reimbursement
-          draft.parts = [PartDraft(amount: draft.amount)]
-          moneyBack = MoneyBackPrefill(draft: draft, savedRefund: saved)
-        }
-      },
-      fromPerson: { pendingReturn = $0 }
-    )
-    // Cancelled, the confirmation leaves the line as it was; recorded, it clears it like a
-    // save. A person who owes nothing, or owes on a debt, sends the money back to the line as
-    // income or as that debt's repayment.
-    .sheet(
-      item: $moneyBack,
-      onDismiss: {
-        // One sheet at a time: the payment form of the debt opens once the confirmation is gone.
-        repayment = pendingRepayment
-        pendingRepayment = nil
-        clarifiedReturn = nil
-      }
-    ) { prefill in
-      MoneyBackConfirmSheet(
-        prefill: prefill,
-        recordAsIncome: { recordMoneyBack(.income, from: $0) },
-        recordAsDebtRepayment: { recordMoneyBack(.debtRepayment($0), from: $1) },
-        recorded: {
-          if prefill.savedRefund == nil, let model { finishSaving(model) }
-        }
+      .returnQuestion(
+        $returnQuestion,
+        onDismiss: {
+          if let saved = pendingReturn {
+            pendingReturn = nil
+            clarifiedReturn = saved
+            var draft = TransactionDraft(entry: saved)
+            draft.kind = .reimbursement
+            draft.parts = [PartDraft(amount: draft.amount)]
+            moneyBack = MoneyBackPrefill(draft: draft, savedRefund: saved)
+          }
+        },
+        fromPerson: { pendingReturn = $0 }
       )
-      .handingOver(dependencies)
-    }
-    // Written there, the repayment clears the line like a save; cancelled, the line stays.
-    .sheet(item: $repayment) { form in
-      DebtSheetView(sheet: form, onDone: { if let model { finishSaving(model) } })
+      // Cancelled, the confirmation leaves the line as it was; recorded, it clears it like a
+      // save. A person who owes nothing, or owes on a debt, sends the money back to the line as
+      // income or as that debt's repayment.
+      .sheet(
+        item: $moneyBack,
+        onDismiss: {
+          // One sheet at a time: the payment form of the debt opens once the confirmation is gone.
+          repayment = pendingRepayment
+          pendingRepayment = nil
+          clarifiedReturn = nil
+        }
+      ) { prefill in
+        MoneyBackConfirmSheet(
+          prefill: prefill,
+          recordAsIncome: { recordMoneyBack(.income, from: $0) },
+          recordAsDebtRepayment: { recordMoneyBack(.debtRepayment($0), from: $1) },
+          recorded: {
+            if prefill.savedRefund == nil, let model { finishSaving(model) }
+          }
+        )
         .handingOver(dependencies)
-    }
-    // A thing bought in instalments, returned: written there, split as the owner says, the line
-    // clears like a save; cancelled, the line stays.
-    .sheet(item: $instalmentReturn) { request in
-      InstalmentReturnSheet(refund: request.refund, debt: request.debt) { written in
-        if written, let model { finishSaving(model) }
       }
-      .handingOver(dependencies)
-    }
-    .sheet(item: $allocation) { request in
-      AllocationSheetView(request: request)
-        .handingOver(dependencies)
-    }
-    .sheet(isPresented: $settingUpSelfEmployment) {
-      SelfEmploymentSetupSheet()
-        .handingOver(dependencies)
-    }
-    .quickEntrySheets(fast, text: $text)
-    // The ↓ panel asks for the picker through the model: read here, in the body, so the ask
-    // is seen, and handed to the sheet.
-    .onChange(of: model?.refundPicking) { _, request in
-      guard let request else { return }
-      model?.refundPicking = nil
-      refundRequest = request
-    }
-    // A refund picks the purchase it takes money back from; asked by Enter, the save goes on
-    // once one is picked — or «Без покупки».
-    .sheet(item: $refundRequest) { request in
-      if let model {
-        RefundPicker(entry: model) {
-          guard request.savesAfterChoice else { return }
-          Task { @MainActor in commit(model) }
+      // Written there, the repayment clears the line like a save; cancelled, the line stays.
+      .sheet(item: $repayment) { form in
+        DebtSheetView(sheet: form, onDone: { if let model { finishSaving(model) } })
+          .handingOver(dependencies)
+      }
+      // A thing bought in instalments, returned: written there, split as the owner says, the line
+      // clears like a save; cancelled, the line stays.
+      .sheet(item: $instalmentReturn) { request in
+        InstalmentReturnSheet(refund: request.refund, debt: request.debt) { written in
+          if written, let model { finishSaving(model) }
         }
         .handingOver(dependencies)
       }
-    }
-    // The answers date the operation before or after each count of its day, and the save
-    // goes on at the moment they give.
-    .beforeTheCountQuestions($countQuestion) { moment in
-      guard let model else { return }
-      model.stampCount(moment)
-      commit(model)
-    }
-    // A transfer is written from the panel, as an operation is: its questions — the counts of
-    // its day, money left on an archived account — are asked over the bar, open panel or not.
-    .transferQuestions(model?.transfer)
-    // A transfer the line wrote at once and was refused: the panel opens on the reason.
-    .onChange(of: model?.transfer?.refusal) { _, refusal in
-      guard refusal != nil, style == .line, !showsDetails else { return }
-      withAnimation(.snappy) { showsDetails = true }
-    }
-    // Two questions before a new operation is written, each on a view of its own: a record or a
-    // plan, for a date after today; and «такая же уже записана», for a repeat of the last minutes.
-    .background {
-      Color.clear.confirmationDialog(
-        aheadQuestion.map { $0.title(environment) } ?? "",
-        isPresented: Binding(
-          get: { aheadQuestion != nil }, set: { if !$0 { aheadQuestion = nil } }),
-        titleVisibility: .visible, presenting: aheadQuestion
-      ) { question in
-        if question.isFar(environment) {
-          Button(environment.language("entry.dateConfirm.record", table: "Entry")) {
-            recordAhead()
+      .sheet(item: $allocation) { request in
+        AllocationSheetView(request: request)
+          .handingOver(dependencies)
+      }
+      .sheet(isPresented: $settingUpSelfEmployment) {
+        SelfEmploymentSetupSheet()
+          .handingOver(dependencies)
+      }
+      .quickEntrySheets(fast, text: $text)
+      // The ↓ panel asks for the picker through the model: read here, in the body, so the ask
+      // is seen, and handed to the sheet.
+      .onChange(of: model?.refundPicking) { _, request in
+        guard let request else { return }
+        model?.refundPicking = nil
+        refundRequest = request
+      }
+      // A refund picks the purchase it takes money back from; asked by Enter, the save goes on
+      // once one is picked — or «Без покупки».
+      .sheet(item: $refundRequest) { request in
+        if let model {
+          RefundPicker(entry: model) {
+            guard request.savesAfterChoice else { return }
+            Task { @MainActor in commit(model) }
           }
-          Button(environment.language("entry.ahead.today", table: "Entry")) {
-            guard let model else { return }
-            model.useToday(now: environment.now(), today: environment.today)
-            recordAhead()
-          }
-          if question.canPlan {
+          .handingOver(dependencies)
+        }
+      }
+      // The answers date the operation before or after each count of its day, and the save
+      // goes on at the moment they give.
+      .beforeTheCountQuestions($countQuestion) { moment in
+        guard let model else { return }
+        model.stampCount(moment)
+        commit(model)
+      }
+      // A transfer is written from the panel, as an operation is: its questions — the counts of
+      // its day, money left on an archived account — are asked over the bar, open panel or not.
+      .transferQuestions(model?.transfer)
+      // A transfer the line wrote at once and was refused: the panel opens on the reason.
+      .onChange(of: model?.transfer?.refusal) { _, refusal in
+        guard refusal != nil, style == .line, !showsDetails else { return }
+        withAnimation(.snappy) { showsDetails = true }
+      }
+      // Two questions before a new operation is written, each on a view of its own: a record or a
+      // plan, for a date after today; and «такая же уже записана», for a repeat of the last minutes.
+      .background {
+        Color.clear.confirmationDialog(
+          aheadQuestion.map { $0.title(environment) } ?? "",
+          isPresented: Binding(
+            get: { aheadQuestion != nil }, set: { if !$0 { aheadQuestion = nil } }),
+          titleVisibility: .visible, presenting: aheadQuestion
+        ) { question in
+          if question.isFar(environment) {
+            Button(environment.language("entry.dateConfirm.record", table: "Entry")) {
+              recordAhead()
+            }
+            Button(environment.language("entry.ahead.today", table: "Entry")) {
+              guard let model else { return }
+              model.useToday(now: environment.now(), today: environment.today)
+              recordAhead()
+            }
+            if question.canPlan {
+              Button(environment.language(question.planKey, table: "Entry")) {
+                makeAPlan(of: question)
+              }
+            }
+          } else {
+            Button(environment.language("entry.ahead.record", table: "Entry")) { recordAhead() }
             Button(environment.language(question.planKey, table: "Entry")) {
               makeAPlan(of: question)
             }
           }
-        } else {
-          Button(environment.language("entry.ahead.record", table: "Entry")) { recordAhead() }
-          Button(environment.language(question.planKey, table: "Entry")) {
-            makeAPlan(of: question)
-          }
+          Button(environment.language("action.cancel"), role: .cancel) {}
+        } message: { question in
+          Text(
+            verbatim: environment.language(
+              question.isFar(environment) ? "entry.dateConfirm.message" : "entry.ahead.message",
+              table: "Entry"))
         }
-        Button(environment.language("action.cancel"), role: .cancel) {}
-      } message: { question in
-        Text(
-          verbatim: environment.language(
-            question.isFar(environment) ? "entry.dateConfirm.message" : "entry.ahead.message",
-            table: "Entry"))
       }
-    }
-    .background {
-      Color.clear.confirmationDialog(
-        environment.language("entry.repeat.title", table: "Entry"),
-        isPresented: Binding(
-          get: { repeatQuestion != nil }, set: { if !$0 { repeatQuestion = nil } }),
-        titleVisibility: .visible, presenting: repeatQuestion
-      ) { _ in
-        Button(environment.language("entry.repeat.add", table: "Entry")) { addTheRepeat() }
-        Button(environment.language("entry.repeat.skip", table: "Entry"), role: .cancel) {}
-      } message: { question in
-        Text(verbatim: question.message(environment))
-      }
-    }
-    .background {
-      Color.clear
-        .pauseDialog($pauseQuestion) { recordAfterPause() }
-        .mileageAlert($mileageQuestion) { asked, km in answerMileage(asked, km: km) }
-      Color.clear.confirmationDialog(
-        prepayQuestion.map { $0.title(environment) } ?? "",
-        isPresented: Binding(
-          get: { prepayQuestion != nil }, set: { if !$0 { prepayQuestion = nil } }),
-        titleVisibility: .visible, presenting: prepayQuestion
-      ) { question in
-        ForEach(question.choices, id: \.self) { choice in
-          Button(environment.language(PrepayQuestion.key(of: choice), table: "Entry")) {
-            answerPrepay(choice)
-          }
+      .background {
+        Color.clear.confirmationDialog(
+          environment.language("entry.repeat.title", table: "Entry"),
+          isPresented: Binding(
+            get: { repeatQuestion != nil }, set: { if !$0 { repeatQuestion = nil } }),
+          titleVisibility: .visible, presenting: repeatQuestion
+        ) { _ in
+          Button(environment.language("entry.repeat.add", table: "Entry")) { addTheRepeat() }
+          Button(environment.language("entry.repeat.skip", table: "Entry"), role: .cancel) {}
+        } message: { question in
+          Text(verbatim: question.message(environment))
         }
-        Button(environment.language("action.cancel"), role: .cancel) {}
-      } message: { _ in
-        Text(verbatim: environment.language("entry.prepay.message", table: "Entry"))
       }
-    }
+      .background {
+        Color.clear
+          .pauseDialog($pauseQuestion) { recordAfterPause() }
+          .mileageAlert($mileageQuestion) { asked, km in answerMileage(asked, km: km) }
+        Color.clear.confirmationDialog(
+          prepayQuestion.map { $0.title(environment) } ?? "",
+          isPresented: Binding(
+            get: { prepayQuestion != nil }, set: { if !$0 { prepayQuestion = nil } }),
+          titleVisibility: .visible, presenting: prepayQuestion
+        ) { question in
+          ForEach(question.choices, id: \.self) { choice in
+            Button(environment.language(PrepayQuestion.key(of: choice), table: "Entry")) {
+              answerPrepay(choice)
+            }
+          }
+          Button(environment.language("action.cancel"), role: .cancel) {}
+        } message: { _ in
+          Text(verbatim: environment.language("entry.prepay.message", table: "Entry"))
+        }
+      }
   }
 
   /// «Записать» of «Подождать?»: the purchase is written; the question is not asked again.
