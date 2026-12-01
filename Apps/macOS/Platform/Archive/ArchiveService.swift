@@ -488,7 +488,10 @@ enum ArchiveImportFlow {
     if let style = values[AppEnvironment.entryStyleKey], EntryStyle(rawValue: style) != nil {
       defaults.set(style, forKey: AppEnvironment.entryStyleKey)
     }
-    for key in [AppEnvironment.entryChipsKey, AppEnvironment.entryHistoryHintsKey] {
+    for key in [
+      AppEnvironment.entryChipsKey, AppEnvironment.entryHistoryHintsKey,
+      AppEnvironment.entryAppleHintsKey,
+    ] {
       if let flag = values[key], flag == "0" || flag == "1" {
         defaults.set(flag == "1", forKey: key)
       }

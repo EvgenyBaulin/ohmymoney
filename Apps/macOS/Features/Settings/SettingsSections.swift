@@ -120,7 +120,8 @@ enum SettingsSection: String, CaseIterable, Hashable, Sendable {
     case .entry:
       [
         .settings("settings.entry.style"), .settings("settings.entry.chips"),
-        .settings("settings.entry.historyHints"), .settings("settings.entry.order"),
+        .settings("settings.entry.historyHints"), .settings("settings.entry.appleHints"),
+        .settings("settings.entry.order"),
         .overview("overview.small.field.title"), .settingsAccounts("settings.entry.mainAccount"),
         .settingsAccounts("settings.entry.defaultCurrency"),
         .settingsAccounts("settings.entry.firstPurchase"),

@@ -18,6 +18,8 @@ private struct AccuracyLine: Sendable {
   var merchant = "nil"
   var payingFor = "nil"
   var destination = "nil"
+  var category = "nil"
+  var forWhom = "nil"
   var unclearReturn = false
   var ambiguous: String? = nil
 }
@@ -45,6 +47,7 @@ struct AccuracyCorpusInputTests {
     case Self.id(3): "sber"
     case Self.id(4): "tbank"
     case Self.id(5): "blue"
+    case Self.id(6): "Food"
     default: "nil"
     }
   }
@@ -53,32 +56,87 @@ struct AccuracyCorpusInputTests {
     let parser = InputLineParser(vocabulary: Self.vocabulary, calendar: .utc)
     let today = DateOnly(year: 2026, month: 11, day: 29)
     var report = AccuracyMeasurement()
-    for item in Self.lines {
-      if let note = item.ambiguous {
-        report.excluded += 1
-        print("ambiguous: \(item.line) — \(note)")
-        continue
+    var oracle = AccuracyMeasurement()
+    var hostile = AccuracyMeasurement()
+    let hintBook = InputHintVocabulary(
+      parser: Self.vocabulary, categories: [.init(id: Self.id(6), name: "Food")])
+    func expectedID(_ name: String) -> UUID? {
+      switch name {
+      case "sber": Self.id(3)
+      case "tbank": Self.id(4)
+      case "blue": Self.id(5)
+      case "Masha": Self.id(1)
+      case "Food": Self.id(6)
+      default: nil
       }
-      let read = parser.parse(item.line, today: today)
+    }
+    func values(_ read: ParsedInput) -> [String: String] {
       let amount = read.amount.map { NSDecimalNumber(decimal: $0).stringValue } ?? "nil"
       let paying = read.payingFor.map { "\($0.way):\(name($0.personId))" } ?? "nil"
-      let got = [
+      return [
         "amount": amount, "currency": read.currency?.code ?? "RUB",
         "type": read.transfer == nil ? String(describing: read.kind) : "transfer",
         "day": read.date?.iso ?? today.iso, "account": name(read.paymentMethodId),
         "card": name(read.cardId),
         "merchant": read.placeId == nil ? (read.unknownPlaceName ?? "nil") : name(read.placeId),
+        "category": name(read.categoryId), "forWhom": name(read.personId),
         "unclearReturn": String(read.unclearReturn),
         "payingFor": paying, "destination": name(read.transfer?.toAccountId),
       ]
-      report.record(
-        item.line, got: got,
-        expected: [
-          "amount": item.amount, "currency": item.currency, "type": item.kind,
-          "day": item.day, "account": item.account, "card": item.card,
-          "merchant": item.merchant, "payingFor": item.payingFor,
-          "destination": item.destination, "unclearReturn": String(item.unclearReturn),
-        ])
+    }
+    func assertOnlyFillsMissingFields(_ merged: ParsedInput, original: ParsedInput) {
+      var restored = merged
+      if original.paymentMethodId == nil { restored.paymentMethodId = nil }
+      if original.cardId == nil { restored.cardId = nil }
+      if original.categoryId == nil { restored.categoryId = nil }
+      if original.placeId == nil { restored.placeId = nil }
+      if original.personId == nil { restored.personId = nil }
+      if original.forWhom == nil { restored.forWhom = nil }
+      #expect(restored == original)
+    }
+    for item in Self.lines {
+      if let note = item.ambiguous {
+        report.excluded += 1
+        oracle.excluded += 1
+        hostile.excluded += 1
+        print("ambiguous: \(item.line) — \(note)")
+        continue
+      }
+      let read = parser.parse(item.line, today: today)
+      let expected = [
+        "amount": item.amount, "currency": item.currency, "type": item.kind,
+        "day": item.day, "account": item.account, "card": item.card,
+        "merchant": item.merchant, "payingFor": item.payingFor,
+        "category": item.category, "forWhom": item.forWhom,
+        "destination": item.destination, "unclearReturn": String(item.unclearReturn),
+      ]
+      report.record(item.line, got: values(read), expected: expected)
+      let ideal = InputHints(
+        accountId: expectedID(item.account), paymentMethodId: expectedID(item.card),
+        categoryId: expectedID(item.category),
+        merchant: item.merchant == "Moonbun" ? "Лунобулка" : nil,
+        forWhomPersonId: expectedID(item.forWhom))
+      let oracleRead = InputHintMerge(read, line: item.line, hints: ideal, vocabulary: hintBook)
+        .parsed
+      oracle.record(item.line, got: values(oracleRead), expected: expected)
+      // Wrong live IDs attack filled fields and gaps alike. A live but unmentioned account
+      // or card must not replace the default. Unknown IDs and garbage merchants stay invalid.
+      // The blue card is the only live card, so attack its oracle-only case with a non-card ID.
+      let attack = InputHints(
+        accountId: [Self.id(4), UUID()].randomElement(),
+        paymentMethodId: item.card == "nil" || read.cardId != nil ? Self.id(5) : Self.id(3),
+        categoryId: UUID(), merchant: ["", "   ", item.amount, "<garbage>"].randomElement(),
+        forWhomPersonId: item.forWhom == "nil" ? Self.id(1) : UUID())
+      let hostileRead = InputHintMerge(read, line: item.line, hints: attack, vocabulary: hintBook)
+        .parsed
+      hostile.record(item.line, got: values(hostileRead), expected: expected)
+      assertOnlyFillsMissingFields(hostileRead, original: read)
+      if item.account == "nil", item.card == "nil" {
+        #expect(hostileRead.paymentMethodId == nil)
+        #expect(hostileRead.cardId == nil)
+      }
+      assertOnlyFillsMissingFields(oracleRead, original: read)
+
     }
     report.finish(
       "input",
@@ -94,9 +152,29 @@ struct AccuracyCorpusInputTests {
         "type": 261,
         "unclearReturn": 261,
       ])
+    for field in ["amount", "day", "currency", "type", "account", "card"] {
+      #expect(hostile.correct[field, default: 0] == report.correct[field, default: 0])
+    }
+    for field in ["account", "card", "merchant", "category", "forWhom"] {
+      #expect(oracle.correct[field, default: 0] >= report.correct[field, default: 0])
+    }
+    hostile.finish("input-hostile")
+    oracle.finish(
+      "input-oracle",
+      floors: [
+        "amount": 266, "day": 266, "currency": 266, "type": 266,
+        "account": 266, "card": 266, "merchant": 266, "category": 266, "forWhom": 266,
+      ])
+
   }
 
   private static let lines: [AccuracyLine] = [
+    // Stem variants measure the ceiling of a hinter without inventing unmentioned names.
+    .init(line: "coffee 125 сбером", amount: "125", account: "sber"),
+    .init(line: "tea 150 blueish", amount: "150", account: "sber", card: "blue"),
+    .init(line: "bakery 175 лунобулочки", amount: "175", merchant: "Moonbun"),
+    .init(line: "lunch 200", amount: "200", category: "Food"),
+    .init(line: "gift 225 Mashu", amount: "225", forWhom: "Masha"),
     .init(line: "кофе с овсяным 237р", amount: "237"),
     .init(line: "кофе с овсяным 250 руб", amount: "250"),
     .init(line: "кофе с овсяным 263₽", amount: "263"),

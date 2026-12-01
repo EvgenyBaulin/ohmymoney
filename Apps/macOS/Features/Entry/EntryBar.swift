@@ -169,6 +169,8 @@ struct EntryBar<Accessory: View>: View {
   @State private var templates = TemplatesModel()
   /// The quick line of the form: whether «Будет записано» is up.
   @State private var quick = QuickEntryFlow()
+  @State private var inputHints = InputHintRun()
+  @State private var keepsHintsWhenClearingLine = false
   /// The form at the side: the kind of the next operation has been chosen, and its fields are
   /// shown. After a save the form starts again from the kinds.
   @State private var kindChosen = false
@@ -240,6 +242,7 @@ struct EntryBar<Accessory: View>: View {
     // The line going away takes the keyboard and the open panel with it.
     .onChange(of: phone?.isShown) { _, shown in
       guard shown == false else { return }
+      inputHints.cancel()
       dictation.stop()
       focused = false
       showsDetails = false
@@ -261,6 +264,12 @@ struct EntryBar<Accessory: View>: View {
     // The open panel shows what the line says as it is typed, not only after Enter. The notice
     // that an operation became a plan has said what it had to: the next line starts clean.
     .onChange(of: text) { old, new in
+      inputHints.cancel()
+      if keepsHintsWhenClearingLine && new.isEmpty {
+        keepsHintsWhenClearingLine = false
+      } else {
+        model?.clearAppleHints(retract: true)
+      }
       dictation.lineChanged(to: new)
       if message?.isNotice == true { message = nil }
       // A question is not read as an operation: no bank text, no panel, no rules.
@@ -276,6 +285,7 @@ struct EntryBar<Accessory: View>: View {
         return
       }
       readTheLineIntoThePanel()
+      scheduleInputHints()
       refreshRuleHint()
     }
     .modifier(
@@ -287,7 +297,16 @@ struct EntryBar<Accessory: View>: View {
       followTheSelection(selection ?? [])
     }
     .onAppear { offerTheFormForEditing() }
+    .onChange(of: environment.entryAppleHintsEnabled) { _, enabled in
+      inputHints.cancel()
+      model?.clearAppleHints(retract: true)
+      if enabled {
+        readTheLineIntoThePanel()
+        scheduleInputHints()
+      }
+    }
     .onDisappear {
+      inputHints.cancel()
       dictation.stop()
       if style == .form { operations?.opensEditor = nil }
     }
@@ -297,8 +316,12 @@ struct EntryBar<Accessory: View>: View {
         language: environment.language.resolvedCode, style: style)
     )
     .onChange(of: compute.generation) { _, _ in
+      inputHints.cancel()
+      model?.clearAppleHints(retract: true)
       followTheEditedOperation()
-      if showsDetails { model?.reload() }
+      if showsDetails || environment.entryAppleHintsEnabled { model?.reload() }
+      readTheLineIntoThePanel()
+      scheduleInputHints()
       // The chips too: a restore or an archive brought in replaces them.
       templates.reload()
       fast.drafts.reload()
@@ -492,6 +515,7 @@ struct EntryBar<Accessory: View>: View {
 
   /// «Очистить» of the form: what was typed is dropped and the defaults are laid again.
   private func clearTheForm() {
+    inputHints.cancel()
     dictation.stop()
     guard let model else { return }
     model.reset()
@@ -769,6 +793,12 @@ struct EntryBar<Accessory: View>: View {
               windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
           )
           .accessibilityIdentifier("entry.templates")
+        }
+
+        if let model {
+          AppleInputHintPreview(model: model, environment: environment) {
+            showsDetails = true
+          }
         }
 
         accessory()
@@ -1053,6 +1083,10 @@ struct EntryBar<Accessory: View>: View {
         dictationButton
       }
       dictationHint
+      AppleInputHintPreview(model: model, environment: environment) {
+        quick.dismiss()
+        model.focusRequest = .first
+      }
       if quick.confirming {
         VStack(alignment: .leading, spacing: 8) {
           Text(verbatim: environment.language("entry.quick.willWrite", table: "Entry"))
@@ -1064,6 +1098,7 @@ struct EntryBar<Accessory: View>: View {
           HStack {
             Button(environment.language("entry.quick.change", table: "Entry")) {
               quick.dismiss()
+              keepsHintsWhenClearingLine = true
               text = ""
               model.focusRequest = .first
             }
@@ -1601,7 +1636,9 @@ struct EntryBar<Accessory: View>: View {
   /// unfinished formula, a day the calendar does not have — leaves the panel as it is: Enter says
   /// what is wrong with it.
   private func readTheLineIntoThePanel() {
-    guard showsDetails, let model else { return }
+    guard let model,
+      showsDetails || (environment.entryAppleHintsEnabled && inputHints.isAvailable(for: text))
+    else { return }
     let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return }
     let reading = interpreter.read(trimmed, today: environment.today, kind: model.draft.kind)
@@ -1628,6 +1665,40 @@ struct EntryBar<Accessory: View>: View {
     model.applyRules(
       compute.snapshot?.dataset.rules ?? [], lineTags: TagText.extract(from: trimmed).tags,
       calendar: environment.calendar)
+  }
+
+  private func scheduleInputHints() {
+    guard !questions.isActive, editing == nil, editingTransfer == nil,
+      let model, !model.editsSavedOperation
+    else { return }
+    let line = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    let parsed = interpreter.interpret(line, today: environment.today, kind: model.draft.kind)
+    let vocabulary = InputHintVocabulary(
+      parser: environment.vocabulary,
+      categories: model.categories.filter { $0.kind == model.draft.kind.categoryKind }
+        .map { .init(id: $0.id, name: $0.name) })
+    let requested = model.draft
+    inputHints.schedule(
+      line: line, parsed: parsed, vocabulary: vocabulary,
+      enabled: environment.entryAppleHintsEnabled
+    ) { merge in
+      guard environment.entryAppleHintsEnabled, !questions.isActive,
+        text.trimmingCharacters(in: .whitespacesAndNewlines) == line,
+        self.model === model
+      else { return }
+      let current = InputHintVocabulary(
+        parser: environment.vocabulary,
+        categories: model.categories.filter { $0.kind == model.draft.kind.categoryKind }
+          .map { .init(id: $0.id, name: $0.name) })
+      let hints = InputHints(
+        accountId: merge.parsed.paymentMethodId, paymentMethodId: merge.parsed.cardId,
+        categoryId: merge.parsed.categoryId,
+        merchant: vocabulary.parser.places.first { $0.id == merge.parsed.placeId }?.name,
+        forWhomPersonId: merge.parsed.personId)
+      model.applyAppleHints(
+        InputHintMerge(parsed, line: line, hints: hints, vocabulary: current),
+        requestedDraft: requested)
+    }
   }
 
   private func prepareModel() {
@@ -1666,6 +1737,8 @@ struct EntryBar<Accessory: View>: View {
 
   /// The button of the question mode. Switched on, the ↓ panel closes and the next Enter asks.
   private func toggleQuestionMode() {
+    inputHints.cancel()
+    model?.clearAppleHints(retract: true)
     questions.toggle()
     if questions.isActive {
       withAnimation(.snappy) { showsDetails = false }
@@ -1700,6 +1773,7 @@ struct EntryBar<Accessory: View>: View {
   /// The save of the line, past the gate of the keystroke: Return, a click, and the next part of
   /// a line with «;», which is no keystroke at all.
   private func saveTheLine() {
+    inputHints.cancel()
     var trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
     prepareModel()
     guard let model else { return }
@@ -1804,6 +1878,7 @@ struct EntryBar<Accessory: View>: View {
   /// left open — stops once and opens the panel on that field (`gapToAsk`); false where the
   /// owner has just confirmed a form.
   private func commit(_ model: EntryDraftModel, askingForGaps: Bool = true) {
+    inputHints.cancel()
     // A date nobody chose is now, not when the draft was made; first, so the
     // rate is the one of the day the operation lands on.
     model.takeTheMomentOfSaving()

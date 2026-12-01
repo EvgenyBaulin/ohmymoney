@@ -1704,10 +1704,22 @@ struct DetailsPanel: View {
 
   /// `marked`: the field Enter asks for — its name stands out.
   private func fieldLabel(_ key: String, marked: Bool = false) -> some View {
-    Text(verbatim: t(key))
-      .appFont(EntryType.label)
-      .fontWeight(marked ? .semibold : .regular)
-      .foregroundStyle(marked ? Color.primary : Color.secondary)
+    HStack(spacing: 4) {
+      Text(verbatim: t(key))
+        .appFont(EntryType.label)
+        .fontWeight(marked ? .semibold : .regular)
+        .foregroundStyle(marked ? Color.primary : Color.secondary)
+      if isAppleHintLabel(key) { AppleInputHintMarker(environment: environment) }
+    }
+  }
+
+  private func isAppleHintLabel(_ key: String) -> Bool {
+    let fields = model.appleHintedFields
+    if key == "entry.category" { return fields.contains(.category) }
+    if key == "entry.place" { return fields.contains(.merchant) }
+    if key == forWhomKey { return fields.contains(.forWhom) }
+    if key == model.accountFieldKey { return fields.contains(.account) || fields.contains(.card) }
+    return false
   }
 
   /// The category of a part. Choosing one drops whatever subcategory was under the
@@ -1842,6 +1854,7 @@ struct DetailsPanel: View {
         return .group(part.wrappedValue.forWhom)
       },
       set: { choice in
+        model.appleHintWasEdited(.forWhom)
         switch choice {
         case .group(let value):
           guard value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
