@@ -75,6 +75,11 @@ final class PhoneScreenSnapshotTests: XCTestCase {
     var latest = Data()
     for _ in 0..<8 {
       harness.settle(window, passes: 12)
+      guard harness.waitForLoadingToFinish(window) else {
+        XCTFail(
+          "Snapshot \(name): loading did not finish within 10 seconds (visible progress indicator)")
+        return
+      }
       guard let data = harness.picture(of: window).pngData() else { break }
       latest = data
       let pixels = ScreenSnapshots.pixels(fromPNG: data, width: device.referenceWidth)

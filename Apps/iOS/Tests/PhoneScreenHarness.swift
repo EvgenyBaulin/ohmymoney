@@ -356,6 +356,29 @@ final class PhoneHarness {
     }
   }
 
+  /// Polls the mounted view tree until loading finishes, following the deadline-based settle
+  /// pattern in the Mac's EntryHost. A screen without a visible indicator returns immediately.
+  func waitForLoadingToFinish(_ window: UIWindow, timeout: TimeInterval = 10) -> Bool {
+    let deadline = Date().addingTimeInterval(timeout)
+    while true {
+      window.layoutIfNeeded()
+      if !hasVisibleProgressIndicator(in: window, window: window) { return true }
+      guard Date() < deadline else { return false }
+      RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+    }
+  }
+
+  private func hasVisibleProgressIndicator(in view: UIView, window: UIWindow) -> Bool {
+    guard !view.isHidden, view.alpha > 0.01 else { return false }
+    let frame = view.convert(view.bounds, to: window)
+    if frame.intersects(pictureBounds(of: window)), !frame.isEmpty,
+      view is UIActivityIndicatorView || view is UIProgressView
+    {
+      return true
+    }
+    return view.subviews.contains { hasVisibleProgressIndicator(in: $0, window: window) }
+  }
+
   /// Runs the loop until the tree of the window has stood still for a few passes: a screen that
   /// loads, animates or lays out lazily is looked at only once it has come to rest.
   func settleStable(_ window: UIWindow, limit: Int = 100) {
