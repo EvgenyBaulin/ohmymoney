@@ -121,6 +121,7 @@ struct PhoneTabBar: View {
   @Environment(\.appTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.colorSchemeContrast) private var contrast
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @AppStorage(PhoneTabLabels.activeOnlyKey) private var activeLabelOnly = false
 
   /// The height of the fade the screens wear over the bar.
@@ -130,25 +131,32 @@ struct PhoneTabBar: View {
 
   var body: some View {
     let colors = NavBarColors(theme: theme, colorScheme: colorScheme, contrast: contrast)
+    // Accessibility text sizes need the active label alone: five enlarged names cannot share
+    // a 375 pt row and would overlap or hide another section.
+    let labelsOnAll =
+      !activeLabelOnly
+      && dynamicTypeSize != .xLarge
+      && dynamicTypeSize != .xxLarge
+      && !dynamicTypeSize.isAccessibilitySize
     HStack(spacing: 0) {
       ForEach(layout.visible) { item in
         NavBarButton(
           title: title(item), symbol: item.symbol, isActive: router.current == item,
-          colors: colors, labelsOnAll: !activeLabelOnly
+          colors: colors, labelsOnAll: labelsOnAll
         ) { router.open(nav: item) }
-        .frame(maxWidth: router.current == item && activeLabelOnly ? nil : .infinity)
+        .frame(maxWidth: router.current == item && !labelsOnAll ? nil : .infinity)
         // Only a bar that labels the active tab alone lets it widen; with every label shown the
         // tabs share the width equally, or the active one squeezed the rest to «Tra…».
-        .layoutPriority(router.current == item && activeLabelOnly ? 1 : 0)
+        .layoutPriority(router.current == item && !labelsOnAll ? 1 : 0)
       }
       NavBarButton(
         title: moreTitle, symbol: "ellipsis", isActive: router.isMoreLit(visible: layout.visible),
-        colors: colors, labelsOnAll: !activeLabelOnly
+        colors: colors, labelsOnAll: labelsOnAll
       ) { router.open(PhoneRoute(tab: .more)) }
       .frame(
-        maxWidth: router.isMoreLit(visible: layout.visible) && activeLabelOnly ? nil : .infinity
+        maxWidth: router.isMoreLit(visible: layout.visible) && !labelsOnAll ? nil : .infinity
       )
-      .layoutPriority(router.isMoreLit(visible: layout.visible) && activeLabelOnly ? 1 : 0)
+      .layoutPriority(router.isMoreLit(visible: layout.visible) && !labelsOnAll ? 1 : 0)
     }
     .padding(.horizontal, Self.innerPadding)
     .padding(.vertical, 6)

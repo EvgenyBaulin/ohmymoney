@@ -43,11 +43,15 @@ struct CalendarTileCard: View {
             PartHiddenNote()
           }
           Spacer(minLength: 6)
-          Button(CalendarText.t("calendar.open", environment)) {
+          Button {
             NotificationCenter.default.post(
               name: .selectSection, object: MainWindow.Section.calendar.shortcutIndex)
+          } label: {
+            Text(verbatim: CalendarText.t("calendar.open", environment))
+              .phoneTouchLabel(height: 15, width: 24)
           }
           .buttonStyle(.link)
+          .phoneTouchLayout(height: 15, width: 24)
           .accessibilityIdentifier("overview.calendar.open")
         }
       }

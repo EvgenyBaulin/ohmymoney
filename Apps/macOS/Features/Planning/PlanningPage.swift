@@ -676,8 +676,10 @@ struct PlanningFreeLine: View {
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .phoneTouchLabel(height: 17)
     }
     .buttonStyle(.plain)
+    .phoneTouchLayout(height: 17)
     .accessibilityIdentifier("planning.free.line")
   }
 }

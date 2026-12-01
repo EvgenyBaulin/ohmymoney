@@ -541,17 +541,29 @@ struct OverviewTitleActions: View {
     HStack(spacing: 12) {
       // «Изменить» of the frame (5:8097): 15 medium in the primary ink.
       if screen.isEditing {
-        Button(environment.language("overview.edit.done", table: "Overview")) { screen.done() }
-          .buttonStyle(.plain)
-          .appFont(OverviewTitleType.phoneDone)
-          .foregroundStyle(surfaces.primary)
-          .accessibilityIdentifier("overview.edit.done")
+        Button {
+          screen.done()
+        } label: {
+          Text(verbatim: environment.language("overview.edit.done", table: "Overview"))
+            .phoneTouchLabel(height: 18, width: 24)
+        }
+        .buttonStyle(.plain)
+        .phoneTouchLayout(height: 18, width: 24)
+        .appFont(OverviewTitleType.phoneDone)
+        .foregroundStyle(surfaces.primary)
+        .accessibilityIdentifier("overview.edit.done")
       } else {
-        Button(environment.language("overview.edit", table: "Overview")) { screen.edit() }
-          .buttonStyle(.plain)
-          .appFont(OverviewTitleType.phoneAction)
-          .foregroundStyle(surfaces.primary)
-          .accessibilityIdentifier("overview.edit")
+        Button {
+          screen.edit()
+        } label: {
+          Text(verbatim: environment.language("overview.edit", table: "Overview"))
+            .phoneTouchLabel(height: 18, width: 24)
+        }
+        .buttonStyle(.plain)
+        .phoneTouchLayout(height: 18, width: 24)
+        .appFont(OverviewTitleType.phoneAction)
+        .foregroundStyle(surfaces.primary)
+        .accessibilityIdentifier("overview.edit")
       }
       Group {
         Menu {

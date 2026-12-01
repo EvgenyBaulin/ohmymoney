@@ -357,3 +357,53 @@ struct SectionPage<Content: View>: View {
     .background(surfaces.background)
   }
 }
+
+extension View {
+  /// Apply inside the label, after all visible backgrounds. Dimensions are the design size.
+  @ViewBuilder
+  func phoneTouchLabel(height: CGFloat, width: CGFloat = 44) -> some View {
+    #if os(iOS)
+      padding(.vertical, max(0, (44 - height) / 2))
+        .padding(.horizontal, max(0, (44 - width) / 2))
+        .contentShape(Rectangle())
+    #else
+      self
+    #endif
+  }
+
+  /// Apply outside the Button to return exactly the space added inside its label.
+  @ViewBuilder
+  func phoneTouchLayout(height: CGFloat, width: CGFloat = 44) -> some View {
+    #if os(iOS)
+      padding(.vertical, -max(0, (44 - height) / 2))
+        .padding(.horizontal, -max(0, (44 - width) / 2))
+    #else
+      self
+    #endif
+  }
+}
+
+#if os(iOS)
+  /// Render the existing native small-button surface before adding transparent label padding.
+  /// The enclosing plain Button owns activation and accessibility, not this drawing.
+  struct PhoneSmallButtonLabel: View {
+    // At the app's regular 13 pt body font, the native small surface is 25 pt tall.
+    // Padding is outside that surface; its matching cancellation is outside the real Button.
+    let title: String
+    var prominent = false
+
+    var body: some View {
+      Group {
+        if prominent {
+          Button(title) {}.buttonStyle(.borderedProminent)
+        } else {
+          Button(title) {}.buttonStyle(.bordered)
+        }
+      }
+      .controlSize(.small)
+      .allowsHitTesting(false)
+      .accessibilityHidden(true)
+      .phoneTouchLabel(height: 25)
+    }
+  }
+#endif

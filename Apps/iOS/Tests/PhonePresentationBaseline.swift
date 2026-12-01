@@ -26,6 +26,8 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Accounts/GroupScreen.swift": 1,
     "Apps/macOS/Features/Accounts/TransferFields.swift": 2,
     "Apps/macOS/Features/Allocation/AllocationActions.swift": 2,
+    // The phone opens a debt repayment sheet, sized as a form and dismissible by Cancel or Done.
+    "Apps/macOS/Features/Allocation/LoanVsSavingsRow.swift": 1,
     "Apps/macOS/Features/Allocation/AllocationRulesSheet.swift": 1,
     "Apps/macOS/Features/Allocation/AllocationSheet.swift": 3,
     "Apps/macOS/Features/Analytics/AnalyticsWindow.swift": 1,
@@ -46,8 +48,10 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Debts/DebtsView.swift": 8,
     "Apps/macOS/Features/Deposits/DepositShowcaseSheet.swift": 1,
     "Apps/macOS/Features/Entry/BeforeTheCountDialog.swift": 1,
-    "Apps/macOS/Features/Entry/DetailsPanel.swift": 2,
-    "Apps/macOS/Features/Entry/EntryBar.swift": 11,
+    // The split, refund-kind and add-record sheets/forms fit the phone; the refund dialog
+    // uses native confirmation controls with a Cancel action.
+    "Apps/macOS/Features/Entry/DetailsPanel.swift": 4,
+    "Apps/macOS/Features/Entry/EntryBar.swift": 9,
     "Apps/macOS/Features/Entry/EntryFormEditor.swift": 1,
     "Apps/macOS/Features/Entry/EntryQuestions.swift": 1,
     "Apps/macOS/Features/Entry/MoneyBackConfirmSheet.swift": 1,

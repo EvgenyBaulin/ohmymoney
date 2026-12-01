@@ -38,11 +38,25 @@ struct OwedCard: View {
               .secondaryInk()
           }
           // Content, not a floating control: a plain small button, never glass.
-          Button(environment.language("reimbursement.title", table: "Entry")) {
+          Button {
             actions.recordingReimbursement = true
+          } label: {
+            #if os(iOS)
+              PhoneSmallButtonLabel(
+                title: environment.language("reimbursement.title", table: "Entry"))
+            #else
+              Text(verbatim: environment.language("reimbursement.title", table: "Entry"))
+            #endif
           }
-          .buttonStyle(.bordered)
-          .controlSize(.small)
+          #if os(iOS)
+            .buttonStyle(.plain)
+            .phoneTouchLayout(height: 25)
+            .accessibilityLabel(
+              Text(verbatim: environment.language("reimbursement.title", table: "Entry")))
+          #else
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+          #endif
         }
       } else {
         Text(verbatim: environment.language("overview.owedNobody", table: "Overview"))

@@ -52,11 +52,24 @@ struct ReconciliationCard: View {
           firstCountOffer(offer, snapshot: snapshot)
         }
         // Content, not a floating control: a plain small button, never glass.
-        Button(environment.language("reconcile.open", table: "Planning")) {
+        Button {
           environment.showsReconciliation = true
+        } label: {
+          #if os(iOS)
+            PhoneSmallButtonLabel(title: environment.language("reconcile.open", table: "Planning"))
+          #else
+            Text(verbatim: environment.language("reconcile.open", table: "Planning"))
+          #endif
         }
-        .buttonStyle(.bordered)
-        .controlSize(.small)
+        #if os(iOS)
+          .buttonStyle(.plain)
+          .phoneTouchLayout(height: 25)
+          .accessibilityLabel(
+            Text(verbatim: environment.language("reconcile.open", table: "Planning")))
+        #else
+          .buttonStyle(.bordered)
+          .controlSize(.small)
+        #endif
       }
     }
   }

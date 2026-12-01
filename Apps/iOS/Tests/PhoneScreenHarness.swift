@@ -367,7 +367,8 @@ final class PhoneHarness {
       RunLoop.main.run(until: Date().addingTimeInterval(0.03))
       guard pass >= 5 else { continue }
       let signature = leaves(of: window).map { "\($0.label)\($0.frame)" }.joined(separator: "|")
-      still = signature == last ? still + 1 : 0
+      // SwiftUI can keep an empty tree stable while the first navigation page is mounting.
+      still = !signature.isEmpty && signature == last ? still + 1 : 0
       last = signature
       if still >= 3 { return }
     }

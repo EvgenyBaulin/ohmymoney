@@ -37,10 +37,24 @@ struct SummaryAnnouncementCard: View {
         Text(verbatim: headline(of: id))
           .appFont(.headline)
           .frame(maxWidth: .infinity, alignment: .leading)
-        Button(t("summaries.ready.open")) { open(id) }
+        Button {
+          open(id)
+        } label: {
+          #if os(iOS)
+            PhoneSmallButtonLabel(title: t("summaries.ready.open"), prominent: true)
+          #else
+            Text(verbatim: t("summaries.ready.open"))
+          #endif
+        }
+        #if os(iOS)
+          .buttonStyle(.plain)
+          .phoneTouchLayout(height: 25)
+          .accessibilityLabel(Text(verbatim: t("summaries.ready.open")))
+        #else
           .buttonStyle(.borderedProminent)
           .controlSize(.small)
-          .accessibilityIdentifier("summaries.open")
+        #endif
+        .accessibilityIdentifier("summaries.open")
         dismissButton { model.markShown(id) }
       }
       .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
@@ -72,8 +86,10 @@ struct SummaryAnnouncementCard: View {
       Image(systemName: "xmark")
         .appFont(.caption)
         .secondaryInk()
+        .phoneTouchLabel(height: 10, width: 10)
     }
     .buttonStyle(.plain)
+    .phoneTouchLayout(height: 10, width: 10)
     .accessibilityLabel(t("summaries.ready.dismiss"))
   }
 
