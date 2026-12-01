@@ -204,7 +204,8 @@ struct EntryBar<Accessory: View>: View {
         catalog: environment.currencyCatalog))
   }
 
-  var body: some View {
+  /// The first half of `body`, apart so that the iOS compiler checks the chain in time.
+  private var observedBody: some View {
     Group {
       switch style {
       case .line:
@@ -297,6 +298,10 @@ struct EntryBar<Accessory: View>: View {
       followTheSelection(selection ?? [])
     }
     .onAppear { offerTheFormForEditing() }
+  }
+
+  var body: some View {
+    observedBody
     .onChange(of: environment.entryAppleHintsEnabled) { _, enabled in
       inputHints.cancel()
       model?.clearAppleHints(retract: true)
