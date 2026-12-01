@@ -6,6 +6,8 @@ struct AppleInputHintMarker: View {
 
   var body: some View {
     Image(systemName: "sparkles")
+      .appFont(.caption)
+      .foregroundStyle(.secondary)
       .help(environment.language("entry.appleHints.suggested", table: "Entry"))
       .accessibilityLabel(
         Text(verbatim: environment.language("entry.appleHints.suggested", table: "Entry")))
