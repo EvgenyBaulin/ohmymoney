@@ -21,6 +21,11 @@ struct AppleInputHintPreview: View {
   let edit: () -> Void
 
   var body: some View {
+    // Nothing hinted takes no room: an empty row would still get its stack's spacing.
+    if !model.appleHintedFields.isEmpty { hints }
+  }
+
+  private var hints: some View {
     FlowRow(spacing: 8, lineSpacing: 4) {
       ForEach(InputHintField.allCases.filter { model.appleHintedFields.contains($0) }, id: \.self) {
         field in
