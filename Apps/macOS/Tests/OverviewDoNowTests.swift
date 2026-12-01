@@ -199,8 +199,11 @@ final class OverviewDoNowTests: XCTestCase {
     XCTAssertTrue(text.title.contains("не пришёл"))
     XCTAssertFalse(text.button.isEmpty)
     XCTAssertTrue(text.urgent)
-    // What did not come is in no figure of the month, and is listed apart.
-    XCTAssertEqual(waiting.planning.income.notArrived, AmountE4(whole: 30_000))
+    // What did not come is in no figure of the month, and is listed apart — as the month's own
+    // «не пришло»: a week back from the 1st–7th is last month's due, which the month leaves out.
+    let lateThisMonth = late.dueDate?.monthKey == environment.today.monthKey
+    XCTAssertEqual(
+      waiting.planning.income.notArrived, lateThisMonth ? AmountE4(whole: 30_000) : .zero)
     // Closed, it asks no more.
     var closed = late
     closed.closed = true
