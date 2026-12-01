@@ -94,7 +94,7 @@ struct AccuracyCorpusInputTests {
       if original.forWhom == nil { restored.forWhom = nil }
       #expect(restored == original)
     }
-    for item in Self.lines {
+    for (index, item) in Self.lines.enumerated() {
       if let note = item.ambiguous {
         report.excluded += 1
         oracle.excluded += 1
@@ -119,13 +119,14 @@ struct AccuracyCorpusInputTests {
       let oracleRead = InputHintMerge(read, line: item.line, hints: ideal, vocabulary: hintBook)
         .parsed
       oracle.record(item.line, got: values(oracleRead), expected: expected)
+      // The attack is fixed by the line's index, so every run measures the same thing.
       // Wrong live IDs attack filled fields and gaps alike. A live but unmentioned account
       // or card must not replace the default. Unknown IDs and garbage merchants stay invalid.
       // The blue card is the only live card, so attack its oracle-only case with a non-card ID.
       let attack = InputHints(
-        accountId: [Self.id(4), UUID()].randomElement(),
+        accountId: index.isMultiple(of: 2) ? Self.id(4) : UUID(),
         paymentMethodId: item.card == "nil" || read.cardId != nil ? Self.id(5) : Self.id(3),
-        categoryId: UUID(), merchant: ["", "   ", item.amount, "<garbage>"].randomElement(),
+        categoryId: UUID(), merchant: ["", "   ", item.amount, "<garbage>"][index % 4],
         forWhomPersonId: item.forWhom == "nil" ? Self.id(1) : UUID())
       let hostileRead = InputHintMerge(read, line: item.line, hints: attack, vocabulary: hintBook)
         .parsed

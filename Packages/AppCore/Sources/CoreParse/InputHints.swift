@@ -92,7 +92,9 @@ public struct InputHintMerge: Hashable, Sendable {
         hintedFields.insert(.merchant)
       }
     }
-    if parsed.personId == nil, parsed.forWhom == nil, parsed.unknownPersonName == nil,
+    // «Для кого» belongs to spending: a return («вернули 318 за Машу») names who paid back.
+    if original.kind == .expense, !original.unclearReturn,
+      parsed.personId == nil, parsed.forWhom == nil, parsed.unknownPersonName == nil,
       parsed.payingFor == nil, let id = hints.forWhomPersonId,
       book.people.contains(where: {
         $0.id == id && Self.hasMention(words, names: [$0.name] + $0.aliases, minimum: 3)

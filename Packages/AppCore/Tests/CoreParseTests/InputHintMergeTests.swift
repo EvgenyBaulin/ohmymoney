@@ -29,7 +29,7 @@ struct InputHintMergeTests {
 
   @Test func fillsOnlyMissingFields() {
     let original = ParsedInput(
-      kind: .refund, amount: 25, amountExpression: "20+5", amountCanonicalText: "20+5",
+      kind: .expense, amount: 25, amountExpression: "20+5", amountCanonicalText: "20+5",
       currency: .eur, date: DateOnly(year: 2026, month: 11, day: 28),
       note: "coffee for later", tokens: [.init(role: .amount, text: "20+5")])
     let result = InputHintMerge(
@@ -42,6 +42,17 @@ struct InputHintMergeTests {
     #expect(result.parsed.forWhom == .other)
     #expect(result.hintedFields == Set(InputHintField.allCases))
     assertFactsUnchanged(original, result.parsed)
+  }
+
+  @Test(arguments: [TransactionKind.refund, .reimbursement, .income])
+  func onlySpendingTakesAForWhomHint(_ kind: TransactionKind) {
+    let original = ParsedInput(kind: kind, amount: 318, note: "за Alex")
+    let result = InputHintMerge(
+      original, line: "вернули 318 за Alex", hints: .init(forWhomPersonId: person),
+      vocabulary: vocabulary)
+    #expect(result.parsed.personId == nil)
+    #expect(result.parsed.forWhom == nil)
+    #expect(!result.hintedFields.contains(.forWhom))
   }
 
   @Test(arguments: ["кофе 300", "coffee 300"])
