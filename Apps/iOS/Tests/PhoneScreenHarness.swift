@@ -191,6 +191,9 @@ final class PhoneHarness {
     } else {
       compute = ComputeStore(calendar: .system, rebuildsInline: true)
     }
+    // AppLaunch normally hands each pipeline ledger to the store. These isolated screens do
+    // not mount AppLaunch, so the harness owns that connection too.
+    compute.onSnapshot = { [store] snapshot in store.show(snapshot.ledger) }
     let harness = PhoneHarness(
       environment: environment, store: store, compute: compute, session: session,
       directory: directory, dataDirectoryBefore: before)
@@ -277,7 +280,16 @@ final class PhoneHarness {
     _ content: Content, size: CGSize, dark: Bool = false, idiom: LayoutIdiom? = nil
   ) -> (window: UIWindow, controller: UIHostingController<AnyView>) {
     let controller = UIHostingController(
-      rootView: AnyView(content.environment(\.layoutIdiom, idiom).appDependencies(deps)))
+      rootView: AnyView(
+        // The real app puts each page in a full-height TabView or NavigationSplitView. The
+        // registry hosts a page on its own, so it needs that same finite viewport proposal;
+        // setting the UIKit view's frame alone leaves content sized to its ideal height.
+        GeometryReader { viewport in
+          content.frame(width: viewport.size.width, height: viewport.size.height)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .environment(\.layoutIdiom, idiom)
+        .appDependencies(deps)))
     let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
     let window = scene.map { UIWindow(windowScene: $0) } ?? UIWindow()
     // The simulator's screen is a narrow one with an inset of its own at the right, and every
@@ -356,15 +368,24 @@ final class PhoneHarness {
     }
   }
 
-  /// Polls the mounted view tree until loading finishes, following the deadline-based settle
-  /// pattern in the Mac's EntryHost. A screen without a visible indicator returns immediately.
-  func waitForLoadingToFinish(_ window: UIWindow, timeout: TimeInterval = 10) -> Bool {
+  /// Polls the mounted view tree until loading finishes. Suspend between checks as in
+  /// NotificationPermissionPromptTests: Operations filters off-main and must resume on the
+  /// main actor to land its first page. A nested run loop inside an async test does not release
+  /// that test's executor job. `ready` also lets lazy lists finish mounting after the spinner
+  /// disappears. Other screens without a visible indicator return immediately.
+  func waitForLoadingToFinish(
+    _ window: UIWindow, timeout: TimeInterval = 10, until ready: () -> Bool = { true }
+  ) async -> Bool {
     let deadline = Date().addingTimeInterval(timeout)
     while true {
       window.layoutIfNeeded()
-      if !hasVisibleProgressIndicator(in: window, window: window) { return true }
+      if !hasVisibleProgressIndicator(in: window, window: window), ready() { return true }
       guard Date() < deadline else { return false }
-      RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+      do {
+        try await Task.sleep(for: .milliseconds(20))
+      } catch {
+        return false
+      }
     }
   }
 
