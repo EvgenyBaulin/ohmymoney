@@ -183,6 +183,51 @@ final class PhoneScreenPictureTests: XCTestCase {
 /// for whoever fixes them.
 @MainActor
 final class PhoneScreenTouchTargetTests: XCTestCase {
+  /// The small orange pill and its neighbours must draw exactly as before target expansion.
+  func testExpandedSummaryPillPreservesDrawingAndHasFortyFourPointAccessibilityFrame() async throws
+  {
+    let harness = try await PhoneHarness.make()
+    func fixture(expanded: Bool) -> some View {
+      HStack(spacing: 12) {
+        Text("Итоги октября готовы")
+        let button = Button("Открыть") {}.buttonStyle(.borderedProminent).controlSize(.small)
+        if expanded {
+          Button {
+          } label: {
+            PhoneSmallButtonLabel(title: "Открыть", prominent: true)
+          }
+          .buttonStyle(.plain)
+          .phoneTouchLayout(height: 25)
+          .accessibilityLabel("Открыть")
+          .accessibilityIdentifier("pill")
+        } else {
+          button.accessibilityIdentifier("pill")
+        }
+        Text("Рядом")
+      }
+      // Match the inherited Overview font and card, not the system-default font in isolation.
+      .appFont(.body)
+      .contentCard()
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(Color.white)
+    }
+    let original = harness.host(fixture(expanded: false), size: PhoneSize.regular)
+    let before = harness.picture(of: original.window).pngData()
+    harness.close(original.window)
+    let expanded = harness.host(fixture(expanded: true), size: PhoneSize.regular)
+    let after = harness.picture(of: expanded.window).pngData()
+    XCTAssertNotNil(before)
+    XCTAssertEqual(before, after, "Expanding the target must not change any drawn pixels")
+    let pill = harness.leaves(of: expanded.window).first { $0.label == "Открыть" && $0.isControl }
+    XCTAssertNotNil(pill)
+    if let pill {
+      XCTAssertGreaterThanOrEqual(pill.frame.width, 44)
+      XCTAssertGreaterThanOrEqual(pill.frame.height, 44)
+    }
+    harness.close(expanded.window)
+    await harness.tearDown()
+  }
+
   func testNoScreenGainsAControlUnderFortyFourPoints() async throws {
     executionTimeAllowance = 300
     let harness = try await PhoneHarness.make()

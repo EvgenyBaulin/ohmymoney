@@ -37,17 +37,24 @@ struct SummaryAnnouncementCard: View {
         Text(verbatim: headline(of: id))
           .appFont(.headline)
           .frame(maxWidth: .infinity, alignment: .leading)
-        Button { open(id) } label: {
-          Text(verbatim: t("summaries.ready.open"))
-            #if os(iOS)
-              // The label owns the accessible touch target; keep the existing text size.
-              .frame(minWidth: 44, minHeight: 44)
-              .contentShape(Rectangle())
-            #endif
+        Button {
+          open(id)
+        } label: {
+          #if os(iOS)
+            PhoneSmallButtonLabel(title: t("summaries.ready.open"), prominent: true)
+          #else
+            Text(verbatim: t("summaries.ready.open"))
+          #endif
         }
+        #if os(iOS)
+          .buttonStyle(.plain)
+          .phoneTouchLayout(height: 25)
+          .accessibilityLabel(Text(verbatim: t("summaries.ready.open")))
+        #else
           .buttonStyle(.borderedProminent)
           .controlSize(.small)
-          .accessibilityIdentifier("summaries.open")
+        #endif
+        .accessibilityIdentifier("summaries.open")
         dismissButton { model.markShown(id) }
       }
       .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
@@ -79,12 +86,10 @@ struct SummaryAnnouncementCard: View {
       Image(systemName: "xmark")
         .appFont(.caption)
         .secondaryInk()
+        .phoneTouchLabel(height: 10, width: 10)
     }
-    #if os(iOS)
-      .buttonStyle(PhoneTouchButtonStyle())
-    #else
-      .buttonStyle(.plain)
-    #endif
+    .buttonStyle(.plain)
+    .phoneTouchLayout(height: 10, width: 10)
     .accessibilityLabel(t("summaries.ready.dismiss"))
   }
 

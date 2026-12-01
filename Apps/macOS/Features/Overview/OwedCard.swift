@@ -41,15 +41,22 @@ struct OwedCard: View {
           Button {
             actions.recordingReimbursement = true
           } label: {
-            Text(verbatim: environment.language("reimbursement.title", table: "Entry"))
-              #if os(iOS)
-                // The label owns the accessible touch target; keep the existing text size.
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(Rectangle())
-              #endif
+            #if os(iOS)
+              PhoneSmallButtonLabel(
+                title: environment.language("reimbursement.title", table: "Entry"))
+            #else
+              Text(verbatim: environment.language("reimbursement.title", table: "Entry"))
+            #endif
           }
-          .buttonStyle(.bordered)
-          .controlSize(.small)
+          #if os(iOS)
+            .buttonStyle(.plain)
+            .phoneTouchLayout(height: 25)
+            .accessibilityLabel(
+              Text(verbatim: environment.language("reimbursement.title", table: "Entry")))
+          #else
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+          #endif
         }
       } else {
         Text(verbatim: environment.language("overview.owedNobody", table: "Overview"))
