@@ -161,10 +161,12 @@ final class PhoneHarness {
   }
 
   /// `withData` false is a book with nothing in it: the empty states of every screen. `now` fixes
-  /// the day the book is drawn up to and the app's clock: the screens of a snapshot do not change
-  /// from one day to the next.
+  /// the day the book is drawn up to and the app's clock — by default the fixed day of the
+  /// snapshots: on a real day the payments due and the weeks move what a screen shows, so a
+  /// test that ran well one morning failed the next.
   static func make(
-    withData: Bool = true, language: AppLanguage.Choice = .russian, now: Date? = nil
+    withData: Bool = true, language: AppLanguage.Choice = .russian,
+    now: Date? = ScreenSnapshots.fixedNow
   ) async throws -> PhoneHarness {
     OverviewFiguresStore.shared.reset()
     // The session points `AppPaths` at the app's own folder; that must not outlive the test.
