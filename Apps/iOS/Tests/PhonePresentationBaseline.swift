@@ -41,8 +41,6 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Capital/CushionSection.swift": 1,
     // The form of a challenge: one sheet over the list.
     "Apps/macOS/Features/Challenges/ChallengesScreen.swift": 2,
-    // The form of a cloud drive of the exchange folder: one sheet.
-    "Apps/macOS/Features/Conflicts/CloudDrivesSection.swift": 1,
     "Apps/macOS/Features/Debts/DebtCardExtras.swift": 1,
     "Apps/macOS/Features/Debts/DebtWizard.swift": 1,
     "Apps/macOS/Features/Debts/DebtsView.swift": 8,

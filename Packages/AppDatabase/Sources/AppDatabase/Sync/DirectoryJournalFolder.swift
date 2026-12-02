@@ -36,21 +36,7 @@ public struct DirectoryJournalFolder: JournalFolder {
     } catch {
       throw SyncFolderError.notReadable
     }
-    var ready: [String] = []
-    for name in names {
-      // iCloud Drive keeps a file that is not on this device as `.<name>.icloud`. Ask for it;
-      // it shows under its own name once it has come, and the next exchange reads it.
-      if name.hasPrefix("."), name.hasSuffix(".icloud") {
-        let real = String(name.dropFirst().dropLast(".icloud".count))
-        if SyncFormat.parse(fileName: real) != nil || SyncSnapshotName.parse(real) != nil {
-          try? FileManager.default.startDownloadingUbiquitousItem(
-            at: url.appendingPathComponent(real))
-        }
-        continue
-      }
-      ready.append(name)
-    }
-    return ready
+    return names
   }
 
   public func read(name: String) throws -> Data {
@@ -87,25 +73,5 @@ public struct DirectoryJournalFolder: JournalFolder {
     } catch {
       throw SyncFolderError.notWritable
     }
-  }
-}
-
-/// Where a shared folder may and may not be. The live database, its copies and the folder
-/// the copies are mirrored to must never be the exchange folder, lie in it, or hold it.
-public enum SyncFolderPolicy {
-  /// `false` for a folder that is, holds or lies in one of `protected`.
-  public static func allows(_ folder: URL, protecting protected: [URL]) -> Bool {
-    let candidate = normalized(folder)
-    for other in protected.map(normalized) {
-      if candidate == other || candidate.hasPrefix(other) || other.hasPrefix(candidate) {
-        return false
-      }
-    }
-    return true
-  }
-
-  private static func normalized(_ url: URL) -> String {
-    let path = url.standardizedFileURL.resolvingSymlinksInPath().path
-    return path.hasSuffix("/") ? path : path + "/"
   }
 }

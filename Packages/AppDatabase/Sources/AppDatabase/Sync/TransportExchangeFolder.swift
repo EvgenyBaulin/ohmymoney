@@ -1,9 +1,7 @@
 import AppCore
 import Foundation
 
-/// A second kind of exchange folder: remote encrypted files behind the same seams as disk.
-/// Temporary journal bytes stay on this device until rename commits them to the transport.
-/// In particular, flush cannot retire the outbox before the remote commit succeeds.
+/// Temporary journal bytes stay local until the remote commit succeeds, protecting the outbox.
 public final class TransportExchangeFolder: JournalFolder, SnapshotFolder, @unchecked Sendable {
   private let transport: any ExchangeFileTransport
   private let lock = NSLock()
@@ -107,6 +105,8 @@ extension SyncExchange {
       }
     } catch SyncError.codec {
       throw SyncFailure.filesNotReadable
+    } catch let failure as any ExchangeTransportFailure {
+      throw failure
     } catch {
       throw SyncFailure.folderNotReadable
     }
