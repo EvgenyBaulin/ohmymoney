@@ -76,7 +76,7 @@ final class PhoneShellTests: XCTestCase {
   }
 
   func testOneMarginKeepsPageBarAndPlusOffTheEdges() {
-    XCTAssertEqual(PhoneMetrics.screenMargin, 20)
+    XCTAssertEqual(PhoneMetrics.screenMargin, 16, "Figma 56:40592: 16 of 440")
     XCTAssertEqual(PhoneEntryButton.sideMargin, PhoneMetrics.screenMargin)
     XCTAssertEqual(OverviewView.sideMargin, PhoneMetrics.screenMargin)
     XCTAssertEqual(OperationsMetrics.phonePageSide, PhoneMetrics.screenMargin)
@@ -85,7 +85,8 @@ final class PhoneShellTests: XCTestCase {
     XCTAssertEqual(SectionMetrics.side(.pad), 32)
     XCTAssertEqual(AnalyticsMetrics.phone.side, PhoneMetrics.screenMargin)
     XCTAssertEqual(ReportsMetrics.phone.side, PhoneMetrics.screenMargin)
-    XCTAssertGreaterThanOrEqual(PhoneMetrics.barBottomMargin, 12)
+    XCTAssertEqual(PhoneMetrics.barBottomMargin, 20, "Figma 54:3627: 936 of 956")
+    XCTAssertEqual(PhoneMetrics.barSideMargin, 22)
     // Scrolling content can be lifted clear of the round «+» that floats over its bottom.
     XCTAssertGreaterThanOrEqual(
       PhoneEntryButton.scrollClearance, PhoneEntryButton.diameter + PhoneEntryButton.gapAboveBar)
@@ -102,7 +103,7 @@ final class PhoneShellTests: XCTestCase {
         in: CGSize(width: width, height: 200))
       XCTAssertLessThanOrEqual(size.width, width + 0.5)
       // The pill inside the margins: each of the five tabs gets an equal share of what is left.
-      let slot = (width - 2 * PhoneMetrics.screenMargin - 16) / CGFloat(layout.barCount)
+      let slot = (width - 2 * PhoneMetrics.barSideMargin - 14) / CGFloat(layout.barCount)
       let tab = UIHostingController(
         rootView: NavBarButton(
           title: "Операции", symbol: "list.bullet", isActive: true, colors: colors,

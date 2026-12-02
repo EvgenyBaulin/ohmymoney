@@ -25,7 +25,7 @@ final class PhoneTabBarFitTests: XCTestCase {
       environment.language.choice = language
       for width in [CGFloat(375), 402, 440] {
         // The bar floats a margin from each side and keeps 8 inside before its first tab.
-        let tab = (width - 2 * PhoneMetrics.screenMargin - 16) / 5
+        let tab = (width - 2 * PhoneMetrics.barSideMargin - 14) / 5
         let room =
           tab - 2 * NavBarButton.horizontalPadding(isActive: false, labelsOnAll: true)
         for title in titles(environment) {

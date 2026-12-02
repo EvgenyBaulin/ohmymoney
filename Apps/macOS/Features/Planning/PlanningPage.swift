@@ -217,6 +217,7 @@ struct PlanningHeader: View {
   @Environment(\.openWindow) private var openWindow
   @Environment(\.dependencies) private var dependencies
   @Environment(\.windowWidth) private var windowWidth
+  @Environment(\.phoneHeaderMenu) private var phoneMenu
   @State private var asksAfford = false
   @State private var showsWarranty = false
   @State private var showsUtilities = false
@@ -243,6 +244,9 @@ struct PlanningHeader: View {
         Spacer(minLength: 8)
         if compact {
           actionsMenu
+          // The phone: the round menu of the shell's actions beside it (the navigation bar,
+          // which held them, is hidden).
+          if let phoneMenu { phoneMenu }
         } else {
           HStack(spacing: StyleMetrics.headerButtonGap) {
             moreMenu
@@ -251,6 +255,11 @@ struct PlanningHeader: View {
           }
         }
       }
+      #if os(iOS)
+        // The page header of the phone (Figma 56:40592): 12 above, 8 below.
+        .padding(.top, compact ? PhoneMetrics.headerTop : 0)
+        .padding(.bottom, compact ? PhoneMetrics.headerBottom : 0)
+      #endif
       // A phone's frame has no subtitle: the free sum's line stands under the title.
       if !compact {
         Text(verbatim: Self.subtitle(environment))
@@ -265,10 +274,10 @@ struct PlanningHeader: View {
     .sheet(isPresented: $showsChallenges) { ChallengesScreen().handingOver(dependencies) }
   }
 
-  /// The title as the design sets it: 22 bold on the Mac, the large title on touch devices.
+  /// The title as the design sets it: 22 bold on the Mac, 34 bold on touch devices (Figma 56:40592).
   private static var titleFont: AppFont {
     #if os(iOS)
-      .largeTitle.bold()
+      .system(size: PhoneMetrics.headerTitlePoints, weight: .bold)
     #else
       PlanningType.title
     #endif

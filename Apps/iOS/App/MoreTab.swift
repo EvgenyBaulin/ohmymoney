@@ -49,35 +49,61 @@ struct MoreTab: View {
     !query.trimmingCharacters(in: .whitespaces).isEmpty
   }
 
+  @Environment(\.themeSurfaces) private var surfaces
+
+  /// The search of the sections, under the page header (the navigation bar that held the system
+  /// search field is hidden).
+  private var searchField: some View {
+    HStack(spacing: 8) {
+      Image(systemName: "magnifyingglass").foregroundStyle(surfaces.secondary)
+      TextField("", text: $query, prompt: Text(verbatim: n("nav.more.search")))
+        .appFont(.body)
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .accessibilityIdentifier("more.search")
+    }
+    .padding(.horizontal, 12)
+    .frame(minHeight: 44)
+    .background(surfaces.card, in: .rect(cornerRadius: 12))
+    .overlay {
+      RoundedRectangle(cornerRadius: 12).strokeBorder(surfaces.cardBorder, lineWidth: 0.5)
+    }
+    .padding(.horizontal, PhoneMetrics.screenMargin)
+    .padding(.bottom, 8)
+  }
+
   var body: some View {
     @Bindable var router = router
     NavigationStack(path: $router.morePath) {
-      Form {
-        let rows = visibleRows
-        if rows.sections.isEmpty && rows.app.isEmpty && isSearching {
-          Text(verbatim: n("nav.more.noResults")).secondaryInk()
+      VStack(spacing: 0) {
+        PhoneScreenHeader(title: t("phone.tab.more")) {
+          HStack(spacing: 12) {
+            if layout.placement == .bottom {
+              PhoneHeaderTextButton(
+                title: n("nav.more.edit"), identifier: "more.edit"
+              ) { editsTabs = true }
+            }
+            PhoneActionsMenu(deps: deps, router: router)
+          }
         }
-        if !rows.sections.isEmpty {
-          Section { ForEach(rows.sections) { row in rowView(row) } }
-        }
-        if !rows.app.isEmpty {
-          Section { ForEach(rows.app) { row in rowView(row) } }
-        }
-        if !isSearching {
-          MoreExtrasSections(deps: deps, session: session, lock: lock)
-        }
-      }
-      .searchable(text: $query, prompt: Text(verbatim: n("nav.more.search")))
-      .navigationTitle(t("phone.tab.more"))
-      .navigationBarTitleDisplayMode(.inline)
-      .phoneToolbar(deps: deps, router: router)
-      .toolbar {
-        if layout.placement == .bottom {
-          ToolbarItem(placement: .topBarLeading) {
-            Button(n("nav.more.edit")) { editsTabs = true }
+        searchField
+        Form {
+          let rows = visibleRows
+          if rows.sections.isEmpty && rows.app.isEmpty && isSearching {
+            Text(verbatim: n("nav.more.noResults")).secondaryInk()
+          }
+          if !rows.sections.isEmpty {
+            Section { ForEach(rows.sections) { row in rowView(row) } }
+          }
+          if !rows.app.isEmpty {
+            Section { ForEach(rows.app) { row in rowView(row) } }
+          }
+          if !isSearching {
+            MoreExtrasSections(deps: deps, session: session, lock: lock)
           }
         }
       }
+      .toolbarVisibility(.hidden, for: .navigationBar)
       .sheet(isPresented: $editsTabs) {
         PhoneTabsEditor(deps: deps, tabs: $phoneTabs)
       }

@@ -296,6 +296,8 @@ targets:
           - DatabaseRecovery.swift
           - Licenses.swift
       - path: Apps/macOS/Resources/Strings
+      # The vector icons of the phone shell from Figma (tab bar, «+»).
+      - path: Apps/macOS/Resources/Assets.xcassets
       # The owner's Icon Composer icon, the same file as the Mac app: one icon on every device.
       - path: Apps/macOS/Resources/AppIcon.icon
       - path: Apps/macOS/Resources/PrivacyInfo.xcprivacy

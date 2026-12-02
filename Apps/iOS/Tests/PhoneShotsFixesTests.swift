@@ -155,7 +155,7 @@ final class PhoneShotsFixesTests: XCTestCase {
         let font = UIFont.systemFont(
           ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .medium)
         for width in [CGFloat(375), 402, 440] {
-          let tab = (width - 2 * PhoneMetrics.screenMargin - 2 * PhoneTabBar.innerPadding) / 5
+          let tab = (width - 2 * PhoneMetrics.barSideMargin - 2 * PhoneTabBar.innerPadding) / 5
           let room = tab - 2 * NavBarButton.horizontalPadding(isActive: false, labelsOnAll: true)
           for title in titles {
             let needed = (title as NSString).size(withAttributes: [.font: font]).width
@@ -169,16 +169,16 @@ final class PhoneShotsFixesTests: XCTestCase {
     }
   }
 
-  /// The Planning tab says the whole word on the phone, as on the Mac and the iPad; the long
-  /// name wraps, so no tab is renamed.
-  func testThePlanningTabKeepsItsFullNameOnThePhone() {
+  /// The Planning tab is called «План» on the phone (Figma 54:3627); every other tab keeps its
+  /// section's own name.
+  func testThePlanningTabIsCalledPlanOnThePhone() {
     let environment = AppEnvironment()
     let before = environment.language.choice
     defer { environment.language.choice = before }
     environment.language.choice = .russian
     let name = NavItem.planning.phoneBarKey
-    XCTAssertEqual(environment.language(name.key, table: name.table), "Планирование")
-    for item in NavItem.allCases {
+    XCTAssertEqual(environment.language(name.key, table: name.table), "План")
+    for item in NavItem.allCases where item != .planning {
       XCTAssertEqual(item.phoneBarKey.key, item.titleKey)
     }
   }
@@ -187,7 +187,7 @@ final class PhoneShotsFixesTests: XCTestCase {
   /// at «Очень крупный», and never a third — the label allows two, so a third would be cut.
   /// Measured without any line limit, at the width the tab leaves the name.
   func testThePlanningNameNeedsNoMoreThanTwoLinesAtTheNarrowestPhone() {
-    let tab = (CGFloat(375) - 2 * PhoneMetrics.screenMargin - 2 * PhoneTabBar.innerPadding) / 5
+    let tab = (CGFloat(375) - 2 * PhoneMetrics.barSideMargin - 2 * PhoneTabBar.innerPadding) / 5
     let room = tab - 2 * NavBarButton.horizontalPadding(isActive: false, labelsOnAll: true)
     for size in [AppFontSize.regular, .xlarge] {
       let font = UIFont.systemFont(
