@@ -150,6 +150,7 @@ final class PhoneHarness {
   private let languageBefore: AppLanguage.Choice
   private let fontSizeBefore: AppFontSize
   private var windows: [UIWindow] = []
+  private weak var keyWindowBeforeHosting: UIWindow?
   /// The operations of the synthetic book: the editor is shown for some of them.
   private(set) var sampleEntries: [TransactionEntry] = []
   /// The Dynamic Type size of the device the windows pretend to be on (as the owner sets it in
@@ -275,9 +276,11 @@ final class PhoneHarness {
   // MARK: Windows
 
   /// Puts `content` in a window of exactly `size`: the frame alone decides the room, not the
-  /// simulator's screen and its safe area.
+  /// simulator's screen and its safe area. `plainWindow` leaves the normal window level,
+  /// requested frame and UIKit traits intact for comparison with the snapshot configuration.
   func host<Content: View>(
-    _ content: Content, size: CGSize, dark: Bool = false, idiom: LayoutIdiom? = nil
+    _ content: Content, size: CGSize, dark: Bool = false, idiom: LayoutIdiom? = nil,
+    plainWindow: Bool = false
   ) -> (window: UIWindow, controller: UIHostingController<AnyView>) {
     let controller = UIHostingController(
       rootView: AnyView(
@@ -291,34 +294,42 @@ final class PhoneHarness {
         .environment(\.layoutIdiom, idiom)
         .appDependencies(deps)))
     let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+    if windows.isEmpty { keyWindowBeforeHosting = scene?.windows.first(where: \.isKeyWindow) }
     let window = scene.map { UIWindow(windowScene: $0) } ?? UIWindow()
     // The simulator's screen is a narrow one with an inset of its own at the right, and every
     // window gets it whatever its size. The window is made that much wider, so the room the
     // screen has left is exactly `size.width`; the picture is cut to it (`picture(of:)`).
     window.frame = CGRect(origin: .zero, size: size)
-    window.windowLevel = .alert + 1
-    window.overrideUserInterfaceStyle = dark ? .dark : .light
+    if !plainWindow {
+      window.windowLevel = .alert + 1
+      window.overrideUserInterfaceStyle = dark ? .dark : .light
+    }
     // The simulator's screen may be regular in width; a phone's window never is.
     let sizeClass: UIUserInterfaceSizeClass = size.width >= 600 ? .regular : .compact
-    window.traitOverrides.horizontalSizeClass = sizeClass
-    controller.traitOverrides.horizontalSizeClass = sizeClass
-    if let contentSize {
-      window.traitOverrides.preferredContentSizeCategory = contentSize
-      controller.traitOverrides.preferredContentSizeCategory = contentSize
+    if !plainWindow {
+      window.traitOverrides.horizontalSizeClass = sizeClass
+      controller.traitOverrides.horizontalSizeClass = sizeClass
+      if let contentSize {
+        window.traitOverrides.preferredContentSizeCategory = contentSize
+        controller.traitOverrides.preferredContentSizeCategory = contentSize
+      }
     }
     window.rootViewController = controller
-    window.isHidden = false
     controller.view.frame = window.bounds
     windows.append(window)
+    // Let UIKit attach the controller and deliver the normal window appearance callbacks.
+    window.makeKeyAndVisible()
     settle(window)
+    XCTAssertNotNil(
+      controller.view.window, "PhoneHarness.host: the hosting view is not in a window")
     // Known only once the window is laid out: the inset is the same whatever the width.
     let extra = window.safeAreaInsets.right
-    if extra > 0 {
+    if !plainWindow, extra > 0 {
       window.frame = CGRect(
         origin: .zero, size: CGSize(width: size.width + extra, height: size.height))
       controller.view.frame = window.bounds
     }
-    Self.force(sizeClass, controller)
+    if !plainWindow { Self.force(sizeClass, controller) }
     settle(window)
     return (window, controller)
   }
@@ -350,6 +361,7 @@ final class PhoneHarness {
     window.rootViewController = nil
     window.isHidden = true
     windows.removeAll { $0 === window }
+    (windows.last ?? keyWindowBeforeHosting)?.makeKey()
   }
 
   func closeAll() {
@@ -358,6 +370,7 @@ final class PhoneHarness {
       window.isHidden = true
     }
     windows = []
+    keyWindowBeforeHosting?.makeKey()
   }
 
   func settle(_ window: UIWindow, passes: Int = 12) {

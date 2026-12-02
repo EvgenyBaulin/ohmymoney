@@ -122,27 +122,64 @@ final class PhoneScreenSnapshotTests: XCTestCase {
       .latestMonths(TransactionListing.monthsPerPage)
     XCTAssertFalse(page.days.isEmpty, "the viewport test must start with populated day sections")
     for device in [Self.phone, Self.pad] {
-      let (window, _) = harness.host(
-        VStack(spacing: 0) {
-          Text("Operations header")
-          OperationDayCards(
-            deps: harness.deps, listing: page, selection: .constant([]),
-            menu: { _ in EmptyView() }, primaryAction: { _ in }, deleteAction: { _ in })
-          Text("Earlier operations footer")
+      for plainWindow in [false, true] {
+        let (window, controller) = harness.host(
+          VStack(spacing: 0) {
+            Text("Operations header")
+            OperationDayCards(
+              deps: harness.deps, listing: page, selection: .constant([]),
+              menu: { _ in EmptyView() }, primaryAction: { _ in }, deleteAction: { _ in })
+            Text("Earlier operations footer")
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity),
+          size: device.size, idiom: device.idiom, plainWindow: plainWindow)
+        let ready = await harness.waitForLoadingToFinish(window) {
+          hasOperationDays(in: window, harness: harness)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity),
-        size: device.size, idiom: device.idiom)
-      let ready = await harness.waitForLoadingToFinish(window) {
-        hasOperationDays(in: window, harness: harness)
+        let collections = collectionViews(in: window)
+        let details = collections.enumerated().map { index, collection in
+          let items = (0..<collection.numberOfSections).map {
+            collection.numberOfItems(inSection: $0)
+          }
+          return "collection[\(index)]: frame=\(collection.frame), bounds=\(collection.bounds), "
+            + "inWindow=\(collection.convert(collection.bounds, to: window)), "
+            + "sections=\(collection.numberOfSections), items=\(items), "
+            + "visibleCells=\(collection.visibleCells.count)"
+        }.joined(separator: "; ")
+        let context =
+          "\(device.name), \(plainWindow ? "plain" : "snapshot") window: "
+          + "key=\(window.isKeyWindow), frame=\(window.frame), bounds=\(window.bounds), "
+          + "level=\(window.windowLevel.rawValue), safeArea=\(window.safeAreaInsets), "
+          + "hostFrame=\(controller.view.frame), attached=\(controller.view.window != nil), "
+          + "collections=\(collections.count); \(details)"
+        XCTAssertTrue(window.isKeyWindow, "the hosted window must be key; \(context)")
+        XCTAssertNotNil(controller.view.window, "the hosting view must be attached; \(context)")
+        XCTAssertFalse(collections.isEmpty, "the List must create a UICollectionView; \(context)")
+        XCTAssertTrue(
+          collections.contains {
+            $0.convert($0.bounds, to: window).intersection(window.bounds).height
+              > device.size.height / 2
+          }, "the collection must have a full-height viewport; \(context)")
+        XCTAssertTrue(
+          collections.contains { $0.numberOfSections > 0 },
+          "the collection must receive day sections; \(context)")
+        XCTAssertTrue(
+          collections.contains { !$0.visibleCells.isEmpty },
+          "the collection must display cells; \(context)")
+        XCTAssertTrue(ready, "a populated list must draw its day sections; \(context)")
+        let height = scrollViewportHeight(in: window, window: window)
+        XCTAssertGreaterThan(
+          height, device.size.height / 2,
+          "the Operations list must fill the space between header and footer; \(context)")
+        harness.close(window)
       }
-      XCTAssertTrue(ready, "\(device.name): a populated list must draw its day sections")
-      let height = scrollViewportHeight(in: window, window: window)
-      XCTAssertGreaterThan(
-        height, device.size.height / 2,
-        "\(device.name): the Operations list must fill the space between header and footer")
-      harness.close(window)
     }
     await harness.tearDown()
+  }
+
+  private func collectionViews(in view: UIView) -> [UICollectionView] {
+    let own = (view as? UICollectionView).map { [$0] } ?? []
+    return own + view.subviews.flatMap { collectionViews(in: $0) }
   }
 
   private func scrollViewportHeight(in view: UIView, window: UIWindow) -> CGFloat {
