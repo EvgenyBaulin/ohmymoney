@@ -22,6 +22,7 @@ struct PlanningView: View {
   @Environment(\.appTextScale) private var textScale
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.windowWidth) private var windowWidth
+  @Environment(\.layoutIdiom) private var idiom
   /// The layout of this Mac; a test passes its own.
   var layout: PlanningLayoutStore = .shared
   @State private var sheet: PlanningSheet?
@@ -161,7 +162,8 @@ struct PlanningView: View {
         cards(
           PlanningPageLayout.gridBlocks(shown(snapshot)),
           columns: PlanningPageLayout.blockColumns(
-            forContent: content, fontSize: fontSize, textScale: textScale),
+            forContent: content, fontSize: fontSize, textScale: textScale,
+            idiom: LayoutIdiom.resolved(idiom)),
           snapshot: snapshot, free: free)
       }
     default:
