@@ -24,9 +24,18 @@ for part in ${parts}; do
       /usr/bin/perl -e 'alarm shift; exec @ARGV' 3600 "${swift[@]}" test --package-path "Packages/${package}" --scratch-path "${scratch}" \
         --disable-automatic-resolution --enable-code-coverage 2>&1 | tee "${LOGS}/coverage-${part}.log"
       bin="$("${swift[@]}" build --package-path "Packages/${package}" --scratch-path "${scratch}" --disable-automatic-resolution --show-bin-path)"
-      object="${bin}/${package}PackageTests.xctest/Contents/MacOS/${package}PackageTests"
-      xcrun llvm-cov report "${object}" -instr-profile="${bin}/codecov/default.profdata" > "${LOGS}/coverage-${part}-llvm.txt"
-      xcrun llvm-cov export "${object}" -instr-profile="${bin}/codecov/default.profdata" > "${LOGS}/coverage-${part}.json"
+      # The test bundles' names depend on the build system SwiftPM uses (one per package or one per
+      # test target): every bundle found under the products is read.
+      objects=()
+      while IFS= read -r bundle; do
+        name="$(basename "${bundle}" .xctest)"
+        [ -f "${bundle}/Contents/MacOS/${name}" ] && objects+=(-object "${bundle}/Contents/MacOS/${name}")
+      done < <(find "${bin}" -maxdepth 2 -name '*.xctest' -type d | sort)
+      [ "${#objects[@]}" -gt 0 ] || { echo "coverage: no test bundle under ${bin}"; exit 1; }
+      profile="$(find "${bin}" "${scratch}" -name 'default.profdata' -path '*codecov*' 2>/dev/null | head -1)"
+      [ -n "${profile}" ] || { echo "coverage: no profile data under ${scratch}"; exit 1; }
+      xcrun llvm-cov report "${objects[@]:1}" -instr-profile="${profile}" > "${LOGS}/coverage-${part}-llvm.txt"
+      xcrun llvm-cov export "${objects[@]:1}" -instr-profile="${profile}" > "${LOGS}/coverage-${part}.json"
       ;;
     mac|ios)
       scheme=OhMyMoney; target=OhMyMoneyTests; dest='platform=macOS,arch=arm64'
