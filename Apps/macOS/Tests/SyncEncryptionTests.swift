@@ -105,7 +105,7 @@ final class SyncEncryptionTests: XCTestCase {
     let coordinator = try XCTUnwrap(
       SyncWiring.makeCoordinator(
         writer: stack.writer, isRealDatabase: true, defaults: defaults, deviceName: "Synthetic",
-        protected: SyncProtectedFolders(fixed: []), language: nil,
+        language: nil,
         keyStore: InMemorySyncKeyStore(key)))
     let exchange = try XCTUnwrap(coordinator.exchange)
     // Written through the repository: the app's test target does not link GRDB itself.

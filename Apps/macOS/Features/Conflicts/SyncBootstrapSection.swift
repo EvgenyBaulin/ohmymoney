@@ -1,10 +1,7 @@
 import AppCore
 import SwiftUI
 
-/// «Загрузить данные из папки»: a device with no records of its own (a new phone, a fresh
-/// install) takes the copy of the whole database that another device left in the exchange
-/// folder. Shown only while the books are empty and a folder is chosen; the explanation comes
-/// first, the button second, and after the copy is staged the owner is asked to restart.
+/// An empty device can stage another device's iCloud snapshot for the next launch.
 struct SyncBootstrapSection: View {
   @Dependency(\.environment) private var environment
   let coordinator: SyncCoordinator
@@ -21,7 +18,7 @@ struct SyncBootstrapSection: View {
         .accessibilityIdentifier("sync.bootstrap")
       }
     }
-    .task(id: coordinator.hasFolder) { await coordinator.lookForSnapshot() }
+    .task(id: coordinator.hasTransport) { await coordinator.lookForSnapshot() }
     .onChange(of: coordinator.status) { _, _ in
       Task { await coordinator.lookForSnapshot() }
     }

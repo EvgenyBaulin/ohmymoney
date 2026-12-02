@@ -253,7 +253,7 @@ struct MoreDestinationScreen<Entry: View>: View {
 }
 
 /// The part of «Ещё» that is no list of sections: the receipt by QR, the lessons, the set of
-/// data, the exchange folder and the privacy. The phone shows it in the page; an iPad in the
+/// data, backup copies and privacy. The phone shows it in the page; an iPad in the
 /// sheet of the tools.
 struct MoreExtrasSections: View {
   let deps: AppDependencies
@@ -281,10 +281,10 @@ struct MoreExtrasSections: View {
       }
       placesSection
       LessonsSection(environment: environment)
-      // A real profile with no records of its own can take the data another device left in
-      // the exchange folder.
-      if session.profile == .real, let sync = environment.sync {
-        SyncBootstrapSection(coordinator: sync)
+      if session.profile == .real, let sync = environment.sync,
+        SyncSettingsView.isVisible(sync)
+      {
+        SyncSettingsView(coordinator: sync)
       }
       folderSection
       privacySection

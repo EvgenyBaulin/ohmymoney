@@ -31,3 +31,6 @@ public enum ExchangeTransportError: Error, Sendable, Equatable {
   case fileChanged
   case mainThread
 }
+
+/// Sanitized service failures survive journal error mapping so the UI can offer a useful reason.
+public protocol ExchangeTransportFailure: Error, Sendable {}

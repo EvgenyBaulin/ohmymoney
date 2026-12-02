@@ -3,9 +3,9 @@ import AppDatabase
 import CloudKit
 import Foundation
 
-/// No exchange container is constructed unless the build and this device explicitly opt in.
+/// Unsupported builds never construct a CloudKit container.
 enum CloudKitSync {
-  /// Device-local opt-in, absent/false by default; never carried by the exchange or archive.
+  /// Device-local opt-in is never carried by an archive.
   static let enabledKey = "sync.cloudKit.enabled"
   /// Optional device-local container override for provisioning and tests.
   static let containerKey = "sync.cloudKit.container"
@@ -25,9 +25,13 @@ enum CloudKitSync {
     return identifier
   }
 
+  static func isEnabled(defaults: UserDefaults) -> Bool {
+    defaults.bool(forKey: enabledKey)
+  }
+
   static func makeFolder(defaults: UserDefaults) -> TransportExchangeFolder? {
     #if OHMYMONEY_CLOUDKIT
-      guard defaults.bool(forKey: enabledKey),
+      guard isEnabled(defaults: defaults),
         let identifier = containerIdentifier(defaults: defaults)
       else { return nil }
       return TransportExchangeFolder(
@@ -82,11 +86,6 @@ enum CloudKitExchangeSchema {
 /// its own queues; the caller must run off the main thread. SDK errors
 /// are reduced to fixed errors here so server descriptions cannot enter the app's logs.
 private final class CloudKitFileTransport: ExchangeFileTransport, @unchecked Sendable {
-  private typealias Page = (
-    matchResults: [(CKRecord.ID, Result<CKRecord, any Error>)],
-    queryCursor: CKQueryOperation.Cursor?
-  )
-
   private let database: CKDatabase
   private let zoneID = CKRecordZone.ID(
     zoneName: CloudKitExchangeSchema.zoneName, ownerName: CKCurrentUserDefaultName)
@@ -100,32 +99,7 @@ private final class CloudKitFileTransport: ExchangeFileTransport, @unchecked Sen
   func files() throws -> [ExchangeFileInfo] {
     try sanitized {
       try prepareZone()
-      var page: Page = try wait { completion in
-        database.fetch(
-          withQuery: CKQuery(
-            recordType: CloudKitExchangeSchema.recordType, predicate: NSPredicate(value: true)),
-          inZoneWith: zoneID,
-          desiredKeys: [CloudKitExchangeSchema.versionKey, CloudKitExchangeSchema.kindKey],
-          completionHandler: completion)
-      }
-      var files: [ExchangeFileInfo] = []
-      while true {
-        for (_, result) in page.matchResults {
-          let record = try result.get()
-          try CloudKitExchangeSchema.validate(record)
-          guard let modified = record.modificationDate else {
-            throw ExchangeTransportError.malformed
-          }
-          files.append(ExchangeFileInfo(name: record.recordID.recordName, modified: modified))
-        }
-        guard let cursor = page.queryCursor else { return files }
-        page = try wait { completion in
-          database.fetch(
-            withCursor: cursor,
-            desiredKeys: [CloudKitExchangeSchema.versionKey, CloudKitExchangeSchema.kindKey],
-            completionHandler: completion)
-        }
-      }
+      return try CloudKitZoneListing.files(in: zoneID) { database.add($0) }
     }
   }
 
@@ -251,7 +225,7 @@ private final class CloudKitFileTransport: ExchangeFileTransport, @unchecked Sen
     do { return try body() } catch let error as ExchangeTransportError { throw error } catch {
       // A deleted zone is retried on the next exchange, as are account and network failures.
       zoneLock.withLock { zoneReady = false }
-      throw ExchangeTransportError.unavailable
+      throw CloudKitFailure.sanitized(error)
     }
   }
 
@@ -265,7 +239,7 @@ private final class CloudKitFileTransport: ExchangeFileTransport, @unchecked Sen
 }
 
 /// The SDK owns the callback queue; a lock protects the handoff to the blocking folder caller.
-private final class CloudKitReply<Value: Sendable>: @unchecked Sendable {
+final class CloudKitReply<Value: Sendable>: @unchecked Sendable {
   private let lock = NSLock()
   private let ready = DispatchSemaphore(value: 0)
   private var result: Result<Value, any Error>?
@@ -277,7 +251,7 @@ private final class CloudKitReply<Value: Sendable>: @unchecked Sendable {
 
   func get() throws -> Value {
     guard ready.wait(timeout: .now() + .seconds(60)) == .success else {
-      throw ExchangeTransportError.unavailable
+      throw CloudKitFailure(reason: .network)
     }
     return try lock.withLock {
       guard let result else { throw ExchangeTransportError.unavailable }

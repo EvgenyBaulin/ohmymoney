@@ -315,6 +315,9 @@ public final class SyncExchange: Sendable {
       outcome.conflictsOpen = try conflicts().count
       return outcome
     } catch {
+      if let failure = (watched.firstError ?? error) as? any ExchangeTransportFailure {
+        throw failure
+      }
       throw Self.failure(of: error, watched: watched)
     }
   }

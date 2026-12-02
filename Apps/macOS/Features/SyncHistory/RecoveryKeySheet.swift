@@ -136,8 +136,9 @@ struct RecoveryKeySheet: View {
 struct SyncKeySection: View {
   @Dependency(\.environment) private var environment
   @Environment(\.dependencies) private var dependencies
-  var store: any SyncKeyStoring = KeychainSyncKeyStore()
-  var defaults: UserDefaults = .standard
+  let coordinator: SyncCoordinator
+  private var store: any SyncKeyStoring { coordinator.keyStore }
+  private var defaults: UserDefaults { coordinator.defaults }
 
   @State private var key: SyncKey?
   @State private var showing: SyncKey?
@@ -162,8 +163,16 @@ struct SyncKeySection: View {
         Button(t("recovery.key.new")) { confirmsNew = true }
       } else {
         Text(verbatim: t("recovery.key.none")).secondaryInk()
-        Button(t("recovery.key.make")) { make(replacing: false) }
-          .accessibilityIdentifier("recovery.make")
+        if coordinator.cloudKit?.isEnabled != true {
+          Button(t("recovery.key.make")) { make(replacing: false) }
+            .accessibilityIdentifier("recovery.make")
+        }
+        if coordinator.status == .needsRecoveryKey {
+          Text(verbatim: ConflictText.t("sync.key.recoveryHint", environment))
+            .appFont(.caption)
+            .secondaryInk()
+            .accessibilityIdentifier("recovery.required")
+        }
       }
       if failed {
         Text(verbatim: t("recovery.key.failed")).appFont(.caption).foregroundStyle(.red)
@@ -178,9 +187,16 @@ struct SyncKeySection: View {
     } footer: {
       Text(verbatim: t("recovery.key.hint")).secondaryInk()
     }
-    .task { key = store.load() }
-    .onChange(of: environment.sync?.status) { _, _ in key = store.load() }
-    .disabled(environment.sync?.isUsingPayloadKey == true)
+    .task {
+      key = store.load()
+      showing = coordinator.recoverySheetKey
+    }
+    .onChange(of: coordinator.status) { _, _ in key = store.load() }
+    .onChange(of: coordinator.recoverySheetKey) { _, pending in
+      key = store.load()
+      if let pending { showing = pending }
+    }
+    .disabled(coordinator.isUsingPayloadKey)
     .confirmationDialog(
       t("recovery.key.newTitle"), isPresented: $confirmsNew, titleVisibility: .visible
     ) {
@@ -188,20 +204,22 @@ struct SyncKeySection: View {
     } message: {
       Text(verbatim: t("recovery.key.newMessage"))
     }
-    .sheet(item: $showing) { shown in
-      RecoveryKeySheet(key: shown) { RecoverySheetMark.markShown(shown, in: defaults) }
+    .sheet(item: $showing, onDismiss: { coordinator.dismissRecoverySheet() }) { shown in
+      RecoveryKeySheet(key: shown) { coordinator.completeRecoverySheet(shown) }
         .handingOver(dependencies)
+        .disabled(false)
     }
   }
 
   private func make(replacing: Bool) {
-    guard environment.sync?.isUsingPayloadKey != true else { return }
+    guard !coordinator.isUsingPayloadKey else { return }
     do {
       let made: SyncKey
       if replacing {
         made = SyncKey.generate()
         try store.save(made)
       } else {
+        guard coordinator.cloudKit?.isEnabled != true else { return }
         made = try store.keyCreatingIfNeeded().key
       }
       key = made
@@ -209,7 +227,7 @@ struct SyncKeySection: View {
       failed = false
       showing = made
       AppLog.info("sync.keyMade", .db, "a sync key was made", [LogPair("new", .flag(replacing))])
-      if replacing { Task { await environment.sync?.retry() } }
+      if replacing { Task { await coordinator.retry() } }
     } catch {
       failed = true
       AppLog.warning(
@@ -218,13 +236,13 @@ struct SyncKeySection: View {
   }
 
   private func restore() {
-    guard environment.sync?.isUsingPayloadKey != true else { return }
+    guard !coordinator.isUsingPayloadKey else { return }
     do {
       try store.recover(from: recoveryWords)
       key = store.load()
       recoveryWords = ""
       failed = false
-      Task { await environment.sync?.retry() }
+      Task { await coordinator.retry() }
     } catch {
       failed = true
     }

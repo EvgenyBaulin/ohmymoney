@@ -64,15 +64,15 @@ enum ConflictText {
   static func statusDetail(_ status: SyncStatus, _ environment: AppEnvironment) -> String? {
     switch status {
     case .notConfigured: t("sync.status.notConfigured.detail", environment)
-    case .running: nil
+    case .running, .needsRecoveryKey, .keyUnavailable: nil
     case .synced(let date): syncedLine(at: date, environment)
     case .waiting(let changes): count("sync.status.waiting.detail", changes, environment)
     case .failed(let failure): t(failure.messageKey, environment)
+    case .cloudKitFailed(let reason): t(reason.messageKey, environment)
     }
   }
 
-  /// Lines under the status: the existing books that were sent for the first time, and a fresh
-  /// copy of the whole database in the folder.
+  /// Counts explain what reached iCloud without exposing individual records.
   static func outcomeLines(_ outcome: SyncOutcome?, _ environment: AppEnvironment) -> [String] {
     guard let outcome else { return [] }
     var lines: [String] = []

@@ -44,9 +44,10 @@ struct SyncStatusRow: View {
     switch status {
     case .notConfigured: "icloud.slash"
     case .running: "arrow.triangle.2.circlepath"
+    case .needsRecoveryKey: "key"
     case .synced: "checkmark.circle"
     case .waiting: "ellipsis.circle"
-    case .failed: "exclamationmark.octagon"
+    case .failed, .cloudKitFailed, .keyUnavailable: "exclamationmark.octagon"
     }
   }
 }
