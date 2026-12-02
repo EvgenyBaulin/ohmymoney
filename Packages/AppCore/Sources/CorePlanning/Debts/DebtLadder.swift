@@ -244,7 +244,15 @@ public enum DebtLadder {
     _ debts: [LadderDebt], extraRub: AmountE4, start: MonthKey
   ) -> LadderComparison {
     let avalanche = plan(debts, extraRub: extraRub, method: .avalanche, start: start)
-    let snowball = plan(debts, extraRub: extraRub, method: .snowball, start: start)
+    let snowball: LadderPlan
+    // Equal payment orders have identical results, so the second horizon needs no simulation.
+    if ordered(debts, method: .avalanche) == ordered(debts, method: .snowball) {
+      var same = avalanche
+      same.method = .snowball
+      snowball = same
+    } else {
+      snowball = plan(debts, extraRub: extraRub, method: .snowball, start: start)
+    }
     let bothDone = avalanche.months != nil && snowball.months != nil
     return LadderComparison(
       avalanche: avalanche, snowball: snowball,

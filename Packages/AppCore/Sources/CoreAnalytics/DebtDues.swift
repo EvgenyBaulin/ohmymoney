@@ -104,20 +104,17 @@ public struct DebtDueState: Hashable, Sendable {
   /// The offsets of the dues a pause skips, a run of them; `nil` without a pause or a due it
   /// covers.
   private var skippedOffsets: ClosedRange<Int>? {
-    guard let pause, pause.isValid, explicitDates.isEmpty, firstDue != nil else { return nil }
-    var low: Int?
-    var high: Int?
-    var offset = 0
-    while offset < Self.limit {
-      let day = plainDue(offset)
-      if day > pause.to { break }
-      if day >= pause.from {
-        if low == nil { low = offset }
-        high = offset
-      }
-      offset += 1
+    guard let pause, pause.isValid, explicitDates.isEmpty, let firstDue else { return nil }
+    func offset(near day: DateOnly) -> Int {
+      if let steps { return firstDue.days(to: day) / max(1, steps.everyDays) }
+      return firstDue.monthKey.months(to: day.monthKey)
     }
-    guard let low, let high else { return nil }
+    // Locate the pause's edges directly because every due lookup needs this same range.
+    var low = max(0, offset(near: pause.from))
+    var high = min(Self.limit - 1, offset(near: pause.to))
+    if low < Self.limit, plainDue(low) < pause.from { low += 1 }
+    if high >= 0, plainDue(high) > pause.to { high -= 1 }
+    guard low <= high else { return nil }
     return low...high
   }
 
