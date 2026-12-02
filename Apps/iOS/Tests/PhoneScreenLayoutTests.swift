@@ -230,7 +230,9 @@ final class PhoneScreenTouchTargetTests: XCTestCase {
 
   func testNoScreenGainsAControlUnderFortyFourPoints() async throws {
     executionTimeAllowance = 300
-    let harness = try await PhoneHarness.make()
+    // The book is laid out on the fixed day of the snapshots: on a real day «Планирование»
+    // shows other payments due, and the count of its small buttons moved with the calendar.
+    let harness = try await PhoneHarness.make(now: ScreenSnapshots.fixedNow)
     let audit = PhoneLayoutAudit(harness: harness)
     var report: [String] = []
     for screen in PhoneScreen.all {
