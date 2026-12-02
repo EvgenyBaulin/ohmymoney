@@ -93,7 +93,16 @@ extension SyncExchange {
     let known = try DatabaseSyncStateStore(writer: writer).load().appliedFileNames
     do {
       if let source { try folder.importJournals(from: source) }
-      guard known.isSubset(of: Set(try folder.listNames())) else {
+      let present = Set(try folder.listNames())
+      guard known.isSubset(of: present) else {
+        // The earlier storage is gone (no folder to copy from) and nobody has written to this
+        // one yet: there is no history here to keep, so this device starts the storage over with
+        // every row of its books, as after a restored database. A storage another device
+        // already writes to is still refused: its history would be cut.
+        if source == nil, present.isEmpty {
+          _ = try databaseWasReplaced(bootstrappedFromSnapshot: false)
+          return
+        }
         throw SyncFailure.folderNotReadable
       }
     } catch SyncError.codec {
