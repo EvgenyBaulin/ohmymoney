@@ -7,13 +7,27 @@ All notable changes to OhMyMoney are recorded here. The format follows
 The database schema and the transfer-archive format are versioned separately from the app,
 and both move forward only.
 
-## [3.0.1] — 2026-11-30
+## [3.0.1] — 2026-12-02
 
 The first version in the App Store, for Mac, iPhone and iPad, free. Updates come from the App Store
 only; the update feed and releases on GitHub stop.
 
+### Changed
+
+- **iPhone and iPad open on your own, empty books.** The first launch no longer shows six months of
+  made-up spending, and the switch between a demo and the real books is gone from «Ещё»; a phone
+  an earlier build left on the demo opens the real books.
+- The input line reads more: weekdays as past days, SBP payments, phone transfers and reversals,
+  a transfer between own accounts with «для …» in the note; an unnamed «вернули» or «refunded» is
+  recorded and then asks whether it was a return of a purchase or money from a person.
+- Every control on iPhone is at least 44 points to the finger; at the largest text sizes the tab
+  bar labels only the open tab. The Mac sidebar takes the chosen accent. The interface is also in
+  Arabic, Hebrew, Indonesian and Thai.
+
 ### Fixed
 
+- **Mac: «Выгрузить копию…» no longer quits the app** when the book has an attached file: the
+  count of the files read the database inside its own read.
 - **iPhone and iPad: the app no longer closes on its first launch.** On a fresh install the evening
   reminder showed its explanation before the system asks for notifications, and building that sheet
   stopped the app. The sheet is now presented as it is, and an answer tapped twice counts once.

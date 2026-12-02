@@ -281,7 +281,6 @@ struct MoreExtrasSections: View {
       }
       placesSection
       LessonsSection(environment: environment)
-      dataSection
       // A real profile with no records of its own can take the data another device left in
       // the exchange folder.
       if session.profile == .real, let sync = environment.sync {
@@ -314,32 +313,6 @@ struct MoreExtrasSections: View {
           systemImage: "mappin.and.ellipse")
       }
       .accessibilityIdentifier("more.places")
-    }
-  }
-
-  // MARK: Data set
-
-  private var dataSection: some View {
-    Section {
-      Picker(
-        selection: Binding(
-          get: { session.profile },
-          set: { next in
-            // The real books are asked for once: the demo is what the app opens on.
-            Task { await session.switchProfile(to: next) }
-          })
-      ) {
-        Text(verbatim: t("phone.data.demo")).tag(DataProfile.demo)
-        Text(verbatim: t("phone.data.real")).tag(DataProfile.real)
-      } label: {
-        Text(verbatim: t("phone.data.title"))
-      }
-      .segmentedUnlessLargeText()
-      .disabled(session.isSwitching)
-    } header: {
-      Text(verbatim: t("phone.data.title"))
-    } footer: {
-      Text(verbatim: t(session.profile == .demo ? "phone.data.demoNote" : "phone.data.realNote"))
     }
   }
 
