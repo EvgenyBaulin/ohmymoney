@@ -281,18 +281,18 @@ final class PhoneShellStateTests: XCTestCase {
 
   // MARK: The data set
 
-  func testAStoredSetThatIsNoSetOpensTheDemo() throws {
+  func testAStoredSetThatIsNoSetOpensTheRealBooks() throws {
     let suite = "profile-garbage-\(UUID().uuidString)"
     let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     for text in ["", "Real", "REAL", "banana", " real"] {
       defaults.set(text, forKey: ProfileStore.key)
-      XCTAssertEqual(ProfileStore(defaults: defaults).current, .demo, "«\(text)»")
+      XCTAssertEqual(ProfileStore(defaults: defaults).current, .real, "«\(text)»")
     }
     defaults.set(7, forKey: ProfileStore.key)
-    XCTAssertEqual(ProfileStore(defaults: defaults).current, .demo)
-    defaults.set("real", forKey: ProfileStore.key)
     XCTAssertEqual(ProfileStore(defaults: defaults).current, .real)
+    defaults.set("demo", forKey: ProfileStore.key)
+    XCTAssertEqual(ProfileStore(defaults: defaults).current, .demo)
   }
 
   func testTheFoldersOfTheSetsHoldUnderAnyRootAndNeverNestInEachOther() {
@@ -323,7 +323,7 @@ final class PhoneShellStateTests: XCTestCase {
     let session = AppSession(
       profiles: ProfileStore(defaults: defaults), root: root, launches: false)
     let environment = session.deps.environment
-    await session.switchProfile(to: .demo)
+    await session.switchProfile(to: .real)
     XCTAssertEqual(session.generation, 0)
     XCTAssertTrue(session.deps.environment === environment, "the open set is not rebuilt")
     XCTAssertFalse(session.isSwitching)
@@ -342,7 +342,7 @@ final class PhoneShellStateTests: XCTestCase {
     let session = AppSession(
       profiles: ProfileStore(defaults: defaults), root: root, launches: false)
     var seen: [AppEnvironment] = [session.deps.environment]
-    for (index, next) in [DataProfile.real, .demo, .real].enumerated() {
+    for (index, next) in [DataProfile.demo, .real, .demo, .real].enumerated() {
       await session.switchProfile(to: next)
       XCTAssertEqual(session.generation, index + 1)
       XCTAssertEqual(session.profile, next)

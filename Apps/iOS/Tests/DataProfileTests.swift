@@ -44,11 +44,27 @@ final class DataProfileTests: XCTestCase {
     return result
   }
 
-  func testTheDemoIsWhatTheAppOpensOnUntilTheOwnerTurnsTheRealOneOn() {
+  /// Owner, 02.12: the phone opens on the real books from the first launch — an empty book,
+  /// not six months of made-up spending.
+  func testTheRealBooksAreWhatTheAppOpensOnFromTheFirstLaunch() {
     let store = ProfileStore(defaults: defaults)
-    XCTAssertEqual(store.current, .demo)
-    store.current = .real
+    XCTAssertEqual(store.current, .real)
+    let session = AppSession(
+      profiles: ProfileStore(defaults: defaults), root: root, launches: false)
+    XCTAssertEqual(session.profile, .real)
+    XCTAssertNil(AppPaths.dataSet)
+    XCTAssertEqual(AppPaths.dataDirectory, DataProfile.real.directory(in: root))
+  }
+
+  /// A phone an earlier build left on the demo has no way back on the screen any more: the next
+  /// launch opens the real books and remembers it.
+  func testAPhoneLeftOnTheDemoByAnEarlierBuildOpensTheRealBooks() {
+    ProfileStore(defaults: defaults).current = .demo
+    let session = AppSession(
+      profiles: ProfileStore(defaults: defaults), root: root, launches: false)
+    XCTAssertEqual(session.profile, .real)
     XCTAssertEqual(ProfileStore(defaults: defaults).current, .real)
+    XCTAssertNil(AppPaths.dataSet)
   }
 
   func testEachSetHasAFolderOfItsOwnAndTheDemoIsADataSet() {
@@ -65,22 +81,21 @@ final class DataProfileTests: XCTestCase {
   func testSwitchingPointsThePathsAtTheOtherFolderAndOpensNothingThere() async {
     let session = AppSession(
       profiles: ProfileStore(defaults: defaults), root: root, launches: false)
+    XCTAssertEqual(session.profile, .real)
+
+    await session.switchProfile(to: .demo)
     XCTAssertEqual(session.profile, .demo)
     XCTAssertEqual(AppPaths.dataDirectory, DataProfile.demo.directory(in: root))
     XCTAssertEqual(AppPaths.dataSet, .demo)
+    XCTAssertEqual(session.generation, 1)
+    XCTAssertFalse(
+      FileManager.default.fileExists(atPath: DataProfile.real.directory(in: root).path),
+      "nothing was made in the folder of the set left behind")
 
     await session.switchProfile(to: .real)
-    XCTAssertEqual(session.profile, .real)
     XCTAssertEqual(AppPaths.dataDirectory, DataProfile.real.directory(in: root))
     XCTAssertNil(AppPaths.dataSet)
     XCTAssertEqual(ProfileStore(defaults: defaults).current, .real)
-    XCTAssertEqual(session.generation, 1)
-    XCTAssertFalse(
-      FileManager.default.fileExists(atPath: DataProfile.demo.directory(in: root).path),
-      "nothing was made in the folder of the set left behind")
-
-    await session.switchProfile(to: .demo)
-    XCTAssertEqual(AppPaths.dataSet, .demo)
     XCTAssertEqual(session.generation, 2)
   }
 
@@ -106,11 +121,12 @@ final class DataProfileTests: XCTestCase {
     XCTAssertFalse(try fingerprint(of: DataProfile.demo.directory(in: root)).isEmpty)
   }
 
-  func testTheDemoWritesNothingToAChosenFolder() throws {
+  func testTheDemoWritesNothingToAChosenFolder() async throws {
     let chosen = root.appendingPathComponent("chosen", isDirectory: true)
     try FileManager.default.createDirectory(at: chosen, withIntermediateDirectories: true)
     let session = AppSession(
       profiles: ProfileStore(defaults: defaults), root: root, launches: false)
+    await session.switchProfile(to: .demo)
     let environment = session.deps.environment
     environment.backupFolder.clear()
 

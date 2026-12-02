@@ -34,6 +34,9 @@ final class AppSession {
     self.profiles = profiles
     self.root = root
     self.launches = launches
+    // A phone an earlier build left on the demo goes to the real books: there is no way back
+    // to the demo on the screen any more, so it must not stay there.
+    if profiles.current == .demo { profiles.current = .real }
     let chosen = profiles.current
     profile = chosen
     deps = Self.make(chosen, in: root)

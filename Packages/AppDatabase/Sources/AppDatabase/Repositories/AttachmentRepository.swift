@@ -17,9 +17,13 @@ public struct AttachmentRepository: Sendable {
   /// Every row, oldest first. A row a newer build wrote that this one can not read is left out and
   /// stays in the database.
   public func all() throws -> [AttachedFile] {
-    try writer.read { db in
-      try Self.rows(db, sql: "SELECT * FROM attachments ORDER BY added_at, id")
-    }
+    try writer.read { db in try Self.all(db) }
+  }
+
+  /// The same rows inside a read already open: GRDB stops a second read of the database from
+  /// within the first with a trap («Database methods are not reentrant»).
+  public static func all(_ db: Database) throws -> [AttachedFile] {
+    try rows(db, sql: "SELECT * FROM attachments ORDER BY added_at, id")
   }
 
   /// Purchase dates needed by the core's retention rule. The database only joins the owners;
