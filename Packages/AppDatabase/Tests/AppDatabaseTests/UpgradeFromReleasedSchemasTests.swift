@@ -283,7 +283,9 @@ struct UpgradeFromReleasedSchemasTests {
       ])
   }
 
-  private static func insert(_ table: String, in db: Database, _ fields: [(String, String)])
+  private static func insert(
+    _ table: String, in db: Database, _ fields: [(String, String)]
+  )
     throws
   {
     let available = Set(try db.columns(in: table).map(\.name))

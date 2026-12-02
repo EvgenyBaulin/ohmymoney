@@ -259,7 +259,8 @@ final class TileWhySheetTests: XCTestCase {
       ).appDependencies(
         AppDependencies(
           environment: environment, store: TransactionsStore(),
-          compute: ComputeStore(calendar: Self.calendar, clock: FixedClock(ScreenSnapshots.fixedNow)))))
+          compute: ComputeStore(
+            calendar: Self.calendar, clock: FixedClock(ScreenSnapshots.fixedNow)))))
     let window = NSWindow(
       contentRect: CGRect(x: 0, y: 0, width: 240, height: 400), styleMask: [.titled],
       backing: .buffered, defer: false)

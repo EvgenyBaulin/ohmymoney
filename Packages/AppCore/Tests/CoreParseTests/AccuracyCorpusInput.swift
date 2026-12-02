@@ -124,7 +124,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "лунные булочки 1540 тенге", amount: "1540", currency: "KZT"),
     .init(line: "лунные булочки 355 для Маши", amount: "355", beneficiary: "Masha"),
     .init(line: "лунные булочки 356 yesterday", amount: "356", day: "2026-11-28"),
-    .init(line: "вернули 357 за лунные булочки", amount: "357", kind: "refund", unclearReturn: true),
+    .init(
+      line: "вернули 357 за лунные булочки", amount: "357", kind: "refund", unclearReturn: true),
     .init(line: "nebula tea 2*150", amount: "300"),
     .init(line: "nebula tea 1 250,50", amount: "1250.5"),
     .init(line: "nebula tea 1.5к", amount: "1500"),
@@ -149,10 +150,18 @@ struct AccuracyCorpusInputTests {
     .init(line: "comet lunch 355 для Маши", amount: "355", beneficiary: "Masha"),
     .init(line: "comet lunch 356 yesterday", amount: "356", day: "2026-11-28"),
     .init(line: "вернули 357 за comet lunch", amount: "357", kind: "refund", unclearReturn: true),
-    .init(line: "перевёл с сберика на тинёк 1800", amount: "1800", kind: "transfer", account: "sber", destination: "tbank"),
-    .init(line: "перевёл с сберика на тинёк 1801", amount: "1801", kind: "transfer", account: "sber", destination: "tbank"),
-    .init(line: "перевёл с сберика на тинёк 1802", amount: "1802", kind: "transfer", account: "sber", destination: "tbank"),
-    .init(line: "перевёл с сберика на тинёк 1803", amount: "1803", kind: "transfer", account: "sber", destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1800", amount: "1800", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1801", amount: "1801", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1802", amount: "1802", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1803", amount: "1803", kind: "transfer", account: "sber",
+      destination: "tbank"),
     .init(line: "кофе с овсяным 237р", amount: "237"),
     .init(line: "кофе с овсяным 250 руб", amount: "250"),
     .init(line: "кофе с овсяным 263₽", amount: "263"),

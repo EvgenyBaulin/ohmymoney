@@ -10,16 +10,33 @@ extension SmsBuiltInFormats {
     ]
     let money = #"([\d\s.,]+)\s*(₽|\$|€|RUB|USD|EUR)"#
     let shapes: [(String, String, [SmsColumn], BankOperation)] = [
-      ("purchase", #"(?:Покупка|Оплата) "# + money + #"[.,] (.+?)"#, [.opOutcome, .opInstrument, .payee], .purchase),
-      ("refund", #"Возврат покупки "# + money + #"\. (.+?)"#, [.opIncome, .opInstrument, .payee], .refund),
-      ("reversal", #"Отмена операции покупки "# + money + #"\. (.+?)\. Зачислено на карту"#, [.opIncome, .opInstrument, .payee], .refund),
-      ("sbp", #"Оплата (?:СБП|SBP) (.+?) "# + money, [.payee, .opOutcome, .opInstrument], .purchase),
-      ("phone", #"Перевод по номеру телефона получателю (.+?) "# + money, [.payee, .opOutcome, .opInstrument], .transferOut),
+      (
+        "purchase", #"(?:Покупка|Оплата) "# + money + #"[.,] (.+?)"#,
+        [.opOutcome, .opInstrument, .payee], .purchase
+      ),
+      (
+        "refund", #"Возврат покупки "# + money + #"\. (.+?)"#, [.opIncome, .opInstrument, .payee],
+        .refund
+      ),
+      (
+        "reversal", #"Отмена операции покупки "# + money + #"\. (.+?)\. Зачислено на карту"#,
+        [.opIncome, .opInstrument, .payee], .refund
+      ),
+      (
+        "sbp", #"Оплата (?:СБП|SBP) (.+?) "# + money, [.payee, .opOutcome, .opInstrument], .purchase
+      ),
+      (
+        "phone", #"Перевод по номеру телефона получателю (.+?) "# + money,
+        [.payee, .opOutcome, .opInstrument], .transferOut
+      ),
       ("card", #"Перевод с карты на карту "# + money, [.opOutcome, .opInstrument], .transferOut),
       ("salary", #"Зарплата "# + money, [.opIncome, .opInstrument], .income),
       ("cashback", #"Кэшбэк "# + money, [.opIncome, .opInstrument], .income),
       ("fee", #"Комиссия "# + money, [.opOutcome, .opInstrument], .fee),
-      ("cash", #"Снятие наличных "# + money + #"\. Банкомат"#, [.opOutcome, .opInstrument], .cashWithdrawal),
+      (
+        "cash", #"Снятие наличных "# + money + #"\. Банкомат"#, [.opOutcome, .opInstrument],
+        .cashWithdrawal
+      ),
     ]
     let examples = [
       "purchase": "Покупка 712,35 ₽. COMET GARDEN",
@@ -40,7 +57,8 @@ extension SmsBuiltInFormats {
             + #": Карта \*(\d{4})\. "# + body
             + #"\. Доступно ([\d\s.,]+) ₽$"#,
           columns: [.date("dd.MM.yyyy"), .time, .card] + columns + [.balance],
-          operation: operation, examples: examples[id].map {
+          operation: operation,
+          examples: examples[id].map {
             ["\(name): Карта *9042. \($0). Доступно 9218,43 ₽"]
           } ?? [])
       }
