@@ -91,4 +91,27 @@ struct ExportCopyHiddenPlansTests {
     let with = try previewer.counts(for: ExportCopyRequest(includeHidden: true, password: "pw"))
     #expect(with.plansLeftOut == 0)
   }
+
+  /// Regression: with «Вложения» on, the count read the files through a second read of the same
+  /// database inside its own, which GRDB stops with a trap — the dialog «Выгрузить копию…» of
+  /// 2.20.0 quit the app as soon as it opened in a book with a file attached (report 02.12).
+  @Test func thePreviewWithFilesCountsThemWithoutReadingInsideItsOwnRead() throws {
+    let (stack, directory) = try Self.make()
+    defer { try? FileManager.default.removeItem(at: directory) }
+    try stack.writer.write { db in
+      try db.execute(
+        sql: """
+          INSERT INTO attachments (id, owner_kind, owner_id, content_hash, file_name, byte_size, added_at)
+          VALUES (?, 'debt', ?, ?, 'receipt.pdf', 1500, '2026-10-29 10:00:00.000')
+          """,
+        arguments: [
+          "00000000-0000-0000-0000-000000000901", Self.uid(3, "V"),
+          String(repeating: "a", count: 64),
+        ])
+    }
+    let counts = try ExportCopyPreviewer(writer: stack.writer).counts(
+      for: ExportCopyRequest(includeHidden: true, includeAttachments: true, password: "pw"))
+    #expect(counts.attachments == 1)
+    #expect(counts.attachmentBytes == 1500)
+  }
 }
