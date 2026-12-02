@@ -19,6 +19,8 @@ final class TileWhySheetTests: XCTestCase {
 
   override func setUp() async throws {
     environment = AppEnvironment()
+    // The book is drawn up to a fixed day: on a real day its dues, months and weeks move the figures.
+    environment.now = { ScreenSnapshots.fixedNow }
     languageBefore = environment.language.choice
   }
 
@@ -257,7 +259,7 @@ final class TileWhySheetTests: XCTestCase {
       ).appDependencies(
         AppDependencies(
           environment: environment, store: TransactionsStore(),
-          compute: ComputeStore(calendar: Self.calendar))))
+          compute: ComputeStore(calendar: Self.calendar, clock: FixedClock(ScreenSnapshots.fixedNow)))))
     let window = NSWindow(
       contentRect: CGRect(x: 0, y: 0, width: 240, height: 400), styleMask: [.titled],
       backing: .buffered, defer: false)
@@ -281,7 +283,7 @@ final class TileWhySheetTests: XCTestCase {
 
   /// The sheet is laid out for every tile, in both languages, with amounts hidden too.
   func testTheSheetIsLaidOutForEveryTile() {
-    let compute = ComputeStore(calendar: Self.calendar)
+    let compute = ComputeStore(calendar: Self.calendar, clock: FixedClock(ScreenSnapshots.fixedNow))
     compute.applyLight(snapshot())
     let deps = AppDependencies(
       environment: environment, store: TransactionsStore(), compute: compute)
