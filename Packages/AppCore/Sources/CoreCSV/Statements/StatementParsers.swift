@@ -48,27 +48,30 @@ public enum StatementImporter {
     let firstLine = decoded.text.prefix { $0 != "\n" && $0 != "\r\n" && $0 != "\r" }
     var firstCells: [String] = []
     var recognised: StatementProfile?
+    var recognisedDelimiter = ";"
+    let delimiters = [";", ",", "\t"] + profiles.compactMap { profile -> String? in
+      guard case .delimited(let layout) = profile.layout else { return nil }
+      return layout.delimiter
+    }
     var tried = Set<String>()
-    for profile in profiles {
-      guard case .delimited(let layout) = profile.layout,
-        let delimiter = layout.delimiter.unicodeScalars.first,
-        tried.insert(layout.delimiter).inserted
-      else { continue }
+    for separator in delimiters where tried.insert(separator).inserted {
+      guard let delimiter = separator.unicodeScalars.first else { continue }
       let cells =
         StatementDelimitedReader.rows(in: String(firstLine), delimiter: delimiter).first ?? []
       if firstCells.isEmpty { firstCells = cells }
-      if let found = detect(
-        headerRow: cells,
-        profiles: profiles.filter {
-          if case .delimited(let other) = $0.layout { return other.delimiter == layout.delimiter }
-          return false
-        })
-      {
+      if let found = detect(headerRow: cells, profiles: profiles) {
         recognised = found
+        recognisedDelimiter = separator
         break
       }
     }
-    guard let profile = recognised, case .delimited(let layout) = profile.layout,
+    guard let profile = recognised, case .delimited(var layout) = profile.layout else {
+      let hint = firstCells.prefix(12).map { String($0.prefix(60)) }
+      return .unknownFormat(headerHint: hint)
+    }
+    // Export tools can change the separator while preserving the bank's column names.
+    layout.delimiter = recognisedDelimiter
+    guard
       let result = StatementCSVParser.parse(
         text: decoded.text, usedLegacyEncoding: decoded.usedLegacyEncoding, profile: profile,
         layout: layout)

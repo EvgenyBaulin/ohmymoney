@@ -25,6 +25,7 @@ public struct BankTextParser: Sendable {
 
   /// One text. `today` only matters for a day written as «вчера» or «12 октября».
   public func parse(_ text: String, today: DateOnly? = nil) -> BankMessage? {
+    guard !Self.isDeclined(text) else { return nil }
     switch formats.outcome(for: text, sender: sender, choices: choices, today: today) {
     case .operation(let message): return message
     case .informational, .ambiguous: return nil
@@ -41,6 +42,7 @@ public struct BankTextParser: Sendable {
 
   /// The general scan alone, without the formats.
   public func scanned(_ text: String, today: DateOnly? = nil) -> BankMessage? {
+    guard !Self.isDeclined(text) else { return nil }
     let scan = BankScan(text)
     guard scan.count > 0, scan.count <= Self.longestText else { return nil }
     return read(scan, source: text, today: today, strict: true)
@@ -52,6 +54,15 @@ public struct BankTextParser: Sendable {
 
   /// A text longer than any push, SMS or letter of a shop is not one of a bank.
   static let longestText = 4_000
+
+  // A declined attempt has no money movement even when it contains purchase words and a balance.
+  private static func isDeclined(_ text: String) -> Bool {
+    let lower = text.lowercased()
+    return ["операция отклонена", "платеж отклонен", "платёж отклонён",
+      "недостаточно средств", "payment declined", "insufficient funds"].contains {
+      lower.contains($0)
+    }
+  }
 
   // MARK: - Operation words
 
@@ -172,7 +183,7 @@ public struct BankTextParser: Sendable {
     // Complete service phrases carry no merchant information.
     for phrase in [
       "оплата сбп", "оплата sbp", "по номеру телефона получателю",
-      "зачислено на карту",
+      "зачислено на карту", "с карты на карту",
     ] {
       if let span = scan.find(phrase) { take(span) }
     }
