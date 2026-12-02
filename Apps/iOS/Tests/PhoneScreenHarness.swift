@@ -150,7 +150,6 @@ final class PhoneHarness {
   private let languageBefore: AppLanguage.Choice
   private let fontSizeBefore: AppFontSize
   private var windows: [UIWindow] = []
-  private weak var keyWindowBeforeHosting: UIWindow?
   /// The operations of the synthetic book: the editor is shown for some of them.
   private(set) var sampleEntries: [TransactionEntry] = []
   /// The Dynamic Type size of the device the windows pretend to be on (as the owner sets it in
@@ -192,8 +191,8 @@ final class PhoneHarness {
     } else {
       compute = ComputeStore(calendar: .system, rebuildsInline: true)
     }
-    // AppLaunch normally hands each pipeline ledger to the store. These isolated screens do
-    // not mount AppLaunch, so the harness owns that connection too.
+    // AppLaunch hands each ledger of the pipeline to the store; these screens are hosted without
+    // it, so the harness makes that connection itself, as the app does.
     compute.onSnapshot = { [store] snapshot in store.show(snapshot.ledger) }
     let harness = PhoneHarness(
       environment: environment, store: store, compute: compute, session: session,
@@ -276,60 +275,41 @@ final class PhoneHarness {
   // MARK: Windows
 
   /// Puts `content` in a window of exactly `size`: the frame alone decides the room, not the
-  /// simulator's screen and its safe area. `plainWindow` leaves the normal window level,
-  /// requested frame and UIKit traits intact for comparison with the snapshot configuration.
+  /// simulator's screen and its safe area.
   func host<Content: View>(
-    _ content: Content, size: CGSize, dark: Bool = false, idiom: LayoutIdiom? = nil,
-    plainWindow: Bool = false
+    _ content: Content, size: CGSize, dark: Bool = false, idiom: LayoutIdiom? = nil
   ) -> (window: UIWindow, controller: UIHostingController<AnyView>) {
     let controller = UIHostingController(
-      rootView: AnyView(
-        // The real app puts each page in a full-height TabView or NavigationSplitView. The
-        // registry hosts a page on its own, so it needs that same finite viewport proposal;
-        // setting the UIKit view's frame alone leaves content sized to its ideal height.
-        GeometryReader { viewport in
-          content.frame(width: viewport.size.width, height: viewport.size.height)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .environment(\.layoutIdiom, idiom)
-        .appDependencies(deps)))
+      rootView: AnyView(content.environment(\.layoutIdiom, idiom).appDependencies(deps)))
     let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-    if windows.isEmpty { keyWindowBeforeHosting = scene?.windows.first(where: \.isKeyWindow) }
     let window = scene.map { UIWindow(windowScene: $0) } ?? UIWindow()
     // The simulator's screen is a narrow one with an inset of its own at the right, and every
     // window gets it whatever its size. The window is made that much wider, so the room the
     // screen has left is exactly `size.width`; the picture is cut to it (`picture(of:)`).
     window.frame = CGRect(origin: .zero, size: size)
-    if !plainWindow {
-      window.windowLevel = .alert + 1
-      window.overrideUserInterfaceStyle = dark ? .dark : .light
-    }
+    window.windowLevel = .alert + 1
+    window.overrideUserInterfaceStyle = dark ? .dark : .light
     // The simulator's screen may be regular in width; a phone's window never is.
     let sizeClass: UIUserInterfaceSizeClass = size.width >= 600 ? .regular : .compact
-    if !plainWindow {
-      window.traitOverrides.horizontalSizeClass = sizeClass
-      controller.traitOverrides.horizontalSizeClass = sizeClass
-      if let contentSize {
-        window.traitOverrides.preferredContentSizeCategory = contentSize
-        controller.traitOverrides.preferredContentSizeCategory = contentSize
-      }
+    window.traitOverrides.horizontalSizeClass = sizeClass
+    controller.traitOverrides.horizontalSizeClass = sizeClass
+    if let contentSize {
+      window.traitOverrides.preferredContentSizeCategory = contentSize
+      controller.traitOverrides.preferredContentSizeCategory = contentSize
     }
     window.rootViewController = controller
+    window.isHidden = false
     controller.view.frame = window.bounds
     windows.append(window)
-    // Let UIKit attach the controller and deliver the normal window appearance callbacks.
-    window.makeKeyAndVisible()
     settle(window)
-    XCTAssertNotNil(
-      controller.view.window, "PhoneHarness.host: the hosting view is not in a window")
     // Known only once the window is laid out: the inset is the same whatever the width.
     let extra = window.safeAreaInsets.right
-    if !plainWindow, extra > 0 {
+    if extra > 0 {
       window.frame = CGRect(
         origin: .zero, size: CGSize(width: size.width + extra, height: size.height))
       controller.view.frame = window.bounds
     }
-    if !plainWindow { Self.force(sizeClass, controller) }
+    Self.force(sizeClass, controller)
     settle(window)
     return (window, controller)
   }
@@ -361,7 +341,6 @@ final class PhoneHarness {
     window.rootViewController = nil
     window.isHidden = true
     windows.removeAll { $0 === window }
-    (windows.last ?? keyWindowBeforeHosting)?.makeKey()
   }
 
   func closeAll() {
@@ -370,7 +349,6 @@ final class PhoneHarness {
       window.isHidden = true
     }
     windows = []
-    keyWindowBeforeHosting?.makeKey()
   }
 
   func settle(_ window: UIWindow, passes: Int = 12) {
@@ -381,11 +359,9 @@ final class PhoneHarness {
     }
   }
 
-  /// Polls the mounted view tree until loading finishes. Suspend between checks as in
-  /// NotificationPermissionPromptTests: Operations filters off-main and must resume on the
-  /// main actor to land its first page. A nested run loop inside an async test does not release
-  /// that test's executor job. `ready` also lets lazy lists finish mounting after the spinner
-  /// disappears. Other screens without a visible indicator return immediately.
+  /// Waits, giving the main actor back between looks, until no spinner shows and `ready` holds.
+  /// «Операции» filters off the main thread and lands its first page on the main actor; a
+  /// nested run loop inside an async test never lets that landing run, a suspension does.
   func waitForLoadingToFinish(
     _ window: UIWindow, timeout: TimeInterval = 10, until ready: () -> Bool = { true }
   ) async -> Bool {

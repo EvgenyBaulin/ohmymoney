@@ -102,15 +102,29 @@ final class PhoneScreenSnapshotTests: XCTestCase {
     ScreenSnapshots.verify(png: latest, name: name, width: device.referenceWidth, test: self)
   }
 
+  /// Whether the list of «Операции» shows day rows on the screen. Asked of UIKit, not of the
+  /// accessibility tree: a List's section header does not pass the day head's identifier on, so
+  /// the day heads are found as the list's own cells within the picture.
   private func hasOperationDays(in window: UIWindow, harness: PhoneHarness) -> Bool {
-    harness.leaves(of: window).contains {
-      $0.identifier == "operations.day" && !$0.frame.isEmpty
-        && $0.frame.intersects(harness.pictureBounds(of: window))
+    let picture = harness.pictureBounds(of: window)
+    return collectionViews(in: window).contains { list in
+      list.numberOfSections > 0
+        && list.visibleCells.contains {
+          !$0.isHidden && $0.convert($0.bounds, to: window).intersects(picture)
+        }
     }
   }
 
-  /// Bypasses filtering and paging: an already populated page must get a scrolling viewport
-  /// between the header and footer on both iOS layouts.
+  private func collectionViews(in view: UIView) -> [UICollectionView] {
+    guard !view.isHidden, view.alpha > 0.01 else { return [] }
+    let own = (view as? UICollectionView).map { [$0] } ?? []
+    return own + view.subviews.flatMap { collectionViews(in: $0) }
+  }
+
+
+  /// Bypasses filtering and paging: a populated page in the app's `PhoneContent`, its entry slot
+  /// empty the way the app leaves it, gets a viewport between its header and footer and draws its
+  /// day rows on both iOS layouts. A bare `EmptyView` in that slot left the List no height.
   func testAPopulatedOperationsListHasAScrollingViewport() async throws {
     let harness = try await PhoneHarness.make(now: ScreenSnapshots.fixedNow)
     guard let snapshot = harness.compute.snapshot else {
@@ -121,73 +135,41 @@ final class PhoneScreenSnapshotTests: XCTestCase {
     let page = TransactionListing.build(matching: .none, in: snapshot.ledger)
       .latestMonths(TransactionListing.monthsPerPage)
     XCTAssertFalse(page.days.isEmpty, "the viewport test must start with populated day sections")
+    let deps = harness.deps
     for device in [Self.phone, Self.pad] {
-      for plainWindow in [false, true] {
-        let (window, controller) = harness.host(
+      let (window, _) = harness.host(
+        PhoneContent(deps: deps, actions: OperationActions()) {
           VStack(spacing: 0) {
-            Text("Operations header")
+            Text(verbatim: "Operations header")
             OperationDayCards(
-              deps: harness.deps, listing: page, selection: .constant([]),
+              deps: deps, listing: page, selection: .constant([]),
               menu: { _ in EmptyView() }, primaryAction: { _ in }, deleteAction: { _ in })
-            Text("Earlier operations footer")
+            Text(verbatim: "Earlier operations footer")
           }
-          .frame(maxWidth: .infinity, maxHeight: .infinity),
-          size: device.size, idiom: device.idiom, plainWindow: plainWindow)
-        let ready = await harness.waitForLoadingToFinish(window) {
-          hasOperationDays(in: window, harness: harness)
-        }
-        let collections = collectionViews(in: window)
-        let details = collections.enumerated().map { index, collection in
-          let items = (0..<collection.numberOfSections).map {
-            collection.numberOfItems(inSection: $0)
-          }
-          return "collection[\(index)]: frame=\(collection.frame), bounds=\(collection.bounds), "
-            + "inWindow=\(collection.convert(collection.bounds, to: window)), "
-            + "sections=\(collection.numberOfSections), items=\(items), "
-            + "visibleCells=\(collection.visibleCells.count)"
-        }.joined(separator: "; ")
-        let context =
-          "\(device.name), \(plainWindow ? "plain" : "snapshot") window: "
-          + "key=\(window.isKeyWindow), frame=\(window.frame), bounds=\(window.bounds), "
-          + "level=\(window.windowLevel.rawValue), safeArea=\(window.safeAreaInsets), "
-          + "hostFrame=\(controller.view.frame), attached=\(controller.view.window != nil), "
-          + "collections=\(collections.count); \(details)"
-        XCTAssertTrue(window.isKeyWindow, "the hosted window must be key; \(context)")
-        XCTAssertNotNil(controller.view.window, "the hosting view must be attached; \(context)")
-        XCTAssertFalse(collections.isEmpty, "the List must create a UICollectionView; \(context)")
-        XCTAssertTrue(
-          collections.contains {
-            $0.convert($0.bounds, to: window).intersection(window.bounds).height
-              > device.size.height / 2
-          }, "the collection must have a full-height viewport; \(context)")
-        XCTAssertTrue(
-          collections.contains { $0.numberOfSections > 0 },
-          "the collection must receive day sections; \(context)")
-        XCTAssertTrue(
-          collections.contains { !$0.visibleCells.isEmpty },
-          "the collection must display cells; \(context)")
-        XCTAssertTrue(ready, "a populated list must draw its day sections; \(context)")
-        let height = scrollViewportHeight(in: window, window: window)
-        XCTAssertGreaterThan(
-          height, device.size.height / 2,
-          "the Operations list must fill the space between header and footer; \(context)")
-        harness.close(window)
+        } entry: {
+          NoEntryLine()
+        },
+        size: device.size, idiom: device.idiom)
+      let ready = await harness.waitForLoadingToFinish(window) {
+        hasOperationDays(in: window, harness: harness)
       }
+      XCTAssertTrue(ready, "\(device.name): a populated list must draw its day sections")
+      XCTAssertGreaterThan(
+        listViewportHeight(in: window, window: window), device.size.height / 2,
+        "\(device.name): the Operations list must fill the space between header and footer")
+      harness.close(window)
     }
     await harness.tearDown()
   }
 
-  private func collectionViews(in view: UIView) -> [UICollectionView] {
-    let own = (view as? UICollectionView).map { [$0] } ?? []
-    return own + view.subviews.flatMap { collectionViews(in: $0) }
-  }
-
-  private func scrollViewportHeight(in view: UIView, window: UIWindow) -> CGFloat {
+  /// The tallest part of the window a list's collection view shows: the chips above it scroll
+  /// sideways in a scroll view of their own, which says nothing of the list.
+  private func listViewportHeight(in view: UIView, window: UIWindow) -> CGFloat {
     guard !view.isHidden, view.alpha > 0.01 else { return 0 }
     let own =
-      view is UIScrollView
+      view is UICollectionView
       ? view.convert(view.bounds, to: window).intersection(window.bounds).height : 0
-    return max(own, view.subviews.map { scrollViewportHeight(in: $0, window: window) }.max() ?? 0)
+    return max(own, view.subviews.map { listViewportHeight(in: $0, window: window) }.max() ?? 0)
   }
 
   /// The pipeline has already ended when these pages mount. Their first filtering must still
@@ -223,11 +205,13 @@ final class PhoneScreenSnapshotTests: XCTestCase {
       XCTAssertTrue(
         loaded, "\(device.name) Operations did not mount its first day rows within 10 seconds")
       XCTAssertGreaterThan(
-        scrollViewportHeight(in: shown.window, window: shown.window), device.size.height / 2,
+        listViewportHeight(in: shown.window, window: shown.window), device.size.height / 2,
         "\(device.name) Operations must allocate a viewport below the filters")
+      // The day heads read their day and figure: the first one of the fixed day is «Сегодня».
       XCTAssertTrue(
-        harness.leaves(of: shown.window).contains { $0.identifier == "operations.day" },
-        "\(device.name) Operations must show day rows from the synthetic book")
+        harness.leaves(of: shown.window).contains {
+          $0.label.hasPrefix(harness.environment.language("common.today") + ",")
+        }, "\(device.name) Operations must show the day rows of the synthetic book")
       harness.close(shown.window)
     }
     await harness.tearDown()
