@@ -24,8 +24,16 @@ only; the update feed and releases on GitHub stop.
   bar labels only the open tab. The Mac sidebar takes the chosen accent. The interface is also in
   Arabic, Hebrew, Indonesian and Thai.
 
+- **Devices sync through iCloud only.** The exchange folder and the cloud drives as storage are
+  gone. iCloud stays off until you turn it on; turning it on on the first device makes the sync key
+  and shows its 24 recovery words, and another device asks for them. A failure names its reason.
+- Bank texts and statements read better: a declined payment is no longer an operation, «с карты
+  на карту» is not taken for a shop, and a statement is recognised whichever separator it uses.
+- The About panel on the Mac no longer links to a page to support the author.
+
 ### Fixed
 
+- **iCloud could not start on a Mac that had exchanged through a folder before.**
 - **Mac: «Выгрузить копию…» no longer quits the app** when the book has an attached file: the
   count of the files read the database inside its own read.
 - **iPhone and iPad: the app no longer closes on its first launch.** On a fresh install the evening

@@ -5,8 +5,7 @@ import Testing
 @testable import CoreParse
 
 // All identities, shops, amounts and dates are fictional. No external data is used.
-// 0698 resolves the ten weekday misses; 0699 resolves seven return-kind misses and the
-// formerly excluded unnamed return. One unrelated transfer-kind miss remains.
+// Explicit return ambiguity preserves the question required by the entry flow.
 private struct AccuracyLine: Sendable {
   let line: String
   let amount: String
@@ -87,20 +86,67 @@ struct AccuracyCorpusInputTests {
     report.finish(
       "input",
       floors: [
-        "account": 313,
-        "amount": 313,
-        "card": 313,
-        "currency": 313,
-        "day": 313,
-        "destination": 313,
-        "merchant": 313,
-        "payingFor": 313,
-        "type": 313,
-        "unclearReturn": 313,
+        "account": 357,
+        "amount": 357,
+        "card": 357,
+        "currency": 357,
+        "day": 357,
+        "destination": 357,
+        "merchant": 357,
+        "payingFor": 357,
+        "type": 357,
+        "unclearReturn": 357,
       ])
   }
 
   private static let lines: [AccuracyLine] = [
+    .init(line: "подписка Туманзвук 2*175", amount: "350"),
+    .init(line: "подписка Туманзвук 1 267,50", amount: "1267.5"),
+    .init(line: "подписка Туманзвук 1.7к", amount: "1700"),
+    .init(line: "подписка Туманзвук 471 позавчера", amount: "471", day: "2026-11-27"),
+    .init(line: "подписка Туманзвук 472 в пятницу", amount: "472", day: "2026-11-27"),
+    .init(line: "подписка Туманзвук 473 12.11", amount: "473", day: "2026-11-12"),
+    .init(line: "подписка Туманзвук $17.25", amount: "17.25", currency: "USD"),
+    .init(line: "подписка Туманзвук 18 €", amount: "18", currency: "EUR"),
+    .init(line: "подписка Туманзвук 1725 тенге", amount: "1725", currency: "KZT"),
+    .init(line: "подписка Туманзвук 479 для Маши", amount: "479", beneficiary: "Masha"),
+    .init(line: "платёж Сплит 2*175", amount: "350"),
+    .init(line: "платёж Сплит 1 267,50", amount: "1267.5"),
+    .init(line: "платёж Сплит 1.7к", amount: "1700"),
+    .init(line: "платёж Сплит 471 позавчера", amount: "471", day: "2026-11-27"),
+    .init(line: "платёж Сплит 472 в пятницу", amount: "472", day: "2026-11-27"),
+    .init(line: "платёж Сплит 473 12.11", amount: "473", day: "2026-11-12"),
+    .init(line: "платёж Сплит $17.25", amount: "17.25", currency: "USD"),
+    .init(line: "платёж Сплит 18 €", amount: "18", currency: "EUR"),
+    .init(line: "платёж Сплит 1725 тенге", amount: "1725", currency: "KZT"),
+    .init(line: "платёж Сплит 479 для Маши", amount: "479", beneficiary: "Masha"),
+    .init(line: "платёж Долями 2*175", amount: "350"),
+    .init(line: "платёж Долями 1 267,50", amount: "1267.5"),
+    .init(line: "платёж Долями 1.7к", amount: "1700"),
+    .init(line: "платёж Долями 471 позавчера", amount: "471", day: "2026-11-27"),
+    .init(line: "платёж Долями 472 в пятницу", amount: "472", day: "2026-11-27"),
+    .init(line: "платёж Долями 473 12.11", amount: "473", day: "2026-11-12"),
+    .init(line: "платёж Долями $17.25", amount: "17.25", currency: "USD"),
+    .init(line: "платёж Долями 18 €", amount: "18", currency: "EUR"),
+    .init(line: "платёж Долями 1725 тенге", amount: "1725", currency: "KZT"),
+    .init(line: "платёж Долями 479 для Маши", amount: "479", beneficiary: "Masha"),
+    .init(line: "cloud petals 2*175", amount: "350"),
+    .init(line: "cloud petals 1 267,50", amount: "1267.5"),
+    .init(line: "cloud petals 1.7к", amount: "1700"),
+    .init(line: "cloud petals 471 позавчера", amount: "471", day: "2026-11-27"),
+    .init(line: "cloud petals 472 в пятницу", amount: "472", day: "2026-11-27"),
+    .init(line: "cloud petals 473 12.11", amount: "473", day: "2026-11-12"),
+    .init(line: "cloud petals $17.25", amount: "17.25", currency: "USD"),
+    .init(line: "cloud petals 18 €", amount: "18", currency: "EUR"),
+    .init(line: "cloud petals 1725 тенге", amount: "1725", currency: "KZT"),
+    .init(line: "cloud petals 479 для Маши", amount: "479", beneficiary: "Masha"),
+    .init(line: "вернули 681", amount: "681", kind: "refund", unclearReturn: true),
+    .init(
+      line: "перевёл с сберика на тинёк 682", amount: "682", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(line: "petal radio 683 day before yesterday", amount: "683", day: "2026-11-27"),
+    .init(line: "petal radio 684 on Friday", amount: "684", day: "2026-11-27"),
+
     .init(line: "звёздный чай 2*150", amount: "300"),
     .init(line: "звёздный чай 1 250,50", amount: "1250.5"),
     .init(line: "звёздный чай 1.5к", amount: "1500"),
@@ -124,7 +170,8 @@ struct AccuracyCorpusInputTests {
     .init(line: "лунные булочки 1540 тенге", amount: "1540", currency: "KZT"),
     .init(line: "лунные булочки 355 для Маши", amount: "355", beneficiary: "Masha"),
     .init(line: "лунные булочки 356 yesterday", amount: "356", day: "2026-11-28"),
-    .init(line: "вернули 357 за лунные булочки", amount: "357", kind: "refund", unclearReturn: true),
+    .init(
+      line: "вернули 357 за лунные булочки", amount: "357", kind: "refund", unclearReturn: true),
     .init(line: "nebula tea 2*150", amount: "300"),
     .init(line: "nebula tea 1 250,50", amount: "1250.5"),
     .init(line: "nebula tea 1.5к", amount: "1500"),
@@ -149,10 +196,18 @@ struct AccuracyCorpusInputTests {
     .init(line: "comet lunch 355 для Маши", amount: "355", beneficiary: "Masha"),
     .init(line: "comet lunch 356 yesterday", amount: "356", day: "2026-11-28"),
     .init(line: "вернули 357 за comet lunch", amount: "357", kind: "refund", unclearReturn: true),
-    .init(line: "перевёл с сберика на тинёк 1800", amount: "1800", kind: "transfer", account: "sber", destination: "tbank"),
-    .init(line: "перевёл с сберика на тинёк 1801", amount: "1801", kind: "transfer", account: "sber", destination: "tbank"),
-    .init(line: "перевёл с сберика на тинёк 1802", amount: "1802", kind: "transfer", account: "sber", destination: "tbank"),
-    .init(line: "перевёл с сберика на тинёк 1803", amount: "1803", kind: "transfer", account: "sber", destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1800", amount: "1800", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1801", amount: "1801", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1802", amount: "1802", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1803", amount: "1803", kind: "transfer", account: "sber",
+      destination: "tbank"),
     .init(line: "кофе с овсяным 237р", amount: "237"),
     .init(line: "кофе с овсяным 250 руб", amount: "250"),
     .init(line: "кофе с овсяным 263₽", amount: "263"),

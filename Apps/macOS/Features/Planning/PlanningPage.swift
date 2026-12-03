@@ -129,10 +129,15 @@ enum PlanningType {
 /// is the content's — the window less the sidebar, the form at the right and the margins — and
 /// every threshold grows with the size of the text.
 enum PlanningPageLayout {
+  /// A tablet draws two columns of blocks, never three (Figma 5:76511); the Mac three.
   static func blockColumns(
-    forContent width: CGFloat, fontSize: AppFontSize = .regular, textScale: CGFloat = 1
+    forContent width: CGFloat, fontSize: AppFontSize = .regular, textScale: CGFloat = 1,
+    idiom: LayoutIdiom = .mac
   ) -> Int {
     let card = fontSize.points(fromRegular: PlanningMetrics.cardMinWidth, textScale: textScale)
+    if idiom == .pad {
+      return width >= 2 * card + PlanningMetrics.columnGap ? 2 : 1
+    }
     return width >= 3 * card + 2 * PlanningMetrics.columnGap ? 3 : 1
   }
 
