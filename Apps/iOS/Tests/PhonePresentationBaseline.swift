@@ -83,7 +83,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Planning/PlanningView.swift": 9,
     "Apps/macOS/Features/Planning/RemindersPresentation.swift": 1,
     "Apps/macOS/Features/Planning/RemindersSheet.swift": 1,
-    "Apps/macOS/Features/Planning/ScheduledBlock.swift": 4,
+    "Apps/macOS/Features/Planning/ScheduledBlock.swift": 5,
     "Apps/macOS/Features/Privacy/PrivacyJournalView.swift": 1,
     // The sheet of the shared report joins the journal, storage and export sheets.
     "Apps/macOS/Features/Privacy/PrivacySettingsView.swift": 5,
