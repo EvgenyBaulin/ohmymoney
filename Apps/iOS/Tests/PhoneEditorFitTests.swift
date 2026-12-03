@@ -142,6 +142,56 @@ final class PhoneEditorFitTests: XCTestCase {
       asked.width, width + 0.5, "asked width at \(width)", file: file, line: line)
   }
 
+  func testPhoneSheetFigmaMetrics() {
+    XCTAssertEqual(PhoneEditorMetrics.horizontal, 16)
+    XCTAssertEqual(PhoneEditorMetrics.vertical, 8)
+    XCTAssertEqual(PhoneEditorMetrics.rowGap, 14)
+    XCTAssertEqual(PhoneEditorMetrics.columnGap, 12)
+    XCTAssertEqual(PhoneEditorMetrics.messageRadius, 10)
+    XCTAssertEqual(PhoneEditorMetrics.messagePadding, 12)
+    XCTAssertEqual(PhoneEditorMetrics.dot, 8)
+    XCTAssertEqual(PhoneEditorMetrics.messageGap, 10)
+    XCTAssertEqual(PhoneEditorMetrics.messageText, 12)
+    XCTAssertEqual(FieldPlateMetrics.height, 46)
+    XCTAssertEqual(FieldPlateMetrics.labelGap, 6)
+  }
+
+  func testPhoneSheetKeepsTheFourFigmaRows() throws {
+    let editor = TransactionEditorModel(entry: try savedOperation(), environment: environment)
+    let window = host(
+      DetailsPanel(model: editor.draft, phoneSheet: true, arrangement: .column),
+      size: CGSize(width: 402, height: 1800))
+    let all = elements(in: window)
+    // SwiftUI hands the walk no identifiers here, so the rows are told by the names over their
+    // plates: the narrowest element with that name is the name itself.
+    func frame(_ name: String) throws -> CGRect {
+      try XCTUnwrap(
+        all.filter { $0.label == name && $0.frame.width > 0 }.min { $0.frame.width < $1.frame.width }?
+          .frame,
+        "«\(name)» among \(all.map(\.label))")
+    }
+    let rows = [
+      ["Сумма", "Дата"],
+      ["Категория", "Оценка"],
+      ["Счёт или карта", "Место"],
+      ["Комментарий"],
+    ]
+    var previousBottom: CGFloat = 0
+    for row in rows {
+      let frames = try row.map { try frame($0) }
+      let first = try XCTUnwrap(frames.first)
+      XCTAssertGreaterThan(first.minY, previousBottom, "\(row)")
+      if frames.count == 2 {
+        XCTAssertEqual(first.midY, frames[1].midY, accuracy: 1, "\(row)")
+        XCTAssertLessThan(first.maxX, frames[1].minX, "\(row)")
+      }
+      previousBottom = frames.map(\.maxY).max() ?? previousBottom
+    }
+    // The second column starts at the middle of the sheet: two equal columns 12 apart.
+    let left = try frame("Сумма"), right = try frame("Дата")
+    XCTAssertEqual(right.minX - left.minX, (402 - 12) / 2 + 12, accuracy: 1)
+  }
+
   func testTheEditorFitsAnIPhoneProMaxScreen() throws { try assertEditorFits(width: 440) }
 
   func testTheEditorFitsAnIPhoneProScreen() throws { try assertEditorFits(width: 402) }

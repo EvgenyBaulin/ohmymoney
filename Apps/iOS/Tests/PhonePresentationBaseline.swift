@@ -48,7 +48,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Entry/BeforeTheCountDialog.swift": 1,
     // The split, refund-kind and add-record sheets/forms fit the phone; the refund dialog
     // uses native confirmation controls with a Cancel action.
-    "Apps/macOS/Features/Entry/DetailsPanel.swift": 4,
+    "Apps/macOS/Features/Entry/DetailsPanel.swift": 5,
     "Apps/macOS/Features/Entry/EntryBar.swift": 9,
     "Apps/macOS/Features/Entry/EntryFormEditor.swift": 1,
     "Apps/macOS/Features/Entry/EntryQuestions.swift": 1,

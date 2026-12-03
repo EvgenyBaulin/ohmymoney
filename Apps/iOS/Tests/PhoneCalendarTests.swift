@@ -92,7 +92,9 @@ final class PhoneCalendarTests: XCTestCase {
   func testThePhoneEntryLineIsTheFramesCapsuleStandingEightPointsAboveTheKeyboard() {
     let line = EntryLineMetrics.of(.phone)
     XCTAssertEqual(line.height, 48)
-    XCTAssertEqual(line.send, 34)
+    XCTAssertEqual(line.send, 28)
+    XCTAssertEqual(EntryLineMetrics.phoneTouchTarget, 44)
+    XCTAssertEqual(line.height, EntryLineMetrics.phoneTouchTarget + 2 * line.vertical)
     XCTAssertEqual(line.side, 16)
     XCTAssertEqual(line.leading, 16)
     XCTAssertEqual(line.trailing, 8)

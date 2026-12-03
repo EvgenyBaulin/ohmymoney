@@ -32,8 +32,9 @@ struct EntryLineMetrics: Equatable, Sendable {
         leading: 16, trailing: 16, vertical: 12, gap: 12, icon: 18, send: 24, height: 50,
         text: 13, side: EntryBarMetrics.sideMargin, width: nil)
     case .phone:
+      // Figma 615:52897; the 44 pt hit area leaves 2 pt inside the 48 pt capsule.
       EntryLineMetrics(
-        leading: 16, trailing: 8, vertical: 7, gap: 10, icon: 15, send: 34, height: 48,
+        leading: 16, trailing: 8, vertical: 2, gap: 10, icon: 15, send: 28, height: 48,
         text: 15, side: 16, width: nil)
     case .pad:
       EntryLineMetrics(
@@ -41,6 +42,9 @@ struct EntryLineMetrics: Equatable, Sendable {
         text: 16, side: 16, width: 600)
     }
   }
+
+  /// The minimum hit area for a control inside the phone's capsule.
+  static let phoneTouchTarget: CGFloat = 44
 }
 
 /// The ↓ panel over the line: 20 inside, 12 between its rows, rounded 22; the kinds in a

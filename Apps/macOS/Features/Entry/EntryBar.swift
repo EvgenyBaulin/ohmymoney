@@ -133,6 +133,7 @@ struct EntryBar<Accessory: View>: View {
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.layoutIdiom) private var layoutIdiom
   @FocusState private var focused: Bool
+  @State private var hoversTheLine = false
 
   @State private var text = ""
   @State private var dictation = EntryDictation()
@@ -791,6 +792,11 @@ struct EntryBar<Accessory: View>: View {
               .frame(minWidth: 0, maxWidth: .infinity)
 
             EntryAttachmentButton(environment: environment, iconSize: line.icon)
+              .frame(
+                width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
+                height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
+              )
+              .present(showsExtraSymbols)
 
             // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
             // never the text's. A quiet symbol of the line, as the design draws its symbols.
@@ -805,6 +811,7 @@ struct EntryBar<Accessory: View>: View {
             )
             .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
             .accessibilityIdentifier("entry.question.toggle")
+            .present(showsExtraSymbols)
 
             Button(action: toggleDetails) {
               lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
@@ -837,6 +844,7 @@ struct EntryBar<Accessory: View>: View {
             .disabled(questions.isActive)
             .accessibilityIdentifier("entry.details.toggle")
             .guideTarget("entry.details.toggle")
+            .present(showsExtraSymbols)
 
             dictationButton
 
@@ -848,12 +856,11 @@ struct EntryBar<Accessory: View>: View {
               : EntrySaving.isOffered(line: text, showsDetails: showsDetails)
             Button(action: save) {
               Image(systemName: "arrow.up.circle")
-                .resizable()
-                .scaledToFit()
-                .fontWeight(.medium)
+                .appFont(AppFont.system(size: sendGlyph, weight: .medium))
                 .frame(width: sendGlyph, height: sendGlyph)
                 .frame(width: line.send, height: line.send)
-                .contentShape(Circle())
+                .frame(width: sendTouchTarget, height: sendTouchTarget)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(sendable ? surfaces.accent : surfaces.secondary)
@@ -879,6 +886,7 @@ struct EntryBar<Accessory: View>: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("entry.line.capsule")
         .entryImportDrop(environment)
+        .onHover { hoversTheLine = $0 }
         .glassEffectID("capsule", in: glass)
         // Above the capsule, not under it: the capsule keeps its place at the bottom of the
         // window while the result of a formula or an error comes and goes. It hangs over the
@@ -969,11 +977,24 @@ struct EntryBar<Accessory: View>: View {
     }
   }
 
+  /// The Mac's capsule rests as the design draws it (Figma 346:118360): the sparkles, the words,
+  /// the microphone and the send arrow. The attachment, the question mode and the panel's chevron
+  /// come while the line is used — hovered, focused, typed in, or with the panel or the question
+  /// mode open — so nothing they do is lost. The phone and the tablet keep them always.
+  private var showsExtraSymbols: Bool {
+    idiom != .mac || hoversTheLine || focused || !text.isEmpty || showsDetails
+      || questions.isActive || carriesChoices
+  }
+
   /// The design of the device the line is drawn by.
   private var idiom: LayoutIdiom { LayoutIdiom.resolved(layoutIdiom) }
 
   /// The numbers of the line on this device.
   private var line: EntryLineMetrics { EntryLineMetrics.of(idiom) }
+
+  private var sendTouchTarget: CGFloat {
+    idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.send
+  }
 
   /// The room inside the capsule: the design's, its edge counted in the height.
   private var capsuleInsets: EdgeInsets {
@@ -981,13 +1002,12 @@ struct EntryBar<Accessory: View>: View {
       top: line.vertical, leading: line.leading, bottom: line.vertical, trailing: line.trailing)
   }
 
-  /// The arrow inside the send circle: the whole circle on the Mac, 18 pt in the tablet's
-  /// 32 and 17 in the phone's 34 (`EntryLineMetrics.send`).
+  /// The send symbol: 24 on the Mac, 18 in the tablet's 32 and 28 in the phone's 28 circle.
   private var sendGlyph: CGFloat {
     switch idiom {
     case .mac: line.send
     case .pad: 18
-    case .phone: 20
+    case .phone: line.send
     }
   }
 
@@ -996,6 +1016,10 @@ struct EntryBar<Accessory: View>: View {
     Image(systemName: name)
       .appFont(AppFont.system(size: line.icon - 2, weight: .medium))
       .frame(width: line.icon + 2, height: line.icon + 2)
+      .frame(
+        width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
+        height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
+      )
       .contentShape(Rectangle())
   }
 
@@ -1075,7 +1099,7 @@ struct EntryBar<Accessory: View>: View {
           }
         }
         .padding(10)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+        .background(surfaces.background, in: RoundedRectangle(cornerRadius: 12))
       } else {
         quickSuggestions
       }
@@ -1298,7 +1322,7 @@ struct EntryBar<Accessory: View>: View {
     if let message, message.isError {
       Text(verbatim: message.text(environment))
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(surfaces.negative)
         .padding(.horizontal, captionInset)
         .accessibilityIdentifier("entry.caption")
     } else if let message {

@@ -229,6 +229,18 @@ final class EditorFigmaLayoutTests: SectionFigmaHarness {
     }
   }
 
+  func testTheMacSheetTitleNamesTheOperationAndItsAmount() throws {
+    let cast = try seed()
+    let saved = try entry(cast, note: "Weekly shop", parts: [(cast.groceries, 1_250)])
+    let window = tallWindow(model(for: saved, cast), style: .sheet, width: 1_440, height: 900)
+    let element = try XCTUnwrap(find("editor.sheetTitle", in: window))
+    let title = try XCTUnwrap(element.accessibilityLabel?() as? String)
+    let amount = environment.money.exact(AmountE4(whole: 1_250), currency: .rub)
+    XCTAssertTrue(title.contains("Weekly shop"), title)
+    XCTAssertTrue(title.contains(amount), title)
+    window.contentView = nil
+  }
+
   /// The last field scrolls clear of the foot: the scrolling fields end with room under them.
   func testTheFieldsScrollClearOfTheFoot() {
     XCTAssertGreaterThanOrEqual(TransactionEditor.scrollEndInset, 16)
