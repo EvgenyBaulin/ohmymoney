@@ -33,11 +33,9 @@ enum NavItem: String, CaseIterable, Hashable, Sendable, Identifiable {
     }
   }
 
-  /// The name under the symbol in the bottom bar of the phone: the section's own name, but for
-  /// Planning, which the design calls «План» there (Figma 54:3627). A name too long for its tab
-  /// wraps onto a second line (`NavBarButton`) instead of being shrunk.
+  /// The name under the symbol in the bottom bar of the phone. A long name wraps onto a second
+  /// line (`NavBarButton`) instead of being shrunk (0649).
   var phoneBarKey: (key: String, table: String) {
-    if self == .planning { return ("phone.tab.planning", "Phone") }
     return (titleKey, titleTable ?? "Common")
   }
 

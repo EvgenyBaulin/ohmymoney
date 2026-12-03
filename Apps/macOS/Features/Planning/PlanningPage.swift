@@ -211,7 +211,8 @@ enum PlanningTab: String, CaseIterable, Identifiable {
 /// button «+ Добавить ▾», whose menu holds the six forms. The questions of the screen — «Хватит
 /// ли?», «Что если…», the warranties — wait in the quiet menu before it, and «Изменить», the
 /// order of the blocks, is a button of its own between the two (Figma 607:125806).
-/// On a phone's width the large title of the design stands alone with one menu at its right.
+/// On a phone the title and edit action use the shared header style; the other actions remain in
+/// menus.
 struct PlanningHeader: View {
   @Dependency(\.environment) private var environment
   @Environment(\.openWindow) private var openWindow
@@ -247,6 +248,16 @@ struct PlanningHeader: View {
           // The phone: the round menu of the shell's actions beside it (the navigation bar,
           // which held them, is hidden).
           if let phoneMenu { phoneMenu }
+          #if os(iOS)
+            PhoneHeaderTextButton(
+              title: PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment),
+              identifier: "planning.edit"
+            ) {
+              editing.toggle()
+            }
+          #else
+            editButton
+          #endif
         } else {
           HStack(spacing: StyleMetrics.headerButtonGap) {
             moreMenu
@@ -299,7 +310,7 @@ struct PlanningHeader: View {
     }
   }
 
-  /// The questions of the screen; on a phone's one menu the order of the blocks is among them.
+  /// The questions of the screen; the phone's order control is the header button.
   @ViewBuilder
   private var questionItems: some View {
     Button(environment.language("afford.title", table: "WhatIf")) { asksAfford = true }
@@ -312,12 +323,6 @@ struct PlanningHeader: View {
       .accessibilityIdentifier("planning.utilities")
     Button(ChallengeText.t("challenges.title", environment)) { showsChallenges = true }
       .accessibilityIdentifier("planning.challenges")
-    if compact {
-      Button(PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment)) {
-        editing.toggle()
-      }
-      .accessibilityIdentifier("planning.edit")
-    }
   }
 
   /// «Изменить» / «Готово»: the order of the blocks. The neutral fill of the header, 13 medium,
@@ -372,7 +377,7 @@ struct PlanningHeader: View {
     .accessibilityIdentifier("planning.more")
   }
 
-  /// One round button on a phone: the forms first, then the questions and the order.
+  /// The phone's round menu: forms first, then questions; editing stays in the header.
   private var actionsMenu: some View {
     Menu {
       Section { addItems }

@@ -16,7 +16,7 @@ final class TouchScreensFigmaTests: XCTestCase {
 
   func testThePhonesOverviewStacksEverythingTenApart() {
     let phone = OverviewPageMetrics.phone
-    XCTAssertEqual(phone.side, PhoneMetrics.screenMargin, "the content 20 from the sides")
+    XCTAssertEqual(phone.side, PhoneMetrics.screenMargin, "the content 16 from the sides")
     XCTAssertEqual(phone.stackGap, 10)
     XCTAssertEqual(phone.groupGap, 10)
     XCTAssertEqual(phone.nameGap, 10)
@@ -27,11 +27,12 @@ final class TouchScreensFigmaTests: XCTestCase {
 
   func testThePhonesTitleRowIsThirtyFourBoldTwelveUnderTheBar() {
     let phone = OverviewPageMetrics.phone
-    XCTAssertEqual(phone.top, 12)
+    XCTAssertEqual(phone.top, PhoneMetrics.headerTop)
     XCTAssertEqual(phone.titlePoints, 34)
     XCTAssertEqual(phone.titleFont.points(at: .regular), 34)
-    // 8 under the row and 11 to the content: 19 from the title to the main card.
-    XCTAssertEqual(phone.titleBottom + phone.stackGap, 19)
+    // 8 under the row and 10 to the content: 18 from the title to the main card.
+    XCTAssertEqual(phone.titleBottom, PhoneMetrics.headerBottom)
+    XCTAssertEqual(phone.titleBottom + phone.stackGap, 18)
     XCTAssertEqual(OverviewTitleType.phoneAction.points(at: .regular), 15)
   }
 

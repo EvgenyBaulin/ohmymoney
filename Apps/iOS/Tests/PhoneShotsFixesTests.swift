@@ -136,7 +136,7 @@ final class PhoneShotsFixesTests: XCTestCase {
     XCTAssertEqual(size(true, "Планирование").height, size(false, "Обзор").height)
     // The pill is as tall as the tab: the symbol and the name are inside it.
     XCTAssertEqual(size(true, "Обзор").height, NavBarButton.tabHeight)
-    XCTAssertGreaterThanOrEqual(NavBarButton.labelPointSize, 9)
+    XCTAssertEqual(NavBarButton.labelPointSize, 10)
   }
 
   /// The names of the bar fit their tab in two lines at the four text sizes: none is cut or
@@ -153,7 +153,7 @@ final class PhoneShotsFixesTests: XCTestCase {
         } + [environment.language("phone.tab.more", table: "Phone")]
       for size in [AppFontSize.small, .regular, .large, .xlarge] {
         let font = UIFont.systemFont(
-          ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .medium)
+          ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .semibold)
         for width in [CGFloat(375), 402, 440] {
           let tab = (width - 2 * PhoneMetrics.barSideMargin - 2 * PhoneTabBar.innerPadding) / 5
           let room = tab - 2 * NavBarButton.horizontalPadding(isActive: false, labelsOnAll: true)
@@ -169,15 +169,14 @@ final class PhoneShotsFixesTests: XCTestCase {
     }
   }
 
-  /// The Planning tab is called «План» on the phone (Figma 54:3627); every other tab keeps its
-  /// section's own name.
-  func testThePlanningTabIsCalledPlanOnThePhone() {
+  /// The Planning tab keeps its full name and wraps instead of truncating (0649).
+  func testThePlanningTabKeepsItsFullNameOnThePhone() {
     let environment = AppEnvironment()
     let before = environment.language.choice
     defer { environment.language.choice = before }
     environment.language.choice = .russian
     let name = NavItem.planning.phoneBarKey
-    XCTAssertEqual(environment.language(name.key, table: name.table), "План")
+    XCTAssertEqual(environment.language(name.key, table: name.table), "Планирование")
     for item in NavItem.allCases where item != .planning {
       XCTAssertEqual(item.phoneBarKey.key, item.titleKey)
     }
@@ -191,7 +190,7 @@ final class PhoneShotsFixesTests: XCTestCase {
     let room = tab - 2 * NavBarButton.horizontalPadding(isActive: false, labelsOnAll: true)
     for size in [AppFontSize.regular, .xlarge] {
       let font = UIFont.systemFont(
-        ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .medium)
+        ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .semibold)
       func lines(_ title: String) -> Int {
         let box = (title as NSString).boundingRect(
           with: CGSize(width: room, height: .greatestFiniteMagnitude),

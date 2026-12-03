@@ -309,8 +309,7 @@ struct PhoneRoot: View {
   }
 
   /// Overview has the large title of the design with «Изменить» on its row, scrolling with the
-  /// tiles (the navigation bar is hidden); undo, the eye, a new calculation and the rest of what
-  /// the Mac's toolbar holds are one menu.
+  /// tiles; the navigation bar is hidden.
   private var overviewPage: some View {
     NavigationStack {
       PhoneContent(
@@ -324,7 +323,7 @@ struct PhoneRoot: View {
         OverviewTitleRow(
           title: environment.language("section.overview"),
           trailing: AnyView(
-            OverviewTitleActions(deps: deps, router: router, screen: overviewScreen)))
+            OverviewTitleActions(deps: deps, screen: overviewScreen)))
       )
       // The row starts at the top: the navigation bar is hidden.
       .toolbarVisibility(.hidden, for: .navigationBar)
@@ -548,53 +547,45 @@ extension View {
   }
 }
 
-/// The navigation bar of Overview: «Изменить» (while editing «Готово») in words, and one round
-/// menu with the rest — undo, the amounts, a new calculation, reconciliation, a trip, Analytics
-/// and Reports.
+/// The one action of Overview's title row: «Изменить» or «Готово» (Figma 5:8097).
 struct OverviewTitleActions: View {
   let deps: AppDependencies
-  let router: PhoneRouter
   let screen: OverviewScreen
   @Environment(\.themeSurfaces) private var surfaces
 
   var body: some View {
     let environment = deps.environment
-    HStack(spacing: 12) {
-      // «Изменить» of the frame (5:8097): 15 medium in the primary ink.
-      if screen.isEditing {
-        Button {
-          screen.done()
-        } label: {
-          Text(verbatim: environment.language("overview.edit.done", table: "Overview"))
-            .phoneTouchLabel(height: 18, width: 24)
-        }
-        .buttonStyle(.plain)
-        .phoneTouchLayout(height: 18, width: 24)
-        .appFont(OverviewTitleType.phoneDone)
-        .foregroundStyle(surfaces.primary)
-        .accessibilityIdentifier("overview.edit.done")
-      } else {
-        Button {
-          screen.edit()
-        } label: {
-          Text(verbatim: environment.language("overview.edit", table: "Overview"))
-            .phoneTouchLabel(height: 18, width: 24)
-        }
-        .buttonStyle(.plain)
-        .phoneTouchLayout(height: 18, width: 24)
-        .appFont(OverviewTitleType.phoneAction)
-        .foregroundStyle(surfaces.primary)
-        .accessibilityIdentifier("overview.edit")
+    if screen.isEditing {
+      Button {
+        screen.done()
+      } label: {
+        Text(verbatim: environment.language("overview.edit.done", table: "Overview"))
+          .phoneTouchLabel(height: 18, width: 24)
       }
-      PhoneActionsMenu(deps: deps, router: router)
+      .buttonStyle(.plain)
+      .phoneTouchLayout(height: 18, width: 24)
+      .appFont(OverviewTitleType.phoneDone)
+      .foregroundStyle(surfaces.primary)
+      .accessibilityIdentifier("overview.edit.done")
+    } else {
+      Button {
+        screen.edit()
+      } label: {
+        Text(verbatim: environment.language("overview.edit", table: "Overview"))
+          .phoneTouchLabel(height: 18, width: 24)
+      }
+      .buttonStyle(.plain)
+      .phoneTouchLayout(height: 18, width: 24)
+      .appFont(OverviewTitleType.phoneAction)
+      .foregroundStyle(surfaces.primary)
+      .accessibilityIdentifier("overview.edit")
     }
   }
 }
 
 /// The buttons of the title row of the tablet's Overview (5:76205), as the Mac's header draws
 /// them: the grey «Изменить» (while editing the orange «Готово») and the one orange «Новая
-/// операция», which does what ⌘N does. What the phone keeps in its round menu is in the
-/// navigation bar above (`phoneToolbar`).
+/// операция», which does what ⌘N does. The phone uses `OverviewTitleActions`.
 struct PadOverviewTitleActions: View {
   let deps: AppDependencies
   let screen: OverviewScreen
