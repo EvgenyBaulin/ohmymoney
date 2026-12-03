@@ -440,7 +440,6 @@ public final class AppEnvironment {
   /// The exchange with the owner's other devices. Only the real database has one; a data set,
   /// the demo and the test host read `nil` and never record or write a journal.
   var sync: SyncCoordinator?
-  @ObservationIgnored var syncFolders: SyncProtectedFolders?
   /// The folder the owner picked for mirrored copies, usually inside iCloud Drive. The test
   /// host is the app itself, in the owner's container: it keeps a key of its own, so no test
   /// opens the owner's folder, saves its bookmark again or mirrors a synthetic copy into it.
@@ -551,7 +550,6 @@ public final class AppEnvironment {
       backupFolder.release(previous)
     }
     mirrorFolder = url
-    syncFolders?.setMirror(url)
     mirrorFolderUnavailable = false
     if let backups {
       Task { await backups.setMirror(url) }
@@ -1086,7 +1084,6 @@ public final class AppEnvironment {
     if let mirror = mirrorFolder {
       backupFolder.release(mirror)
       mirrorFolder = nil
-      syncFolders?.setMirror(nil)
     }
     stack = nil
     state = .starting

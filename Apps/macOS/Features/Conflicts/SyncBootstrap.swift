@@ -1,20 +1,20 @@
 import AppCore
 import Foundation
 
-/// The snapshot of the folder as the owner is offered it.
+/// The iCloud snapshot offered to an empty device.
 struct SyncSnapshotOffer: Equatable {
   var madeAt: Date
-  /// The device that wrote the snapshot (its identifier; the folder carries no name).
+  /// Only the device identifier is carried by snapshot metadata.
   var deviceId: String
 
   /// The first characters of the identifier, enough to tell two devices apart.
   var deviceLabel: String { String(deviceId.prefix(8)) }
 }
 
-/// Where «Загрузить данные из папки» stands. A plain value: the screens only draw it.
+/// Plain state keeps snapshot loading independent of how each platform draws it.
 enum SyncBootstrapState: Equatable {
   case idle
-  /// A snapshot is in the folder and this device holds none of the owner's books.
+  /// Loading is offered only while this device has no owner data.
   case offered(SyncSnapshotOffer)
   case loading
   /// Staged: the next launch puts it in place.

@@ -4,7 +4,7 @@ import XCTest
 
 @testable import OhMyMoney
 
-/// «Загрузить данные из папки»: what the screen is told and says. Synthetic data only.
+/// iCloud snapshots can bootstrap an empty device without selecting a folder.
 @MainActor
 final class SyncBootstrapTests: XCTestCase {
   @MainActor
@@ -12,13 +12,13 @@ final class SyncBootstrapTests: XCTestCase {
     func conflictsAppeared(count: Int, title: String, body: String) {}
   }
 
-  private var folder: URL!
+  private var folder = FileManager.default.temporaryDirectory
   private var stacks: [DatabaseStack] = []
-  private var keys: [String] = []
+  private var transport = CloudFileTestTransport()
   /// Staging a snapshot leaves a mark in the defaults the next exchange reads; in the shared
   /// ones it would outlive this class and make another test's first exchange drop its outbox.
   private var suiteName = ""
-  private var defaults: UserDefaults!
+  private var defaults = UserDefaults.standard
 
   override func setUp() async throws {
     suiteName = "tests.sync.bootstrap.ui.defaults.\(UUID().uuidString)"
@@ -30,20 +30,22 @@ final class SyncBootstrapTests: XCTestCase {
 
   override func tearDown() async throws {
     defaults.removePersistentDomain(forName: suiteName)
-    for key in keys { UserDefaults.standard.removeObject(forKey: key) }
     try? FileManager.default.removeItem(at: folder)
     for stack in stacks { try? stack.close() }
     stacks = []
-    keys = []
+    transport = CloudFileTestTransport()
   }
 
   private func coordinator(_ device: String, stack: DatabaseStack) throws -> SyncCoordinator {
-    let key = "tests.sync.bootstrap.ui.\(UUID().uuidString)"
-    keys.append(key)
-    let exchange = try SyncExchange(writer: stack.writer, deviceId: device, deviceName: device)
+    let key = try XCTUnwrap(SyncKey(bytes: Array(0..<32)))
+    let store = InMemorySyncKeyStore(key)
+    let exchange = try SyncExchange(
+      writer: stack.writer, deviceId: device, deviceName: device,
+      journalCodec: RecoveryPayloadCodec(store: store, purpose: .journal),
+      snapshotCodec: RecoveryPayloadCodec(store: store, purpose: .snapshot))
     return SyncCoordinator(
-      exchange: exchange, bookmarks: BookmarkStore(key: key), notifier: Silent(),
-      defaults: defaults)
+      exchange: exchange, notifier: Silent(), defaults: defaults,
+      snapshotCodec: RecoveryPayloadCodec(store: store, purpose: .snapshot))
   }
 
   private func makeStack() throws -> DatabaseStack {
@@ -119,15 +121,15 @@ final class SyncBootstrapTests: XCTestCase {
     let macStack = try makeStack()
     try owner(macStack)
     let mac = try coordinator("mac", stack: macStack)
-    XCTAssertEqual(mac.choose(folder: folder), .accepted)
+    mac.setWiredRemoteFolder(TransportExchangeFolder(transport: transport), thenSync: false)
     await mac.syncNow()
 
     let phoneStack = try makeStack()
     let phone = try coordinator("phone", stack: phoneStack)
     await phone.lookForSnapshot()
-    XCTAssertEqual(phone.bootstrap, .idle, "no folder: nothing is offered")
+    XCTAssertEqual(phone.bootstrap, .idle, "no transport: nothing is offered")
     // No exchange of its own yet: it would race the offer by filling the empty device.
-    XCTAssertEqual(phone.choose(folder: folder, thenSync: false), .accepted)
+    phone.setWiredRemoteFolder(TransportExchangeFolder(transport: transport), thenSync: false)
     await phone.lookForSnapshot()
     guard case .offered(let offer) = phone.bootstrap else {
       return XCTFail("expected an offer, got \(phone.bootstrap)")
@@ -156,22 +158,20 @@ final class SyncBootstrapTests: XCTestCase {
     let macStack = try makeStack()
     try owner(macStack)
     let mac = try coordinator("mac", stack: macStack)
-    XCTAssertEqual(mac.choose(folder: folder), .accepted)
+    mac.setWiredRemoteFolder(TransportExchangeFolder(transport: transport), thenSync: false)
     await mac.syncNow()
 
     let busyStack = try makeStack()
     try owner(busyStack)
     let busy = try coordinator("busy", stack: busyStack)
-    XCTAssertEqual(busy.choose(folder: folder), .accepted)
+    busy.setWiredRemoteFolder(TransportExchangeFolder(transport: transport), thenSync: false)
     await busy.lookForSnapshot()
     XCTAssertEqual(busy.bootstrap, .idle)
   }
 
-  func testAFolderWithoutASnapshotSaysSo() async throws {
-    let shared = folder.appendingPathComponent("empty", isDirectory: true)
-    try FileManager.default.createDirectory(at: shared, withIntermediateDirectories: true)
+  func testICloudWithoutASnapshotSaysSo() async throws {
     let phone = try coordinator("phone", stack: try makeStack())
-    XCTAssertEqual(phone.choose(folder: shared), .accepted)
+    phone.setWiredRemoteFolder(TransportExchangeFolder(transport: transport), thenSync: false)
     await phone.lookForSnapshot()
     XCTAssertEqual(phone.bootstrap, .result(.noSnapshot))
     XCTAssertEqual(

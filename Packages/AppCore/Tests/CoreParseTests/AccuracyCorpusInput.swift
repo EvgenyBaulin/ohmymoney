@@ -17,6 +17,7 @@ private struct AccuracyLine: Sendable {
   var card = "nil"
   var merchant = "nil"
   var payingFor = "nil"
+  var beneficiary: String? = nil
   var destination = "nil"
   var unclearReturn = false
   var ambiguous: String? = nil
@@ -71,6 +72,9 @@ struct AccuracyCorpusInputTests {
         "unclearReturn": String(read.unclearReturn),
         "payingFor": paying, "destination": name(read.transfer?.toAccountId),
       ]
+      if let beneficiary = item.beneficiary {
+        #expect(name(read.personId) == beneficiary)
+      }
       report.record(
         item.line, got: got,
         expected: [
@@ -83,20 +87,81 @@ struct AccuracyCorpusInputTests {
     report.finish(
       "input",
       floors: [
-        "account": 261,
-        "amount": 261,
-        "card": 261,
-        "currency": 261,
-        "day": 261,
-        "destination": 261,
-        "merchant": 261,
-        "payingFor": 261,
-        "type": 261,
-        "unclearReturn": 261,
+        "account": 313,
+        "amount": 313,
+        "card": 313,
+        "currency": 313,
+        "day": 313,
+        "destination": 313,
+        "merchant": 313,
+        "payingFor": 313,
+        "type": 313,
+        "unclearReturn": 313,
       ])
   }
 
   private static let lines: [AccuracyLine] = [
+    .init(line: "звёздный чай 2*150", amount: "300"),
+    .init(line: "звёздный чай 1 250,50", amount: "1250.5"),
+    .init(line: "звёздный чай 1.5к", amount: "1500"),
+    .init(line: "звёздный чай 351 позавчера", amount: "351", day: "2026-11-27"),
+    .init(line: "звёздный чай 352 в пятницу", amount: "352", day: "2026-11-27"),
+    .init(line: "звёздный чай 353 12.11", amount: "353", day: "2026-11-12"),
+    .init(line: "звёздный чай $12", amount: "12", currency: "USD"),
+    .init(line: "звёздный чай 14 €", amount: "14", currency: "EUR"),
+    .init(line: "звёздный чай 1540 тенге", amount: "1540", currency: "KZT"),
+    .init(line: "звёздный чай 355 для Маши", amount: "355", beneficiary: "Masha"),
+    .init(line: "звёздный чай 356 yesterday", amount: "356", day: "2026-11-28"),
+    .init(line: "вернули 357 за звёздный чай", amount: "357", kind: "refund", unclearReturn: true),
+    .init(line: "лунные булочки 2*150", amount: "300"),
+    .init(line: "лунные булочки 1 250,50", amount: "1250.5"),
+    .init(line: "лунные булочки 1.5к", amount: "1500"),
+    .init(line: "лунные булочки 351 позавчера", amount: "351", day: "2026-11-27"),
+    .init(line: "лунные булочки 352 в пятницу", amount: "352", day: "2026-11-27"),
+    .init(line: "лунные булочки 353 12.11", amount: "353", day: "2026-11-12"),
+    .init(line: "лунные булочки $12", amount: "12", currency: "USD"),
+    .init(line: "лунные булочки 14 €", amount: "14", currency: "EUR"),
+    .init(line: "лунные булочки 1540 тенге", amount: "1540", currency: "KZT"),
+    .init(line: "лунные булочки 355 для Маши", amount: "355", beneficiary: "Masha"),
+    .init(line: "лунные булочки 356 yesterday", amount: "356", day: "2026-11-28"),
+    .init(
+      line: "вернули 357 за лунные булочки", amount: "357", kind: "refund", unclearReturn: true),
+    .init(line: "nebula tea 2*150", amount: "300"),
+    .init(line: "nebula tea 1 250,50", amount: "1250.5"),
+    .init(line: "nebula tea 1.5к", amount: "1500"),
+    .init(line: "nebula tea 351 позавчера", amount: "351", day: "2026-11-27"),
+    .init(line: "nebula tea 352 в пятницу", amount: "352", day: "2026-11-27"),
+    .init(line: "nebula tea 353 12.11", amount: "353", day: "2026-11-12"),
+    .init(line: "nebula tea $12", amount: "12", currency: "USD"),
+    .init(line: "nebula tea 14 €", amount: "14", currency: "EUR"),
+    .init(line: "nebula tea 1540 тенге", amount: "1540", currency: "KZT"),
+    .init(line: "nebula tea 355 для Маши", amount: "355", beneficiary: "Masha"),
+    .init(line: "nebula tea 356 yesterday", amount: "356", day: "2026-11-28"),
+    .init(line: "вернули 357 за nebula tea", amount: "357", kind: "refund", unclearReturn: true),
+    .init(line: "comet lunch 2*150", amount: "300"),
+    .init(line: "comet lunch 1 250,50", amount: "1250.5"),
+    .init(line: "comet lunch 1.5к", amount: "1500"),
+    .init(line: "comet lunch 351 позавчера", amount: "351", day: "2026-11-27"),
+    .init(line: "comet lunch 352 в пятницу", amount: "352", day: "2026-11-27"),
+    .init(line: "comet lunch 353 12.11", amount: "353", day: "2026-11-12"),
+    .init(line: "comet lunch $12", amount: "12", currency: "USD"),
+    .init(line: "comet lunch 14 €", amount: "14", currency: "EUR"),
+    .init(line: "comet lunch 1540 тенге", amount: "1540", currency: "KZT"),
+    .init(line: "comet lunch 355 для Маши", amount: "355", beneficiary: "Masha"),
+    .init(line: "comet lunch 356 yesterday", amount: "356", day: "2026-11-28"),
+    .init(line: "вернули 357 за comet lunch", amount: "357", kind: "refund", unclearReturn: true),
+    .init(
+      line: "перевёл с сберика на тинёк 1800", amount: "1800", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1801", amount: "1801", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1802", amount: "1802", kind: "transfer", account: "sber",
+      destination: "tbank"),
+    .init(
+      line: "перевёл с сберика на тинёк 1803", amount: "1803", kind: "transfer", account: "sber",
+      destination: "tbank"),
     .init(line: "кофе с овсяным 237р", amount: "237"),
     .init(line: "кофе с овсяным 250 руб", amount: "250"),
     .init(line: "кофе с овсяным 263₽", amount: "263"),
