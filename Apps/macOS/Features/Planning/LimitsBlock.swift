@@ -136,7 +136,7 @@ struct PlanningPhoneLimitRow: View {
             .appFont(PlanningPhoneMetrics.row)
             .lineLimit(1)
           Spacer(minLength: 0)
-          Text(verbatim: environment.money.exactRatio(line.spent, of: line.available))
+          Text(verbatim: environment.money.roundedRatio(line.spent, of: line.available))
             .appFont(PlanningPhoneMetrics.amount)
             .fixedSize()
         }

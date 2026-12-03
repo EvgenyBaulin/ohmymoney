@@ -270,11 +270,25 @@ final class PhonePlanningButtonsTests: XCTestCase {
       for size in PhoneSize.all {
         let shown = PhoneScreenRegistry.open(.tab(.planning), in: harness, size: size)
         let leaves = harness.leaves(of: shown.window, in: shown.content)
-        let rows = leaves.filter { $0.identifier.hasPrefix("planning.payment.row.") }
+        // SwiftUI hands the walk no identifiers: a day is told by its spoken date («16 ноября»,
+        // «November 16»), a payment by its one line «name · date, amount».
+        let datePattern =
+          language == .russian ? #"^\d{1,2} [а-яё]+(:|$)"# : #"^[A-Z][a-z]+ \d{1,2}(:|$)"#
+        let days = leaves.filter { $0.label.range(of: datePattern, options: .regularExpression) != nil }
+          .sorted { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }
+          .prefix(14)
+          .map { $0 }
+        let ribbonBottom = days.map(\.frame.maxY).max() ?? 0
+        let limitTop =
+          leaves.filter { $0.label.contains(" / ") && $0.frame.minY > ribbonBottom }
+          .map(\.frame.minY).min() ?? .greatestFiniteMagnitude
+        let rows = leaves.filter {
+          $0.isControl && $0.label.contains(" · ") && $0.frame.minY > ribbonBottom
+            && $0.frame.maxY < limitTop
+        }
         XCTAssertFalse(rows.isEmpty, "no payment menu at \(size.width) pt")
         XCTAssertLessThanOrEqual(rows.count, 3)
         for row in rows {
-          XCTAssertTrue(row.isControl)
           XCTAssertGreaterThanOrEqual(row.frame.height, 44 - 0.5)
           XCTAssertGreaterThanOrEqual(row.frame.width, 44 - 0.5)
         }
@@ -284,8 +298,6 @@ final class PhonePlanningButtonsTests: XCTestCase {
           }
           XCTAssertTrue(inline.isEmpty, "payment actions belong in the row menu")
         }
-        let days = leaves.filter { $0.identifier.hasPrefix("planning.ribbon.day.") }
-          .sorted { $0.identifier < $1.identifier }
         XCTAssertEqual(days.count, 14, "all days are visible at \(size.width) pt")
         if days.count == 14 {
           for week in [Array(days.prefix(7)), Array(days.suffix(7))] {

@@ -14,6 +14,7 @@ struct PlanningRibbonView: View {
   @Environment(\.appTheme) private var theme
   @Environment(\.windowWidth) private var windowWidth
   @Environment(\.layoutIdiom) private var idiom
+  @Environment(\.dynamicTypeSize) private var typeSize
   let ribbon: PlanningRibbon
   let open: (CalendarPlan) -> Void
   var showAll: (() -> Void)? = nil
@@ -33,6 +34,10 @@ struct PlanningRibbonView: View {
   private var phoneDesign: Bool {
     PlanningPageLayout.usesPhoneDesign(width: windowWidth, idiom: LayoutIdiom.resolved(idiom))
   }
+
+  /// Two rows of seven, as the design draws them; at the accessibility text sizes seven cells
+  /// no longer fit a phone's width, and the days scroll in one row instead.
+  private var twoWeeks: Bool { phoneDesign && !typeSize.isAccessibilitySize }
 
   var body: some View {
     VStack(alignment: .leading, spacing: PlanningMetrics.cardGap(compact: compact)) {
@@ -62,7 +67,7 @@ struct PlanningRibbonView: View {
           .appFont(PlanningType.cardLink)
           .secondaryInk()
       }
-      if phoneDesign {
+      if twoWeeks {
         VStack(spacing: PlanningPhoneMetrics.cardGap) {
           ForEach(Array(Self.phoneRows(ribbon).enumerated()), id: \.offset) { index, days in
             HStack(spacing: PlanningPhoneMetrics.dayGap) {
