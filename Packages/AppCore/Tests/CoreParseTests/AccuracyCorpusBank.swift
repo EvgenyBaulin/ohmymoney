@@ -40,31 +40,35 @@ struct AccuracyCorpusBankTests {
     scan.finish(
       "bank-scan",
       floors: [
-        "amount": 168,
-        "bank": 168,
-        "card": 168,
-        "currency": 168,
-        "day": 168,
-        "merchant": 168,
-        "type": 168,
+        "amount": 240,
+        "bank": 240,
+        "card": 240,
+        "currency": 240,
+        "day": 240,
+        "merchant": 240,
+        "type": 240,
       ])
     formats.finish(
       "sms-formats",
       floors: [
-        "amount": 168,
-        "bank": 168,
-        "card": 168,
-        "currency": 168,
-        "day": 168,
-        "merchant": 168,
-        "type": 168,
+        "amount": 240,
+        "bank": 240,
+        "card": 240,
+        "currency": 240,
+        "day": 240,
+        "merchant": 240,
+        "type": 240,
       ])
   }
 
   @Test func declinedPayments() {
     for bank in ["Сбер", "Т-Банк", "Альфа-Банк", "ВТБ", "Озон Банк", "Яндекс Банк"] {
-      for status in ["Операция отклонена", "Недостаточно средств"] {
-        let text = "\(bank): Карта *9042. Покупка 712,35 ₽. COMET GARDEN. \(status). Доступно 18,43 ₽"
+      for status in [
+        "Операция отклонена", "Недостаточно средств", "Payment declined", "Insufficient funds",
+        "Платёж отклонен", "Платеж отклонён",
+      ] {
+        let text =
+          "\(bank): Карта *9042. Покупка 712,35 ₽. COMET GARDEN. \(status). Доступно 18,43 ₽"
         #expect(BankTextParser().parse(text) == nil)
       }
     }
@@ -81,54 +85,576 @@ struct AccuracyCorpusBankTests {
   }
 
   private static let lines: [AccuracyBankLine] = [
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "RUB", operation: "refund", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "EUR", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Сбер: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽", bank: "sber", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "RUB", operation: "refund", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "EUR", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Т-Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽", bank: "tbank", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "RUB", operation: "refund", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "EUR", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽", bank: "alfa", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "RUB", operation: "refund", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "EUR", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 ВТБ: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽", bank: "vtb", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "RUB", operation: "refund", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "EUR", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Озон Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽", bank: "ozon", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "RUB", operation: "refund", merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "EUR", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil", tail: "9042", day: "2026-11-25"),
-    .init(text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽", bank: "yandex", amount: "712.35", currency: "RUB", operation: "purchase", merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284.\nPurchase 211.25 USD.\nPETAL RADIO.\nДоступно 9321.50 ₽",
+      bank: "sber", amount: "211.25", currency: "USD", operation: "purchase",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284. Refund 212.25 EUR. PETAL RADIO. Доступно 9321.50 ₽",
+      bank: "sber", amount: "212.25", currency: "EUR", operation: "refund", merchant: "PETAL RADIO",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Сбер: Карта *6284.\nSalary 213.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "sber", amount: "213.25", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284. Cash withdrawal 214.25 RUB. ATM. Доступно 9321.50 ₽",
+      bank: "sber", amount: "214.25", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Сбер: Карта *6284.\nFee 215.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "sber", amount: "215.25", currency: "RUB", operation: "fee", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284. Перевод с карты на карту 216.25 ₽. Доступно 9321.50 ₽",
+      bank: "sber", amount: "216.25", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284.\nОплата СБП ТУМАНЦВЕТ 217.25 ₽.\nДоступно 9321.50 ₽",
+      bank: "sber", amount: "217.25", currency: "RUB", operation: "purchase", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284. Отмена операции покупки 218.25 ₽. ТУМАНЦВЕТ. Зачислено на карту. Доступно 9321.50 ₽",
+      bank: "sber", amount: "218.25", currency: "RUB", operation: "refund", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284.\nПокупка 219.25 €.\nPETAL CLOUD.\nДоступно 9321.50 ₽",
+      bank: "sber", amount: "219.25", currency: "EUR", operation: "purchase",
+      merchant: "PETAL CLOUD", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Сбер: Карта *6284. Оплата 220.25 ₽. Сплит. Доступно 9321.50 ₽",
+      bank: "sber", amount: "220.25", currency: "RUB", operation: "purchase", merchant: "Сплит",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Сбер: Карта *6284.\nОплата 221.25 ₽.\nДолями.\nДоступно 9321.50 ₽",
+      bank: "sber", amount: "221.25", currency: "RUB", operation: "purchase", merchant: "Долями",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Сбер: Карта *6284. Перевод по номеру телефона получателю Элия Ф. 222.25 ₽. Доступно 9321.50 ₽",
+      bank: "sber", amount: "222.25", currency: "RUB", operation: "transferOut",
+      merchant: "Элия Ф.", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284.\nPurchase 251.25 USD.\nPETAL RADIO.\nДоступно 9321.50 ₽",
+      bank: "tbank", amount: "251.25", currency: "USD", operation: "purchase",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284. Refund 252.25 EUR. PETAL RADIO. Доступно 9321.50 ₽",
+      bank: "tbank", amount: "252.25", currency: "EUR", operation: "refund",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Т-Банк: Карта *6284.\nSalary 253.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "tbank", amount: "253.25", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284. Cash withdrawal 254.25 RUB. ATM. Доступно 9321.50 ₽",
+      bank: "tbank", amount: "254.25", currency: "RUB", operation: "cashWithdrawal",
+      merchant: "nil", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Т-Банк: Карта *6284.\nFee 255.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "tbank", amount: "255.25", currency: "RUB", operation: "fee", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284. Перевод с карты на карту 256.25 ₽. Доступно 9321.50 ₽",
+      bank: "tbank", amount: "256.25", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284.\nОплата СБП ТУМАНЦВЕТ 257.25 ₽.\nДоступно 9321.50 ₽",
+      bank: "tbank", amount: "257.25", currency: "RUB", operation: "purchase",
+      merchant: "ТУМАНЦВЕТ", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284. Отмена операции покупки 258.25 ₽. ТУМАНЦВЕТ. Зачислено на карту. Доступно 9321.50 ₽",
+      bank: "tbank", amount: "258.25", currency: "RUB", operation: "refund", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284.\nПокупка 259.25 €.\nPETAL CLOUD.\nДоступно 9321.50 ₽",
+      bank: "tbank", amount: "259.25", currency: "EUR", operation: "purchase",
+      merchant: "PETAL CLOUD", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Т-Банк: Карта *6284. Оплата 260.25 ₽. Сплит. Доступно 9321.50 ₽",
+      bank: "tbank", amount: "260.25", currency: "RUB", operation: "purchase", merchant: "Сплит",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Т-Банк: Карта *6284.\nОплата 261.25 ₽.\nДолями.\nДоступно 9321.50 ₽",
+      bank: "tbank", amount: "261.25", currency: "RUB", operation: "purchase", merchant: "Долями",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Т-Банк: Карта *6284. Перевод по номеру телефона получателю Элия Ф. 262.25 ₽. Доступно 9321.50 ₽",
+      bank: "tbank", amount: "262.25", currency: "RUB", operation: "transferOut",
+      merchant: "Элия Ф.", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284.\nPurchase 291.25 USD.\nPETAL RADIO.\nДоступно 9321.50 ₽",
+      bank: "alfa", amount: "291.25", currency: "USD", operation: "purchase",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284. Refund 292.25 EUR. PETAL RADIO. Доступно 9321.50 ₽",
+      bank: "alfa", amount: "292.25", currency: "EUR", operation: "refund", merchant: "PETAL RADIO",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Альфа-Банк: Карта *6284.\nSalary 293.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "alfa", amount: "293.25", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284. Cash withdrawal 294.25 RUB. ATM. Доступно 9321.50 ₽",
+      bank: "alfa", amount: "294.25", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Альфа-Банк: Карта *6284.\nFee 295.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "alfa", amount: "295.25", currency: "RUB", operation: "fee", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284. Перевод с карты на карту 296.25 ₽. Доступно 9321.50 ₽",
+      bank: "alfa", amount: "296.25", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284.\nОплата СБП ТУМАНЦВЕТ 297.25 ₽.\nДоступно 9321.50 ₽",
+      bank: "alfa", amount: "297.25", currency: "RUB", operation: "purchase", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284. Отмена операции покупки 298.25 ₽. ТУМАНЦВЕТ. Зачислено на карту. Доступно 9321.50 ₽",
+      bank: "alfa", amount: "298.25", currency: "RUB", operation: "refund", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284.\nПокупка 299.25 €.\nPETAL CLOUD.\nДоступно 9321.50 ₽",
+      bank: "alfa", amount: "299.25", currency: "EUR", operation: "purchase",
+      merchant: "PETAL CLOUD", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Альфа-Банк: Карта *6284. Оплата 300.25 ₽. Сплит. Доступно 9321.50 ₽",
+      bank: "alfa", amount: "300.25", currency: "RUB", operation: "purchase", merchant: "Сплит",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284.\nОплата 301.25 ₽.\nДолями.\nДоступно 9321.50 ₽",
+      bank: "alfa", amount: "301.25", currency: "RUB", operation: "purchase", merchant: "Долями",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Альфа-Банк: Карта *6284. Перевод по номеру телефона получателю Элия Ф. 302.25 ₽. Доступно 9321.50 ₽",
+      bank: "alfa", amount: "302.25", currency: "RUB", operation: "transferOut",
+      merchant: "Элия Ф.", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 ВТБ: Карта *6284.\nPurchase 331.25 USD.\nPETAL RADIO.\nДоступно 9321.50 ₽",
+      bank: "vtb", amount: "331.25", currency: "USD", operation: "purchase",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 ВТБ: Карта *6284. Refund 332.25 EUR. PETAL RADIO. Доступно 9321.50 ₽",
+      bank: "vtb", amount: "332.25", currency: "EUR", operation: "refund", merchant: "PETAL RADIO",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 ВТБ: Карта *6284.\nSalary 333.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "vtb", amount: "333.25", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 ВТБ: Карта *6284. Cash withdrawal 334.25 RUB. ATM. Доступно 9321.50 ₽",
+      bank: "vtb", amount: "334.25", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 ВТБ: Карта *6284.\nFee 335.25 RUB.\nДоступно 9321.50 ₽", bank: "vtb",
+      amount: "335.25", currency: "RUB", operation: "fee", merchant: "nil", tail: "6284",
+      day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 ВТБ: Карта *6284. Перевод с карты на карту 336.25 ₽. Доступно 9321.50 ₽",
+      bank: "vtb", amount: "336.25", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 ВТБ: Карта *6284.\nОплата СБП ТУМАНЦВЕТ 337.25 ₽.\nДоступно 9321.50 ₽",
+      bank: "vtb", amount: "337.25", currency: "RUB", operation: "purchase", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 ВТБ: Карта *6284. Отмена операции покупки 338.25 ₽. ТУМАНЦВЕТ. Зачислено на карту. Доступно 9321.50 ₽",
+      bank: "vtb", amount: "338.25", currency: "RUB", operation: "refund", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 ВТБ: Карта *6284.\nПокупка 339.25 €.\nPETAL CLOUD.\nДоступно 9321.50 ₽",
+      bank: "vtb", amount: "339.25", currency: "EUR", operation: "purchase",
+      merchant: "PETAL CLOUD", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 ВТБ: Карта *6284. Оплата 340.25 ₽. Сплит. Доступно 9321.50 ₽",
+      bank: "vtb", amount: "340.25", currency: "RUB", operation: "purchase", merchant: "Сплит",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 ВТБ: Карта *6284.\nОплата 341.25 ₽.\nДолями.\nДоступно 9321.50 ₽",
+      bank: "vtb", amount: "341.25", currency: "RUB", operation: "purchase", merchant: "Долями",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 ВТБ: Карта *6284. Перевод по номеру телефона получателю Элия Ф. 342.25 ₽. Доступно 9321.50 ₽",
+      bank: "vtb", amount: "342.25", currency: "RUB", operation: "transferOut", merchant: "Элия Ф.",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284.\nPurchase 371.25 USD.\nPETAL RADIO.\nДоступно 9321.50 ₽",
+      bank: "ozon", amount: "371.25", currency: "USD", operation: "purchase",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284. Refund 372.25 EUR. PETAL RADIO. Доступно 9321.50 ₽",
+      bank: "ozon", amount: "372.25", currency: "EUR", operation: "refund", merchant: "PETAL RADIO",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Озон Банк: Карта *6284.\nSalary 373.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "ozon", amount: "373.25", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284. Cash withdrawal 374.25 RUB. ATM. Доступно 9321.50 ₽",
+      bank: "ozon", amount: "374.25", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Озон Банк: Карта *6284.\nFee 375.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "ozon", amount: "375.25", currency: "RUB", operation: "fee", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284. Перевод с карты на карту 376.25 ₽. Доступно 9321.50 ₽",
+      bank: "ozon", amount: "376.25", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284.\nОплата СБП ТУМАНЦВЕТ 377.25 ₽.\nДоступно 9321.50 ₽",
+      bank: "ozon", amount: "377.25", currency: "RUB", operation: "purchase", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284. Отмена операции покупки 378.25 ₽. ТУМАНЦВЕТ. Зачислено на карту. Доступно 9321.50 ₽",
+      bank: "ozon", amount: "378.25", currency: "RUB", operation: "refund", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284.\nПокупка 379.25 €.\nPETAL CLOUD.\nДоступно 9321.50 ₽",
+      bank: "ozon", amount: "379.25", currency: "EUR", operation: "purchase",
+      merchant: "PETAL CLOUD", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Озон Банк: Карта *6284. Оплата 380.25 ₽. Сплит. Доступно 9321.50 ₽",
+      bank: "ozon", amount: "380.25", currency: "RUB", operation: "purchase", merchant: "Сплит",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284.\nОплата 381.25 ₽.\nДолями.\nДоступно 9321.50 ₽",
+      bank: "ozon", amount: "381.25", currency: "RUB", operation: "purchase", merchant: "Долями",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Озон Банк: Карта *6284. Перевод по номеру телефона получателю Элия Ф. 382.25 ₽. Доступно 9321.50 ₽",
+      bank: "ozon", amount: "382.25", currency: "RUB", operation: "transferOut",
+      merchant: "Элия Ф.", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284.\nPurchase 411.25 USD.\nPETAL RADIO.\nДоступно 9321.50 ₽",
+      bank: "yandex", amount: "411.25", currency: "USD", operation: "purchase",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284. Refund 412.25 EUR. PETAL RADIO. Доступно 9321.50 ₽",
+      bank: "yandex", amount: "412.25", currency: "EUR", operation: "refund",
+      merchant: "PETAL RADIO", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Яндекс Банк: Карта *6284.\nSalary 413.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "yandex", amount: "413.25", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284. Cash withdrawal 414.25 RUB. ATM. Доступно 9321.50 ₽",
+      bank: "yandex", amount: "414.25", currency: "RUB", operation: "cashWithdrawal",
+      merchant: "nil", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Яндекс Банк: Карта *6284.\nFee 415.25 RUB.\nДоступно 9321.50 ₽",
+      bank: "yandex", amount: "415.25", currency: "RUB", operation: "fee", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284. Перевод с карты на карту 416.25 ₽. Доступно 9321.50 ₽",
+      bank: "yandex", amount: "416.25", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284.\nОплата СБП ТУМАНЦВЕТ 417.25 ₽.\nДоступно 9321.50 ₽",
+      bank: "yandex", amount: "417.25", currency: "RUB", operation: "purchase",
+      merchant: "ТУМАНЦВЕТ", tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284. Отмена операции покупки 418.25 ₽. ТУМАНЦВЕТ. Зачислено на карту. Доступно 9321.50 ₽",
+      bank: "yandex", amount: "418.25", currency: "RUB", operation: "refund", merchant: "ТУМАНЦВЕТ",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284.\nПокупка 419.25 €.\nPETAL CLOUD.\nДоступно 9321.50 ₽",
+      bank: "yandex", amount: "419.25", currency: "EUR", operation: "purchase",
+      merchant: "PETAL CLOUD", tail: "6284", day: "2026-11-24"),
+    .init(
+      text: "24.11.2026 08:31 Яндекс Банк: Карта *6284. Оплата 420.25 ₽. Сплит. Доступно 9321.50 ₽",
+      bank: "yandex", amount: "420.25", currency: "RUB", operation: "purchase", merchant: "Сплит",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284.\nОплата 421.25 ₽.\nДолями.\nДоступно 9321.50 ₽",
+      bank: "yandex", amount: "421.25", currency: "RUB", operation: "purchase", merchant: "Долями",
+      tail: "6284", day: "2026-11-24"),
+    .init(
+      text:
+        "24.11.2026 08:31 Яндекс Банк: Карта *6284. Перевод по номеру телефона получателю Элия Ф. 422.25 ₽. Доступно 9321.50 ₽",
+      bank: "yandex", amount: "422.25", currency: "RUB", operation: "transferOut",
+      merchant: "Элия Ф.", tail: "6284", day: "2026-11-24"),
+
+    .init(
+      text:
+        "25.11.2026 09:17 Сбер: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Сбер: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "RUB", operation: "refund",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Сбер: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "RUB", operation: "transferOut",
+      merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 Сбер: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Сбер: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 Сбер: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "EUR", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Сбер: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Сбер: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "sber", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Т-Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Т-Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "RUB", operation: "refund",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Т-Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "RUB", operation: "transferOut",
+      merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 Т-Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Т-Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "RUB", operation: "cashWithdrawal",
+      merchant: "nil", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Т-Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "EUR", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Т-Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Т-Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "tbank", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Альфа-Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Альфа-Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "RUB", operation: "refund",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Альфа-Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "RUB", operation: "transferOut",
+      merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 Альфа-Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Альфа-Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Альфа-Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "EUR", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Альфа-Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Альфа-Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "alfa", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 ВТБ: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "vtb", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 ВТБ: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "vtb", amount: "712.35", currency: "RUB", operation: "refund", merchant: "КОМЕТНЫЙ САД",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 ВТБ: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "vtb", amount: "712.35", currency: "RUB", operation: "transferOut",
+      merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 ВТБ: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽", bank: "vtb",
+      amount: "712.35", currency: "RUB", operation: "income", merchant: "nil", tail: "9042",
+      day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 ВТБ: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽",
+      bank: "vtb", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 ВТБ: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽",
+      bank: "vtb", amount: "712.35", currency: "EUR", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 ВТБ: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "vtb", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 ВТБ: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "vtb", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Озон Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Озон Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "RUB", operation: "refund",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Озон Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "RUB", operation: "transferOut",
+      merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 Озон Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Озон Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "RUB", operation: "cashWithdrawal", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Озон Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "EUR", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Озон Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Озон Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "ozon", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Яндекс Банк: Карта *9042. Покупка 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Яндекс Банк: Карта *9042. Возврат покупки 712,35 ₽. КОМЕТНЫЙ САД. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "RUB", operation: "refund",
+      merchant: "КОМЕТНЫЙ САД", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Яндекс Банк: Карта *9042. Перевод по номеру телефона получателю Зория Ф. 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "RUB", operation: "transferOut",
+      merchant: "Зория Ф.", tail: "9042", day: "2026-11-25"),
+    .init(
+      text: "25.11.2026 09:17 Яндекс Банк: Карта *9042. Зарплата 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "RUB", operation: "income", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Яндекс Банк: Карта *9042. Снятие наличных 712,35 ₽. Банкомат. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "RUB", operation: "cashWithdrawal",
+      merchant: "nil", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Яндекс Банк: Карта *9042. Оплата 712,35 €, COMET GARDEN. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "EUR", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Яндекс Банк: Карта *9042. Перевод с карты на карту 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "RUB", operation: "transferOut", merchant: "nil",
+      tail: "9042", day: "2026-11-25"),
+    .init(
+      text:
+        "25.11.2026 09:17 Яндекс Банк: Карта *9042. Оплата СБП COMET GARDEN 712,35 ₽. Доступно 9218,43 ₽",
+      bank: "yandex", amount: "712.35", currency: "RUB", operation: "purchase",
+      merchant: "COMET GARDEN", tail: "9042", day: "2026-11-25"),
     .init(
       text: "Сбер: Карта *7301. Покупка 1 341,40 ₽. ЛУНОБУЛКА. Доступно 48 719,23 ₽",
       bank: "sber",

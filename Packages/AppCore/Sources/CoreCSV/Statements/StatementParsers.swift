@@ -49,10 +49,12 @@ public enum StatementImporter {
     var firstCells: [String] = []
     var recognised: StatementProfile?
     var recognisedDelimiter = ";"
-    let delimiters = [";", ",", "\t"] + profiles.compactMap { profile -> String? in
-      guard case .delimited(let layout) = profile.layout else { return nil }
-      return layout.delimiter
-    }
+    let delimiters =
+      [";", ",", "\t"]
+      + profiles.compactMap { profile -> String? in
+        guard case .delimited(let layout) = profile.layout else { return nil }
+        return layout.delimiter
+      }
     var tried = Set<String>()
     for separator in delimiters where tried.insert(separator).inserted {
       guard let delimiter = separator.unicodeScalars.first else { continue }

@@ -110,7 +110,7 @@ final class PhoneCalendarTests: XCTestCase {
     XCTAssertEqual(PhoneEntryButton.sideMargin, PhoneMetrics.screenMargin)
     XCTAssertEqual(PhoneEntryButton.gapAboveBar, 10)
     XCTAssertEqual(
-      PhoneEntryButton.bottomPadding(placement: .bottom, barHeight: 66 + 6), 72 + 10 - 6)
+      PhoneEntryButton.bottomPadding(placement: .bottom, barHeight: 66), 66 + 10)
   }
 
   private func draw(

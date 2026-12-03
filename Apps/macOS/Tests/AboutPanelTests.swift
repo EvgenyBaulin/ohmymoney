@@ -35,7 +35,8 @@ final class AboutPanelTests: XCTestCase {
       XCTAssertTrue(text.contains("GRDB.swift 7.11.1"), text)
       XCTAssertTrue(text.contains("Permission is hereby granted"))
       XCTAssertTrue(
-        text.hasPrefix(choice == .russian ? "Благодарности" : "Acknowledgements"), "libraries first")
+        text.hasPrefix(choice == .russian ? "Благодарности" : "Acknowledgements"), "libraries first"
+      )
     }
     XCTAssertEqual(Licenses.all.first?.name, "GRDB.swift")
     #if APPSTORE

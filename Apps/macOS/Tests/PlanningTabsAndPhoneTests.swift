@@ -158,7 +158,8 @@ final class PlanningTabsAndPhoneTests: XCTestCase {
     for gone in ["planning.free", "planning.tabs", "planning.subtitle", "planning.addButton"] {
       XCTAssertNil(find(gone, in: window), "\(gone) on a phone's width")
     }
-    XCTAssertNotNil(find("planning.actions", in: window), "one menu at the title's right")
+    XCTAssertNotNil(find("planning.actions", in: window), "the menu remains at the title's right")
+    XCTAssertNotNil(find("planning.edit", in: window), "editing is a header action (0684)")
     XCTAssertNotNil(find("planning.ribbon.days", in: window))
     let payments = try XCTUnwrap(frame("planning.card.payments", in: window))
     let limits = try XCTUnwrap(frame("planning.card.limits", in: window))

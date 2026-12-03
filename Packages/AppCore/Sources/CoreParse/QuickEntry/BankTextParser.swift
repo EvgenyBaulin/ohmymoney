@@ -57,9 +57,11 @@ public struct BankTextParser: Sendable {
 
   // A declined attempt has no money movement even when it contains purchase words and a balance.
   private static func isDeclined(_ text: String) -> Bool {
-    let lower = text.lowercased()
-    return ["операция отклонена", "платеж отклонен", "платёж отклонён",
-      "недостаточно средств", "payment declined", "insufficient funds"].contains {
+    let lower = text.lowercased().replacingOccurrences(of: "ё", with: "е")
+    return [
+      "операция отклонена", "платеж отклонен",
+      "недостаточно средств", "payment declined", "insufficient funds",
+    ].contains {
       lower.contains($0)
     }
   }

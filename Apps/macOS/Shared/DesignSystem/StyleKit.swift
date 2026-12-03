@@ -13,10 +13,40 @@ import SwiftUI
 /// of every screen, the floating bar of the sections and the «+» above it, so nothing sits at the
 /// very edge of the glass. The iPad and the Mac keep their own margins.
 enum PhoneMetrics {
-  /// The margin at each side of a page, of the bar and of the «+».
-  static let screenMargin: CGFloat = 20
-  /// The room under the floating bar, over the bottom of the safe area.
-  static let barBottomMargin: CGFloat = 12
+  /// The margin at each side of a page and of the page header: 16 (Figma 56:40592, cards of 5:8097
+  /// at x = 16 of 440).
+  static let screenMargin: CGFloat = 16
+
+  // The page header (Figma 56:40592): a large title and one action, 12 above and 8 below.
+  static let headerTop: CGFloat = 12
+  static let headerBottom: CGFloat = 8
+  static let headerTitlePoints: CGFloat = 34
+  static let headerActionPoints: CGFloat = 15
+
+  // The bar of the tabs (Figma 54:3627 / 56:40604): 396 × 66 of 440, radius 32.
+  /// The margin of the bar at each side of the screen (x = 22).
+  static let barSideMargin: CGFloat = 22
+  /// The bar's bottom edge from the bottom edge of the screen (936 of 956).
+  static let barBottomMargin: CGFloat = 20
+  static let barHeight: CGFloat = 66
+  static let barRadius: CGFloat = 32
+  static let barPaddingHorizontal: CGFloat = 7
+  static let barPaddingVertical: CGFloat = 5
+  static let barGap: CGFloat = 3
+  /// One tab: 56 high, radius 25, a 22 pt icon and a 10 pt name 2 below it.
+  static let tabHeight: CGFloat = 56
+  static let tabRadius: CGFloat = 25
+  static let tabIcon: CGFloat = 22
+  static let tabIconGap: CGFloat = 2
+  static let tabLabelPoints: CGFloat = 10
+
+  // The round «+» (Figma 628:52359): 56, its glyph 16.9667 of 26 (Figma 561:99260), the shadow
+  // 0 / 4 / 8 at 16 %, 10 above the bar and 16 from the right edge.
+  static let plusDiameter: CGFloat = 56
+  static let plusGap: CGFloat = 10
+  static let plusShadowOpacity: Double = 0.16
+  static let plusShadowRadius: CGFloat = 8
+  static let plusShadowY: CGFloat = 4
 }
 
 enum StyleMetrics {

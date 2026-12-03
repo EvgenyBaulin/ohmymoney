@@ -33,11 +33,10 @@ enum NavItem: String, CaseIterable, Hashable, Sendable, Identifiable {
     }
   }
 
-  /// The name under the symbol in the bottom bar of the phone: the same as `titleKey` on every
-  /// device. A name too long for its tab wraps onto a second line (`NavBarButton`) instead of
-  /// being shortened or shrunk.
+  /// The name under the symbol in the bottom bar of the phone. A long name wraps onto a second
+  /// line (`NavBarButton`) instead of being shrunk (0649).
   var phoneBarKey: (key: String, table: String) {
-    (titleKey, titleTable ?? "Common")
+    return (titleKey, titleTable ?? "Common")
   }
 
   /// Line symbols only: the bar draws outlines, and the active one is told by its pill.
