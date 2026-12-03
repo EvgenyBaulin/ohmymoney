@@ -216,7 +216,8 @@ enum PlanningTab: String, CaseIterable, Identifiable {
 /// button «+ Добавить ▾», whose menu holds the six forms. The questions of the screen — «Хватит
 /// ли?», «Что если…», the warranties — wait in the quiet menu before it, and «Изменить», the
 /// order of the blocks, is a button of its own between the two (Figma 607:125806).
-/// On a phone's width the large title of the design stands alone with one menu at its right.
+/// On a phone the title and edit action use the shared header style; the other actions remain in
+/// menus.
 struct PlanningHeader: View {
   @Dependency(\.environment) private var environment
   @Environment(\.openWindow) private var openWindow
@@ -247,7 +248,19 @@ struct PlanningHeader: View {
           .accessibilityIdentifier("planning.title")
         Spacer(minLength: 8)
         if compact {
+          // The phone: the screen's own menu and «Изменить», as the design draws the header
+          // (Figma 5:7751); the shell's actions are in «Ещё», as on Overview.
           actionsMenu
+          #if os(iOS)
+            PhoneHeaderTextButton(
+              title: PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment),
+              identifier: "planning.edit"
+            ) {
+              editing.toggle()
+            }
+          #else
+            editButton
+          #endif
         } else {
           HStack(spacing: StyleMetrics.headerButtonGap) {
             moreMenu
@@ -256,6 +269,11 @@ struct PlanningHeader: View {
           }
         }
       }
+      #if os(iOS)
+        // The page header of the phone (Figma 56:40592): 12 above, 8 below.
+        .padding(.top, compact ? PhoneMetrics.headerTop : 0)
+        .padding(.bottom, compact ? PhoneMetrics.headerBottom : 0)
+      #endif
       // A phone's frame has no subtitle: the free sum's line stands under the title.
       if !compact {
         Text(verbatim: Self.subtitle(environment))
@@ -270,10 +288,10 @@ struct PlanningHeader: View {
     .sheet(isPresented: $showsChallenges) { ChallengesScreen().handingOver(dependencies) }
   }
 
-  /// The title as the design sets it: 22 bold on the Mac, the large title on touch devices.
+  /// The title as the design sets it: 22 bold on the Mac, 34 bold on touch devices (Figma 56:40592).
   private static var titleFont: AppFont {
     #if os(iOS)
-      .largeTitle.bold()
+      .system(size: PhoneMetrics.headerTitlePoints, weight: .bold)
     #else
       PlanningType.title
     #endif
@@ -295,7 +313,7 @@ struct PlanningHeader: View {
     }
   }
 
-  /// The questions of the screen; on a phone's one menu the order of the blocks is among them.
+  /// The questions of the screen; the phone's order control is the header button.
   @ViewBuilder
   private var questionItems: some View {
     Button(environment.language("afford.title", table: "WhatIf")) { asksAfford = true }
@@ -308,12 +326,6 @@ struct PlanningHeader: View {
       .accessibilityIdentifier("planning.utilities")
     Button(ChallengeText.t("challenges.title", environment)) { showsChallenges = true }
       .accessibilityIdentifier("planning.challenges")
-    if compact {
-      Button(PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment)) {
-        editing.toggle()
-      }
-      .accessibilityIdentifier("planning.edit")
-    }
   }
 
   /// «Изменить» / «Готово»: the order of the blocks. The neutral fill of the header, 13 medium,
@@ -368,7 +380,7 @@ struct PlanningHeader: View {
     .accessibilityIdentifier("planning.more")
   }
 
-  /// One round button on a phone: the forms first, then the questions and the order.
+  /// The phone's round menu: forms first, then questions; editing stays in the header.
   private var actionsMenu: some View {
     Menu {
       Section { addItems }

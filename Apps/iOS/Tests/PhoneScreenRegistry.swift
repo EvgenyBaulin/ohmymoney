@@ -125,6 +125,19 @@ private struct PhoneShellHost<Page: View>: View {
   }
 }
 
+/// The entry slot of a page whose entry line is not on show. The app's `entryBar` answers with a
+/// branch of a condition there, never with a bare `EmptyView`; a bare one put in the
+/// `safeAreaInset` of `PhoneContent` makes SwiftUI give the List of «Операции», which stands
+/// under its header, no height at all — no day rows, only the spinner's place. So the harness
+/// fills the slot the way the app does: an optional view that is absent.
+struct NoEntryLine: View {
+  var shown = false
+
+  var body: some View {
+    if shown { Color.clear.frame(height: 0) }
+  }
+}
+
 /// The sheets the phone's root hangs on its content, over an empty page.
 private struct PhoneSheetsHost: View {
   let deps: AppDependencies
@@ -156,6 +169,8 @@ enum PhoneScreenRegistry {
           PhoneContent(
             deps: deps, actions: actions,
             content: { OverviewView(actions: actions, screen: screen) },
+            // Still the bare slot its reference pictures were recorded with: with `NoEntryLine`
+            // the title row above the cards loses its fade (0.6 % of the picture).
             entry: { EmptyView() }
           )
           .environment(\.overviewEditsInChrome, true)
@@ -163,10 +178,36 @@ enum PhoneScreenRegistry {
             \.overviewTitleRow,
             OverviewTitleRow(
               title: environment.language("section.overview"),
-              trailing: AnyView(OverviewTitleActions(deps: deps, router: router, screen: screen)))
+              trailing: AnyView(OverviewTitleActions(deps: deps, screen: screen)))
           )
           .toolbarVisibility(.hidden, for: .navigationBar)
           .navigationBarTitleDisplayMode(.inline)
+        })
+    case .operations where idiom == .phone:
+      // As `PhoneRoot.page` builds it: the design's header over the content, no navigation bar.
+      page = AnyView(
+        NavigationStack {
+          VStack(spacing: 0) {
+            PhoneScreenHeader(
+              title: environment.language("section.operations"), deps: deps, router: router)
+            PhoneContent(
+              deps: deps, actions: actions,
+              content: {
+                OperationsScreen(deps: deps, actions: actions, state: OperationsScreenState())
+              },
+              entry: { NoEntryLine() }
+            )
+          }
+          .toolbarVisibility(.hidden, for: .navigationBar)
+        })
+    case .planning where idiom == .phone:
+      // Planning draws its own header, as `PhoneRoot.page` hosts it.
+      page = AnyView(
+        NavigationStack {
+          PhoneContent(
+            deps: deps, actions: actions, content: { PlanningView() }, entry: { NoEntryLine() }
+          )
+          .toolbarVisibility(.hidden, for: .navigationBar)
         })
     case .operations:
       page = AnyView(
@@ -176,7 +217,7 @@ enum PhoneScreenRegistry {
             content: {
               OperationsScreen(deps: deps, actions: actions, state: OperationsScreenState())
             },
-            entry: { EmptyView() }
+            entry: { NoEntryLine() }
           )
           .navigationTitle(environment.language("section.operations"))
           .navigationBarTitleDisplayMode(.inline)
@@ -186,7 +227,7 @@ enum PhoneScreenRegistry {
       page = AnyView(
         NavigationStack {
           PhoneContent(
-            deps: deps, actions: actions, content: { PlanningView() }, entry: { EmptyView() }
+            deps: deps, actions: actions, content: { PlanningView() }, entry: { NoEntryLine() }
           )
           .navigationTitle(environment.language("section.planning"))
           .navigationBarTitleDisplayMode(.inline)
@@ -194,7 +235,7 @@ enum PhoneScreenRegistry {
         })
     case .accounts:
       page = AnyView(
-        AccountsTab(deps: deps, router: router, actions: actions, entry: { EmptyView() }))
+        AccountsTab(deps: deps, router: router, actions: actions, entry: { NoEntryLine() }))
     case .more:
       page = AnyView(
         MoreTab(

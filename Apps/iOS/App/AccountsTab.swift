@@ -85,7 +85,27 @@ struct AccountsTab<Entry: View>: View {
     }
   }
 
+  /// The list of accounts: on a phone under the page header of the design, with the navigation
+  /// bar hidden (a screen pushed over it keeps the system bar and its way back); on a tablet
+  /// under the system bar.
+  @ViewBuilder
   private var sidebar: some View {
+    if sizeClass == .compact {
+      VStack(spacing: 0) {
+        PhoneScreenHeader(
+          title: environment.language("accounts.section.accounts", table: "Accounts"),
+          deps: deps, router: router)
+        accountsList
+      }
+      .toolbarVisibility(.hidden, for: .navigationBar)
+    } else {
+      accountsList
+        .navigationTitle(environment.language("accounts.section.accounts", table: "Accounts"))
+        .phoneToolbar(deps: deps, router: router)
+    }
+  }
+
+  private var accountsList: some View {
     List(
       selection: Binding<SidebarItem?>(
         get: { shown },
@@ -103,8 +123,6 @@ struct AccountsTab<Entry: View>: View {
       }
     }
     .accountsSidebarPresentations(model, selection: $selection)
-    .navigationTitle(environment.language("accounts.section.accounts", table: "Accounts"))
-    .phoneToolbar(deps: deps, router: router)
   }
 
   private var accountContent: some View {

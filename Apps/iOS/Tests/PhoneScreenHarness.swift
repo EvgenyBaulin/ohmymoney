@@ -1,3 +1,4 @@
+import Accessibility
 import AppCore
 import AppDatabase
 import SwiftUI
@@ -20,6 +21,8 @@ struct AXLeaf {
   /// Inside a scroll view that scrolls sideways: such content may stand partly off the screen.
   let scrollsSideways: Bool
   let element: NSObject
+  /// A data point of a chart: its frame is a VoiceOver focus box around the mark, not layout.
+  var inChart = false
 
   var isControl: Bool { traits.contains(.button) || traits.contains(.link) }
 }
@@ -44,7 +47,8 @@ enum AXTree {
     enable()
     var found: [AXLeaf] = []
     var seen = Set<ObjectIdentifier>()
-    visit(root, window: window, sideways: false, depth: 0, found: &found, seen: &seen)
+    visit(
+      root, window: window, sideways: false, inChart: false, depth: 0, found: &found, seen: &seen)
     // SwiftUI keeps its scroll views inside the one hosting view, so a leaf has no scroll view
     // above it in the accessibility tree: it stands in one when its middle lies in the window
     // frame of a view that scrolls sideways.
@@ -58,7 +62,8 @@ enum AXTree {
       return AXLeaf(
         label: leaf.label, identifier: leaf.identifier, frame: leaf.frame, value: leaf.value,
         hint: leaf.hint,
-        traits: leaf.traits, scrollsSideways: true, element: leaf.element)
+        traits: leaf.traits, scrollsSideways: true, element: leaf.element,
+        inChart: leaf.inChart)
     }
   }
 
@@ -73,11 +78,15 @@ enum AXTree {
   }
 
   private static func visit(
-    _ object: NSObject, window: UIWindow, sideways: Bool, depth: Int,
+    _ object: NSObject, window: UIWindow, sideways: Bool, inChart: Bool, depth: Int,
     found: inout [AXLeaf], seen: inout Set<ObjectIdentifier>
   ) {
     guard depth < 60, seen.insert(ObjectIdentifier(object)).inserted else { return }
     var sideways = sideways
+    // Swift Charts hands VoiceOver a chart container (an audio graph) over its data points.
+    let inChart =
+      inChart || (object as? AXChart)?.accessibilityChartDescriptor != nil
+      || String(describing: type(of: object)).contains("Chart")
     if let view = object as? UIView {
       if view.isHidden || view.alpha < 0.01 { return }
       if let scroll = view as? UIScrollView, scroll.contentSize.width > scroll.bounds.width + 1 {
@@ -94,7 +103,8 @@ enum AXTree {
             x: frame.minX - window.frame.minX, y: frame.minY - window.frame.minY,
             width: frame.width, height: frame.height),
           value: object.accessibilityValue ?? "", hint: object.accessibilityHint ?? "",
-          traits: object.accessibilityTraits, scrollsSideways: sideways, element: object))
+          traits: object.accessibilityTraits, scrollsSideways: sideways, element: object,
+          inChart: inChart))
       return
     }
     let count = object.accessibilityElementCount()
@@ -102,8 +112,8 @@ enum AXTree {
       for index in 0..<count {
         if let child = object.accessibilityElement(at: index) as? NSObject {
           visit(
-            child, window: window, sideways: sideways, depth: depth + 1, found: &found,
-            seen: &seen)
+            child, window: window, sideways: sideways, inChart: inChart, depth: depth + 1,
+            found: &found, seen: &seen)
         }
       }
       return
@@ -111,7 +121,8 @@ enum AXTree {
     if let view = object as? UIView {
       for sub in view.subviews {
         visit(
-          sub, window: window, sideways: sideways, depth: depth + 1, found: &found, seen: &seen)
+          sub, window: window, sideways: sideways, inChart: inChart, depth: depth + 1,
+          found: &found, seen: &seen)
       }
     }
   }
@@ -193,6 +204,9 @@ final class PhoneHarness {
     } else {
       compute = ComputeStore(calendar: .system, rebuildsInline: true)
     }
+    // AppLaunch hands each ledger of the pipeline to the store; these screens are hosted without
+    // it, so the harness makes that connection itself, as the app does.
+    compute.onSnapshot = { [store] snapshot in store.show(snapshot.ledger) }
     let harness = PhoneHarness(
       environment: environment, store: store, compute: compute, session: session,
       directory: directory, dataDirectoryBefore: before)
@@ -358,6 +372,36 @@ final class PhoneHarness {
     }
   }
 
+  /// Waits, giving the main actor back between looks, until no spinner shows and `ready` holds.
+  /// «Операции» filters off the main thread and lands its first page on the main actor; a
+  /// nested run loop inside an async test never lets that landing run, a suspension does.
+  func waitForLoadingToFinish(
+    _ window: UIWindow, timeout: TimeInterval = 10, until ready: () -> Bool = { true }
+  ) async -> Bool {
+    let deadline = Date().addingTimeInterval(timeout)
+    while true {
+      window.layoutIfNeeded()
+      if !hasVisibleProgressIndicator(in: window, window: window), ready() { return true }
+      guard Date() < deadline else { return false }
+      do {
+        try await Task.sleep(for: .milliseconds(20))
+      } catch {
+        return false
+      }
+    }
+  }
+
+  private func hasVisibleProgressIndicator(in view: UIView, window: UIWindow) -> Bool {
+    guard !view.isHidden, view.alpha > 0.01 else { return false }
+    let frame = view.convert(view.bounds, to: window)
+    if frame.intersects(pictureBounds(of: window)), !frame.isEmpty,
+      view is UIActivityIndicatorView || view is UIProgressView
+    {
+      return true
+    }
+    return view.subviews.contains { hasVisibleProgressIndicator(in: $0, window: window) }
+  }
+
   /// Runs the loop until the tree of the window has stood still for a few passes: a screen that
   /// loads, animates or lays out lazily is looked at only once it has come to rest.
   func settleStable(_ window: UIWindow, limit: Int = 100) {
@@ -409,11 +453,17 @@ struct PhoneLayoutAudit {
     let slack: CGFloat = 0.5
     for leaf in leaves where leaf.frame.width >= 1 && leaf.frame.height >= 1 {
       let name = "«\(leaf.label.prefix(40))»"
-      if !leaf.scrollsSideways,
-        leaf.frame.minX < -slack || leaf.frame.maxX > size.width + slack
-      {
+      // A data point of a chart is a VoiceOver focus box centred on its mark, a slot wide: the
+      // last month's box may overhang the edge while the mark itself is drawn inside the plot.
+      let chartPoint = leaf.inChart || leaf.identifier.hasPrefix("chart.")
+      let outside =
+        chartPoint
+        ? leaf.frame.midX < 0 || leaf.frame.midX > size.width
+        : leaf.frame.minX < -slack || leaf.frame.maxX > size.width + slack
+      if !leaf.scrollsSideways, outside {
         found.append(
-          "\(name) leaves the width: x \(Int(leaf.frame.minX)) … \(Int(leaf.frame.maxX))")
+          "\(name) leaves the width: x \(Int(leaf.frame.minX)) … \(Int(leaf.frame.maxX))"
+            + " (\(type(of: leaf.element)))")
       }
     }
     // A page that stops short of the right margin was laid out for a narrower window than it

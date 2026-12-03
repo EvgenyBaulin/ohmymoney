@@ -136,12 +136,12 @@ final class PhoneShotsFixesTests: XCTestCase {
     XCTAssertEqual(size(true, "Планирование").height, size(false, "Обзор").height)
     // The pill is as tall as the tab: the symbol and the name are inside it.
     XCTAssertEqual(size(true, "Обзор").height, NavBarButton.tabHeight)
-    XCTAssertGreaterThanOrEqual(NavBarButton.labelPointSize, 9)
+    XCTAssertEqual(NavBarButton.labelPointSize, 10)
   }
 
-  /// The names of the bar fit their tab in two lines at the four text sizes: none is cut or
-  /// shrunk. A name that fits a line stays on one; «Планирование» takes two.
-  func testEveryNameFitsItsTabInTwoLinesAtEveryTextSize() {
+  /// The names of the bar fit their tab on one line at the four text sizes: a name that does not
+  /// fit at its size («Планирование») is drawn smaller, never cut or broken mid-word.
+  func testEveryNameFitsItsTabOnOneLineAtEveryTextSize() {
     let environment = AppEnvironment()
     let before = environment.language.choice
     defer { environment.language.choice = before }
@@ -153,24 +153,22 @@ final class PhoneShotsFixesTests: XCTestCase {
         } + [environment.language("phone.tab.more", table: "Phone")]
       for size in [AppFontSize.small, .regular, .large, .xlarge] {
         let font = UIFont.systemFont(
-          ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .medium)
+          ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .semibold)
         for width in [CGFloat(375), 402, 440] {
-          let tab = (width - 2 * PhoneMetrics.screenMargin - 2 * PhoneTabBar.innerPadding) / 5
+          let tab = (width - 2 * PhoneMetrics.barSideMargin - 2 * PhoneTabBar.innerPadding) / 5
           let room = tab - 2 * NavBarButton.horizontalPadding(isActive: false, labelsOnAll: true)
           for title in titles {
             let needed = (title as NSString).size(withAttributes: [.font: font]).width
-            // A letter's width of slack for the break between the two lines.
             XCTAssertLessThanOrEqual(
-              needed, CGFloat(NavBarButton.labelLines) * room - font.pointSize,
-              "«\(title)» \(language.rawValue) \(size) at \(Int(width)): \(needed) > 2 × \(room)")
+              needed * NavBarButton.labelMinimumScale, room,
+              "«\(title)» \(language.rawValue) \(size) at \(Int(width)): \(needed) at its smallest > \(room)")
           }
         }
       }
     }
   }
 
-  /// The Planning tab says the whole word on the phone, as on the Mac and the iPad; the long
-  /// name wraps, so no tab is renamed.
+  /// The Planning tab keeps its full name: smaller on its one line, never shortened (0649, 0708).
   func testThePlanningTabKeepsItsFullNameOnThePhone() {
     let environment = AppEnvironment()
     let before = environment.language.choice
@@ -178,31 +176,23 @@ final class PhoneShotsFixesTests: XCTestCase {
     environment.language.choice = .russian
     let name = NavItem.planning.phoneBarKey
     XCTAssertEqual(environment.language(name.key, table: name.table), "Планирование")
-    for item in NavItem.allCases {
+    for item in NavItem.allCases where item != .planning {
       XCTAssertEqual(item.phoneBarKey.key, item.titleKey)
     }
   }
 
-  /// At 375 pt a tab is about 63 pt wide: «Планирование» needs two lines there, at «Обычный» and
-  /// at «Очень крупный», and never a third — the label allows two, so a third would be cut.
-  /// Measured without any line limit, at the width the tab leaves the name.
-  func testThePlanningNameNeedsNoMoreThanTwoLinesAtTheNarrowestPhone() {
-    let tab = (CGFloat(375) - 2 * PhoneMetrics.screenMargin - 2 * PhoneTabBar.innerPadding) / 5
+  /// At 375 pt a tab is about 63 pt wide: «Планирование» does not fit there at 10 pt, so it is
+  /// drawn smaller on its one line — the tab stays as tall as the others, the word stays whole.
+  func testThePlanningNameStaysOnOneLineAtTheNarrowestPhone() {
+    let tab = (CGFloat(375) - 2 * PhoneMetrics.barSideMargin - 2 * PhoneTabBar.innerPadding) / 5
     let room = tab - 2 * NavBarButton.horizontalPadding(isActive: false, labelsOnAll: true)
     for size in [AppFontSize.regular, .xlarge] {
       let font = UIFont.systemFont(
-        ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .medium)
-      func lines(_ title: String) -> Int {
-        let box = (title as NSString).boundingRect(
-          with: CGSize(width: room, height: .greatestFiniteMagnitude),
-          options: [.usesLineFragmentOrigin], attributes: [.font: font], context: nil)
-        return Int((box.height / font.lineHeight).rounded())
-      }
-      XCTAssertLessThanOrEqual(lines("Планирование"), NavBarButton.labelLines, "\(size)")
-      XCTAssertLessThanOrEqual(lines("Planning"), NavBarButton.labelLines, "\(size)")
-      XCTAssertEqual(lines("Обзор"), 1, "a short name stays on one line at \(size)")
+        ofSize: size.points(fromRegular: NavBarButton.labelPointSize), weight: .semibold)
+      let needed = ("Планирование" as NSString).size(withAttributes: [.font: font]).width
+      XCTAssertLessThanOrEqual(needed * NavBarButton.labelMinimumScale, room, "\(size)")
     }
-    // The drawn tab is as tall as its lines need and never shorter than the tab height.
+    XCTAssertEqual(NavBarButton.labelLines, 1)
     let colors = NavBarColors(theme: .fallback, colorScheme: .light, contrast: .standard)
     func height(_ title: String) -> CGFloat {
       UIHostingController(
@@ -213,8 +203,7 @@ final class PhoneShotsFixesTests: XCTestCase {
         .frame(width: tab)
       ).sizeThatFits(in: CGSize(width: tab, height: 500)).height
     }
-    XCTAssertGreaterThanOrEqual(height("Планирование"), NavBarButton.tabHeight)
-    XCTAssertGreaterThanOrEqual(height("Планирование"), height("Обзор"))
+    XCTAssertEqual(height("Планирование"), height("Обзор"), accuracy: 0.5)
   }
 
   // MARK: One grouping of thousands in the card «Можно отложить»

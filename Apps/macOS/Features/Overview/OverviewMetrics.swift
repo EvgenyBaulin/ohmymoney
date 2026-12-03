@@ -47,13 +47,15 @@ struct OverviewPageMetrics: Equatable, Sendable {
     mainHorizontal: StyleMetrics.mainCardHorizontal, mainVertical: StyleMetrics.mainCardVertical,
     mainFigurePoints: 24, tileEdgeIsHairline: false, doNowBesideMain: nil, countIsAccent: false)
 
-  /// 5:8097: the content 20 from the sides (the design drew 16; the display's corners ask for more), every part 10 apart, a group's name 6 lower; the
-  /// title 34 bold 12 under the status bar with 19 to the main card; the main card 14 × 16 with
+  /// 5:8097: the content 16 from the sides, every part 10 apart, a group's name 6 lower; the
+  /// title 34 bold 12 under the status bar with 18 to the main card; the main card 14 × 16 with
   /// a figure of 20.
   static let phone = OverviewPageMetrics(
-    side: PhoneMetrics.screenMargin, top: 12, bottom: 16, stackGap: 10, groupGap: 10, nameTop: 6,
-    nameGap: 10,
-    columnGap: StyleMetrics.columnGap, rowGap: 10, titlePoints: 34, titleBottom: 9,
+    side: PhoneMetrics.screenMargin, top: PhoneMetrics.headerTop, bottom: 16, stackGap: 10,
+    groupGap: 10, nameTop: 6, nameGap: 10,
+    columnGap: StyleMetrics.columnGap, rowGap: 10,
+    titlePoints: PhoneMetrics.headerTitlePoints,
+    titleBottom: PhoneMetrics.headerBottom,
     mainHorizontal: 14, mainVertical: 16, mainFigurePoints: 20, tileEdgeIsHairline: true,
     doNowBesideMain: nil, countIsAccent: true)
 
@@ -113,8 +115,8 @@ struct OverviewPageMetrics: Equatable, Sendable {
 
 /// «Изменить» of the phone's title row (5:8097): 15 medium in the primary ink.
 enum OverviewTitleType {
-  static let phoneAction = AppFont.system(size: 15, weight: .medium)
-  static let phoneDone = AppFont.system(size: 15, weight: .semibold)
+  static let phoneAction = AppFont.system(size: PhoneMetrics.headerActionPoints, weight: .medium)
+  static let phoneDone = AppFont.system(size: PhoneMetrics.headerActionPoints, weight: .semibold)
 }
 
 extension EnvironmentValues {
