@@ -10,6 +10,7 @@ struct AccountsTab<Entry: View>: View {
   let actions: OperationActions
   @ViewBuilder let entry: Entry
 
+  @Environment(\.appTheme) private var theme
   @Environment(\.horizontalSizeClass) private var sizeClass
   @State private var visibility: NavigationSplitViewVisibility = .all
   @State private var model = AccountsSidebarModel()
@@ -95,7 +96,14 @@ struct AccountsTab<Entry: View>: View {
         PhoneScreenHeader(
           title: environment.language("accounts.section.accounts", table: "Accounts"),
           deps: deps, router: router)
+        Text(verbatim: environment.language("accounts.summary.subtitle", table: "Accounts"))
+          .appFont(.system(size: AccountCardsMetrics.captionSize))
+          .foregroundStyle(theme.contentSecondary)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.horizontal, PhoneMetrics.screenMargin)
         accountsList
+          .listStyle(.plain)
+          .listRowSpacing(0)
       }
       .toolbarVisibility(.hidden, for: .navigationBar)
     } else {
