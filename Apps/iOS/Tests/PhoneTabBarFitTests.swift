@@ -5,8 +5,8 @@ import XCTest
 @testable import OhMyMoney
 
 /// The names under the five tabs of the bar: with every name shown the tabs share the width,
-/// and the longest name has to fit its tab in the two lines the label allows, at each phone
-/// width and in both languages, instead of being cut to «Планиров…».
+/// and the longest name has to fit its tab on its one line, drawn smaller if it must, at each
+/// phone width and in both languages, instead of being cut to «Планиров…».
 @MainActor
 final class PhoneTabBarFitTests: XCTestCase {
   private func titles(_ environment: AppEnvironment) -> [String] {
@@ -32,8 +32,8 @@ final class PhoneTabBarFitTests: XCTestCase {
         for title in titles(environment) {
           let needed = (title as NSString).size(withAttributes: [.font: font]).width
           XCTAssertLessThanOrEqual(
-            needed, CGFloat(NavBarButton.labelLines) * room,
-            "«\(title)» (\(language.rawValue)) needs \(Int(needed)) pt, its tab has 2 × \(Int(room)) at \(Int(width)) pt"
+            needed * NavBarButton.labelMinimumScale, room,
+            "«\(title)» (\(language.rawValue)) needs \(Int(needed)) pt, its tab has \(Int(room)) at \(Int(width)) pt"
           )
         }
       }

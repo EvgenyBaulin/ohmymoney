@@ -223,7 +223,6 @@ struct PlanningHeader: View {
   @Environment(\.openWindow) private var openWindow
   @Environment(\.dependencies) private var dependencies
   @Environment(\.windowWidth) private var windowWidth
-  @Environment(\.phoneHeaderMenu) private var phoneMenu
   @State private var asksAfford = false
   @State private var showsWarranty = false
   @State private var showsUtilities = false
@@ -249,10 +248,9 @@ struct PlanningHeader: View {
           .accessibilityIdentifier("planning.title")
         Spacer(minLength: 8)
         if compact {
+          // The phone: the screen's own menu and «Изменить», as the design draws the header
+          // (Figma 5:7751); the shell's actions are in «Ещё», as on Overview.
           actionsMenu
-          // The phone: the round menu of the shell's actions beside it (the navigation bar,
-          // which held them, is hidden).
-          if let phoneMenu { phoneMenu }
           #if os(iOS)
             PhoneHeaderTextButton(
               title: PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment),

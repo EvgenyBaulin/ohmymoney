@@ -285,7 +285,7 @@ struct PhoneRoot: View {
   ///
   /// The navigation bar is hidden: the page header of the design (`PhoneScreenHeader`) stands at
   /// the top instead, with the round menu of actions. A screen that draws its own header
-  /// (`ownHeader`, «Планирование») gets the menu through the environment.
+  /// (`ownHeader`, «Планирование») has no round menu: its own actions stand there instead.
   private func page<Content: View>(
     _ tag: PhoneTab, titleKey: String, symbol: String, ownHeader: Bool = false,
     @ViewBuilder content: () -> Content
@@ -298,9 +298,6 @@ struct PhoneRoot: View {
         }
         PhoneContent(deps: deps, actions: actions, content: content) { entryBar(tag) }
       }
-      .environment(
-        \.phoneHeaderMenu, ownHeader ? AnyView(PhoneActionsMenu(deps: deps, router: router)) : nil
-      )
       .toolbarVisibility(.hidden, for: .navigationBar)
     }
     .toolbarVisibility(.hidden, for: .tabBar)

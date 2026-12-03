@@ -59,11 +59,13 @@ struct NavBarButton: View {
   /// the open tab and the rest. A name of two lines makes the tabs, and the bar, taller.
   static let tabHeight: CGFloat = PhoneMetrics.tabHeight
   /// The one size of every name under an icon: 10 pt (Figma 628:52337). A name too long for its
-  /// tab wraps onto a second line: it is never shrunk to look smaller than the rest and never
-  /// cut.
+  /// tab («Планирование» at 10 pt does not fit) stays on its one line and is drawn smaller rather
+  /// than broken in the middle of the word (owner, 03.12).
   static let labelPointSize: CGFloat = PhoneMetrics.tabLabelPoints
   /// The most lines a name takes.
-  static let labelLines = 2
+  static let labelLines = 1
+  /// How far a name too long for its tab may be drawn smaller to stay whole on its line.
+  static let labelMinimumScale: CGFloat = 0.6
 
   static func horizontalPadding(isActive: Bool, labelsOnAll: Bool) -> CGFloat {
     if labelsOnAll { return 0 }
@@ -91,14 +93,14 @@ struct NavBarButton: View {
           VStack(spacing: PhoneMetrics.tabIconGap) {
             icon
             Text(verbatim: title)
-              // One size for every tab name; a long one wraps instead of shrinking. The open
-              // tab is semibold, the rest regular.
+              // One size for every tab name; only a name too long for its tab is drawn smaller,
+              // whole on one line. The open tab is semibold, the rest regular.
               .appFont(
                 AppFont.system(size: Self.labelPointSize, weight: isActive ? .semibold : .regular)
               )
               .lineLimit(Self.labelLines)
+              .minimumScaleFactor(Self.labelMinimumScale)
               .multilineTextAlignment(.center)
-              .fixedSize(horizontal: false, vertical: true)
           }
         } else {
           HStack(spacing: 6) {

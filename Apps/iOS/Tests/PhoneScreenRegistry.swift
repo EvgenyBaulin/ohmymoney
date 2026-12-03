@@ -183,6 +183,32 @@ enum PhoneScreenRegistry {
           .toolbarVisibility(.hidden, for: .navigationBar)
           .navigationBarTitleDisplayMode(.inline)
         })
+    case .operations where idiom == .phone:
+      // As `PhoneRoot.page` builds it: the design's header over the content, no navigation bar.
+      page = AnyView(
+        NavigationStack {
+          VStack(spacing: 0) {
+            PhoneScreenHeader(
+              title: environment.language("section.operations"), deps: deps, router: router)
+            PhoneContent(
+              deps: deps, actions: actions,
+              content: {
+                OperationsScreen(deps: deps, actions: actions, state: OperationsScreenState())
+              },
+              entry: { NoEntryLine() }
+            )
+          }
+          .toolbarVisibility(.hidden, for: .navigationBar)
+        })
+    case .planning where idiom == .phone:
+      // Planning draws its own header, as `PhoneRoot.page` hosts it.
+      page = AnyView(
+        NavigationStack {
+          PhoneContent(
+            deps: deps, actions: actions, content: { PlanningView() }, entry: { NoEntryLine() }
+          )
+          .toolbarVisibility(.hidden, for: .navigationBar)
+        })
     case .operations:
       page = AnyView(
         NavigationStack {

@@ -49,12 +49,6 @@ enum PhoneMetrics {
   static let plusShadowY: CGFloat = 4
 }
 
-extension EnvironmentValues {
-  /// The phone's round menu of actions (`PhoneActionsMenu`), handed by the shell to a screen
-  /// that draws its own page header and needs it beside its own action; `nil` elsewhere.
-  @Entry var phoneHeaderMenu: AnyView?
-}
-
 enum StyleMetrics {
   /// The margins of the content of a window: 28 at the sides, 22 above, 24 below.
   static let pageSide: CGFloat = 28
