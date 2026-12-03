@@ -193,6 +193,9 @@ final class PhoneHarness {
     } else {
       compute = ComputeStore(calendar: .system, rebuildsInline: true)
     }
+    // AppLaunch hands each ledger of the pipeline to the store; these screens are hosted without
+    // it, so the harness makes that connection itself, as the app does.
+    compute.onSnapshot = { [store] snapshot in store.show(snapshot.ledger) }
     let harness = PhoneHarness(
       environment: environment, store: store, compute: compute, session: session,
       directory: directory, dataDirectoryBefore: before)
@@ -356,6 +359,36 @@ final class PhoneHarness {
       window.layoutIfNeeded()
       RunLoop.main.run(until: Date().addingTimeInterval(0.02))
     }
+  }
+
+  /// Waits, giving the main actor back between looks, until no spinner shows and `ready` holds.
+  /// «Операции» filters off the main thread and lands its first page on the main actor; a
+  /// nested run loop inside an async test never lets that landing run, a suspension does.
+  func waitForLoadingToFinish(
+    _ window: UIWindow, timeout: TimeInterval = 10, until ready: () -> Bool = { true }
+  ) async -> Bool {
+    let deadline = Date().addingTimeInterval(timeout)
+    while true {
+      window.layoutIfNeeded()
+      if !hasVisibleProgressIndicator(in: window, window: window), ready() { return true }
+      guard Date() < deadline else { return false }
+      do {
+        try await Task.sleep(for: .milliseconds(20))
+      } catch {
+        return false
+      }
+    }
+  }
+
+  private func hasVisibleProgressIndicator(in view: UIView, window: UIWindow) -> Bool {
+    guard !view.isHidden, view.alpha > 0.01 else { return false }
+    let frame = view.convert(view.bounds, to: window)
+    if frame.intersects(pictureBounds(of: window)), !frame.isEmpty,
+      view is UIActivityIndicatorView || view is UIProgressView
+    {
+      return true
+    }
+    return view.subviews.contains { hasVisibleProgressIndicator(in: $0, window: window) }
   }
 
   /// Runs the loop until the tree of the window has stood still for a few passes: a screen that
