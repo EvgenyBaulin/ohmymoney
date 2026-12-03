@@ -158,9 +158,10 @@ struct AccountCardsSection: View {
   ) -> some View {
     let lines = AccountCardsOrder.accounts(in: sections)
     let included = sections.first?.inSummary == true
-    return VStack(spacing: AccountCardsMetrics.rowGap) {
+    // A row's 44 pt hit area already holds the design's 34 pt tile and the 10 between rows.
+    return VStack(spacing: 0) {
       if !included {
-        groupHeading(t("sidebar.excluded").localizedCapitalized, count: lines.count, total: nil)
+        groupHeading(Self.sentence(t("sidebar.excluded")), count: lines.count, total: nil)
       }
       ForEach(sections, id: \.sidebarId) { section in
         if let group = section.group {
@@ -174,7 +175,7 @@ struct AccountCardsSection: View {
         } else if included {
           groupHeading(included
             ? environment.language("tree.noGroup", table: EntryLinks.table)
-            : t("sidebar.excluded").localizedCapitalized, count: lines.count,
+            : Self.sentence(t("sidebar.excluded")), count: lines.count,
             total: included ? section.totalRub.map { environment.money.rounded($0) } : nil)
             .onTapGesture {
               if let group = section.group { selection = .group(group.id) }
@@ -188,13 +189,23 @@ struct AccountCardsSection: View {
         }
       }
     }
-    .padding(AccountCardsMetrics.groupPadding)
+    .padding(.horizontal, AccountCardsMetrics.groupPadding)
+    // The rows' hit areas reach half the gap past their tiles: the padding gives that back.
+    .padding(
+      .vertical,
+      AccountCardsMetrics.groupPadding
+        - (AccountCardsMetrics.touchHeight - AccountCardsMetrics.tileSize) / 2)
     .background(theme.surfaceCard, in: .rect(cornerRadius: AccountCardsMetrics.groupRadius))
     .overlay {
       RoundedRectangle(cornerRadius: AccountCardsMetrics.groupRadius)
         .strokeBorder(Color(theme.palette.borderCard), lineWidth: AccountCardsMetrics.borderWidth)
     }
     .accessibilityIdentifier("accounts.group.\(included ? sections.first?.group?.id.uuidString ?? "ungrouped" : "excluded")")
+  }
+
+  /// «не в сводке» as a heading: only the first letter up, as the design writes it.
+  private static func sentence(_ text: String) -> String {
+    text.prefix(1).localizedUppercase + text.dropFirst()
   }
 
   private func groupHeading(_ name: String, count: Int, total: String?) -> some View {

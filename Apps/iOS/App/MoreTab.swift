@@ -164,6 +164,8 @@ struct MoreTab: View {
         }
         .listStyle(.plain)
         .listRowSpacing(MoreTabMetrics.blockGap)
+        // The rows draw the design's chevron themselves; the system one would stand beside it.
+        .navigationLinkIndicatorVisibility(.hidden)
         .scrollContentBackground(.hidden)
         .background(theme.surfaceBackground)
       }

@@ -29,7 +29,8 @@ final class PhoneScreenSnapshotTests: XCTestCase {
 
   private static let screens: [(String, PhoneScreen)] = [
     ("overview", .tab(.overview)), ("operations", .tab(.operations)),
-    ("planning", .tab(.planning)), ("debts", .more(.debts)), ("capital", .more(.capital)),
+    ("planning", .tab(.planning)), ("accounts", .tab(.accounts)), ("more", .tab(.more)),
+    ("debts", .more(.debts)), ("capital", .more(.capital)),
   ]
 
   /// `language` marks the pictures of another language than Russian (`pad-01-en-light-debts`);
