@@ -1333,7 +1333,9 @@ struct DetailsPanel: View {
         .disabled(moneyLocked)
         .accessibilityIdentifier("entry.date")
         .popover(isPresented: $asksPhoneDate) {
+          // A bubble beside the plate, not a sheet over the sheet: one date, then back.
           datePicker.padding(PhoneEditorMetrics.horizontal)
+            .presentationCompactAdaptation(.popover)
         }
       } else {
         datePicker

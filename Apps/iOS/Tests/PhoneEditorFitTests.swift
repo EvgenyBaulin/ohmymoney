@@ -162,28 +162,34 @@ final class PhoneEditorFitTests: XCTestCase {
       DetailsPanel(model: editor.draft, phoneSheet: true, arrangement: .column),
       size: CGSize(width: 402, height: 1800))
     let all = elements(in: window)
-    func frame(_ id: String) throws -> CGRect {
-      try XCTUnwrap(all.first { $0.id == id && $0.frame.width > 0 }?.frame, id)
+    // SwiftUI hands the walk no identifiers here, so the rows are told by the names over their
+    // plates: the narrowest element with that name is the name itself.
+    func frame(_ name: String) throws -> CGRect {
+      try XCTUnwrap(
+        all.filter { $0.label == name && $0.frame.width > 0 }.min { $0.frame.width < $1.frame.width }?
+          .frame,
+        "«\(name)» among \(all.map(\.label))")
     }
     let rows = [
-      ["entry.totalAmount", "entry.date"],
-      ["entry.category", "entry.quality"],
-      ["entry.account", "entry.place"],
-      ["entry.note"],
+      ["Сумма", "Дата"],
+      ["Категория", "Оценка"],
+      ["Счёт или карта", "Место"],
+      ["Комментарий"],
     ]
     var previousBottom: CGFloat = 0
     for row in rows {
       let frames = try row.map { try frame($0) }
       let first = try XCTUnwrap(frames.first)
-      XCTAssertGreaterThan(first.minY, previousBottom)
+      XCTAssertGreaterThan(first.minY, previousBottom, "\(row)")
       if frames.count == 2 {
-        XCTAssertEqual(first.midY, frames[1].midY, accuracy: 1)
-        XCTAssertLessThan(first.maxX, frames[1].minX)
+        XCTAssertEqual(first.midY, frames[1].midY, accuracy: 1, "\(row)")
+        XCTAssertLessThan(first.maxX, frames[1].minX, "\(row)")
       }
       previousBottom = frames.map(\.maxY).max() ?? previousBottom
     }
-    XCTAssertGreaterThan(try frame("entry.note").width, try frame("entry.account").width)
-    XCTAssertEqual(all.filter { $0.id == "entry.date" && $0.frame.width > 0 }.count, 1)
+    // The second column starts at the middle of the sheet: two equal columns 12 apart.
+    let left = try frame("Сумма"), right = try frame("Дата")
+    XCTAssertEqual(right.minX - left.minX, (402 - 12) / 2 + 12, accuracy: 1)
   }
 
   func testTheEditorFitsAnIPhoneProMaxScreen() throws { try assertEditorFits(width: 440) }
