@@ -11,6 +11,7 @@ import SwiftUI
 struct AddRecordSheet: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.store) private var store
+  @Environment(\.appTheme) private var theme
   let model: EntryDraftModel
   /// Closes the sheet: the panel clears what it was presented for.
   let close: () -> Void
@@ -73,7 +74,7 @@ struct AddRecordSheet: View {
       if let refusal {
         Text(verbatim: refusal)
           .appFont(.caption)
-          .foregroundStyle(.red)
+          .foregroundStyle(theme.statusNegative)
           .fixedSize(horizontal: false, vertical: true)
       }
 

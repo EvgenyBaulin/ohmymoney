@@ -1,6 +1,10 @@
 import AppCore
 import SwiftUI
 
+#if os(iOS)
+  import UIKit
+#endif
+
 /// The ↓ panel. Every field of an operation is here: type, category with suggestions,
 /// quality, for whom, place, event, the account or its card and what it was charged, the
 /// cashback, goal, debt, note, date, currency and rate — plus splitting, paying for somebody
@@ -18,6 +22,7 @@ struct DetailsPanel: View {
   /// «Запомнить» of «Кэшбэк» writes its rule through the store: a step of ⌘Z.
   @Dependency(\.store) private var store
   @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
   /// Handed to the sheet of «Add…», which SwiftUI lays out in a host of its own.
   @Environment(\.dependencies) private var dependencies
   @Bindable var model: EntryDraftModel
@@ -26,6 +31,9 @@ struct DetailsPanel: View {
   @State private var additionalExpanded = false
   @State private var asksRefundKind = false
   @State private var asksSplit = false
+  @State private var asksPhoneDate = false
+  var phoneSheet = false
+  var phoneError: String? = nil
   /// Return in a text field of the panel («Сохранение — Enter»). The ↓ panel
   /// of the entry line saves with it; the editor of a saved operation has «Save» of its own.
   var submit: (() -> Void)? = nil
@@ -216,18 +224,18 @@ struct DetailsPanel: View {
     footer
     // «Save» is inactive for these, and nothing else in the panel says why. Wraps in the
     // panel's proposed width: the message's intrinsic width must not size the scroll content.
-    if let refusal = model.shownRefusalKey {
+    if !phonePlates, let refusal = model.shownRefusalKey {
       Text(verbatim: t(refusal))
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(theme.statusNegative)
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .accessibilityIdentifier("entry.refusal")
     }
     // A record «Add…» asked for that the database refused: nothing was chosen.
-    if let failure = model.creationFailureKey {
+    if !phonePlates, let failure = model.creationFailureKey {
       Text(verbatim: t(failure))
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(theme.statusNegative)
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
     }
   }
@@ -378,7 +386,16 @@ struct DetailsPanel: View {
 
   /// The fields in the owner's order. A field the kind does not have is not shown, wherever it
   /// stands in the order.
+  @ViewBuilder
   private var mainFields: some View {
+    if phonePlates {
+      phoneFields
+    } else {
+      legacyMainFields
+    }
+  }
+
+  private var legacyMainFields: some View {
     fields {
       ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
         rows(for: field)
@@ -386,6 +403,92 @@ struct DetailsPanel: View {
       // «За кого» after the fields of the order: Tab from the line reaches the first of them.
       if model.offersPayingFor || model.payingForWay != nil {
         payingForRows
+      }
+    }
+  }
+
+  private var phonePlates: Bool {
+    #if os(iOS)
+      phoneSheet && platesShown && UIDevice.current.userInterfaceIdiom == .phone
+    #else
+      false
+    #endif
+  }
+
+  private var phoneFields: some View {
+    VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
+      phonePair {
+        amountPrimary
+      } right: {
+        dateRow
+      }
+      phonePair {
+        categoryPrimary
+      } right: {
+        qualityRow
+      }
+      phonePair {
+        accountPrimary
+      } right: {
+        placeRow
+      }
+      noteRow
+      if let refusal = model.shownRefusalKey { phoneMessage(t(refusal)) }
+      if let failure = model.creationFailureKey { phoneMessage(t(failure)) }
+      if let phoneError { phoneMessage(phoneError) }
+      fields {
+        ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
+          switch field {
+          case .amount: amountExtras
+          case .category: categoryExtras
+          case .account: accountExtras
+          case .quality, .date, .place: EmptyView()
+          case .note:
+            oneOffRow
+            if hasWarranty { warrantyRow }
+            purchaseRow
+            merchantCodeRow
+            taxDeductionRow
+          default: rows(for: field)
+          }
+        }
+        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+      }
+    }
+  }
+
+  private func phonePair<Left: View, Right: View>(
+    @ViewBuilder left: () -> Left, @ViewBuilder right: () -> Right
+  ) -> some View {
+    HStack(alignment: .top, spacing: PhoneEditorMetrics.columnGap) {
+      VStack(alignment: .leading) { left() }.frame(maxWidth: .infinity)
+      VStack(alignment: .leading) { right() }.frame(maxWidth: .infinity)
+    }
+  }
+
+  private func phoneMessage(_ text: String) -> some View {
+    HStack(alignment: .top, spacing: PhoneEditorMetrics.messageGap) {
+      Circle().fill(theme.statusNegative)
+        .frame(width: PhoneEditorMetrics.dot, height: PhoneEditorMetrics.dot)
+      Text(verbatim: text)
+        .appFont(AppFont.system(size: PhoneEditorMetrics.messageText))
+        .foregroundStyle(theme.contentPrimary)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .padding(PhoneEditorMetrics.messagePadding)
+    .background(theme.statusNegativeTint, in: .rect(cornerRadius: PhoneEditorMetrics.messageRadius))
+    .accessibilityIdentifier("entry.refusal")
+  }
+
+  private struct PhoneAmountPlate: ViewModifier {
+    let enabled: Bool
+    @ViewBuilder func body(content: Content) -> some View {
+      if enabled {
+        content.textFieldStyle(.plain).appFont(FieldPlateMetrics.text)
+          .fieldPlate()
+      } else {
+        content
       }
     }
   }
@@ -465,7 +568,7 @@ struct DetailsPanel: View {
     }
     .padding(12)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+    .background(theme.fillNeutral, in: RoundedRectangle(cornerRadius: 12))
     .accessibilityIdentifier("entry.payingFor.paysBackBlock")
   }
 
@@ -530,10 +633,12 @@ struct DetailsPanel: View {
     EntryFieldFlow(
       maxColumns: maxColumns
         ?? (isSideForm ? EntryFieldFlowMetrics.sideColumns : EntryFieldFlowMetrics.panelColumns),
-      spacing: isSideForm
-        ? EntryFieldFlowMetrics.sideCellSpacing : EntryFieldFlowMetrics.cellSpacing,
-      rowSpacing: isSideForm
-        ? EntryFieldFlowMetrics.sideRowSpacing : EntryFieldFlowMetrics.rowSpacing
+      spacing: platesShown
+        ? EntryFieldFlowMetrics.editorCellSpacing
+        : isSideForm ? EntryFieldFlowMetrics.sideCellSpacing : EntryFieldFlowMetrics.cellSpacing,
+      rowSpacing: platesShown
+        ? EntryFieldFlowMetrics.editorRowSpacing
+        : isSideForm ? EntryFieldFlowMetrics.sideRowSpacing : EntryFieldFlowMetrics.rowSpacing
     ) { content() }
     .frame(maxWidth: .infinity, alignment: .leading)
   }
@@ -546,7 +651,7 @@ struct DetailsPanel: View {
     _ key: String?, marked: Bool = false, alone: Bool = false, flows: Bool = false,
     keepsItsWidth: Bool = false, @ViewBuilder control: () -> Control
   ) -> some View {
-    VStack(alignment: .leading, spacing: 4) {
+    VStack(alignment: .leading, spacing: platesShown ? FieldPlateMetrics.labelGap : 4) {
       if let key { fieldLabel(key, marked: marked) }
       control()
         .buttonSizing(.flexible)
@@ -685,33 +790,66 @@ struct DetailsPanel: View {
 
   @ViewBuilder
   private var amountRows: some View {
-    fieldRow("entry.amount", alone: true) {
+    amountPrimary
+    amountExtras
+  }
+
+  private var amountPrimary: some View {
+    fieldRow("entry.amount", alone: !platesShown) {
       HStack(alignment: .firstTextBaseline, spacing: 10) {
-        AmountField(
-          amount: totalBinding,
-          // The text goes along: a formula typed here is kept in `amount_expr`.
-          onTyped: { model.setTotal($0, typed: $1) },
-          prominent: true
-        )
-        .frame(width: 180)
-        .accessibilityIdentifier("entry.totalAmount")
-        .focused($focus, equals: .amount)
-        // One part is the whole operation: its amount is the total.
-        .disabled((!model.isSplit && model.hasClosedPart) || moneyLocked)
-        // The discount stands beside the amount: a cell of its own would make the panel taller.
-        if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 != nil {
-          PurchaseFields(
-            part: .discount, draft: $model.draft, tree: model.categoryTree,
-            editsSaved: model.editsSavedOperation)
+        if phonePlates {
+          HStack(spacing: FieldPlateMetrics.gap) {
+            amountInput
+            Text(verbatim: environment.money.symbol(for: model.draft.currency))
+              .appFont(FieldPlateMetrics.text)
+              .foregroundStyle(theme.contentSecondary)
+          }
+          .modifier(PhoneAmountPlate(enabled: true))
+        } else {
+          amountInput
         }
-        // The formula the amount was worked out from, its numbers written the way the app
-        // writes them.
-        if let expression = model.draft.amountExpression {
-          Text(verbatim: ExpressionEvaluator.canonical(expression) ?? expression)
-            .appFont(.caption.monospaced())
-            .secondaryInk()
-        }
+        if !phonePlates { amountAnnotations }
+
       }
+    }
+  }
+
+  private var amountInput: some View {
+    AmountField(
+      amount: totalBinding,
+      // The text goes along: a formula typed here is kept in `amount_expr`.
+      onTyped: { model.setTotal($0, typed: $1) },
+      prominent: !platesShown
+    )
+    .platedField(platesShown && !phonePlates)
+    .frame(width: platesShown ? nil : 180)
+    .accessibilityIdentifier("entry.totalAmount")
+    .focused($focus, equals: .amount)
+    // One part is the whole operation: its amount is the total.
+    .disabled((!model.isSplit && model.hasClosedPart) || moneyLocked)
+  }
+
+  @ViewBuilder
+  private var amountAnnotations: some View {
+    // The discount stands beside the amount: a cell of its own would make the panel taller.
+    if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 != nil {
+      PurchaseFields(
+        part: .discount, draft: $model.draft, tree: model.categoryTree,
+        editsSaved: model.editsSavedOperation)
+    }
+    // The formula the amount was worked out from, its numbers written the way the app
+    // writes them.
+    if let expression = model.draft.amountExpression {
+      Text(verbatim: ExpressionEvaluator.canonical(expression) ?? expression)
+        .appFont(.caption.monospaced())
+        .secondaryInk()
+    }
+  }
+
+  @ViewBuilder
+  private var amountExtras: some View {
+    if phonePlates {
+      fieldRow(nil) { amountAnnotations }
     }
     // Keep the conversion below the amount, with the full field width even in an inspector.
     if let approximate = ApproximateText.of(
@@ -757,6 +895,14 @@ struct DetailsPanel: View {
   @ViewBuilder
   private var categoryRows: some View {
     if !model.isSplit && model.has(.category) {
+      categoryPrimary
+      categoryExtras
+    }
+  }
+
+  @ViewBuilder
+  private var categoryPrimary: some View {
+    if !model.isSplit && model.has(.category) {
       fieldRow("entry.category", marked: model.markedGap == .category) {
         HStack(spacing: 8) {
           categoryPicker(forPartAt: 0)
@@ -764,6 +910,12 @@ struct DetailsPanel: View {
           if model.markedGap == .category { gapMark(.category) }
         }
       }
+    }
+  }
+
+  @ViewBuilder
+  private var categoryExtras: some View {
+    if !model.isSplit && model.has(.category) {
       fieldRow("entry.subcategory", marked: model.markedGap == .subcategory) {
         HStack(spacing: 8) {
           subcategoryPicker(forPartAt: 0)
@@ -786,7 +938,7 @@ struct DetailsPanel: View {
       Image(systemName: "exclamationmark.circle")
     }
     .appFont(.caption)
-    .foregroundStyle(.tint)
+    .foregroundStyle(surfaces.accent)
     .fixedSize()
     .accessibilityIdentifier("entry.gap.mark")
   }
@@ -798,6 +950,7 @@ struct DetailsPanel: View {
         // A menu like every other field: chosen by a click, and from the keyboard with Space,
         // the arrows and Return — a segmented control took Return for nothing.
         qualityMenu(for: partBinding(0))
+          .accessibilityIdentifier("entry.quality")
           .focused($focus, equals: .quality)
       }
     }
@@ -886,7 +1039,12 @@ struct DetailsPanel: View {
   @ViewBuilder
   private var accountRows: some View {
     // «Со счёта» for spending, «На счёт» for money that comes in, «Счёт» for a goal.
-    fieldRow(model.accountFieldKey, alone: true) {
+    accountPrimary
+    accountExtras
+  }
+
+  private var accountPrimary: some View {
+    fieldRow(phonePlates ? "entry.phone.account" : model.accountFieldKey, alone: true) {
       // An account chosen here is the owner's: no place chosen after it replaces it. The
       // main account first, the rest in the owner's order, each followed by its live cards
       // («Т-Банк · Black»): a card brings its account, an account picked names no card. No
@@ -907,6 +1065,10 @@ struct DetailsPanel: View {
       .disabled(moneyLocked)
       .accessibilityIdentifier("entry.account")
     }
+  }
+
+  @ViewBuilder
+  private var accountExtras: some View {
     // «Карта · Счёт»: a purchase is made with a card — the one the line named, the one of the
     // place, the main card of the account —, unless it is said to leave the account itself.
     if model.offersCardOrAccount {
@@ -1033,10 +1195,12 @@ struct DetailsPanel: View {
     fieldRow("entry.note", alone: true) {
       // Several lines: ⌥Return starts a new one, Return saves as in every field.
       TextField(text: Binding($model.draft.note, replacingNilWith: ""), axis: .vertical) {
-        Text(verbatim: t("entry.note"))
+        Text(verbatim: t(phonePlates ? "entry.phone.optional" : "entry.note"))
+          .foregroundStyle(theme.contentSecondary)
       }
       .lineLimit(1...6)
       .labelsHidden()
+      .platedField(platesShown)
       .focused($focus, equals: .note)
       .help(t("entry.note.lines"))
       .accessibilityIdentifier("entry.note")
@@ -1151,21 +1315,56 @@ struct DetailsPanel: View {
 
   private var dateRow: some View {
     fieldRow("entry.date", keepsItsWidth: true) {
-      // A new day offers the event covering it instead of the old day's.
-      DatePicker(
-        selection: Binding(
-          get: { model.draft.occurredAt },
-          set: { model.setDate($0, today: environment.today) }),
-        displayedComponents: [.date, .hourAndMinute]
-      ) {
-        Text(verbatim: t("entry.date"))
+      if phonePlates {
+        Button {
+          asksPhoneDate = true
+        } label: {
+          FieldPlate {
+            HStack(spacing: FieldPlateMetrics.gap) {
+              Text(verbatim: phoneDateText)
+                .appFont(FieldPlateMetrics.text)
+                .foregroundStyle(theme.contentPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+              FieldChevron()
+            }
+          }
+        }
+        .buttonStyle(.plain)
+        .disabled(moneyLocked)
+        .accessibilityIdentifier("entry.date")
+        .popover(isPresented: $asksPhoneDate) {
+          // A bubble beside the plate, not a sheet over the sheet: one date, then back.
+          datePicker.padding(PhoneEditorMetrics.horizontal)
+            .presentationCompactAdaptation(.popover)
+        }
+      } else {
+        datePicker
       }
-      .labelsHidden()
-      .environment(\.locale, environment.language.locale)
-      .focused($focus, equals: .date)
-      .disabled(moneyLocked)
-      .accessibilityIdentifier("entry.date")
     }
+  }
+
+  private var phoneDateText: String {
+    let formatter = DateFormatter()
+    formatter.locale = environment.language.locale
+    formatter.dateFormat = "d MMM, HH:mm"
+    return formatter.string(from: model.draft.occurredAt).replacingOccurrences(of: ".", with: "")
+  }
+
+  private var datePicker: some View {
+    // A new day offers the event covering it instead of the old day's.
+    DatePicker(
+      selection: Binding(
+        get: { model.draft.occurredAt },
+        set: { model.setDate($0, today: environment.today) }),
+      displayedComponents: [.date, .hourAndMinute]
+    ) {
+      Text(verbatim: t("entry.date"))
+    }
+    .labelsHidden()
+    .environment(\.locale, environment.language.locale)
+    .focused($focus, equals: .date)
+    .disabled(moneyLocked)
+    .accessibilityIdentifier("entry.date")
   }
 
   @ViewBuilder
@@ -1290,7 +1489,7 @@ struct DetailsPanel: View {
     }
     .padding(12)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+    .background(theme.fillNeutral, in: RoundedRectangle(cornerRadius: 12))
     .accessibilityIdentifier("entry.split.block")
   }
 
@@ -1400,7 +1599,7 @@ struct DetailsPanel: View {
           Image(systemName: "exclamationmark.octagon")
         }
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(theme.statusNegative)
         .accessibilityIdentifier("entry.split.remainder")
         if let target = model.remainderTargetIndex,
           let category = model.categories.first(where: {
@@ -1419,7 +1618,7 @@ struct DetailsPanel: View {
       }
       .padding(10)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(Color.red.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+      .background(theme.statusNegativeTint, in: RoundedRectangle(cornerRadius: 8))
     }
   }
 
@@ -1702,12 +1901,16 @@ struct DetailsPanel: View {
 
   // MARK: Pieces
 
+  /// The fields of a saved operation stand on grey plates, as the editor of the design draws them
+  /// (`FieldPlate`); the ↓ panel and the form at the side keep the system's controls.
+  private var platesShown: Bool { model.editsSavedOperation }
+
   /// `marked`: the field Enter asks for — its name stands out.
   private func fieldLabel(_ key: String, marked: Bool = false) -> some View {
-    Text(verbatim: t(key))
-      .appFont(EntryType.label)
-      .fontWeight(marked ? .semibold : .regular)
-      .foregroundStyle(marked ? Color.primary : Color.secondary)
+    let font = platesShown ? FieldPlateMetrics.label : EntryType.label
+    return Text(verbatim: t(key))
+      .appFont(marked ? font.weight(.semibold) : font)
+      .foregroundStyle(marked ? theme.contentPrimary : theme.contentSecondary)
   }
 
   /// The category of a part. Choosing one drops whatever subcategory was under the
@@ -1723,17 +1926,20 @@ struct DetailsPanel: View {
         model.applyDefaults(today: environment.today)
       })
 
-    return Picker(selection: addingSelection(selection, .category(part: index))) {
+    let options = model.categoryOptions(forPartAt: index)
+    return FieldMenu(
+      selection: addingSelection(selection, .category(part: index)),
+      title: options.first { $0.id == selection.wrappedValue }.map(optionTitle) ?? "—",
+      label: t("entry.category"), isPlaceholder: selection.wrappedValue == nil,
+      plated: platesShown
+    ) {
       Text(verbatim: "—").tag(UUID?.none)
-      ForEach(model.categoryOptions(forPartAt: index), id: \.id) { category in
+      ForEach(options, id: \.id) { category in
         Text(verbatim: optionTitle(category)).tag(UUID?.some(category.id))
       }
       addItem
-    } label: {
-      Text(verbatim: t("entry.category"))
     }
-    .labelsHidden()
-    .tint(selection.wrappedValue == nil ? Color.secondary : nil)
+    .tint(selection.wrappedValue == nil ? theme.contentSecondary : nil)
     .accessibilityIdentifier("entry.category")
   }
 
@@ -1751,26 +1957,31 @@ struct DetailsPanel: View {
         model.applyDefaults(today: environment.today)
       })
 
-    return Picker(
-      selection: canAdd ? addingSelection(selection, .subcategory(part: index)) : selection
+    return FieldMenu(
+      selection: canAdd ? addingSelection(selection, .subcategory(part: index)) : selection,
+      title: children.first { $0.id == selection.wrappedValue }.map(optionTitle) ?? "—",
+      label: t("entry.subcategory"), isPlaceholder: selection.wrappedValue == nil,
+      plated: platesShown
     ) {
       Text(verbatim: "—").tag(UUID?.none)
       ForEach(children, id: \.id) { category in
         Text(verbatim: optionTitle(category)).tag(UUID?.some(category.id))
       }
       if canAdd { addItem }
-    } label: {
-      Text(verbatim: t("entry.subcategory"))
     }
-    .labelsHidden()
-    .tint(selection.wrappedValue == nil ? Color.secondary : nil)
+    .tint(selection.wrappedValue == nil ? theme.contentSecondary : nil)
     .disabled(children.isEmpty && !canAdd)
   }
 
   /// The quality as a menu — of the first part and of every part of a split. Every value
   /// carries its symbol and its name, never a colour alone.
   private func qualityMenu(for part: Binding<PartDraft>) -> some View {
-    Picker(selection: qualitySelection(for: part)) {
+    FieldMenu(
+      selection: qualitySelection(for: part),
+      title: part.wrappedValue.quality.map { environment.language(Palette.qualityKey($0)) } ?? "—",
+      label: t("entry.quality"), isPlaceholder: part.wrappedValue.quality == nil,
+      plated: platesShown
+    ) {
       ForEach(Quality.allCases, id: \.self) { quality in
         Label {
           Text(verbatim: environment.language(Palette.qualityKey(quality)))
@@ -1779,11 +1990,7 @@ struct DetailsPanel: View {
         }
         .tag(Quality?.some(quality))
       }
-    } label: {
-      Text(verbatim: t("entry.quality"))
     }
-    .pickerStyle(.menu)
-    .labelsHidden()
     // As wide as the column in the form; in the grid and in a part of a split, as its value.
     .help(t("entry.quality"))
     .disabled(!model.canRateByHand(part.wrappedValue))
@@ -1803,7 +2010,11 @@ struct DetailsPanel: View {
   /// `focusing`: the pickers of the first part, which Tab reaches as fields of the panel.
   private func forWhomPicker(forPartAt index: Int, focusing: Bool = false) -> some View {
     let part = partBinding(index)
-    return Picker(selection: forWhomChoice(for: part, at: index)) {
+    let choice = forWhomChoice(for: part, at: index)
+    return FieldMenu(
+      selection: choice,
+      title: forWhomTitle(choice.wrappedValue), label: t("entry.forWhom"), plated: platesShown
+    ) {
       ForEach(ForWhom.allCases, id: \.self) { value in
         Text(verbatim: environment.label(for: value)).tag(ForWhomChoice.group(value))
       }
@@ -1816,10 +2027,7 @@ struct DetailsPanel: View {
       }
       Divider()
       Text(verbatim: t("entry.add")).tag(ForWhomChoice.add)
-    } label: {
-      Text(verbatim: t("entry.forWhom"))
     }
-    .labelsHidden()
     .modifier(PanelFocused(focus: $focus, control: focusing ? .forWhom : nil))
     .accessibilityIdentifier(focusing ? "entry.forWhom" : "entry.part.forWhom.\(index)")
   }
@@ -1832,6 +2040,15 @@ struct DetailsPanel: View {
     case group(ForWhom)
     case person(UUID)
     case add
+  }
+
+  /// What the plate of «На кого» says for the choice.
+  private func forWhomTitle(_ choice: ForWhomChoice) -> String {
+    switch choice {
+    case .group(let value): environment.label(for: value)
+    case .person(let id): model.people.first { $0.id == id }?.name ?? "—"
+    case .add: "—"
+    }
   }
 
   private func forWhomChoice(for part: Binding<PartDraft>, at index: Int) -> Binding<ForWhomChoice>
@@ -1875,7 +2092,11 @@ struct DetailsPanel: View {
     selection: Binding<UUID?>, options: [(UUID, String)], adding kind: AddFromPicker.Kind? = nil,
     offersNone: Bool = true
   ) -> some View {
-    Picker(selection: kind.map { addingSelection(selection, $0) } ?? selection) {
+    FieldMenu(
+      selection: kind.map { addingSelection(selection, $0) } ?? selection,
+      title: options.first { $0.0 == selection.wrappedValue }?.1 ?? "—", label: "",
+      isPlaceholder: selection.wrappedValue == nil, plated: platesShown
+    ) {
       if offersNone {
         Text(verbatim: "—").tag(UUID?.none)
       }
@@ -1883,12 +2104,9 @@ struct DetailsPanel: View {
         Text(verbatim: option.1).tag(UUID?.some(option.0))
       }
       if kind != nil { addItem }
-    } label: {
-      EmptyView()
     }
-    .labelsHidden()
     // An empty menu reads as a grey «—», not as an accent chevron with nothing beside it.
-    .tint(selection.wrappedValue == nil ? Color.secondary : nil)
+    .tint(selection.wrappedValue == nil ? theme.contentSecondary : nil)
     .disabled(kind == nil && options.isEmpty)
   }
 
@@ -1914,18 +2132,16 @@ struct DetailsPanel: View {
 
   /// Income says which month it is for; by default that is the month of its date.
   private var periodMonthPicker: some View {
-    Picker(
+    FieldMenu(
       selection: Binding(
         get: { model.shownPeriodMonth },
-        set: { model.choosePeriodMonth($0) })
+        set: { model.choosePeriodMonth($0) }),
+      title: model.shownPeriodMonth.iso, label: t("entry.periodMonth"), plated: platesShown
     ) {
       ForEach(model.periodMonthOptions, id: \.iso) { month in
         Text(verbatim: month.iso).tag(month)
       }
-    } label: {
-      EmptyView()
     }
-    .labelsHidden()
   }
 
   /// The amount «Хватит ли?» starts with, in rubles, while the panel holds a new expense above
@@ -1984,16 +2200,15 @@ struct DetailsPanel: View {
 
   /// A currency picked here is the owner's: the account chosen after it does not replace it.
   private var currencyPicker: some View {
-    Picker(
-      selection: Binding(get: { model.draft.currency }, set: { model.setCurrency($0) })
+    FieldMenu(
+      selection: Binding(get: { model.draft.currency }, set: { model.setCurrency($0) }),
+      title: currencyTitle(model.draft.currency), label: t("entry.currency"),
+      plated: platesShown
     ) {
       ForEach(currencyChoices, id: \.code) { currency in
         Text(verbatim: currencyTitle(currency)).tag(currency)
       }
-    } label: {
-      EmptyView()
     }
-    .labelsHidden()
     // A refund of a purchase is in the purchase's currency; a difference of a count in the
     // currency counted.
     .disabled(model.hasClosedPart || model.refundTarget != nil || moneyLocked)
@@ -2149,6 +2364,7 @@ struct AmountFieldEcho {
 /// `reads` also exposes validity directly to forms that keep their own validation state.
 struct AmountField: View {
   @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
   @Binding var amount: AmountE4
   /// Given, it is told every amount typed together with the text behind it, and writes the
   /// amount itself: the total of an operation keeps a formula typed in it (`amount_expr`).
@@ -2185,7 +2401,7 @@ struct AmountField: View {
       if unreadable {
         Text(verbatim: environment.language("amount.unreadable"))
           .appFont(.caption)
-          .foregroundStyle(.red)
+          .foregroundStyle(theme.statusNegative)
       }
     }
   }
@@ -2200,11 +2416,13 @@ struct AmountField: View {
     .overlay {
       if unreadable {
         // Not the colour alone: a mark stands in the field as well.
-        RoundedRectangle(cornerRadius: 5).stroke(.red, lineWidth: 1.5).allowsHitTesting(false)
+        RoundedRectangle(cornerRadius: 5)
+          .stroke(theme.statusNegative, lineWidth: 1.5)
+          .allowsHitTesting(false)
         HStack {
           Spacer()
           Image(systemName: "exclamationmark.circle.fill")
-            .foregroundStyle(.red)
+            .foregroundStyle(theme.statusNegative)
             .padding(.trailing, 4)
             .help(environment.language("amount.unreadable"))
         }
