@@ -494,3 +494,97 @@ struct DebtLoadHistoryView: View {
 
   private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
 }
+
+/// Figma 52:795 reuses the debts page model and preference so both screens show the same plan.
+struct PlanningPhoneLadderCard: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  @AppStorage(LadderSection.methodKey) private var methodRaw = LadderMethod.avalanche.rawValue
+  let snapshot: DataSnapshot
+
+  var body: some View {
+    if let ladder = DebtsLadderCard(
+      candidates: LadderSection.candidates(snapshot),
+      extra: snapshot.dataset.debtSettings.ladderExtraE4 ?? .zero,
+      method: LadderMethod(rawValue: methodRaw) ?? .avalanche, start: snapshot.today.monthKey)
+    {
+      PlanningPhoneCard(
+        icon: "PlanIconLadder", title: t("ladder.title"),
+        link: environment.language("layout.phone.open", table: "Planning"),
+        identifier: "planning.card.ladder", open: openDebts
+      ) {
+        segments
+        if let first = ladder.steps.first {
+          HStack(spacing: PlanningPhoneMetrics.cardGap) {
+            Text(verbatim: "1  " + first.name)
+              .appFont(PlanningPhoneMetrics.row)
+              .lineLimit(1)
+            Spacer(minLength: 0)
+            Text(
+              verbatim: environment.format(
+                "debts.rate.row", table: "Debts", environment.money.rate(first.ratePercent))
+            )
+            .appFont(PlanningPhoneMetrics.amount)
+            .fixedSize()
+          }
+          .foregroundStyle(theme.contentPrimary)
+          .accessibilityElement(children: .combine)
+          .accessibilityIdentifier("planning.ladder.first")
+        }
+        Text(verbatim: freeText(ladder))
+          .appFont(PlanningPhoneMetrics.caption)
+          .foregroundStyle(theme.contentSecondary)
+          .fixedSize(horizontal: false, vertical: true)
+          .accessibilityIdentifier("planning.ladder.free")
+      }
+    }
+  }
+
+  private var segments: some View {
+    HStack(spacing: PlanningPhoneMetrics.segmentGap) {
+      ForEach(LadderMethod.allCases, id: \.self) { method in
+        let chosen =
+          method.rawValue == methodRaw
+          || (LadderMethod(rawValue: methodRaw) == nil && method == .avalanche)
+        Button {
+          methodRaw = method.rawValue
+        } label: {
+          Text(verbatim: t("ladder.\(method.rawValue)"))
+            .appFont(chosen ? PlanningPhoneMetrics.selectedSegment : PlanningPhoneMetrics.row)
+            .foregroundStyle(chosen ? theme.contentPrimary : theme.contentSecondary)
+            .padding(.vertical, PlanningPhoneMetrics.segmentVertical)
+            .padding(.horizontal, PlanningPhoneMetrics.segmentHorizontal)
+            .frame(maxWidth: .infinity, minHeight: PlanningPhoneMetrics.segmentHeight)
+            .background(
+              chosen ? theme.surfaceCard : theme.surfaceSegmented,
+              in: .rect(cornerRadius: PlanningPhoneMetrics.segmentItemRadius)
+            )
+            .phoneTouchLabel(height: PlanningPhoneMetrics.segmentHeight)
+        }
+        .buttonStyle(.plain)
+        .phoneTouchLayout(height: PlanningPhoneMetrics.segmentHeight)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+        .accessibilityIdentifier("planning.ladder.method.\(method.rawValue)")
+      }
+    }
+    .padding(PlanningPhoneMetrics.segmentPadding)
+    .frame(maxWidth: PlanningPhoneMetrics.segmentWidth)
+    .background(theme.surfaceSegmented, in: .rect(cornerRadius: PlanningPhoneMetrics.segmentRadius))
+    .accessibilityElement(children: .contain)
+    .accessibilityLabel(t("ladder.method"))
+    .accessibilityIdentifier("planning.ladder.method")
+  }
+
+  private func freeText(_ ladder: DebtsLadderCard) -> String {
+    guard let month = ladder.freeFrom else { return t("ladder.card.never") }
+    return t("ladder.free.label") + ": "
+      + DebtsLadderCardView.month(month, genitive: false, locale: environment.language.locale)
+  }
+
+  private func openDebts() {
+    NotificationCenter.default.post(
+      name: .selectSection, object: MainWindow.Section.debts.shortcutIndex)
+  }
+
+  private func t(_ key: String) -> String { environment.language(key, table: "Debts") }
+}

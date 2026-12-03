@@ -16,7 +16,10 @@ struct LimitsBlock: View {
   @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
   @Environment(\.planningCardHosted) private var hosted
+  @Environment(\.windowWidth) private var windowWidth
+  @Environment(\.layoutIdiom) private var idiom
   @Binding var sheet: PlanningSheet?
+  var phonePreview = false
   /// A limit asked to be deleted: the confirmation comes first.
   @State private var deleting: Budget?
   /// The limit whose amount is being typed in place, and why its last Enter was refused.
@@ -31,44 +34,61 @@ struct LimitsBlock: View {
       style: hosted ? .plain : .card, fillsHeight: !hosted,
       retry: { compute.retry(ComputeStep.data) }
     ) { snapshot in
-      VStack(alignment: .leading, spacing: 10) {
-        let ranked = LimitLists.ranked(snapshot, environment)
-        if ranked.total == 0 {
-          if hosted {
+      if phonePreview
+        && PlanningPageLayout.usesPhoneDesign(
+          width: windowWidth, idiom: LayoutIdiom.resolved(idiom))
+      {
+        let ranked = LimitLists.ranked(snapshot, environment, all: true)
+        VStack(alignment: .leading, spacing: PlanningPhoneMetrics.cardGap) {
+          if ranked.total == 0 {
             PlanningEmptyHint(block: .limits) { sheet = .budget(nil) }
-          } else {
-            Text(verbatim: t("limits.none")).secondaryInk()
+          }
+          ForEach(ranked.shown.prefix(PlanningPhoneMetrics.limitCount), id: \.budget.id) { line in
+            PlanningPhoneLimitRow(line: line, tree: snapshot.ledger.tree) {
+              sheet = .budget(line.budget)
+            }
           }
         }
-        ForEach(ranked.shown, id: \.budget.id) { line in
-          LimitRow(
-            line: line, tree: snapshot.ledger.tree,
-            editing: LimitAmountEditing(
-              editing: $editing, refusal: $refusal,
-              save: { budget, text in save(budget, text) }),
-            edit: { sheet = .budget($0) }, delete: { deleting = $0 })
-        }
-        AdaptiveStack(spacing: 8) {
-          if !(hosted && ranked.total == 0) {
-            Button(t("limits.add")) { sheet = .budget(nil) }
-              .buttonStyle(.bordered)
+      } else {
+        VStack(alignment: .leading, spacing: 10) {
+          let ranked = LimitLists.ranked(snapshot, environment)
+          if ranked.total == 0 {
+            if hosted {
+              PlanningEmptyHint(block: .limits) { sheet = .budget(nil) }
+            } else {
+              Text(verbatim: t("limits.none")).secondaryInk()
+            }
           }
-          Button(t("limits.suggest.open")) {
-            editing = nil
-            suggests = true
+          ForEach(ranked.shown, id: \.budget.id) { line in
+            LimitRow(
+              line: line, tree: snapshot.ledger.tree,
+              editing: LimitAmountEditing(
+                editing: $editing, refusal: $refusal,
+                save: { budget, text in save(budget, text) }),
+              edit: { sheet = .budget($0) }, delete: { deleting = $0 })
           }
-          .buttonStyle(.bordered)
-          .accessibilityIdentifier("limits.suggest.open")
-          if ranked.total > ranked.shown.count {
-            Button(environment.format("limits.all", table: "Planning", counts: ranked.total)) {
+          AdaptiveStack(spacing: 8) {
+            if !(hosted && ranked.total == 0) {
+              Button(t("limits.add")) { sheet = .budget(nil) }
+                .buttonStyle(.bordered)
+            }
+            Button(t("limits.suggest.open")) {
               editing = nil
-              showsAll = true
+              suggests = true
             }
             .buttonStyle(.bordered)
-            .accessibilityIdentifier("limits.all")
+            .accessibilityIdentifier("limits.suggest.open")
+            if ranked.total > ranked.shown.count {
+              Button(environment.format("limits.all", table: "Planning", counts: ranked.total)) {
+                editing = nil
+                showsAll = true
+              }
+              .buttonStyle(.bordered)
+              .accessibilityIdentifier("limits.all")
+            }
           }
+          .controlSize(.small)
         }
-        .controlSize(.small)
       }
     }
     .confirmationDialog(
@@ -98,6 +118,95 @@ struct LimitsBlock: View {
   }
 
   private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+}
+
+/// Figma 52:762 uses the core's spent share so the bar never recalculates money in the view.
+struct PlanningPhoneLimitRow: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  let line: LimitLine
+  let tree: CategoryTree
+  let open: () -> Void
+
+  var body: some View {
+    Button(action: open) {
+      VStack(alignment: .leading, spacing: PlanningPhoneMetrics.limitGap) {
+        HStack(spacing: PlanningPhoneMetrics.cardGap) {
+          Text(verbatim: PlanningText.limitName(line.budget, tree: tree, environment))
+            .appFont(PlanningPhoneMetrics.row)
+            .lineLimit(1)
+          Spacer(minLength: 0)
+          Text(verbatim: environment.money.exactRatio(line.spent, of: line.available))
+            .appFont(PlanningPhoneMetrics.amount)
+            .fixedSize()
+        }
+        .foregroundStyle(theme.contentPrimary)
+        ViewThatFits(in: .horizontal) {
+          barAndStatus
+          VStack(alignment: .leading, spacing: PlanningPhoneMetrics.limitGap) {
+            bar
+            status
+          }
+        }
+      }
+      .frame(minHeight: PlanningPhoneMetrics.limitRowHeight)
+      .phoneTouchLabel(height: PlanningPhoneMetrics.limitRowHeight)
+    }
+    .buttonStyle(.plain)
+    .phoneTouchLayout(height: PlanningPhoneMetrics.limitRowHeight)
+    .accessibilityIdentifier("planning.limit.row.\(line.budget.id)")
+  }
+
+  private var barAndStatus: some View {
+    HStack(spacing: PlanningPhoneMetrics.statusGap) {
+      bar
+      status
+    }
+  }
+
+  private var bar: some View {
+    let share = min(max(line.spentShareBp ?? 0, 0), 10_000)
+    return RoundedRectangle(cornerRadius: PlanningPhoneMetrics.barRadius)
+      .fill(theme.fillNeutral)
+      .overlay {
+        ProportionalRow(weights: [share, 10_000 - share]) {
+          RoundedRectangle(cornerRadius: PlanningPhoneMetrics.barRadius).fill(ink)
+          Color.clear
+        }
+      }
+      .frame(width: PlanningPhoneMetrics.barWidth, height: PlanningPhoneMetrics.barHeight)
+      .accessibilityHidden(true)
+  }
+
+  private var status: some View {
+    HStack(spacing: PlanningPhoneMetrics.statusIconGap) {
+      Image(Self.icon(line.status))
+        .renderingMode(.template).resizable().scaledToFit()
+        .frame(width: PlanningPhoneMetrics.statusIcon, height: PlanningPhoneMetrics.statusIcon)
+        .foregroundStyle(ink)
+        .accessibilityHidden(true)
+      Text(verbatim: PlanningText.statusWord(line.status, environment))
+        .appFont(PlanningPhoneMetrics.status)
+        .foregroundStyle(line.status == .ok ? theme.contentPrimary : ink)
+        .fixedSize()
+    }
+  }
+
+  static func icon(_ status: LimitStatus) -> String {
+    switch status {
+    case .over: "PlanIconOver"
+    case .warning: "PlanIconEdge"
+    case .ok: "PlanIconWithin"
+    }
+  }
+
+  private var ink: Color {
+    switch line.status {
+    case .over: theme.statusNegative
+    case .warning: theme.contentWarning
+    case .ok: theme.statusPositive
+    }
+  }
 }
 
 /// One limit in a list of limits: the status line with its amount to edit in place, the bar,

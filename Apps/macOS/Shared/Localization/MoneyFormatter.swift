@@ -50,6 +50,14 @@ public struct MoneyFormatter: Sendable {
     return "\(NumberText.amount(amount))\u{00A0}\(unit(for: currency))"
   }
 
+  /// A compact limit pair names the shared currency once and masks both amounts together.
+  public func exactRatio(
+    _ amount: AmountE4, of total: AmountE4, currency: CurrencyCode = .rub
+  ) -> String {
+    if hidesAmounts { return Self.mask }
+    return "\(NumberText.amount(amount)) / \(exact(total, currency: currency))"
+  }
+
   /// Rounded to whole units, half away from zero — the form used by totals and charts.
   public func rounded(_ amount: AmountE4, currency: CurrencyCode = .rub) -> String {
     if hidesAmounts { return Self.mask }
