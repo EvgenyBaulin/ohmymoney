@@ -166,7 +166,7 @@ public struct StatementDescriptionRule: Sendable, Codable, Hashable {
 /// The bank formats known so far. The list is data: adding a bank means adding a profile and
 /// a fixture, never touching the readers.
 public enum StatementProfiles {
-  public static let all: [StatementProfile] = [vtbCSV, raiffeisenCSV, tbankPDF]
+  public static let all: [StatementProfile] = [vtbCSV, raiffeisenCSV, tbankCSV, tbankPDF]
 
   public static func profile(id: String) -> StatementProfile? { all.first { $0.id == id } }
 
@@ -278,6 +278,35 @@ public enum StatementProfiles {
       rule(
         "raif-card-credit", #"^(.+)$"#, .cardCredit, ["merchant"], direction: .income,
         card: .present),
+    ])
+
+  /// Operation currency and settled account currency are separate in card exports.
+  public static let tbankCSV = StatementProfile(
+    id: "tbank-csv-v1", bankName: "Т-Банк", fileNamesTheBank: true,
+    layout: .delimited(
+      StatementDelimitedLayout(
+        delimiter: ";",
+        requiredHeaders: [
+          "Дата операции", "Дата платежа", "Сумма платежа", "Валюта платежа", "Описание",
+        ],
+        columns: [
+          .moment: "Дата операции", .posted: "Дата платежа", .card: "Номер карты",
+          .status: "Статус", .amount: "Сумма операции", .currency: "Валюта операции",
+          .accountAmount: "Сумма платежа", .accountCurrency: "Валюта платежа",
+          .details: "Описание", .bankCategory: "Категория", .mcc: "MCC",
+        ],
+        amountStyle: .signed, descriptionFields: [.details],
+        pendingMarkers: ["pending", "в обработке"],
+        declinedMarkers: ["failed", "declined", "отклонен"])),
+    descriptionRules: [
+      rule(
+        "tbc-refund", #"^Возврат средств по операции оплаты\s+(.+)$"#, .purchaseRefund,
+        ["merchant"], direction: .income),
+      rule(
+        "tbc-cancel", #"^Отмена операции оплаты\s+(.+)$"#, .purchaseRefund,
+        ["merchant"], direction: .income),
+      rule("tbc-fee", #"^Комиссия"#, .bankFee, direction: .expense),
+      rule("tbc-purchase", #"^Оплата в\s+(.+)$"#, .purchase, ["merchant"], direction: .expense),
     ])
 
   /// T-Bank «account turnover certificate», read from its text layer.
