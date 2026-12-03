@@ -274,10 +274,14 @@ final class PhonePlanningButtonsTests: XCTestCase {
         // «November 16»), a payment by its one line «name · date, amount».
         let datePattern =
           language == .russian ? #"^\d{1,2} [а-яё]+(:|$)"# : #"^[A-Z][a-z]+ \d{1,2}(:|$)"#
-        let days = leaves.filter { $0.label.range(of: datePattern, options: .regularExpression) != nil }
-          .sorted { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }
-          .prefix(14)
-          .map { $0 }
+        // A day with a plan is a button whose hit area reaches past its cell, so the days are
+        // put in rows by their middles, then left to right.
+        let heading = environment.language("layout.ribbon.phoneTitle", table: "Planning")
+        let dated = leaves.filter {
+          $0.label != heading && $0.label.range(of: datePattern, options: .regularExpression) != nil
+        }
+        let days = dated.sorted { $0.frame.midY < $1.frame.midY }.prefix(14)
+          .sorted { (($0.frame.midY / 8).rounded(), $0.frame.minX) < (($1.frame.midY / 8).rounded(), $1.frame.minX) }
         let ribbonBottom = days.map(\.frame.maxY).max() ?? 0
         let limitTop =
           leaves.filter { $0.label.contains(" / ") && $0.frame.minY > ribbonBottom }
