@@ -160,3 +160,16 @@ extension View {
     if shown { self }
   }
 }
+
+/// The phone sheet keeps fixed pairs because absent fields must leave their column empty.
+enum PhoneEditorMetrics {
+  static let horizontal: CGFloat = 16  // Figma 6:141497
+  static let vertical: CGFloat = 8  // Figma 6:141497
+  static let rowGap: CGFloat = 14  // Figma 6:141497
+  static let columnGap: CGFloat = 12  // Figma 6:141505, 6:141516, 6:141527
+  static let messageRadius: CGFloat = 10  // Figma 6:141542
+  static let messagePadding: CGFloat = 12  // Figma 6:141542
+  static let dot: CGFloat = 8  // Figma 6:141542
+  static let messageGap: CGFloat = 10  // Figma 6:141542
+  static let messageText: CGFloat = 12  // Figma 6:141542
+}

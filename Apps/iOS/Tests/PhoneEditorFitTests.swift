@@ -142,6 +142,50 @@ final class PhoneEditorFitTests: XCTestCase {
       asked.width, width + 0.5, "asked width at \(width)", file: file, line: line)
   }
 
+  func testPhoneSheetFigmaMetrics() {
+    XCTAssertEqual(PhoneEditorMetrics.horizontal, 16)
+    XCTAssertEqual(PhoneEditorMetrics.vertical, 8)
+    XCTAssertEqual(PhoneEditorMetrics.rowGap, 14)
+    XCTAssertEqual(PhoneEditorMetrics.columnGap, 12)
+    XCTAssertEqual(PhoneEditorMetrics.messageRadius, 10)
+    XCTAssertEqual(PhoneEditorMetrics.messagePadding, 12)
+    XCTAssertEqual(PhoneEditorMetrics.dot, 8)
+    XCTAssertEqual(PhoneEditorMetrics.messageGap, 10)
+    XCTAssertEqual(PhoneEditorMetrics.messageText, 12)
+    XCTAssertEqual(FieldPlateMetrics.height, 46)
+    XCTAssertEqual(FieldPlateMetrics.labelGap, 6)
+  }
+
+  func testPhoneSheetKeepsTheFourFigmaRows() throws {
+    let editor = TransactionEditorModel(entry: try savedOperation(), environment: environment)
+    let window = host(
+      DetailsPanel(model: editor.draft, phoneSheet: true, arrangement: .column),
+      size: CGSize(width: 402, height: 1800))
+    let all = elements(in: window)
+    func frame(_ id: String) throws -> CGRect {
+      try XCTUnwrap(all.first { $0.id == id && $0.frame.width > 0 }?.frame, id)
+    }
+    let rows = [
+      ["entry.totalAmount", "entry.date"],
+      ["entry.category", "entry.quality"],
+      ["entry.account", "entry.place"],
+      ["entry.note"],
+    ]
+    var previousBottom: CGFloat = 0
+    for row in rows {
+      let frames = try row.map { try frame($0) }
+      let first = try XCTUnwrap(frames.first)
+      XCTAssertGreaterThan(first.minY, previousBottom)
+      if frames.count == 2 {
+        XCTAssertEqual(first.midY, frames[1].midY, accuracy: 1)
+        XCTAssertLessThan(first.maxX, frames[1].minX)
+      }
+      previousBottom = frames.map(\.maxY).max() ?? previousBottom
+    }
+    XCTAssertGreaterThan(try frame("entry.note").width, try frame("entry.account").width)
+    XCTAssertEqual(all.filter { $0.id == "entry.date" && $0.frame.width > 0 }.count, 1)
+  }
+
   func testTheEditorFitsAnIPhoneProMaxScreen() throws { try assertEditorFits(width: 440) }
 
   func testTheEditorFitsAnIPhoneProScreen() throws { try assertEditorFits(width: 402) }

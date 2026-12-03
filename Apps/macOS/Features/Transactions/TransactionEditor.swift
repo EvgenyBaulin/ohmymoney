@@ -2,6 +2,10 @@ import AppCore
 import Observation
 import SwiftUI
 
+#if os(iOS)
+  import UIKit
+#endif
+
 /// One saved operation being edited: the ↓ panel's model bound to it, what it was when the
 /// editing began, and what the editor has to say — an error, a deletion waiting for the
 /// owner's word. The edit sheet of the main window and the inspector of the Transactions
@@ -452,6 +456,14 @@ struct TransactionEditor: View {
     #endif
   }
 
+  private var isPhoneSheet: Bool {
+    #if os(iOS)
+      style == .sheet && UIDevice.current.userInterfaceIdiom == .phone
+    #else
+      false
+    #endif
+  }
+
   var body: some View {
     VStack(alignment: .leading, spacing: style == .sheet ? EditorMetrics.bodyGap : 12) {
       header
@@ -474,7 +486,10 @@ struct TransactionEditor: View {
           switch tab {
           case .details:
             DetailsPanel(
-              model: editor.draft, submit: saveOnReturn, arrangement: Self.arrangement,
+              model: editor.draft, phoneSheet: isPhoneSheet,
+              phoneError: editor.errorKey.map {
+                environment.language($0, table: TransactionEditorModel.table(ofErrorKey: $0))
+              }, submit: saveOnReturn, arrangement: Self.arrangement,
               hasRoomForSegments: style == .sheet, maxColumns: EntryFieldFlowMetrics.editorColumns,
               fieldOrder: EntryFieldOrder.forEditor(environment.entryFieldOrder)
             )
@@ -483,7 +498,7 @@ struct TransactionEditor: View {
             OperationHistoryView(operationId: editor.id)
           }
         }
-        .padding(.top, 2)
+        .padding(.top, isPhoneSheet ? 0 : 2)
         // Room under the last field: it scrolls clear of the foot instead of ending against it.
         .padding(.bottom, Self.scrollEndInset)
       }
@@ -496,7 +511,7 @@ struct TransactionEditor: View {
       // wrapped at a width of zero — a character a line, taller than the window — so a long
       // message («no rate yet», «deleted», a refusal) made the window loop until AppKit threw
       // (`testEveryMessageOfTheEditorLeavesTheInspectorSettled`).
-      if let errorKey = editor.errorKey {
+      if !isPhoneSheet, let errorKey = editor.errorKey {
         EditorMessage(
           text: environment.language(
             errorKey, table: TransactionEditorModel.table(ofErrorKey: errorKey)))
@@ -508,7 +523,14 @@ struct TransactionEditor: View {
 
       foot
     }
-    .padding(style == .sheet ? 20 : InspectorMetrics.padding)
+    .padding(
+      .horizontal,
+      isPhoneSheet ? PhoneEditorMetrics.horizontal : style == .sheet ? 20 : InspectorMetrics.padding
+    )
+    .padding(
+      .vertical,
+      isPhoneSheet ? PhoneEditorMetrics.vertical : style == .sheet ? 20 : InspectorMetrics.padding
+    )
     .bulkConfirmation($editor.confirmation) { landed in
       if landed {
         close()
