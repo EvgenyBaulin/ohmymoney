@@ -1906,7 +1906,7 @@ struct DetailsPanel: View {
   /// `marked`: the field Enter asks for — its name stands out.
   private func fieldLabel(_ key: String, marked: Bool = false) -> some View {
     let font = platesShown ? FieldPlateMetrics.label : EntryType.label
-    Text(verbatim: t(key))
+    return Text(verbatim: t(key))
       .appFont(marked ? font.weight(.semibold) : font)
       .foregroundStyle(marked ? theme.contentPrimary : theme.contentSecondary)
   }
