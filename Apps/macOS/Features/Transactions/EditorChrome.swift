@@ -5,8 +5,8 @@ enum EditorMetrics {
   /// The Mac's sheet, Figma 6:141379: 560 wide, 20 inside, 14 between its rows.
   static let sheetMinWidth: CGFloat = 560
   static let bodyGap: CGFloat = 14
-  /// The title of the Mac's sheet, Figma 6:141382: 17 bold, and the line under it, 12.
-  static let title = AppFont.system(size: 17, weight: .bold)
+  /// The Mac sheet's operation title, Figma 6:141282: 22 bold.
+  static let title = StyleType.screenTitle
   static let subtitle = AppFont.system(size: 12)
   /// The title of a phone's sheet, Figma 6:141495: 17 semibold.
   static let barTitle = AppFont.system(size: 17, weight: .semibold)
@@ -42,7 +42,7 @@ struct EditorSaveStyle: ButtonStyle {
       configuration.label
         .appFont(EditorMetrics.barWord.weight(.semibold))
         .foregroundStyle(theme.accentContent)
-        .frame(minHeight: EditorMetrics.touchTarget)
+        .frame(minWidth: EditorMetrics.touchTarget, minHeight: EditorMetrics.touchTarget)
         .contentShape(.rect)
         .opacity(isEnabled ? (configuration.isPressed ? 0.6 : 1) : 0.4)
     } else {
@@ -64,7 +64,7 @@ struct EditorCancelStyle: ButtonStyle {
       configuration.label
         .appFont(EditorMetrics.barWord)
         .foregroundStyle(theme.accentContent)
-        .frame(minHeight: EditorMetrics.touchTarget)
+        .frame(minWidth: EditorMetrics.touchTarget, minHeight: EditorMetrics.touchTarget)
         .contentShape(.rect)
         .opacity(configuration.isPressed ? 0.6 : 1)
     } else {

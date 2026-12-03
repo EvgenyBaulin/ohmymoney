@@ -18,6 +18,7 @@ struct DetailsPanel: View {
   /// «Запомнить» of «Кэшбэк» writes its rule through the store: a step of ⌘Z.
   @Dependency(\.store) private var store
   @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
   /// Handed to the sheet of «Add…», which SwiftUI lays out in a host of its own.
   @Environment(\.dependencies) private var dependencies
   @Bindable var model: EntryDraftModel
@@ -219,7 +220,7 @@ struct DetailsPanel: View {
     if let refusal = model.shownRefusalKey {
       Text(verbatim: t(refusal))
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(theme.statusNegative)
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .accessibilityIdentifier("entry.refusal")
     }
@@ -227,7 +228,7 @@ struct DetailsPanel: View {
     if let failure = model.creationFailureKey {
       Text(verbatim: t(failure))
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(theme.statusNegative)
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
     }
   }
@@ -465,7 +466,7 @@ struct DetailsPanel: View {
     }
     .padding(12)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+    .background(theme.fillNeutral, in: RoundedRectangle(cornerRadius: 12))
     .accessibilityIdentifier("entry.payingFor.paysBackBlock")
   }
 
@@ -789,7 +790,7 @@ struct DetailsPanel: View {
       Image(systemName: "exclamationmark.circle")
     }
     .appFont(.caption)
-    .foregroundStyle(.tint)
+    .foregroundStyle(surfaces.accent)
     .fixedSize()
     .accessibilityIdentifier("entry.gap.mark")
   }
@@ -1294,7 +1295,7 @@ struct DetailsPanel: View {
     }
     .padding(12)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+    .background(theme.fillNeutral, in: RoundedRectangle(cornerRadius: 12))
     .accessibilityIdentifier("entry.split.block")
   }
 
@@ -1404,7 +1405,7 @@ struct DetailsPanel: View {
           Image(systemName: "exclamationmark.octagon")
         }
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(theme.statusNegative)
         .accessibilityIdentifier("entry.split.remainder")
         if let target = model.remainderTargetIndex,
           let category = model.categories.first(where: {
@@ -1423,7 +1424,7 @@ struct DetailsPanel: View {
       }
       .padding(10)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(Color.red.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+      .background(theme.statusNegativeTint, in: RoundedRectangle(cornerRadius: 8))
     }
   }
 
@@ -1712,10 +1713,10 @@ struct DetailsPanel: View {
 
   /// `marked`: the field Enter asks for — its name stands out.
   private func fieldLabel(_ key: String, marked: Bool = false) -> some View {
+    let font = platesShown ? FieldPlateMetrics.label : EntryType.label
     Text(verbatim: t(key))
-      .appFont(platesShown ? FieldPlateMetrics.label : EntryType.label)
-      .fontWeight(marked ? .semibold : .regular)
-      .foregroundStyle(marked ? Color.primary : Color.secondary)
+      .appFont(marked ? font.weight(.semibold) : font)
+      .foregroundStyle(marked ? theme.contentPrimary : theme.contentSecondary)
   }
 
   /// The category of a part. Choosing one drops whatever subcategory was under the
@@ -1744,7 +1745,7 @@ struct DetailsPanel: View {
       }
       addItem
     }
-    .tint(selection.wrappedValue == nil ? Color.secondary : nil)
+    .tint(selection.wrappedValue == nil ? theme.contentSecondary : nil)
     .accessibilityIdentifier("entry.category")
   }
 
@@ -1774,7 +1775,7 @@ struct DetailsPanel: View {
       }
       if canAdd { addItem }
     }
-    .tint(selection.wrappedValue == nil ? Color.secondary : nil)
+    .tint(selection.wrappedValue == nil ? theme.contentSecondary : nil)
     .disabled(children.isEmpty && !canAdd)
   }
 
@@ -1911,7 +1912,7 @@ struct DetailsPanel: View {
       if kind != nil { addItem }
     }
     // An empty menu reads as a grey «—», not as an accent chevron with nothing beside it.
-    .tint(selection.wrappedValue == nil ? Color.secondary : nil)
+    .tint(selection.wrappedValue == nil ? theme.contentSecondary : nil)
     .disabled(kind == nil && options.isEmpty)
   }
 
@@ -2169,6 +2170,7 @@ struct AmountFieldEcho {
 /// `reads` also exposes validity directly to forms that keep their own validation state.
 struct AmountField: View {
   @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
   @Binding var amount: AmountE4
   /// Given, it is told every amount typed together with the text behind it, and writes the
   /// amount itself: the total of an operation keeps a formula typed in it (`amount_expr`).
@@ -2205,7 +2207,7 @@ struct AmountField: View {
       if unreadable {
         Text(verbatim: environment.language("amount.unreadable"))
           .appFont(.caption)
-          .foregroundStyle(.red)
+          .foregroundStyle(theme.statusNegative)
       }
     }
   }
@@ -2220,11 +2222,13 @@ struct AmountField: View {
     .overlay {
       if unreadable {
         // Not the colour alone: a mark stands in the field as well.
-        RoundedRectangle(cornerRadius: 5).stroke(.red, lineWidth: 1.5).allowsHitTesting(false)
+        RoundedRectangle(cornerRadius: 5)
+          .stroke(theme.statusNegative, lineWidth: 1.5)
+          .allowsHitTesting(false)
         HStack {
           Spacer()
           Image(systemName: "exclamationmark.circle.fill")
-            .foregroundStyle(.red)
+            .foregroundStyle(theme.statusNegative)
             .padding(.trailing, 4)
             .help(environment.language("amount.unreadable"))
         }

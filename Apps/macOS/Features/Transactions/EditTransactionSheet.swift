@@ -8,6 +8,7 @@ import SwiftUI
 struct EditTransactionSheet: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.store) private var store
+  @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.dismiss) private var dismiss
 
   let entry: TransactionEntry
@@ -33,7 +34,7 @@ struct EditTransactionSheet: View {
               Image(systemName: "exclamationmark.triangle")
             }
             .appFont(.caption)
-            .foregroundStyle(.orange)
+            .foregroundStyle(surfaces.warning)
             .padding([.horizontal, .bottom], 20)
             .accessibilityIdentifier("edit.allocationOver")
           }

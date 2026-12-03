@@ -12,6 +12,14 @@ struct PhoneEntryButton: View {
 
   /// The width and height of the button.
   static let diameter: CGFloat = 56
+  /// Figma 615:52897.
+  static let iconSize: CGFloat = 26
+  /// Figma 615:52897.
+  static let shadowRadius: CGFloat = 8
+  /// Figma 615:52897.
+  static let shadowY: CGFloat = 4
+  /// Figma 615:52897.
+  static let shadowOpacity: Double = 0.16
   /// The gap between the button and the pill of the bar below it, and the margin to the right
   /// edge of the screen — the bar's own.
   static let gapAboveBar: CGFloat = 10
@@ -32,12 +40,12 @@ struct PhoneEntryButton: View {
       gate.send(.plusTapped)
     } label: {
       Image(systemName: "plus")
-        .font(.system(size: 24, weight: .semibold))  // font-fixed: glyph in a fixed circle
+        .appFont(AppFont.system(size: Self.iconSize, weight: .semibold))
         .foregroundStyle(surfaces.onAccent)
         .frame(width: Self.diameter, height: Self.diameter)
         .background(surfaces.accent, in: .circle)
-        // The shadow of the floating bar.
-        .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
+        .shadow(
+          color: .black.opacity(Self.shadowOpacity), radius: Self.shadowRadius, y: Self.shadowY)
         .contentShape(.circle)
     }
     .buttonStyle(.plain)

@@ -792,6 +792,10 @@ struct EntryBar<Accessory: View>: View {
               .frame(minWidth: 0, maxWidth: .infinity)
 
             EntryAttachmentButton(environment: environment, iconSize: line.icon)
+              .frame(
+                width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
+                height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
+              )
               .present(showsExtraSymbols)
 
             // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
@@ -852,12 +856,11 @@ struct EntryBar<Accessory: View>: View {
               : EntrySaving.isOffered(line: text, showsDetails: showsDetails)
             Button(action: save) {
               Image(systemName: "arrow.up.circle")
-                .resizable()
-                .scaledToFit()
-                .fontWeight(.medium)
+                .appFont(AppFont.system(size: sendGlyph, weight: .medium))
                 .frame(width: sendGlyph, height: sendGlyph)
                 .frame(width: line.send, height: line.send)
-                .contentShape(Circle())
+                .frame(width: sendTouchTarget, height: sendTouchTarget)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(sendable ? surfaces.accent : surfaces.secondary)
@@ -989,19 +992,22 @@ struct EntryBar<Accessory: View>: View {
   /// The numbers of the line on this device.
   private var line: EntryLineMetrics { EntryLineMetrics.of(idiom) }
 
+  private var sendTouchTarget: CGFloat {
+    idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.send
+  }
+
   /// The room inside the capsule: the design's, its edge counted in the height.
   private var capsuleInsets: EdgeInsets {
     EdgeInsets(
       top: line.vertical, leading: line.leading, bottom: line.vertical, trailing: line.trailing)
   }
 
-  /// The arrow inside the send circle: the whole circle on the Mac, 18 pt in the tablet's
-  /// 32 and 17 in the phone's 34 (`EntryLineMetrics.send`).
+  /// The send symbol: 24 on the Mac, 18 in the tablet's 32 and 28 in the phone's 28 circle.
   private var sendGlyph: CGFloat {
     switch idiom {
     case .mac: line.send
     case .pad: 18
-    case .phone: 20
+    case .phone: line.send
     }
   }
 
@@ -1010,6 +1016,10 @@ struct EntryBar<Accessory: View>: View {
     Image(systemName: name)
       .appFont(AppFont.system(size: line.icon - 2, weight: .medium))
       .frame(width: line.icon + 2, height: line.icon + 2)
+      .frame(
+        width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
+        height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
+      )
       .contentShape(Rectangle())
   }
 
@@ -1089,7 +1099,7 @@ struct EntryBar<Accessory: View>: View {
           }
         }
         .padding(10)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+        .background(surfaces.background, in: RoundedRectangle(cornerRadius: 12))
       } else {
         quickSuggestions
       }
@@ -1312,7 +1322,7 @@ struct EntryBar<Accessory: View>: View {
     if let message, message.isError {
       Text(verbatim: message.text(environment))
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(surfaces.negative)
         .padding(.horizontal, captionInset)
         .accessibilityIdentifier("entry.caption")
     } else if let message {

@@ -660,6 +660,13 @@ struct TransactionEditor: View {
     return RefundMark.of(entry, ledger: ledger)
   }
 
+  private var operationTitle: String {
+    let name = RowTitleText.words(of: editor.title, environment: environment)
+    let amount = environment.money.exact(
+      editor.draft.draft.amount, currency: editor.draft.draft.currency)
+    return "\(name) · \(amount)"
+  }
+
   @ViewBuilder
   private var header: some View {
     switch style {
@@ -681,13 +688,13 @@ struct TransactionEditor: View {
         }
         .frame(maxWidth: .infinity)
       } else {
-        // The Mac's sheet (Figma 6:141380): the title 17 bold, «<name> · записано <moment>»
-        // under it, the × at the right.
+        // The Mac's sheet (Figma 6:141282): a 22 pt bold operation title; the × stays at the right.
         HStack(alignment: .top, spacing: 10) {
           VStack(alignment: .leading, spacing: 3) {
-            Text(verbatim: environment.language("action.edit"))
+            Text(verbatim: operationTitle)
               .appFont(EditorMetrics.title)
               .accessibilityAddTraits(.isHeader)
+              .accessibilityIdentifier("editor.sheetTitle")
             Text(verbatim: recordedLine)
               .appFont(EditorMetrics.subtitle)
               .secondaryInk()
@@ -699,7 +706,7 @@ struct TransactionEditor: View {
           .frame(maxWidth: .infinity, alignment: .leading)
           Button(action: close) {
             Image(systemName: "xmark")
-              .font(.system(size: EditorMetrics.closeGlyph, weight: .semibold))  // font-fixed: a fixed glyph
+              .appFont(AppFont.system(size: EditorMetrics.closeGlyph, weight: .semibold))
               .secondaryInk()
               .frame(width: 20, height: 20)
               .contentShape(.rect)
@@ -726,7 +733,7 @@ struct TransactionEditor: View {
           Spacer(minLength: 8)
           Button(action: close) {
             Image(systemName: "xmark")
-              .font(.system(size: 11, weight: .semibold))  // font-fixed: a fixed circle
+              .appFont(AppFont.system(size: 11, weight: .semibold))
               .secondaryInk()
               .frame(width: InspectorMetrics.close, height: InspectorMetrics.close)
               .background(theme.surfaceSegmented, in: .circle)

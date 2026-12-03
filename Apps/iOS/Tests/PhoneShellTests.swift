@@ -118,6 +118,10 @@ final class PhoneShellTests: XCTestCase {
 
   func testPlusStandsAboveTheBarAndSavingHidesTheEntry() {
     XCTAssertEqual(PhoneEntryButton.diameter, 56)
+    XCTAssertEqual(PhoneEntryButton.iconSize, 26)
+    XCTAssertEqual(PhoneEntryButton.shadowRadius, 8)
+    XCTAssertEqual(PhoneEntryButton.shadowY, 4)
+    XCTAssertEqual(PhoneEntryButton.shadowOpacity, 0.16)
     XCTAssertGreaterThan(
       PhoneEntryButton.bottomPadding(placement: .bottom, barHeight: 70), 70)
     let gate = PhoneEntryGate()
