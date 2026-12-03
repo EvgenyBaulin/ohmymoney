@@ -255,15 +255,13 @@ final class PhoneScreenTouchTargetTests: XCTestCase {
   }
 }
 
-/// The two buttons of a payment on «Планирование»: each is one line at every phone width, in
-/// both languages. «Пропустить» used to break into «Про-/пу-/стить» when the name and the
-/// amount beside it took the room.
+/// The phone summary exposes compact payment menus and both weeks without horizontal scrolling.
 @MainActor
 final class PhonePlanningButtonsTests: XCTestCase {
-  func testMarkAsPaidAndSkipAreOneLineAtEveryPhoneWidthInBothLanguages() async throws {
+  func testPaymentsAreMenuRowsAndTheRibbonHasTwoWeeksAtEveryPhoneWidth() async throws {
     executionTimeAllowance = 300
     for language in [AppLanguage.Choice.russian, .english] {
-      let harness = try await PhoneHarness.make(language: language)
+      let harness = try await PhoneHarness.make(language: language, now: ScreenSnapshots.fixedNow)
       let environment = harness.environment
       let titles = [
         environment.language("scheduled.markAsPaid", table: "Planning"),
@@ -272,16 +270,38 @@ final class PhonePlanningButtonsTests: XCTestCase {
       for size in PhoneSize.all {
         let shown = PhoneScreenRegistry.open(.tab(.planning), in: harness, size: size)
         let leaves = harness.leaves(of: shown.window, in: shown.content)
-        harness.close(shown.window)
-        let buttons = leaves.filter { titles.contains($0.label) && $0.isControl }
-        XCTAssertFalse(
-          buttons.isEmpty, "no payment button at \(Int(size.width)) pt (\(language.rawValue))")
-        for button in buttons {
-          XCTAssertLessThanOrEqual(
-            button.frame.height, 34,
-            "«\(button.label)» is \(Int(button.frame.width)) × \(Int(button.frame.height)) at \(Int(size.width)) pt (\(language.rawValue)): broken over lines"
-          )
+        let rows = leaves.filter { $0.identifier.hasPrefix("planning.payment.row.") }
+        XCTAssertFalse(rows.isEmpty, "no payment menu at \(size.width) pt")
+        XCTAssertLessThanOrEqual(rows.count, 3)
+        for row in rows {
+          XCTAssertTrue(row.isControl)
+          XCTAssertGreaterThanOrEqual(row.frame.height, 44 - 0.5)
+          XCTAssertGreaterThanOrEqual(row.frame.width, 44 - 0.5)
         }
+        if let last = rows.map(\.frame.maxY).max() {
+          let inline = leaves.filter {
+            titles.contains($0.label) && $0.isControl && $0.frame.minY < last
+          }
+          XCTAssertTrue(inline.isEmpty, "payment actions belong in the row menu")
+        }
+        let days = leaves.filter { $0.identifier.hasPrefix("planning.ribbon.day.") }
+          .sorted { $0.identifier < $1.identifier }
+        XCTAssertEqual(days.count, 14, "all days are visible at \(size.width) pt")
+        if days.count == 14 {
+          for week in [Array(days.prefix(7)), Array(days.suffix(7))] {
+            let center = try XCTUnwrap(week.first).frame.midY
+            for day in week {
+              XCTAssertEqual(day.frame.midY, center, accuracy: 1.5, "seven days in each row")
+              XCTAssertFalse(day.scrollsSideways)
+              if day.isControl {
+                XCTAssertGreaterThanOrEqual(day.frame.width, 44 - 0.5)
+                XCTAssertGreaterThanOrEqual(day.frame.height, 44 - 0.5)
+              }
+            }
+          }
+          XCTAssertGreaterThan(days[7].frame.midY, days[0].frame.midY)
+        }
+        harness.close(shown.window)
       }
       await harness.tearDown()
     }

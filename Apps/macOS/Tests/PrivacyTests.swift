@@ -25,6 +25,21 @@ final class AmountMaskTests: XCTestCase {
     }
   }
 
+  func testCompactLimitAmountsKeepPrecisionCurrencyStyleAndPrivacy() {
+    for locale in [Locale(identifier: "ru"), Locale(identifier: "en")] {
+      for style in CurrencyStyle.allCases {
+        let money = MoneyFormatter(locale: locale, currencyStyle: style)
+        let spent = AmountE4(raw: 98_001_234)
+        let limit = AmountE4(whole: 8_000)
+        XCTAssertEqual(
+          money.exactRatio(spent, of: limit),
+          NumberText.amount(spent) + " / " + money.exact(limit))
+        let hidden = MoneyFormatter(locale: locale, hidesAmounts: true, currencyStyle: style)
+        XCTAssertEqual(hidden.exactRatio(spent, of: limit), MoneyFormatter.mask)
+      }
+    }
+  }
+
   func testWhatIsNotMoneyStays() {
     let hidden = MoneyFormatter(locale: Locale(identifier: "ru"), hidesAmounts: true)
     let shown = MoneyFormatter(locale: Locale(identifier: "ru"))

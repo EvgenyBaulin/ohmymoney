@@ -7,7 +7,7 @@ import XCTest
 
 /// What the frames of Planning ask beyond the numbers: a tab shows its block alone, «все» of a
 /// card leads to its tab; the iPhone frame — one line of the free sum under the title, no tabs, no
-/// month, seven days of the next fourteen on the screen; and below zero the card says the plans
+/// month, two rows of seven days on the screen; and below zero the card says the plans
 /// ask more than there is, with separate shortages and a daily recovery guide.
 @MainActor
 final class PlanningTabsAndPhoneTests: XCTestCase {
@@ -148,7 +148,7 @@ final class PlanningTabsAndPhoneTests: XCTestCase {
   func testThePhonesWidthIsTheIPhoneFrame() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let environment = environment()
-    let (deps, _) = dependencies(environment)
+    let (deps, snapshot) = dependencies(environment)
     let layout = try layout()
     let window = host(
       PlanningView(layout: layout).appDependencies(deps).environment(\.windowWidth, 390),
@@ -161,6 +161,20 @@ final class PlanningTabsAndPhoneTests: XCTestCase {
     XCTAssertNotNil(find("planning.actions", in: window), "the menu remains at the title's right")
     XCTAssertNotNil(find("planning.edit", in: window), "editing is a header action (0684)")
     XCTAssertNotNil(find("planning.ribbon.days", in: window))
+    let ribbon = PlanningView.ribbon(of: snapshot)
+    let rows = PlanningRibbonView.phoneRows(ribbon)
+    XCTAssertEqual(rows.map(\.count), [7, 7])
+    XCTAssertEqual(rows.flatMap { $0 }, ribbon.days)
+    XCTAssertEqual(rows.flatMap { $0 }.count, 14)
+    let firstWeek = try XCTUnwrap(frame("planning.ribbon.row.0", in: window))
+    let secondWeek = try XCTUnwrap(frame("planning.ribbon.row.1", in: window))
+    XCTAssertEqual(firstWeek.minX, secondWeek.minX, accuracy: 1)
+    XCTAssertEqual(firstWeek.width, secondWeek.width, accuracy: 1)
+    XCTAssertGreaterThan(firstWeek.minY, secondWeek.minY, "the second week is below the first")
+    let menus = identifiers(in: window).filter { $0.hasPrefix("planning.payment.row.") }
+    XCTAssertFalse(menus.isEmpty)
+    XCTAssertLessThanOrEqual(Set(menus).count, 3)
+    XCTAssertNil(find("planning.card.ladder", in: window), "no ladder without a debt")
     let payments = try XCTUnwrap(frame("planning.card.payments", in: window))
     let limits = try XCTUnwrap(frame("planning.card.limits", in: window))
     XCTAssertEqual(payments.minX, limits.minX, accuracy: 1, "one column")
@@ -173,6 +187,59 @@ final class PlanningTabsAndPhoneTests: XCTestCase {
     settle(0.3)
     hosting.layoutSubtreeIfNeeded()
     XCTAssertEqual(hosting.fittingSize, first, "the screen settles at a phone's width")
+  }
+
+  func testPhonePreviewKeepsOnlyTheThreeNearestDuePayments() {
+    let environment = environment()
+    let today = environment.today
+    var data = dataset(today: today, money: 200_000, bill: 30_000)
+    data.planning.scheduled = [12, 3, 7, 1].map { offset in
+      ScheduledPayment(
+        name: "Due \(offset)", amountE4: AmountE4(whole: 100), freq: .oneOff,
+        nextDate: today.adding(days: offset))
+    }
+    let snapshot = DataSnapshot.build(
+      dataset: data, calendar: .system, today: today, context: SnapshotContext(),
+      version: DataVersion(load: 0))
+    XCTAssertEqual(
+      ScheduledBlock.phoneShown(snapshot.planning.scheduled).map { $0.payment.name },
+      ["Due 1", "Due 3", "Due 7"])
+  }
+
+  func testPhoneLadderAppearsForDebtAndReadsTheSharedMethodSetting() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = environment()
+    let today = environment.today
+    let debt = Debt(
+      direction: .iOwe, type: .loan, name: "Synthetic loan", interestRate: 12,
+      monthlyPaymentE4: AmountE4(whole: 1_000), paymentDay: 15)
+    var data = dataset(today: today, money: 200_000, bill: 30_000)
+    data.debts = [debt]
+    data.planning.debtEntries = [
+      DebtEntry(
+        debtId: debt.id, date: today.adding(days: -20), amountE4: AmountE4(whole: 10_000),
+        kind: .borrowed)
+    ]
+    let snapshot = DataSnapshot.build(
+      dataset: data, calendar: .system, today: today, context: SnapshotContext(),
+      version: DataVersion(load: 0))
+    let compute = ComputeStore(calendar: .system, rebuildsInline: true)
+    compute.applyLight(snapshot)
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(), compute: compute)
+    let suite = "ohmymoney.tests.planning-ladder.\(UUID().uuidString)"
+    suites.append(suite)
+    let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+    defaults.set(LadderMethod.snowball.rawValue, forKey: LadderSection.methodKey)
+    let window = host(
+      PlanningPhoneLadderCard(snapshot: snapshot).appDependencies(deps)
+        .defaultAppStorage(defaults), width: 390)
+    XCTAssertNotNil(waitFor("planning.card.ladder", in: window))
+    XCTAssertNotNil(find("planning.card.ladder.all", in: window))
+    XCTAssertNotNil(find("planning.ladder.method.snowball", in: window))
+    XCTAssertNotNil(find("planning.ladder.first", in: window))
+    XCTAssertNotNil(find("planning.ladder.free", in: window))
+    XCTAssertEqual(defaults.string(forKey: LadderSection.methodKey), LadderMethod.snowball.rawValue)
   }
 
   // MARK: - Hosting

@@ -11,6 +11,79 @@ import XCTest
 /// forms of its menu, in the design's order, each opening its own.
 @MainActor
 final class PlanningFigmaNumbersTests: XCTestCase {
+  /// Figma 52:700, 52:703, 52:709, 52:744, 52:762, 52:767 and 52:804 are exact phone values.
+  func testPhoneContentConstantsMatchFigma52700() {
+    XCTAssertEqual(PlanningPhoneMetrics.side, 16)
+    XCTAssertEqual(PlanningPhoneMetrics.blockGap, 8)
+    XCTAssertEqual(PlanningPhoneMetrics.lineTop, 4)
+    XCTAssertEqual(PlanningPhoneMetrics.cardPadding, 14)
+    XCTAssertEqual(PlanningPhoneMetrics.cardGap, 6)
+    XCTAssertEqual(PlanningPhoneMetrics.cardBorder, 1)
+    XCTAssertEqual(PlanningPhoneMetrics.cardRadius, 22)
+    XCTAssertEqual(PlanningPhoneMetrics.icon, 16)
+    XCTAssertEqual(PlanningPhoneMetrics.iconGap, 8)
+    XCTAssertEqual(PlanningPhoneMetrics.dayColumns, 7)
+    XCTAssertEqual(PlanningPhoneMetrics.dayRows, 2)
+    XCTAssertEqual(PlanningPhoneMetrics.dayGap, 4)
+    XCTAssertEqual(PlanningPhoneMetrics.dayHorizontal, 2)
+    XCTAssertEqual(PlanningPhoneMetrics.dayVertical, 6)
+    XCTAssertEqual(PlanningPhoneMetrics.dayRadius, 8)
+    XCTAssertEqual(PlanningPhoneMetrics.dayLineGap, 2)
+    XCTAssertEqual(PlanningPhoneMetrics.dayMark, 11)
+    XCTAssertEqual(PlanningPhoneMetrics.paymentCount, 3)
+    XCTAssertEqual(PlanningPhoneMetrics.limitCount, 3)
+    XCTAssertEqual(PlanningPhoneMetrics.limitGap, 3)
+    XCTAssertEqual(PlanningPhoneMetrics.barWidth, 210)
+    XCTAssertEqual(PlanningPhoneMetrics.barHeight, 6)
+    XCTAssertEqual(PlanningPhoneMetrics.barRadius, 99)
+    XCTAssertEqual(PlanningPhoneMetrics.statusGap, 8)
+    XCTAssertEqual(PlanningPhoneMetrics.statusIconGap, 4)
+    XCTAssertEqual(PlanningPhoneMetrics.statusIcon, 12)
+    XCTAssertEqual(PlanningPhoneMetrics.segmentWidth, 326)
+    XCTAssertEqual(PlanningPhoneMetrics.segmentRadius, 10)
+    XCTAssertEqual(PlanningPhoneMetrics.segmentPadding, 3)
+    XCTAssertEqual(PlanningPhoneMetrics.segmentGap, 2)
+    XCTAssertEqual(PlanningPhoneMetrics.segmentItemRadius, 8)
+    XCTAssertEqual(PlanningPhoneMetrics.segmentVertical, 7)
+    XCTAssertEqual(PlanningPhoneMetrics.segmentHorizontal, 10)
+    XCTAssertEqual(PlanningPhoneMetrics.freeLine, .system(size: 13, weight: .medium))
+    XCTAssertEqual(PlanningPhoneMetrics.title, .system(size: 15, weight: .semibold))
+    XCTAssertEqual(PlanningPhoneMetrics.link, .system(size: 12))
+    XCTAssertEqual(PlanningPhoneMetrics.dayNumber, .system(size: 12, weight: .semibold))
+    XCTAssertEqual(PlanningPhoneMetrics.row, .system(size: 12))
+    XCTAssertEqual(PlanningPhoneMetrics.amount, .system(size: 12, weight: .medium))
+    XCTAssertEqual(PlanningPhoneMetrics.status, .system(size: 11, weight: .medium))
+    XCTAssertEqual(PlanningPhoneMetrics.selectedSegment, .system(size: 12, weight: .semibold))
+    XCTAssertEqual(PlanningPhoneMetrics.caption, .system(size: 11))
+  }
+
+  func testPhoneRibbonKeepsAllFourteenCellsInTwoRowsAcrossAMonthBoundary() {
+    let today = DateOnly(year: 2026, month: 11, day: 25)
+    let ribbon = PlanningRibbon.build(plans: [], today: today, rubPerUnit: [:])
+    let rows = PlanningRibbonView.phoneRows(ribbon)
+    XCTAssertEqual(rows.count, 2)
+    XCTAssertEqual(rows.map(\.count), [7, 7])
+    XCTAssertEqual(rows.flatMap { $0 }, ribbon.days)
+    XCTAssertEqual(rows.flatMap { $0 }.count, 14)
+    XCTAssertEqual(rows.first?.first?.day, today)
+    XCTAssertEqual(rows.last?.last?.day, today.adding(days: 13))
+  }
+
+  func testPhoneSummariesLeaveRemainingBlocksInTheirExistingOrder() {
+    let order: [PlanningBlock] = [
+      .events, .limits, .subscriptions, .payments, .goals, .expectedIncome, .freeMoney, .advice,
+    ]
+    XCTAssertEqual(
+      PlanningPageLayout.phoneRemainingBlocks(order),
+      [.events, .subscriptions, .goals, .expectedIncome, .advice])
+    XCTAssertFalse(PlanningPageLayout.usesPhoneDesign(width: 390, idiom: .pad))
+    XCTAssertFalse(PlanningPageLayout.usesPhoneDesign(width: 1_024, idiom: .mac))
+    XCTAssertTrue(PlanningPageLayout.usesPhoneDesign(width: 390, idiom: .phone))
+    XCTAssertEqual(PlanningPhoneLimitRow.icon(.over), "PlanIconOver")
+    XCTAssertEqual(PlanningPhoneLimitRow.icon(.warning), "PlanIconEdge")
+    XCTAssertEqual(PlanningPhoneLimitRow.icon(.ok), "PlanIconWithin")
+  }
+
   /// The sidebar of every frame is 232; the content stands 28 in from each side.
   private let sidebar: CGFloat = 232
 

@@ -47,7 +47,7 @@ struct PlanningView: View {
   private var pageSide: CGFloat {
     #if os(iOS)
       UIDevice.current.userInterfaceIdiom == .phone
-        ? PhoneMetrics.screenMargin : PlanningMetrics.pageSide
+        ? PlanningPhoneMetrics.side : PlanningMetrics.pageSide
     #else
       PlanningMetrics.pageSide
     #endif
@@ -69,7 +69,7 @@ struct PlanningView: View {
       ScrollView {
         VStack(
           alignment: .leading,
-          spacing: compact ? PlanningMetrics.phoneStackGap : PlanningMetrics.stackGap
+          spacing: compact ? PlanningPhoneMetrics.blockGap : PlanningMetrics.stackGap
         ) {
           PlanningHeader(editing: editingBinding, add: add)
           // A phone's frame has no tabs: «все» of a card still opens its block alone.
@@ -104,6 +104,10 @@ struct PlanningView: View {
   /// A phone's width: the frame of the iPhone.
   private var compact: Bool { ScreenWidth.isCompact(windowWidth) }
 
+  private var phoneDesign: Bool {
+    PlanningPageLayout.usesPhoneDesign(width: windowWidth, idiom: LayoutIdiom.resolved(idiom))
+  }
+
   /// «Изменить» orders the blocks of «Всё», so it goes there first.
   private var editingBinding: Binding<Bool> {
     Binding(
@@ -132,7 +136,10 @@ struct PlanningView: View {
         Group {
           if let figures = snapshot.flatMap({ Self.freeFigures($0, picked: picked, environment) }) {
             if compact {
-              PlanningFreeLine(figures: figures) { showsFree = true }
+              PlanningFreeLine(figures: figures, phoneDesign: phoneDesign) { showsFree = true }
+                .padding(
+                  .top,
+                  phoneDesign ? PlanningPhoneMetrics.lineTop - PlanningPhoneMetrics.blockGap : 0)
             } else {
               PlanningFreeCard(
                 figures: figures,
@@ -150,27 +157,68 @@ struct PlanningView: View {
         // screen.
         .onAppear { GuideStore.shared.report(GuideEvent.freeToSpendSeen) }
       }
-      if let snapshot {
-        PlanningRibbonView(
-          ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open)
-        CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
-        PlanningBirthdaysStrip(snapshot: snapshot)
-      }
-      if editing {
-        PlanningOrderEditor(layout: layout) { editing = false }
+      if phoneDesign && !editing {
+        phoneCards(snapshot: snapshot, free: free)
       } else {
-        cards(
-          PlanningPageLayout.gridBlocks(shown(snapshot)),
-          columns: PlanningPageLayout.blockColumns(
-            forContent: content, fontSize: fontSize, textScale: textScale,
-            idiom: LayoutIdiom.resolved(idiom)),
-          snapshot: snapshot, free: free)
+        if let snapshot {
+          PlanningRibbonView(
+            ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
+            showAll: { tab = .payments })
+          CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
+          PlanningBirthdaysStrip(snapshot: snapshot)
+        }
+        if editing {
+          PlanningOrderEditor(layout: layout) { editing = false }
+        } else {
+          cards(
+            PlanningPageLayout.gridBlocks(shown(snapshot)),
+            columns: PlanningPageLayout.blockColumns(
+              forContent: content, fontSize: fontSize, textScale: textScale,
+              idiom: LayoutIdiom.resolved(idiom)),
+            snapshot: snapshot, free: free)
+        }
       }
     default:
       cards(
         tab.blocks.filter { shown(snapshot).contains($0) }, columns: 1, snapshot: snapshot,
         free: free)
     }
+  }
+
+  /// Figma 52:700 puts the four summaries before the owner's remaining block order.
+  @ViewBuilder
+  private func phoneCards(snapshot: DataSnapshot?, free: FreeMoney?) -> some View {
+    if let snapshot {
+      PlanningRibbonView(
+        ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
+        showAll: { tab = .payments })
+    }
+    if shown(snapshot).contains(.payments) {
+      PlanningPhoneCard(
+        icon: "PlanIconRepeat", title: PlanningBlockText.name(of: .payments, environment),
+        link: PlanningBlockText.t("layout.card.all", environment),
+        identifier: "planning.card.payments", open: { tab = .payments }
+      ) {
+        ScheduledBlock(sheet: $sheet, kind: .bill, phonePreview: true)
+      }
+    }
+    if shown(snapshot).contains(.limits) {
+      PlanningPhoneCard(
+        icon: "PlanIconPercent", title: PlanningBlockText.t("layout.phone.limits", environment),
+        link: PlanningBlockText.t("layout.card.all", environment),
+        identifier: "planning.card.limits", open: { tab = .limits }
+      ) {
+        LimitsBlock(sheet: $sheet, phonePreview: true)
+      }
+    }
+    if let snapshot {
+      PlanningPhoneLadderCard(snapshot: compute.snapshot ?? snapshot)
+      CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
+      PlanningBirthdaysStrip(snapshot: snapshot)
+    }
+    cards(
+      PlanningPageLayout.phoneRemainingBlocks(shown(snapshot)), columns: 1,
+      snapshot: snapshot, free: free)
   }
 
   /// The blocks of the order the screen shows: the block of self-employment only while it is
@@ -204,7 +252,7 @@ struct PlanningView: View {
       ForEach(Array(laid.enumerated()), id: \.offset) { _, blocks in
         VStack(
           alignment: .leading,
-          spacing: compact ? PlanningMetrics.phoneStackGap : PlanningMetrics.stackGap
+          spacing: compact ? PlanningPhoneMetrics.blockGap : PlanningMetrics.stackGap
         ) {
           ForEach(blocks, id: \.self) { block in
             card(block, snapshot: snapshot, free: free)
