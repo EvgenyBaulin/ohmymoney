@@ -17,6 +17,8 @@ struct PlanningCard<Content: View>: View {
   @Environment(\.appTheme) private var theme
   @Environment(\.windowWidth) private var windowWidth
   let block: PlanningBlock
+  var titleOverride: String? = nil
+  var macWide = false
   /// The total of the header, or nothing to add up.
   let total: String?
   let layout: PlanningLayoutStore
@@ -38,9 +40,11 @@ struct PlanningCard<Content: View>: View {
     .padding(PlanningMetrics.cardInset(compact: compact) + PlanningMetrics.cardEdge)
     .planningCardSurface()
     .accessibilityElement(children: .contain)
-    .accessibilityLabel(Text(verbatim: PlanningBlockText.name(of: block, environment)))
+    .accessibilityLabel(Text(verbatim: title))
     .accessibilityIdentifier("planning.card.\(block.rawValue)")
   }
+
+  private var title: String { titleOverride ?? PlanningBlockText.name(of: block, environment) }
 
   private var header: some View {
     // The design's header is the symbol, the title and «все»; the total and the controls that
@@ -52,7 +56,7 @@ struct PlanningCard<Content: View>: View {
         .foregroundStyle(theme.accentDefault)
         .frame(width: PlanningMetrics.headerIcon, height: PlanningMetrics.headerIcon)
         .accessibilityHidden(true)
-      Text(verbatim: PlanningBlockText.name(of: block, environment))
+      Text(verbatim: title)
         .appFont(PlanningType.cardTitle)
         .foregroundStyle(theme.contentPrimary)
         .lineLimit(2)
@@ -61,9 +65,18 @@ struct PlanningCard<Content: View>: View {
         .accessibilityAddTraits(.isHeader)
         .contextMenu {
           if block.hasShortList { PlanningLengthChoices(block: block, layout: layout) }
+          if macWide {
+            Divider()
+            Button(
+              PlanningBlockText.t(
+                collapsed ? "layout.expand" : "layout.collapse", environment)
+            ) {
+              collapsed.toggle()
+            }
+          }
         }
       Spacer(minLength: 8)
-      if let total {
+      if !macWide, let total {
         Text(verbatim: total)
           .appFont(PlanningType.cardLink.monospacedDigit())
           .secondaryInk()
@@ -82,27 +95,29 @@ struct PlanningCard<Content: View>: View {
         .accessibilityIdentifier("planning.card.\(block.rawValue).all")
       }
       #if os(macOS)
-        if block.hasShortList {
+        if !macWide, block.hasShortList {
           PlanningLengthMenu(block: block, layout: layout)
         }
       #endif
-      Button {
-        collapsed.toggle()
-      } label: {
-        Image(systemName: collapsed ? "chevron.right" : "chevron.down")
-          .appFont(.caption.weight(.semibold))
-          .secondaryInk()
-          .frame(width: 14)
-      }
-      .buttonStyle(.borderless)
-      .help(PlanningBlockText.t(collapsed ? "layout.expand" : "layout.collapse", environment))
-      .accessibilityLabel(
-        Text(
-          verbatim: PlanningBlockText.t(
-            collapsed ? "layout.expand" : "layout.collapse", environment)
+      if !macWide {
+        Button {
+          collapsed.toggle()
+        } label: {
+          Image(systemName: collapsed ? "chevron.right" : "chevron.down")
+            .appFont(.caption.weight(.semibold))
+            .secondaryInk()
+            .frame(width: 14)
+        }
+        .buttonStyle(.borderless)
+        .help(PlanningBlockText.t(collapsed ? "layout.expand" : "layout.collapse", environment))
+        .accessibilityLabel(
+          Text(
+            verbatim: PlanningBlockText.t(
+              collapsed ? "layout.expand" : "layout.collapse", environment)
+          )
         )
-      )
-      .accessibilityIdentifier("planning.card.\(block.rawValue).collapse")
+        .accessibilityIdentifier("planning.card.\(block.rawValue).collapse")
+      }
     }
   }
 }

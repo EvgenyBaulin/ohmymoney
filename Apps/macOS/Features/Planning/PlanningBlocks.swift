@@ -12,8 +12,10 @@ struct ExpectedIncomeBlock: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
+  @Environment(\.appTheme) private var theme
   @Environment(\.planningCardHosted) private var hosted
   @Binding var sheet: PlanningSheet?
+  var macCompact = false
   /// How many of the nearest incomes show before «Показать все».
   var length: PlanningListLength = .all
   /// The income «Удалить…» asks about.
@@ -62,53 +64,86 @@ struct ExpectedIncomeBlock: View {
         }
         ForEach(shown.items) { status in
           VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline) {
-              Text(verbatim: status.income.name).lineLimit(1)
-              if let kind = status.income.payoutKind {
-                Text(verbatim: DepositText.payoutTag(kind, environment))
-                  .appFont(.caption)
-                  .secondaryInk()
-                  .accessibilityIdentifier("expected.payoutTag")
-              }
-              if status.isOverdue {
-                Image(systemName: "exclamationmark.circle")
-                  .accessibilityLabel(Text(verbatim: t("planning.overdue")))
+            HStack(
+              alignment: .firstTextBaseline,
+              spacing: macCompact ? PlanningPhoneMetrics.statusIconGap : nil
+            ) {
+              if macCompact {
+                let due = Self.nextDue(of: status)
+                let date =
+                  due.map {
+                    $0.year == environment.today.year
+                      ? environment.dates.dayAndMonth($0) : environment.dates.longDay($0)
+                  } ?? ""
+                Text(verbatim: status.income.name + (date.isEmpty ? "" : " · " + date))
+                  .lineLimit(1)
+                if status.isOverdue {
+                  Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(theme.statusNegative)
+                    .accessibilityLabel(Text(verbatim: t("planning.overdue")))
+                }
+              } else {
+                Text(verbatim: status.income.name).lineLimit(1)
+                if let kind = status.income.payoutKind {
+                  Text(verbatim: DepositText.payoutTag(kind, environment))
+                    .appFont(.caption)
+                    .secondaryInk()
+                    .accessibilityIdentifier("expected.payoutTag")
+                }
+                if status.isOverdue {
+                  Image(systemName: "exclamationmark.circle")
+                    .accessibilityLabel(Text(verbatim: t("planning.overdue")))
+                }
               }
               Spacer(minLength: 6)
               // A regular income shows this month's term, not everything since it began.
               let term = shownTerm(status)
-              Text(
-                verbatim: String(
-                  format: t("planning.spentOf"), locale: environment.language.locale,
-                  environment.money.rounded(term.received, currency: status.currency),
-                  environment.money.rounded(term.total, currency: status.currency))
-              )
-              .monospacedDigit()
-            }
-            Text(verbatim: detail(status))
-              .appFont(.caption)
-              .secondaryInk()
-            HStack(spacing: 8) {
-              Button(t("expected.link")) { sheet = .linkIncome(status) }
-              Button(t("expected.edit")) { sheet = .expected(status.income) }
-              Button(t("expected.archiveAction")) { archiveIncome(status.income) }
-                .accessibilityIdentifier("expected.archiveAction")
-              if ExpectedIncomeRules.offersClosing(status) {
-                Button(t("expected.closeFully")) { close(status.income) }
-                  .help(t("expected.closeFully.help"))
-                  .accessibilityIdentifier("expected.closeFully")
+              if macCompact {
+                Text(
+                  verbatim: environment.money.rounded(
+                    term.remaining, currency: status.currency)
+                )
+                .monospacedDigit()
+              } else {
+                Text(
+                  verbatim: String(
+                    format: t("planning.spentOf"), locale: environment.language.locale,
+                    environment.money.rounded(term.received, currency: status.currency),
+                    environment.money.rounded(term.total, currency: status.currency))
+                )
+                .monospacedDigit()
               }
-              // A recurring income whose due passed without the money: that due alone is
-              // closed or moved; «Изменить» edits the recurrence itself.
-              if let missed = ExpectedIncomeRules.missedDue(of: status, today: environment.today) {
-                Button(t("expected.due.skip")) { skip(status.income, due: missed.scheduled) }
-                  .accessibilityIdentifier("expected.due.skip")
-                Button(t("expected.due.move")) { startMoving(status.income, due: missed.scheduled) }
+            }
+            if !macCompact {
+              Text(verbatim: detail(status))
+                .appFont(.caption)
+                .secondaryInk()
+              HStack(spacing: 8) {
+                Button(t("expected.link")) { sheet = .linkIncome(status) }
+                Button(t("expected.edit")) { sheet = .expected(status.income) }
+                Button(t("expected.archiveAction")) { archiveIncome(status.income) }
+                  .accessibilityIdentifier("expected.archiveAction")
+                if ExpectedIncomeRules.offersClosing(status) {
+                  Button(t("expected.closeFully")) { close(status.income) }
+                    .help(t("expected.closeFully.help"))
+                    .accessibilityIdentifier("expected.closeFully")
+                }
+                // A recurring income whose due passed without the money: that due alone is
+                // closed or moved; «Изменить» edits the recurrence itself.
+                if let missed = ExpectedIncomeRules.missedDue(
+                  of: status, today: environment.today)
+                {
+                  Button(t("expected.due.skip")) { skip(status.income, due: missed.scheduled) }
+                    .accessibilityIdentifier("expected.due.skip")
+                  Button(t("expected.due.move")) {
+                    startMoving(status.income, due: missed.scheduled)
+                  }
                   .accessibilityIdentifier("expected.due.move")
+                }
               }
+              .buttonStyle(.link)
+              .appFont(.caption)
             }
-            .buttonStyle(.link)
-            .appFont(.caption)
           }
           .contextMenu {
             Button(t("expected.edit")) { sheet = .expected(status.income) }
@@ -129,7 +164,7 @@ struct ExpectedIncomeBlock: View {
           block: .expectedIncome, total: statuses.count, hidden: shown.hidden,
           expanded: $showsAll)
         DepositPayoutRows(payouts: payouts, accounts: presented.dataset.paymentMethods)
-        if !(hosted && statuses.isEmpty && deposits.isEmpty) {
+        if !macCompact && !(hosted && statuses.isEmpty && deposits.isEmpty) {
           Button(t("expected.add")) { sheet = .expected(nil) }
             .buttonStyle(.bordered)
             .controlSize(.small)
@@ -495,12 +530,14 @@ struct DebtLoadHistoryView: View {
   private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
 }
 
-/// Figma 52:795 reuses the debts page model and preference so both screens show the same plan.
+/// The compact ladder reuses the debts page model and preference so both screens show the same
+/// plan.
 struct PlanningPhoneLadderCard: View {
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   @AppStorage(LadderSection.methodKey) private var methodRaw = LadderMethod.avalanche.rawValue
   let snapshot: DataSnapshot
+  var macWide = false
 
   var body: some View {
     if let ladder = DebtsLadderCard(
@@ -508,36 +545,82 @@ struct PlanningPhoneLadderCard: View {
       extra: snapshot.dataset.debtSettings.ladderExtraE4 ?? .zero,
       method: LadderMethod(rawValue: methodRaw) ?? .avalanche, start: snapshot.today.monthKey)
     {
-      PlanningPhoneCard(
-        icon: "PlanIconLadder", title: t("ladder.title"),
-        link: environment.language("layout.phone.open", table: "Planning"),
-        identifier: "planning.card.ladder", open: openDebts
-      ) {
-        segments
-        if let first = ladder.steps.first {
-          HStack(spacing: PlanningPhoneMetrics.cardGap) {
-            Text(verbatim: "1  " + first.name)
-              .appFont(PlanningPhoneMetrics.row)
-              .lineLimit(1)
-            Spacer(minLength: 0)
-            Text(
-              verbatim: environment.format(
-                "debts.rate.row", table: "Debts", environment.money.rate(first.ratePercent))
-            )
-            .appFont(PlanningPhoneMetrics.amount)
-            .fixedSize()
-          }
-          .foregroundStyle(theme.contentPrimary)
-          .accessibilityElement(children: .combine)
-          .accessibilityIdentifier("planning.ladder.first")
+      if macWide {
+        VStack(alignment: .leading, spacing: PlanningMetrics.cardGap) {
+          PlanningPhoneCardHeader(
+            icon: "PlanIconLadder", title: t("ladder.title"),
+            link: environment.language("layout.phone.open", table: "Planning"),
+            identifier: "planning.card.ladder", open: openDebts)
+          ladderContents(ladder)
         }
-        Text(verbatim: freeText(ladder))
-          .appFont(PlanningPhoneMetrics.caption)
-          .foregroundStyle(theme.contentSecondary)
-          .fixedSize(horizontal: false, vertical: true)
-          .accessibilityIdentifier("planning.ladder.free")
+        .padding(PlanningMetrics.cardInset + PlanningMetrics.cardEdge)
+        .planningCardSurface()
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(t("ladder.title"))
+        .accessibilityIdentifier("planning.card.ladder")
+      } else {
+        PlanningPhoneCard(
+          icon: "PlanIconLadder", title: t("ladder.title"),
+          link: environment.language("layout.phone.open", table: "Planning"),
+          identifier: "planning.card.ladder", open: openDebts
+        ) {
+          ladderContents(ladder)
+        }
       }
     }
+  }
+
+  @ViewBuilder
+  private func ladderContents(_ ladder: DebtsLadderCard) -> some View {
+    segments
+    if macWide {
+      ForEach(Array(ladder.steps.enumerated()), id: \.element.id) { index, step in
+        HStack(spacing: PlanningMetrics.cardGap) {
+          Text(verbatim: String(index + 1))
+            .appFont(DebtsType.stepNumber)
+            .foregroundStyle(theme.contentOnAccent)
+            .padding(.horizontal, DebtsMetrics.macStepHorizontal)
+            .padding(.vertical, DebtsMetrics.macStepVertical)
+            .background(theme.accentDefault, in: Capsule())
+          Text(verbatim: step.name)
+            .appFont(PlanningPhoneMetrics.row)
+            .foregroundStyle(theme.contentPrimary)
+            .lineLimit(1)
+          Spacer(minLength: 0)
+          Text(
+            verbatim: environment.format(
+              "debts.rate.row", table: "Debts", environment.money.rate(step.ratePercent))
+          )
+          .appFont(PlanningPhoneMetrics.amount)
+          .secondaryInk()
+          .fixedSize()
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(
+          index == 0 ? "planning.ladder.first" : "planning.ladder.step.\(index + 1)")
+      }
+    } else if let first = ladder.steps.first {
+      HStack(spacing: PlanningPhoneMetrics.cardGap) {
+        Text(verbatim: "1  " + first.name)
+          .appFont(PlanningPhoneMetrics.row)
+          .lineLimit(1)
+        Spacer(minLength: 0)
+        Text(
+          verbatim: environment.format(
+            "debts.rate.row", table: "Debts", environment.money.rate(first.ratePercent))
+        )
+        .appFont(PlanningPhoneMetrics.amount)
+        .fixedSize()
+      }
+      .foregroundStyle(theme.contentPrimary)
+      .accessibilityElement(children: .combine)
+      .accessibilityIdentifier("planning.ladder.first")
+    }
+    Text(verbatim: freeText(ladder))
+      .appFont(PlanningPhoneMetrics.caption)
+      .foregroundStyle(theme.contentSecondary)
+      .fixedSize(horizontal: false, vertical: true)
+      .accessibilityIdentifier("planning.ladder.free")
   }
 
   private var segments: some View {
@@ -568,7 +651,10 @@ struct PlanningPhoneLadderCard: View {
       }
     }
     .padding(PlanningPhoneMetrics.segmentPadding)
-    .frame(maxWidth: PlanningPhoneMetrics.segmentWidth)
+    .frame(
+      maxWidth: macWide ? PlanningMetrics.macLadderSegmentWidth : PlanningPhoneMetrics.segmentWidth,
+      alignment: macWide ? .leading : .center
+    )
     .background(theme.surfaceSegmented, in: .rect(cornerRadius: PlanningPhoneMetrics.segmentRadius))
     .accessibilityElement(children: .contain)
     .accessibilityLabel(t("ladder.method"))

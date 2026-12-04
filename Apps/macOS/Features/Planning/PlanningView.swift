@@ -8,8 +8,8 @@ import SwiftUI
 /// The Planning section of the main window, as the design draws it: the header with the month
 /// and the one main button «+ Добавить ▾»; the tabs — «Всё» and a tab for each block, the
 /// cushion and the plan of the year —; on «Всё» the card «Сейчас свободно», the next 14 days and
-/// the blocks as cards, three columns on a wide window and one on a narrow one, in the order the
-/// owner set (`PlanningLayoutStore`), each column a run of that order. Every card has its symbol,
+/// the blocks as cards, three columns on a wide Mac in the frame's order or a saved custom order,
+/// and the existing layouts on narrower windows and tablets. Every card has its symbol,
 /// a total in its header, «все» to its tab and a chevron that collapses it for this window; a
 /// long block lists its nearest items and keeps the rest behind «Показать все». Blocks of
 /// content, without glass, over the planning snapshot the data step builds. Every form hangs on
@@ -164,18 +164,25 @@ struct PlanningView: View {
           PlanningRibbonView(
             ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
             showAll: { tab = .payments })
-          CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
-          PlanningBirthdaysStrip(snapshot: snapshot)
         }
         if editing {
           PlanningOrderEditor(layout: layout) { editing = false }
         } else {
-          cards(
-            PlanningPageLayout.gridBlocks(shown(snapshot)),
-            columns: PlanningPageLayout.blockColumns(
-              forContent: content, fontSize: fontSize, textScale: textScale,
-              idiom: LayoutIdiom.resolved(idiom)),
-            snapshot: snapshot, free: free)
+          let resolvedIdiom = LayoutIdiom.resolved(idiom)
+          let columns = PlanningPageLayout.blockColumns(
+            forContent: content, fontSize: fontSize, textScale: textScale,
+            idiom: resolvedIdiom)
+          if resolvedIdiom == .mac && columns == 3 {
+            macWideCards(shown(snapshot), snapshot: snapshot, free: free)
+          } else {
+            if let snapshot {
+              CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
+              PlanningBirthdaysStrip(snapshot: snapshot)
+            }
+            cards(
+              PlanningPageLayout.gridBlocks(shown(snapshot)), columns: columns,
+              snapshot: snapshot, free: free)
+          }
         }
       }
     default:
@@ -263,13 +270,43 @@ struct PlanningView: View {
     }
   }
 
+  /// The wide Mac frame pins its six main blocks; additional blocks remain below them in column
+  /// three, while a nonstandard saved order still controls the block columns.
+  @ViewBuilder
+  private func macWideCards(
+    _ blocks: [PlanningBlock], snapshot: DataSnapshot?, free: FreeMoney?
+  ) -> some View {
+    let columns = PlanningPageLayout.macWideColumns(blocks, order: layout.order)
+    HStack(alignment: .top, spacing: PlanningMetrics.columnGap) {
+      ForEach(Array(columns.enumerated()), id: \.offset) { column, items in
+        VStack(alignment: .leading, spacing: PlanningMetrics.stackGap) {
+          ForEach(items, id: \.self) { block in
+            card(block, snapshot: snapshot, free: free, macWide: true)
+            if block == .limits, let snapshot {
+              PlanningPhoneLadderCard(snapshot: compute.snapshot ?? snapshot, macWide: true)
+            }
+          }
+          if column == 2, let snapshot {
+            CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
+            PlanningBirthdaysStrip(snapshot: snapshot)
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("planning.column.\(column)")
+      }
+    }
+  }
+
   private func card(
-    _ block: PlanningBlock, snapshot: DataSnapshot?, free: FreeMoney?
+    _ block: PlanningBlock, snapshot: DataSnapshot?, free: FreeMoney?, macWide: Bool = false
   )
     -> some View
   {
     PlanningCard(
       block: block,
+      titleOverride: macWide ? macWideTitle(block) : nil,
+      macWide: macWide,
       total: snapshot.flatMap {
         PlanningBlockText.total(
           of: block, $0, free: free, adviceCount: compute.states.advice.value?.items.count,
@@ -283,22 +320,33 @@ struct PlanningView: View {
         }),
       showAll: tab == .all ? PlanningTab.tab(of: block).map { target in { tab = target } } : nil
     ) {
-      content(of: block)
+      content(of: block, macWide: macWide)
+    }
+  }
+
+  private func macWideTitle(_ block: PlanningBlock) -> String? {
+    switch block {
+    case .payments: PlanningBlockText.t("layout.block.paymentsSubscriptions", environment)
+    case .limits: PlanningBlockText.t("layout.block.limitsNearest", environment)
+    default: nil
     }
   }
 
   @ViewBuilder
-  private func content(of block: PlanningBlock) -> some View {
+  private func content(of block: PlanningBlock, macWide: Bool = false) -> some View {
     switch block {
     case .freeMoney: FreeMoneyBlock(picked: $until)
     case .payments:
-      ScheduledBlock(sheet: $sheet, kind: .bill, length: layout.length(of: .payments))
+      ScheduledBlock(
+        sheet: $sheet, kind: macWide ? nil : .bill,
+        length: layout.length(of: .payments), macCompact: macWide)
     case .subscriptions:
       ScheduledBlock(
         sheet: $sheet, kind: .subscription, length: layout.length(of: .subscriptions))
     case .expectedIncome:
-      ExpectedIncomeBlock(sheet: $sheet, length: layout.length(of: .expectedIncome))
-    case .limits: LimitsBlock(sheet: $sheet)
+      ExpectedIncomeBlock(
+        sheet: $sheet, macCompact: macWide, length: layout.length(of: .expectedIncome))
+    case .limits: LimitsBlock(sheet: $sheet, macCompact: macWide)
     case .goals: GoalsBlock(sheet: $sheet, length: layout.length(of: .goals))
     case .events: EventsBlock()
     case .advice: AdviceBlock()

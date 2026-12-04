@@ -221,7 +221,8 @@ enum PlanningBlockText {
 
   /// Every key of the frame, so a test finds each in both languages.
   static let keys = [
-    "layout.block.payments", "layout.block.subscriptions", "layout.summary.left",
+    "layout.block.limitsNearest", "layout.block.payments", "layout.block.paymentsSubscriptions",
+    "layout.block.subscriptions", "layout.summary.left",
     "layout.summary.short", "layout.summary.dues", "layout.summary.duesAmount",
     "layout.summary.noDues", "layout.summary.sentence", "layout.ribbon.title",
     "layout.ribbon.incomes", "layout.ribbon.payments", "layout.ribbon.totals",

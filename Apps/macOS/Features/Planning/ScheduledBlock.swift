@@ -21,6 +21,8 @@ struct ScheduledBlock: View {
   /// How many of the nearest payments show before «Показать все».
   var length: PlanningListLength = .all
   var phonePreview = false
+  /// The single compact payment-and-subscription list on a wide Mac.
+  var macCompact = false
   @State private var showsAll = false
   @State private var showsScreen = false
 
@@ -53,7 +55,7 @@ struct ScheduledBlock: View {
         let shown = PlanningShortListView.shown(
           statuses, length: length, expanded: showsAll, date: { $0.nextUnpaid })
         VStack(alignment: .leading, spacing: 10) {
-          if kind == nil || (kind == .subscription && !statuses.isEmpty) {
+          if !macCompact && (kind == nil || (kind == .subscription && !statuses.isEmpty)) {
             Text(
               verbatim: environment.language.format(
                 "scheduled.totals", table: "Planning",
@@ -70,21 +72,28 @@ struct ScheduledBlock: View {
               .guideTarget("planning.addPayment")
           } else if statuses.isEmpty, hosted, kind == .subscription {
             PlanningEmptyHint(block: .subscriptions) { add() }
-          } else {
+          } else if statuses.isEmpty, hosted, macCompact {
+            PlanningEmptyHint(block: .payments) { add() }
+          } else if !macCompact || statuses.isEmpty {
             HStack {
               if statuses.isEmpty {
                 Text(verbatim: t("scheduled.none")).secondaryInk()
               }
               Spacer()
-              if kind == .subscription {
-                addButton
-              } else {
-                addButton.guideTarget("planning.addPayment")
+              if !macCompact {
+                if kind == .subscription {
+                  addButton
+                } else {
+                  addButton.guideTarget("planning.addPayment")
+                }
               }
             }
           }
           ForEach(shown.items) { status in
-            if phoneDesign, kind != .subscription {
+            if macCompact {
+              PlanningPhonePaymentRow(
+                status: status, matches: planning.matches, sheet: $sheet, desktopLayout: true)
+            } else if phoneDesign, kind != .subscription {
               PlanningPhonePaymentRow(status: status, matches: planning.matches, sheet: $sheet)
             } else {
               ScheduledRow(
@@ -210,7 +219,8 @@ struct ScheduledBlock: View {
   private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
 }
 
-/// Figma 52:744 keeps the payment on one line while its menu preserves the existing writes.
+/// The compact payment row uses one line on iPhone and a due subline on Mac while preserving
+/// the same menu actions.
 struct PlanningPhonePaymentRow: View {
   @Dependency(\.environment) private var environment
   @Environment(\.dependencies) private var dependencies
@@ -218,9 +228,20 @@ struct PlanningPhonePaymentRow: View {
   let status: ScheduledStatus
   let matches: ScheduledMatches
   @Binding var sheet: PlanningSheet?
+  var desktopLayout = false
   @State private var answerFailed = false
+  @State private var confirmsDeletion = false
+  @State private var showsSubscriptions = false
 
   var body: some View {
+    if desktopLayout {
+      paymentMenu
+    } else {
+      paymentMenu.phoneTouchLayout(height: PlanningPhoneMetrics.rowHeight)
+    }
+  }
+
+  private var paymentMenu: some View {
     Menu {
       if matches.parts(status.payment.id, status.nextUnpaid)?.needsCloseDecision == true {
         Button(t("scheduled.closeRemainder.close")) { answer(.close) }
@@ -241,30 +262,105 @@ struct PlanningPhonePaymentRow: View {
       }
       Button(environment.language("action.edit")) { sheet = .payment(status.payment) }
         .accessibilityIdentifier("planning.payment.open.\(status.id)")
-    } label: {
-      HStack(spacing: PlanningPhoneMetrics.cardGap) {
-        Text(verbatim: name)
-          .appFont(PlanningPhoneMetrics.row)
-          .lineLimit(1)
-        Spacer(minLength: 0)
-        Text(
-          verbatim: environment.money.exact(status.remainingNext, currency: status.payment.currency)
-        )
-        .appFont(PlanningPhoneMetrics.amount)
-        .fixedSize()
+      if desktopLayout && status.payment.kind == .subscription {
+        Button(SubscriptionsText.t("subs.open", environment)) { showsSubscriptions = true }
       }
-      .foregroundStyle(theme.contentPrimary)
-      .frame(minHeight: PlanningPhoneMetrics.rowHeight)
-      .phoneTouchLabel(height: PlanningPhoneMetrics.rowHeight)
+      if desktopLayout {
+        Divider()
+        Button(environment.language("action.delete"), role: .destructive) {
+          confirmsDeletion = true
+        }
+        .requiresWritableBook()
+      }
+    } label: {
+      if desktopLayout {
+        HStack(spacing: PlanningPhoneMetrics.cardGap) {
+          VStack(alignment: .leading, spacing: PlanningPhoneMetrics.limitGap) {
+            Text(verbatim: status.payment.name)
+              .appFont(PlanningPhoneMetrics.row)
+              .lineLimit(1)
+              .foregroundStyle(theme.contentPrimary)
+            HStack(spacing: PlanningPhoneMetrics.limitGap) {
+              if showsDueWarning {
+                Image(systemName: "exclamationmark.triangle.fill")
+                  .appFont(.caption2)
+                  .accessibilityHidden(true)
+              }
+              Text(verbatim: desktopDueText)
+                .appFont(.caption)
+            }
+            .foregroundStyle(showsDueWarning ? theme.statusNegative : theme.contentSecondary)
+            .lineLimit(1)
+          }
+          Spacer(minLength: 0)
+          Text(
+            verbatim: environment.money.exact(
+              status.remainingNext, currency: status.payment.currency)
+          )
+          .appFont(PlanningPhoneMetrics.amount)
+          .monospacedDigit()
+          .foregroundStyle(theme.contentPrimary)
+          .fixedSize()
+        }
+        .accessibilityElement(children: .combine)
+      } else {
+        HStack(spacing: PlanningPhoneMetrics.cardGap) {
+          Text(verbatim: name)
+            .appFont(PlanningPhoneMetrics.row)
+            .lineLimit(1)
+          Spacer(minLength: 0)
+          Text(
+            verbatim: environment.money.exact(
+              status.remainingNext, currency: status.payment.currency)
+          )
+          .appFont(PlanningPhoneMetrics.amount)
+          .fixedSize()
+        }
+        .foregroundStyle(theme.contentPrimary)
+        .frame(minHeight: PlanningPhoneMetrics.rowHeight)
+        .phoneTouchLabel(height: PlanningPhoneMetrics.rowHeight)
+      }
     }
     .menuStyle(.button)
     .buttonStyle(.plain)
     .menuIndicator(.hidden)
-    .phoneTouchLayout(height: PlanningPhoneMetrics.rowHeight)
     .accessibilityIdentifier("planning.payment.row.\(status.id)")
     .alert(t("form.notSaved"), isPresented: $answerFailed) {
       Button(environment.language("action.ok")) {}
     }
+    .confirmationDialog(
+      environment.format("scheduled.deleteTitle", table: "Planning", status.payment.name),
+      isPresented: $confirmsDeletion, titleVisibility: .visible
+    ) {
+      Button(environment.language("action.delete"), role: .destructive) {
+        if let dependencies { PlanningActions(dependencies).delete(status.payment) }
+      }
+    } message: {
+      Text(verbatim: t("scheduled.deleteMessage"))
+    }
+    .sheet(isPresented: $showsSubscriptions) {
+      SubscriptionsScreen().handingOver(dependencies)
+    }
+  }
+
+  private var showsDueWarning: Bool {
+    status.isOverdue
+      || (1...2).contains(status.nextUnpaid.dayNumber - environment.today.dayNumber)
+  }
+
+  private var desktopDueText: String {
+    if status.isOverdue { return t("planning.overdue") + " · " + dueDateText }
+    let days = status.nextUnpaid.dayNumber - environment.today.dayNumber
+    if (1...2).contains(days) {
+      return environment.language.format("scheduled.inDays", table: "Planning", counts: days)
+    }
+    return dueDateText
+  }
+
+  private var dueDateText: String {
+    status.nextUnpaid.year == environment.today.year
+      ? environment.dates.dayAndMonth(status.nextUnpaid)
+      : environment.dates.longDay(status.nextUnpaid)
   }
 
   private var name: String {
