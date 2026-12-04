@@ -206,6 +206,70 @@ final class PlanningTabsAndPhoneTests: XCTestCase {
       ["Due 1", "Due 3", "Due 7"])
   }
 
+  func testMacWideCombinesScheduledKindsAndUsesTheFrameColumns() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = environment()
+    let today = environment.today
+    var data = dataset(today: today, money: 200_000, bill: 30_000)
+    let debt = Debt(
+      direction: .iOwe, type: .loan, name: "Synthetic loan", interestRate: 12,
+      monthlyPaymentE4: AmountE4(whole: 1_000), paymentDay: 15)
+    data.debts = [debt]
+    data.planning.debtEntries = [
+      DebtEntry(
+        debtId: debt.id, date: today.adding(days: -20), amountE4: AmountE4(whole: 10_000),
+        kind: .borrowed)
+    ]
+    let snapshot = DataSnapshot.build(
+      dataset: data, calendar: .system, today: today, context: SnapshotContext(),
+      version: DataVersion(load: 0))
+    let compute = ComputeStore(calendar: .system, rebuildsInline: true)
+    compute.applyLight(snapshot)
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(), compute: compute)
+    let layout = try layout()
+    let window = host(
+      PlanningView(layout: layout).appDependencies(deps)
+        .environment(\.windowWidth, 1_440)
+        .environment(\.layoutIdiom, .mac),
+      width: 1_440)
+
+    XCTAssertNotNil(find("planning.addButton", in: window))
+    XCTAssertNil(find("planning.more", in: window))
+    XCTAssertNotNil(waitFor("planning.card.payments", in: window))
+    XCTAssertNil(find("planning.card.subscriptions", in: window))
+    XCTAssertEqual(
+      identifiers(in: window).filter { $0.hasPrefix("planning.payment.row.") }.count, 2)
+    XCTAssertNotNil(find("planning.card.ladder", in: window))
+    XCTAssertEqual(
+      environment.language.format("scheduled.inDays", table: "Planning", counts: 2), "через 2 дня")
+    let englishEnvironment = self.environment()
+    englishEnvironment.language.choice = .english
+    XCTAssertEqual(
+      englishEnvironment.language.format("scheduled.inDays", table: "Planning", counts: 2),
+      "in 2 days")
+
+    let columns = PlanningPageLayout.macWideColumns(
+      PlanningBlockText.shown(PlanningBlocks.standard, selfEmployed: false)
+        .filter { $0 != .freeMoney },
+      order: PlanningBlocks.standard)
+    XCTAssertEqual(
+      columns.map { $0.map(\.rawValue) },
+      [["payments", "expectedIncome"], ["limits"], ["events", "goals", "advice"]])
+    for (index, expected) in [
+      ["Платежи и подписки", "Ожидаемые поступления"],
+      ["Лимиты — ближе всего к пределу", "Лестница погашения"],
+      ["События", "Цели", "Подсказки"],
+    ].enumerated() {
+      let column = try XCTUnwrap(find("planning.column.\(index)", in: window))
+      let labels = accessibilityLabels(in: column)
+      for label in expected {
+        XCTAssertTrue(
+          labels.contains(label), "\(label) in column \(index): \(labels)")
+      }
+    }
+  }
+
   func testPhoneLadderAppearsForDebtAndReadsTheSharedMethodSetting() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let environment = environment()
@@ -276,6 +340,30 @@ final class PlanningTabsAndPhoneTests: XCTestCase {
       for child in node.accessibilityChildren?() ?? [] { walk(child as AnyObject, depth + 1) }
     }
     if let root = window.contentView { walk(root, 0) }
+    return found
+  }
+
+  private func identifiers(in element: AnyObject) -> [String] {
+    var found: [String] = []
+    func walk(_ node: AnyObject, _ depth: Int) {
+      if let id = node.accessibilityIdentifier?(), !id.isEmpty { found.append(id) }
+      guard depth < 40 else { return }
+      for child in node.accessibilityChildren?() ?? [] { walk(child as AnyObject, depth + 1) }
+    }
+    walk(element, 0)
+    return found
+  }
+
+  private func accessibilityLabels(in element: AnyObject) -> [String] {
+    var found: [String] = []
+    func walk(_ node: AnyObject, _ depth: Int) {
+      if let label = node.accessibilityLabel?() as? String, !label.isEmpty {
+        found.append(label)
+      }
+      guard depth < 40 else { return }
+      for child in node.accessibilityChildren?() ?? [] { walk(child as AnyObject, depth + 1) }
+    }
+    walk(element, 0)
     return found
   }
 

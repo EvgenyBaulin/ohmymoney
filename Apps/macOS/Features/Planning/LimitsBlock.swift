@@ -20,6 +20,7 @@ struct LimitsBlock: View {
   @Environment(\.layoutIdiom) private var idiom
   @Binding var sheet: PlanningSheet?
   var phonePreview = false
+  var macCompact = false
   /// A limit asked to be deleted: the confirmation comes first.
   @State private var deleting: Budget?
   /// The limit whose amount is being typed in place, and why its last Enter was refused.
@@ -60,12 +61,18 @@ struct LimitsBlock: View {
             }
           }
           ForEach(ranked.shown, id: \.budget.id) { line in
-            LimitRow(
-              line: line, tree: snapshot.ledger.tree,
-              editing: LimitAmountEditing(
-                editing: $editing, refusal: $refusal,
-                save: { budget, text in save(budget, text) }),
-              edit: { sheet = .budget($0) }, delete: { deleting = $0 })
+            if macCompact {
+              PlanningMacLimitRow(
+                line: line, tree: snapshot.ledger.tree,
+                edit: { sheet = .budget($0) }, delete: { deleting = $0 })
+            } else {
+              LimitRow(
+                line: line, tree: snapshot.ledger.tree,
+                editing: LimitAmountEditing(
+                  editing: $editing, refusal: $refusal,
+                  save: { budget, text in save(budget, text) }),
+                edit: { sheet = .budget($0) }, delete: { deleting = $0 })
+            }
           }
           AdaptiveStack(spacing: 8) {
             if !(hosted && ranked.total == 0) {
@@ -118,6 +125,57 @@ struct LimitsBlock: View {
   }
 
   private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+}
+
+/// The compact Mac row: the spent amount, limit, bar and a word and symbol for its status.
+struct PlanningMacLimitRow: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  let line: LimitLine
+  let tree: CategoryTree
+  let edit: (Budget) -> Void
+  let delete: (Budget) -> Void
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: PlanningPhoneMetrics.limitGap) {
+      HStack(spacing: PlanningPhoneMetrics.cardGap) {
+        Text(verbatim: PlanningText.limitName(line.budget, tree: tree, environment))
+          .lineLimit(1)
+        Spacer(minLength: 0)
+        Text(verbatim: amountText)
+          .monospacedDigit()
+          .fixedSize()
+      }
+      LimitBar(line: line)
+      HStack(spacing: PlanningPhoneMetrics.statusIconGap) {
+        Image(systemName: PlanningPhoneLimitRow.icon(line.status))
+          .accessibilityHidden(true)
+        Text(verbatim: PlanningText.statusWord(line.status, environment))
+      }
+      .foregroundStyle(statusInk)
+      .accessibilityElement(children: .combine)
+      .accessibilityIdentifier("planning.mac.limit.status.\(line.budget.id)")
+    }
+    .appFont(.caption)
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("planning.mac.limit.row.\(line.budget.id)")
+    .contextMenu {
+      Button(environment.language("action.edit")) { edit(line.budget) }
+      Button(environment.language("action.delete")) { delete(line.budget) }
+    }
+  }
+
+  private var amountText: String {
+    environment.money.rounded(line.spent) + " / " + environment.money.rounded(line.available)
+  }
+
+  private var statusInk: Color {
+    switch line.status {
+    case .over: theme.statusNegative
+    case .warning: theme.contentWarning
+    case .ok: theme.statusPositive
+    }
+  }
 }
 
 /// Figma 52:762 uses the core's spent share so the bar never recalculates money in the view.

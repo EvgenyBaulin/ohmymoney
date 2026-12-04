@@ -74456,6 +74456,23 @@
         }
       }
     },
+    "layout.block.limitsNearest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limits — closest to the limit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимиты — ближе всего к пределу"
+          }
+        }
+      }
+    },
     "layout.block.payments": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -74644,6 +74661,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "付款"
+          }
+        }
+      }
+    },
+    "layout.block.paymentsSubscriptions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payments and subscriptions"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Платежи и подписки"
           }
         }
       }
@@ -138307,6 +138341,59 @@
           "stringUnit": {
             "state": "translated",
             "value": "支付給 %@ · 回饋 %@"
+          }
+        }
+      }
+    },
+    "scheduled.inDays": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "in %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "in %lld days"
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "через %lld дня"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "через %lld дней"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "через %lld день"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "через %lld дня"
+                }
+              }
+            }
           }
         }
       }

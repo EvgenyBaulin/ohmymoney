@@ -69,6 +69,8 @@ enum PlanningMetrics {
   /// The header of a card: its symbol 16, 8 from the title.
   static let headerIcon: CGFloat = 16
   static let headerIconGap: CGFloat = 8
+  /// The ladder selector width measured from the 1440 × 900 Mac frame.
+  static let macLadderSegmentWidth: CGFloat = 183
 
   /// The narrowest card of three columns, at «Обычный»: three of them and two gaps (928) fit the
   /// 992 of the 1280 frame and not the 736 of the 1024 one.
@@ -309,6 +311,47 @@ enum PlanningPageLayout {
   static func gridBlocks(_ shown: [PlanningBlock]) -> [PlanningBlock] {
     shown.filter { $0 != .freeMoney }
   }
+
+  /// The standard Mac order follows the three-column frame. A saved custom order keeps its
+  /// previous behavior, with payments and subscriptions represented by the same card.
+  static func macWideColumns(
+    _ shown: [PlanningBlock], order: [PlanningBlock]
+  ) -> [[PlanningBlock]] {
+    let visible = gridBlocks(shown)
+    if PlanningBlocks.isStandard(order) {
+      var first: [PlanningBlock] = []
+      if visible.contains(.payments) || visible.contains(.subscriptions) {
+        first.append(.payments)
+      }
+      if visible.contains(.expectedIncome) { first.append(.expectedIncome) }
+      let second: [PlanningBlock] = visible.contains(.limits) ? [.limits] : []
+      let pinned: Set<PlanningBlock> = [
+        .freeMoney, .payments, .subscriptions, .expectedIncome, .limits, .events, .goals,
+      ]
+      var third: [PlanningBlock] = []
+      if visible.contains(.events) { third.append(.events) }
+      if visible.contains(.goals) { third.append(.goals) }
+      third += visible.filter { !pinned.contains($0) }
+      return [first, second, third]
+    }
+
+    var merged: [PlanningBlock] = []
+    for block in order where visible.contains(block) {
+      if block == .payments || block == .subscriptions {
+        if !merged.contains(.payments) { merged.append(.payments) }
+      } else if !merged.contains(block) {
+        merged.append(block)
+      }
+    }
+    for block in visible {
+      if block == .payments || block == .subscriptions {
+        if !merged.contains(.payments) { merged.append(.payments) }
+      } else if !merged.contains(block) {
+        merged.append(block)
+      }
+    }
+    return deal(merged, into: 3)
+  }
 }
 
 /// The tabs under the title: «Всё» shows every block; each other tab shows its block alone over
@@ -357,6 +400,7 @@ struct PlanningHeader: View {
   @Environment(\.openWindow) private var openWindow
   @Environment(\.dependencies) private var dependencies
   @Environment(\.windowWidth) private var windowWidth
+  @Environment(\.layoutIdiom) private var idiom
   @State private var asksAfford = false
   @State private var showsWarranty = false
   @State private var showsUtilities = false
@@ -365,6 +409,7 @@ struct PlanningHeader: View {
   let add: (PlanningAddition) -> Void
 
   private var compact: Bool { ScreenWidth.isCompact(windowWidth) }
+  private var mac: Bool { LayoutIdiom.resolved(idiom) == .mac }
 
   var body: some View {
     VStack(
@@ -395,6 +440,8 @@ struct PlanningHeader: View {
           #else
             editButton
           #endif
+        } else if mac {
+          addMenu
         } else {
           HStack(spacing: StyleMetrics.headerButtonGap) {
             moreMenu
@@ -477,6 +524,15 @@ struct PlanningHeader: View {
   private var addMenu: some View {
     Menu {
       addItems
+      if mac {
+        Divider()
+        questionItems
+        Divider()
+        Button(PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment)) {
+          editing.toggle()
+        }
+        .accessibilityIdentifier("planning.edit")
+      }
     } label: {
       HStack(spacing: 6) {
         Image(systemName: "plus")
