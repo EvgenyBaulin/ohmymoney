@@ -116,8 +116,9 @@ final class SidebarEntryFigmaTests: SectionFigmaHarness {
     settle(window, passes: 40)
     _ = try frame(of: "entry.line.capsule", in: window)
     let capsule = try XCTUnwrap(find("entry.line.capsule", in: window))
-    let names = (WindowAccessibility.attribute(
-      capsule as! NSObject, "accessibilityCustomActions") as? [NSAccessibilityCustomAction] ?? [])
+    let names =
+      (WindowAccessibility.attribute(
+        capsule as! NSObject, "accessibilityCustomActions") as? [NSAccessibilityCustomAction] ?? [])
       .map(\.name)
     for key in [
       ("questions.mode.label", "Questions"), ("entry.details", "Entry"),

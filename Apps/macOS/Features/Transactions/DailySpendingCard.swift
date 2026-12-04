@@ -77,7 +77,8 @@ struct DailySpendingCard: View {
     .background(theme.surfaceCard, in: .rect(cornerRadius: OperationsMetrics.phoneCardRadius))
     .shadow(
       color: .black.opacity(OperationsMetrics.phoneShadowOpacity),
-      radius: OperationsMetrics.phoneShadowBlur / 2, y: OperationsMetrics.phoneShadowY)
+      radius: OperationsMetrics.phoneShadowBlur / 2, y: OperationsMetrics.phoneShadowY
+    )
     .accessibilityIdentifier("operations.spendingByDay")
   }
 

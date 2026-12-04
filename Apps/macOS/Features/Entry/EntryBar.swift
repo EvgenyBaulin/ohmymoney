@@ -821,61 +821,62 @@ struct EntryBar<Accessory: View>: View {
             // At rest on the Mac the three stay in the tree and the key loop, folded to nothing:
             // VoiceOver and Tab reach them, and focus on one shows them all.
             HStack(spacing: line.gap) {
-            EntryAttachmentButton(environment: environment, iconSize: line.icon, picking: $picksFiles)
+              EntryAttachmentButton(
+                environment: environment, iconSize: line.icon, picking: $picksFiles
+              )
               .focused($extraFocus, equals: .attachment)
               .frame(
                 width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
                 height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
               )
-              
 
-            // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
-            // never the text's. A quiet symbol of the line, as the design draws its symbols.
-            Button(action: toggleQuestionMode) {
-              lineSymbol(questions.isActive ? "questionmark.bubble.fill" : "questionmark.bubble")
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(questions.isActive ? surfaces.accent : surfaces.secondary)
-            .help(QuestionsText.t("questions.mode.help", environment))
-            .accessibilityLabel(
-              Text(verbatim: QuestionsText.t("questions.mode.label", environment))
-            )
-            .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
-            .focused($extraFocus, equals: .question)
-            .accessibilityIdentifier("entry.question.toggle")
+              // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
+              // never the text's. A quiet symbol of the line, as the design draws its symbols.
+              Button(action: toggleQuestionMode) {
+                lineSymbol(questions.isActive ? "questionmark.bubble.fill" : "questionmark.bubble")
+              }
+              .buttonStyle(.plain)
+              .foregroundStyle(questions.isActive ? surfaces.accent : surfaces.secondary)
+              .help(QuestionsText.t("questions.mode.help", environment))
+              .accessibilityLabel(
+                Text(verbatim: QuestionsText.t("questions.mode.label", environment))
+              )
+              .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
+              .focused($extraFocus, equals: .question)
+              .accessibilityIdentifier("entry.question.toggle")
 
-            Button(action: toggleDetails) {
-              lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
-                // The closed panel still holds choices the next line will keep: a dot says
-                // so, and the help and VoiceOver say what it means.
-                .overlay(alignment: .topTrailing) {
-                  if carriesChoices {
-                    Circle()
-                      .fill(surfaces.accent)
-                      .frame(width: 6, height: 6)
-                      .offset(x: 3, y: -1)
-                      .accessibilityHidden(true)
+              Button(action: toggleDetails) {
+                lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
+                  // The closed panel still holds choices the next line will keep: a dot says
+                  // so, and the help and VoiceOver say what it means.
+                  .overlay(alignment: .topTrailing) {
+                    if carriesChoices {
+                      Circle()
+                        .fill(surfaces.accent)
+                        .frame(width: 6, height: 6)
+                        .offset(x: 3, y: -1)
+                        .accessibilityHidden(true)
+                    }
                   }
-                }
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(surfaces.secondary)
-            .help(
-              environment.language(
-                carriesChoices ? "entry.detailsCarried" : "entry.details", table: "Entry")
-            )
-            .accessibilityLabel(
-              Text(verbatim: environment.language("entry.details", table: "Entry"))
-            )
-            .accessibilityValue(
-              Text(
-                verbatim: carriesChoices
-                  ? environment.language("entry.detailsCarried", table: "Entry") : "")
-            )
-            .disabled(questions.isActive)
-            .focused($extraFocus, equals: .details)
-            .accessibilityIdentifier("entry.details.toggle")
-            .guideTarget("entry.details.toggle")
+              }
+              .buttonStyle(.plain)
+              .foregroundStyle(surfaces.secondary)
+              .help(
+                environment.language(
+                  carriesChoices ? "entry.detailsCarried" : "entry.details", table: "Entry")
+              )
+              .accessibilityLabel(
+                Text(verbatim: environment.language("entry.details", table: "Entry"))
+              )
+              .accessibilityValue(
+                Text(
+                  verbatim: carriesChoices
+                    ? environment.language("entry.detailsCarried", table: "Entry") : "")
+              )
+              .disabled(questions.isActive)
+              .focused($extraFocus, equals: .details)
+              .accessibilityIdentifier("entry.details.toggle")
+              .guideTarget("entry.details.toggle")
 
             }
             // Folded by width alone: an opacity of 0 would take them out of accessibility.
@@ -923,7 +924,9 @@ struct EntryBar<Accessory: View>: View {
         }
         .accessibilityElement(children: .contain)
         // Whatever the capsule folds away at rest stays one VoiceOver action away.
-        .accessibilityAction(named: Text(verbatim: QuestionsText.t("questions.mode.label", environment))) {
+        .accessibilityAction(
+          named: Text(verbatim: QuestionsText.t("questions.mode.label", environment))
+        ) {
           toggleQuestionMode()
         }
         .accessibilityAction(

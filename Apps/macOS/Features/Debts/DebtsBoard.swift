@@ -194,9 +194,11 @@ struct DebtsBoard: Equatable {
     groups = [
       Group(kind: .iOwe, cards: open.filter { !$0.debt.isInstalmentDebt }.map(Self.card(of:))),
       Group(kind: .owedToMe, cards: persons),
-      Group(kind: .instalments, cards: open.filter(\.debt.isInstalmentDebt).map { line in
-        Self.card(of: line, instalment: true)
-      }),
+      Group(
+        kind: .instalments,
+        cards: open.filter(\.debt.isInstalmentDebt).map { line in
+          Self.card(of: line, instalment: true)
+        }),
       Group(kind: .closed, cards: closed),
     ].filter { !$0.cards.isEmpty }
   }
@@ -227,7 +229,8 @@ struct DebtsBoard: Equatable {
   private static func card(of line: DebtLine, instalment: Bool) -> Card {
     let model = DebtCardModel(line)
     return Card(
-      selection: .debt(line.id), kind: .debt(instalment ? .instalment : model.badge), name: model.name,
+      selection: .debt(line.id), kind: .debt(instalment ? .instalment : model.badge),
+      name: model.name,
       amount: model.balance, currency: model.currency,
       percent: model.borrowed.flatMap { borrowed in
         model.paid.map { percent($0, of: borrowed) }

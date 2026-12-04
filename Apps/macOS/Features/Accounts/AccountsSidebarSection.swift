@@ -114,7 +114,9 @@ struct AccountsSidebarSection: View {
     guard let snapshot, let total = snapshot.inSummaryTotalRub else {
       return t("sidebar.totalNotCounted")
     }
-    var lines = ["\(t("sidebar.total")): \(environment.money.rounded(total))", t("sidebar.totalHint")]
+    var lines = [
+      "\(t("sidebar.total")): \(environment.money.rounded(total))", t("sidebar.totalHint"),
+    ]
     if !snapshot.inSummaryWithoutRate.isEmpty {
       lines.append(withoutRate(snapshot.inSummaryWithoutRate.map(\.code).joined(separator: ", ")))
     }

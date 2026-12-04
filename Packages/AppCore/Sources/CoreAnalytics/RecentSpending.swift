@@ -32,7 +32,8 @@ public struct RecentSpending: Hashable, Sendable {
   ) -> RecentSpending {
     let last = min(end, today)
     let first = last.adding(days: -(count - 1))
-    let currency = SpendingCalendar.rate(of: target, in: rubPerUnit) == nil ? CurrencyCode.rub : target
+    let currency =
+      SpendingCalendar.rate(of: target, in: rubPerUnit) == nil ? CurrencyCode.rub : target
     var spentRub: [Int: AmountE4] = [:]
     for row in ledger.rows(in: DayRange(first, last))
     where !OverviewSummary.isCountDifference(row) {

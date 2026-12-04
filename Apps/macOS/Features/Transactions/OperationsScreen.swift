@@ -983,7 +983,9 @@ struct OperationsSearchButton: View {
     }
     .buttonStyle(.plain)
     .phoneTouchLayout(height: side, width: side)
-    .accessibilityLabel(Text(verbatim: environment.language("transactions.search", table: "Transactions")))
+    .accessibilityLabel(
+      Text(verbatim: environment.language("transactions.search", table: "Transactions"))
+    )
     .accessibilityIdentifier("operations.searchButton")
   }
 }
