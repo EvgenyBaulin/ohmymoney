@@ -682,13 +682,6 @@ struct TransactionEditor: View {
     return RefundMark.of(entry, ledger: ledger)
   }
 
-  private var operationTitle: String {
-    let name = RowTitleText.words(of: editor.title, environment: environment)
-    let amount = environment.money.exact(
-      editor.draft.draft.amount, currency: editor.draft.draft.currency)
-    return "\(name) · \(amount)"
-  }
-
   @ViewBuilder
   private var header: some View {
     switch style {
@@ -710,10 +703,10 @@ struct TransactionEditor: View {
         }
         .frame(maxWidth: .infinity)
       } else {
-        // The Mac's sheet (Figma 6:141282): a 22 pt bold operation title; the × stays at the right.
+        // The Mac's sheet (Figma 6:141381): «Изменить» 17 bold over what and when; the × at the right.
         HStack(alignment: .top, spacing: 10) {
           VStack(alignment: .leading, spacing: 3) {
-            Text(verbatim: operationTitle)
+            Text(verbatim: environment.language("action.edit"))
               .appFont(EditorMetrics.title)
               .accessibilityAddTraits(.isHeader)
               .accessibilityIdentifier("editor.sheetTitle")

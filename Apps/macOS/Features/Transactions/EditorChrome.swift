@@ -5,8 +5,8 @@ enum EditorMetrics {
   /// The Mac's sheet, Figma 6:141379: 560 wide, 20 inside, 14 between its rows.
   static let sheetMinWidth: CGFloat = 560
   static let bodyGap: CGFloat = 14
-  /// The Mac sheet's operation title, Figma 6:141282: 22 bold.
-  static let title = StyleType.screenTitle
+  /// The Mac sheet's title «Изменить», Figma 6:141382: 17 bold.
+  static let title = AppFont.system(size: 17, weight: .bold)
   static let subtitle = AppFont.system(size: 12)
   /// The title of a phone's sheet, Figma 6:141495: 17 semibold.
   static let barTitle = AppFont.system(size: 17, weight: .semibold)

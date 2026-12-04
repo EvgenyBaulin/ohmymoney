@@ -142,8 +142,10 @@ final class EntryReconcileDifferenceTests: XCTestCase {
     XCTAssertFalse(
       elements(in: window) { identifier($0) == "entry.reconcileDifference.locked" }.isEmpty,
       "the panel says why")
-    let menus = elements(in: window) { role($0) == "AXPopUpButton" }
-    let account = try XCTUnwrap(menus.first { value($0) == card.name }, "the account menu")
+    // The editor draws its menus on the design's plates: a menu button, not a pop-up.
+    let menus = elements(in: window) { ["AXPopUpButton", "AXMenuButton"].contains(role($0) ?? "") }
+    let account = try XCTUnwrap(
+      menus.first { value($0)?.contains(card.name) == true }, "the account menu")
     XCTAssertEqual(isEnabled(account), false, "the account of a difference is the count's")
     let currency = try XCTUnwrap(menus.first { value($0) == "RUB" }, "the currency menu")
     XCTAssertEqual(isEnabled(currency), false, "the currency of a difference is the count's")
@@ -160,8 +162,10 @@ final class EntryReconcileDifferenceTests: XCTestCase {
     XCTAssertTrue(
       elements(in: other) { identifier($0) == "entry.reconcileDifference.locked" }.isEmpty)
     let open = try XCTUnwrap(
-      elements(in: other) { role($0) == "AXPopUpButton" && identifier($0) == "entry.debt" }
-        .first, "the debt menu of an ordinary expense")
+      elements(in: other) {
+        ["AXPopUpButton", "AXMenuButton"].contains(role($0) ?? "") && identifier($0) == "entry.debt"
+      }
+      .first, "the debt menu of an ordinary expense")
     XCTAssertEqual(isEnabled(open), true)
   }
 

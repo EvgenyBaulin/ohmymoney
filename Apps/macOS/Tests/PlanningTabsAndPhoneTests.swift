@@ -195,7 +195,7 @@ final class PlanningTabsAndPhoneTests: XCTestCase {
     var data = dataset(today: today, money: 200_000, bill: 30_000)
     data.planning.scheduled = [12, 3, 7, 1].map { offset in
       ScheduledPayment(
-        name: "Due \(offset)", amountE4: AmountE4(whole: 100), freq: .oneOff,
+        name: "Due \(offset)", amountE4: AmountE4(whole: 100), freq: .monthly,
         nextDate: today.adding(days: offset))
     }
     let snapshot = DataSnapshot.build(

@@ -229,15 +229,14 @@ final class EditorFigmaLayoutTests: SectionFigmaHarness {
     }
   }
 
-  func testTheMacSheetTitleNamesTheOperationAndItsAmount() throws {
+  func testTheMacSheetIsTitledEditOverWhatAndWhen() throws {
     let cast = try seed()
     let saved = try entry(cast, note: "Weekly shop", parts: [(cast.groceries, 1_250)])
     let window = tallWindow(model(for: saved, cast), style: .sheet, width: 1_440, height: 900)
     let element = try XCTUnwrap(find("editor.sheetTitle", in: window))
     let title = try XCTUnwrap(element.accessibilityLabel?() as? String)
-    let amount = environment.money.exact(AmountE4(whole: 1_250), currency: .rub)
-    XCTAssertTrue(title.contains("Weekly shop"), title)
-    XCTAssertTrue(title.contains(amount), title)
+    XCTAssertEqual(title, environment.language("action.edit"))
+    XCTAssertNotNil(find("editor.recorded", in: window), "what and when under the title")
     window.contentView = nil
   }
 

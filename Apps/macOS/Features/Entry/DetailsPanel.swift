@@ -1194,9 +1194,9 @@ struct DetailsPanel: View {
   private var noteRow: some View {
     fieldRow("entry.note", alone: true) {
       // Several lines: ⌥Return starts a new one, Return saves as in every field.
+      // A plain label: AppKit keeps it as the field's placeholder string only while unstyled.
       TextField(text: Binding($model.draft.note, replacingNilWith: ""), axis: .vertical) {
         Text(verbatim: t(phonePlates ? "entry.phone.optional" : "entry.note"))
-          .foregroundStyle(theme.contentSecondary)
       }
       .lineLimit(1...6)
       .labelsHidden()
