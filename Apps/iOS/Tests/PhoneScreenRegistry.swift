@@ -184,16 +184,21 @@ enum PhoneScreenRegistry {
           .navigationBarTitleDisplayMode(.inline)
         })
     case .operations where idiom == .phone:
+      let operations = OperationsScreenState()
       // As `PhoneRoot.page` builds it: the design's header over the content, no navigation bar.
       page = AnyView(
         NavigationStack {
           VStack(spacing: 0) {
-            PhoneScreenHeader(
-              title: environment.language("section.operations"), deps: deps, router: router)
+            PhoneScreenHeader(title: environment.language("section.operations")) {
+              OperationsSearchButton(state: operations)
+            }
             PhoneContent(
               deps: deps, actions: actions,
               content: {
-                OperationsScreen(deps: deps, actions: actions, state: OperationsScreenState())
+                OperationsScreen(deps: deps, actions: actions, state: operations)
+                  .environment(
+                    \.operationsActionsMenu,
+                    AnyView(PhoneActionsMenu(deps: deps, router: router)))
               },
               entry: { NoEntryLine() }
             )
