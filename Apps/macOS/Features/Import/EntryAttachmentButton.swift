@@ -6,7 +6,8 @@ struct EntryAttachmentButton: View {
   let environment: AppEnvironment
   let iconSize: CGFloat
   @Environment(\.themeSurfaces) private var surfaces
-  @State private var picking = false
+  /// Held by the entry bar, so that a VoiceOver action of the line can open the same picker.
+  @Binding var picking: Bool
 
   var body: some View {
     Button {

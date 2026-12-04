@@ -157,6 +157,10 @@ struct EntryBar<Accessory: View>: View {
   @Environment(\.layoutIdiom) private var layoutIdiom
   @FocusState private var focused: Bool
   @State private var hoversTheLine = false
+  @State private var picksFiles = false
+  /// Which of the quiet symbols beside the line has the keyboard (full keyboard access).
+  enum ExtraSymbol { case attachment, question, details }
+  @FocusState private var extraFocus: ExtraSymbol?
 
   @State private var text = ""
   @State private var dictation = EntryDictation()
@@ -814,12 +818,16 @@ struct EntryBar<Accessory: View>: View {
               // Its intrinsic prompt width must not push the quiet symbols outside the bar.
               .frame(minWidth: 0, maxWidth: .infinity)
 
-            EntryAttachmentButton(environment: environment, iconSize: line.icon)
+            // At rest on the Mac the three stay in the tree and the key loop, folded to nothing:
+            // VoiceOver and Tab reach them, and focus on one shows them all.
+            HStack(spacing: line.gap) {
+            EntryAttachmentButton(environment: environment, iconSize: line.icon, picking: $picksFiles)
+              .focused($extraFocus, equals: .attachment)
               .frame(
                 width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
                 height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
               )
-              .present(showsExtraSymbols)
+              
 
             // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
             // never the text's. A quiet symbol of the line, as the design draws its symbols.
@@ -833,8 +841,8 @@ struct EntryBar<Accessory: View>: View {
               Text(verbatim: QuestionsText.t("questions.mode.label", environment))
             )
             .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
+            .focused($extraFocus, equals: .question)
             .accessibilityIdentifier("entry.question.toggle")
-            .present(showsExtraSymbols)
 
             Button(action: toggleDetails) {
               lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
@@ -865,9 +873,16 @@ struct EntryBar<Accessory: View>: View {
                   ? environment.language("entry.detailsCarried", table: "Entry") : "")
             )
             .disabled(questions.isActive)
+            .focused($extraFocus, equals: .details)
             .accessibilityIdentifier("entry.details.toggle")
             .guideTarget("entry.details.toggle")
-            .present(showsExtraSymbols)
+
+            }
+            // Folded by width alone: an opacity of 0 would take them out of accessibility.
+            .frame(width: showsExtraSymbols ? nil : 0)
+            .padding(.leading, showsExtraSymbols ? 0 : -line.gap)
+            .clipped()
+            .allowsHitTesting(showsExtraSymbols)
 
             dictationButton
 
@@ -907,6 +922,16 @@ struct EntryBar<Accessory: View>: View {
           .frame(minHeight: line.height - 2 * line.vertical)
         }
         .accessibilityElement(children: .contain)
+        // Whatever the capsule folds away at rest stays one VoiceOver action away.
+        .accessibilityAction(named: Text(verbatim: QuestionsText.t("questions.mode.label", environment))) {
+          toggleQuestionMode()
+        }
+        .accessibilityAction(
+          named: Text(verbatim: environment.language("entry.details", table: "Entry"))
+        ) { if !questions.isActive { toggleDetails() } }
+        .accessibilityAction(
+          named: Text(verbatim: environment.language("import.attachment.add", table: "Import"))
+        ) { if EntryImportReceiving.isAllowed(environment) { picksFiles = true } }
         .accessibilityIdentifier("entry.line.capsule")
         .entryImportDrop(environment)
         .onHover { hoversTheLine = $0 }
@@ -1017,7 +1042,7 @@ struct EntryBar<Accessory: View>: View {
   /// open — so nothing they do is lost (the line is focused from the start, so focus alone
   /// would show them always, and the design's resting capsule would never be seen). The phone and the tablet keep them always.
   private var showsExtraSymbols: Bool {
-    idiom != .mac || hoversTheLine || !text.isEmpty || showsDetails
+    idiom != .mac || hoversTheLine || extraFocus != nil || !text.isEmpty || showsDetails
       || questions.isActive || carriesChoices
   }
 

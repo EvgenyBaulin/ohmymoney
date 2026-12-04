@@ -107,4 +107,24 @@ final class SidebarEntryFigmaTests: SectionFigmaHarness {
       page.contentInsets.bottom, capsule.height,
       "the page keeps less room than the capsule takes: its last row would sit behind it")
   }
+
+  /// At rest the capsule folds the attachment, the question mode and the ↓ panel away; they stay
+  /// one action of the line away for VoiceOver (and in the key loop for Tab).
+  func testTheLineOffersTheFoldedButtonsAsAccessibilityActions() throws {
+    TestEnvironment.enableAccessibilityTree()
+    let window = mainWindow(.overview, width: 1440)
+    settle(window, passes: 40)
+    _ = try frame(of: "entry.line.capsule", in: window)
+    let capsule = try XCTUnwrap(find("entry.line.capsule", in: window))
+    let names = (WindowAccessibility.attribute(
+      capsule as! NSObject, "accessibilityCustomActions") as? [NSAccessibilityCustomAction] ?? [])
+      .map(\.name)
+    for key in [
+      ("questions.mode.label", "Questions"), ("entry.details", "Entry"),
+      ("import.attachment.add", "Import"),
+    ] {
+      let name = environment.language(key.0, table: key.1)
+      XCTAssertTrue(names.contains(name), "the line offers no action «\(name)»: \(names)")
+    }
+  }
 }
