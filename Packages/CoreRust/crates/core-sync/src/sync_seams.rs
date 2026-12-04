@@ -22,8 +22,8 @@ pub trait JournalFolder: Send + Sync {
     fn rename(&self, temporary_name: &str, name: &str) -> Result<(), SeamError>;
 }
 
-/// The database side. Receives the rows whose resolved value changed, other devices' versions
-/// only (a device's own writes are already in its database). It must be an idempotent upsert:
+/// Receives changed resolved rows, including own versions that a replaced database may lack.
+/// It must be an idempotent upsert:
 /// a failed batch is offered again. Soft delete: deleted rows stay as rows.
 /// Failing leaves the exchange state untouched, so nothing is marked applied.
 pub trait RecordApplier: Send + Sync {
@@ -111,7 +111,8 @@ impl SyncRun {
         let changes: Vec<ResolvedRecord> = keys
             .iter()
             .filter_map(|key| state.resolve(key))
-            .filter(|record| !crate::swift_text::equal(&record.winner.stamp.device_id, &self.own_device_id))
+            // Own versions go to the applier too: the database may have been replaced while the
+            // device id stayed, and the applier keeps whatever newer the database holds.
             .collect();
         // The batch first, the memory after: a crash in between only repeats an idempotent upsert.
         applier.apply(&changes)?;

@@ -2,9 +2,9 @@ import AppCore
 import Foundation
 import GRDB
 
-/// What one batch of other devices' versions did to this database. Counts only.
+/// What one batch of journal versions did to this database, including recovered own versions.
 public struct ApplyTally: Sendable, Equatable {
-  /// Rows written or deleted because another device's version won.
+  /// Rows written or deleted because a journal version was missing locally.
   public var applied = 0
   /// Rows left alone because a version of mine was made apart from theirs (the conflict list).
   public var conflicts = 0
@@ -15,7 +15,7 @@ public struct ApplyTally: Sendable, Equatable {
   public var unknownTable = 0
 }
 
-/// Applies the versions other devices made to the live database (`RecordApplier`).
+/// Applies journal versions to the live database, including own versions lost in a replacement.
 ///
 /// One transaction for the batch, foreign keys checked at its end, so a part may arrive before
 /// its operation. A batch that leaves a key pointing nowhere fails as a whole and is offered
@@ -67,14 +67,22 @@ final class DatabaseRecordApplier: RecordApplier, @unchecked Sendable {
         }
         switch record.disposition(ownDeviceId: ownDeviceId) {
         case .keepLocal:
-          continue
+          // A device ID survives database replacement, so only local heads prove a version is held.
+          if let head = try SyncBook.head(db, target) {
+            if head > record.winner.stamp { continue }
+            if head == record.winner.stamp {
+              let current = try SyncRows.current(db, table: target.table, key: target.uuid)
+              // Same-second edits share a stamp, so only matching fields prove the winner is held.
+              if current == (fields.isEmpty ? nil : fields) { continue }
+            }
+          }
         case .conflict:
           batch.conflicts += 1
           continue
         case .applyWinner:
           break
         }
-        // An edit of mine that is not in a file yet may be what the other side overwrote.
+        // An unpublished local edit must survive both foreign versions and older own versions.
         if try SyncBook.hasPendingChange(db, target, upTo: marker) {
           try SyncBook.defer_(db, record.key)
           batch.deferred += 1

@@ -80,7 +80,8 @@
     {
       "expected" : {
         "applied" : [
-
+          "transactions/u1=2026-11-03T00:00:01Z|dev-a",
+          "transactions/u2=2026-11-03T00:00:02Z|dev-a"
         ],
         "remembered" : [
           "journal-dev-a-0000000000.json"
@@ -102,7 +103,7 @@
               ],
               [
                 "records",
-                0
+                2
               ],
               [
                 "conflicts",
@@ -156,7 +157,8 @@
     {
       "expected" : {
         "applied" : [
-          "transactions/u1=2026-11-03T00:00:05Z|dev-b"
+          "transactions/u1=2026-11-03T00:00:05Z|dev-b",
+          "transactions/u2=2026-11-03T00:00:09Z|dev-me"
         ],
         "remembered" : [
           "journal-dev-a-0000000000.json",
@@ -180,7 +182,7 @@
               ],
               [
                 "records",
-                1
+                2
               ],
               [
                 "conflicts",
@@ -329,7 +331,8 @@
     {
       "expected" : {
         "applied" : [
-          "transactions/u1=2026-11-03T00:00:05Z|dev-b"
+          "transactions/u1=2026-11-03T00:00:05Z|dev-b",
+          "transactions/u2=2026-11-03T00:00:09Z|dev-me"
         ],
         "remembered" : [
           "journal-dev-a-0000000000.json",
@@ -353,7 +356,7 @@
               ],
               [
                 "records",
-                1
+                2
               ],
               [
                 "conflicts",
