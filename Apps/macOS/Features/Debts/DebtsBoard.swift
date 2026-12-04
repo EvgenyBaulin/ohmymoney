@@ -165,8 +165,7 @@ struct DebtsBoard: Equatable {
     var id: GroupKind { kind }
   }
 
-  /// One row of the groups: a group across the whole width, or two groups of one card each side
-  /// by side («Мне должны · 1» beside «Рассрочки · 1»).
+  /// Separate secondary sections share the available columns regardless of their card counts.
   struct Row: Identifiable, Equatable {
     let groups: [Group]
     var id: [GroupKind] { groups.map(\.kind) }
@@ -174,6 +173,7 @@ struct DebtsBoard: Equatable {
 
   var summary: Summary
   var groups: [Group]
+  let phoneGroups: [Group]
 
   init(overview: DebtsOverview, people: [Person]) {
     let open = overview.iOwe
@@ -187,23 +187,28 @@ struct DebtsBoard: Equatable {
     let plans = open.filter(\.debt.isInstalmentPlan).map(Self.card(of:))
     let persons = overview.owedToMe.map { Self.card(of: $0, people: people) }
     let closed = overview.closed.map(Self.card(of:))
-    groups = [
+    phoneGroups = [
       Group(kind: .iOwe, cards: debts), Group(kind: .owedToMe, cards: persons),
       Group(kind: .instalments, cards: plans), Group(kind: .closed, cards: closed),
     ].filter { !$0.cards.isEmpty }
+    groups = [
+      Group(kind: .iOwe, cards: open.filter { !$0.debt.isInstalmentDebt }.map(Self.card(of:))),
+      Group(kind: .owedToMe, cards: persons),
+      Group(kind: .instalments, cards: open.filter(\.debt.isInstalmentDebt).map { line in
+        Self.card(of: line, instalment: true)
+      }),
+      Group(kind: .closed, cards: closed),
+    ].filter { !$0.cards.isEmpty }
   }
 
-  /// The groups in rows for a page whose groups are `columns` cards wide: two groups of a single
-  /// card that follow each other share a row, as the design pairs «Мне должны» and «Рассрочки»;
-  /// any other group has a row of its own.
+  /// Receivables and instalments share a row so loans always retain their own full row.
   func rows(columns: Int) -> [Row] {
     var rows: [Row] = []
     var index = 0
     while index < groups.count {
       let group = groups[index]
-      if columns >= 2, group.cards.count == 1, index + 1 < groups.count,
-        groups[index + 1].cards.count == 1, group.kind != .closed,
-        groups[index + 1].kind != .closed
+      if columns >= 2, group.kind == .owedToMe, index + 1 < groups.count,
+        groups[index + 1].kind == .instalments
       {
         rows.append(Row(groups: [group, groups[index + 1]]))
         index += 2
@@ -216,9 +221,13 @@ struct DebtsBoard: Equatable {
   }
 
   static func card(of line: DebtLine) -> Card {
+    card(of: line, instalment: false)
+  }
+
+  private static func card(of line: DebtLine, instalment: Bool) -> Card {
     let model = DebtCardModel(line)
     return Card(
-      selection: .debt(line.id), kind: .debt(model.badge), name: model.name,
+      selection: .debt(line.id), kind: .debt(instalment ? .instalment : model.badge), name: model.name,
       amount: model.balance, currency: model.currency,
       percent: model.borrowed.flatMap { borrowed in
         model.paid.map { percent($0, of: borrowed) }

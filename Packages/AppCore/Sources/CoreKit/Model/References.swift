@@ -513,6 +513,9 @@ public struct Debt: Identifiable, Hashable, Sendable, Codable {
   /// «Рассрочка»: a purchase on credit paid in a number of parts.
   public var isInstalmentPlan: Bool { origin == .purchase && parts != nil }
 
+  /// Legacy instalments retain their category even when purchase terms have not been entered.
+  public var isInstalmentDebt: Bool { type == .installment || isInstalmentPlan }
+
   /// Whether the debt has dues at all: it is paid every few days (`steps`), or on a day of the
   /// month and the day asks for something — a monthly payment, a grace period, or a main
   /// payment worked out over a number of months. Every rule of the dues asks this before

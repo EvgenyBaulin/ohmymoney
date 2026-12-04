@@ -130,6 +130,34 @@ final class DebtsBoardTests: XCTestCase {
     XCTAssertEqual(board.rows(columns: 1).map(\.id), [[.iOwe], [.owedToMe], [.instalments]])
   }
 
+  func testDebtTypesChooseSeparateWideSectionsWithoutChangingPhoneGroups() throws {
+    var overview = DebtsFigmaBoard.overview
+    let instalment = Debt(direction: .iOwe, type: .installment, name: "Synthetic instalment")
+    overview.iOwe = [
+      DebtsFigmaBoard.line(
+        instalment, borrowed: 100, balance: 80, next: DateOnly(year: 2026, month: 12, day: 5)),
+      overview.iOwe[2],
+    ]
+    let board = DebtsBoard(overview: overview, people: [DebtsFigmaBoard.anna])
+    XCTAssertEqual(board.groups.map(\.kind), [.iOwe, .owedToMe, .instalments])
+    XCTAssertEqual(board.groups[0].cards.map(\.selection), [.debt(DebtsFigmaBoard.credit.id)])
+    XCTAssertEqual(board.groups[1].cards.map(\.selection), [.person(DebtsFigmaBoard.anna.id)])
+    XCTAssertEqual(board.groups[2].cards.map(\.selection), [.debt(instalment.id)])
+    XCTAssertEqual(board.groups[2].cards.first?.labelKey, "debts.badge.instalment")
+    XCTAssertEqual(board.phoneGroups.first?.cards.count, 2)
+    XCTAssertEqual(board.rows(columns: 2).map(\.id), [[.iOwe], [.owedToMe, .instalments]])
+  }
+
+  func testSecondarySectionsShareColumnsEvenWithMultipleCards() {
+    var board = DebtsFigmaBoard.board
+    let person = board.groups[1].cards[0]
+    let plan = board.groups[2].cards[0]
+    board.groups[1] = DebtsBoard.Group(kind: .owedToMe, cards: [person, person])
+    board.groups[2] = DebtsBoard.Group(kind: .instalments, cards: [plan, plan])
+    XCTAssertEqual(board.rows(columns: 2).map(\.id), [[.iOwe], [.owedToMe, .instalments]])
+    XCTAssertEqual(board.rows(columns: 1).map(\.id), [[.iOwe], [.owedToMe], [.instalments]])
+  }
+
   func testAClosedGroupNeverSharesARow() {
     var board = DebtsFigmaBoard.board
     let closed = DebtsBoard.card(

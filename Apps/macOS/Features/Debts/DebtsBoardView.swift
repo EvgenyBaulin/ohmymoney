@@ -286,7 +286,7 @@ struct DebtsBoardView: View {
         Spacer(minLength: 8)
         Button(action: create) {
           Image(systemName: "plus")
-            .font(.system(size: 20, weight: .regular))  // font-fixed: the 24 pt «+» of the bar
+            .appFont(AppFont.system(size: 20, weight: .regular))
             .frame(width: 24, height: 24)
             .foregroundStyle(theme.accentDefault)
         }
@@ -309,7 +309,7 @@ struct DebtsBoardView: View {
         Text(verbatim: t("debts.none"))
           .appFont(DebtsType.caption).secondaryInk()
       }
-      ForEach(board.groups) { group in
+      ForEach(board.phoneGroups) { group in
         VStack(alignment: .leading, spacing: DebtsMetrics.groupTitleGap) {
           groupTitle(group)
           if shows(group) {
@@ -368,7 +368,7 @@ private struct KindIcon: View {
 
   var body: some View {
     Image(systemName: symbol)
-      .font(.system(size: glyph * 0.8, weight: .medium))  // font-fixed: the glyph of a fixed circle
+      .appFont(AppFont.system(size: glyph * 0.8, weight: .medium))
       .frame(width: glyph, height: glyph)
       .foregroundStyle(ink)
       .frame(width: size, height: size)
@@ -616,7 +616,7 @@ struct DebtsLadderCardView: View {
 
   @ViewBuilder
   private func stepView(_ number: Int, _ step: DebtsLadderCard.Step) -> some View {
-    #if os(macOS)
+    if !phone {
       HStack(spacing: 2) {
         Text(verbatim: String(number))
           .appFont(DebtsType.stepNumber).foregroundStyle(theme.contentPrimary)
@@ -635,7 +635,7 @@ struct DebtsLadderCardView: View {
       .padding(DebtsMetrics.macStepInset)
       .background(theme.surfaceSegmented, in: .rect(cornerRadius: DebtsMetrics.macStepRadius))
       .accessibilityElement(children: .combine)
-    #else
+    } else {
       HStack(spacing: DebtsMetrics.stepGap) {
         Text(verbatim: String(number))
           .appFont(DebtsType.stepNumber).foregroundStyle(theme.contentOnAccent)
@@ -654,7 +654,7 @@ struct DebtsLadderCardView: View {
       .padding(.vertical, phone ? DebtsMetrics.stepVertical : 8)
       .background(theme.fillNeutral, in: .rect(cornerRadius: DebtsMetrics.stepRadius))
       .accessibilityElement(children: .combine)
-    #endif
+    }
   }
 
   private func result(_ label: String, _ value: String) -> some View {
