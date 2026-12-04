@@ -237,8 +237,15 @@ struct PhoneRoot: View {
   private var phoneTabsView: some View {
     TabView(selection: $router.tab) {
       overviewPage
-      page(.operations, titleKey: "section.operations", symbol: "list.bullet.rectangle") {
+      page(
+        .operations, titleKey: "section.operations", symbol: "list.bullet.rectangle",
+        headerTrailing: AnyView(OperationsSearchButton(state: operations))
+      ) {
         OperationsScreen(deps: deps, actions: actions, state: operations)
+          // The design's corner of the title is the search; the round menu of actions stands by
+          // the month instead.
+          .environment(
+            \.operationsActionsMenu, AnyView(PhoneActionsMenu(deps: deps, router: router)))
       }
       page(.planning, titleKey: "section.planning", symbol: "calendar", ownHeader: true) {
         PlanningView()
@@ -288,13 +295,18 @@ struct PhoneRoot: View {
   /// (`ownHeader`, «Планирование») has no round menu: its own actions stand there instead.
   private func page<Content: View>(
     _ tag: PhoneTab, titleKey: String, symbol: String, ownHeader: Bool = false,
+    headerTrailing: AnyView? = nil,
     @ViewBuilder content: () -> Content
   ) -> some View {
     NavigationStack {
       VStack(spacing: 0) {
         if !ownHeader {
-          PhoneScreenHeader(
-            title: environment.language(titleKey), deps: deps, router: router)
+          if let headerTrailing {
+            PhoneScreenHeader(title: environment.language(titleKey)) { headerTrailing }
+          } else {
+            PhoneScreenHeader(
+              title: environment.language(titleKey), deps: deps, router: router)
+          }
         }
         PhoneContent(deps: deps, actions: actions, content: content) { entryBar(tag) }
       }
