@@ -4,10 +4,136 @@
     "sync.bootstrap.damaged": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخة iCloud تالفة. لم يتم تحميل أي بيانات."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud nüsxəsi zədələnib. Heç bir məlumat yüklənmədi."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копія ў iCloud пашкоджана. Нічога не загружана."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie na iCloudu je poškozená. Nic se nenačetlo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die iCloud-Kopie ist beschädigt. Es wurden keine Daten geladen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The iCloud copy is damaged. Nothing was loaded."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia de iCloud está dañada. No se ha cargado nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copie iCloud est endommagée. Aucune donnée n’a été chargée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק ה‑iCloud פגום. לא נטענו נתונים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud कॉपी क्षतिग्रस्त है। कुछ भी लोड नहीं हुआ।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ի պատճենը վնասված է։ Ոչինչ չի բեռնվել։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan iCloud rusak. Tidak ada data yang dimuat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia su iCloud è danneggiata. Non è stato caricato alcun dato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudのコピーが壊れています。データは読み込まれませんでした。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ის ასლი დაზიანებულია. მონაცემები არ ჩაიტვირთა."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud көшірмесі бүлінген. Ештеңе жүктелмеді."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 사본이 손상되었습니다. 데이터를 불러오지 않았습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud көчүрмөсү бузулган. Эч нерсе жүктөлгөн жок."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De iCloud-kopie is beschadigd. Er zijn geen gegevens geladen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia w iCloud jest uszkodzona. Nic nie wczytano."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cópia do iCloud está danificada. Nenhum dado foi carregado."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cópia do iCloud está danificada. Não foram carregados dados."
           }
         },
         "ru": {
@@ -15,22 +141,244 @@
             "state": "translated",
             "value": "Копия в iCloud повреждена. Ничего не загружено."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нусхаи iCloud осеб дидааст. Ҳеҷ чиз бор карда нашуд."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนาใน iCloud เสียหาย ไม่มีการโหลดข้อมูล"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud kopyası hasarlı. Hiçbir veri yüklenmedi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копію в iCloud пошкоджено. Дані не завантажено."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud nusxasi shikastlangan. Hech narsa yuklanmadi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao iCloud bị hỏng. Không có dữ liệu nào được tải."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 副本已损坏，未载入任何数据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 副本已損壞，未載入任何資料。"
+          }
         }
       }
     },
     "sync.bootstrap.explain": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتفظ iCloud بنسخة كاملة من بيانات جهاز آخر. يحفظ التطبيق نسخة من البيانات الحالية أولًا، ثم يحمّل بيانات iCloud عند فتحه مجددًا. يتوفر ذلك فقط عندما لا يحتوي هذا الجهاز على أي من سجلاتك."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-da digər cihazın məlumatlarının tam nüsxəsi saxlanılır. Tətbiq əvvəlcə cari məlumatların nüsxəsini saxlayır, sonra növbəti açılışda iCloud məlumatlarını yükləyir. Bu, yalnız cihazda heç bir qeydiniz olmadıqda mümkündür."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У iCloud захоўваецца поўная копія даных з іншай прылады. Праграма спачатку захоўвае копію бягучых даных, а потым загружае даныя з iCloud пры наступным запуску. Гэта магчыма, толькі пакуль на гэтай прыладзе няма вашых запісаў."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na iCloudu je úplná kopie dat z jiného zařízení. Aplikace nejprve uloží kopii aktuálních dat a při příštím spuštění načte data z iCloudu. To je možné jen tehdy, když na tomto zařízení nemáte žádné záznamy."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud enthält eine vollständige Kopie der Daten eines anderen Geräts. Die App sichert zuerst die aktuellen Daten und lädt beim nächsten Start die Daten aus iCloud. Dies ist nur möglich, solange sich auf diesem Gerät keine deiner Einträge befinden."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iCloud holds a full copy of another device’s data. The app saves a copy of the current data first, then loads the iCloud data on its next launch. This is possible only while this device has none of your records."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud contiene una copia completa de los datos de otro dispositivo. La app guarda primero una copia de los datos actuales y carga los datos de iCloud la próxima vez que se abre. Solo es posible si este dispositivo no contiene ninguno de tus registros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud contient une copie complète des données d’un autre appareil. L’app enregistre d’abord une copie des données actuelles, puis charge les données iCloud à son prochain lancement. Cette opération est possible uniquement si cet appareil ne contient aucune de vos données."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב‑iCloud שמור עותק מלא של הנתונים ממכשיר אחר. האפליקציה שומרת תחילה עותק של הנתונים הנוכחיים, וטוענת את נתוני ה‑iCloud בהפעלה הבאה. הדבר אפשרי רק כל עוד אין במכשיר הזה רשומות שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud में दूसरे डिवाइस के डेटा की पूरी कॉपी है। ऐप पहले मौजूदा डेटा की कॉपी सहेजता है, फिर अगली बार खुलने पर iCloud डेटा लोड करता है। यह तभी संभव है जब इस डिवाइस पर आपका कोई रिकॉर्ड न हो।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ում պահվում է մեկ այլ սարքի տվյալների ամբողջական պատճենը։ Հավելվածը նախ պահում է ընթացիկ տվյալների պատճենը, ապա հաջորդ գործարկման ժամանակ բեռնում է iCloud-ի տվյալները։ Դա հնարավոր է միայն այն դեպքում, երբ այս սարքում ձեր գրառումներից ոչ մեկը չկա։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud menyimpan salinan lengkap data dari perangkat lain. App akan menyimpan salinan data saat ini, lalu memuat data iCloud saat dibuka lagi. Ini hanya dapat dilakukan jika perangkat ini belum memiliki catatan Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud contiene una copia completa dei dati di un altro dispositivo. L’app salva prima una copia dei dati attuali, poi carica i dati da iCloud al prossimo avvio. È possibile solo se questo dispositivo non contiene ancora dati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudには、別のデバイスのデータの完全なコピーが保存されています。まず現在のデータのコピーを保存し、次回の起動時にiCloudのデータを読み込みます。これは、このデバイスに記録がない場合にのみ可能です。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ში სხვა მოწყობილობის მონაცემების სრული ასლი ინახება. აპი ჯერ მიმდინარე მონაცემების ასლს შეინახავს, შემდეგ კი, მომდევნო გაშვებისას, iCloud-ის მონაცემებს ჩატვირთავს. ეს შესაძლებელია მხოლოდ მაშინ, თუ ამ მოწყობილობაზე ჩანაწერები ჯერ არ გაქვთ."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-та басқа құрылғы деректерінің толық көшірмесі бар. Қолданба алдымен ағымдағы деректердің көшірмесін сақтайды, содан кейін келесі іске қосылғанда iCloud деректерін жүктейді. Бұл құрылғыда жазбаларыңыз жоқ кезде ғана мүмкін."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에 다른 기기의 전체 데이터 사본이 있습니다. 앱이 먼저 현재 데이터의 사본을 저장한 다음, 다음 실행 시 iCloud 데이터를 불러옵니다. 이 기기에 기록이 없는 경우에만 가능합니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’да башка түзмөктөгү маалыматтардын толук көчүрмөсү бар. Колдонмо адегенде учурдагы маалыматтардын көчүрмөсүн сактап, кийинки ачылганда iCloud маалыматтарын жүктөйт. Бул түзмөктө жазууларыңыз жок болгондо гана мүмкүн."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud bevat een volledige kopie van de gegevens van een ander apparaat. De app bewaart eerst een kopie van de huidige gegevens en laadt de iCloud-gegevens wanneer je de app opnieuw opent. Dit kan alleen zolang er geen gegevens op dit apparaat staan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud zawiera pełną kopię danych z innego urządzenia. Aplikacja najpierw zapisze kopię bieżących danych, a przy następnym uruchomieniu wczyta dane z iCloud. Jest to możliwe tylko wtedy, gdy na tym urządzeniu nie ma żadnych Twoich wpisów."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iCloud contém uma cópia completa dos dados de outro dispositivo. O app salva uma cópia dos dados atuais e carrega os dados do iCloud na próxima vez que for aberto. Isso só é possível enquanto este dispositivo não tiver nenhum registro seu."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iCloud contém uma cópia completa dos dados de outro dispositivo. A aplicação guarda primeiro uma cópia dos dados atuais e carrega os dados do iCloud na próxima abertura. Isto só é possível enquanto este dispositivo não tiver nenhum dos seus registos."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "В iCloud хранится полная копия данных другого устройства. Приложение сначала сохранит копию текущих данных, затем загрузит данные из iCloud при следующем запуске. Это возможно, только пока на этом устройстве нет ваших записей."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud нусхаи пурраи маълумоти дастгоҳи дигарро нигоҳ медорад. Барнома аввал нусхаи маълумоти ҷориро захира мекунад, сипас ҳангоми оғози навбатӣ маълумоти iCloud-ро бор мекунад. Ин танҳо вақте имконпазир аст, ки дар ин дастгоҳ ягон сабти шумо набошад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud มีสำเนาข้อมูลทั้งหมดจากอุปกรณ์อีกเครื่อง แอปจะบันทึกสำเนาข้อมูลปัจจุบันก่อน แล้วโหลดข้อมูลจาก iCloud เมื่อเปิดแอปครั้งถัดไป โดยทำได้เฉพาะเมื่ออุปกรณ์นี้ยังไม่มีรายการของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’da başka bir aygıtın verilerinin tam bir kopyası var. Uygulama önce mevcut verilerin bir kopyasını kaydeder, ardından bir sonraki açılışta iCloud verilerini yükler. Bu işlem yalnızca bu aygıtta henüz hiç kaydınız yoksa yapılabilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В iCloud зберігається повна копія даних іншого пристрою. Програма спочатку збереже копію поточних даних, а під час наступного запуску завантажить дані з iCloud. Це можливо, лише якщо на цьому пристрої ще немає ваших записів."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’da boshqa qurilmadagi ma’lumotlarning to‘liq nusxasi saqlanadi. Ilova avval joriy ma’lumotlar nusxasini saqlaydi, so‘ng keyingi ishga tushirilganda iCloud’dagi ma’lumotlarni yuklaydi. Bu faqat ushbu qurilmada yozuvlaringiz bo‘lmaganda mumkin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud lưu bản sao đầy đủ dữ liệu từ thiết bị khác. Ứng dụng sẽ lưu bản sao dữ liệu hiện tại trước, sau đó tải dữ liệu iCloud vào lần mở tiếp theo. Chỉ có thể thực hiện khi thiết bị này chưa có bản ghi nào của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 中存有另一台设备的完整数据副本。App 会先存储当前数据的副本，然后在下次启动时载入 iCloud 数据。仅当此设备上没有您的任何记录时，才能执行此操作。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 儲存了另一部裝置的完整資料副本。App 會先儲存目前資料的副本，然後在下次啟動時載入 iCloud 資料。只有這部裝置尚無任何記錄時才能執行此操作。"
           }
         }
       }
@@ -230,16 +578,190 @@
     "sync.bootstrap.load": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحميل البيانات من iCloud"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məlumatları iCloud-dan yüklə"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузіць даныя з iCloud"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Načíst data z iCloudu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten aus iCloud laden"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Load data from iCloud"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargar datos de iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charger les données depuis iCloud"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינת נתונים מ‑iCloud"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud से डेटा लोड करें"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Բեռնել տվյալները iCloud-ից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muat Data dari iCloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica dati da iCloud"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudからデータを読み込む"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "მონაცემების ჩატვირთვა iCloud-დან"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-тан деректерді жүктеу"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에서 데이터 불러오기"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’дан маалыматтарды жүктөө"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laad gegevens uit iCloud"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytaj dane z iCloud"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregar dados do iCloud"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregar dados do iCloud"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Загрузить данные из iCloud"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бор кардани маълумот аз iCloud"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โหลดข้อมูลจาก iCloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verileri iCloud’dan Yükle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити дані з iCloud"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’dan ma’lumotlarni yuklash"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải dữ liệu từ iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 iCloud 载入数据"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從 iCloud 載入資料"
           }
         }
       }
@@ -631,10 +1153,136 @@
     "sync.bootstrap.noSnapshot": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد نسخة من البيانات في iCloud بعد. افتح التطبيق على جهاز آخر مع تفعيل المزامنة وانتظر إنشاء نسخة."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-da hələ məlumat nüsxəsi yoxdur. Sinxronizasiya aktiv olan digər cihazda tətbiqi açın və nüsxənin yaradılmasını gözləyin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У iCloud яшчэ няма копіі даных. Адкрыйце праграму на іншай прыладзе з уключанай сінхранізацыяй і дачакайцеся стварэння копіі."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na iCloudu zatím není žádná kopie dat. Otevřete aplikaci na jiném zařízení se zapnutou synchronizací a počkejte na vytvoření kopie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In iCloud ist noch keine Datenkopie vorhanden. Öffne die App auf einem anderen Gerät mit aktivierter Synchronisierung und warte auf eine Datenkopie."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iCloud has no data snapshot yet. Open the app on another device with sync enabled and wait for a snapshot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay ninguna copia de datos en iCloud. Abre la app en otro dispositivo con la sincronización activada y espera a que se cree una copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ne contient encore aucune copie des données. Ouvrez l’app sur un autre appareil avec la synchronisation activée et attendez la création d’une copie."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין עותק נתונים ב‑iCloud. יש לפתוח את האפליקציה במכשיר אחר שבו הסנכרון מופעל ולהמתין ליצירת עותק."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud में अभी डेटा का कोई स्नैपशॉट नहीं है। दूसरे डिवाइस पर सिंक चालू करके ऐप खोलें और स्नैपशॉट बनने की प्रतीक्षा करें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ում դեռ տվյալների պատճեն չկա։ Բացեք հավելվածը մեկ այլ սարքում, որտեղ համաժամացումը միացված է, և սպասեք պատճենի ստեղծմանը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada salinan data di iCloud. Buka app di perangkat lain dengan penyelarasan aktif dan tunggu hingga salinan tersedia."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna copia dei dati su iCloud. Apri l’app su un altro dispositivo con la sincronizzazione attiva e attendi che venga creata una copia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudにデータのスナップショットがまだありません。同期が有効な別のデバイスでアプリを開き、スナップショットが作成されるまでお待ちください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ში მონაცემების ასლი ჯერ არ არის. გახსენით აპი სხვა მოწყობილობაზე, სადაც სინქრონიზაცია ჩართულია, და დაელოდეთ ასლის შექმნას."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-та деректер көшірмесі әлі жоқ. Синхрондау қосылған басқа құрылғыда қолданбаны ашып, көшірменің жасалуын күтіңіз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에 아직 데이터 스냅샷이 없습니다. 동기화가 켜진 다른 기기에서 앱을 열고 스냅샷이 생성될 때까지 기다리십시오."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’да маалыматтардын көчүрмөсү азырынча жок. Шайкештештирүү күйгүзүлгөн башка түзмөктө колдонмону ачып, көчүрмө түзүлгөнчө күтүңүз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud bevat nog geen kopie van de gegevens. Open de app op een ander apparaat waarop synchronisatie is ingeschakeld en wacht tot er een kopie is gemaakt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W iCloud nie ma jeszcze kopii danych. Otwórz aplikację na innym urządzeniu z włączoną synchronizacją i poczekaj na utworzenie kopii."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não há uma cópia dos dados no iCloud. Abra o app em outro dispositivo com a sincronização ativada e aguarde a criação de uma cópia."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não existe uma cópia dos dados no iCloud. Abra a aplicação noutro dispositivo com a sincronização ativada e aguarde por uma cópia."
           }
         },
         "ru": {
@@ -642,22 +1290,244 @@
             "state": "translated",
             "value": "В iCloud пока нет копии данных. Откройте приложение на другом устройстве с включённой синхронизацией и дождитесь создания копии."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дар iCloud ҳоло нусхаи маълумот нест. Барномаро дар дастгоҳи дигар бо ҳамоҳангсозии фаъол кушоед ва нусхаро интизор шавед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ยังไม่มีสำเนาข้อมูล เปิดแอปบนอุปกรณ์อีกเครื่องที่เปิดการเชื่อมข้อมูลไว้ แล้วรอให้สร้างสำเนา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’da henüz veri kopyası yok. Eşzamanlamanın açık olduğu başka bir aygıtta uygulamayı açın ve kopyanın oluşturulmasını bekleyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В iCloud ще немає знімка даних. Відкрийте програму на іншому пристрої з увімкненою синхронізацією та зачекайте, поки знімок буде створено."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’da hali ma’lumotlar nusxasi yo‘q. Sinxronlash yoqilgan boshqa qurilmada ilovani oching va nusxa yaratilishini kuting."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud chưa có bản sao dữ liệu. Mở ứng dụng trên thiết bị khác đã bật đồng bộ và chờ tạo bản sao."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 中尚无数据快照。请在另一台已启用同步的设备上打开 App，并等待生成快照。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 尚無資料快照。請在另一部已啟用同步的裝置上開啟 App，並等候快照建立。"
+          }
         }
       }
     },
     "sync.bootstrap.notConfigured": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّل مزامنة iCloud أولًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Əvvəlcə iCloud sinxronizasiyasını aktiv edin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спачатку ўключыце сінхранізацыю з iCloud."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejprve zapněte synchronizaci přes iCloud."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere zuerst die iCloud-Synchronisierung."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enable iCloud sync first."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa primero la sincronización con iCloud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez d’abord la synchronisation iCloud."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להפעיל תחילה את הסנכרון עם iCloud."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले iCloud सिंक चालू करें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Նախ միացրեք iCloud-ի համաժամացումը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan penyelarasan iCloud terlebih dahulu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva prima la sincronizzazione iCloud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先にiCloud同期を有効にしてください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ჯერ ჩართეთ iCloud-თან სინქრონიზაცია."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Алдымен iCloud синхрондауын қосыңыз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 iCloud 동기화를 켜십시오."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адегенде iCloud менен шайкештештирүүнү күйгүзүңүз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schakel eerst iCloud-synchronisatie in."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw włącz synchronizację z iCloud."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative a sincronização com o iCloud primeiro."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative primeiro a sincronização com o iCloud."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Включите синхронизацию с iCloud."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аввал ҳамоҳангсозии iCloud-ро фаъол кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดการเชื่อมข้อมูลกับ iCloud ก่อน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce iCloud eşzamanlamasını açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спочатку ввімкніть синхронізацію з iCloud."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avval iCloud sinxronlashini yoqing."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trước tiên, hãy bật đồng bộ hóa iCloud."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先启用 iCloud 同步。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請先啟用 iCloud 同步。"
           }
         }
       }
@@ -1625,16 +2495,190 @@
     "sync.bootstrap.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات iCloud"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud məlumatları"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Даныя з iCloud"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data z iCloudu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten aus iCloud"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Data from iCloud"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données iCloud"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נתונים מ‑iCloud"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud से डेटा"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Տվյալներ iCloud-ից"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data dari iCloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dati da iCloud"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudのデータ"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "მონაცემები iCloud-დან"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud деректері"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 데이터"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud маалыматтары"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegevens uit iCloud"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dane z iCloud"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados do iCloud"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados do iCloud"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Данные из iCloud"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Маълумот аз iCloud"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อมูลจาก iCloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’daki Veriler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дані з iCloud"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’dagi ma’lumotlar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dữ liệu từ iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来自 iCloud 的数据"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 資料"
           }
         }
       }
@@ -1648,10 +2692,46 @@
             "value": "المزامنة عبر iCloud"
           }
         },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ilə sinxronizasiya"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сінхранізацыя праз iCloud"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronizovat přes iCloud"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über iCloud synchronisieren"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sync through iCloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar con iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser via iCloud"
           }
         },
         "he": {
@@ -1666,10 +2746,76 @@
             "value": "iCloud से सिंक करें"
           }
         },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Համաժամացնել iCloud-ի միջոցով"
+          }
+        },
         "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Selaraskan melalui iCloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizza con iCloud"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudで同期"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "სინქრონიზაცია iCloud-ით"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud арқылы синхрондау"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud로 동기화"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud аркылуу шайкештештирүү"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniseer via iCloud"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronizuj przez iCloud"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar com o iCloud"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar com o iCloud"
           }
         },
         "ru": {
@@ -1678,10 +2824,52 @@
             "value": "Синхронизация через iCloud"
           }
         },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ҳамоҳангсозӣ тавассути iCloud"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
             "value": "ซิงค์ผ่าน iCloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ile Eşzamanla"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронізація через iCloud"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud orqali sinxronlash"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đồng bộ hóa qua iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 iCloud 同步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過 iCloud 同步"
           }
         }
       }
@@ -1689,10 +2877,136 @@
     "sync.cloudKit.error.network": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الاتصال بـ iCloud. حاول مجددًا لاحقًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-a qoşulmaq mümkün olmadı. Daha sonra yenidən cəhd edin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не ўдалося падключыцца да iCloud. Паўтарыце спробу пазней."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nelze se připojit k iCloudu. Zkuste to později."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung zu iCloud nicht möglich. Versuche es später erneut."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cannot connect to iCloud. Try again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede conectar a iCloud. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de se connecter à iCloud. Réessayez plus tard."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להתחבר ל‑iCloud. יש לנסות שוב מאוחר יותר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud से कनेक्ट नहीं हो सका। बाद में फिर कोशिश करें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Հնարավոր չէ միանալ iCloud-ին։ Փորձեք ավելի ուշ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat terhubung ke iCloud. Coba lagi nanti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile connettersi a iCloud. Riprova più tardi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudに接続できません。後でもう一度お試しください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-თან დაკავშირება ვერ მოხერხდა. სცადეთ მოგვიანებით."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-қа қосылу мүмкін емес. Кейінірек қайталаңыз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에 연결할 수 없습니다. 나중에 다시 시도하십시오."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’га туташуу мүмкүн эмес. Кийинчерээк кайра аракет кылыңыз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan geen verbinding maken met iCloud. Probeer het later opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można połączyć się z iCloud. Spróbuj ponownie później."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível conectar ao iCloud. Tente novamente mais tarde."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível estabelecer ligação ao iCloud. Tente novamente mais tarde."
           }
         },
         "ru": {
@@ -1700,16 +3014,190 @@
             "state": "translated",
             "value": "Нет соединения с iCloud. Повторите позже."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пайвастшавӣ ба iCloud имконнопазир аст. Баъдтар такрор кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่สามารถเชื่อมต่อกับ iCloud ได้ ลองอีกครั้งภายหลัง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’a bağlanılamıyor. Daha sonra tekrar deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося підключитися до iCloud. Повторіть спробу пізніше."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’ga ulanib bo‘lmadi. Keyinroq qayta urinib ko‘ring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể kết nối với iCloud. Hãy thử lại sau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接到 iCloud。请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法連接 iCloud，請稍後再試。"
+          }
         }
       }
     },
     "sync.cloudKit.error.notPermitted": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يُسمح لهذا التطبيق بالوصول إلى iCloud."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu tətbiqin iCloud-a girişi qadağandır."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гэтай праграме забаронены доступ да iCloud."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato aplikace nemá povolený přístup k iCloudu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese App darf nicht auf iCloud zugreifen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iCloud access is not permitted for this app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta app no tiene permiso para acceder a iCloud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette app n’est pas autorisée à accéder à iCloud."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאפליקציה הזו אין הרשאת גישה ל‑iCloud."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस ऐप को iCloud एक्सेस की अनुमति नहीं है।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Այս հավելվածին iCloud-ի հասանելիություն թույլատրված չէ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App ini tidak diizinkan mengakses iCloud."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accesso a iCloud non è consentito per questa app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリのiCloudへのアクセスは許可されていません。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ამ აპს iCloud-ზე წვდომის ნებართვა არ აქვს."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бұл қолданбаға iCloud-қа кіруге рұқсат жоқ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱의 iCloud 접근이 허용되지 않았습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бул колдонмого iCloud’га кирүүгө уруксат жок."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app heeft geen toegang tot iCloud."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta aplikacja nie ma dostępu do iCloud."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este app não tem permissão para acessar o iCloud."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta aplicação não tem permissão para aceder ao iCloud."
           }
         },
         "ru": {
@@ -1717,16 +3205,190 @@
             "state": "translated",
             "value": "Доступ к iCloud для приложения запрещён."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дастрасии ин барнома ба iCloud иҷозат дода нашудааст."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปนี้ไม่ได้รับอนุญาตให้เข้าถึง iCloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulamanın iCloud’a erişmesine izin verilmiyor."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цій програмі заборонено доступ до iCloud."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ilovaga iCloud’dan foydalanishga ruxsat berilmagan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng này không được phép truy cập iCloud."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 App 无权访问 iCloud。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 App 無權存取 iCloud。"
+          }
         }
       }
     },
     "sync.cloudKit.error.notSignedIn": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل الدخول إلى iCloud في إعدادات الجهاز."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın ayarlarında iCloud-a daxil olun."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увайдзіце ў iCloud у наладах прылады."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přihlaste se k iCloudu v nastavení zařízení."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich in den Geräteeinstellungen bei iCloud an."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sign in to iCloud in device settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión en iCloud en los ajustes del dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous à iCloud dans les réglages de l’appareil."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להתחבר ל‑iCloud בהגדרות המכשיר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिवाइस की सेटिंग में iCloud में साइन इन करें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Մուտք գործեք iCloud սարքի կարգավորումներում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk ke iCloud di pengaturan perangkat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi a iCloud nelle impostazioni del dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスの設定でiCloudにサインインしてください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შედით iCloud-ში მოწყობილობის პარამეტრებიდან."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Құрылғы баптауларында iCloud-қа кіріңіз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 설정에서 iCloud에 로그인하십시오."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Түзмөктүн жөндөөлөрүнөн iCloud’га кириңиз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in bij iCloud in de instellingen van je apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się do iCloud w ustawieniach urządzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicie sessão no iCloud nos Ajustes do dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicie sessão no iCloud nas definições do dispositivo."
           }
         },
         "ru": {
@@ -1734,16 +3396,190 @@
             "state": "translated",
             "value": "Войдите в iCloud в настройках устройства."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дар танзимоти дастгоҳ ба iCloud ворид шавед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลงชื่อเข้า iCloud ในการตั้งค่าอุปกรณ์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıt ayarlarında iCloud’a giriş yapın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увійдіть в iCloud у параметрах пристрою."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qurilma sozlamalarida iCloud’ga kiring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập vào iCloud trong Cài đặt của thiết bị."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在设备设置中登录 iCloud。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在裝置設定中登入 iCloud。"
+          }
         }
       }
     },
     "sync.cloudKit.error.other": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud غير متوفر. حاول مجددًا لاحقًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud əlçatan deyil. Daha sonra yenidən cəhd edin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud недаступны. Паўтарыце спробу пазней."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud není dostupný. Zkuste to později."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ist nicht verfügbar. Versuche es später erneut."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iCloud is unavailable. Try again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud no está disponible. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud est indisponible. Réessayez plus tard."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud אינו זמין. יש לנסות שוב מאוחר יותר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud उपलब्ध नहीं है। बाद में फिर कोशिश करें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ն անհասանելի է։ Փորձեք ավելի ուշ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud tidak tersedia. Coba lagi nanti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud non è disponibile. Riprova più tardi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudを利用できません。後でもう一度お試しください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud მიუწვდომელია. სცადეთ მოგვიანებით."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud қолжетімсіз. Кейінірек қайталаңыз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud를 사용할 수 없습니다. 나중에 다시 시도하십시오."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud жеткиликсиз. Кийинчерээк кайра аракет кылыңыз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud is niet beschikbaar. Probeer het later opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud jest niedostępny. Spróbuj ponownie później."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iCloud está indisponível. Tente novamente mais tarde."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iCloud não está disponível. Tente novamente mais tarde."
           }
         },
         "ru": {
@@ -1751,16 +3587,190 @@
             "state": "translated",
             "value": "iCloud недоступен. Повторите позже."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud дастрас нест. Баъдтар такрор кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ไม่พร้อมใช้งาน ลองอีกครั้งภายหลัง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud kullanılamıyor. Daha sonra tekrar deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud недоступний. Повторіть спробу пізніше."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’dan foydalanib bo‘lmayapti. Keyinroq qayta urinib ko‘ring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud không khả dụng. Hãy thử lại sau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 不可用。请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 無法使用，請稍後再試。"
+          }
         }
       }
     },
     "sync.cloudKit.error.quota": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحة تخزين iCloud ممتلئة."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud yaddaşı doludur."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сховішча iCloud запоўнена."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úložiště na iCloudu je plné."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der iCloud-Speicher ist voll."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iCloud storage is full."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El almacenamiento de iCloud está lleno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le stockage iCloud est saturé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האחסון ב‑iCloud מלא."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud स्टोरेज भर गया है।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ի պահեստը լիքն է։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyimpanan iCloud penuh."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo spazio su iCloud è esaurito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudストレージの空き容量がありません。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ის საცავი სავსეა."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud қоймасы толы."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 저장 공간이 가득 찼습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud сактагычы толду."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je iCloud-opslag is vol."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce w iCloud jest pełne."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O armazenamento do iCloud está cheio."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O armazenamento do iCloud está cheio."
           }
         },
         "ru": {
@@ -1768,22 +3778,244 @@
             "state": "translated",
             "value": "В iCloud закончилось место."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Анбори iCloud пур аст."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พื้นที่จัดเก็บข้อมูล iCloud เต็ม"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud saklama alanı dolu."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сховище iCloud заповнено."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud xotirasi to‘lgan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dung lượng iCloud đã đầy."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 储存空间已满。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 儲存空間已滿。"
+          }
         }
       }
     },
     "sync.cloudKit.note": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يخزّن iCloud سجل التغييرات المشفّر ونسخ قاعدة البيانات. تبقى قاعدة البيانات الحالية على هذا الجهاز."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-da şifrələnmiş dəyişiklik jurnalı və verilənlər bazasının nüsxələri saxlanılır. Cari verilənlər bazası bu cihazda qalır."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У iCloud захоўваюцца зашыфраваны журнал змен і копіі базы даных. Рабочая база даных застаецца на гэтай прыладзе."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud uchovává šifrovaný záznam změn a kopie databáze. Aktuální databáze zůstává na tomto zařízení."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud speichert das verschlüsselte Änderungsprotokoll und Kopien der Datenbank. Die aktive Datenbank bleibt auf diesem Gerät."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iCloud stores the encrypted change journal and database snapshots. The live database stays on this device."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud guarda el historial de cambios cifrado y copias de la base de datos. La base de datos activa permanece en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud stocke le journal chiffré des modifications et les copies de la base de données. La base de données active reste sur cet appareil."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב‑iCloud נשמרים יומן השינויים המוצפן ועותקים של מסד הנתונים. מסד הנתונים הפעיל נשאר במכשיר הזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud में एन्क्रिप्टेड बदलाव जर्नल और डेटाबेस स्नैपशॉट सहेजे जाते हैं। मौजूदा डेटाबेस इस डिवाइस पर रहता है।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ում պահվում են փոփոխությունների գաղտնագրված մատյանը և տվյալների բազայի պատճենները։ Գործող տվյալների բազան մնում է այս սարքում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud menyimpan jurnal perubahan terenkripsi dan salinan basis data. Basis data aktif tetap berada di perangkat ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud conserva il registro cifrato delle modifiche e le copie del database. Il database in uso rimane su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloudには暗号化された変更履歴とデータベースのスナップショットが保存されます。使用中のデータベースはこのデバイスに保存されます。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-ში ინახება ცვლილებების დაშიფრული ჟურნალი და მონაცემთა ბაზის ასლები. მიმდინარე მონაცემთა ბაზა ამ მოწყობილობაზე რჩება."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-та шифрланған өзгерістер журналы мен дерекқор көшірмелері сақталады. Негізгі дерекқор осы құрылғыда қалады."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에 암호화된 변경 기록과 데이터베이스 스냅샷이 저장됩니다. 사용 중인 데이터베이스는 이 기기에 유지됩니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’да шифрленген өзгөртүүлөр журналы жана маалымат базасынын көчүрмөлөрү сакталат. Негизги маалымат базасы бул түзмөктө калат."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud bewaart het versleutelde wijzigingslogboek en kopieën van de database. De actuele database blijft op dit apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud przechowuje zaszyfrowany dziennik zmian i kopie bazy danych. Bieżąca baza danych pozostaje na tym urządzeniu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iCloud armazena o histórico criptografado de alterações e cópias do banco de dados. O banco de dados em uso permanece neste dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iCloud guarda o histórico cifrado de alterações e cópias da base de dados. A base de dados ativa permanece neste dispositivo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "В iCloud хранятся зашифрованные журнал изменений и снимки базы. Рабочая база остаётся на устройстве."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud журнали рамзгузоришудаи тағйирот ва нусхаҳои пойгоҳи маълумотро нигоҳ медорад. Пойгоҳи маълумоти ҷорӣ дар ҳамин дастгоҳ мемонад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud จัดเก็บบันทึกการเปลี่ยนแปลงที่เข้ารหัสและสำเนาฐานข้อมูล ส่วนฐานข้อมูลที่ใช้งานอยู่จะอยู่บนอุปกรณ์นี้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud, şifrelenmiş değişiklik günlüğünü ve veritabanı kopyalarını saklar. Kullanımdaki veritabanı bu aygıtta kalır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В iCloud зберігаються зашифрований журнал змін і знімки бази даних. Робоча база даних залишається на цьому пристрої."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’da shifrlangan o‘zgarishlar jurnali va ma’lumotlar bazasi nusxalari saqlanadi. Asosiy ma’lumotlar bazasi ushbu qurilmada qoladi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud lưu nhật ký thay đổi và bản sao cơ sở dữ liệu đã mã hóa. Cơ sở dữ liệu đang dùng vẫn ở trên thiết bị này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 会储存加密的更改日志和数据库快照。当前数据库保留在此设备上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 會儲存加密的變更記錄和資料庫快照。使用中的資料庫會保留在此裝置上。"
           }
         }
       }
@@ -7617,10 +9849,34 @@
     "sync.key.recoveryHint": {
       "extractionState": "manual",
       "localizations": {
-        "ru": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нужны 24 слова восстановления с первого устройства."
+            "value": "أدخل كلمات الاسترداد الـ 24 من جهازك الأول."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk cihazınızdakı 24 bərpa sözünü daxil edin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увядзіце 24 словы для аднаўлення з першай прылады."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte 24 slov pro obnovení z prvního zařízení."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib die 24 Wiederherstellungswörter von deinem ersten Gerät ein."
           }
         },
         "en": {
@@ -7628,16 +9884,190 @@
             "state": "translated",
             "value": "Enter the 24 recovery words from your first device."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce las 24 palabras de recuperación de tu primer dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez les 24 mots de récupération de votre premier appareil."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין את 24 מילות השחזור מהמכשיר הראשון."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने पहले डिवाइस के 24 रिकवरी शब्द दर्ज करें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Մուտքագրեք ձեր առաջին սարքի վերականգնման 24 բառերը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan 24 kata pemulihan dari perangkat pertama Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci le 24 parole di recupero del primo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初のデバイスに表示された24個の復旧用の単語を入力してください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შეიყვანეთ აღდგენის 24 სიტყვა თქვენი პირველი მოწყობილობიდან."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бірінші құрылғыңыздағы қалпына келтірудің 24 сөзін енгізіңіз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첫 번째 기기의 복구 단어 24개를 입력하십시오."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Биринчи түзмөгүңүздөгү калыбына келтирүүчү 24 сөздү киргизиңиз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer de 24 herstelwoorden van je eerste apparaat in."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz 24 słowa odzyskiwania z pierwszego urządzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite as 24 palavras de recuperação do primeiro dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduza as 24 palavras de recuperação do primeiro dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужны 24 слова восстановления с первого устройства."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 калимаи барқароркуниро аз дастгоҳи аввал ворид кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนคำกู้คืน 24 คำจากอุปกรณ์เครื่องแรกของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk aygıtınızdaki 24 kurtarma sözcüğünü girin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введіть 24 слова відновлення з першого пристрою."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birinchi qurilmangizdagi 24 ta tiklash so‘zini kiriting."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập 24 từ khôi phục từ thiết bị đầu tiên của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入第一台设备上的 24 个恢复词。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請輸入第一部裝置上的 24 個復原詞。"
+          }
         }
       }
     },
     "sync.key.required": {
       "extractionState": "manual",
       "localizations": {
-        "ru": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нужен ключ восстановления"
+            "value": "مفتاح الاسترداد مطلوب"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bərpa açarı tələb olunur"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Патрэбны ключ аднаўлення"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je potřeba klíč pro obnovení"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellungsschlüssel erforderlich"
           }
         },
         "en": {
@@ -7645,22 +10075,346 @@
             "state": "translated",
             "value": "Recovery key needed"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se necesita la clave de recuperación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé de récupération requise"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש מפתח שחזור"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकवरी कुंजी आवश्यक है"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Անհրաժեշտ է վերականգնման բանալին"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci pemulihan diperlukan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave di recupero necessaria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復旧キーが必要です"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "საჭიროა აღდგენის გასაღები"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қалпына келтіру кілті қажет"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복구 키 필요"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Калыбына келтирүү ачкычы керек"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herstelsleutel vereist"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymagany klucz odzyskiwania"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chave de recuperação necessária"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É necessária a chave de recuperação"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужен ключ восстановления"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Калиди барқароркунӣ лозим аст"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ต้องใช้คีย์กู้คืน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtarma Anahtarı Gerekli"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрібен ключ відновлення"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiklash kaliti kerak"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần khóa khôi phục"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要恢复密钥"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要復原密鑰"
+          }
         }
       }
     },
     "sync.key.unavailable": {
       "extractionState": "manual",
       "localizations": {
-        "ru": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось получить или сохранить ключ синхронизации."
+            "value": "تعذّرت قراءة مفتاح المزامنة أو حفظه."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinxronizasiya açarını oxumaq və ya saxlamaq mümkün olmadı."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не ўдалося прачытаць або захаваць ключ сінхранізацыі."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronizační klíč se nepodařilo načíst nebo uložit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Synchronisierungsschlüssel konnte nicht gelesen oder gesichert werden."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The sync key could not be read or saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido leer o guardar la clave de sincronización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire ou d’enregistrer la clé de synchronisation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא או לשמור את מפתח הסנכרון."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिंक कुंजी पढ़ी या सहेजी नहीं जा सकी।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Չհաջողվեց կարդալ կամ պահել համաժամացման բանալին։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci penyelarasan tidak dapat dibaca atau disimpan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere o salvare la chiave di sincronizzazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同期キーを読み込むか保存できませんでした。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "სინქრონიზაციის გასაღების წაკითხვა ან შენახვა ვერ მოხერხდა."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхрондау кілтін оқу немесе сақтау мүмкін болмады."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동기화 키를 읽거나 저장할 수 없습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шайкештештирүү ачкычын окуу же сактоо мүмкүн болгон жок."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De synchronisatiesleutel kon niet worden gelezen of bewaard."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można odczytać ani zachować klucza synchronizacji."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler ou salvar a chave de sincronização."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler ou guardar a chave de sincronização."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось получить или сохранить ключ синхронизации."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хондан ё захира кардани калиди ҳамоҳангсозӣ имконнопазир буд."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่สามารถอ่านหรือบันทึกคีย์เชื่อมข้อมูลได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşzamanlama anahtarı okunamadı veya kaydedilemedi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати або зберегти ключ синхронізації."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinxronlash kalitini o‘qib yoki saqlab bo‘lmadi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc hoặc lưu khóa đồng bộ hóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取或存储同步密钥。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取或儲存同步密鑰。"
           }
         }
       }
@@ -8436,16 +11190,190 @@
     "sync.status.notConfigured.detail": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّل iCloud للمزامنة مع أجهزتك الأخرى."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digər cihazlarınızla sinxronizasiya etmək üçün iCloud-u aktiv edin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уключыце iCloud для сінхранізацыі з іншымі прыладамі."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapněte iCloud pro synchronizaci s ostatními zařízeními."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere iCloud, um mit deinen anderen Geräten zu synchronisieren."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enable iCloud to sync with your other devices."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa iCloud para sincronizar con tus otros dispositivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez iCloud pour synchroniser vos données avec vos autres appareils."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להפעיל את iCloud כדי לסנכרן עם המכשירים האחרים שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने अन्य डिवाइस से सिंक करने के लिए iCloud चालू करें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Միացրեք iCloud-ը՝ ձեր մյուս սարքերի հետ համաժամացնելու համար։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan iCloud untuk menyelaraskan dengan perangkat Anda yang lain."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva iCloud per sincronizzare i dati con gli altri dispositivi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかのデバイスと同期するには、iCloudを有効にしてください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "სხვა მოწყობილობებთან სინქრონიზაციისთვის ჩართეთ iCloud."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Басқа құрылғылармен синхрондау үшін iCloud-ты қосыңыз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 기기와 동기화하려면 iCloud를 켜십시오."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Башка түзмөктөрүңүз менен шайкештештирүү үчүн iCloud’ду күйгүзүңүз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schakel iCloud in om met je andere apparaten te synchroniseren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz iCloud, aby synchronizować dane z innymi urządzeniami."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative o iCloud para sincronizar com seus outros dispositivos."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative o iCloud para sincronizar com os outros dispositivos."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Включите iCloud для обмена данными с другими устройствами."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Барои ҳамоҳангсозӣ бо дастгоҳҳои дигар iCloud-ро фаъол кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด iCloud เพื่อเชื่อมข้อมูลกับอุปกรณ์อื่นของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer aygıtlarınızla eşzamanlamak için iCloud’u açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкніть iCloud для синхронізації з іншими пристроями."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boshqa qurilmalaringiz bilan sinxronlash uchun iCloud’ni yoqing."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật iCloud để đồng bộ hóa với các thiết bị khác của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用 iCloud 以与其他设备同步。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "啟用 iCloud 以與其他裝置同步。"
           }
         }
       }
@@ -8646,6 +11574,144 @@
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم إرسال %lld سجلات موجودة إلى iCloud"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم إرسال %lld سجلًا موجودًا إلى iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم إرسال سجل موجود واحد (%lld) إلى iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم إرسال %lld من السجلات الموجودة إلى iCloud"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم إرسال سجلين موجودين (%lld) إلى iCloud"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم إرسال %lld من السجلات الموجودة إلى iCloud"
+                }
+              }
+            }
+          }
+        },
+        "az": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mövcud qeyd iCloud-a göndərildi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mövcud qeyd iCloud-a göndərildi"
+                }
+              }
+            }
+          }
+        },
+        "be": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наяўныя запісы адпраўлены ў iCloud"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наяўных запісаў адпраўлена ў iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наяўны запіс адпраўлены ў iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наяўнага запісу адпраўлена ў iCloud"
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existující záznamy odeslány na iCloud"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existujícího záznamu odesláno na iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existující záznam odeslán na iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existujících záznamů odesláno na iCloud"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vorhandener Eintrag an iCloud gesendet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vorhandene Einträge an iCloud gesendet"
+                }
+              }
+            }
+          }
+        },
         "en": {
           "variations": {
             "plural": {
@@ -8659,6 +11725,324 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld existing records sent to iCloud"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registros existentes enviados a iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registro existente enviado a iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registros existentes enviados a iCloud"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld enregistrements existants envoyés à iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld enregistrement existant envoyé à iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld enregistrements existants envoyés à iCloud"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "רשומה קיימת אחת נשלחה ל‑iCloud (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld רשומות קיימות נשלחו ל‑iCloud"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שתי רשומות קיימות נשלחו ל‑iCloud (%lld)"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld मौजूदा रिकॉर्ड iCloud पर भेजा गया"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld मौजूदा रिकॉर्ड iCloud पर भेजे गए"
+                }
+              }
+            }
+          }
+        },
+        "hy": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld առկա գրառում ուղարկվել է iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld առկա գրառում ուղարկվել է iCloud"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld catatan yang ada dikirim ke iCloud"
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elementi esistenti inviati a iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elemento esistente inviato a iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elementi esistenti inviati a iCloud"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "既存の記録%lld件をiCloudに送信しました"
+                }
+              }
+            }
+          }
+        },
+        "ka": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "iCloud-ში გაიგზავნა %lld არსებული ჩანაწერი"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "iCloud-ში გაიგზავნა %lld არსებული ჩანაწერი"
+                }
+              }
+            }
+          }
+        },
+        "kk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld бар жазба iCloud-қа жіберілді"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld бар жазба iCloud-қа жіберілді"
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "기존 기록 %lld개를 iCloud에 전송함"
+                }
+              }
+            }
+          }
+        },
+        "ky": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld жазуу iCloud’га жөнөтүлдү"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld жазуу iCloud’га жөнөтүлдү"
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bestaand record naar iCloud verstuurd"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bestaande records naar iCloud verstuurd"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wysłano %lld istniejące wpisy do iCloud"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wysłano %lld istniejących wpisów do iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wysłano %lld istniejący wpis do iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wysłano %lld istniejącego wpisu do iCloud"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registros existentes enviados ao iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registro existente enviado ao iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registros existentes enviados ao iCloud"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registos existentes enviados para o iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registo existente enviado para o iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registos existentes enviados para o iCloud"
                 }
               }
             }
@@ -8693,22 +12077,328 @@
               }
             }
           }
+        },
+        "tg": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld сабти мавҷуда ба iCloud фиристода шуд"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld сабти мавҷуда ба iCloud фиристода шуд"
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ส่งรายการที่มีอยู่ %lld รายการไปยัง iCloud แล้ว"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mevcut kayıt iCloud’a gönderildi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mevcut kayıt iCloud’a gönderildi"
+                }
+              }
+            }
+          }
+        },
+        "uk": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наявні записи надіслано в iCloud"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наявних записів надіслано в iCloud"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наявний запис надіслано в iCloud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld наявного запису надіслано в iCloud"
+                }
+              }
+            }
+          }
+        },
+        "uz": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ta mavjud yozuv iCloud’ga yuborildi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ta mavjud yozuv iCloud’ga yuborildi"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Đã gửi %lld bản ghi hiện có lên iCloud"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "已将 %lld 条现有记录发送到 iCloud"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "已將 %lld 筆現有記錄傳送至 iCloud"
+                }
+              }
+            }
+          }
         }
       }
     },
     "sync.status.snapshot": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتم تخزين نسخة حديثة من جميع البيانات في iCloud."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütün məlumatların yeni nüsxəsi iCloud-da saxlanılır."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свежая копія ўсіх даных захоўваецца ў iCloud."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na iCloudu je uložená aktuální kopie všech dat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine aktuelle Kopie aller Daten ist in iCloud gespeichert."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "A fresh copy of all data is stored in iCloud."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay una copia actualizada de todos los datos en iCloud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une copie récente de toutes les données est stockée dans iCloud."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק עדכני של כל הנתונים שמור ב‑iCloud."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी डेटा की नई कॉपी iCloud में सहेजी गई है।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Բոլոր տվյալների նոր պատճենը պահված է iCloud-ում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan terbaru semua data disimpan di iCloud."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una copia aggiornata di tutti i dati è salvata su iCloud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのデータの最新のコピーがiCloudに保存されています。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ყველა მონაცემის ახალი ასლი iCloud-ში ინახება."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Барлық деректің жаңа көшірмесі iCloud-та сақталған."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 데이터의 최신 사본이 iCloud에 저장되어 있습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бардык маалыматтардын жаңы көчүрмөсү iCloud’да сакталган."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een actuele kopie van alle gegevens is bewaard in iCloud."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualna kopia wszystkich danych jest przechowywana w iCloud."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma cópia atualizada de todos os dados está armazenada no iCloud."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está guardada no iCloud uma cópia atualizada de todos os dados."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Свежая копия всех данных сохранена в iCloud."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нусхаи нави тамоми маълумот дар iCloud нигоҳ дошта мешавад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จัดเก็บสำเนาล่าสุดของข้อมูลทั้งหมดไว้ใน iCloud แล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm verilerin güncel bir kopyası iCloud’da saklanıyor."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В iCloud зберігається актуальна копія всіх даних."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcha ma’lumotlarning so‘nggi nusxasi iCloud’da saqlanadi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao mới nhất của tất cả dữ liệu được lưu trong iCloud."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有数据的最新副本已储存在 iCloud 中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有資料的最新副本已儲存在 iCloud。"
           }
         }
       }
