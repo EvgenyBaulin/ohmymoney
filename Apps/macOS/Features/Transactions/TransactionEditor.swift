@@ -445,6 +445,8 @@ struct TransactionEditor: View {
   /// «Операция» — the fields; «История» — what changed, when and where (`OperationHistoryView`).
   enum Tab: Hashable { case details, history }
   @State private var tab: Tab = .details
+  /// «Разделить…» of the Mac sheet's foot, answered by the panel.
+  @State private var asksSplit = false
 
   /// A phone or a tablet has no room for the Mac's grid of labels and controls (the sheet is
   /// as wide as the screen): the fields stand in one column, each label above its control.
@@ -456,6 +458,10 @@ struct TransactionEditor: View {
     #endif
   }
 
+  /// The Mac's sheet, laid out as the design draws it (Figma 6:141379): sections with paddings of
+  /// their own instead of one padding round the whole.
+  private var isMacSheet: Bool { style == .sheet && !usesTopBar }
+
   private var isPhoneSheet: Bool {
     #if os(iOS)
       style == .sheet && UIDevice.current.userInterfaceIdiom == .phone
@@ -465,28 +471,35 @@ struct TransactionEditor: View {
   }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: style == .sheet ? EditorMetrics.bodyGap : 12) {
+    VStack(
+      alignment: .leading, spacing: isMacSheet ? 0 : style == .sheet ? EditorMetrics.bodyGap : 12
+    ) {
       header
+        .padding(isMacSheet ? EditorMetrics.headPadding : EdgeInsets())
       if drawsRules { Divider() }
-      Picker(selection: $tab) {
-        Text(verbatim: environment.language("history.tab.details", table: "SyncHistory"))
-          .tag(Tab.details)
-        Text(verbatim: environment.language("history.tab.history", table: "SyncHistory"))
-          .tag(Tab.history)
-      } label: {
-        EmptyView()
+      // The Mac's sheet has a button for the history in its head (`historyButton`).
+      if !isMacSheet {
+        Picker(selection: $tab) {
+          Text(verbatim: environment.language("history.tab.details", table: "SyncHistory"))
+            .tag(Tab.details)
+          Text(verbatim: environment.language("history.tab.history", table: "SyncHistory"))
+            .tag(Tab.history)
+        } label: {
+          EmptyView()
+        }
+        .segmentedUnlessLargeText()
+        .labelsHidden()
+        .fixedSize()
+        .accessibilityIdentifier("editor.tabs")
       }
-      .segmentedUnlessLargeText()
-      .labelsHidden()
-      .fixedSize()
-      .accessibilityIdentifier("editor.tabs")
       ScrollView {
         // Return in a text field saves, as «Save» does when it is on.
         VStack(alignment: .leading, spacing: 16) {
           switch tab {
           case .details:
             DetailsPanel(
-              model: editor.draft, phoneSheet: isPhoneSheet,
+              model: editor.draft, phoneSheet: isPhoneSheet, macSheet: isMacSheet,
+              splitRequest: $asksSplit,
               phoneError: editor.errorKey.map {
                 environment.language($0, table: TransactionEditorModel.table(ofErrorKey: $0))
               }, submit: saveOnReturn, arrangement: Self.arrangement,
@@ -498,9 +511,10 @@ struct TransactionEditor: View {
             OperationHistoryView(operationId: editor.id)
           }
         }
-        .padding(.top, isPhoneSheet ? 0 : 2)
+        .padding(.top, isPhoneSheet || isMacSheet ? 0 : 2)
         // Room under the last field: it scrolls clear of the foot instead of ending against it.
         .padding(.bottom, Self.scrollEndInset)
+        .padding(isMacSheet ? EditorMetrics.bodyPadding : EdgeInsets())
       }
       .sheetFrame(
         minWidth: style == .sheet ? EditorMetrics.sheetMinWidth : nil,
@@ -514,7 +528,9 @@ struct TransactionEditor: View {
       if !isPhoneSheet, let errorKey = editor.errorKey {
         EditorMessage(
           text: environment.language(
-            errorKey, table: TransactionEditorModel.table(ofErrorKey: errorKey)))
+            errorKey, table: TransactionEditorModel.table(ofErrorKey: errorKey))
+        )
+        .padding(isMacSheet ? EditorMetrics.messageInset : EdgeInsets())
       }
 
       // The foot stays put while the fields scroll under it: a hairline says where they end, so
@@ -522,14 +538,19 @@ struct TransactionEditor: View {
       if style == .inspector || drawsRules { Divider() }
 
       foot
+        .padding(isMacSheet ? EditorMetrics.footPadding : EdgeInsets())
     }
     .padding(
       .horizontal,
-      isPhoneSheet ? PhoneEditorMetrics.horizontal : style == .sheet ? 20 : InspectorMetrics.padding
+      isPhoneSheet
+        ? PhoneEditorMetrics.horizontal
+        : isMacSheet ? 0 : style == .sheet ? 20 : InspectorMetrics.padding
     )
     .padding(
       .vertical,
-      isPhoneSheet ? PhoneEditorMetrics.vertical : style == .sheet ? 20 : InspectorMetrics.padding
+      isPhoneSheet
+        ? PhoneEditorMetrics.vertical
+        : isMacSheet ? 0 : style == .sheet ? 20 : InspectorMetrics.padding
     )
     .bulkConfirmation($editor.confirmation) { landed in
       if landed {
@@ -636,6 +657,27 @@ struct TransactionEditor: View {
   /// The Mac's sheet is ruled under its head and over its foot, as the design draws it.
   private var drawsRules: Bool { style == .sheet && !usesTopBar }
 
+  /// The history of the operation in the head of the Mac's sheet: a clock beside the ×, switching
+  /// the sheet between its fields and the history (`OperationHistoryView`).
+  private var historyButton: some View {
+    let showing = tab == .history
+    let words = environment.language(
+      showing ? "history.tab.details" : "history.tab.history", table: "SyncHistory")
+    return Button {
+      tab = showing ? .details : .history
+    } label: {
+      Image(systemName: showing ? "clock.fill" : "clock")
+        .appFont(AppFont.system(size: EditorMetrics.closeGlyph, weight: .semibold))
+        .secondaryInk()
+        .frame(width: 20, height: 20)
+        .contentShape(.rect)
+    }
+    .buttonStyle(.plain)
+    .help(words)
+    .accessibilityLabel(Text(verbatim: words))
+    .accessibilityIdentifier("editor.historyButton")
+  }
+
   /// «Удалить…» on the left, «Сохранить» on the right. The sheet has a «Отмена» beside «Сохранить»
   /// (on a phone it is in the top bar); the inspector has none — its × closes it, as the design
   /// draws it.
@@ -654,6 +696,12 @@ struct TransactionEditor: View {
       .buttonStyle(EditorQuietWordStyle())
       .disabled(store.isWritingInBackground)
       .accessibilityIdentifier("editor.delete")
+      // The parts of the purchase are not in the design's grid: «Разделить…» opens them.
+      if isMacSheet, editor.draft.canSplit, !editor.draft.isSplit {
+        Button(environment.language("entry.split", table: "Entry")) { asksSplit = true }
+          .buttonStyle(EditorCancelStyle(wordInBar: false))
+          .accessibilityIdentifier("entry.split")
+      }
       Spacer()
       if style == .sheet && !usesTopBar { cancelButton }
       if !usesTopBar { saveButton }
@@ -719,6 +767,7 @@ struct TransactionEditor: View {
             if let refundMark { RefundMarkLabel(mark: refundMark) }
           }
           .frame(maxWidth: .infinity, alignment: .leading)
+          historyButton
           Button(action: close) {
             Image(systemName: "xmark")
               .appFont(AppFont.system(size: EditorMetrics.closeGlyph, weight: .semibold))

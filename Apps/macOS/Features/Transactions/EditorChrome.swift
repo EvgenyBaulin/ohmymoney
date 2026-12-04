@@ -1,9 +1,11 @@
+import AppCore
 import SwiftUI
 
 /// The numbers of the editor's sheet that the design gives and the shared styles do not.
 enum EditorMetrics {
-  /// The Mac's sheet, Figma 6:141379: 560 wide, 20 inside, 14 between its rows.
-  static let sheetMinWidth: CGFloat = 560
+  /// The Mac's sheet, Figma 6:141379: 560 wide with a 1 pt border the system's sheet draws itself,
+  /// so the body is 558 (6:141386), 20 inside, 14 between its rows.
+  static let sheetMinWidth: CGFloat = 558
   static let bodyGap: CGFloat = 14
   /// The Mac sheet's title «Изменить», Figma 6:141382: 17 bold.
   static let title = AppFont.system(size: 17, weight: .bold)
@@ -23,6 +25,14 @@ enum EditorMetrics {
   static let message = AppFont.system(size: 12)
   /// «Удалить…», Figma 28:130: the design's simple button, 11 pt in the accent.
   static let quietWord = AppFont.system(size: 11)
+  /// The head, Figma 6:141380: 20 at the sides, 16 over and under.
+  static let headPadding = EdgeInsets(top: 16, leading: 20, bottom: 16, trailing: 20)
+  /// The body, Figma 6:141386: 20 all round.
+  static let bodyPadding = EdgeInsets(top: 20, leading: 20, bottom: 4, trailing: 20)
+  /// The message under the fields, in the body's 20 at the sides.
+  static let messageInset = EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20)
+  /// The foot, Figma 6:141436: 20 at the sides, 14 over and under.
+  static let footPadding = EdgeInsets(top: 14, leading: 20, bottom: 14, trailing: 20)
   /// A finger needs 44 pt, whatever the word's own height.
   static let touchTarget: CGFloat = 44
 }
@@ -133,5 +143,22 @@ struct EditorMessage: View {
     )
     .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
     .accessibilityElement(children: .combine)
+  }
+}
+
+extension EntryDraftModel {
+  /// Whether a field the Mac sheet folds into «Дополнительно» holds something other than what a
+  /// new operation has: the sheet then opens the block by itself, so nothing set stays out of sight.
+  var holdsFoldedExtras: Bool {
+    let part = part(at: 0)
+    let others = !has(.fromPerson) && (part.forWhom != .me || part.forPersonId != nil)
+    let paidFor = offersPayingFor && shownPayingForWay != .me
+    return others || paidFor || draft.currency != .rub || draft.isOneOff
+      || TaxDeductionMark.shared(draft) != nil
+      || draft.parts.contains { $0.eventId != nil }
+      || draft.cashback != nil || draft.debtId != nil || draft.discountE4 != nil
+      || draft.regret != nil || draft.mcc != nil
+      || draft.warrantyUntil != nil || draft.returnUntil != nil
+      || !(draft.warrantyWhere ?? "").isEmpty
   }
 }

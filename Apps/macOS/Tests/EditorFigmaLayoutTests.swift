@@ -125,11 +125,14 @@ final class EditorFigmaLayoutTests: SectionFigmaHarness {
         let window = tallWindow(model(for: saved, cast), style: style, width: width)
         let place = "\(language.rawValue) \(style) \(Int(width))"
         let date = try frame("entry.date", window)
-        let currency = try frame("entry.currency", window)
         let note = try frame("entry.note", window)
         // y is up: higher on the screen is larger.
         XCTAssertGreaterThan(date.midY, note.midY, "the date is below the comment: \(place)")
-        XCTAssertGreaterThan(currency.midY, note.midY, "the currency is below it: \(place)")
+        // The sheet folds the currency into «Дополнительно», under the comment.
+        if style == .inspector {
+          let currency = try frame("entry.currency", window)
+          XCTAssertGreaterThan(currency.midY, note.midY, "the currency is below it: \(place)")
+        }
         window.contentView = nil
       }
     }
@@ -143,7 +146,8 @@ final class EditorFigmaLayoutTests: SectionFigmaHarness {
     let saved = try entry(cast, note: "Weekly shop", parts: [(cast.groceries, 1_250)])
     for language in languages {
       environment.language.choice = language
-      for (style, width) in [(TransactionEditor.Style.sheet, 1_440.0), (.inspector, 360.0)] {
+      // The sheet stands in pairs instead (`testTheMacSheetStandsInThePairsOfTheDesign`).
+      for (style, width) in [(TransactionEditor.Style.inspector, 360.0)] {
         let window = tallWindow(model(for: saved, cast), style: style, width: width)
         let place = "\(language.rawValue) \(style) \(Int(width))"
         let category = try frame("entry.category", window)
@@ -237,6 +241,83 @@ final class EditorFigmaLayoutTests: SectionFigmaHarness {
     let title = try XCTUnwrap(element.accessibilityLabel?() as? String)
     XCTAssertEqual(title, environment.language("action.edit"))
     XCTAssertNotNil(find("editor.recorded", in: window), "what and when under the title")
+    window.contentView = nil
+  }
+
+  /// Figma 6:141394 / 6:141405 / 6:141416: the amount beside the date, the category beside the
+  /// rating, the account beside the place, the comment under them across the whole width; two
+  /// columns of 253 with 12 between them in the 518 of the body.
+  func testTheMacSheetStandsInThePairsOfTheDesign() throws {
+    let cast = try seed()
+    let saved = try entry(cast, note: "Coffee", parts: [(cast.cafe, 250)])
+    for language in languages {
+      environment.language.choice = language
+      let window = tallWindow(
+        model(for: saved, cast), style: .sheet, width: EditorMetrics.sheetMinWidth, height: 1_600)
+      let place = language.rawValue
+      // The amount's identifier is on the text inside its plate, so only its row is exact.
+      func pair(_ left: String, _ right: String, exact: Bool = true) throws {
+        let l = try frame(left, window)
+        let r = try frame(right, window)
+        XCTAssertEqual(l.midY, r.midY, accuracy: 4, "\(left) and \(right) on one row: \(place)")
+        XCTAssertLessThan(l.maxX, r.minX, "\(left) left of \(right): \(place)")
+        XCTAssertEqual(r.width, 253, accuracy: 1, "\(right): \(place)")
+        if exact {
+          XCTAssertEqual(l.width, 253, accuracy: 1, "\(left): \(place)")
+          XCTAssertEqual(r.minX - l.maxX, 12, accuracy: 1, "the gap of \(left): \(place)")
+        }
+      }
+      try pair("entry.totalAmount", "entry.date", exact: false)
+      try pair("entry.category", "entry.quality")
+      try pair("entry.account", "entry.place")
+      let note = try frame("entry.note", window)
+      XCTAssertEqual(note.width, 518, accuracy: 1, "the comment spans the body: \(place)")
+      XCTAssertEqual(try frame("entry.date", window).height, 36, accuracy: 1, place)
+      window.contentView = nil
+    }
+  }
+
+  /// What the design does not show stands in «Дополнительно»: closed while every field in it is
+  /// as a new operation has it, open by itself when one holds a value.
+  func testAdditionalOpensByItselfWhenAFoldedFieldHoldsAValue() throws {
+    let cast = try seed()
+    let saved = try entry(cast, note: "Coffee", parts: [(cast.cafe, 250)])
+    let plain = model(for: saved, cast)
+    XCTAssertFalse(plain.draft.holdsFoldedExtras)
+    let closed = tallWindow(plain, style: .sheet, width: EditorMetrics.sheetMinWidth, height: 1_600)
+    XCTAssertTrue(exists("entry.additional", closed))
+    XCTAssertFalse(exists("entry.oneOff", closed), "the block is open for nothing")
+    XCTAssertFalse(exists("entry.currency", closed))
+    closed.contentView = nil
+
+    let marked = model(for: saved, cast)
+    marked.draft.draft.isOneOff = true
+    XCTAssertTrue(marked.draft.holdsFoldedExtras)
+    let open = tallWindow(marked, style: .sheet, width: EditorMetrics.sheetMinWidth, height: 1_600)
+    XCTAssertTrue(exists("entry.oneOff", open), "a «Разовая» operation opens the block")
+    XCTAssertTrue(exists("entry.currency", open))
+    open.contentView = nil
+
+    let foreign = model(for: saved, cast)
+    foreign.draft.draft.currency = .usd
+    XCTAssertTrue(foreign.draft.holdsFoldedExtras)
+  }
+
+  /// The history is a button in the head of the sheet and «Разделить…» one in its foot.
+  func testTheSheetHasHistoryInItsHeadAndSplitInItsFoot() throws {
+    let cast = try seed()
+    let saved = try entry(cast, note: "Coffee", parts: [(cast.cafe, 250)])
+    let window = tallWindow(
+      model(for: saved, cast), style: .sheet, width: EditorMetrics.sheetMinWidth, height: 1_600)
+    XCTAssertFalse(exists("editor.tabs", window), "no tabs in the sheet")
+    let history = try frame("editor.historyButton", window)
+    let close = try frame("editor.sheetClose", window)
+    XCTAssertLessThan(history.maxX, close.minX)
+    let split = try frame("entry.split", window)
+    let save = try frame("editor.save", window)
+    let delete = try frame("editor.delete", window)
+    XCTAssertGreaterThan(split.minX, delete.maxX)
+    XCTAssertLessThan(split.maxX, save.minX)
     window.contentView = nil
   }
 

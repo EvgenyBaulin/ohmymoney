@@ -33,6 +33,12 @@ struct DetailsPanel: View {
   @State private var asksSplit = false
   @State private var asksPhoneDate = false
   var phoneSheet = false
+  /// The Mac's edit sheet, laid out as Figma 6:141379 draws it: pairs of plates, and what the
+  /// design does not show folded into «Дополнительно».
+  var macSheet = false
+  /// The sheet's «Разделить…» asks the panel to open the parts (`openSplit`); the panel answers
+  /// by turning it back off.
+  var splitRequest: Binding<Bool>? = nil
   var phoneError: String? = nil
   /// Return in a text field of the panel («Сохранение — Enter»). The ↓ panel
   /// of the entry line saves with it; the editor of a saved operation has «Save» of its own.
@@ -122,6 +128,11 @@ struct DetailsPanel: View {
       Task { @MainActor in model.hasUnreadableAmount = unreadable }
     }
     .onSubmit { submit?() }
+    .onChange(of: splitRequest?.wrappedValue ?? false) { _, asked in
+      guard asked else { return }
+      splitRequest?.wrappedValue = false
+      openSplit()
+    }
     .sheet(isPresented: $asksSplit) {
       EntrySplitSheet(model: model).handingOver(dependencies)
     }
@@ -181,7 +192,7 @@ struct DetailsPanel: View {
 
   /// The ↓ panel and the form at the side stand as the design draws them: rows 12 and 10 apart
   /// with no rules between them. The editor of a saved operation keeps its own rules.
-  private var drawsAsDesign: Bool { isSideForm || showsSave }
+  private var drawsAsDesign: Bool { isSideForm || showsSave || macPairs }
 
   private var rowGap: CGFloat {
     if isSideForm { return EntryFormMetrics.gap }
@@ -195,7 +206,7 @@ struct DetailsPanel: View {
   @ViewBuilder
   private var fieldsAndActions: some View {
     mainFields
-    additionalFields
+    if macPairs { macAdditionalFields } else { additionalFields }
     // Tags and what the owner's rules said: for a new operation, not for one being edited.
     if !model.editsSavedOperation {
       EntryTagsRow(model: model, submit: submit)
@@ -217,14 +228,14 @@ struct DetailsPanel: View {
     // Money back is never split: a split held before the kind changed stays out of sight,
     // and out of what is written.
     if model.isSplit && model.has(.split) {
-      Divider()
+      if !macPairs { Divider() }
       splitEditor
     }
-    Divider()
+    if !macPairs { Divider() }
     footer
     // «Save» is inactive for these, and nothing else in the panel says why. Wraps in the
     // panel's proposed width: the message's intrinsic width must not size the scroll content.
-    if !phonePlates, let refusal = model.shownRefusalKey {
+    if !pairLayout, let refusal = model.shownRefusalKey {
       Text(verbatim: t(refusal))
         .appFont(.caption)
         .foregroundStyle(theme.statusNegative)
@@ -232,7 +243,7 @@ struct DetailsPanel: View {
         .accessibilityIdentifier("entry.refusal")
     }
     // A record «Add…» asked for that the database refused: nothing was chosen.
-    if !phonePlates, let failure = model.creationFailureKey {
+    if !pairLayout, let failure = model.creationFailureKey {
       Text(verbatim: t(failure))
         .appFont(.caption)
         .foregroundStyle(theme.statusNegative)
@@ -388,7 +399,7 @@ struct DetailsPanel: View {
   /// stands in the order.
   @ViewBuilder
   private var mainFields: some View {
-    if phonePlates {
+    if pairLayout {
       phoneFields
     } else {
       legacyMainFields
@@ -407,6 +418,12 @@ struct DetailsPanel: View {
     }
   }
 
+  /// The Mac's sheet draws the pairs of the design; a transfer has its own fields.
+  private var macPairs: Bool { macSheet && platesShown && model.transfer == nil }
+
+  /// The pairs of plates of the design: the phone's sheet and the Mac's.
+  private var pairLayout: Bool { phonePlates || macPairs }
+
   private var phonePlates: Bool {
     #if os(iOS)
       phoneSheet && platesShown && UIDevice.current.userInterfaceIdiom == .phone
@@ -417,15 +434,28 @@ struct DetailsPanel: View {
 
   private var phoneFields: some View {
     VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
+      pairGrid
+      if phonePlates { phoneExtras } else { macOutsideFold }
+    }
+  }
+
+  /// The pairs of the design (Figma 6:141394, 6:141405, 6:141416), the comment and what stops the
+  /// save.
+  @ViewBuilder
+  private var pairGrid: some View {
+    VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
       phonePair {
         amountPrimary
       } right: {
         dateRow
       }
-      phonePair {
-        categoryPrimary
-      } right: {
-        qualityRow
+      // A split Mac sheet has its category and rating in the parts: no empty pair.
+      if !(macPairs && model.isSplit) {
+        phonePair {
+          categoryPrimary
+        } right: {
+          qualityRow
+        }
       }
       phonePair {
         accountPrimary
@@ -436,6 +466,11 @@ struct DetailsPanel: View {
       if let refusal = model.shownRefusalKey { phoneMessage(t(refusal)) }
       if let failure = model.creationFailureKey { phoneMessage(t(failure)) }
       if let phoneError { phoneMessage(phoneError) }
+    }
+  }
+
+  private var phoneExtras: some View {
+    VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
       fields {
         ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
           switch field {
@@ -455,6 +490,63 @@ struct DetailsPanel: View {
         if model.offersPayingFor || model.payingForWay != nil { payingForRows }
       }
     }
+  }
+
+  /// What the Mac's sheet keeps in view under the pairs, as before: what only some kinds have
+  /// — the amount's notes, the subcategory, the goal, the month of an income, the person money
+  /// came back from — and the way the account is paid with.
+  private var macOutsideFold: some View {
+    fields {
+      amountExtras
+      categoryExtras
+      accountExtras
+      if model.has(.fromPerson) { forWhomRow }
+      goalRow
+      incomeMonthRows
+    }
+  }
+
+  /// «Дополнительно» of the Mac's sheet: everything the design's pairs do not show — for whom,
+  /// the currency, «Разовая», the tax deduction, the event, the cashback, the debt, the warranty
+  /// and the rest. Closed, and open by itself when a field of it holds something
+  /// (`EntryDraftModel.holdsFoldedExtras`).
+  private var macAdditionalFields: some View {
+    DisclosureGroup(isExpanded: $additionalExpanded) {
+      fields {
+        if !model.has(.fromPerson) { forWhomRow }
+        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        currencyRows
+        eventRow
+        cashbackRow
+        debtRow
+        oneOffRow
+        taxDeductionRow
+        if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 == nil {
+          fieldRow(nil) {
+            PurchaseFields(
+              part: .discount, draft: $model.draft, tree: model.categoryTree,
+              editsSaved: model.editsSavedOperation)
+          }
+        }
+        warrantyRow
+        purchaseRow
+        if model.draft.regret == nil,
+          PurchaseFieldRules.showsRegret(model.draft, editsSaved: model.editsSavedOperation)
+        {
+          fieldRow(nil, alone: true) {
+            PurchaseFields(
+              part: .regret, draft: $model.draft, tree: model.categoryTree,
+              editsSaved: model.editsSavedOperation)
+          }
+        }
+        merchantCodeRow
+      }
+      .padding(.top, 6)
+    } label: {
+      Text(verbatim: t("entry.additional")).appFont(.callout)
+        .accessibilityIdentifier("entry.additional")
+    }
+    .onAppear { if model.holdsFoldedExtras { additionalExpanded = true } }
   }
 
   private func phonePair<Left: View, Right: View>(
@@ -479,6 +571,19 @@ struct DetailsPanel: View {
     .padding(PhoneEditorMetrics.messagePadding)
     .background(theme.statusNegativeTint, in: .rect(cornerRadius: PhoneEditorMetrics.messageRadius))
     .accessibilityIdentifier("entry.refusal")
+  }
+
+  /// A secondary button of the panel: the light plate of the design's buttons in the Mac's sheet,
+  /// the system's bordered button elsewhere.
+  private struct PanelSecondaryButton: ViewModifier {
+    let plated: Bool
+    @ViewBuilder func body(content: Content) -> some View {
+      if plated {
+        content.buttonStyle(RowActionButtonStyle())
+      } else {
+        content.buttonStyle(.bordered)
+      }
+    }
   }
 
   private struct PhoneAmountPlate: ViewModifier {
@@ -797,7 +902,7 @@ struct DetailsPanel: View {
   private var amountPrimary: some View {
     fieldRow("entry.amount", alone: !platesShown) {
       HStack(alignment: .firstTextBaseline, spacing: 10) {
-        if phonePlates {
+        if pairLayout {
           HStack(spacing: FieldPlateMetrics.gap) {
             amountInput
             Text(verbatim: environment.money.symbol(for: model.draft.currency))
@@ -808,7 +913,7 @@ struct DetailsPanel: View {
         } else {
           amountInput
         }
-        if !phonePlates { amountAnnotations }
+        if !pairLayout { amountAnnotations }
 
       }
     }
@@ -821,7 +926,7 @@ struct DetailsPanel: View {
       onTyped: { model.setTotal($0, typed: $1) },
       prominent: !platesShown
     )
-    .platedField(platesShown && !phonePlates)
+    .platedField(platesShown && !pairLayout)
     .frame(width: platesShown ? nil : 180)
     .accessibilityIdentifier("entry.totalAmount")
     .focused($focus, equals: .amount)
@@ -848,7 +953,7 @@ struct DetailsPanel: View {
 
   @ViewBuilder
   private var amountExtras: some View {
-    if phonePlates {
+    if pairLayout {
       fieldRow(nil) { amountAnnotations }
     }
     // Keep the conversion below the amount, with the full field width even in an inspector.
@@ -1044,7 +1149,7 @@ struct DetailsPanel: View {
   }
 
   private var accountPrimary: some View {
-    fieldRow(phonePlates ? "entry.phone.account" : model.accountFieldKey, alone: true) {
+    fieldRow(pairLayout ? "entry.phone.account" : model.accountFieldKey, alone: true) {
       // An account chosen here is the owner's: no place chosen after it replaces it. The
       // main account first, the rest in the owner's order, each followed by its live cards
       // («Т-Банк · Black»): a card brings its account, an account picked names no card. No
@@ -1196,7 +1301,7 @@ struct DetailsPanel: View {
       // Several lines: ⌥Return starts a new one, Return saves as in every field.
       // A plain label: AppKit keeps it as the field's placeholder string only while unstyled.
       TextField(text: Binding($model.draft.note, replacingNilWith: ""), axis: .vertical) {
-        Text(verbatim: t(phonePlates ? "entry.phone.optional" : "entry.note"))
+        Text(verbatim: t(pairLayout ? "entry.phone.optional" : "entry.note"))
       }
       .lineLimit(1...6)
       .labelsHidden()
@@ -1243,14 +1348,16 @@ struct DetailsPanel: View {
     if model.draft.kind == .expense {
       fieldRow("entry.taxDeduction") {
         VStack(alignment: .leading, spacing: 2) {
-          Picker(selection: TaxDeductionMark.binding(model)) {
+          let mark = TaxDeductionMark.binding(model)
+          FieldMenu(
+            selection: mark, title: DeductionsText.kind(mark.wrappedValue, environment),
+            label: DeductionsText.t("deductions.field", environment),
+            isPlaceholder: mark.wrappedValue == nil, plated: platesShown
+          ) {
             ForEach([nil] + TaxDeductionKind.partKinds, id: \.self) { kind in
               Text(verbatim: DeductionsText.kind(kind, environment)).tag(kind)
             }
-          } label: {
-            Text(verbatim: DeductionsText.t("deductions.field", environment))
           }
-          .labelsHidden()
           .accessibilityIdentifier("entry.taxDeduction")
           if model.isSplit {
             Text(verbatim: DeductionsText.t("deductions.field.split", environment))
@@ -1315,7 +1422,7 @@ struct DetailsPanel: View {
 
   private var dateRow: some View {
     fieldRow("entry.date", keepsItsWidth: true) {
-      if phonePlates {
+      if pairLayout {
         Button {
           asksPhoneDate = true
         } label: {
@@ -1335,6 +1442,9 @@ struct DetailsPanel: View {
         .popover(isPresented: $asksPhoneDate) {
           // A bubble beside the plate, not a sheet over the sheet: one date, then back.
           datePicker.padding(PhoneEditorMetrics.horizontal)
+            #if os(macOS)
+              .datePickerStyle(.graphical)
+            #endif
             .presentationCompactAdaptation(.popover)
         }
       } else {
@@ -1714,7 +1824,7 @@ struct DetailsPanel: View {
         // paid for somebody else.
         // The ↓ panel has it beside «Записать» (`saveRow`), and a split has «+ Часть» in its
         // block: the foot offers the first split only where there is no such place.
-        if model.canSplit && !showsSave && !model.isSplit {
+        if model.canSplit && !showsSave && !model.isSplit && !macPairs {
           Button(t("entry.split")) { openSplit() }
             .buttonStyle(.bordered)
             .accessibilityIdentifier("entry.split")
@@ -1724,7 +1834,7 @@ struct DetailsPanel: View {
           Button(t("entry.paidForSomeone")) {
             model.markLastPartPaidForSomeone()
           }
-          .buttonStyle(.bordered)
+          .modifier(PanelSecondaryButton(plated: macPairs))
         }
 
         // In the editor the box only says what the purchase is: a saved purchase is put on
