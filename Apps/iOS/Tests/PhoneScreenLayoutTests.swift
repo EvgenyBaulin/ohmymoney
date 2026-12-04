@@ -281,7 +281,11 @@ final class PhonePlanningButtonsTests: XCTestCase {
           $0.label != heading && $0.label.range(of: datePattern, options: .regularExpression) != nil
         }
         let days = dated.sorted { $0.frame.midY < $1.frame.midY }.prefix(14)
-          .sorted { (($0.frame.midY / 8).rounded(), $0.frame.minX) < (($1.frame.midY / 8).rounded(), $1.frame.minX) }
+          .sorted {
+            (($0.frame.midY / 8).rounded(), $0.frame.minX) < (
+              ($1.frame.midY / 8).rounded(), $1.frame.minX
+            )
+          }
         let ribbonBottom = days.map(\.frame.maxY).max() ?? 0
         let limitTop =
           leaves.filter { $0.label.contains(" / ") && $0.frame.minY > ribbonBottom }

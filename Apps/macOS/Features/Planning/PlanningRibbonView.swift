@@ -77,11 +77,7 @@ struct PlanningRibbonView: View {
             .accessibilityIdentifier("planning.ribbon.row.\(index)")
           }
         }
-        .onGeometryChange(for: CGFloat.self) {
-          $0.size.width
-        } action: {
-          phoneWidth = $0
-        }
+        .measuredWidth($phoneWidth)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: t("layout.ribbon.title")))
         .accessibilityIdentifier("planning.ribbon.days")

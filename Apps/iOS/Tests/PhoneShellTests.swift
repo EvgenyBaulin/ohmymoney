@@ -125,9 +125,9 @@ final class PhoneShellTests: XCTestCase {
         in: CGSize(width: width, height: 200))
       XCTAssertLessThanOrEqual(size.width, width + 0.5)
       // The pill inside the margins: each of the five tabs gets an equal share of what is left.
-      let slot = (
-        width - 2 * PhoneMetrics.barSideMargin - 2 * PhoneTabBar.innerPadding
-      ) / CGFloat(layout.barCount)
+      let slot =
+        (width - 2 * PhoneMetrics.barSideMargin - 2 * PhoneTabBar.innerPadding)
+        / CGFloat(layout.barCount)
       let tab = UIHostingController(
         rootView: NavBarButton(
           title: "Операции", symbol: "list.bullet", isActive: true, colors: colors,

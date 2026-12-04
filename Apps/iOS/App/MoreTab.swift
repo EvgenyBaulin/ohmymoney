@@ -25,31 +25,31 @@ enum FolderStatus: Equatable {
 
 /// Exact phone geometry keeps the menu aligned with the supplied design.
 enum MoreTabMetrics {
-  static let sideMargin: CGFloat = 16 // Figma 6:116312
-  static let blockGap: CGFloat = 12 // Figma 6:116312
-  static let searchHeight: CGFloat = 36 // Figma 6:116313
-  static let searchRadius: CGFloat = 10 // Figma 6:116313
-  static let searchPadding: CGFloat = 12 // Figma 6:116313
-  static let searchGap: CGFloat = 8 // Figma 6:116313
-  static let iconSize: CGFloat = 18 // Figma 6:116319
-  static let searchIconSize: CGFloat = 18 // Figma 6:116313
-  static let titleSize: CGFloat = 15 // Figma 6:116319
-  static let searchTextSize: CGFloat = 15 // Figma 6:116313
-  static let cardRadius: CGFloat = 22 // Figma 6:116318, 6:116409
-  static let borderWidth: CGFloat = 1 // Figma 6:116318, 6:116409
-  static let rowHeight: CGFloat = 44 // Figma 6:116319
-  static let rowPadding: CGFloat = 12 // Figma 6:116319
-  static let rowGap: CGFloat = 12 // Figma 6:116319
-  static let tileSize: CGFloat = 30 // Figma 6:116319
-  static let tileRadius: CGFloat = 8 // Figma 6:116319
-  static let stateSize: CGFloat = 13 // Figma 6:116319
-  static let badgeHeight: CGFloat = 20 // Figma 6:116405
-  static let badgeMinWidth: CGFloat = 22 // Figma 6:116405
-  static let badgePadding: CGFloat = 7 // Figma 6:116405
-  static let badgeTextSize: CGFloat = 12 // Figma 6:116405
-  static let chevronSize: CGFloat = 16 // Figma 6:116319
-  static let separatorHeight: CGFloat = 1 // Figma 6:116327
-  static let separatorInset: CGFloat = 54 // Figma 6:116327
+  static let sideMargin: CGFloat = 16  // Figma 6:116312
+  static let blockGap: CGFloat = 12  // Figma 6:116312
+  static let searchHeight: CGFloat = 36  // Figma 6:116313
+  static let searchRadius: CGFloat = 10  // Figma 6:116313
+  static let searchPadding: CGFloat = 12  // Figma 6:116313
+  static let searchGap: CGFloat = 8  // Figma 6:116313
+  static let iconSize: CGFloat = 18  // Figma 6:116319
+  static let searchIconSize: CGFloat = 18  // Figma 6:116313
+  static let titleSize: CGFloat = 15  // Figma 6:116319
+  static let searchTextSize: CGFloat = 15  // Figma 6:116313
+  static let cardRadius: CGFloat = 22  // Figma 6:116318, 6:116409
+  static let borderWidth: CGFloat = 1  // Figma 6:116318, 6:116409
+  static let rowHeight: CGFloat = 44  // Figma 6:116319
+  static let rowPadding: CGFloat = 12  // Figma 6:116319
+  static let rowGap: CGFloat = 12  // Figma 6:116319
+  static let tileSize: CGFloat = 30  // Figma 6:116319
+  static let tileRadius: CGFloat = 8  // Figma 6:116319
+  static let stateSize: CGFloat = 13  // Figma 6:116319
+  static let badgeHeight: CGFloat = 20  // Figma 6:116405
+  static let badgeMinWidth: CGFloat = 22  // Figma 6:116405
+  static let badgePadding: CGFloat = 7  // Figma 6:116405
+  static let badgeTextSize: CGFloat = 12  // Figma 6:116405
+  static let chevronSize: CGFloat = 16  // Figma 6:116319
+  static let separatorHeight: CGFloat = 1  // Figma 6:116327
+  static let separatorInset: CGFloat = 54  // Figma 6:116327
 }
 
 /// «Ещё»: the sections that did not fit into a tab (Debts, Calendar, Capital), the tools the
@@ -86,14 +86,16 @@ struct MoreTab: View {
       Image("MoreSearch").renderingMode(.template).resizable()
         .frame(width: MoreTabMetrics.searchIconSize, height: MoreTabMetrics.searchIconSize)
         .accessibilityHidden(true)
-      TextField("", text: $query,
-        prompt: Text(verbatim: n("nav.more.search")).foregroundStyle(theme.contentSecondary))
-        .appFont(.system(size: MoreTabMetrics.searchTextSize))
-        .foregroundStyle(theme.contentPrimary)
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .focused($searchFocused)
-        .accessibilityIdentifier("more.search")
+      TextField(
+        "", text: $query,
+        prompt: Text(verbatim: n("nav.more.search")).foregroundStyle(theme.contentSecondary)
+      )
+      .appFont(.system(size: MoreTabMetrics.searchTextSize))
+      .foregroundStyle(theme.contentPrimary)
+      .textInputAutocapitalization(.never)
+      .autocorrectionDisabled()
+      .focused($searchFocused)
+      .accessibilityIdentifier("more.search")
     }
     .foregroundStyle(theme.contentSecondary)
     .padding(.horizontal, MoreTabMetrics.searchPadding)
@@ -139,7 +141,11 @@ struct MoreTab: View {
         }
         List {
           searchField
-            .listRowInsets(EdgeInsets(top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0, trailing: MoreTabMetrics.sideMargin))
+            .listRowInsets(
+              EdgeInsets(
+                top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0,
+                trailing: MoreTabMetrics.sideMargin)
+            )
             .listRowSeparator(.hidden)
             .listRowBackground(theme.surfaceBackground)
           let rows = visibleRows
@@ -148,13 +154,21 @@ struct MoreTab: View {
           }
           if !rows.sections.isEmpty {
             card(rows.sections)
-              .listRowInsets(EdgeInsets(top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0, trailing: MoreTabMetrics.sideMargin))
+              .listRowInsets(
+                EdgeInsets(
+                  top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0,
+                  trailing: MoreTabMetrics.sideMargin)
+              )
               .listRowSeparator(.hidden)
               .listRowBackground(theme.surfaceBackground)
           }
           if !rows.app.isEmpty {
             card(rows.app)
-              .listRowInsets(EdgeInsets(top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0, trailing: MoreTabMetrics.sideMargin))
+              .listRowInsets(
+                EdgeInsets(
+                  top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0,
+                  trailing: MoreTabMetrics.sideMargin)
+              )
               .listRowSeparator(.hidden)
               .listRowBackground(theme.surfaceBackground)
           }

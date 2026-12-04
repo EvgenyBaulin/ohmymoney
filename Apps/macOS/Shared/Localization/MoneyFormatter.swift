@@ -57,7 +57,8 @@ public struct MoneyFormatter: Sendable {
   ) -> String {
     if hidesAmounts { return Self.mask }
     let whole = DecimalMath.round(amount.decimal, scale: 0)
-    return "\(NumberText.decimal(whole, fractionDigits: 0...0)) / \(rounded(total, currency: currency))"
+    return
+      "\(NumberText.decimal(whole, fractionDigits: 0...0)) / \(rounded(total, currency: currency))"
   }
 
   /// Rounded to whole units, half away from zero — the form used by totals and charts.

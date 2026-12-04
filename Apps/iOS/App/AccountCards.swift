@@ -3,29 +3,29 @@ import SwiftUI
 
 /// Compact group cards keep the phone's account hierarchy visible without repeating the hero.
 enum AccountCardsMetrics {
-  static let cardGap: CGFloat = 14 // Figma 5:7268
-  static let subtitleGap: CGFloat = 8 // Figma 5:7265
-  static let captionSize: CGFloat = 12 // Figma 5:7265
-  static let heroRadius: CGFloat = 26 // Figma 5:7269
-  static let heroPadding: CGFloat = 18 // Figma 5:7269
-  static let heroGap: CGFloat = 5 // Figma 5:7269
-  static let heroSize: CGFloat = 32 // Figma 5:7269
-  static let heroLabelOpacity = 0.8 // Figma 5:7269
-  static let heroCaptionOpacity = 0.85 // Figma 5:7269
-  static let groupRadius: CGFloat = 22 // Figma 5:7274
-  static let groupPadding: CGFloat = 14 // Figma 5:7274
-  static let borderWidth: CGFloat = 1 // Figma 5:7274
-  static let rowGap: CGFloat = 10 // Figma 5:7274
-  static let groupSize: CGFloat = 14 // Figma 5:7275
-  static let headerGap: CGFloat = 8 // Figma 5:7275
-  static let tileSize: CGFloat = 34 // Figma 5:7278
-  static let tileRadius: CGFloat = 10 // Figma 5:7278
-  static let markSize: CGFloat = 12 // Figma 5:7278
-  static let markRadius: CGFloat = 6 // Figma 5:7278
-  static let nameSize: CGFloat = 13 // Figma 5:7278
-  static let detailSize: CGFloat = 11 // Figma 5:7278
-  static let detailGap: CGFloat = 1 // Figma 5:7278
-  static let touchHeight: CGFloat = 44 // Figma 5:7278, expanded hit area
+  static let cardGap: CGFloat = 14  // Figma 5:7268
+  static let subtitleGap: CGFloat = 8  // Figma 5:7265
+  static let captionSize: CGFloat = 12  // Figma 5:7265
+  static let heroRadius: CGFloat = 26  // Figma 5:7269
+  static let heroPadding: CGFloat = 18  // Figma 5:7269
+  static let heroGap: CGFloat = 5  // Figma 5:7269
+  static let heroSize: CGFloat = 32  // Figma 5:7269
+  static let heroLabelOpacity = 0.8  // Figma 5:7269
+  static let heroCaptionOpacity = 0.85  // Figma 5:7269
+  static let groupRadius: CGFloat = 22  // Figma 5:7274
+  static let groupPadding: CGFloat = 14  // Figma 5:7274
+  static let borderWidth: CGFloat = 1  // Figma 5:7274
+  static let rowGap: CGFloat = 10  // Figma 5:7274
+  static let groupSize: CGFloat = 14  // Figma 5:7275
+  static let headerGap: CGFloat = 8  // Figma 5:7275
+  static let tileSize: CGFloat = 34  // Figma 5:7278
+  static let tileRadius: CGFloat = 10  // Figma 5:7278
+  static let markSize: CGFloat = 12  // Figma 5:7278
+  static let markRadius: CGFloat = 6  // Figma 5:7278
+  static let nameSize: CGFloat = 13  // Figma 5:7278
+  static let detailSize: CGFloat = 11  // Figma 5:7278
+  static let detailGap: CGFloat = 1  // Figma 5:7278
+  static let touchHeight: CGFloat = 44  // Figma 5:7278, expanded hit area
 }
 
 /// The ordered snapshot is retained so grouping cannot reorder accounts.
@@ -76,8 +76,11 @@ struct AccountCardsSection: View {
     }
     .listRowBackground(Color.clear)
     .listRowSeparator(.hidden)
-    .listRowInsets(EdgeInsets(top: AccountCardsMetrics.cardGap / 2, leading: PhoneMetrics.screenMargin,
-      bottom: AccountCardsMetrics.cardGap / 2, trailing: PhoneMetrics.screenMargin))
+    .listRowInsets(
+      EdgeInsets(
+        top: AccountCardsMetrics.cardGap / 2, leading: PhoneMetrics.screenMargin,
+        bottom: AccountCardsMetrics.cardGap / 2, trailing: PhoneMetrics.screenMargin)
+    )
     .task(id: compute.generation) {
       banks = Dictionary(
         actions.banks.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
@@ -118,10 +121,13 @@ struct AccountCardsSection: View {
         .appFont(.system(size: AccountCardsMetrics.heroSize, weight: .bold).monospacedDigit())
         .lineLimit(1)
         .minimumScaleFactor(0.6)
-      Text(verbatim: environment.format("accounts.summary.currencies", table: AccountText.table,
-        summaryCurrencies(snapshot)))
-        .appFont(.system(size: AccountCardsMetrics.captionSize))
-        .opacity(AccountCardsMetrics.heroCaptionOpacity)
+      Text(
+        verbatim: environment.format(
+          "accounts.summary.currencies", table: AccountText.table,
+          summaryCurrencies(snapshot))
+      )
+      .appFont(.system(size: AccountCardsMetrics.captionSize))
+      .opacity(AccountCardsMetrics.heroCaptionOpacity)
       if compute.snapshot?.coveredAccounts?.partHidden == true {
         Text(verbatim: environment.language("privacy.partHidden", table: "PrivacyScreens"))
           .appFont(.system(size: AccountCardsMetrics.captionSize))
@@ -137,8 +143,10 @@ struct AccountCardsSection: View {
     .foregroundStyle(Color(theme.palette.heroText))
     .padding(AccountCardsMetrics.heroPadding)
     .background(
-      LinearGradient(colors: [theme.heroStart, theme.heroEnd], startPoint: .leading, endPoint: .trailing),
-      in: .rect(cornerRadius: AccountCardsMetrics.heroRadius))
+      LinearGradient(
+        colors: [theme.heroStart, theme.heroEnd], startPoint: .leading, endPoint: .trailing),
+      in: .rect(cornerRadius: AccountCardsMetrics.heroRadius)
+    )
     .onTapGesture { selection = .allAccounts }
     .tag(SidebarItem.allAccounts)
     .accessibilityElement(children: .combine)
@@ -165,24 +173,31 @@ struct AccountCardsSection: View {
       }
       ForEach(sections, id: \.sidebarId) { section in
         if let group = section.group {
-          Button { selection = .group(group.id) } label: {
-            groupHeading(group.name, count: section.accounts.count,
+          Button {
+            selection = .group(group.id)
+          } label: {
+            groupHeading(
+              group.name, count: section.accounts.count,
               total: included ? section.totalRub.map { environment.money.rounded($0) } : nil)
           }
           .buttonStyle(.plain)
           .tag(SidebarItem.group(group.id))
-          .contextMenu { groupMenu(group, holdsMain: section.accounts.contains { $0.account.isDefault }) }
+          .contextMenu {
+            groupMenu(group, holdsMain: section.accounts.contains { $0.account.isDefault })
+          }
         } else if included {
-          groupHeading(included
-            ? environment.language("tree.noGroup", table: EntryLinks.table)
-            : Self.sentence(t("sidebar.excluded")), count: lines.count,
-            total: included ? section.totalRub.map { environment.money.rounded($0) } : nil)
-            .onTapGesture {
-              if let group = section.group { selection = .group(group.id) }
-            }
-            .contextMenu {
-              if let group = section.group { groupMenu(group, holdsMain: false) }
-            }
+          groupHeading(
+            included
+              ? environment.language("tree.noGroup", table: EntryLinks.table)
+              : Self.sentence(t("sidebar.excluded")), count: lines.count,
+            total: included ? section.totalRub.map { environment.money.rounded($0) } : nil
+          )
+          .onTapGesture {
+            if let group = section.group { selection = .group(group.id) }
+          }
+          .contextMenu {
+            if let group = section.group { groupMenu(group, holdsMain: false) }
+          }
         }
         ForEach(AccountCardsOrder.accounts(in: [section]), id: \.account.id) { line in
           accountCard(line, live: live, snapshot: snapshot)
@@ -194,13 +209,16 @@ struct AccountCardsSection: View {
     .padding(
       .vertical,
       AccountCardsMetrics.groupPadding
-        - (AccountCardsMetrics.touchHeight - AccountCardsMetrics.tileSize) / 2)
+        - (AccountCardsMetrics.touchHeight - AccountCardsMetrics.tileSize) / 2
+    )
     .background(theme.surfaceCard, in: .rect(cornerRadius: AccountCardsMetrics.groupRadius))
     .overlay {
       RoundedRectangle(cornerRadius: AccountCardsMetrics.groupRadius)
         .strokeBorder(Color(theme.palette.borderCard), lineWidth: AccountCardsMetrics.borderWidth)
     }
-    .accessibilityIdentifier("accounts.group.\(included ? sections.first?.group?.id.uuidString ?? "ungrouped" : "excluded")")
+    .accessibilityIdentifier(
+      "accounts.group.\(included ? sections.first?.group?.id.uuidString ?? "ungrouped" : "excluded")"
+    )
   }
 
   /// «не в сводке» as a heading: only the first letter up, as the design writes it.
@@ -214,10 +232,12 @@ struct AccountCardsSection: View {
         .appFont(.system(size: AccountCardsMetrics.groupSize, weight: .semibold))
         .foregroundStyle(theme.contentPrimary)
       Spacer(minLength: AccountCardsMetrics.headerGap)
-      Text(verbatim: environment.format("accounts.group.count", table: AccountText.table, count)
-        + (total.map { " · \($0)" } ?? ""))
-        .appFont(.system(size: AccountCardsMetrics.captionSize))
-        .foregroundStyle(theme.contentSecondary)
+      Text(
+        verbatim: environment.format("accounts.group.count", table: AccountText.table, count)
+          + (total.map { " · \($0)" } ?? "")
+      )
+      .appFont(.system(size: AccountCardsMetrics.captionSize))
+      .foregroundStyle(theme.contentSecondary)
     }
     .frame(minHeight: AccountCardsMetrics.touchHeight)
     .contentShape(Rectangle())
@@ -227,33 +247,45 @@ struct AccountCardsSection: View {
     _ line: AccountsSnapshot.AccountLine, live: [PaymentMethod], snapshot: AccountsSnapshot
   ) -> some View {
     let account = line.account
-    let figure = account.isBorrowed
+    let figure =
+      account.isBorrowed
       ? SidebarFigure.borrowed(account, snapshot: compute.snapshot, environment: environment)
       : SidebarFigure.of(line, money: environment.money, words: t, withoutRate: withoutRate)
-    let color = account.accountAccent.map { Color(WindowTint.markColor(for: $0, colors: theme)) }
+    let color =
+      account.accountAccent.map { Color(WindowTint.markColor(for: $0, colors: theme)) }
       ?? theme.accentDefault
-    return Button { selection = .account(account.id) } label: {
+    return Button {
+      selection = .account(account.id)
+    } label: {
       HStack(spacing: AccountCardsMetrics.rowGap) {
         RoundedRectangle(cornerRadius: AccountCardsMetrics.markRadius)
           .fill(color)
           .frame(width: AccountCardsMetrics.markSize, height: AccountCardsMetrics.markSize)
           .frame(width: AccountCardsMetrics.tileSize, height: AccountCardsMetrics.tileSize)
-          .background(color.opacity(1 - AccountCardsMetrics.heroLabelOpacity),
-            in: .rect(cornerRadius: AccountCardsMetrics.tileRadius))
+          .background(
+            color.opacity(1 - AccountCardsMetrics.heroLabelOpacity),
+            in: .rect(cornerRadius: AccountCardsMetrics.tileRadius)
+          )
           .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: AccountCardsMetrics.detailGap) {
           Text(verbatim: account.name)
             .appFont(.system(size: AccountCardsMetrics.nameSize, weight: .medium))
-          Text(verbatim: figure.caption ?? [account.bankId.flatMap { banks[$0] },
-            t(AccountText.kindKey(account.kind))].compactMap { $0 }.joined(separator: " · "))
-            .appFont(.system(size: AccountCardsMetrics.detailSize))
-            .foregroundStyle(theme.contentSecondary)
+          Text(
+            verbatim: figure.caption
+              ?? [
+                account.bankId.flatMap { banks[$0] },
+                t(AccountText.kindKey(account.kind)),
+              ].compactMap { $0 }.joined(separator: " · ")
+          )
+          .appFont(.system(size: AccountCardsMetrics.detailSize))
+          .foregroundStyle(theme.contentSecondary)
         }
         Spacer(minLength: AccountCardsMetrics.headerGap)
         Text(verbatim: figure.main)
           .appFont(.system(size: AccountCardsMetrics.nameSize, weight: .semibold).monospacedDigit())
-          .foregroundStyle((line.totalRub.map { $0 < .zero } ?? false)
-            ? theme.statusNegative : theme.contentPrimary)
+          .foregroundStyle(
+            (line.totalRub.map { $0 < .zero } ?? false)
+              ? theme.statusNegative : theme.contentPrimary)
       }
       .foregroundStyle(theme.contentPrimary)
       .frame(minHeight: AccountCardsMetrics.touchHeight)

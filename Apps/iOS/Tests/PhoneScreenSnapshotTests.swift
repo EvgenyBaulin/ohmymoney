@@ -122,7 +122,6 @@ final class PhoneScreenSnapshotTests: XCTestCase {
     return own + view.subviews.flatMap { collectionViews(in: $0) }
   }
 
-
   /// Bypasses filtering and paging: a populated page in the app's `PhoneContent`, its entry slot
   /// empty the way the app leaves it, gets a viewport between its header and footer and draws its
   /// day rows on both iOS layouts. A bare `EmptyView` in that slot left the List no height.

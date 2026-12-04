@@ -166,8 +166,10 @@ final class PhoneEditorFitTests: XCTestCase {
     // plates: the narrowest element with that name is the name itself.
     func frame(_ name: String) throws -> CGRect {
       try XCTUnwrap(
-        all.filter { $0.label == name && $0.frame.width > 0 }.min { $0.frame.width < $1.frame.width }?
-          .frame,
+        all.filter { $0.label == name && $0.frame.width > 0 }.min {
+          $0.frame.width < $1.frame.width
+        }?
+        .frame,
         "«\(name)» among \(all.map(\.label))")
     }
     let rows = [

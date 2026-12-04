@@ -161,7 +161,8 @@ final class PhoneShotsFixesTests: XCTestCase {
             let needed = (title as NSString).size(withAttributes: [.font: font]).width
             XCTAssertLessThanOrEqual(
               needed * NavBarButton.labelMinimumScale, room,
-              "«\(title)» \(language.rawValue) \(size) at \(Int(width)): \(needed) at its smallest > \(room)")
+              "«\(title)» \(language.rawValue) \(size) at \(Int(width)): \(needed) at its smallest > \(room)"
+            )
           }
         }
       }

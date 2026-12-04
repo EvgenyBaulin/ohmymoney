@@ -96,6 +96,7 @@ final class DebtsHangTests: XCTestCase {
         }
         let clock = ContinuousClock()
         let start = clock.now
+        // dependencies: handed to `view` where it is built, above.
         window.contentView = NSHostingView(rootView: view)
         window.orderFront(nil)
         for _ in 0..<12 {
