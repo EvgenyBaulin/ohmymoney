@@ -5,7 +5,7 @@ import Testing
 @testable import AppDatabase
 
 /// An envelope-shaped test double, not encryption. Real AES-GCM is covered by the app tests.
-private struct EnvelopeFixtureCodec: PayloadCodec {
+struct EnvelopeFixtureCodec: PayloadCodec {
   private let prefix = Data(SealedPayloadCodec.magic) + Data(repeating: 0, count: 12)
   func encode(_ plain: Data) throws -> Data { prefix + plain + Data(repeating: 0, count: 16) }
   func decode(_ stored: Data) throws -> Data {
@@ -16,7 +16,7 @@ private struct EnvelopeFixtureCodec: PayloadCodec {
   }
 }
 
-private final class FileTransportFixture: ExchangeFileTransport, @unchecked Sendable {
+final class FileTransportFixture: ExchangeFileTransport, @unchecked Sendable {
   private let lock = NSLock()
   private var bytes: [String: Data] = [:]
   private var commitFailure = false

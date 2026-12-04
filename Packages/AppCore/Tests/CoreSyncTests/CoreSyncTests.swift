@@ -367,7 +367,7 @@ private struct SplitMix {
     #expect(try folder.listNames().filter { $0.hasPrefix(".writing-") }.isEmpty)
   }
 
-  @Test func appliesOthersAndSkipsOwnRowsButKeepsTheirHistory() throws {
+  @Test func offersOwnAndForeignWinnersToTheApplierAndDoesNotRepeatThem() throws {
     let folder = InMemoryFolder()
     try JournalWriter(deviceId: "dev-phone", deviceName: "Phone").write(
       [entry("u1", .created, "p", 1), entry("u2", .created, "q", 2)], to: folder)
@@ -376,8 +376,11 @@ private struct SplitMix {
     let applier = InMemoryApplier()
     let store = InMemoryStateStore()
     let report = try SyncRun(ownDeviceId: mine).run(folder: folder, applier: applier, store: store)
-    #expect(report.filesApplied == 2 && report.recordsChanged == 1)
-    #expect(applier.records.keys.map(\.uuid) == ["u1"])
+    #expect(report.filesApplied == 2 && report.recordsChanged == 2)
+    #expect(Set(applier.records.keys.map(\.uuid)) == Set(["u1", "u2"]))
+    let own = try #require(applier.records[RecordKey(table: "transactions", uuid: "u2")])
+    #expect(own.winner.stamp == stamp(9, mine))
+    #expect(own.fields["note"] == .string("m"))
     // A second run does nothing.
     let again = try SyncRun(ownDeviceId: mine).run(folder: folder, applier: applier, store: store)
     #expect(again.filesApplied == 0 && again.filesAlreadyApplied == 2 && again.recordsChanged == 0)

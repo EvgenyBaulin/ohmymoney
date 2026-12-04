@@ -359,7 +359,7 @@ fn writerNumbersFilesAndHidesTemporaryOnes() {
 }
 
 #[test]
-fn appliesOthersAndSkipsOwnRowsButKeepsTheirHistory() {
+fn offersOwnAndForeignWinnersToTheApplierAndDoesNotRepeatThem() {
     let folder = InMemoryFolder::new();
     JournalWriter::new("dev-phone", "Phone")
         .write(&[entry("u1", SyncOp::Created, "p", 1), entry("u2", SyncOp::Created, "q", 2)], &folder)
@@ -370,8 +370,12 @@ fn appliesOthersAndSkipsOwnRowsButKeepsTheirHistory() {
     let applier = InMemoryApplier::new();
     let store = InMemoryStateStore::new();
     let report = SyncRun::new(MINE).run(&folder, &applier, &store).unwrap();
-    assert!(report.files_applied == 2 && report.records_changed == 1);
-    assert_eq!(applier.records().keys().map(|k| k.uuid.as_str()).collect::<Vec<_>>(), vec!["u1"]);
+    assert!(report.files_applied == 2 && report.records_changed == 2);
+    let records = applier.records();
+    assert_eq!(records.keys().map(|k| k.uuid.as_str()).collect::<Vec<_>>(), vec!["u1", "u2"]);
+    let own = records.get(&RecordKey::new("transactions", "u2")).unwrap();
+    assert_eq!(own.winner.stamp, stamp(9, MINE));
+    assert_eq!(own.field("note"), Some(&note("m")));
     // A second run does nothing.
     let again = SyncRun::new(MINE).run(&folder, &applier, &store).unwrap();
     assert!(again.files_applied == 0 && again.files_already_applied == 2 && again.records_changed == 0);
