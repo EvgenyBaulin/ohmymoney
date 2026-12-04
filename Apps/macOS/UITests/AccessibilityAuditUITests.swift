@@ -80,17 +80,13 @@ final class AccessibilityAuditUITests: E2EMacTestCase {
   func testAccountMenuTriggerOpensItsCommands() throws {
     let app = launch(section: "overview")
     defer { app.terminate() }
-    let trigger = mainWindow(app).buttons["sidebar.accounts.add"]
-    XCTAssertTrue(trigger.waitForExistence(timeout: 30), "No actionable account menu button")
-    XCTAssertFalse(trigger.label.isEmpty, "The account menu trigger needs a description")
-    let buttonTree = try trigger.snapshot()
-    XCTAssertTrue(
-      buttonTree.children.isEmpty,
-      "The menu trigger must be one AX leaf; children: \(buttonTree.children.map { "\($0.elementType): \($0.label)" })"
-    )
-    trigger.click()
+    // The design's «СЧЕТА» has no «+»: the account commands are the header's context menu.
+    let header = mainWindow(app).descendants(matching: .any)["sidebar.accounts.header"]
+    XCTAssertTrue(header.waitForExistence(timeout: 30), "No actionable account header")
+    XCTAssertFalse(header.label.isEmpty, "The account header needs a description")
+    header.rightClick()
     let command = app.menuItems["New Account…"]
-    XCTAssertTrue(command.waitForExistence(timeout: 10), "The native trigger did not open its menu")
+    XCTAssertTrue(command.waitForExistence(timeout: 10), "The header's menu did not open")
     app.typeKey(.escape, modifierFlags: [])
     XCTAssertTrue(command.waitForNonExistence(timeout: 5), "The account menu stayed open")
   }

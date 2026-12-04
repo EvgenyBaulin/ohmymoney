@@ -30,7 +30,8 @@ struct EntryLineMetrics: Equatable, Sendable {
     case .mac:
       EntryLineMetrics(
         leading: 16, trailing: 16, vertical: 12, gap: 12, icon: 18, send: 24, height: 50,
-        text: 13, side: EntryBarMetrics.sideMargin, width: nil)
+        // Figma 28:4555: the words are the Mac's body, 11 with a line of 1.25.
+        text: 11, side: EntryBarMetrics.sideMargin, width: nil)
     case .phone:
       // Figma 615:52897; the 44 pt hit area leaves 2 pt inside the 48 pt capsule.
       EntryLineMetrics(

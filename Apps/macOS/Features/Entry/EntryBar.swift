@@ -30,6 +30,8 @@ enum EntryBarMetrics {
   static let spacing: CGFloat = 10
   /// Space left between the last row of the content and the top of the bar.
   static let contentGap: CGFloat = 12
+  /// How far above the dock the page's colour begins to fade in under the capsule.
+  static let fadeReach: CGFloat = 24
 
   static func columnWidth(windowWidth: CGFloat, detailWidth: CGFloat) -> CGFloat {
     fitted(lineWidth, windowWidth: windowWidth, detailWidth: detailWidth)
@@ -87,6 +89,27 @@ enum EntryBarMetrics {
   private static func isUsable(_ width: CGFloat) -> Bool { width.isFinite && width > 0 }
 }
 
+/// The page's own colour rising from nothing to full over the dock of the entry bar, so that what
+/// scrolls under the capsule fades out instead of showing through around it.
+struct EntryBarFade: View {
+  @Environment(\.themeSurfaces) private var surfaces
+  let height: CGFloat
+
+  var body: some View {
+    LinearGradient(
+      stops: [
+        .init(color: surfaces.background.opacity(0), location: 0),
+        .init(color: surfaces.background, location: 0.45),
+        .init(color: surfaces.background, location: 1),
+      ],
+      startPoint: .top, endPoint: .bottom
+    )
+    .frame(height: height)
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+}
+
 extension EnvironmentValues {
   /// Width of the whole window, measured once at the root of the scene. Views deep inside a
   /// split view only see their own column, and some sizes are defined by the window.
@@ -134,6 +157,10 @@ struct EntryBar<Accessory: View>: View {
   @Environment(\.layoutIdiom) private var layoutIdiom
   @FocusState private var focused: Bool
   @State private var hoversTheLine = false
+  @State private var picksFiles = false
+  /// Which of the quiet symbols beside the line has the keyboard (full keyboard access).
+  enum ExtraSymbol { case attachment, question, details }
+  @FocusState private var extraFocus: ExtraSymbol?
 
   @State private var text = ""
   @State private var dictation = EntryDictation()
@@ -791,12 +818,16 @@ struct EntryBar<Accessory: View>: View {
               // Its intrinsic prompt width must not push the quiet symbols outside the bar.
               .frame(minWidth: 0, maxWidth: .infinity)
 
-            EntryAttachmentButton(environment: environment, iconSize: line.icon)
+            // At rest on the Mac the three stay in the tree and the key loop, folded to nothing:
+            // VoiceOver and Tab reach them, and focus on one shows them all.
+            HStack(spacing: line.gap) {
+            EntryAttachmentButton(environment: environment, iconSize: line.icon, picking: $picksFiles)
+              .focused($extraFocus, equals: .attachment)
               .frame(
                 width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
                 height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
               )
-              .present(showsExtraSymbols)
+              
 
             // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
             // never the text's. A quiet symbol of the line, as the design draws its symbols.
@@ -810,8 +841,8 @@ struct EntryBar<Accessory: View>: View {
               Text(verbatim: QuestionsText.t("questions.mode.label", environment))
             )
             .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
+            .focused($extraFocus, equals: .question)
             .accessibilityIdentifier("entry.question.toggle")
-            .present(showsExtraSymbols)
 
             Button(action: toggleDetails) {
               lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
@@ -842,9 +873,16 @@ struct EntryBar<Accessory: View>: View {
                   ? environment.language("entry.detailsCarried", table: "Entry") : "")
             )
             .disabled(questions.isActive)
+            .focused($extraFocus, equals: .details)
             .accessibilityIdentifier("entry.details.toggle")
             .guideTarget("entry.details.toggle")
-            .present(showsExtraSymbols)
+
+            }
+            // Folded by width alone: an opacity of 0 would take them out of accessibility.
+            .frame(width: showsExtraSymbols ? nil : 0)
+            .padding(.leading, showsExtraSymbols ? 0 : -line.gap)
+            .clipped()
+            .allowsHitTesting(showsExtraSymbols)
 
             dictationButton
 
@@ -884,6 +922,16 @@ struct EntryBar<Accessory: View>: View {
           .frame(minHeight: line.height - 2 * line.vertical)
         }
         .accessibilityElement(children: .contain)
+        // Whatever the capsule folds away at rest stays one VoiceOver action away.
+        .accessibilityAction(named: Text(verbatim: QuestionsText.t("questions.mode.label", environment))) {
+          toggleQuestionMode()
+        }
+        .accessibilityAction(
+          named: Text(verbatim: environment.language("entry.details", table: "Entry"))
+        ) { if !questions.isActive { toggleDetails() } }
+        .accessibilityAction(
+          named: Text(verbatim: environment.language("import.attachment.add", table: "Import"))
+        ) { if EntryImportReceiving.isAllowed(environment) { picksFiles = true } }
         .accessibilityIdentifier("entry.line.capsule")
         .entryImportDrop(environment)
         .onHover { hoversTheLine = $0 }
@@ -938,6 +986,17 @@ struct EntryBar<Accessory: View>: View {
     // safe area it asks for.
     .padding(.top, EntryBarMetrics.contentGap)
     .padding(.bottom, EntryBarMetrics.bottomInset(idiom: idiom))
+    // The rows that scroll under the bar fade out into the page instead of running behind the
+    // capsule (the Mac's and the tablet's capsule floats over a scrolling column).
+    .background(alignment: .bottom) {
+      if idiom != .phone {
+        EntryBarFade(
+          height: line.height + EntryBarMetrics.contentGap + EntryBarMetrics.bottomInset
+            + EntryBarMetrics.fadeReach
+        )
+        .frame(width: detailWidth.isFinite && detailWidth > 0 ? detailWidth : windowWidth)
+      }
+    }
   }
 
   private var dictationButton: some View {
@@ -979,10 +1038,11 @@ struct EntryBar<Accessory: View>: View {
 
   /// The Mac's capsule rests as the design draws it (Figma 346:118360): the sparkles, the words,
   /// the microphone and the send arrow. The attachment, the question mode and the panel's chevron
-  /// come while the line is used — hovered, focused, typed in, or with the panel or the question
-  /// mode open — so nothing they do is lost. The phone and the tablet keep them always.
+  /// come while the line is used — hovered, typed in, or with the panel or the question mode
+  /// open — so nothing they do is lost (the line is focused from the start, so focus alone
+  /// would show them always, and the design's resting capsule would never be seen). The phone and the tablet keep them always.
   private var showsExtraSymbols: Bool {
-    idiom != .mac || hoversTheLine || focused || !text.isEmpty || showsDetails
+    idiom != .mac || hoversTheLine || extraFocus != nil || !text.isEmpty || showsDetails
       || questions.isActive || carriesChoices
   }
 

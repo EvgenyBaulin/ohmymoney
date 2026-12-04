@@ -2,8 +2,8 @@ import AppCore
 import AppDatabase
 import SwiftUI
 
-/// The «Счета» part of the sidebar: under the three sections, a section of the native list
-/// headed «Счета» with «+», the «Всего» of the accounts in the summary, then the groups with
+/// The «Счета» part of the sidebar: under the sections, a block of the native list headed
+/// «СЧЕТА» (no «+», no «Всего» row: Figma 5:35222), then the groups with
 /// their totals and the accounts with their balances — in the order of every menu, the groups
 /// left out of the summary last, each with `eye.slash` and «не в сводке». Content of a list,
 /// never glass.
@@ -50,12 +50,11 @@ struct AccountsSidebarSection: View {
     Section {
       // A native List section header is a noninteractive cell on macOS: controls placed in
       // it lose their actions. Keep this heading as an ordinary row so its menu stays usable.
-      header(live: live)
+      header(live: live, snapshot: snapshot)
         .selectionDisabled()
         .moveDisabled(true)
         .listRowSeparator(.hidden)
       if let snapshot, !snapshot.sections.isEmpty {
-        totalRow(snapshot)
         let grouped = snapshot.sections.contains { $0.group != nil }
         ForEach(snapshot.sections, id: \.sidebarId) { section in
           if let group = section.group {
@@ -82,7 +81,11 @@ struct AccountsSidebarSection: View {
 
   // MARK: Header
 
-  private func header(live: [PaymentMethod]) -> some View {
+  /// The block's name, as the design draws it: «СЧЕТА» alone, with no «+». What the «+» did is
+  /// in its context menu (new account, group, transfer, reconciliation) and in Settings →
+  /// Счета; what the «Всего» row did (0312) is a click on the name, and its figure is the
+  /// tooltip.
+  private func header(live: [PaymentMethod], snapshot: AccountsSnapshot?) -> some View {
     HStack(spacing: 4) {
       // «СЧЕТА»: 11 semibold in capitals, the secondary ink, as the design names a block.
       Text(verbatim: t("accounts.section.accounts"))
@@ -91,13 +94,31 @@ struct AccountsSidebarSection: View {
         .foregroundStyle(secondaryInk)
         .accessibilityAddTraits(.isHeader)
       Spacer()
-      AccessibleMenu(t("sidebar.add"), systemImage: "plus", identifier: "sidebar.accounts.add") {
-        addActions(live: live)
-      }
     }
-    .accessibilityElement(children: .contain)
+    // Figma 54:3051: 16 above, 4 below the name.
+    .padding(.top, AccountsSidebarMetrics.headerTop - AccountsSidebarMetrics.rowVertical)
+    .contentShape(.rect)
+    .onTapGesture { selection = .allAccounts }
+    .contextMenu { addActions(live: live) }
+    .help(totalHelp(snapshot))
+    .accessibilityElement(children: .ignore)
     .accessibilityLabel(Text(verbatim: t("accounts.section.accounts")))
+    .accessibilityAddTraits(.isButton)
+    .accessibilityHint(Text(verbatim: t("sidebar.totalHint")))
+    .accessibilityAction { selection = .allAccounts }
     .accessibilityIdentifier("sidebar.accounts.header")
+  }
+
+  /// «Всего» of the accounts in the summary, in rubles at today's rates, for the tooltip.
+  private func totalHelp(_ snapshot: AccountsSnapshot?) -> String {
+    guard let snapshot, let total = snapshot.inSummaryTotalRub else {
+      return t("sidebar.totalNotCounted")
+    }
+    var lines = ["\(t("sidebar.total")): \(environment.money.rounded(total))", t("sidebar.totalHint")]
+    if !snapshot.inSummaryWithoutRate.isEmpty {
+      lines.append(withoutRate(snapshot.inSummaryWithoutRate.map(\.code).joined(separator: ", ")))
+    }
+    return lines.joined(separator: "\n")
   }
 
   @ViewBuilder
@@ -117,41 +138,6 @@ struct AccountsSidebarSection: View {
   }
 
   // MARK: Rows
-
-  /// «Всего»: the money of the accounts in the summary, in rubles at today's rates.
-  private func totalRow(_ snapshot: AccountsSnapshot) -> some View {
-    let missing = snapshot.inSummaryWithoutRate
-    return HStack(alignment: .firstTextBaseline) {
-      Label {
-        Text(verbatim: t("sidebar.total"))
-      } icon: {
-        Image(systemName: "sum")
-      }
-      Spacer(minLength: 4)
-      VStack(alignment: .trailing, spacing: 0) {
-        Text(verbatim: snapshot.inSummaryTotalRub.map { environment.money.rounded($0) } ?? "—")
-          .monospacedDigit()
-          .sidebarAmount()
-        if compute.snapshot?.coveredAccounts?.partHidden == true { partHiddenNote }
-        if !missing.isEmpty {
-          Text(
-            verbatim: environment.format(
-              "sidebar.withoutRate", table: AccountText.table,
-              missing.map(\.code).joined(separator: ", "))
-          )
-          .appFont(.caption)
-          .foregroundStyle(secondaryInk)
-        }
-      }
-    }
-    .help(snapshot.inSummaryTotalRub == nil ? t("sidebar.totalNotCounted") : t("sidebar.totalHint"))
-    .tag(SidebarItem.allAccounts)
-    .foregroundStyle(theme.contentPrimary)
-    .accessibilityElement(children: .combine)
-    .accessibilityAddTraits(.isButton)
-    .accessibilityAction { selection = .allAccounts }
-    .accessibilityIdentifier("sidebar.accounts.total")
-  }
 
   /// «БЕЗ ГРУППЫ»: 11 semibold in capitals, the secondary ink, 12 above and 4 below.
   private var noGroupHeader: some View {
@@ -853,6 +839,8 @@ enum AccountsSidebarMetrics {
   static let gap: CGFloat = 9
   static let memberIndent: CGFloat = 18
   static let rowVertical: CGFloat = 6
+  /// The room above the name of a block, Figma 54:3051.
+  static let headerTop: CGFloat = 16
   static let groupName = AppFont.system(size: 14, weight: .semibold)
   static let memberName = AppFont.system(size: 13, weight: .regular)
   static let looseName = AppFont.system(size: 14, weight: .medium)
