@@ -30,6 +30,8 @@ enum EntryBarMetrics {
   static let spacing: CGFloat = 10
   /// Space left between the last row of the content and the top of the bar.
   static let contentGap: CGFloat = 12
+  /// How far above the dock the page's colour begins to fade in under the capsule.
+  static let fadeReach: CGFloat = 24
 
   static func columnWidth(windowWidth: CGFloat, detailWidth: CGFloat) -> CGFloat {
     fitted(lineWidth, windowWidth: windowWidth, detailWidth: detailWidth)
@@ -85,6 +87,27 @@ enum EntryBarMetrics {
   /// and the caption are not — is now the shape of the view, and `MainWindowLayoutTests`
   /// holds it.
   private static func isUsable(_ width: CGFloat) -> Bool { width.isFinite && width > 0 }
+}
+
+/// The page's own colour rising from nothing to full over the dock of the entry bar, so that what
+/// scrolls under the capsule fades out instead of showing through around it.
+struct EntryBarFade: View {
+  @Environment(\.themeSurfaces) private var surfaces
+  let height: CGFloat
+
+  var body: some View {
+    LinearGradient(
+      stops: [
+        .init(color: surfaces.background.opacity(0), location: 0),
+        .init(color: surfaces.background, location: 0.45),
+        .init(color: surfaces.background, location: 1),
+      ],
+      startPoint: .top, endPoint: .bottom
+    )
+    .frame(height: height)
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
 }
 
 extension EnvironmentValues {
@@ -938,6 +961,17 @@ struct EntryBar<Accessory: View>: View {
     // safe area it asks for.
     .padding(.top, EntryBarMetrics.contentGap)
     .padding(.bottom, EntryBarMetrics.bottomInset(idiom: idiom))
+    // The rows that scroll under the bar fade out into the page instead of running behind the
+    // capsule (the Mac's and the tablet's capsule floats over a scrolling column).
+    .background(alignment: .bottom) {
+      if idiom != .phone {
+        EntryBarFade(
+          height: line.height + EntryBarMetrics.contentGap + EntryBarMetrics.bottomInset
+            + EntryBarMetrics.fadeReach
+        )
+        .frame(width: detailWidth.isFinite && detailWidth > 0 ? detailWidth : windowWidth)
+      }
+    }
   }
 
   private var dictationButton: some View {
@@ -979,10 +1013,11 @@ struct EntryBar<Accessory: View>: View {
 
   /// The Mac's capsule rests as the design draws it (Figma 346:118360): the sparkles, the words,
   /// the microphone and the send arrow. The attachment, the question mode and the panel's chevron
-  /// come while the line is used — hovered, focused, typed in, or with the panel or the question
-  /// mode open — so nothing they do is lost. The phone and the tablet keep them always.
+  /// come while the line is used — hovered, typed in, or with the panel or the question mode
+  /// open — so nothing they do is lost (the line is focused from the start, so focus alone
+  /// would show them always, and the design's resting capsule would never be seen). The phone and the tablet keep them always.
   private var showsExtraSymbols: Bool {
-    idiom != .mac || hoversTheLine || focused || !text.isEmpty || showsDetails
+    idiom != .mac || hoversTheLine || !text.isEmpty || showsDetails
       || questions.isActive || carriesChoices
   }
 
