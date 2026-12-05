@@ -74,7 +74,7 @@ final class OverviewDiscrepanciesTests: XCTestCase {
     let root: AnyView =
       inOverview
       ? AnyView(OverviewView(actions: OperationActions())) : AnyView(OverviewDiscrepancies())
-    window.contentViewController = NSHostingController(rootView: root.appDependencies(deps))
+    window.contentView = NSHostingView(rootView: root.appDependencies(deps))
     window.orderFront(nil)
     windows.append(window)
     return window
@@ -101,16 +101,32 @@ final class OverviewDiscrepanciesTests: XCTestCase {
     XCTAssertNotNil(waitFor("overview.reconciliation.difference", in: window))
   }
 
-  func testTheDefaultOverviewKeepsTheReconciliationDifferenceAboveItsTiles() throws {
+  func testTheDefaultOverviewShowsTheReconciliationDifferenceInDoNow() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let environment = try XCTUnwrap(environment)
     XCTAssertEqual(environment.overviewLayout, .macDefault)
     let window = try host(difference: 650, inOverview: true)
-    let block = try XCTUnwrap(waitFor("overview.discrepancies", in: window))
-    XCTAssertNotNil(waitFor("overview.reconciliation.difference", in: window))
-    let tile = try XCTUnwrap(waitFor("overview.tile.monthToDate", in: window))
-    XCTAssertGreaterThanOrEqual(
-      WindowAccessibility.frame(of: block).minY, WindowAccessibility.frame(of: tile).maxY)
+    let block = try XCTUnwrap(waitFor("overview.doNow", in: window))
+    let button = try XCTUnwrap(waitFor("overview.doNow.reconciliation", in: window))
+    func descendants(of element: NSObject) -> [NSObject] {
+      let children = WindowAccessibility.attribute(element, "accessibilityChildren") as? [NSObject] ?? []
+      return children.flatMap { [$0] + descendants(of: $0) }
+    }
+    let elements = descendants(of: block)
+    XCTAssertTrue(elements.contains { $0 === button })
+    XCTAssertTrue(elements.contains {
+      WindowAccessibility.text(of: $0) == environment.language(
+        "overview.reconciliation.difference", table: "Overview")
+    })
+    XCTAssertTrue(elements.contains {
+      WindowAccessibility.text(of: $0) == environment.money.exact(AmountE4(whole: 650))
+    })
+    XCTAssertEqual(WindowAccessibility.attribute(button, "accessibilityRole") as? String, "AXButton")
+    XCTAssertEqual(
+      WindowAccessibility.text(of: button),
+      environment.language("overview.doNow.reviewButton", table: "Overview"))
+    XCTAssertNil(WindowAccessibility.element(identified: "overview.discrepancies", in: window))
+    XCTAssertNil(WindowAccessibility.element(identified: "overview.reconciliation.difference", in: window))
     XCTAssertNil(WindowAccessibility.element(identified: "overview.group.money", in: window))
     XCTAssertNil(WindowAccessibility.element(identified: "overview.lastRecord", in: window))
     XCTAssertFalse(
@@ -119,6 +135,9 @@ final class OverviewDiscrepanciesTests: XCTestCase {
           WindowAccessibility.attribute(element, "accessibilityIdentifier") as? String
         return identifier?.hasPrefix("overview.statement.pending.") == true
       })
+    XCTAssertFalse(environment.showsReconciliation)
+    WindowAccessibility.press(button)
+    XCTAssertTrue(environment.showsReconciliation)
   }
 
   func testNoRowWaitsForAStatementDecisionAnyMore() throws {
