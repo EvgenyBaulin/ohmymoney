@@ -271,9 +271,16 @@ struct PhoneRoot: View {
       .tag(PhoneTab.more)
     }
     // The system bar is hidden on every tab (it must be said on the tab's own content, not on
-    // the `TabView`): the bar of the app (`PhoneTabBar`) takes its place.
-    .safeAreaInset(edge: .bottom, spacing: 0) {
-      if layout.placement == .bottom {
+    // the `TabView`): the bar of the app (`PhoneTabBar`) takes its place. It floats over the
+    // tabs; the room it takes at the end of a scroll is kept by each page itself
+    // (`PhoneBarRoom`, told the height through the environment, which reaches pushed pages
+    // too): a safe-area inset of the `TabView`, or of a tab's navigation stack, never reached
+    // the pages, so their last rows stayed under the bar. While the entry line is up the bar is
+    // put away: the line stands where the bar was, above the keyboard, and a tap outside the
+    // line brings the bar back.
+    .environment(\.phoneBarRoom, barRoom)
+    .overlay(alignment: .bottom) {
+      if showsBar {
         PhoneTabBar(
           layout: layout, router: router, title: title,
           moreTitle: environment.language("phone.tab.more", table: "Phone"),
@@ -284,9 +291,16 @@ struct PhoneRoot: View {
         } action: {
           barHeight = $0
         }
+        .transition(.move(edge: .bottom).combined(with: .opacity))
       }
     }
   }
+
+  /// The bar of the sections is on screen: at the bottom of a phone, and not while the line is.
+  private var showsBar: Bool { layout.placement == .bottom && !entryGate.isShown }
+
+  /// The room each tab keeps at its bottom for the bar floating over it.
+  private var barRoom: CGFloat { showsBar ? barHeight : 0 }
 
   /// A tab with a stack of its own, the toolbar of the phone and the entry bar at the bottom.
   ///
@@ -363,6 +377,30 @@ struct PhoneRoot: View {
       ) {
         SelectionBar(actions: actions)
       }
+    }
+  }
+}
+
+extension EnvironmentValues {
+  /// The height the bar of the sections takes over the bottom of a phone's page; 0 on a tablet,
+  /// and while the entry line stands in the bar's place.
+  @Entry var phoneBarRoom: CGFloat = 0
+}
+
+/// The room a page of the phone keeps at its bottom for the bar of the sections floating over
+/// it: its lists scroll under the bar, and their ends stop above it. Put on each page (the
+/// content of `PhoneContent`, the lists of «Счета», «Ещё» and the settings), never on two
+/// nested in each other: an inset of the `TabView` or of a navigation stack does not reach the
+/// pages inside them.
+struct PhoneBarRoom: ViewModifier {
+  @Environment(\.phoneBarRoom) private var height
+
+  func body(content: Content) -> some View {
+    content.safeAreaInset(edge: .bottom, spacing: 0) {
+      Color.clear
+        .frame(height: height)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
   }
 }
@@ -542,6 +580,7 @@ struct PhoneContent<Content: View, Entry: View>: View {
           }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { entry }
+        .modifier(PhoneBarRoom())
         .coordinateSpace(.named(OperationActions.coordinateSpace))
         .operationPresentations(actions)
     }
