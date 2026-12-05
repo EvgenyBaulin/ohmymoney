@@ -56,16 +56,22 @@ final class OverviewFigmaNumbersTests: XCTestCase {
     }
   }
 
-  func testTheMacDebtPairSharesOneCardOnlyOutsideEditing() {
-    let pair = OverviewLayout.Cell.pair(.owedToMe, .iOwe)
-    XCTAssertTrue(OverviewCellView.sharesCard(pair, idiom: .mac, editing: false))
-    XCTAssertTrue(OverviewCellView.sharesCard(.pair(.iOwe, .owedToMe), idiom: .mac, editing: false))
-    XCTAssertFalse(OverviewCellView.sharesCard(pair, idiom: .mac, editing: true))
-    XCTAssertFalse(OverviewCellView.sharesCard(pair, idiom: .phone, editing: false))
-    XCTAssertFalse(OverviewCellView.sharesCard(pair, idiom: .pad, editing: false))
-    XCTAssertFalse(
-      OverviewCellView.sharesCard(.pair(.backups, .integrity), idiom: .mac, editing: false))
-    XCTAssertFalse(OverviewCellView.sharesCard(.single(.owedToMe), idiom: .mac, editing: false))
+  func testTheDebtPairSharesOneCardOnMacAndPadOnlyOutsideEditing() {
+    for idiom in [LayoutIdiom.mac, .pad, .phone] {
+      for editing in [false, true] {
+        let shares = idiom != .phone && !editing
+        XCTAssertEqual(
+          OverviewCellView.sharesCard(.pair(.owedToMe, .iOwe), idiom: idiom, editing: editing),
+          shares)
+        XCTAssertEqual(
+          OverviewCellView.sharesCard(.pair(.iOwe, .owedToMe), idiom: idiom, editing: editing),
+          shares)
+        XCTAssertFalse(
+          OverviewCellView.sharesCard(.pair(.backups, .integrity), idiom: idiom, editing: editing))
+        XCTAssertFalse(
+          OverviewCellView.sharesCard(.single(.owedToMe), idiom: idiom, editing: editing))
+      }
+    }
     XCTAssertTrue(OverviewScreen.laysOut(.money, collapsed: [.money], editing: false, idiom: .mac))
     XCTAssertFalse(OverviewScreen.laysOut(.plan, collapsed: [.plan], editing: false, idiom: .mac))
   }

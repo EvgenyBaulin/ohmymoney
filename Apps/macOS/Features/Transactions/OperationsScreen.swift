@@ -119,7 +119,9 @@ struct OperationsScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       header
-      LastRecordLine()
+      #if os(iOS)
+        LastRecordLine()
+      #endif
       HStack(spacing: 0) {
         content
           .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -143,6 +145,10 @@ struct OperationsScreen: View {
             .frame(maxHeight: .infinity)
         }
       }
+      #if os(macOS)
+        // The last record stays reachable below the table without enlarging the Figma filter gap.
+        LastRecordLine()
+      #endif
     }
     .measuredWidth($width)
     .task {
