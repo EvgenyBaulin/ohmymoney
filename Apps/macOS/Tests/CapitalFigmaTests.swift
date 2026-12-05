@@ -205,6 +205,20 @@ final class CapitalFigmaTests: SectionFigmaHarness {
     XCTAssertNil(find("capital.newOperation", in: window), "a phone has its own entry")
   }
 
+  func testPhoneBlockOrderAt375Points() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let window = screenWindow(CapitalView(), idiom: .phone, width: 375, height: 1_600)
+    settle(window)
+    let identifiers = ["screen.hero", "capital.chart", "capital.shares", "cushion.section", "capital.assets"]
+    try waitUntilStill(identifiers, in: window)
+    let frames = try identifiers.map { try frame(of: $0, in: window) }
+    for (upper, lower) in zip(frames, frames.dropFirst()) {
+      XCTAssertGreaterThan(upper.minY, lower.maxY)
+      XCTAssertEqual(upper.minX, lower.minX, accuracy: 1)
+      XCTAssertEqual(upper.width, lower.width, accuracy: 1)
+    }
+  }
+
   func testTheTabletKeepsItsTwoUnequalColumns() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     // The tablet's content: the 1,366 of the frame less its sidebar of 250; the top of the page

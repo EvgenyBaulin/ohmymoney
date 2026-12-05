@@ -129,12 +129,12 @@ struct CapitalHeroCard: View {
 
   var body: some View {
     let design = LayoutIdiom.resolved(idiom)
-    let shape = RoundedRectangle(cornerRadius: SectionMetrics.cardRadius)
+    let shape = RoundedRectangle(cornerRadius: design == .phone ? 26 : SectionMetrics.cardRadius)
     VStack(alignment: .leading, spacing: CapitalMetrics.heroGap) {
       // Small captions keep the theme's ink opaque; fading it loses contrast on the gradient.
       Text(
         verbatim: CapitalText.t(
-          design == .phone && model?.hasOwedToMe == true ? "capital.title.withOwed" : "capital.title", environment)
+          "capital.title", environment)
       )
       .appFont(.system(size: 12, weight: .medium))
       Text(verbatim: model.map { environment.money.rounded($0.net) } ?? "—")
@@ -146,9 +146,6 @@ struct CapitalHeroCard: View {
         Text(verbatim: change)
           .appFont(.system(size: 12).monospacedDigit())
           .accessibilityIdentifier("capital.hero.change")
-      }
-      if design == .phone, let model, model.hasOwedToMe {
-        CapitalOwedDetails(model: model)
       }
       if let model {
         Text(
