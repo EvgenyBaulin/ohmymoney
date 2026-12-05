@@ -20,6 +20,8 @@ public struct DoNowItem: Hashable, Sendable, Identifiable {
     case review
     /// «Загрузить»: load a bank statement.
     case load
+    case summary
+    case reconciliation
   }
 
   public var id: String
@@ -94,6 +96,18 @@ public struct DoNowList: Hashable, Sendable {
 
 public enum WhatToDoNow {
   public static let limit = 3
+
+  /// Notices remain visible because each requires its own destination rather than the review list.
+  public static func includingNotices(
+    in list: DoNowList, summaryDue: Bool, reconciliationDifference: AmountE4
+  ) -> DoNowList {
+    var result = list
+    if summaryDue { result.items.append(DoNowItem(id: "summary", action: .summary)) }
+    if !reconciliationDifference.isZero {
+      result.items.append(DoNowItem(id: "reconciliation", action: .reconciliation))
+    }
+    return result
+  }
 
   public static func list(
     payments: [ScheduledPayment], overdueIncomes: [OverdueIncomeItem] = [],
