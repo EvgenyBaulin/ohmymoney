@@ -166,6 +166,8 @@ struct EntryBar<Accessory: View>: View {
   @State private var dictation = EntryDictation()
   @Environment(\.scenePhase) private var scenePhase
   @State private var showsDetails = false
+  /// The top of the line on the screen, for the height of the phone's panel above it.
+  @State private var lineTop: CGFloat = .infinity
   /// A field of the form has the keyboard: «Save» answers Return then, and only then — the rest
   /// of the time Return belongs to whatever else in the window has the focus.
   @State private var formFocused = false
@@ -820,14 +822,17 @@ struct EntryBar<Accessory: View>: View {
 
             // At rest on the Mac the three stay in the tree and the key loop, folded to nothing:
             // VoiceOver and Tab reach them, and focus on one shows them all.
-            HStack(spacing: line.gap) {
-            EntryAttachmentButton(environment: environment, iconSize: line.icon, picking: $picksFiles)
+            HStack(spacing: symbolGap) {
+            EntryAttachmentButton(
+              environment: environment, iconSize: line.icon, picking: $picksFiles,
+              touchTarget: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : nil
+            )
               .focused($extraFocus, equals: .attachment)
               .frame(
                 width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
                 height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
               )
-              
+              .modifier(FoldedWhileTyping(folded: foldsStartSymbols))
 
             // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
             // never the text's. A quiet symbol of the line, as the design draws its symbols.
@@ -843,6 +848,7 @@ struct EntryBar<Accessory: View>: View {
             .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
             .focused($extraFocus, equals: .question)
             .accessibilityIdentifier("entry.question.toggle")
+            .modifier(FoldedWhileTyping(folded: foldsStartSymbols))
 
             Button(action: toggleDetails) {
               lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
@@ -885,6 +891,7 @@ struct EntryBar<Accessory: View>: View {
             .allowsHitTesting(showsExtraSymbols)
 
             dictationButton
+              .padding(.leading, symbolGap - line.gap)
 
             // «Записать» (or «Спросить»): the send arrow at the end of the line, in the accent
             // while there is something to send, quiet while there is not.
@@ -918,6 +925,7 @@ struct EntryBar<Accessory: View>: View {
             .keyboardShortcut(showsDetails ? .defaultAction : nil)
             .disabled(!sendable)
             .accessibilityIdentifier("entry.line.send")
+            .padding(.leading, symbolGap - line.gap)
           }
           .frame(minHeight: line.height - 2 * line.vertical)
         }
@@ -974,6 +982,12 @@ struct EntryBar<Accessory: View>: View {
             windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
         )
       }
+    }
+    // Where the line stands on the screen: the phone's panel takes no more than the room above it.
+    .onGeometryChange(for: CGFloat.self) {
+      $0.frame(in: .global).minY
+    } action: {
+      lineTop = $0
     }
     // The capsule sets the dock's width; the wider panel stays centered over it and the
     // narrower templates strip is centered within it, in the same glass container.
@@ -1048,6 +1062,27 @@ struct EntryBar<Accessory: View>: View {
 
   /// The design of the device the line is drawn by.
   private var idiom: LayoutIdiom { LayoutIdiom.resolved(layoutIdiom) }
+
+  /// The bottom of the status bar of the screen the line is on: the phone's panel stays under it.
+  private var screenTop: CGFloat {
+    #if os(iOS)
+      UIApplication.shared.connectedScenes
+        .compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.safeAreaInsets.top ?? 0
+    #else
+      0
+    #endif
+  }
+
+  /// The room between the symbols at the end of the line. A phone's are 44 pt to the touch each,
+  /// far wider than they are drawn: put side by side with the design's gap on top, five of them
+  /// left the words of the line 49 pt of a 402 pt screen.
+  private var symbolGap: CGFloat { idiom == .phone ? 0 : line.gap }
+
+  /// The attachment and the question mode start a line: on a phone they fold away once something
+  /// is typed (not in the question mode), and the words get their room.
+  private var foldsStartSymbols: Bool {
+    idiom == .phone && !text.isEmpty && !questions.isActive
+  }
 
   /// The numbers of the line on this device.
   private var line: EntryLineMetrics { EntryLineMetrics.of(idiom) }
@@ -1328,7 +1363,7 @@ struct EntryBar<Accessory: View>: View {
           )
           .padding(.trailing, 4)
         }
-        .frame(maxHeight: EntryBarMetrics.panelMaxHeight)
+        .frame(maxHeight: panelHeight)
         .accessibilityIdentifier("entry.details.scroll")
       }
       // Esc while a control inside the panel has focus. Esc on the line itself is
@@ -1338,6 +1373,17 @@ struct EntryBar<Accessory: View>: View {
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("entry.details.panel")
     .glassEffectID("details", in: glass)
+  }
+
+  /// The tallest the panel's fields stand before they scroll: the design's, and on a phone never
+  /// more than the room between the line and the top of the screen. Over the keyboard that room
+  /// is some 400 pt, and the 620 of the design hung the panel's top, its kinds and its close
+  /// button, past the top of the screen.
+  private var panelHeight: CGFloat {
+    guard idiom == .phone, lineTop.isFinite, lineTop > 0 else {
+      return EntryBarMetrics.panelMaxHeight
+    }
+    return EntryPanelRoom.height(lineTop: lineTop, screenTop: screenTop)
   }
 
   /// The caption under the line stands in from the capsule's rounded ends; the form has its own
@@ -1490,10 +1536,13 @@ struct EntryBar<Accessory: View>: View {
   /// «Esc» and the close button at the end of the row of the kinds.
   private var panelCloseCluster: some View {
     HStack(spacing: 8) {
-      Text(verbatim: "Esc")
-        .appFont(EntryType.label)
-        .secondaryInk()
-        .accessibilityHidden(true)
+      // A key to press: a phone has none.
+      if idiom != .phone {
+        Text(verbatim: "Esc")
+          .appFont(EntryType.label)
+          .secondaryInk()
+          .accessibilityHidden(true)
+      }
       closeButton
     }
   }
@@ -1502,6 +1551,12 @@ struct EntryBar<Accessory: View>: View {
   private var closeButton: some View {
     Button(action: closeDetails) {
       Image(systemName: "xmark")
+        // A finger's width on a phone; the symbol stays as small as the design draws it.
+        .frame(
+          minWidth: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : nil,
+          minHeight: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : nil
+        )
+        .contentShape(Rectangle())
     }
     .buttonStyle(.borderless)
     .help(environment.language("action.close"))
@@ -2405,5 +2460,18 @@ private struct DictationStops: ViewModifier {
       }
       .onChange(of: language) { _, _ in dictation.stop() }
       .onChange(of: style) { _, _ in dictation.stop() }
+  }
+}
+
+/// A symbol of the line folded to nothing: still in the tree for VoiceOver (an opacity of 0
+/// would take it out), but taking no room and no touches.
+private struct FoldedWhileTyping: ViewModifier {
+  let folded: Bool
+
+  func body(content: Content) -> some View {
+    content
+      .frame(width: folded ? 0 : nil)
+      .clipped()
+      .allowsHitTesting(!folded)
   }
 }

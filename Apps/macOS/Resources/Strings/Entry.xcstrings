@@ -55979,6 +55979,40 @@
           }
         }
       }
+    },
+    "entry.gap.category.touch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a category or “Unknown” in the panel, then tap “Save”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите категорию или «Не помню» в панели — и нажмите «Записать»"
+          }
+        }
+      }
+    },
+    "entry.gap.subcategory.touch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The line does not say the subcategory — choose it in the panel or leave “—”, then tap “Save”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подкатегорию по строке не определить — выберите её в панели или оставьте «—» и нажмите «Записать»"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

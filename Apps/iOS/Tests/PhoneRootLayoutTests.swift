@@ -17,9 +17,12 @@ class PhoneRootTestCase: XCTestCase {
   var controller: UIViewController!
   var size: CGSize = .zero
 
+  /// The day the book is drawn up to: the fixed day of the pictures, unless a class says not.
+  class var fixedNow: Date? { ScreenSnapshots.fixedNow }
+
   override func setUp() async throws {
     self.executionTimeAllowance = 300
-    harness = try await PhoneHarness.make()
+    harness = try await PhoneHarness.make(now: Self.fixedNow)
     size = UIScreen.main.bounds.size
     XCTAssertEqual(UIDevice.current.userInterfaceIdiom, .phone, "an iPhone simulator is needed")
     openTheRoot()

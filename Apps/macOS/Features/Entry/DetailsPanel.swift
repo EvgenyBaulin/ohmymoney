@@ -23,6 +23,7 @@ struct DetailsPanel: View {
   @Dependency(\.store) private var store
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.appTheme) private var theme
+  @Environment(\.layoutIdiom) private var layoutIdiom
   /// Handed to the sheet of «Add…», which SwiftUI lays out in a host of its own.
   @Environment(\.dependencies) private var dependencies
   @Bindable var model: EntryDraftModel
@@ -1790,10 +1791,13 @@ struct DetailsPanel: View {
   /// The foot of the ↓ panel: the keys that save and close, and «Записать» in the theme's accent.
   private var saveRow: some View {
     HStack(spacing: 12) {
-      Text(verbatim: t("entry.panel.hint"))
-        .appFont(EntryType.label)
-        .secondaryInk()
-        .fixedSize(horizontal: false, vertical: true)
+      // The keys that save and close: a phone has none to press.
+      if LayoutIdiom.resolved(layoutIdiom) != .phone {
+        Text(verbatim: t("entry.panel.hint"))
+          .appFont(EntryType.label)
+          .secondaryInk()
+          .fixedSize(horizontal: false, vertical: true)
+      }
       Spacer(minLength: 8)
       // «Split…» next to «Записать», as the design draws the foot; once split, the block of the
       // parts has «+ Часть».
