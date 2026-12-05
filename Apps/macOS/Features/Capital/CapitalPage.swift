@@ -8,6 +8,7 @@ enum CapitalMetrics {
   /// The coloured card: 18 inside, 5 between its four lines.
   static let heroPadding: CGFloat = 18
   static let heroGap: CGFloat = 5
+  static let wideHeroHeight: CGFloat = 135
   /// Its figure: 34 bold on the Mac, 32 on a phone, 36 on a tablet.
   static func heroFigure(_ idiom: LayoutIdiom) -> CGFloat {
     switch idiom {
@@ -133,7 +134,7 @@ struct CapitalHeroCard: View {
       // Small captions keep the theme's ink opaque; fading it loses contrast on the gradient.
       Text(
         verbatim: CapitalText.t(
-          model?.hasOwedToMe == true ? "capital.title.withOwed" : "capital.title", environment)
+          design == .phone && model?.hasOwedToMe == true ? "capital.title.withOwed" : "capital.title", environment)
       )
       .appFont(.system(size: 12, weight: .medium))
       Text(verbatim: model.map { environment.money.rounded($0.net) } ?? "—")
@@ -146,20 +147,8 @@ struct CapitalHeroCard: View {
           .appFont(.system(size: 12).monospacedDigit())
           .accessibilityIdentifier("capital.hero.change")
       }
-      if let model, model.hasOwedToMe {
-        Text(
-          verbatim: CapitalText.format(
-            "capital.hero.withoutOwed", environment,
-            environment.money.rounded(model.netWithoutOwed))
-        )
-        .appFont(.system(size: 12).monospacedDigit())
-        .accessibilityIdentifier("capital.hero.withoutOwed")
-        Text(
-          verbatim: CapitalText.format(
-            "capital.hero.owedToMe", environment, environment.money.rounded(model.owedToMe))
-        )
-        .appFont(.system(size: 11).monospacedDigit())
-        .accessibilityIdentifier("capital.hero.owedToMe")
+      if design == .phone, let model, model.hasOwedToMe {
+        CapitalOwedDetails(model: model)
       }
       if let model {
         Text(
@@ -175,7 +164,7 @@ struct CapitalHeroCard: View {
       }
     }
     .foregroundStyle(Color(theme.palette.heroText))
-    .frame(maxWidth: .infinity, alignment: .leading)
+    .frame(maxWidth: .infinity, minHeight: design == .phone ? nil : CapitalMetrics.wideHeroHeight - 2 * CapitalMetrics.heroPadding, alignment: .leading)
     .padding(CapitalMetrics.heroPadding)
     .background(
       LinearGradient(
@@ -490,7 +479,8 @@ struct CapitalMonthsCard: View {
               ? CapitalText.t("capital.chart.now", environment)
               : environment.dates.monthTitle(point.day.monthKey)
           },
-          height: CapitalMetrics.chartHeight)
+          height: CapitalMetrics.chartHeight,
+          topInset: LayoutIdiom.resolved(idiom) != .phone)
         months(chart)
         CapitalPastFooter(model: chart)
       }
@@ -651,5 +641,29 @@ struct CapitalCushionCard: View {
     )
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("cushion.section")
+  }
+}
+
+/// The two core totals explain the receivables included in net worth.
+struct CapitalOwedDetails: View {
+  @Dependency(\.environment) private var environment
+  let model: CapitalViewModel
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: CapitalMetrics.heroGap) {
+      Text(
+        verbatim: CapitalText.format(
+          "capital.hero.withoutOwed", environment,
+          environment.money.rounded(model.netWithoutOwed))
+      )
+      .appFont(.system(size: 12).monospacedDigit())
+      .accessibilityIdentifier("capital.hero.withoutOwed")
+      Text(
+        verbatim: CapitalText.format(
+          "capital.hero.owedToMe", environment, environment.money.rounded(model.owedToMe))
+      )
+      .appFont(.system(size: 11).monospacedDigit())
+      .accessibilityIdentifier("capital.hero.owedToMe")
+    }
   }
 }
