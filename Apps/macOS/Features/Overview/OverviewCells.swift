@@ -90,7 +90,7 @@ struct OverviewCellView: View {
   static func sharesCard(
     _ cell: OverviewLayout.Cell, idiom: LayoutIdiom, editing: Bool
   ) -> Bool {
-    guard idiom == .mac, !editing, case .pair(let first, let second) = cell else { return false }
+    guard idiom != .phone, !editing, case .pair(let first, let second) = cell else { return false }
     return Set([first, second]) == Set([OverviewTile.owedToMe, .iOwe])
   }
 

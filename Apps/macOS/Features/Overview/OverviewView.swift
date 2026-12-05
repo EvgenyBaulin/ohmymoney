@@ -183,7 +183,7 @@ private struct OverviewHeader: View {
         .padding(.bottom, metrics.titleBottom)
       }
       OverviewEditBar(screen: screen)
-      SummaryAnnouncementCard()
+      SummaryAnnouncementCard(weekQuestionOnly: true)
       FirstMonthCard()
       if OverviewHero.shows(forWidth: width) {
         if doNowWithMain, let side = metrics.doNowBesideMain {
@@ -204,7 +204,6 @@ private struct OverviewHeader: View {
         }
       }
       if OverviewAccountsStrip.shows { OverviewAccountsStrip() }
-      OverviewDiscrepancies()
       if AccountsSetupCard.shows(setup: environment.accountSetup) {
         AccountsSetupCard()
       }
