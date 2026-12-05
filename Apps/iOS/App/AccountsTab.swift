@@ -104,8 +104,17 @@ struct AccountsTab<Entry: View>: View {
         accountsList
           .listStyle(.plain)
           .listRowSpacing(0)
+          // The last cards scroll out from under the round «+», as the pages of the other
+          // tabs do (`PhoneContent`).
+          .contentMargins(.bottom, PhoneEntryButton.scrollClearance, for: .scrollContent)
       }
       .toolbarVisibility(.hidden, for: .navigationBar)
+      // The list is what a phone shows until an account is opened: the line the «+» brings up
+      // stands under it then, and under the screen of the account once that is pushed.
+      .safeAreaInset(edge: .bottom, spacing: 0) {
+        if shown == nil { entry }
+      }
+      .modifier(PhoneBarRoom())
     } else {
       accountsList
         .navigationTitle(environment.language("accounts.section.accounts", table: "Accounts"))
@@ -137,7 +146,8 @@ struct AccountsTab<Entry: View>: View {
     PhoneContent(deps: deps, actions: actions) {
       detail
     } entry: {
-      entry
+      // A phone's list holds the line until an account is pushed (`sidebar`): one line at a time.
+      if sizeClass == .regular || shown != nil { entry }
     }
   }
 

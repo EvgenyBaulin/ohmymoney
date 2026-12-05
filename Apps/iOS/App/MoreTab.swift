@@ -183,6 +183,7 @@ struct MoreTab: View {
         .scrollContentBackground(.hidden)
         .background(theme.surfaceBackground)
       }
+      .modifier(PhoneBarRoom())
       .toolbarVisibility(.hidden, for: .navigationBar)
       .sheet(isPresented: $editsTabs) {
         PhoneTabsEditor(deps: deps, tabs: $phoneTabs)
@@ -397,7 +398,7 @@ struct MoreDestinationScreen<Entry: View>: View {
       PhoneSettingsList(deps: deps)
     case .conflicts:
       if let sync = environment.sync {
-        ConflictsList(coordinator: sync)
+        ConflictsList(coordinator: sync).modifier(PhoneBarRoom())
       } else {
         EmptyView()
       }
@@ -602,6 +603,7 @@ struct PhoneSettingsList: View {
               NavigationLink {
                 content(of: section)
                   .navigationTitle(environment.language(section.titleKey, table: "Settings"))
+                  .modifier(PhoneBarRoom())
                   .appDependencies(deps)
               } label: {
                 HStack {
@@ -625,6 +627,7 @@ struct PhoneSettingsList: View {
     )
     .navigationTitle(environment.language("settings.title", table: "Settings"))
     .navigationBarTitleDisplayMode(.large)
+    .modifier(PhoneBarRoom())
   }
 
   /// What a row says at a glance: how many currencies, accounts and templates there are.

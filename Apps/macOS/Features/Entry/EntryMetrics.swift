@@ -56,6 +56,20 @@ enum EntryPanelMetrics {
   static let radius: CGFloat = 22
 }
 
+/// How tall the phone's ↓ panel may stand: the room between the top of the line and the bottom
+/// of the status bar, less the gap over the line, a margin under the status bar and the panel's
+/// own padding — the design's 620 at most, and never so little that a field cannot be seen.
+enum EntryPanelRoom {
+  static let topMargin: CGFloat = 8
+  static let least: CGFloat = 160
+
+  static func height(lineTop: CGFloat, screenTop: CGFloat) -> CGFloat {
+    let room =
+      lineTop - EntryBarMetrics.spacing - screenTop - topMargin - 2 * EntryPanelMetrics.padding
+    return min(EntryBarMetrics.panelMaxHeight, max(least, room))
+  }
+}
+
 /// The form of a new operation at the right of the window, as the design draws it (360 pt):
 /// 16 inside and 10 between its rows, the title 17 bold, the kinds in a track of equal segments,
 /// the amount 28 bold with its words 14 beside it, the fields two to a row 8 apart with their

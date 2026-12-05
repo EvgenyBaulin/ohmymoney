@@ -66,6 +66,14 @@ struct OperationsScreen: View {
 
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.layoutIdiom) private var idiom
+  #if os(iOS)
+    /// The room the round «+» of a phone (above its bar) or a tablet (in the corner) takes over
+    /// the bottom of the page.
+    private var plusClearance: CGFloat {
+      LayoutIdiom.resolved(idiom) == .phone
+        ? PhoneMetrics.plusDiameter + PhoneMetrics.plusGap : EntryPlusMetrics.padScrollClearance
+    }
+  #endif
   @State private var choices = FilterChoices()
   /// What the filters found and the newest months of it the table shows.
   @State private var pages = TransactionPages()
@@ -458,6 +466,9 @@ struct OperationsScreen: View {
               .clipShape(.rect(cornerRadius: 12))
               .padding(.horizontal, 16)
               .padding(.bottom, 8)
+              // It stands under the list, not in its scroll: clear of the round «+» floating over
+              // the bottom corner, or «Показать ещё» lay under the «+», out of a finger's reach.
+              .padding(.bottom, plusClearance)
           }
         }
       #else
