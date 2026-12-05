@@ -44,17 +44,19 @@ struct OperationBadge: View {
   var side: CGFloat = OperationsMetrics.badge
   var symbolSide: CGFloat = OperationsMetrics.badgeSymbol
 
+  static var shape: Circle { Circle() }
+
   var body: some View {
     let palette = theme.palette
     let circle = fontSize.points(fromRegular: side, textScale: textScale)
     let drawing = fontSize.points(fromRegular: symbolSide, textScale: textScale)
     Image(systemName: category?.icon ?? kind.symbol)
       // The drawing fills a square of `symbolSide`, as the design's 16-pt frame holds it.
-      .font(.system(size: drawing * 0.8, weight: .semibold))  // font-fixed: grows with the badge
+      .appFont(AppFont.system(size: symbolSide * 0.8, weight: .semibold))
       .frame(width: drawing, height: drawing)
       .foregroundStyle(foreground(palette))
       .frame(width: circle, height: circle)
-      .background(tint(palette), in: .circle)
+      .background(tint(palette), in: Self.shape)
       .accessibilityHidden(true)
   }
 

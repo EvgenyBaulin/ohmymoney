@@ -262,7 +262,7 @@ struct OperationsMonthCapsule: View {
   {
     Button(action: action) {
       Image(systemName: symbol)
-        .font(.system(size: Self.chevron * 0.75, weight: .semibold))  // font-fixed: a fixed glyph
+        .appFont(AppFont.system(size: Self.chevron * 0.75, weight: .semibold))
         .secondaryInk()
         .frame(width: Self.chevron, height: Self.chevron)
         .contentShape(.rect)
@@ -311,7 +311,7 @@ struct OperationsSearchBox<Field: View>: View {
   var body: some View {
     HStack(spacing: OperationsMetrics.searchIconGap) {
       Image(systemName: "magnifyingglass")
-        .font(.system(size: Self.icon * 0.85, weight: .medium))  // font-fixed: a fixed glyph
+        .appFont(AppFont.system(size: Self.icon * 0.85, weight: .medium))
         .frame(width: Self.icon, height: Self.icon)
         .secondaryInk()
         .accessibilityHidden(true)
