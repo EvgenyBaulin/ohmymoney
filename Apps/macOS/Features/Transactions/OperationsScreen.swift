@@ -532,7 +532,8 @@ struct OperationsScreen: View {
   /// The table shows the newest months of what was found; earlier ones come a few months at
   /// a time.
   private func earlierMonths(hidden: Int) -> some View {
-    VStack(spacing: 0) {
+    let isMac = LayoutIdiom.resolved(idiom) == .mac
+    return VStack(spacing: 0) {
       Divider()
       HStack(spacing: 12) {
         Text(
@@ -542,11 +543,19 @@ struct OperationsScreen: View {
         .secondaryInk()
         .lineLimit(1)
         Spacer(minLength: 8)
-        Button(t("transactions.showEarlier")) { showEarlier() }
-          .buttonStyle(.link)
+        if isMac {
+          Button(action: showEarlier) {
+            Text(verbatim: t("transactions.showEarlier"))
+              .secondaryInk()
+          }
+          .buttonStyle(.plain)
+        } else {
+          Button(t("transactions.showEarlier"), action: showEarlier)
+            .buttonStyle(.link)
+        }
       }
-      .appFont(.callout)
-      .padding(.horizontal, 12)
+      .appFont(isMac ? .caption : .callout)
+      .padding(.horizontal, isMac ? OperationsMetrics.rowHorizontal : 12)
       .padding(.vertical, 6)
     }
     .accessibilityElement(children: .contain)

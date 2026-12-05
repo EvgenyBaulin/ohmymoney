@@ -381,7 +381,7 @@ private struct CategoryCell: View {
   var body: some View {
     switch item.category {
     case .one(let path):
-      Text(verbatim: CategoryPathText.text(path, language: environment.language))
+      Text(verbatim: categoryName(path))
     case .several:
       SeveralText()
     case .none:
@@ -391,6 +391,13 @@ private struct CategoryCell: View {
           .secondaryInk()
       }
     }
+  }
+
+  private func categoryName(_ path: CategoryPath) -> String {
+    let name = path.names.last ?? ""
+    return path.archived
+      ? environment.language.format("common.archivedName", name)
+      : name
   }
 }
 
