@@ -180,7 +180,7 @@ final class TouchScreensPictureTests: XCTestCase {
       idiom == .pad
       ? AnyView(PadOverviewTitleActions(deps: deps, screen: screen))
       : AnyView(
-        OverviewTitleActions(deps: deps, screen: screen))
+        OverviewTitleActions(deps: deps, screen: screen, router: PhoneRouter()))
     return OverviewView(actions: OperationActions(), screen: screen)
       .environment(\.overviewEditsInChrome, true)
       .environment(\.overviewTitleRow, OverviewTitleRow(title: title, trailing: trailing))

@@ -75,81 +75,7 @@ struct PhoneActionsMenu: View {
   var body: some View {
     let environment = deps.environment
     Menu {
-      Button {
-        NotificationCenter.default.post(name: .showQuestionSheet, object: nil)
-      } label: {
-        Label {
-          Text(verbatim: QuestionsText.t("questions.sheet.title", environment))
-        } icon: {
-          Image(systemName: "questionmark.bubble")
-        }
-      }
-      Divider()
-      Button {
-        deps.store.undo()
-      } label: {
-        Label {
-          Text(verbatim: environment.language("action.undo"))
-        } icon: {
-          Image(systemName: "arrow.uturn.backward")
-        }
-      }
-      .disabled(!deps.store.canUndo)
-      Button {
-        environment.amounts.toggle()
-      } label: {
-        Label {
-          Text(verbatim: PrivacyCommands.amountsTitle(environment))
-        } icon: {
-          Image(systemName: environment.amounts.hidesAmounts ? "eye" : "eye.slash")
-        }
-      }
-      Button {
-        deps.compute.run()
-      } label: {
-        Label {
-          Text(verbatim: environment.language("action.recompute"))
-        } icon: {
-          Image(systemName: "arrow.clockwise")
-        }
-      }
-      Divider()
-      Button {
-        environment.showsReconciliation = true
-      } label: {
-        Label {
-          Text(verbatim: environment.language("action.reconcile"))
-        } icon: {
-          Image(systemName: "checkmark.seal")
-        }
-      }
-      Button {
-        environment.showsTrip = true
-      } label: {
-        Label {
-          Text(verbatim: TravelText.t("travel.start.button", environment))
-        } icon: {
-          Image(systemName: "airplane")
-        }
-      }
-      Button {
-        router.open(screen: .analytics)
-      } label: {
-        Label {
-          Text(verbatim: environment.language("window.analytics"))
-        } icon: {
-          Image(systemName: "chart.xyaxis.line")
-        }
-      }
-      Button {
-        router.open(screen: .reports)
-      } label: {
-        Label {
-          Text(verbatim: environment.language("window.reports"))
-        } icon: {
-          Image(systemName: "tablecells")
-        }
-      }
+      items
     } label: {
       // The round button of the design: the card colour, a hairline, 44 pt to touch.
       Image(systemName: "ellipsis")
@@ -160,6 +86,86 @@ struct PhoneActionsMenu: View {
         .overlay { Circle().strokeBorder(surfaces.cardBorder, lineWidth: 0.5) }
         .accessibilityLabel(
           Text(verbatim: environment.language("phone.tab.more", table: "Phone")))
+    }
+  }
+
+  @ViewBuilder
+  var items: some View {
+    let environment = deps.environment
+    Button {
+      NotificationCenter.default.post(name: .showQuestionSheet, object: nil)
+    } label: {
+      Label {
+        Text(verbatim: QuestionsText.t("questions.sheet.title", environment))
+      } icon: {
+        Image(systemName: "questionmark.bubble")
+      }
+    }
+    Divider()
+    Button {
+      deps.store.undo()
+    } label: {
+      Label {
+        Text(verbatim: environment.language("action.undo"))
+      } icon: {
+        Image(systemName: "arrow.uturn.backward")
+      }
+    }
+    .disabled(!deps.store.canUndo)
+    Button {
+      environment.amounts.toggle()
+    } label: {
+      Label {
+        Text(verbatim: PrivacyCommands.amountsTitle(environment))
+      } icon: {
+        Image(systemName: environment.amounts.hidesAmounts ? "eye" : "eye.slash")
+      }
+    }
+    Button {
+      deps.compute.run()
+    } label: {
+      Label {
+        Text(verbatim: environment.language("action.recompute"))
+      } icon: {
+        Image(systemName: "arrow.clockwise")
+      }
+    }
+    Divider()
+    Button {
+      environment.showsReconciliation = true
+    } label: {
+      Label {
+        Text(verbatim: environment.language("action.reconcile"))
+      } icon: {
+        Image(systemName: "checkmark.seal")
+      }
+    }
+    Button {
+      environment.showsTrip = true
+    } label: {
+      Label {
+        Text(verbatim: TravelText.t("travel.start.button", environment))
+      } icon: {
+        Image(systemName: "airplane")
+      }
+    }
+    Button {
+      router.open(screen: .analytics)
+    } label: {
+      Label {
+        Text(verbatim: environment.language("window.analytics"))
+      } icon: {
+        Image(systemName: "chart.xyaxis.line")
+      }
+    }
+    Button {
+      router.open(screen: .reports)
+    } label: {
+      Label {
+        Text(verbatim: environment.language("window.reports"))
+      } icon: {
+        Image(systemName: "tablecells")
+      }
     }
   }
 }
