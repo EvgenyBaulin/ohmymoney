@@ -285,10 +285,15 @@ struct DebtsBoardView: View {
           .accessibilityAddTraits(.isHeader)
         Spacer(minLength: 8)
         Button(action: create) {
-          Image(systemName: "plus")
-            .font(.system(size: 20, weight: .regular))  // font-fixed: the 24 pt «+» of the bar
-            .frame(width: 24, height: 24)
-            .foregroundStyle(theme.accentDefault)
+          HStack(spacing: 6) {
+            Text(verbatim: t("debts.phone.new"))
+              .appFont(.system(size: 15, weight: .medium))
+              .foregroundStyle(theme.accentContent)
+            Image(systemName: "plus")
+              .font(.system(size: 20, weight: .regular))  // font-fixed: the 24 pt «+» of the bar
+              .frame(width: 24, height: 24)
+              .foregroundStyle(theme.contentPrimary)
+          }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: t("debts.new")))
