@@ -286,7 +286,7 @@ struct DebtsBoardView: View {
         Spacer(minLength: 8)
         Button(action: create) {
           Image(systemName: "plus")
-            .appFont(AppFont.system(size: 20, weight: .regular))
+            .font(.system(size: 20, weight: .regular))  // font-fixed: the 24 pt «+» of the bar
             .frame(width: 24, height: 24)
             .foregroundStyle(theme.accentDefault)
         }
@@ -368,7 +368,7 @@ private struct KindIcon: View {
 
   var body: some View {
     Image(systemName: symbol)
-      .appFont(AppFont.system(size: glyph * 0.8, weight: .medium))
+      .font(.system(size: glyph * 0.8, weight: .medium))  // font-fixed: the glyph of a fixed circle
       .frame(width: glyph, height: glyph)
       .foregroundStyle(ink)
       .frame(width: size, height: size)
