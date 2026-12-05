@@ -8,6 +8,8 @@ struct SummaryAnnouncementCard: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
 
+  var weekQuestionOnly = false
+
   @State private var model = SummariesModel(store: nil)
 
   private func t(_ key: String) -> String { environment.language(key, table: "Summaries") }
@@ -29,38 +31,40 @@ struct SummaryAnnouncementCard: View {
   @ViewBuilder private func card(_ said: SummaryAnnouncement) -> some View {
     switch said {
     case .summary(let id):
-      HStack(spacing: 12) {
-        Image(systemName: "text.badge.checkmark")
-          .appFont(.title2)
-          .foregroundStyle(Color.accentColor)
-          .accessibilityHidden(true)
-        Text(verbatim: headline(of: id))
-          .appFont(.headline)
-          .frame(maxWidth: .infinity, alignment: .leading)
-        Button {
-          open(id)
-        } label: {
+      if !weekQuestionOnly {
+        HStack(spacing: 12) {
+          Image(systemName: "text.badge.checkmark")
+            .appFont(.title2)
+            .foregroundStyle(Color.accentColor)
+            .accessibilityHidden(true)
+          Text(verbatim: headline(of: id))
+            .appFont(.headline)
+            .frame(maxWidth: .infinity, alignment: .leading)
+          Button {
+            open(id)
+          } label: {
+            #if os(iOS)
+              PhoneSmallButtonLabel(title: t("summaries.ready.open"), prominent: true)
+            #else
+              Text(verbatim: t("summaries.ready.open"))
+            #endif
+          }
           #if os(iOS)
-            PhoneSmallButtonLabel(title: t("summaries.ready.open"), prominent: true)
+            .buttonStyle(.plain)
+            .phoneTouchLayout(height: 25)
+            .accessibilityLabel(Text(verbatim: t("summaries.ready.open")))
           #else
-            Text(verbatim: t("summaries.ready.open"))
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
           #endif
+          .accessibilityIdentifier("summaries.open")
+          dismissButton { model.markShown(id) }
         }
-        #if os(iOS)
-          .buttonStyle(.plain)
-          .phoneTouchLayout(height: 25)
-          .accessibilityLabel(Text(verbatim: t("summaries.ready.open")))
-        #else
-          .buttonStyle(.borderedProminent)
-          .controlSize(.small)
-        #endif
-        .accessibilityIdentifier("summaries.open")
-        dismissButton { model.markShown(id) }
+        .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+        .contentCard()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("summaries.card")
       }
-      .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
-      .contentCard()
-      .accessibilityElement(children: .contain)
-      .accessibilityIdentifier("summaries.card")
     case .weekQuestion(let week):
       VStack(alignment: .leading, spacing: 8) {
         HStack {

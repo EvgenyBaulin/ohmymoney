@@ -41,6 +41,44 @@ final class OverviewDoNowTests: XCTestCase {
     if let directory { try? FileManager.default.removeItem(at: directory) }
   }
 
+  func testDueNoticesHaveTheirOwnActionsEvenWhenThreeTasksAlreadyWait() throws {
+    let waiting = snapshot([try entry(daysAgo: 1, categorized: false)])
+    let base = OverviewDoNow.list(snapshot: waiting, environment: environment)
+    let notices = WhatToDoNow.includingNotices(
+      in: base, summaryDue: true, reconciliationDifference: AmountE4(raw: -10_000))
+    XCTAssertEqual(notices.items.suffix(2).map(\.action), [.summary, .reconciliation])
+    XCTAssertEqual(notices.items.prefix(base.items.count), base.items[...])
+    XCTAssertEqual(notices.more, base.more)
+  }
+
+  func testMonthSummaryDueAppearsInOverviewList() {
+    let list = OverviewDoNow.list(
+      snapshot: snapshot([]), environment: environment,
+      summary: SummaryID(kind: .month, key: "2026-10"))
+    XCTAssertEqual(list.items.last?.action, .summary)
+  }
+
+  func testNoNoticeIsAddedWhenSummaryIsNotDueAndDifferenceIsZero() throws {
+    let base = OverviewDoNow.list(snapshot: snapshot([]), environment: environment)
+    XCTAssertEqual(
+      WhatToDoNow.includingNotices(in: base, summaryDue: false, reconciliationDifference: .zero),
+      base)
+  }
+
+  func testPadOverviewAt1366KeepsThreeColumnsAndBreakdownAfterDebtPair() {
+    XCTAssertEqual(PadLayout.overviewColumns(forWidth: 1366), 3)
+    let cells: [OverviewGridItem] = [
+      .cell(.single(.monthToDate)), .cell(.single(.freeMoney)), .cell(.single(.canSave)),
+      .cell(.pair(.owedToMe, .iOwe)),
+    ]
+    let arranged = OverviewGroupedGrid.arranged(
+      cells, extras: [.freeSumParts], idiom: .pad, columns: 3)
+    XCTAssertEqual(OverviewGridItem.rows(arranged, columns: 3).map(\.count), [3, 2])
+    XCTAssertEqual(arranged.last, .freeSumParts)
+    XCTAssertTrue(OverviewCellView.sharesCard(.pair(.owedToMe, .iOwe), idiom: .pad, editing: false))
+    XCTAssertEqual(OverviewPageMetrics.pad.doNowBesideMain, 440)
+  }
+
   private func entry(
     daysAgo: Int, categorized: Bool = true, statementOf account: UUID? = nil
   ) throws -> TransactionEntry {
@@ -71,11 +109,23 @@ final class OverviewDoNowTests: XCTestCase {
       version: DataVersion(load: 0))
   }
 
+  /// Whether a finished month's summary waits to be opened: then it alone brings the card.
+  private func summaryWaits(_ snapshot: DataSnapshot) -> Bool {
+    if case .summary = SummariesModel(environment: environment)
+      .announcement(ledger: snapshot.ledger, today: snapshot.today)
+    {
+      return true
+    }
+    return false
+  }
+
   /// Nothing waits: the list is empty and Overview puts no card in its grid.
   func testWithNothingToDoThereIsNoCard() throws {
     let calm = snapshot([try entry(daysAgo: 1), try entry(daysAgo: 30)])
     XCTAssertTrue(OverviewDoNow.list(snapshot: calm, environment: environment).isEmpty)
-    XCTAssertFalse(OverviewGroupedGrid.extras(calm, environment).contains(.doNow))
+    // A month summary not yet opened is itself a thing to do; nothing else waits here.
+    XCTAssertEqual(
+      OverviewGroupedGrid.extras(calm, environment).contains(.doNow), summaryWaits(calm))
     XCTAssertFalse(OverviewGroupedGrid.extras(nil, environment).contains(.doNow))
   }
 
@@ -118,7 +168,8 @@ final class OverviewDoNowTests: XCTestCase {
     XCTAssertEqual(open.items.map(\.action), [.load], "uncovered, the account asks")
     let covered = shown.presented(hiding: HiddenAccounts(ids: [hidden]))
     XCTAssertTrue(OverviewDoNow.list(snapshot: covered, environment: environment).isEmpty)
-    XCTAssertFalse(OverviewGroupedGrid.extras(covered, environment).contains(.doNow))
+    XCTAssertEqual(
+      OverviewGroupedGrid.extras(covered, environment).contains(.doNow), summaryWaits(covered))
   }
 
   /// An archived account asks for no statement, an open one does.

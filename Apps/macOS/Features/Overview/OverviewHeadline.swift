@@ -97,30 +97,31 @@ struct OverviewHeadlineCard: View {
         usualDailyRub: UsualDailySpending(ledger: snapshot.ledger, today: snapshot.today).average)
     {
       MainCard(stripe: OverviewHeadline.stripe(content.tone, in: surfaces)) {
-        HStack(alignment: .top, spacing: 8) {
-          VStack(alignment: .leading, spacing: StyleMetrics.mainCardLineGap) {
+        VStack(alignment: .leading, spacing: StyleMetrics.mainCardLineGap) {
+          HStack(alignment: .top, spacing: 8) {
             Text(verbatim: content.caption)
               .appFont(StyleType.mainCaption)
               .foregroundStyle(surfaces.secondary)
-            Text(verbatim: content.title)
-              .appFont(Self.figureFont(LayoutIdiom.resolved(idiom)))
-              .foregroundStyle(surfaces.primary)
-              .fixedSize(horizontal: false, vertical: true)
-              .accessibilityIdentifier("overview.hero.figure")
-            Text(
-              verbatim: OverviewHero.line(
-                content.line,
-                partHidden: OverviewPartHidden.shows(.freeMoney, covered: snapshot.coveredAccounts)
-                  ? environment.language("privacy.partHidden", table: "PrivacyScreens") : nil)
-                ?? content.line
-            )
-            .appFont(StyleType.mainLine)
-            .foregroundStyle(surfaces.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            StatusLabel(tone: content.tone, text: content.verdict)
           }
-          Spacer(minLength: 4)
-          StatusLabel(tone: content.tone, text: content.verdict)
+          Text(verbatim: content.title)
+            .appFont(Self.figureFont(LayoutIdiom.resolved(idiom)))
+            .foregroundStyle(surfaces.primary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("overview.hero.figure")
+          Text(
+            verbatim: OverviewHero.line(
+              content.line,
+              partHidden: OverviewPartHidden.shows(.freeMoney, covered: snapshot.coveredAccounts)
+                ? environment.language("privacy.partHidden", table: "PrivacyScreens") : nil)
+              ?? content.line
+          )
+          .appFont(StyleType.mainLine)
+          .foregroundStyle(surfaces.secondary)
+          .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
       }
       .accessibilityElement(children: .contain)
       .accessibilityIdentifier("screen.hero")

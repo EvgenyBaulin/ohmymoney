@@ -111,6 +111,7 @@ struct OperationsScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       header
+      LastRecordLine()
       HStack(spacing: 0) {
         content
           .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -983,7 +984,9 @@ struct OperationsSearchButton: View {
     }
     .buttonStyle(.plain)
     .phoneTouchLayout(height: side, width: side)
-    .accessibilityLabel(Text(verbatim: environment.language("transactions.search", table: "Transactions")))
+    .accessibilityLabel(
+      Text(verbatim: environment.language("transactions.search", table: "Transactions"))
+    )
     .accessibilityIdentifier("operations.searchButton")
   }
 }
