@@ -178,7 +178,7 @@ enum PhoneScreenRegistry {
             \.overviewTitleRow,
             OverviewTitleRow(
               title: environment.language("section.overview"),
-              trailing: AnyView(OverviewTitleActions(deps: deps, screen: screen)))
+              trailing: AnyView(OverviewTitleActions(deps: deps, screen: screen, router: router)))
           )
           .toolbarVisibility(.hidden, for: .navigationBar)
           .navigationBarTitleDisplayMode(.inline)

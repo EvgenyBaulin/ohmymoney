@@ -43,6 +43,7 @@ enum PhoneMetrics {
   // The round «+» (Figma 628:52359): 56, its glyph 16.9667 of 26 (Figma 561:99260), the shadow
   // 0 / 4 / 8 at 16 %, 10 above the bar and 16 from the right edge.
   static let plusDiameter: CGFloat = 56
+  static let plusIconSize: CGFloat = 26  // Figma 628:52359
   static let plusGap: CGFloat = 10
   static let plusShadowOpacity: Double = 0.16
   static let plusShadowRadius: CGFloat = 8

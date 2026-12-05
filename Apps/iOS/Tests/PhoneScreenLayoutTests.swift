@@ -57,6 +57,25 @@ final class PhoneScreenLayoutTests: XCTestCase {
     }
   }
 
+  func testOverviewHeaderHasOneActionWithAFingerTargetAt375AndAX5() throws {
+    harness.environment.theme.fontSize = .system
+    harness.contentSize = .accessibilityExtraExtraExtraLarge
+    let title = harness.environment.language("overview.edit", table: "Overview")
+    let screen = OverviewScreen()
+    let shown = harness.host(
+      PhoneScreenHeader(title: harness.environment.language("section.overview")) {
+        OverviewTitleActions(deps: harness.deps, screen: screen, router: PhoneRouter())
+      }, size: PhoneSize.narrow)
+    defer { harness.close(shown.window) }
+    let controls = harness.leaves(of: shown.window).filter(\.isControl)
+    XCTAssertEqual(controls.count, 1)
+    let edit = try XCTUnwrap(controls.first { $0.label == title })
+    XCTAssertGreaterThanOrEqual(edit.frame.width, 44 - 0.5)
+    XCTAssertGreaterThanOrEqual(edit.frame.height, 44 - 0.5)
+    XCTAssertGreaterThanOrEqual(edit.frame.minX, 0)
+    XCTAssertLessThanOrEqual(edit.frame.maxX, 375)
+  }
+
   func testEveryScreenFitsAPhone375WideAtTheUsualTextSize() {
     executionTimeAllowance = 300
     walk(size: PhoneSize.narrow)
