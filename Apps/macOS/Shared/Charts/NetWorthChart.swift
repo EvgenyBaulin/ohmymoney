@@ -243,6 +243,7 @@ struct NetWorthAreaChart: View {
   let spoken: (NetWorthChartPoint) -> String
   /// The height of the plot: 120 on every frame.
   var height: CGFloat = 120
+  var topInset = false
   @State private var hovered: Int?
 
   /// The hollow circle of «now»: 10 across, a 2 pt ring.
@@ -315,7 +316,7 @@ struct NetWorthAreaChart: View {
     }
     .chartXSelection(value: $hovered)
     .chartXScale(domain: model.domain, range: .plotDimension(padding: Self.edgePadding))
-    .chartYScale(domain: floor...high)
+    .chartYScale(domain: floor...(topInset ? high + max((high - low) / 5, 1) : high))
     .chartXAxis(.hidden)
     .chartYAxis {
       AxisMarks(values: .automatic(desiredCount: 4)) { _ in

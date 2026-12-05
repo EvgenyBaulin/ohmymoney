@@ -86,7 +86,7 @@ final class CapitalFigmaTests: SectionFigmaHarness {
       "capital.shares.deposits", "capital.shares.assets", "capital.shares.owedToMe",
       "capital.details.title", "capital.assets.valuedShort", "capital.chart.yearShort",
       "capital.chart.today", "capital.cushion.goal", "capital.cushion.lasts",
-      "capital.cushion.monthly",
+      "capital.cushion.monthly", "capital.more",
     ]
     for choice in [AppLanguage.Choice.russian, .english] {
       environment.language.choice = choice
@@ -143,6 +143,42 @@ final class CapitalFigmaTests: SectionFigmaHarness {
 
     // The ring of the shares and its legend.
     XCTAssertNotNil(find("capital.shares.accounts", in: window), "the legend names the accounts")
+  }
+
+  func testMacBlockOrderInHostingView() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    try TestEnvironment.requireScreen(width: 1_208, height: 900)
+    let root = CapitalView()
+      .environment(\.layoutIdiom, .mac)
+      .environment(\.windowWidth, 1_208)
+      .appDependencies(deps)
+      .defaultAppStorage(defaults)
+    let window = NSWindow(
+      contentRect: CGRect(x: 0, y: 0, width: 1_208, height: 900),
+      styleMask: [.titled, .closable], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = NSHostingView(rootView: root)
+    windows.append(window)
+    window.orderFront(nil)
+    settle(window)
+    try waitUntilStill(["screen.hero", "capital.chart", "capital.assets"], in: window)
+
+    let title = try frame(of: "capital.title", in: window)
+    let hero = try frame(of: "screen.hero", in: window)
+    let shares = try frame(of: "capital.shares", in: window)
+    let assets = try frame(of: "capital.assets", in: window)
+    let chart = try frame(of: "capital.chart", in: window)
+    let cushion = try frame(of: "cushion.section", in: window)
+    let details = try frame(of: "capital.more", in: window)
+    XCTAssertGreaterThan(title.minY, hero.maxY)
+    XCTAssertEqual(hero.height, 135, accuracy: 2)
+    XCTAssertEqual(hero.maxY, chart.maxY, accuracy: 1)
+    XCTAssertGreaterThan(hero.minY, shares.maxY)
+    XCTAssertGreaterThan(shares.minY, assets.maxY)
+    XCTAssertGreaterThan(chart.minY, cushion.maxY)
+    XCTAssertGreaterThan(assets.minY, details.maxY)
+    XCTAssertLessThan(hero.maxX, chart.minX)
+    XCTAssertNotNil(find("capital.newOperation", in: window))
   }
 
   func testThePhoneStacksTheCardsInTheOrderOfItsFrame() throws {
