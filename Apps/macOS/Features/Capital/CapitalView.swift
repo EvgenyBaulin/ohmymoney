@@ -116,7 +116,9 @@ struct CapitalView: View {
       if design == .phone {
         column([hero, months, shares, cushion, assets] + extras)
       } else {
-        column([hero, months, shares, cushion, assets, AnyView(details(model: model, extras: extras))])
+        column([
+          hero, months, shares, cushion, assets, AnyView(details(model: model, extras: extras)),
+        ])
       }
     }
   }

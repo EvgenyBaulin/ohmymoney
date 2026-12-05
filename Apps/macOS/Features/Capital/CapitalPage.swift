@@ -134,7 +134,8 @@ struct CapitalHeroCard: View {
       // Small captions keep the theme's ink opaque; fading it loses contrast on the gradient.
       Text(
         verbatim: CapitalText.t(
-          design == .phone && model?.hasOwedToMe == true ? "capital.title.withOwed" : "capital.title", environment)
+          design == .phone && model?.hasOwedToMe == true
+            ? "capital.title.withOwed" : "capital.title", environment)
       )
       .appFont(.system(size: 12, weight: .medium))
       Text(verbatim: model.map { environment.money.rounded($0.net) } ?? "—")
@@ -164,7 +165,11 @@ struct CapitalHeroCard: View {
       }
     }
     .foregroundStyle(Color(theme.palette.heroText))
-    .frame(maxWidth: .infinity, minHeight: design == .phone ? nil : CapitalMetrics.wideHeroHeight - 2 * CapitalMetrics.heroPadding, alignment: .leading)
+    .frame(
+      maxWidth: .infinity,
+      minHeight: design == .phone
+        ? nil : CapitalMetrics.wideHeroHeight - 2 * CapitalMetrics.heroPadding, alignment: .leading
+    )
     .padding(CapitalMetrics.heroPadding)
     .background(
       LinearGradient(
