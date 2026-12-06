@@ -156,7 +156,7 @@ final class PhoneEditorFitTests: XCTestCase {
     XCTAssertEqual(FieldPlateMetrics.labelGap, 6)
   }
 
-  func testPhoneSheetKeepsTheFigmaFieldPairs() throws {
+  func testPhoneSheetKeepsTheFourFigmaRows() throws {
     let editor = TransactionEditorModel(entry: try savedOperation(), environment: environment)
     let window = host(
       DetailsPanel(model: editor.draft, phoneSheet: true, arrangement: .column),
@@ -173,11 +173,10 @@ final class PhoneEditorFitTests: XCTestCase {
         "«\(name)» among \(all.map(\.label))")
     }
     let rows = [
-      ["Категория", "Подкатегория"],
-      ["На кого", "Место"],
-      ["Событие", "Цель"],
-      ["Дата", "Валюта"],
-      ["Курс", "Комментарий"],
+      ["Сумма", "Дата"],
+      ["Категория", "Оценка"],
+      ["Счёт или карта", "Место"],
+      ["Комментарий"],
     ]
     var previousBottom: CGFloat = 0
     for row in rows {
@@ -190,14 +189,30 @@ final class PhoneEditorFitTests: XCTestCase {
       }
       previousBottom = frames.map(\.maxY).max() ?? previousBottom
     }
-    let left = try frame("Категория"), right = try frame("Подкатегория")
-    XCTAssertEqual(right.minX - left.minX, (402 - 8) / 2 + 8, accuracy: 1)
+    // The second column starts at the middle of the sheet: two equal columns 12 apart.
+    let left = try frame("Сумма"), right = try frame("Дата")
+    XCTAssertEqual(right.minX - left.minX, (402 - 12) / 2 + 12, accuracy: 1)
+  }
+
+  func testPhoneEditorOfSavedOperationKeepsItsOwnFields() throws {
+    let editor = TransactionEditorModel(entry: try savedOperation(), environment: environment)
+    let window = host(
+      DetailsPanel(model: editor.draft, phoneSheet: true, arrangement: .column),
+      size: CGSize(width: 402, height: 2200))
+    let labels = elements(in: window).map(\.label)
+    XCTAssertTrue(labels.contains("Сумма"), "the amount keeps its field: \(labels)")
+    XCTAssertTrue(labels.contains("Разовое"), "«Разовое» stays: \(labels)")
+    XCTAssertFalse(
+      labels.contains(environment.language("entry.phone.title", table: "Entry")),
+      "the new-record title does not belong to the editor")
   }
 
   func testNewPhonePanelFigmaBlocksAreInOrder() throws {
     let model = EntryDraftModel(environment: environment)
     let window = host(
-      DetailsPanel(model: model, phoneSheet: true, offersTransfer: true, showsSave: true),
+      DetailsPanel(
+        model: model, phoneSheet: true, newRecordSheet: true, offersTransfer: true,
+        showsSave: true),
       size: CGSize(width: 402, height: 1800))
     let all = elements(in: window)
     func frame(label: String) throws -> CGRect {

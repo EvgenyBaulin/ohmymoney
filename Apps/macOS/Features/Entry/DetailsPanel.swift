@@ -36,6 +36,9 @@ struct DetailsPanel: View {
   @State private var asksPhoneDate = false
   @State private var phoneMode: PhoneEntryMode?
   var phoneSheet = false
+  /// The iPhone sheet of a NEW record from the entry line, drawn as Figma 6:90281 does. The
+  /// editor of a saved operation keeps `phoneSheet` alone and its own plates.
+  var newRecordSheet = false
   /// The Mac's edit sheet, laid out as Figma 6:141379 draws it: pairs of plates, and what the
   /// design does not show folded into «Дополнительно».
   var macSheet = false
@@ -546,11 +549,22 @@ struct DetailsPanel: View {
   private var macPairs: Bool { macSheet && platesShown && model.transfer == nil }
 
   /// The pairs of plates of the design: the phone's sheet and the Mac's.
-  private var pairLayout: Bool { phonePlates || macPairs }
+  private var pairLayout: Bool { phonePlates || phoneEditorPlates || macPairs }
 
+  /// The new-record sheet of the design (`newRecordSheet`), on a phone only.
   private var phonePlates: Bool {
     #if os(iOS)
-      phoneSheet && UIDevice.current.userInterfaceIdiom == .phone
+      newRecordSheet && UIDevice.current.userInterfaceIdiom == .phone
+    #else
+      false
+    #endif
+  }
+
+  /// The phone's editor of a saved operation: grey plates in pairs, as before the new sheet.
+  private var phoneEditorPlates: Bool {
+    #if os(iOS)
+      phoneSheet && !newRecordSheet && model.editsSavedOperation
+        && UIDevice.current.userInterfaceIdiom == .phone
     #else
       false
     #endif
@@ -563,7 +577,7 @@ struct DetailsPanel: View {
     } else {
       VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
         pairGrid
-        macOutsideFold
+        if phoneEditorPlates { phoneEditorExtras } else { macOutsideFold }
       }
     }
   }
@@ -635,6 +649,29 @@ struct DetailsPanel: View {
       if let refusal = model.shownRefusalKey { phoneMessage(t(refusal)) }
       if let failure = model.creationFailureKey { phoneMessage(t(failure)) }
       if let phoneError { phoneMessage(phoneError) }
+    }
+  }
+
+  private var phoneEditorExtras: some View {
+    VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
+      fields {
+        ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
+          switch field {
+          case .amount: amountExtras
+          case .category: categoryExtras
+          case .account: accountExtras
+          case .quality, .date, .place: EmptyView()
+          case .note:
+            oneOffRow
+            if hasWarranty { warrantyRow }
+            purchaseRow
+            merchantCodeRow
+            taxDeductionRow
+          default: rows(for: field)
+          }
+        }
+        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+      }
     }
   }
 

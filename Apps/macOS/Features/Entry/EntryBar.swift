@@ -1452,7 +1452,8 @@ struct EntryBar<Accessory: View>: View {
           // stands at the end of the row of the kinds, as the design draws it: it belongs to the
           // floating panel, not to `DetailsPanel`, whose edit sheet has buttons of its own.
           DetailsPanel(
-            model: model, phoneSheet: idiom == .phone, submit: save, offersTransfer: true,
+            model: model, phoneSheet: idiom == .phone, newRecordSheet: idiom == .phone,
+            submit: save, offersTransfer: true,
             headerTrailing: AnyView(panelCloseCluster), showsSave: true
           )
           .padding(.trailing, idiom == .phone ? 0 : 4)
