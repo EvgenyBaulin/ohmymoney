@@ -169,11 +169,13 @@ enum CalendarText {
     "calendar.scope", "calendar.scope.month", "calendar.scope.week", "calendar.today",
     "calendar.previous", "calendar.next", "calendar.spent", "calendar.nothingSpent",
     "calendar.level.higher", "calendar.level.muchHigher", "calendar.plannedOut",
-    "calendar.plannedIn", "calendar.plansWithoutRate", "calendar.usual", "calendar.lowData",
+    "calendar.plannedIn", "calendar.plans.byDay", "calendar.plansWithoutRate", "calendar.usual",
+    "calendar.lowData",
     "calendar.atTodaysRate", "calendar.planned", "calendar.payment", "calendar.income",
     "calendar.day.empty", "calendar.open", "calendar.total", "calendar.upcoming",
     "calendar.upcoming.none",
     "calendar.legend.level",
+    "calendar.week.spent",
   ]
 
   static func t(_ key: String, _ environment: AppEnvironment) -> String {

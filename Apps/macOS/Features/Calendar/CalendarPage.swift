@@ -9,6 +9,8 @@ enum CalendarMetrics {
   /// top; the marks of its plans 12, 4 from the left, at the foot (47 of 63), 2 apart.
   static let cell: CGFloat = 63
   static let padCell: CGFloat = 71
+  static let phoneCell: CGFloat = 43  // Figma 5:7471
+  static let columns = 7
   static let cellGap: CGFloat = 4
   static let cellRadius: CGFloat = 8
   static let numberLeading: CGFloat = 4
@@ -41,9 +43,56 @@ enum CalendarMetrics {
   /// The side of a day in a grid `width` wide: 63 at most, smaller when seven of them and their
   /// gaps do not fit.
   static func cellSide(forWidth width: CGFloat, idiom: LayoutIdiom = .mac) -> CGFloat {
-    let largest = idiom == .pad ? padCell : cell
+    let largest = idiom == .pad ? padCell : idiom == .phone ? phoneCell : cell
     guard width > 0 else { return largest }
-    return min(largest, ((width - 6 * cellGap) / 7).rounded(.down))
+    return min(largest, ((width - CGFloat(columns - 1) * cellGap) / CGFloat(columns)).rounded(.down))
+  }
+}
+
+enum CalendarWeekMetrics {
+  static let macStackGap: CGFloat = 12  // Figma 6:132055
+  static let macCardGap: CGFloat = 10  // Figma 6:132055
+  static let macCardPadding: CGFloat = 16  // Figma 6:132055
+  static let macCardContentGap: CGFloat = 6  // Figma 6:132055
+  static let macCardMinimumHeight: CGFloat = 40  // Figma 6:132055
+  static let macTitleFontSize: CGFloat = 15  // Figma 6:132055
+  static let macBodyFontSize: CGFloat = 13  // Figma 6:132055
+  static let macLevelFontSize: CGFloat = 12  // Figma 6:132055
+  static let macSummaryFontSize: CGFloat = 13  // Figma 6:132055
+  static let macControlFontSize: CGFloat = 11  // Figma 6:132055
+  static let macControlGap: CGFloat = 8  // Figma 6:132055
+  static let macControlHorizontalPadding: CGFloat = 16  // Figma 6:132055
+  static let macControlVerticalPadding: CGFloat = 8  // Figma 6:132055
+  static let macControlRadius: CGFloat = 8  // Figma 6:132055
+  static let ipadColumnGap: CGFloat = 16  // Figma 6:132637
+  static let ipadCardPadding: CGFloat = 16  // Figma 6:132637
+  static let ipadCardContentGap: CGFloat = 10  // Figma 6:132637
+  static let ipadChipGap: CGFloat = 6  // Figma 6:132637
+  static let ipadSummaryFontSize: CGFloat = 12  // Figma 6:132637
+  static let ipadChipHeight: CGFloat = 28  // Figma 6:132637
+  static let ipadChipRadius: CGFloat = 14  // Figma 6:132637
+  static let ipadChipWidth: CGFloat = 40  // Figma 6:132637
+
+  static func ipadColumnWidth(contentWidth: CGFloat) -> CGFloat {
+    max(0, (contentWidth - ipadColumnGap) / 2)
+  }
+}
+
+enum CalendarPlansMetrics {
+  static let columnGap: CGFloat = 16  // Figma 61:91361
+  static let leftColumn: CGFloat = 700  // Figma 61:91361
+  static let iconWidth: CGFloat = 26  // Figma 61:91361
+  static let iconHeight: CGFloat = 22  // Figma 61:91361
+  static let iconGap: CGFloat = 8  // Figma 61:91361
+  static let titleFontSize: CGFloat = 13  // Figma 61:91361
+  static let detailFontSize: CGFloat = 11  // Figma 61:91361
+  static let figureFontSize: CGFloat = 13  // Figma 61:91361
+  static let minimumRowHeight: CGFloat = 24  // Figma 61:91361
+  static let totalFontSize: CGFloat = 12  // Figma 61:91361
+  static let totalRowHeight: CGFloat = 18  // Figma 61:91361
+
+  static func leftColumnWidth(contentWidth: CGFloat) -> CGFloat {
+    min(leftColumn, max(0, contentWidth - columnGap))
   }
 }
 
@@ -53,7 +102,9 @@ enum CalendarType {
   static func number(chosen: Bool) -> AppFont {
     .system(size: 11, weight: chosen ? .bold : .medium).monospacedDigit()
   }
-  static let weekday = AppFont.system(size: 11)
+  static func weekday(_ idiom: LayoutIdiom) -> AppFont {
+    .system(size: idiom == .phone ? 10 : 11)
+  }
   static let legend = AppFont.system(size: 11)
 }
 
@@ -149,7 +200,7 @@ struct CalendarGridCell: View {
           .padding(.top, CalendarMetrics.numberTop - (isChosen ? CalendarMetrics.chosenEdge : 0))
         if let symbol = CalendarText.symbol(of: day.level) {
           Image(systemName: symbol)
-            .font(.system(size: 9, weight: .semibold))  // font-fixed: a mark of a fixed cell
+            .appFont(.system(size: 9, weight: .semibold))
             .foregroundStyle(theme.contentWarning)
             .padding(4)
             .frame(maxWidth: .infinity, alignment: .topTrailing)
@@ -188,18 +239,18 @@ struct CalendarGridCell: View {
       HStack(spacing: CalendarMetrics.markGap) {
         ForEach(kinds, id: \.self) { kind in
           Image(systemName: CalendarMark.symbol(kind))
-            .font(.system(size: CalendarMetrics.mark - 1))  // font-fixed: a mark of a fixed cell
+            .appFont(.system(size: CalendarMetrics.mark - 1))
             .foregroundStyle(CalendarMark.ink(kind, theme))
             .frame(width: CalendarMetrics.mark, height: CalendarMetrics.mark)
         }
         if hasBirthday {
           Image(systemName: "gift")
-            .font(.system(size: CalendarMetrics.mark - 2))  // font-fixed: a mark of a fixed cell
+            .appFont(.system(size: CalendarMetrics.mark - 2))
             .secondaryInk()
         }
         if hasNote {
           Image(systemName: "note.text")
-            .font(.system(size: CalendarMetrics.mark - 2))  // font-fixed: a mark of a fixed cell
+            .appFont(.system(size: CalendarMetrics.mark - 2))
             .secondaryInk()
         }
       }
@@ -255,7 +306,7 @@ struct CalendarGridCard: View {
         HStack(spacing: CalendarMetrics.cellGap) {
           ForEach(calendar.weekdays, id: \.self) { weekday in
             Text(verbatim: environment.dates.shortWeekday(weekday))
-              .appFont(CalendarType.weekday)
+              .appFont(CalendarType.weekday(LayoutIdiom.resolved(idiom)))
               .secondaryInk()
               .frame(width: side, height: CalendarMetrics.weekdayHeight)
           }
@@ -301,7 +352,7 @@ struct CalendarGridCard: View {
       ForEach(CalendarMark.all, id: \.self) { kind in
         HStack(spacing: CalendarMetrics.legendMarkGap) {
           Image(systemName: CalendarMark.symbol(kind))
-            .font(.system(size: CalendarMetrics.mark - 1))  // font-fixed: the mark of the legend
+            .appFont(.system(size: CalendarMetrics.mark - 1))
             .foregroundStyle(CalendarMark.ink(kind, theme))
             .frame(width: CalendarMetrics.mark, height: CalendarMetrics.mark)
             .accessibilityHidden(true)
@@ -342,6 +393,261 @@ struct CalendarGridCard: View {
     .appFont(CalendarType.legend.monospacedDigit())
     .secondaryInk()
     .fixedSize(horizontal: false, vertical: true)
+  }
+}
+
+struct CalendarWeekDayCard: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
+
+  let day: SpendingCalendarDay
+  let calendar: SpendingCalendar
+  let isChosen: Bool
+  let isDropTarget: Bool
+  let choose: (DateOnly) -> Void
+  let drop: ([String], DateOnly) -> Bool
+  let target: (DateOnly, Bool) -> Void
+
+  var body: some View {
+    Button {
+      choose(day.day)
+    } label: {
+      VStack(alignment: .leading, spacing: CalendarWeekMetrics.macCardContentGap) {
+        Text(
+          verbatim: environment.dates.shortWeekday(
+            environment.calendar.weekdayIndex(day.day)) + " \(day.day.day)"
+        )
+        .appFont(.system(size: CalendarWeekMetrics.macTitleFontSize, weight: .semibold))
+        .foregroundStyle(surfaces.primary)
+        .lineLimit(1)
+        Text(detail)
+          .appFont(
+            .system(size: CalendarWeekMetrics.macBodyFontSize, weight: .medium).monospacedDigit())
+          .foregroundStyle(surfaces.primary)
+          .lineLimit(2)
+        if let level = CalendarText.levelDetail(of: day, environment) {
+          Text(verbatim: level)
+            .appFont(.system(size: CalendarWeekMetrics.macLevelFontSize, weight: .medium))
+            .foregroundStyle(day.level == .muchHigher ? theme.statusNegative : theme.contentWarning)
+            .lineLimit(2)
+        }
+      }
+      .frame(
+        maxWidth: .infinity, minHeight: CalendarWeekMetrics.macCardMinimumHeight,
+        alignment: .topLeading)
+      .padding(CalendarWeekMetrics.macCardPadding)
+      .background(surfaces.card, in: .rect(cornerRadius: SectionMetrics.cardRadius))
+      .overlay {
+        RoundedRectangle(cornerRadius: SectionMetrics.cardRadius)
+          .strokeBorder(
+            isChosen || isDropTarget ? surfaces.accent : surfaces.cardBorder,
+            lineWidth: isChosen || isDropTarget
+              ? CalendarMetrics.chosenEdge : SectionMetrics.cardEdge)
+      }
+      .contentShape(.rect(cornerRadius: SectionMetrics.cardRadius))
+    }
+    .buttonStyle(.plain)
+    .dropDestination(for: String.self) { items, _ in
+      drop(items, day.day)
+    } isTargeted: { targeted in
+      target(day.day, targeted)
+    }
+    .accessibilityLabel(CalendarText.label(of: day, in: calendar, environment))
+    .accessibilityAddTraits(isChosen ? [.isSelected] : [])
+    .accessibilityIdentifier("calendar.week.day.\(day.day.iso)")
+  }
+
+  private var detail: String {
+    if let spent = day.spent, spent.raw > 0 {
+      return CalendarText.format(
+        "calendar.spent", environment, CalendarText.money(spent, of: calendar, environment))
+    }
+    if let plannedOut = day.plannedOut {
+      return CalendarText.format(
+        "calendar.plannedOut", environment,
+        CalendarText.money(plannedOut, of: calendar, environment))
+    }
+    if let plannedIn = day.plannedIn {
+      return CalendarText.format(
+        "calendar.plannedIn", environment,
+        CalendarText.money(plannedIn, of: calendar, environment))
+    }
+    if day.spent != nil { return CalendarText.t("calendar.nothingSpent", environment) }
+    return CalendarText.t("calendar.planned", environment)
+  }
+}
+
+struct CalendarWeekSelectorCard: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
+
+  let calendar: SpendingCalendar
+  let chosen: DateOnly
+  let summary: String
+  let choose: (DateOnly) -> Void
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: CalendarWeekMetrics.ipadCardContentGap) {
+      SectionCardHeader(title: environment.dates.monthTitle(calendar.anchor.monthKey))
+      Text(verbatim: summary)
+        .appFont(.system(size: CalendarWeekMetrics.ipadSummaryFontSize))
+        .secondaryInk()
+        .fixedSize(horizontal: false, vertical: true)
+      HStack(spacing: CalendarWeekMetrics.ipadChipGap) {
+        ForEach(calendar.days) { day in
+          chip(day, weekday: true)
+        }
+      }
+      HStack(spacing: CalendarWeekMetrics.ipadChipGap) {
+        ForEach(calendar.days) { day in
+          chip(day, weekday: false)
+        }
+      }
+    }
+    .padding(CalendarWeekMetrics.ipadCardPadding)
+    .background(surfaces.card, in: .rect(cornerRadius: SectionMetrics.cardRadius))
+    .overlay {
+      RoundedRectangle(cornerRadius: SectionMetrics.cardRadius)
+        .strokeBorder(surfaces.cardBorder, lineWidth: SectionMetrics.cardEdge)
+    }
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("calendar.week.selector")
+  }
+
+  private func chip(_ day: SpendingCalendarDay, weekday: Bool) -> some View {
+    let selected = day.day == chosen
+    return Button {
+      choose(day.day)
+    } label: {
+      Text(
+        verbatim: weekday
+          ? environment.dates.shortWeekday(environment.calendar.weekdayIndex(day.day))
+          : "\(day.day.day)"
+      )
+      .appFont(
+        .system(size: CalendarWeekMetrics.ipadSummaryFontSize,
+          weight: selected ? .semibold : .regular).monospacedDigit())
+      .foregroundStyle(selected ? surfaces.onAccent : surfaces.primary)
+      .frame(width: CalendarWeekMetrics.ipadChipWidth, height: CalendarWeekMetrics.ipadChipHeight)
+      .background(
+        selected ? surfaces.accent : theme.fillNeutral,
+        in: .rect(cornerRadius: CalendarWeekMetrics.ipadChipRadius))
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(environment.dates.longDay(day.day))
+    .accessibilityAddTraits(selected ? [.isSelected] : [])
+    .accessibilityIdentifier("calendar.week.selector.\(weekday ? "weekday" : "date").\(day.day.iso)")
+  }
+}
+
+struct CalendarPlansAgendaCard: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  @Environment(\.themeSurfaces) private var surfaces
+
+  let day: SpendingCalendarDay
+  let gifts: [GiftDay]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: SectionMetrics.cardGap) {
+      Text(verbatim: environment.dates.longDay(day.day))
+        .appFont(.system(size: CalendarPlansMetrics.titleFontSize, weight: .semibold))
+        .accessibilityAddTraits(.isHeader)
+      ForEach(Array(day.plans.enumerated()), id: \.element.id) { index, plan in
+        if index > 0 { Divider() }
+        HStack(spacing: CalendarPlansMetrics.iconGap) {
+          Image(systemName: CalendarMark.symbol(plan.source))
+            .appFont(.system(size: CalendarPlansMetrics.titleFontSize))
+            .foregroundStyle(CalendarMark.ink(plan.source, theme))
+            .frame(
+              width: CalendarPlansMetrics.iconWidth, height: CalendarPlansMetrics.iconHeight)
+            .background(CalendarMark.fill(plan.source, theme), in: .capsule)
+            .accessibilityHidden(true)
+          VStack(alignment: .leading, spacing: SectionMetrics.rowLineGap) {
+            Text(verbatim: CalendarText.title(of: plan, environment))
+              .appFont(.system(size: CalendarPlansMetrics.titleFontSize, weight: .medium))
+              .lineLimit(1)
+            Text(verbatim: CalendarText.t(CalendarMark.wordKey(plan.source), environment))
+              .appFont(.system(size: CalendarPlansMetrics.detailFontSize))
+              .secondaryInk()
+              .lineLimit(1)
+          }
+          .frame(maxWidth: .infinity, alignment: .leading)
+          Text(
+            verbatim: (plan.kind == .income ? "+" : "−")
+              + CalendarText.amount(of: plan, environment)
+          )
+          .appFont(
+            .system(size: CalendarPlansMetrics.figureFontSize, weight: .medium).monospacedDigit())
+          .foregroundStyle(plan.kind == .income ? theme.statusPositive : surfaces.primary)
+          .lineLimit(1)
+          .fixedSize()
+        }
+        .frame(minHeight: CalendarPlansMetrics.minimumRowHeight)
+        .accessibilityElement(children: .combine)
+      }
+      ForEach(gifts) { gift in
+        if !day.plans.isEmpty || gifts.first?.id != gift.id { Divider() }
+        HStack(spacing: CalendarPlansMetrics.iconGap) {
+          Image(systemName: "gift")
+            .appFont(.system(size: CalendarPlansMetrics.titleFontSize))
+            .foregroundStyle(surfaces.secondary)
+            .frame(
+              width: CalendarPlansMetrics.iconWidth, height: CalendarPlansMetrics.iconHeight)
+            .background(theme.fillNeutral, in: .capsule)
+            .accessibilityHidden(true)
+          Text(verbatim: PurchaseHookText.calendarLine(gift, environment))
+            .appFont(.system(size: CalendarPlansMetrics.titleFontSize, weight: .medium))
+            .lineLimit(1)
+          Spacer(minLength: CalendarPlansMetrics.iconGap)
+        }
+        .accessibilityElement(children: .combine)
+      }
+    }
+    .sectionCard()
+    .accessibilityIdentifier("calendar.plans.day.\(day.day.iso)")
+  }
+}
+
+struct CalendarPlansTotalsCard: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+
+  let calendar: SpendingCalendar
+  let days: [SpendingCalendarDay]
+
+  var body: some View {
+    let rows = days.filter { $0.plannedIn != nil || $0.plannedOut != nil }
+    VStack(alignment: .leading, spacing: SectionMetrics.cardGap) {
+      SectionCardHeader(
+        title: CalendarText.format(
+          "calendar.plans.byDay", environment,
+          environment.dates.monthTitle(calendar.anchor.monthKey)))
+      ForEach(rows) { day in
+        HStack(spacing: CalendarPlansMetrics.iconGap) {
+          Text(verbatim: environment.dates.dayAndMonth(day.day))
+            .appFont(.system(size: CalendarPlansMetrics.totalFontSize))
+            .frame(maxWidth: .infinity, alignment: .leading)
+          if let income = day.plannedIn {
+            Text(verbatim: "+" + CalendarText.money(income, of: calendar, environment))
+              .appFont(.system(size: CalendarPlansMetrics.totalFontSize).monospacedDigit())
+              .foregroundStyle(theme.statusPositive)
+              .lineLimit(1)
+          }
+          if let payment = day.plannedOut {
+            Text(verbatim: "−" + CalendarText.money(payment, of: calendar, environment))
+              .appFont(.system(size: CalendarPlansMetrics.totalFontSize).monospacedDigit())
+              .lineLimit(1)
+          }
+        }
+        .frame(minHeight: CalendarPlansMetrics.totalRowHeight)
+        .accessibilityElement(children: .combine)
+      }
+    }
+    .sectionCard()
+    .accessibilityIdentifier("calendar.plans.totals")
   }
 }
 
@@ -408,7 +714,7 @@ struct CalendarUpcomingCard: View {
         ForEach(plans) { plan in
           HStack(spacing: SectionMetrics.rowGap) {
             Image(systemName: CalendarMark.symbol(plan.source))
-              .font(.system(size: CalendarMetrics.eventGlyph - 2))  // font-fixed: a fixed badge
+              .appFont(.system(size: CalendarMetrics.eventGlyph - 2))
               .foregroundStyle(CalendarMark.ink(plan.source, theme))
               .frame(width: CalendarMetrics.eventRow, height: CalendarMetrics.eventRow)
               .background(

@@ -4660,6 +4660,23 @@
         }
       }
     },
+    "calendar.plans.byDay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · daily totals"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · итоги по дням"
+          }
+        }
+      }
+    },
     "calendar.plansWithoutRate": {
       "extractionState": "manual",
       "localizations": {
@@ -6955,6 +6972,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "平常一天 ≈ %@"
+          }
+        }
+      }
+    },
+    "calendar.week.spent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрачено: %@"
           }
         }
       }

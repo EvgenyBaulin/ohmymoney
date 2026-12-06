@@ -43,6 +43,14 @@ final class PhoneCalendarTests: XCTestCase {
     XCTAssertEqual(tomorrow.plans, month.day(tomorrow.day)?.plans)
   }
 
+  func testPhoneMonthCellsFitSevenColumnsAtTheFigmaSizes() {
+    XCTAssertEqual(CalendarMetrics.phoneCell, 43)
+    XCTAssertEqual(CalendarMetrics.cellSide(forWidth: 378, idiom: .phone), 43)
+    XCTAssertEqual(CalendarMetrics.cellSide(forWidth: 258, idiom: .phone), 33)
+    XCTAssertEqual(CalendarMetrics.columns, 7)
+    XCTAssertEqual(CalendarType.weekday(.phone).points(at: .regular), 10)
+  }
+
   func testMonthWeekAndBothDayTabsDrawAtSmallAndLargePhoneWidths() throws {
     let snapshot = try snapshot()
     let environment = AppEnvironment()
