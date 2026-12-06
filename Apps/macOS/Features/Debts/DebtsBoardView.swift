@@ -40,6 +40,7 @@ struct DebtsBoardView: View {
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.layoutIdiom) private var idiom
   let board: DebtsBoard
   let ladder: DebtsLadderCard?
   let cardDebts: [CreditCardDebtLine]
@@ -87,6 +88,15 @@ struct DebtsBoardView: View {
 
   private var content: CGFloat { max(width - 2 * side, 0) }
   private var column: CGFloat { DebtsMetrics.column(in: content) }
+  private var padColumns: (groupCard: CGFloat, ladder: CGFloat) {
+    DebtsMetrics.padColumns(in: content)
+  }
+  private var groupCardColumn: CGFloat {
+    LayoutIdiom.resolved(idiom) == .pad && ladder != nil ? padColumns.groupCard : column
+  }
+  private var ladderColumn: CGFloat {
+    LayoutIdiom.resolved(idiom) == .pad ? padColumns.ladder : column
+  }
 
   private var wide: some View {
     VStack(alignment: .leading, spacing: 0) {
@@ -98,11 +108,11 @@ struct DebtsBoardView: View {
         HStack(alignment: .top, spacing: DebtsMetrics.columnGap) {
           groups(columns: ladder == nil ? 3 : 2)
             .frame(
-              width: ladder == nil ? content : 2 * column + DebtsMetrics.columnGap,
+              width: ladder == nil ? content : 2 * groupCardColumn + DebtsMetrics.columnGap,
               alignment: .topLeading)
           if let ladder {
             ladderCard(ladder)
-              .frame(width: column)
+              .frame(width: ladderColumn)
               .frame(maxHeight: .infinity, alignment: .top)
           }
         }
@@ -225,7 +235,7 @@ struct DebtsBoardView: View {
       ForEach(Array(stride(from: 0, to: group.cards.count, by: columns)), id: \.self) { start in
         GridRow {
           ForEach(group.cards[start..<min(start + columns, group.cards.count)]) { card in
-            cardView(card).frame(width: column)
+            cardView(card).frame(width: groupCardColumn)
           }
         }
       }

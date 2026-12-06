@@ -46,8 +46,13 @@ struct PlanningView: View {
   /// The side margin: the phone's one, the page's own on a tablet and the Mac.
   private var pageSide: CGFloat {
     #if os(iOS)
-      UIDevice.current.userInterfaceIdiom == .phone
-        ? PlanningPhoneMetrics.side : PlanningMetrics.pageSide
+      switch LayoutIdiom.resolved(idiom) {
+      case .phone: PlanningPhoneMetrics.side
+      case .pad: SectionMetrics.side(.pad)
+      case .mac:
+        UIDevice.current.userInterfaceIdiom == .phone
+          ? PlanningPhoneMetrics.side : PlanningMetrics.pageSide
+      }
     #else
       PlanningMetrics.pageSide
     #endif
@@ -71,9 +76,11 @@ struct PlanningView: View {
           alignment: .leading,
           spacing: compact ? PlanningPhoneMetrics.blockGap : PlanningMetrics.stackGap
         ) {
-          PlanningHeader(editing: editingBinding, add: add)
+          PlanningHeader(editing: editingBinding, tab: $tab, add: add)
           // A phone's frame has no tabs: «все» of a card still opens its block alone.
-          if !compact || tab != .all { PlanningTabsRow(tab: $tab) }
+          if LayoutIdiom.resolved(idiom) != .pad && (!compact || tab != .all) {
+            PlanningTabsRow(tab: $tab)
+          }
           page(snapshot: snapshot, free: free, picked: picked, content: content)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -132,56 +139,57 @@ struct PlanningView: View {
           .planningCardSurface()
       }
     case .all:
-      if layout.order.contains(.freeMoney) {
-        Group {
-          if let figures = snapshot.flatMap({ Self.freeFigures($0, picked: picked, environment) }) {
-            if compact {
-              PlanningFreeLine(figures: figures, phoneDesign: phoneDesign) { showsFree = true }
-                .padding(
-                  .top,
-                  phoneDesign ? PlanningPhoneMetrics.lineTop - PlanningPhoneMetrics.blockGap : 0)
-            } else {
-              PlanningFreeCard(
-                figures: figures,
-                showsColumns: PlanningPageLayout.freeShowsColumns(
-                  forContent: content, fontSize: fontSize, textScale: textScale)
-              ) { showsFree = true }
-            }
-          } else {
-            // Nothing counted yet: the whole block, which says how to make the first count.
-            FreeMoneyBlock(picked: $until)
-          }
-        }
-        .guideTarget("planning.freeToSpend")
-        // The tutorial's task «Посмотрите, сколько свободно» is done by the card coming on
-        // screen.
-        .onAppear { GuideStore.shared.report(GuideEvent.freeToSpendSeen) }
-      }
-      if phoneDesign && !editing {
-        phoneCards(snapshot: snapshot, free: free)
+      if LayoutIdiom.resolved(idiom) == .pad {
+        padPage(snapshot: snapshot, free: free, picked: picked, content: content)
       } else {
-        if let snapshot {
-          PlanningRibbonView(
-            ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
-            showAll: { tab = .payments })
-        }
-        if editing {
-          PlanningOrderEditor(layout: layout) { editing = false }
-        } else {
-          let resolvedIdiom = LayoutIdiom.resolved(idiom)
-          let columns = PlanningPageLayout.blockColumns(
-            forContent: content, fontSize: fontSize, textScale: textScale,
-            idiom: resolvedIdiom)
-          if resolvedIdiom == .mac && columns == 3 {
-            macWideCards(shown(snapshot), snapshot: snapshot, free: free)
-          } else {
-            if let snapshot {
-              CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
-              PlanningBirthdaysStrip(snapshot: snapshot)
+        if layout.order.contains(.freeMoney) {
+          Group {
+            if let figures = snapshot.flatMap({ Self.freeFigures($0, picked: picked, environment) }) {
+              if compact {
+                PlanningFreeLine(figures: figures, phoneDesign: phoneDesign) { showsFree = true }
+                  .padding(
+                    .top,
+                    phoneDesign ? PlanningPhoneMetrics.lineTop - PlanningPhoneMetrics.blockGap : 0)
+              } else {
+                PlanningFreeCard(
+                  figures: figures,
+                  showsColumns: PlanningPageLayout.freeShowsColumns(
+                    forContent: content, fontSize: fontSize, textScale: textScale)
+                ) { showsFree = true }
+              }
+            } else {
+              FreeMoneyBlock(picked: $until)
             }
-            cards(
-              PlanningPageLayout.gridBlocks(shown(snapshot)), columns: columns,
-              snapshot: snapshot, free: free)
+          }
+          .guideTarget("planning.freeToSpend")
+          .onAppear { GuideStore.shared.report(GuideEvent.freeToSpendSeen) }
+        }
+        if phoneDesign && !editing {
+          phoneCards(snapshot: snapshot, free: free)
+        } else {
+          if let snapshot {
+            PlanningRibbonView(
+              ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
+              showAll: { tab = .payments })
+          }
+          if editing {
+            PlanningOrderEditor(layout: layout) { editing = false }
+          } else {
+            let resolvedIdiom = LayoutIdiom.resolved(idiom)
+            let columns = PlanningPageLayout.blockColumns(
+              forContent: content, fontSize: fontSize, textScale: textScale,
+              idiom: resolvedIdiom)
+            if resolvedIdiom == .mac && columns == 3 {
+              macWideCards(shown(snapshot), snapshot: snapshot, free: free)
+            } else {
+              if let snapshot {
+                CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
+                PlanningBirthdaysStrip(snapshot: snapshot)
+              }
+              cards(
+                PlanningPageLayout.gridBlocks(shown(snapshot)), columns: columns,
+                snapshot: snapshot, free: free)
+            }
           }
         }
       }
@@ -189,6 +197,105 @@ struct PlanningView: View {
       cards(
         tab.blocks.filter { shown(snapshot).contains($0) }, columns: 1, snapshot: snapshot,
         free: free)
+    }
+  }
+
+  @ViewBuilder
+  private func freeMoneyCard(
+    snapshot: DataSnapshot?, picked: DateOnly?, content: CGFloat
+  ) -> some View {
+    Group {
+      if let figures = snapshot.flatMap({ Self.freeFigures($0, picked: picked, environment) }) {
+        if compact && LayoutIdiom.resolved(idiom) != .pad {
+          PlanningFreeLine(figures: figures, phoneDesign: phoneDesign) { showsFree = true }
+            .padding(
+              .top,
+              phoneDesign ? PlanningPhoneMetrics.lineTop - PlanningPhoneMetrics.blockGap : 0)
+        } else {
+          PlanningFreeCard(
+            figures: figures,
+            showsColumns: PlanningPageLayout.freeShowsColumns(
+              forContent: content, fontSize: fontSize, textScale: textScale)
+          ) { showsFree = true }
+        }
+      } else {
+        FreeMoneyBlock(picked: $until)
+      }
+    }
+    .guideTarget("planning.freeToSpend")
+    .onAppear { GuideStore.shared.report(GuideEvent.freeToSpendSeen) }
+  }
+
+  @ViewBuilder
+  private func padPage(
+    snapshot: DataSnapshot?, free: FreeMoney?, picked: DateOnly?, content: CGFloat
+  ) -> some View {
+    if PlanningBlocks.isStandard(layout.order) {
+      let columns = PlanningPageLayout.padStandardColumns(shown(snapshot))
+      let widths = PlanningPageLayout.padColumnWidths(forContent: content)
+      HStack(alignment: .top, spacing: PlanningMetrics.padColumnGap) {
+        VStack(alignment: .leading, spacing: PlanningMetrics.stackGap) {
+          if layout.order.contains(.freeMoney) {
+            freeMoneyCard(snapshot: snapshot, picked: picked, content: widths.0)
+          }
+          if !editing {
+            ForEach(columns[0], id: \.self) { block in
+              card(block, snapshot: snapshot, free: free)
+            }
+          }
+        }
+        .frame(width: content > 0 ? widths.0 : nil, alignment: .topLeading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("planning.pad.column.left")
+        VStack(alignment: .leading, spacing: PlanningMetrics.stackGap) {
+          if let snapshot {
+            PlanningRibbonView(
+              ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
+              showAll: { tab = .payments })
+          }
+          if !editing {
+            ForEach(columns[1], id: \.self) { block in
+              card(block, snapshot: snapshot, free: free, padCombined: block == .payments)
+            }
+          }
+        }
+        .frame(width: content > 0 ? widths.1 : nil, alignment: .topLeading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("planning.pad.column.right")
+      }
+      .accessibilityElement(children: .contain)
+      .accessibilityIdentifier("planning.pad.columns")
+      if editing {
+        PlanningOrderEditor(layout: layout) { editing = false }
+      } else {
+        let main: Set<PlanningBlock> = [
+          .freeMoney, .payments, .subscriptions, .expectedIncome, .limits, .goals,
+        ]
+        let extra = PlanningPageLayout.gridBlocks(shown(snapshot)).filter { !main.contains($0) }
+        if !extra.isEmpty {
+          cards(extra, columns: 2, snapshot: snapshot, free: free)
+        }
+      }
+    } else {
+      if layout.order.contains(.freeMoney) {
+        freeMoneyCard(snapshot: snapshot, picked: picked, content: content)
+      }
+      if let snapshot {
+        PlanningRibbonView(
+          ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
+          showAll: { tab = .payments })
+      }
+      if editing {
+        PlanningOrderEditor(layout: layout) { editing = false }
+      } else {
+        cards(
+          PlanningPageLayout.gridBlocks(shown(snapshot)), columns: 2,
+          snapshot: snapshot, free: free)
+      }
+    }
+    if !editing, let snapshot {
+      CreditMinimumPlanCard(snapshot: compute.snapshot ?? snapshot)
+      PlanningBirthdaysStrip(snapshot: snapshot)
     }
   }
 
@@ -299,13 +406,14 @@ struct PlanningView: View {
   }
 
   private func card(
-    _ block: PlanningBlock, snapshot: DataSnapshot?, free: FreeMoney?, macWide: Bool = false
+    _ block: PlanningBlock, snapshot: DataSnapshot?, free: FreeMoney?, macWide: Bool = false,
+    padCombined: Bool = false
   )
     -> some View
   {
     PlanningCard(
       block: block,
-      titleOverride: macWide ? macWideTitle(block) : nil,
+      titleOverride: macWide || padCombined ? macWideTitle(block) : nil,
       macWide: macWide,
       total: snapshot.flatMap {
         PlanningBlockText.total(
@@ -320,7 +428,7 @@ struct PlanningView: View {
         }),
       showAll: tab == .all ? PlanningTab.tab(of: block).map { target in { tab = target } } : nil
     ) {
-      content(of: block, macWide: macWide)
+      content(of: block, macWide: macWide || padCombined)
     }
   }
 

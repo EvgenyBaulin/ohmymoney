@@ -5,8 +5,8 @@ import SwiftUI
 /// two narrower frames at 1280 and 1024 —, so the screen and its frames agree to the point. The
 /// margins of the page are the one style's (`StyleMetrics`); what is Planning's own is here.
 enum PlanningMetrics {
-  /// The margins of the page: 28 at the sides, 22 above, 24 below on the Mac; 16 each on a phone
-  /// and a tablet, as their frames draw every screen.
+  /// The margins of the page: 28 at the sides, 22 above, 24 below on the Mac; 16 on a phone and
+  /// 32 on a tablet, as their frames draw every screen.
   static var pageSide: CGFloat {
     #if os(iOS)
       16
@@ -28,6 +28,9 @@ enum PlanningMetrics {
       StyleMetrics.pageBottom
     #endif
   }
+
+  static let padColumnGap: CGFloat = 20  // Figma 5:76511
+  static let padLeftColumnShare: CGFloat = 448.43316650390625 / 1_032  // Figma 5:76511
 
   /// Between the parts stacked down the page — the header, the tabs, the free sum, the next 14
   /// days, the blocks —, between the title and its subtitle, and between two cards: 14.
@@ -285,6 +288,13 @@ enum PlanningPageLayout {
     return max(0, (width - (count - 1) * PlanningMetrics.columnGap) / count)
   }
 
+  /// The asymmetric columns in the iPad frame, scaled to the available content width.
+  static func padColumnWidths(forContent width: CGFloat) -> (CGFloat, CGFloat) {
+    let room = max(width - PlanningMetrics.padColumnGap, 0)
+    let left = room * PlanningMetrics.padLeftColumnShare
+    return (left, room - left)
+  }
+
   /// The blocks in `count` columns, each column a run of the order: the first blocks fill the
   /// first column, the next the second, the earlier columns taking one more when they do not
   /// share evenly — so the order reads down each column, as the design lays «Платежи» over
@@ -310,6 +320,20 @@ enum PlanningPageLayout {
   /// The blocks of the grid: the shown order without the free sum, which is the card above it.
   static func gridBlocks(_ shown: [PlanningBlock]) -> [PlanningBlock] {
     shown.filter { $0 != .freeMoney }
+  }
+
+  /// The iPad's two main columns merge payments and subscriptions into their one visible card.
+  static func padStandardColumns(_ shown: [PlanningBlock]) -> [[PlanningBlock]] {
+    let visible = Set(gridBlocks(shown))
+    var left: [PlanningBlock] = []
+    var right: [PlanningBlock] = []
+    if visible.contains(.expectedIncome) { left.append(.expectedIncome) }
+    if visible.contains(.limits) { left.append(.limits) }
+    if visible.contains(.payments) || visible.contains(.subscriptions) {
+      right.append(.payments)
+    }
+    if visible.contains(.goals) { right.append(.goals) }
+    return [left, right]
   }
 
   /// The standard Mac order follows the three-column frame. A saved custom order keeps its
@@ -406,27 +430,30 @@ struct PlanningHeader: View {
   @State private var showsUtilities = false
   @State private var showsChallenges = false
   @Binding var editing: Bool
+  @Binding var tab: PlanningTab
   let add: (PlanningAddition) -> Void
 
   private var compact: Bool { ScreenWidth.isCompact(windowWidth) }
-  private var mac: Bool { LayoutIdiom.resolved(idiom) == .mac }
+  private var design: LayoutIdiom { LayoutIdiom.resolved(idiom) }
+  private var mac: Bool { design == .mac }
+  private var pad: Bool { design == .pad }
 
   var body: some View {
     VStack(
       alignment: .leading,
-      spacing: compact ? PlanningMetrics.phoneStackGap : PlanningMetrics.stackGap
+      spacing: compact && !pad ? PlanningMetrics.phoneStackGap : PlanningMetrics.stackGap
     ) {
       HStack(alignment: .center, spacing: 12) {
         Text(verbatim: environment.language("section.planning"))
-          .appFont(Self.titleFont)
+          .appFont(Self.titleFont(for: design))
           .lineLimit(1)
           #if os(iOS)
-            .shrinksToFit(compact ? 0.8 : 1)
+            .shrinksToFit(compact && !pad ? 0.8 : 1)
           #endif
           .accessibilityAddTraits(.isHeader)
           .accessibilityIdentifier("planning.title")
         Spacer(minLength: 8)
-        if compact {
+        if compact && !pad {
           // The phone: the screen's own menu and «Изменить», as the design draws the header
           // (Figma 5:7751); the shell's actions are in «Ещё», as on Overview.
           actionsMenu
@@ -456,7 +483,7 @@ struct PlanningHeader: View {
         .padding(.bottom, compact ? PhoneMetrics.headerBottom : 0)
       #endif
       // A phone's frame has no subtitle: the free sum's line stands under the title.
-      if !compact {
+      if !compact || pad {
         Text(verbatim: Self.subtitle(environment))
           .appFont(PlanningType.subtitle)
           .secondaryInk()
@@ -469,13 +496,17 @@ struct PlanningHeader: View {
     .sheet(isPresented: $showsChallenges) { ChallengesScreen().handingOver(dependencies) }
   }
 
-  /// The title as the design sets it: 22 bold on the Mac, 34 bold on touch devices (Figma 56:40592).
-  private static var titleFont: AppFont {
-    #if os(iOS)
-      .system(size: PhoneMetrics.headerTitlePoints, weight: .bold)
-    #else
-      PlanningType.title
-    #endif
+  /// The title as the design sets it: 22 bold on the Mac and iPad, 34 bold on the iPhone.
+  static func titleFont(for idiom: LayoutIdiom) -> AppFont {
+    switch idiom {
+    case .pad, .mac: PlanningType.title
+    case .phone:
+      #if os(iOS)
+        .system(size: PhoneMetrics.headerTitlePoints, weight: .bold)
+      #else
+        PlanningType.title
+      #endif
+    }
   }
 
   /// «Ноябрь 2026»: the month of today, in the language of the interface.
@@ -558,6 +589,15 @@ struct PlanningHeader: View {
   private var moreMenu: some View {
     Menu {
       questionItems
+      if !mac {
+        Divider()
+        ForEach(PlanningTab.allCases) { destination in
+          Button(PlanningBlockText.t(destination.titleKey, environment)) {
+            tab = destination
+          }
+          .accessibilityIdentifier("planning.tab.\(destination.rawValue)")
+        }
+      }
     } label: {
       Image(systemName: "ellipsis")
         .accessibilityLabel(Text(verbatim: PlanningBlockText.t("layout.more", environment)))

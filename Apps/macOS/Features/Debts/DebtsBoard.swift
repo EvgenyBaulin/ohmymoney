@@ -74,9 +74,19 @@ enum DebtsMetrics {
   /// Below this width the page is the phone's: one column.
   static let phoneWidth: CGFloat = 600
 
+  static let padGroupCardShare: CGFloat = 343.1755676269531 / 1_028  // Figma 5:77366
+  static let padLadderShare: CGFloat = 341.64886474609375 / 1_028  // Figma 5:77366
+
   /// The width of one of the three columns of a page `width` wide.
   static func column(in width: CGFloat) -> CGFloat {
     max((width - 2 * columnGap) / 3, 0)
+  }
+
+  /// The groups and ladder have slightly different widths in the iPad frame.
+  static func padColumns(in width: CGFloat) -> (groupCard: CGFloat, ladder: CGFloat) {
+    let room = max(width - 2 * columnGap, 0)
+    let groupCard = room * padGroupCardShare
+    return (groupCard, room * padLadderShare)
   }
 }
 
