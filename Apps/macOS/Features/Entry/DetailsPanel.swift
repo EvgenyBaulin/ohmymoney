@@ -24,6 +24,7 @@ struct DetailsPanel: View {
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.appTheme) private var theme
   @Environment(\.layoutIdiom) private var layoutIdiom
+  @Environment(\.colorScheme) private var colorScheme
   /// Handed to the sheet of «Add…», which SwiftUI lays out in a host of its own.
   @Environment(\.dependencies) private var dependencies
   @Bindable var model: EntryDraftModel
@@ -33,6 +34,7 @@ struct DetailsPanel: View {
   @State private var asksRefundKind = false
   @State private var asksSplit = false
   @State private var asksPhoneDate = false
+  @State private var phoneMode: PhoneEntryMode?
   var phoneSheet = false
   /// The Mac's edit sheet, laid out as Figma 6:141379 draws it: pairs of plates, and what the
   /// design does not show folded into «Дополнительно».
@@ -95,6 +97,20 @@ struct DetailsPanel: View {
     case column
   }
 
+  private enum PhoneEntryMode {
+    case goal
+    case debt
+  }
+
+  private enum PhoneEntryKind: String, CaseIterable {
+    case expense
+    case income
+    case transfer
+    case refund
+    case goal
+    case debt
+  }
+
   /// The form at the side of the window, not the ↓ panel or the editor. Every field stands as
   /// the design draws it in all of them: its label above its control, the control as wide as its
   /// cell, the cells flowing in columns (`EntryFieldFlow`); only the number of columns differs.
@@ -102,13 +118,34 @@ struct DetailsPanel: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: rowGap) {
-      if let quickLine {
-        quickLine($focus)
-        if !drawsAsDesign { Divider() }
-      }
-      HStack(spacing: 8) {
-        typeRow
-        if let headerTrailing { headerTrailing }
+      if phonePlates {
+        VStack(alignment: .leading, spacing: PhoneEntryPanelMetrics.gap) {
+          Capsule()
+            .fill(theme.fillNeutral)
+            .frame(
+              width: PhoneEntryPanelMetrics.handleWidth,
+              height: PhoneEntryPanelMetrics.handleHeight)
+            .frame(maxWidth: .infinity)
+            .accessibilityHidden(true)
+          HStack(spacing: 8) {
+            Text(verbatim: t("entry.phone.title"))
+              .appFont(EntryType.formTitle)
+              .foregroundStyle(theme.contentPrimary)
+              .accessibilityIdentifier("entry.phone.title")
+            Spacer(minLength: 0)
+            if let headerTrailing { headerTrailing }
+          }
+          phoneKindTabs
+        }
+      } else {
+        if let quickLine {
+          quickLine($focus)
+          if !drawsAsDesign { Divider() }
+        }
+        HStack(spacing: 8) {
+          typeRow
+          if let headerTrailing { headerTrailing }
+        }
       }
       if showsFields, let transfer = model.transfer {
         if !drawsAsDesign { Divider() }
@@ -124,6 +161,7 @@ struct DetailsPanel: View {
           .accessibilityIdentifier("entry.form.chooseKind")
       }
     }
+    .environment(\.phoneEntryPanel, phonePlates)
     .frame(maxWidth: 720, alignment: .leading)
     .onPreferenceChange(UnreadableAmountKey.self) { unreadable in
       Task { @MainActor in model.hasUnreadableAmount = unreadable }
@@ -197,6 +235,7 @@ struct DetailsPanel: View {
 
   private var rowGap: CGFloat {
     if isSideForm { return EntryFormMetrics.gap }
+    if phonePlates { return PhoneEntryPanelMetrics.gap }
     return showsSave ? EntryPanelMetrics.gap : 14
   }
 
@@ -341,6 +380,90 @@ struct DetailsPanel: View {
     }
   }
 
+  private var phoneKindTabs: some View {
+    HStack(spacing: 2) {
+      ForEach(PhoneEntryKind.allCases, id: \.self) { kind in
+        let selected = phoneKindIsSelected(kind)
+        Button {
+          choosePhoneKind(kind)
+        } label: {
+          Text(verbatim: t("entry.phone.kind.\(kind.rawValue)"))
+            .appFont(
+              AppFont.system(
+                size: PhoneEntryPanelMetrics.kindText,
+                weight: selected ? .semibold : .medium))
+            .foregroundStyle(selected ? theme.contentPrimary : theme.contentSecondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, 4)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background {
+              if selected {
+                RoundedRectangle(cornerRadius: 8)
+                  .fill(EntryKindTabs.chipFill(card: theme.surfaceCard, scheme: colorScheme))
+                  .strokeBorder(theme.borderCard, lineWidth: 1)
+              }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, minHeight: PhoneEntryPanelMetrics.touchTarget)
+        .contentShape(Rectangle())
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("entry.kind.phone.\(kind.rawValue)")
+      }
+    }
+    .padding(2)
+    .background {
+      RoundedRectangle(cornerRadius: 10)
+        .fill(theme.surfaceSegmented)
+        .frame(height: 34)
+    }
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("entry.kind.track")
+    .onChange(of: model.draft.kind) { _, _ in model.applyDefaults(today: environment.today) }
+  }
+
+  private func phoneKindIsSelected(_ kind: PhoneEntryKind) -> Bool {
+    switch kind {
+    case .expense:
+      model.transfer == nil && model.draft.kind == .expense && phoneMode == nil
+        && model.draft.debtId == nil && !model.isGoalContribution(model.part(at: 0))
+    case .income: model.transfer == nil && model.draft.kind == .income
+    case .transfer: model.transfer != nil
+    case .refund: model.draft.kind == .refund || model.draft.kind == .reimbursement
+    case .goal:
+      phoneMode == .goal || model.isGoalContribution(model.part(at: 0))
+    case .debt: phoneMode == .debt || model.draft.debtId != nil
+    }
+  }
+
+  private func choosePhoneKind(_ kind: PhoneEntryKind) {
+    switch kind {
+    case .expense:
+      phoneMode = nil
+      chooseKind(.kind(.expense))
+    case .income:
+      phoneMode = nil
+      chooseKind(.kind(.income))
+    case .transfer:
+      phoneMode = nil
+      chooseKind(.transfer)
+    case .refund:
+      phoneMode = nil
+      asksRefundKind = true
+    case .goal:
+      phoneMode = .goal
+      chooseKind(.kind(.expense))
+      focus = .goal
+    case .debt:
+      phoneMode = .debt
+      chooseKind(.kind(.expense))
+      focus = .debt
+    }
+  }
+
   /// A kind chosen — a tile, a segment, «Перевести…»: an operation of that kind, its defaults
   /// laid, or the transfer, started with what the panel holds. The draft of the operation stays
   /// beside a transfer, and comes back as it was.
@@ -427,16 +550,61 @@ struct DetailsPanel: View {
 
   private var phonePlates: Bool {
     #if os(iOS)
-      phoneSheet && platesShown && UIDevice.current.userInterfaceIdiom == .phone
+      phoneSheet && UIDevice.current.userInterfaceIdiom == .phone
     #else
       false
     #endif
   }
 
+  @ViewBuilder
   private var phoneFields: some View {
-    VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
-      pairGrid
-      if phonePlates { phoneExtras } else { macOutsideFold }
+    if phonePlates {
+      phoneDesignFields
+    } else {
+      VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
+        pairGrid
+        macOutsideFold
+      }
+    }
+  }
+
+  private var phoneDesignFields: some View {
+    VStack(alignment: .leading, spacing: PhoneEntryPanelMetrics.rowGap) {
+      amountPrimary
+      amountExtras
+      phonePair {
+        categoryPrimary
+      } right: {
+        subcategoryPrimary
+      }
+      phoneSuggestionChips
+      phoneQualityRow
+      phonePair {
+        forWhomRow
+      } right: {
+        placeRow
+      }
+      phonePair {
+        eventRow
+      } right: {
+        goalRow
+      }
+      phonePaymentRow
+      phonePair {
+        dateRow
+      } right: {
+        phoneCurrencyRow
+      }
+      phonePair {
+        phoneRateRow
+      } right: {
+        noteRow
+      }
+      if phoneMode == .debt { debtRow }
+      phoneExtras
+      if let refusal = model.shownRefusalKey { phoneMessage(t(refusal)) }
+      if let failure = model.creationFailureKey { phoneMessage(t(failure)) }
+      if let phoneError { phoneMessage(phoneError) }
     }
   }
 
@@ -471,24 +639,11 @@ struct DetailsPanel: View {
   }
 
   private var phoneExtras: some View {
-    VStack(alignment: .leading, spacing: PhoneEditorMetrics.rowGap) {
+    VStack(alignment: .leading, spacing: PhoneEntryPanelMetrics.rowGap) {
       fields {
-        ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
-          switch field {
-          case .amount: amountExtras
-          case .category: categoryExtras
-          case .account: accountExtras
-          case .quality, .date, .place: EmptyView()
-          case .note:
-            oneOffRow
-            if hasWarranty { warrantyRow }
-            purchaseRow
-            merchantCodeRow
-            taxDeductionRow
-          default: rows(for: field)
-          }
-        }
+        accountChargeRow
         if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        incomeMonthRows
       }
     }
   }
@@ -516,10 +671,10 @@ struct DetailsPanel: View {
       fields {
         if !model.has(.fromPerson) { forWhomRow }
         if model.offersPayingFor || model.payingForWay != nil { payingForRows }
-        currencyRows
-        eventRow
+        if !phonePlates { currencyRows }
+        if !phonePlates { eventRow }
         cashbackRow
-        debtRow
+        if !phonePlates { debtRow }
         oneOffRow
         taxDeductionRow
         if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 == nil {
@@ -553,7 +708,10 @@ struct DetailsPanel: View {
   private func phonePair<Left: View, Right: View>(
     @ViewBuilder left: () -> Left, @ViewBuilder right: () -> Right
   ) -> some View {
-    HStack(alignment: .top, spacing: PhoneEditorMetrics.columnGap) {
+    HStack(
+      alignment: .top,
+      spacing: phonePlates ? PhoneEntryPanelMetrics.columnGap : PhoneEditorMetrics.columnGap)
+    {
       VStack(alignment: .leading) { left() }.frame(maxWidth: .infinity)
       VStack(alignment: .leading) { right() }.frame(maxWidth: .infinity)
     }
@@ -757,7 +915,11 @@ struct DetailsPanel: View {
     _ key: String?, marked: Bool = false, alone: Bool = false, flows: Bool = false,
     keepsItsWidth: Bool = false, @ViewBuilder control: () -> Control
   ) -> some View {
-    VStack(alignment: .leading, spacing: platesShown ? FieldPlateMetrics.labelGap : 4) {
+    VStack(
+      alignment: .leading,
+      spacing: phonePlates
+        ? PhoneEntryPanelMetrics.labelGap : platesShown ? FieldPlateMetrics.labelGap : 4)
+    {
       if let key { fieldLabel(key, marked: marked) }
       control()
         .buttonSizing(.flexible)
@@ -900,22 +1062,43 @@ struct DetailsPanel: View {
     amountExtras
   }
 
+  @ViewBuilder
   private var amountPrimary: some View {
-    fieldRow("entry.amount", alone: !platesShown) {
-      HStack(alignment: .firstTextBaseline, spacing: 10) {
-        if pairLayout {
-          HStack(spacing: FieldPlateMetrics.gap) {
-            amountInput
-            Text(verbatim: environment.money.symbol(for: model.draft.currency))
-              .appFont(FieldPlateMetrics.text)
-              .foregroundStyle(theme.contentSecondary)
-          }
-          .modifier(PhoneAmountPlate(enabled: true))
-        } else {
+    if phonePlates {
+      VStack(alignment: .leading, spacing: 2) {
+        HStack(alignment: .firstTextBaseline, spacing: FieldPlateMetrics.gap) {
+          Text(verbatim: model.draft.kind == .expense ? "−" : "+")
+            .appFont(EntryType.amount)
+            .foregroundStyle(theme.contentPrimary)
+            .accessibilityHidden(true)
           amountInput
+          Text(verbatim: environment.money.symbol(for: model.draft.currency))
+            .appFont(EntryType.amount)
+            .foregroundStyle(theme.contentPrimary)
         }
-        if !pairLayout { amountAnnotations }
-
+        if let note = model.draft.note, !note.isEmpty {
+          Text(verbatim: note)
+            .appFont(AppFont.system(size: 14))
+            .foregroundStyle(theme.contentSecondary)
+        }
+      }
+      .accessibilityIdentifier("entry.phone.amount")
+    } else {
+      fieldRow("entry.amount", alone: !platesShown) {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+          if pairLayout {
+            HStack(spacing: FieldPlateMetrics.gap) {
+              amountInput
+              Text(verbatim: environment.money.symbol(for: model.draft.currency))
+                .appFont(FieldPlateMetrics.text)
+                .foregroundStyle(theme.contentSecondary)
+            }
+            .modifier(PhoneAmountPlate(enabled: true))
+          } else {
+            amountInput
+          }
+          if !pairLayout { amountAnnotations }
+        }
       }
     }
   }
@@ -925,10 +1108,12 @@ struct DetailsPanel: View {
       amount: totalBinding,
       // The text goes along: a formula typed here is kept in `amount_expr`.
       onTyped: { model.setTotal($0, typed: $1) },
-      prominent: !platesShown
+      prominent: !model.editsSavedOperation || phonePlates
     )
     .platedField(platesShown && !pairLayout)
-    .frame(width: platesShown ? nil : 180)
+    .frame(width: phonePlates ? nil : (platesShown ? nil : 180))
+    .frame(minHeight: phonePlates ? PhoneEntryPanelMetrics.touchTarget : nil)
+    .fixedSize(horizontal: phonePlates, vertical: false)
     .accessibilityIdentifier("entry.totalAmount")
     .focused($focus, equals: .amount)
     // One part is the whole operation: its amount is the total.
@@ -1020,7 +1205,7 @@ struct DetailsPanel: View {
   }
 
   @ViewBuilder
-  private var categoryExtras: some View {
+  private var subcategoryPrimary: some View {
     if !model.isSplit && model.has(.category) {
       fieldRow("entry.subcategory", marked: model.markedGap == .subcategory) {
         HStack(spacing: 8) {
@@ -1029,8 +1214,56 @@ struct DetailsPanel: View {
           if model.markedGap == .subcategory { gapMark(.subcategory) }
         }
       }
-      if !model.categorySuggestions.isEmpty {
+    }
+  }
+
+  @ViewBuilder
+  private var categoryExtras: some View {
+    if !model.isSplit && model.has(.category) {
+      subcategoryPrimary
+      if !phonePlates && !model.categorySuggestions.isEmpty {
         fieldRow(nil) { suggestionChips }
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var phoneSuggestionChips: some View {
+    if !model.categorySuggestions.isEmpty {
+      VStack(alignment: .leading, spacing: 4) {
+        Text(verbatim: t("entry.phone.historyTitle"))
+          .appFont(AppFont.system(size: PhoneEntryPanelMetrics.labelText))
+          .foregroundStyle(theme.contentSecondary)
+        ScrollView(.horizontal, showsIndicators: false) {
+          HStack(spacing: 6) {
+            ForEach(model.categorySuggestions, id: \.id) { category in
+              let selected = model.categoryOfPart(model.part(at: 0)) == category.id
+              Button {
+                model.applySuggestion(category)
+                model.applyDefaults(today: environment.today)
+              } label: {
+                Text(verbatim: title(for: category))
+                  .appFont(AppFont.system(size: 12, weight: .medium))
+                  .foregroundStyle(selected ? theme.accentContent : theme.contentPrimary)
+                  .lineLimit(1)
+                  .padding(.horizontal, 10)
+                  .padding(.vertical, 7)
+                  .background(
+                    selected ? theme.accentTint : theme.surfaceSegmented,
+                    in: Capsule())
+                  .overlay {
+                    if selected {
+                      Capsule().strokeBorder(theme.accentDefault, lineWidth: 1)
+                    }
+                  }
+                  .frame(minHeight: PhoneEntryPanelMetrics.touchTarget)
+                  .contentShape(Capsule())
+              }
+              .buttonStyle(.plain)
+              .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+          }
+        }
       }
     }
   }
@@ -1059,6 +1292,99 @@ struct DetailsPanel: View {
           .accessibilityIdentifier("entry.quality")
           .focused($focus, equals: .quality)
       }
+    }
+  }
+
+  @ViewBuilder
+  private var phoneQualityRow: some View {
+    if !model.isSplit && model.hasQuality && model.has(.quality) {
+      VStack(alignment: .leading, spacing: PhoneEntryPanelMetrics.labelGap) {
+        Text(verbatim: t("entry.phone.qualityTitle"))
+          .appFont(AppFont.system(size: PhoneEntryPanelMetrics.labelText))
+          .foregroundStyle(theme.contentSecondary)
+        let selection = qualitySelection(for: partBinding(0))
+        let chosen = selection.wrappedValue ?? .neutral
+        HStack(spacing: 2) {
+          ForEach(Quality.allCases, id: \.self) { quality in
+            let selected = quality == chosen
+            Button {
+              selection.wrappedValue = quality
+            } label: {
+              HStack(spacing: 6) {
+                phoneQualityIcon(quality)
+                Text(verbatim: environment.language(Palette.qualityKey(quality)))
+                  .appFont(AppFont.system(size: 12, weight: selected ? .semibold : .medium))
+                  .foregroundStyle(phoneQualityColor(quality))
+                  .lineLimit(1)
+                  .minimumScaleFactor(0.8)
+              }
+              .padding(.horizontal, 4)
+              .frame(maxWidth: .infinity, minHeight: 34)
+              .background {
+                if selected {
+                  RoundedRectangle(cornerRadius: 8)
+                    .fill(EntryKindTabs.chipFill(card: theme.surfaceCard, scheme: colorScheme))
+                    .strokeBorder(theme.borderCard, lineWidth: 1)
+                }
+              }
+              .contentShape(RoundedRectangle(cornerRadius: 8))
+            }
+            .buttonStyle(.plain)
+            .frame(maxWidth: .infinity, minHeight: PhoneEntryPanelMetrics.touchTarget)
+            .contentShape(Rectangle())
+            .disabled(!model.canRateByHand(partBinding(0).wrappedValue))
+            .accessibilityLabel(
+              Text(verbatim: environment.language(Palette.qualityKey(quality))))
+            .accessibilityAddTraits(selected ? .isSelected : [])
+            .accessibilityIdentifier("entry.phone.quality.\(quality.rawValue)")
+          }
+        }
+        .padding(2)
+        .background {
+          RoundedRectangle(cornerRadius: 10)
+            .fill(theme.surfaceSegmented)
+            .frame(height: 38)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("entry.phone.quality")
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func phoneQualityIcon(_ quality: Quality) -> some View {
+    switch quality {
+    case .good:
+      RoundedRectangle(cornerRadius: 8)
+        .fill(theme.statusPositive)
+        .frame(width: 16, height: 16)
+        .overlay {
+          Image("PhoneQualityGood")
+            .resizable()
+            .renderingMode(.template)
+            .frame(width: 10, height: 10)
+            .foregroundStyle(theme.surfaceCard)
+        }
+    case .neutral:
+      Image("PhoneQualityNeutral")
+        .resizable()
+        .renderingMode(.template)
+        .frame(width: 16, height: 16)
+        .foregroundStyle(theme.contentSecondary)
+    case .bad:
+      Image("PhoneQualityBad")
+        .resizable()
+        .renderingMode(.template)
+        .frame(width: 14, height: 12)
+        .foregroundStyle(theme.contentWarning)
+    }
+  }
+
+  private func phoneQualityColor(_ quality: Quality) -> Color {
+    switch quality {
+    case .good: theme.statusPositive
+    case .neutral: theme.contentPrimary
+    case .bad: theme.contentWarning
     }
   }
 
@@ -1135,6 +1461,8 @@ struct DetailsPanel: View {
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
+            .frame(
+              minHeight: phonePlates ? PhoneEntryPanelMetrics.touchTarget : nil)
             .help(t("entry.eventSuggested"))
           }
         }
@@ -1150,27 +1478,31 @@ struct DetailsPanel: View {
   }
 
   private var accountPrimary: some View {
-    fieldRow(pairLayout ? "entry.phone.account" : model.accountFieldKey, alone: true) {
-      // An account chosen here is the owner's: no place chosen after it replaces it. The
-      // main account first, the rest in the owner's order, each followed by its live cards
-      // («Т-Банк · Black»): a card brings its account, an account picked names no card. No
-      // «none»: an operation that names no account is on the main one, and the picker says so.
-      // Only a database with no account yet shows «—», with «Add…» to make one.
-      referencePicker(
-        selection: Binding(
-          get: { model.accountOrCardSelection }, set: { model.setAccountOrCard($0) }),
-        options: model.accountCardChoices(locale: environment.language.locale).map { choice in
-          (
-            choice.id,
-            choice.archived ? environment.format("common.archivedName", choice.name) : choice.name
-          )
-        },
-        adding: .paymentMethod, offersNone: model.selectedAccount == nil
-      )
-      .focused($focus, equals: .account)
-      .disabled(moneyLocked)
-      .accessibilityIdentifier("entry.account")
-    }
+    fieldRow(
+      pairLayout ? "entry.phone.account" : model.accountFieldKey, alone: true
+    ) { accountPicker }
+  }
+
+  private var accountPicker: some View {
+    // An account chosen here is the owner's: no place chosen after it replaces it. The
+    // main account first, the rest in the owner's order, each followed by its live cards
+    // («Т-Банк · Black»): a card brings its account, an account picked names no card. No
+    // «none»: an operation that names no account is on the main one, and the picker says so.
+    // Only a database with no account yet shows «—», with «Add…» to make one.
+    referencePicker(
+      selection: Binding(
+        get: { model.accountOrCardSelection }, set: { model.setAccountOrCard($0) }),
+      options: model.accountCardChoices(locale: environment.language.locale).map { choice in
+        (
+          choice.id,
+          choice.archived ? environment.format("common.archivedName", choice.name) : choice.name
+        )
+      },
+      adding: .paymentMethod, offersNone: model.selectedAccount == nil
+    )
+    .focused($focus, equals: .account)
+    .disabled(moneyLocked)
+    .accessibilityIdentifier("entry.account")
   }
 
   @ViewBuilder
@@ -1178,30 +1510,60 @@ struct DetailsPanel: View {
     // «Карта · Счёт»: a purchase is made with a card — the one the line named, the one of the
     // place, the main card of the account —, unless it is said to leave the account itself.
     if model.offersCardOrAccount {
-      fieldRow(nil) {
-        Picker(
-          selection: Binding(
-            get: { model.paysWithCard }, set: { model.setPaysFromAccount(!$0) })
-        ) {
-          Text(verbatim: t("entry.payWith.card")).tag(true)
-          Text(verbatim: t("entry.payWith.account")).tag(false)
-        } label: {
-          EmptyView()
-        }
-        .labelsHidden()
-        .pickerStyle(.segmented)
-        .fixedSize()
-        .help(t("entry.payWith.help"))
-        .disabled(moneyLocked)
-        .accessibilityIdentifier("entry.payWith")
-      }
+      fieldRow(nil) { payWithPicker }
     }
+    accountChargeRow
+  }
+
+  private var payWithPicker: some View {
+    Picker(
+      selection: Binding(
+        get: { model.paysWithCard }, set: { model.setPaysFromAccount(!$0) })
+    ) {
+      Text(verbatim: t("entry.payWith.card")).tag(true)
+      Text(verbatim: t("entry.payWith.account")).tag(false)
+    } label: {
+      EmptyView()
+    }
+    .labelsHidden()
+    .pickerStyle(.segmented)
+    .fixedSize()
+    .help(t("entry.payWith.help"))
+    .disabled(moneyLocked)
+    .accessibilityIdentifier("entry.payWith")
+  }
+
+  @ViewBuilder
+  private var accountChargeRow: some View {
     if model.needsCharge {
       fieldRow("entry.accountCharge", alone: true) {
         AccountChargeField(model: model, stacked: true)
           .focused($focus, equals: .charge)
           .disabled(moneyLocked)
       }
+    }
+  }
+
+  private var phonePaymentRow: some View {
+    fieldRow("entry.phone.paymentMethod", alone: true) {
+      HStack(spacing: 8) {
+        if model.offersCardOrAccount {
+          payWithPicker.frame(minHeight: PhoneEntryPanelMetrics.touchTarget)
+        }
+        accountPicker.frame(maxWidth: .infinity)
+      }
+    }
+  }
+
+  private var phoneCurrencyRow: some View {
+    fieldRow("entry.currency") {
+      currencyPicker.focused($focus, equals: .currency)
+    }
+  }
+
+  private var phoneRateRow: some View {
+    fieldRow("entry.rate") {
+      rateField.focused($focus, equals: .rate)
     }
   }
 
@@ -1230,7 +1592,8 @@ struct DetailsPanel: View {
 
   /// The goal row: for a part that goes to a goal («цель — если выбрана категория Goals»).
   private var showsGoal: Bool {
-    model.has(.goal) && model.isGoalContribution(model.part(at: 0))
+    model.has(.goal)
+      && (model.isGoalContribution(model.part(at: 0)) || phonePlates)
   }
 
   @ViewBuilder
@@ -1430,7 +1793,10 @@ struct DetailsPanel: View {
           FieldPlate {
             HStack(spacing: FieldPlateMetrics.gap) {
               Text(verbatim: phoneDateText)
-                .appFont(FieldPlateMetrics.text)
+                .appFont(
+                  phonePlates
+                    ? AppFont.system(size: PhoneEntryPanelMetrics.fieldText)
+                    : FieldPlateMetrics.text)
                 .foregroundStyle(theme.contentPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
               FieldChevron()
@@ -1457,8 +1823,26 @@ struct DetailsPanel: View {
   private var phoneDateText: String {
     let formatter = DateFormatter()
     formatter.locale = environment.language.locale
+    if phonePlates {
+      formatter.dateFormat = "d MMM"
+      let day = formatter.string(from: model.draft.occurredAt)
+        .replacingOccurrences(of: ".", with: "")
+      if environment.calendar.day(of: model.draft.occurredAt) == environment.today {
+        let relative = RelativeDateTimeFormatter()
+        relative.locale = environment.language.locale
+        relative.dateTimeStyle = .named
+        relative.unitsStyle = .full
+        let today = relative.localizedString(
+          for: model.draft.occurredAt,
+          relativeTo: environment.calendar.startOfDay(environment.today)
+        ).capitalized
+        return "\(today), \(day)"
+      }
+      return day
+    }
     formatter.dateFormat = "d MMM, HH:mm"
-    return formatter.string(from: model.draft.occurredAt).replacingOccurrences(of: ".", with: "")
+    return formatter.string(from: model.draft.occurredAt)
+      .replacingOccurrences(of: ".", with: "")
   }
 
   private var datePicker: some View {
@@ -1790,33 +2174,70 @@ struct DetailsPanel: View {
 
   /// The foot of the ↓ panel: the keys that save and close, and «Записать» in the theme's accent.
   private var saveRow: some View {
-    HStack(spacing: 12) {
-      // The keys that save and close: a phone has none to press.
-      if LayoutIdiom.resolved(layoutIdiom) != .phone {
-        Text(verbatim: t("entry.panel.hint"))
-          .appFont(EntryType.label)
-          .secondaryInk()
-          .fixedSize(horizontal: false, vertical: true)
+    Group {
+      if phonePlates {
+        HStack(spacing: 8) {
+          if model.canSplit && !model.isSplit {
+            Button {
+              openSplit()
+            } label: {
+              Text(verbatim: t("entry.split"))
+                .appFont(AppFont.system(size: 13, weight: .semibold))
+                .foregroundStyle(theme.contentPrimary)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 13)
+                .background(theme.surfaceSegmented, in: Capsule())
+                .frame(maxWidth: .infinity, minHeight: PhoneEntryPanelMetrics.touchTarget)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("entry.split")
+          }
+          Button {
+            submit?()
+          } label: {
+            Text(verbatim: t("entry.save"))
+              .appFont(AppFont.system(size: 13, weight: .semibold))
+              .foregroundStyle(theme.contentOnAccent)
+              .padding(.horizontal, 18)
+              .padding(.vertical, 13)
+              .background(theme.accentDefault, in: Capsule())
+              .frame(maxWidth: .infinity, minHeight: PhoneEntryPanelMetrics.touchTarget)
+              .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .accessibilityIdentifier("entry.panel.save")
+          .disabled(!model.canSave)
+          .requiresWritableBook()
+        }
+      } else {
+        HStack(spacing: 12) {
+          // The keys that save and close: a phone has none to press.
+          if LayoutIdiom.resolved(layoutIdiom) != .phone {
+            Text(verbatim: t("entry.panel.hint"))
+              .appFont(EntryType.label)
+              .secondaryInk()
+              .fixedSize(horizontal: false, vertical: true)
+          }
+          Spacer(minLength: 8)
+          if model.canSplit && !model.isSplit {
+            Button(t("entry.split")) { openSplit() }
+              .buttonStyle(.bordered)
+              .accessibilityIdentifier("entry.split")
+          }
+          Button {
+            submit?()
+          } label: {
+            Text(verbatim: t("entry.save"))
+          }
+          .buttonStyle(
+            EntryFormSaveStyle(fill: surfaces.accent, ink: surfaces.onAccent, stretches: false)
+          )
+          .accessibilityIdentifier("entry.panel.save")
+          .disabled(!model.canSave)
+          .requiresWritableBook()
+        }
       }
-      Spacer(minLength: 8)
-      // «Split…» next to «Записать», as the design draws the foot; once split, the block of the
-      // parts has «+ Часть».
-      if model.canSplit && !model.isSplit {
-        Button(t("entry.split")) { openSplit() }
-          .buttonStyle(.bordered)
-          .accessibilityIdentifier("entry.split")
-      }
-      Button {
-        submit?()
-      } label: {
-        Text(verbatim: t("entry.save"))
-      }
-      .buttonStyle(
-        EntryFormSaveStyle(fill: surfaces.accent, ink: surfaces.onAccent, stretches: false)
-      )
-      .accessibilityIdentifier("entry.panel.save")
-      .disabled(!model.canSave)
-      .requiresWritableBook()
     }
   }
 
@@ -1853,7 +2274,7 @@ struct DetailsPanel: View {
           .disabled(!model.canChangeCredit)
         }
 
-        if offersTransfer {
+        if offersTransfer && !phonePlates {
           Button(t("entry.transfer")) { chooseKind(.transfer) }
             .buttonStyle(.bordered)
             .help(t("entry.transfer.help"))
@@ -2017,11 +2438,14 @@ struct DetailsPanel: View {
 
   /// The fields of a saved operation stand on grey plates, as the editor of the design draws them
   /// (`FieldPlate`); the ↓ panel and the form at the side keep the system's controls.
-  private var platesShown: Bool { model.editsSavedOperation }
+  private var platesShown: Bool { model.editsSavedOperation || phonePlates }
 
   /// `marked`: the field Enter asks for — its name stands out.
   private func fieldLabel(_ key: String, marked: Bool = false) -> some View {
-    let font = platesShown ? FieldPlateMetrics.label : EntryType.label
+    let font =
+      phonePlates
+      ? AppFont.system(size: PhoneEntryPanelMetrics.labelText)
+      : platesShown ? FieldPlateMetrics.label : EntryType.label
     return Text(verbatim: t(key))
       .appFont(marked ? font.weight(.semibold) : font)
       .foregroundStyle(marked ? theme.contentPrimary : theme.contentSecondary)
