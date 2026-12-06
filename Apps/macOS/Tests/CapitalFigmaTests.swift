@@ -209,7 +209,9 @@ final class CapitalFigmaTests: SectionFigmaHarness {
     try TestEnvironment.requireSwiftUIAccessibility()
     let window = screenWindow(CapitalView(), idiom: .phone, width: 375, height: 1_600)
     settle(window)
-    let identifiers = ["screen.hero", "capital.chart", "capital.shares", "cushion.section", "capital.assets"]
+    let identifiers = [
+      "screen.hero", "capital.chart", "capital.shares", "cushion.section", "capital.assets",
+    ]
     try waitUntilStill(identifiers, in: window)
     let frames = try identifiers.map { try frame(of: $0, in: window) }
     for (upper, lower) in zip(frames, frames.dropFirst()) {

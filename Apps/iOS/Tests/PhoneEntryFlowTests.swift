@@ -197,7 +197,8 @@ final class PhoneEntryFlowTests: PhoneRootTestCase {
       "the close button of the panel")
     XCTAssertGreaterThanOrEqual(
       close.frame.minY, window.safeAreaInsets.top, "the panel's top is under the status bar")
-    XCTAssertGreaterThanOrEqual(min(close.frame.width, close.frame.height), 43.5, "× is \(close.frame.size)")
+    XCTAssertGreaterThanOrEqual(
+      min(close.frame.width, close.frame.height), 43.5, "× is \(close.frame.size)")
     XCTAssertNil(
       harness.leaves(of: window).first { $0.label == "Esc" }, "a key a phone does not have")
     // The panel's own «Записать», at the foot of its fields: wider than the arrow of the line.
@@ -255,7 +256,8 @@ final class PhoneEntryFlowTests: PhoneRootTestCase {
         XCTAssertFalse(text.contains("Return"), text)
         XCTAssertFalse(text.contains("↓"), text)
         XCTAssertTrue(
-          text.contains(environment.language("entry.save", table: "Entry")), "names the button: \(text)")
+          text.contains(environment.language("entry.save", table: "Entry")),
+          "names the button: \(text)")
       }
     }
   }

@@ -109,24 +109,30 @@ final class OverviewDiscrepanciesTests: XCTestCase {
     let block = try XCTUnwrap(waitFor("overview.doNow", in: window))
     let button = try XCTUnwrap(waitFor("overview.doNow.reconciliation", in: window))
     func descendants(of element: NSObject) -> [NSObject] {
-      let children = WindowAccessibility.attribute(element, "accessibilityChildren") as? [NSObject] ?? []
+      let children =
+        WindowAccessibility.attribute(element, "accessibilityChildren") as? [NSObject] ?? []
       return children.flatMap { [$0] + descendants(of: $0) }
     }
     let elements = descendants(of: block)
     XCTAssertTrue(elements.contains { $0 === button })
-    XCTAssertTrue(elements.contains {
-      WindowAccessibility.text(of: $0) == environment.language(
-        "overview.reconciliation.difference", table: "Overview")
-    })
-    XCTAssertTrue(elements.contains {
-      WindowAccessibility.text(of: $0) == environment.money.exact(AmountE4(whole: 650))
-    })
-    XCTAssertEqual(WindowAccessibility.attribute(button, "accessibilityRole") as? String, "AXButton")
+    XCTAssertTrue(
+      elements.contains {
+        WindowAccessibility.text(of: $0)
+          == environment.language(
+            "overview.reconciliation.difference", table: "Overview")
+      })
+    XCTAssertTrue(
+      elements.contains {
+        WindowAccessibility.text(of: $0) == environment.money.exact(AmountE4(whole: 650))
+      })
+    XCTAssertEqual(
+      WindowAccessibility.attribute(button, "accessibilityRole") as? String, "AXButton")
     XCTAssertEqual(
       WindowAccessibility.text(of: button),
       environment.language("overview.doNow.reviewButton", table: "Overview"))
     XCTAssertNil(WindowAccessibility.element(identified: "overview.discrepancies", in: window))
-    XCTAssertNil(WindowAccessibility.element(identified: "overview.reconciliation.difference", in: window))
+    XCTAssertNil(
+      WindowAccessibility.element(identified: "overview.reconciliation.difference", in: window))
     XCTAssertNil(WindowAccessibility.element(identified: "overview.group.money", in: window))
     XCTAssertNil(WindowAccessibility.element(identified: "overview.lastRecord", in: window))
     XCTAssertFalse(

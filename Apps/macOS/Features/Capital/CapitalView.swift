@@ -40,14 +40,14 @@ struct CapitalView: View {
               .secondaryInk()
           }
         } else {
-        SectionHeader(
-          title: CapitalText.t("capital.title", environment),
-          subtitle: design == .phone ? CapitalText.t("capital.subtitle", environment) : nil,
-          identifier: "capital.title",
-          primary: (
-            environment.language("operations.new", table: "Transactions"), "capital.newOperation",
-            { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
-          ))
+          SectionHeader(
+            title: CapitalText.t("capital.title", environment),
+            subtitle: design == .phone ? CapitalText.t("capital.subtitle", environment) : nil,
+            identifier: "capital.title",
+            primary: (
+              environment.language("operations.new", table: "Transactions"), "capital.newOperation",
+              { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
+            ))
         }
         if let snapshot = compute.snapshot {
           page(snapshot, design: design)
@@ -126,9 +126,10 @@ struct CapitalView: View {
       .frame(maxWidth: .infinity, alignment: .leading)
     } else {
       if design == .phone {
-        column([hero, months, shares, cushion, assets]
-          + (model.hasOwedToMe ? [AnyView(CapitalOwedDetails(model: model).sectionCard())] : [])
-          + extras)
+        column(
+          [hero, months, shares, cushion, assets]
+            + (model.hasOwedToMe ? [AnyView(CapitalOwedDetails(model: model).sectionCard())] : [])
+            + extras)
       } else {
         column([
           hero, months, shares, cushion, assets, AnyView(details(model: model, extras: extras)),
