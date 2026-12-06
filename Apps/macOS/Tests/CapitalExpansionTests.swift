@@ -283,12 +283,22 @@ final class CapitalExpansionWindowTests: XCTestCase {
     XCTAssertFalse(missingDependencies)
   }
 
+  /// The blocks of what is had and owed stand under «Подробнее» since d75e1617 (the wide page
+  /// of the design), itself folded: open it first.
+  private func openDetails(of window: NSWindow) throws {
+    if let more = WindowAccessibility.element(identified: "capital.more", in: window) {
+      WindowAccessibility.press(more)
+      settle()
+    }
+  }
+
   func testABlockComesFoldedAndOpensOnAPress() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     compute.applyLight(snapshot())
     let window = capitalWindow()
     let block = "capital.group.assets.vehicle"
     let row = "capital.row.asset.\(car.id)"
+    try openDetails(of: window)
     let button = try XCTUnwrap(WindowAccessibility.element(identified: block, in: window))
     XCTAssertNil(WindowAccessibility.element(identified: row, in: window), "folded at first")
     WindowAccessibility.press(button)
@@ -299,6 +309,7 @@ final class CapitalExpansionWindowTests: XCTestCase {
 
     // A new window reads what is open.
     let again = capitalWindow()
+    try openDetails(of: again)
     XCTAssertNotNil(WindowAccessibility.element(identified: row, in: again), "kept")
     let pressAgain = try XCTUnwrap(WindowAccessibility.element(identified: block, in: again))
     WindowAccessibility.press(pressAgain)

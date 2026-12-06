@@ -606,9 +606,11 @@ final class MainWindowLayoutTests: XCTestCase {
 
   // MARK: - Where the room under the bar comes from
 
-  /// The room the list keeps at its bottom for the floating bar. AppKit holds it as the
-  /// bottom content inset of the list's scroll view, whichever way SwiftUI puts it there —
-  /// measured at 74 pt with the capsule alone and 120 pt with the selection bar as well.
+  /// The room the list keeps at its bottom for the floating bar: the bottom content inset of the
+  /// list's scroll view plus whatever of the window's height lies below the scroll view. The
+  /// last-record line stands under the table (e8ae00ca, the design's gap under the chips), so
+  /// part of the room is the line's strip and the rest is the inset — either way the last
+  /// row can scroll out from under the bar.
   ///
   /// The operations table has more than one column; the sidebar has only one.
   private func operationsRoom(_ window: NSWindow) throws -> CGFloat {
@@ -619,7 +621,9 @@ final class MainWindowLayoutTests: XCTestCase {
       var tables: [NSTableView] = []
       Self.allSubviews(of: scroll, into: &tables)
       if tables.contains(where: { $0.tableColumns.count > 1 && $0.numberOfRows > 0 }) {
-        return scroll.contentInsets.bottom
+        let below = scroll.convert(scroll.bounds, to: nil).minY
+        let floor = frame.convert(frame.bounds, to: nil).minY
+        return scroll.contentInsets.bottom + max(0, below - floor)
       }
     }
     XCTFail("the table of «Операции» was not found")

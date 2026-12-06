@@ -221,7 +221,14 @@ final class FloatingBarClearanceTests: SectionFigmaHarness {
     let table = try XCTUnwrap(tables.max { $0.numberOfColumns < $1.numberOfColumns })
     let clip = try XCTUnwrap(table.enclosingScrollView).contentView
     let view = try XCTUnwrap(window.contentView)
-    let footer = view.convert(try frame(of: "operations.earlier", in: window), from: nil)
+    // The accessibility frame of the footer stands a few points taller than what it draws (the
+    // table card's hairline above it), and that strip holds the bottom of a row: sample the
+    // footer's own body, from below its divider.
+    let whole = view.convert(try frame(of: "operations.earlier", in: window), from: nil)
+    let cut: CGFloat = 6
+    let footer = CGRect(
+      x: whole.minX, y: view.isFlipped ? whole.minY + cut : whole.minY,
+      width: whole.width, height: whole.height - cut)
 
     func picture(at offset: CGFloat) throws -> Data {
       clip.scroll(to: NSPoint(x: 0, y: -clip.contentInsets.top + offset))
