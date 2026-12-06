@@ -302,12 +302,16 @@ struct OverviewDoNowCard: View {
       Text(verbatim: SummaryAnnouncementText.headline(of: id, language: environment.language))
         .appFont(StyleType.rowTitle)
         .frame(maxWidth: .infinity, alignment: .leading)
-      Button(environment.language("summaries.ready.open", table: "Summaries")) {
+      let open = environment.language("summaries.ready.open", table: "Summaries")
+      TouchButton(
+        title: open, identifier: "overview.doNow.summary",
+        idiom: LayoutIdiom.resolved(idiom), alignment: .center
+      ) {
         summaries.markShown(id)
         SummariesRoute.open(id)
+      } drawn: { tap in
+        Button(open, action: tap).buttonStyle(.rowAction)
       }
-      .buttonStyle(.rowAction)
-      .accessibilityIdentifier("overview.doNow.summary")
     }
     .padding(.vertical, StyleMetrics.doNowRowVertical)
     .contextMenu {

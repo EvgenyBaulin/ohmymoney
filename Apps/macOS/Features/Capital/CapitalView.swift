@@ -28,15 +28,27 @@ struct CapitalView: View {
   var body: some View {
     let design = LayoutIdiom.resolved(idiom)
     SectionPage {
-      VStack(alignment: .leading, spacing: SectionMetrics.headerToContent) {
-        SectionHeader(
-          title: CapitalText.t("capital.title", environment),
-          subtitle: design == .phone ? CapitalText.t("capital.subtitle", environment) : nil,
-          identifier: "capital.title",
-          primary: (
-            environment.language("operations.new", table: "Transactions"), "capital.newOperation",
-            { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
-          ))
+      VStack(alignment: .leading, spacing: design == .phone ? 96 : SectionMetrics.headerToContent) {
+        if design == .phone {
+          VStack(alignment: .leading, spacing: 14) {
+            Text(verbatim: CapitalText.t("capital.title", environment))
+              .appFont(SectionType.title(.phone))
+              .accessibilityAddTraits(.isHeader)
+              .accessibilityIdentifier("capital.title")
+            Text(verbatim: CapitalText.t("capital.subtitle", environment))
+              .appFont(.system(size: 12))
+              .secondaryInk()
+          }
+        } else {
+          SectionHeader(
+            title: CapitalText.t("capital.title", environment),
+            subtitle: design == .phone ? CapitalText.t("capital.subtitle", environment) : nil,
+            identifier: "capital.title",
+            primary: (
+              environment.language("operations.new", table: "Transactions"), "capital.newOperation",
+              { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
+            ))
+        }
         if let snapshot = compute.snapshot {
           page(snapshot, design: design)
         } else {
@@ -114,7 +126,10 @@ struct CapitalView: View {
       .frame(maxWidth: .infinity, alignment: .leading)
     } else {
       if design == .phone {
-        column([hero, months, shares, cushion, assets] + extras)
+        column(
+          [hero, months, shares, cushion, assets]
+            + (model.hasOwedToMe ? [AnyView(CapitalOwedDetails(model: model).sectionCard())] : [])
+            + extras)
       } else {
         column([
           hero, months, shares, cushion, assets, AnyView(details(model: model, extras: extras)),

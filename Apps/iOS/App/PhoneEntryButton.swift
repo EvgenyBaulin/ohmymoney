@@ -36,6 +36,7 @@ struct PhoneEntryButton: View {
       Image("PhoneEntryPlus")
         .renderingMode(.template)
         .foregroundStyle(surfaces.onAccent)
+        .frame(width: PhoneMetrics.plusIconSize, height: PhoneMetrics.plusIconSize)
         .frame(width: Self.diameter, height: Self.diameter)
         .background(surfaces.accent, in: .circle)
         .shadow(

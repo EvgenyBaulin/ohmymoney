@@ -346,7 +346,7 @@ struct PhoneRoot: View {
         OverviewTitleRow(
           title: environment.language("section.overview"),
           trailing: AnyView(
-            OverviewTitleActions(deps: deps, screen: overviewScreen)))
+            OverviewTitleActions(deps: deps, screen: overviewScreen, router: router)))
       )
       // The row starts at the top: the navigation bar is hidden.
       .toolbarVisibility(.hidden, for: .navigationBar)
@@ -599,6 +599,7 @@ extension View {
 struct OverviewTitleActions: View {
   let deps: AppDependencies
   let screen: OverviewScreen
+  let router: PhoneRouter
   @Environment(\.themeSurfaces) private var surfaces
 
   var body: some View {
@@ -627,6 +628,9 @@ struct OverviewTitleActions: View {
       .appFont(OverviewTitleType.phoneAction)
       .foregroundStyle(surfaces.primary)
       .accessibilityIdentifier("overview.edit")
+      .contextMenu {
+        PhoneActionsMenu(deps: deps, router: router).items
+      }
     }
   }
 }

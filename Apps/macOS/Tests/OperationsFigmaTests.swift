@@ -525,6 +525,8 @@ final class OperationsFigmaTests: XCTestCase {
       OperationsMetrics.headerBottom + OperationsMetrics.chipsTop + 28
         + OperationsMetrics.chipsToTable + OperationsMetrics.cardVertical - 1,
       accuracy: 4, "the table starts 16 under the chips, inside the card's 4")
+    let lastRecord = try frame(of: "overview.lastRecord", in: window)
+    XCTAssertLessThanOrEqual(lastRecord.maxY, card.minY + 1)
   }
 
   func testTheMarkedCategoriesOfTheFrameKeepTheirSymbolsAndTonesInTheListing() throws {

@@ -169,16 +169,15 @@ enum PhoneScreenRegistry {
           PhoneContent(
             deps: deps, actions: actions,
             content: { OverviewView(actions: actions, screen: screen) },
-            // Still the bare slot its reference pictures were recorded with: with `NoEntryLine`
-            // the title row above the cards loses its fade (0.6 % of the picture).
-            entry: { EmptyView() }
+            // The app's slot: an empty `EmptyView` makes the bottom fade land over the title.
+            entry: { NoEntryLine() }
           )
           .environment(\.overviewEditsInChrome, true)
           .environment(
             \.overviewTitleRow,
             OverviewTitleRow(
               title: environment.language("section.overview"),
-              trailing: AnyView(OverviewTitleActions(deps: deps, screen: screen)))
+              trailing: AnyView(OverviewTitleActions(deps: deps, screen: screen, router: router)))
           )
           .toolbarVisibility(.hidden, for: .navigationBar)
           .navigationBarTitleDisplayMode(.inline)
@@ -246,7 +245,7 @@ enum PhoneScreenRegistry {
         MoreTab(
           deps: deps, session: harness.session, lock: harness.lock, router: router,
           actions: actions, phoneTabs: .constant(NavItem.defaultPhoneTabs),
-          entry: { AnyView(EmptyView()) }))
+          entry: { AnyView(NoEntryLine()) }))
     }
     // A tablet has a side bar and no bar of the sections; its pages stand bare.
     let (window, _) =
