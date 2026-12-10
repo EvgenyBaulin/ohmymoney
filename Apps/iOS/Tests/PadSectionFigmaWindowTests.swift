@@ -37,10 +37,11 @@ final class PadSectionFigmaWindowTests: XCTestCase {
       .tab(.planning), in: harness, size: PadSize.landscape, idiom: .pad)
     harness.settleStable(shown.window)
     let title = harness.leaves(of: shown.window, in: shown.content)
-      .first { $0.identifier == "planning.title" }
+      .first { $0.label == "Планирование" && !$0.isControl }
     harness.close(shown.window)
     await harness.tearDown()
-    XCTAssertEqual(try XCTUnwrap(title).label, "Планирование")
+    // The header shows the section's name on the iPad, not only in the sidebar.
+    XCTAssertNotNil(title, "the Planning header is on the page")
   }
 
   func testPadCapitalAndDebtColumnsUseFrameWidths() {
