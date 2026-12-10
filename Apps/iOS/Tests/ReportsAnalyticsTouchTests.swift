@@ -25,6 +25,19 @@ final class ReportsAnalyticsTouchTests: XCTestCase {
   /// 1366 less the sidebar of 250.
   static let padSize = CGSize(width: 1_116, height: 1_024)
 
+  func testPhoneReportsUseCompactMonthsAndKeepPadReportsReachable() {
+    XCTAssertEqual(ReportsMetrics.phoneMonths.monthWidth, 62)
+    XCTAssertEqual(ReportsMetrics.phoneMonths.cellGap, 4)
+    XCTAssertEqual(ReportsMetrics.phone.amountWidth, 70)
+    XCTAssertEqual(ReportsMetrics.phone.shareWidth, 62)
+    XCTAssertEqual(ReportsTab.tabs(.pad), ReportsTab.allCases)
+    let environment = AppEnvironment()
+    environment.language.choice = .russian
+    XCTAssertEqual(ReportsText.t("reports.export.short", environment), "CSV")
+    XCTAssertEqual(ReportsText.t("reports.export", environment), "Экспорт в CSV")
+    XCTAssertEqual(ReportsText.share(10_000, environment), "100.00\u{00A0}%")
+  }
+
   override func setUp() async throws {
     dataDirectoryBefore = ProcessInfo.processInfo.environment["OHMYMONEY_DATA_DIR"]
     directory = FileManager.default.temporaryDirectory

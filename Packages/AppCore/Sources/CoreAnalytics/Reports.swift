@@ -89,6 +89,11 @@ public struct ReportBuilder: Sendable {
     self.today = today
   }
 
+  /// Reports use the same rating allocation as the overview for the selected period.
+  public func qualityBreakdown(period: Period) -> [BreakdownNode] {
+    OverviewSummary.qualities(of: ledger.rows(in: period.range))
+  }
+
   public func table(
     _ kind: ReportTable.Kind, period: Period, grouping: ReportGrouping = .category
   ) -> ReportTable {

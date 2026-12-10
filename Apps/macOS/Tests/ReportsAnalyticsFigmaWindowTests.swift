@@ -198,7 +198,7 @@ final class ReportsAnalyticsFigmaWindowTests: XCTestCase {
       XCTAssertNoThrow(try frame(of: "reports.tab.\(tab.rawValue)", in: window), "\(tab)")
     }
 
-    // «По категориям»: as wide as its columns — 770 — or the page on a narrower window; a row
+    // «По категориям»: as wide as its columns — 952 — or the page on a narrower window; a row
     // 32 tall; «Доходы» first under the header.
     let view = ReportGridView(
       grid: ReportGrid(
@@ -206,7 +206,7 @@ final class ReportsAnalyticsFigmaWindowTests: XCTestCase {
           .init(title: "", width: .name), .init(title: "", width: .amount),
           .init(title: "", width: .share),
         ], rows: [], spreads: false), metrics: metrics, idiom: .mac)
-    XCTAssertEqual(view.naturalWidth, 770, accuracy: 0.5)
+    XCTAssertEqual(view.naturalWidth, 952, accuracy: 0.5)
     XCTAssertEqual(table.width, min(view.naturalWidth, page), accuracy: 1.5, "\(table)")
     let income = try frame(of: "reports.row.section.0", in: window)
     XCTAssertEqual(income.height, 32, accuracy: 2, "a row of the table: \(income)")
@@ -341,7 +341,7 @@ final class ReportsAnalyticsFigmaTests: XCTestCase {
       ])
     XCTAssertEqual(
       ReportsTab.tabs(.pad),
-      [.byCategory, .byMonth, .byPerson, .byPlace, .byEvent, .byAccount, .byPeriods])
+      ReportsTab.allCases)
     XCTAssertEqual(ReportsTab.tabs(.phone), [.byCategory, .byMonth, .total])
     let environment = AppEnvironment()
     environment.language.choice = .russian
@@ -399,7 +399,7 @@ final class ReportsAnalyticsFigmaTests: XCTestCase {
       "ohmymoney-by-category-2026-10")
   }
 
-  /// The table's numbers: the Mac 12 × 8 with 12 between the cells, name 420, amount 170, share
+  /// The table's numbers: the Mac 12 × 8 with 12 between the cells, name 602, amount 170, share
   /// 130; the phone 10 × 7 with 6, amount 70, share 62, the card rounded 10; the tabs 14 × 6 in
   /// a track of 3, the phone's 10 × 7 over the width.
   func testTheTableAndTheTabsHaveTheNumbersOfTheFrames() {
@@ -409,7 +409,7 @@ final class ReportsAnalyticsFigmaTests: XCTestCase {
         mac.cellHorizontal, mac.cellVertical, mac.cellGap, mac.nameWidth, mac.amountWidth,
         mac.shareWidth, mac.tableRadius,
       ],
-      [12, 8, 12, 420, 170, 130, 12])
+      [12, 8, 12, 602, 170, 130, 12])
     XCTAssertEqual(
       [
         mac.tabTrack, mac.tabHorizontal, mac.tabVertical, mac.tabGap, mac.tabTrackRadius,
@@ -428,6 +428,29 @@ final class ReportsAnalyticsFigmaTests: XCTestCase {
     XCTAssertEqual([phone.tabHorizontal, phone.tabVertical, phone.tabTrack], [10, 7, 3])
     XCTAssertTrue(phone.tabsFillWidth)
     XCTAssertFalse(phone.showsTitle)
+  }
+
+  func testPhoneMonthsShowTheLatestThreeWithoutChangingTheCompleteReport() {
+    let grid = ReportGrid(
+      columns: [.init(title: "Category", width: .monthName)]
+        + (1...6).map { .init(title: "Month \($0)", width: .month) }
+        + [.init(title: "Total", width: .monthTotal)],
+      rows: [
+        .init(
+          id: "synthetic", style: .line,
+          cells: ["Food", "1", "2", "3", "4", "5", "6", "21"])
+      ], spreads: true)
+    XCTAssertEqual(
+      grid.recentMonths.columns.map(\.title), ["Category", "Month 4", "Month 5", "Month 6"])
+    XCTAssertEqual(grid.recentMonths.rows.first?.cells, ["Food", "4", "5", "6"])
+    XCTAssertEqual(grid.columns.count, 8)
+    XCTAssertEqual(grid.rows.first?.cells.last, "21")
+    XCTAssertEqual(ReportsMetrics.phoneMonths.monthWidth, 62)
+    XCTAssertEqual(ReportsMetrics.phoneMonths.cellGap, 4)
+    XCTAssertEqual(ReportsMetrics.mac.monthWidth, 115.127)
+    XCTAssertEqual(ReportsMetrics.mac.monthTotalWidth, 136.592)
+    XCTAssertEqual(ReportsMetrics.pad.monthWidth, 104.963)
+    XCTAssertEqual(ReportsMetrics.pad.monthTotalWidth, 124.532)
   }
 
   /// Every listed section is in exactly one group, in the order of the frames' chips; a group

@@ -39,24 +39,30 @@ struct ReportsMetrics: Equatable, Sendable {
   var showsTitle: Bool
 
   /// The Mac: the page 28 × 22, 14 between its parts; the tabs 14 × 6 in a track of 3, radius
-  /// 8 in 10; a row 12 × 8 with 12 between the cells; the name 420, an amount 170, a share 130;
-  /// «По месяцам» spreads over the page, a month 115, its total 137.
+  /// 8 in 10; a row 12 × 8 with 12 between the cells; the name 602, an amount 170, a share 130;
+  /// «По месяцам» spreads over the page, a month 115.127, its total 136.592.
   static let mac = ReportsMetrics(
     side: StyleMetrics.pageSide, top: StyleMetrics.pageTop, stackGap: 14,
     tabTrack: 3, tabHorizontal: 14, tabVertical: 6, tabGap: 2, tabTrackRadius: 10, tabRadius: 8,
     tabsFillWidth: false,
     cellHorizontal: 12, cellVertical: 8, cellGap: 12, tableRadius: StyleMetrics.cardRadius,
-    nameWidth: 420, amountWidth: 170, shareWidth: 130,
-    monthNameWidth: nil, monthWidth: 115, monthTotalWidth: 137, indent: 18, showsTitle: true)
+    // Figma 88:71026
+    nameWidth: 602, amountWidth: 170, shareWidth: 130,
+    // Figma 6:109683
+    monthNameWidth: nil, monthWidth: 115.127, monthTotalWidth: 136.592, indent: 18, showsTitle: true
+  )
 
   /// The tablet: the Mac's table over the width of its page, the page 32 at the sides.
   static let pad = ReportsMetrics(
-    side: 32, top: 16, stackGap: 14,
+    // Figma 6:155364
+    side: 32, top: 0, stackGap: 14,
     tabTrack: 3, tabHorizontal: 14, tabVertical: 6, tabGap: 2, tabTrackRadius: 10, tabRadius: 8,
     tabsFillWidth: false,
     cellHorizontal: 12, cellVertical: 8, cellGap: 12, tableRadius: StyleMetrics.cardRadius,
     nameWidth: nil, amountWidth: 170, shareWidth: 130,
-    monthNameWidth: nil, monthWidth: 96, monthTotalWidth: 110, indent: 18, showsTitle: true)
+    // Figma 6:163604
+    monthNameWidth: nil, monthWidth: 104.963, monthTotalWidth: 124.532, indent: 18, showsTitle: true
+  )
 
   /// The phone: the page 16 at the sides, 4 under the bar, 10 between its parts; the tabs over
   /// the width, 10 × 7 in a track of 3; a row 10 × 7 with 6 between the cells, an amount 70, a
@@ -69,6 +75,23 @@ struct ReportsMetrics: Equatable, Sendable {
     nameWidth: nil, amountWidth: 70, shareWidth: 62,
     monthNameWidth: 110, monthWidth: 64, monthTotalWidth: 72, indent: 14, showsTitle: false)
 
+  // Figma 6:163604
+  static var padMonths: ReportsMetrics {
+    var result = pad
+    result.side = 28
+    result.top = 22
+    result.tableRadius = 10
+    return result
+  }
+
+  // Figma 6:116127
+  static var phoneMonths: ReportsMetrics {
+    var result = phone
+    result.cellGap = 4
+    result.monthWidth = 62
+    return result
+  }
+
   static func of(_ idiom: LayoutIdiom) -> ReportsMetrics {
     switch idiom {
     case .mac: .mac
@@ -78,18 +101,18 @@ struct ReportsMetrics: Equatable, Sendable {
   }
 }
 
-/// The type of the screen: a cell 13 on the Mac, 12 on a tablet and a phone; a tab 13, 12 on a
+/// The type of the screen: a cell 13 on the Mac and tablet, 12 on a phone; a tab 13, 12 on a
 /// phone; the note under the table 11.
 enum ReportsType {
   static func cell(_ idiom: LayoutIdiom) -> AppFont {
-    idiom == .mac ? .body : AppFont.system(size: 12)
+    AppFont.system(size: idiom == .phone ? 12 : 13)
   }
 
   static func tab(_ idiom: LayoutIdiom) -> AppFont {
     idiom == .phone ? AppFont.system(size: 12) : .body
   }
 
-  static let note = AppFont.subheadline
+  static let note = AppFont.system(size: 11)
 }
 
 /// A table of the screen as rows of words, in the design's kinds of row: the header, the name of
@@ -104,6 +127,20 @@ struct ReportGrid: Equatable {
     case monthName
     case month
     case monthTotal
+  }
+
+  /// The compact table keeps the latest months visible while the complete table remains available.
+  var recentMonths: ReportGrid {
+    let indices = columns.indices.filter { columns[$0].width == .month }.suffix(3)
+    let visible = [0] + Array(indices)
+    var result = self
+    result.columns = visible.compactMap { columns.indices.contains($0) ? columns[$0] : nil }
+    result.rows = rows.map { row in
+      var result = row
+      result.cells = visible.map { row.cells.indices.contains($0) ? row.cells[$0] : "" }
+      return result
+    }
+    return result
   }
 
   struct Column: Equatable {
@@ -406,6 +443,7 @@ struct ReportGridView: View {
         .accessibilityIdentifier("reports.row.\(band.row.id)")
       }
     }
+    .padding(StyleMetrics.cardBorder)
     .background(theme.surfaceCard)
     .clipShape(shape)
     .overlay {
@@ -429,7 +467,7 @@ struct ReportGridView: View {
   }
 
   /// The width of a table that does not spread: its columns at the widths of the design, the
-  /// gaps between them, its margins and its edge — 770 on the Mac's «По категориям».
+  /// gaps between them, its margins and its edge — 952 on the Mac's «По категориям».
   var naturalWidth: CGFloat {
     let columns = grid.columns.map { column -> CGFloat in
       column.width == .name ? (metrics.nameWidth ?? 0) : (width(column.width) ?? 0)
@@ -440,7 +478,7 @@ struct ReportGridView: View {
 
   /// A phone's «По месяцам» is wider than the screen: it scrolls sideways.
   private var needsScroll: Bool {
-    idiom == .phone && grid.columns.contains { $0.width == .month }
+    idiom == .phone && grid.columns.contains { $0.width == .monthTotal }
   }
 
   /// The lines take the card and the page's colour by turns, counted again after each part.
@@ -522,7 +560,7 @@ struct ReportGridView: View {
   private func ink(_ kind: Kind) -> Color {
     switch kind {
     case .header, .empty: theme.contentSecondary
-    case .section: theme.accentDefault
+    case .section: idiom == .phone ? theme.accentContent : theme.accentDefault
     case .line, .total: theme.contentPrimary
     }
   }
