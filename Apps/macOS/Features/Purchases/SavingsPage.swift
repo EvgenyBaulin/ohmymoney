@@ -5,12 +5,13 @@ import SwiftUI
 /// month, this year and month by month — and how big that is against the price without them.
 struct SavingsPage: View {
   @Dependency(\.environment) private var environment
+  @Environment(\.layoutIdiom) private var idiom
   let page: PurchasesPage
 
   private func t(_ key: String) -> String { PurchasesText.t(key, environment) }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+    VStack(alignment: .leading, spacing: PurchasesMetrics.stackGap(LayoutIdiom.resolved(idiom))) {
       if page.savingsYear.count == 0 {
         Text(verbatim: t("purchases.savings.empty"))
           .appFont(SectionType.rowDetail)

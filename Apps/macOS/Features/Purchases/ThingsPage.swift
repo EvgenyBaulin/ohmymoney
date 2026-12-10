@@ -8,6 +8,7 @@ import SwiftUI
 struct ThingsPage: View {
   @Dependency(\.environment) private var environment
   @Environment(\.dependencies) private var dependencies
+  @Environment(\.layoutIdiom) private var idiom
   let page: PurchasesPage
   let open: (PurchasesSheet) -> Void
   let report: (PurchaseOutcome) -> Void
@@ -17,7 +18,7 @@ struct ThingsPage: View {
   private func t(_ key: String) -> String { PurchasesText.t(key, environment) }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+    VStack(alignment: .leading, spacing: PurchasesMetrics.stackGap(LayoutIdiom.resolved(idiom))) {
       if page.things.isEmpty {
         Text(verbatim: t("purchases.things.empty"))
           .appFont(SectionType.rowDetail)
@@ -63,10 +64,10 @@ struct ThingsPage: View {
                 verbatim: PurchasesText.count(
                   "purchases.things.sold", environment, page.soldThings.count)
               )
-              .appFont(PurchasesType.title(.mac))
+              .appFont(PurchasesType.title(LayoutIdiom.resolved(idiom)))
               .frame(maxWidth: .infinity, alignment: .leading)
               Image(systemName: showsSold ? "chevron.down" : "chevron.right")
-                .font(.system(size: PurchasesMetrics.detailGlyph - 2))  // font-fixed: a 14 glyph
+                .appFont(.system(size: PurchasesMetrics.detailGlyph))
                 .secondaryInk()
                 .accessibilityHidden(true)
             }
