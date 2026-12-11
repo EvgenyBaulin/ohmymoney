@@ -1073,6 +1073,7 @@ struct EntryBar<Accessory: View>: View {
     .onGeometryChange(for: CGFloat.self) {
       $0.frame(in: .global).minY
     } action: {
+      // geometry: the line's top only caps the panel above it; it never sizes the line itself.
       lineTop = $0
     }
     // The capsule sets the dock's width; the wider panel stays centered over it and the
