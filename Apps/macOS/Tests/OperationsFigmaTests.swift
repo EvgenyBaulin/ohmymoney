@@ -332,7 +332,9 @@ final class OperationsFigmaTests: XCTestCase {
   }
 
   func testOperationBadgeIs32PointAndRound() {
-    let badge = NSHostingView(rootView: OperationBadge(kind: .expense).fixedSize())
+    let badge = NSHostingView(
+      rootView: OperationBadge(kind: .expense).fixedSize()
+        .appDependencies(.forTests(environment)))
     XCTAssertEqual(badge.fittingSize.width, OperationsMetrics.badge, accuracy: 1)
     XCTAssertEqual(badge.fittingSize.height, OperationsMetrics.badge, accuracy: 1)
 
