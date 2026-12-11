@@ -463,6 +463,8 @@ struct CalendarView: View {
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }
     .frame(maxWidth: .infinity, alignment: .topLeading)
+    // A container keeps the cards' own identifiers instead of stamping its own on them.
+    .accessibilityElement(children: .contain)
     .accessibilityIdentifier("calendar.plans.overview")
   }
 
