@@ -135,6 +135,18 @@ final class ReportsAnalyticsTouchTests: XCTestCase {
     attachPicture(of: window, named: "Reports iPad 1116 × 1024 (Figma 6:155364)")
   }
 
+  func testAnalyticsTouchGeometryKeepsFigmaValues() {
+    XCTAssertEqual(AnalyticsType.group(.phone), .system(size: 13))
+    XCTAssertEqual(AnalyticsType.chip(.phone), .system(size: 11))
+    XCTAssertEqual(ComparisonMetrics.figureWidth(.phone), 60)
+    XCTAssertEqual(ComparisonMetrics.changeWidth(.phone), 96)
+    XCTAssertEqual(ComparisonMetrics.figureWidth(.pad), 88.448)
+    XCTAssertEqual(ComparisonMetrics.changeWidth(.pad), 120.611)
+    XCTAssertEqual(OverviewSummaryLayout.columnGap(.pad), 20)
+    XCTAssertEqual(AnalyticsCardMetrics.radius(.phone), 22)
+    XCTAssertEqual(AnalyticsCardMetrics.radius(.pad), 22)
+  }
+
   // MARK: Analytics
 
   private func analytics(_ idiom: LayoutIdiom) -> some View {

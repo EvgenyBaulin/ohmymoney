@@ -3063,6 +3063,23 @@
         }
       }
     },
+    "analytics.anomaly.check": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить"
+          }
+        }
+      }
+    },
     "analytics.anomaly.eventOverBudget": {
       "extractionState": "manual",
       "localizations": {
@@ -36480,6 +36497,23 @@
         }
       }
     },
+    "analytics.overview.details": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More charts"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другие графики"
+          }
+        }
+      }
+    },
     "analytics.period.choice.custom": {
       "extractionState": "manual",
       "localizations": {
@@ -41785,6 +41819,23 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "analytics.quality.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ratings with labels"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "оценки с подписями"
           }
         }
       }
