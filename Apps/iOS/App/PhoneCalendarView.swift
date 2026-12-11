@@ -232,10 +232,10 @@ struct PhoneCalendarDayChips: View {
               Text(
                 verbatim: environment.dates.shortWeekday(
                   environment.calendar.weekdayIndex(day.day)))
+                .appFont(.caption)
               Text(verbatim: "\(day.day.day)")
-                .fontWeight(selected ? .semibold : .regular)
+                .appFont(.caption.weight(selected ? .semibold : .regular))
             }
-            .appFont(.caption)
             .frame(minWidth: Self.side, minHeight: Self.side)
             .foregroundStyle(selected ? surfaces.onAccent : surfaces.primary)
             .background(

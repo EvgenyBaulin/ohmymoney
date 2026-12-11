@@ -31,8 +31,25 @@ final class CalendarFigmaTests: SectionFigmaHarness {
     XCTAssertEqual(CalendarMetrics.cell, 63)
     XCTAssertEqual(CalendarMetrics.cellGap, 4)
     XCTAssertEqual(CalendarMetrics.cellSide(forWidth: 538), 63, "the master's card of 538")
-    XCTAssertEqual(CalendarMetrics.cellSide(forWidth: 378), 50, "a phone's card of 378")
+    XCTAssertEqual(
+      CalendarMetrics.cellSide(forWidth: 378, idiom: .phone), 43, "the phone's 43-point cells")
+    XCTAssertEqual(
+      CalendarMetrics.cellSide(forWidth: 258, idiom: .phone), 33, "cells fit a narrow phone")
     XCTAssertEqual(CalendarMetrics.cellSide(forWidth: 554, idiom: .pad), 71, "the tablet's 554")
+    XCTAssertEqual(CalendarMetrics.columns, 7)
+    XCTAssertEqual(CalendarWeekMetrics.ipadColumnWidth(contentWidth: 1_052), 518)
+    XCTAssertEqual(SectionType.title(.mac).points(at: .regular), 22)
+    XCTAssertEqual(SectionType.title(.pad).points(at: .regular), 22)
+    XCTAssertEqual(SectionType.title(.phone).points(at: .regular), 34)
+    XCTAssertEqual(CalendarType.weekday(.phone).points(at: .regular), 10)
+    XCTAssertEqual(CalendarWeekMetrics.macCardGap, 10)
+    XCTAssertEqual(CalendarWeekMetrics.macStackGap, 12)
+    XCTAssertEqual(CalendarWeekMetrics.macCardPadding, 16)
+    XCTAssertEqual(CalendarWeekMetrics.ipadChipWidth, 40)
+    XCTAssertEqual(CalendarWeekMetrics.ipadChipHeight, 28)
+    XCTAssertEqual(CalendarWeekMetrics.ipadChipRadius, 14)
+    XCTAssertEqual(CalendarPlansMetrics.columnGap, 16)
+    XCTAssertEqual(CalendarPlansMetrics.leftColumnWidth(contentWidth: 1_152), 700)
     XCTAssertEqual(CalendarMetrics.mark, 12)
     XCTAssertEqual(CalendarMetrics.eventRow, 34)
     XCTAssertEqual(CalendarMetrics.weekdayHeight, 14)
@@ -59,7 +76,13 @@ final class CalendarFigmaTests: SectionFigmaHarness {
     XCTAssertEqual(
       CalendarText.format("calendar.grid.spent", environment, "148 200 ₽"),
       "расходы 148 200 ₽")
+    XCTAssertEqual(
+      CalendarText.format("calendar.week.spent", environment, "38 200 ₽"),
+      "Потрачено: 38 200 ₽")
     environment.language.choice = .english
+    XCTAssertEqual(
+      CalendarText.format("calendar.week.spent", environment, "38 200 ₽"),
+      "Spent: 38 200 ₽")
     XCTAssertEqual(CalendarText.days(1, environment), "1 day")
     XCTAssertNotEqual(CalendarText.t("calendar.grid.spent", environment), "calendar.grid.spent")
   }
@@ -129,6 +152,39 @@ final class CalendarFigmaTests: SectionFigmaHarness {
     XCTAssertNotNil(find("calendar.dayList", in: window), "the list of the day keeps its name")
   }
 
+  func testTheMacWeekShowsSevenSelectableDaysAndItsPlanCard() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    try TestEnvironment.requireScreen(width: 1_440, height: 900)
+    let window = mainWindow(.calendar, width: 1_440)
+    settle(window)
+    let week = try XCTUnwrap(find("calendar.scope.week", in: window) as? NSObject)
+    WindowAccessibility.click(week, in: window)
+    settle(window)
+    let today = environment.today
+    try waitUntilStill(
+      ["calendar.week.summary", "calendar.week.day.\(today.iso)", "calendar.week.plans"],
+      in: window)
+    try attachPicture(of: window, named: "Calendar week 1440 × 900 (Figma 6:132055)")
+    let firstWeekday = CalendarScreen.firstWeekday(locale: environment.language.locale)
+    let range = SpendingCalendar.range(
+      scope: .week, anchor: today, firstWeekday: firstWeekday)
+    for offset in 0..<7 {
+      let day = range.start.adding(days: offset)
+      XCTAssertNotNil(find("calendar.week.day.\(day.iso)", in: window), "\(day.iso) is selectable")
+    }
+    let todayCard = try frame(of: "calendar.week.day.\(today.iso)", in: window)
+    XCTAssertGreaterThan(todayCard.width, 100)
+    XCTAssertGreaterThanOrEqual(
+      todayCard.height, 40 + 2 * CalendarWeekMetrics.macCardPadding)
+    XCTAssertNotNil(find("calendar.dayList", in: window))
+    XCTAssertNotNil(find("calendar.week.plans", in: window))
+    let openPlans = try XCTUnwrap(find("calendar.week.plans.open", in: window) as? NSObject)
+    WindowAccessibility.click(openPlans, in: window)
+    settle(window)
+    try waitUntilStill(["calendar.panel", "calendar.plans.overview"], in: window)
+    XCTAssertNotNil(find("calendar.plans.totals", in: window))
+  }
+
   func testThePhoneStacksTheMonthAboveTheDay() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let window = screenWindow(
@@ -166,5 +222,26 @@ final class CalendarFigmaTests: SectionFigmaHarness {
     XCTAssertEqual(grid.width, 584, accuracy: 1.5, "the right column: \(grid)")
     let today = try frame(of: "calendar.day.\(environment.today.iso)", in: window)
     XCTAssertEqual(today.width, 71, accuracy: 1, "a day of 71: \(today)")
+  }
+
+  func testTheTabletWeekHasEqualColumnsAndFortyByTwentyEightChips() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let window = screenWindow(
+      CalendarView(actions: OperationActions()), idiom: .pad, width: 1_116, height: 900)
+    settle(window)
+    let week = try XCTUnwrap(find("calendar.scope.week", in: window) as? NSObject)
+    WindowAccessibility.click(week, in: window)
+    settle(window)
+    let today = environment.today
+    try waitUntilStill(
+      ["calendar.week.selector", "calendar.dayCard", "calendar.week.plans"], in: window)
+    try attachPicture(of: window, named: "Calendar week, iPad 1116 × 900 (Figma 6:132637)")
+    let selector = try frame(of: "calendar.week.selector", in: window)
+    let dayCard = try frame(of: "calendar.dayCard", in: window)
+    XCTAssertEqual(selector.width, 518, accuracy: 1.5)
+    XCTAssertEqual(dayCard.width, 518, accuracy: 1.5)
+    let chip = try frame(of: "calendar.week.selector.date.\(today.iso)", in: window)
+    XCTAssertEqual(chip.width, 40, accuracy: 1)
+    XCTAssertEqual(chip.height, 28, accuracy: 1)
   }
 }

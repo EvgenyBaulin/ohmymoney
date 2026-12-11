@@ -1,6 +1,11 @@
 import AppCore
 import SwiftUI
 
+private enum CalendarPanelMode: String, Hashable {
+  case operations
+  case plans
+}
+
 /// «Календарь»: my spending day by day — a month as weeks, or one week — with the days that
 /// cost more than usual marked, and what is planned for today and the days ahead. A click on a
 /// day lists its operations under the grid, with what is planned for it on top; a double click
@@ -12,9 +17,11 @@ struct CalendarView: View {
   @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
   @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
   let actions: OperationActions
 
   @State private var scope: CalendarScope = .month
+  @State private var panelMode: CalendarPanelMode = .operations
   /// The month or the week shown; `nil` is the one of today.
   @State private var anchor: DateOnly?
   /// The day whose operations are listed; `nil` is today.
@@ -63,12 +70,19 @@ struct CalendarView: View {
     let firstWeekday = CalendarScreen.firstWeekday(locale: environment.language.locale)
     let calendar = CalendarScreen.calendar(
       of: snapshot, scope: scope, anchor: anchor ?? snapshot.today, firstWeekday: firstWeekday)
+    let plansCalendar = CalendarScreen.calendar(
+      of: snapshot, scope: .month, anchor: anchor ?? snapshot.today, firstWeekday: firstWeekday)
     let chosenDay = calendar.day(chosen ?? snapshot.today)
     let gifts = CalendarBirthdays.gifts(
       people: snapshot.dataset.people, on: calendar.weeks.flatMap { $0 }.map(\.day),
       today: snapshot.today)
+    let plansGifts = CalendarBirthdays.gifts(
+      people: snapshot.dataset.people, on: plansCalendar.weeks.flatMap { $0 }.map(\.day),
+      today: snapshot.today)
     let design = LayoutIdiom.resolved(idiom)
     let wide = design != .phone && CalendarLayout.isWide(width: width)
+    let macWeek = design == .mac && scope == .week
+    let ipadWeek = design == .pad && scope == .week
     let content = max(0, width - 2 * SectionMetrics.side(design))
     // The tablet's columns are 448 and 584 of its 1,052, as Capital's; the Mac's are equal.
     let columns = CapitalLayout.columnWidths(forContent: content, idiom: design)
@@ -86,10 +100,14 @@ struct CalendarView: View {
       }, width: width > 0 ? CalendarMetrics.gridWidth(column: column) : 0)
     let dayCard = dayCard(
       chosenDay, calendar: calendar, snapshot: snapshot,
-      gifts: gifts[chosenDay?.day ?? snapshot.today] ?? [])
+      gifts: gifts[chosenDay?.day ?? snapshot.today] ?? [],
+      weekStyle: macWeek || ipadWeek, showsOperationsTitle: macWeek)
     return ScrollView {
       VStack(alignment: .leading, spacing: SectionMetrics.headerToContent) {
-        header(calendar, today: snapshot.today)
+        header(
+          calendar, today: snapshot.today,
+          showsSubtitle: panelMode == .operations && !macWeek && !ipadWeek,
+          showsHeaderStepper: !macWeek)
         if let text = mover.message {
           QuickCalendarMessage(text: text, failed: mover.failed)
         }
@@ -99,7 +117,20 @@ struct CalendarView: View {
             .secondaryInk()
             .accessibilityIdentifier("calendar.birthday.message")
         }
-        if wide {
+        if panelMode == .plans && design == .mac {
+          plansModeSwitch
+          macPlansContent(
+            calendar: plansCalendar, gifts: plansGifts, contentWidth: content)
+        } else if macWeek {
+          macWeekContent(
+            calendar: calendar, chosenDay: chosenDay, snapshot: snapshot,
+            gifts: gifts[chosenDay?.day ?? snapshot.today] ?? [], dayCard: dayCard)
+        } else if ipadWeek {
+          ipadWeekContent(
+            calendar: calendar, chosenDay: chosenDay, snapshot: snapshot,
+            gifts: gifts[chosenDay?.day ?? snapshot.today] ?? [], dayCard: dayCard,
+            columnWidth: CalendarWeekMetrics.ipadColumnWidth(contentWidth: content))
+        } else if wide {
           // The frame: the switch, the chosen day and the dearer days on the left; the month and
           // what is ahead on the right, 16 apart.
           HStack(alignment: .top, spacing: SectionMetrics.columnGap(design)) {
@@ -160,14 +191,17 @@ struct CalendarView: View {
   /// double click to edit and its rows dragged to another day.
   private func dayCard(
     _ chosenDay: SpendingCalendarDay?, calendar: SpendingCalendar, snapshot: DataSnapshot,
-    gifts: [GiftDay]
+    gifts: [GiftDay], weekStyle: Bool = false, showsOperationsTitle: Bool = false
   ) -> some View {
     VStack(alignment: .leading, spacing: SectionMetrics.cardGap) {
       SectionCardHeader(
-        title: CalendarText.dayTitle(chosenDay?.day ?? snapshot.today, environment),
-        caption: CalendarFigures.spent(on: chosenDay).map {
-          "−" + CalendarText.money($0, of: calendar, environment)
-        }
+        title: CalendarText.dayTitle(chosenDay?.day ?? snapshot.today, environment)
+          + (showsOperationsTitle ? " · " + t("calendar.day.operations") : ""),
+        caption: weekStyle
+          ? nil
+          : CalendarFigures.spent(on: chosenDay).map {
+            "−" + CalendarText.money($0, of: calendar, environment)
+          }
       )
       .accessibilityIdentifier("calendar.day.title")
       DayList(
@@ -176,7 +210,11 @@ struct CalendarView: View {
         ledger: snapshot.ledger,
         emptyText: chosenDay.map { _ in t("calendar.day.empty") },
         header: {
-          plans(of: chosenDay, in: calendar, gifts: gifts, events: snapshot.dataset.events)
+          if weekStyle {
+            EmptyView()
+          } else {
+            plans(of: chosenDay, in: calendar, gifts: gifts, events: snapshot.dataset.events)
+          }
         },
         menu: { ids in
           BulkMenuItems(ids: ids, actions: actions, offersEdit: true)
@@ -206,7 +244,10 @@ struct CalendarView: View {
 
   /// «Календарь» 22 bold, the month under it, «Новая операция» at the right; the steppers of the
   /// month — which the frame does not draw — stand before the button.
-  private func header(_ calendar: SpendingCalendar, today: DateOnly) -> some View {
+  private func header(
+    _ calendar: SpendingCalendar, today: DateOnly, showsSubtitle: Bool = true,
+    showsHeaderStepper: Bool = true
+  ) -> some View {
     let stepper = ControlGroup {
       Button {
         anchor = SpendingCalendar.step(calendar.anchor, scope: scope, by: -1)
@@ -243,13 +284,188 @@ struct CalendarView: View {
     .accessibilityIdentifier("calendar.stepper")
     return SectionHeader(
       title: environment.language("section.calendar"),
-      subtitle: CalendarText.title(of: calendar, environment),
+      subtitle: showsSubtitle ? CalendarText.title(of: calendar, environment) : nil,
       identifier: "calendar.screenTitle",
       primary: (
         environment.language("operations.new", table: "Transactions"), "calendar.newOperation",
         { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
       ),
-      trailing: AnyView(stepper))
+      trailing: showsHeaderStepper ? AnyView(stepper) : nil)
+  }
+
+  private func macWeekContent(
+    calendar: SpendingCalendar, chosenDay: SpendingCalendarDay?, snapshot: DataSnapshot,
+    gifts: [GiftDay], dayCard: some View
+  ) -> some View {
+    VStack(alignment: .leading, spacing: CalendarWeekMetrics.macStackGap) {
+      HStack(alignment: .top, spacing: CalendarWeekMetrics.macCardGap) {
+        scopeSwitch
+        weekNavigation(calendar)
+      }
+      Text(weekSummary(calendar, includesRange: true))
+        .appFont(.system(size: CalendarWeekMetrics.macSummaryFontSize))
+        .secondaryInk()
+        .accessibilityIdentifier("calendar.week.summary")
+      HStack(alignment: .top, spacing: CalendarWeekMetrics.macCardGap) {
+        ForEach(calendar.weeks.flatMap { $0 }) { day in
+          CalendarWeekDayCard(
+            day: day, calendar: calendar, isChosen: day.day == chosenDay?.day,
+            isDropTarget: dropTarget == day.day,
+            choose: { chosen = $0 },
+            drop: { items, day in drop(items, on: day) },
+            target: { day, targeted in
+              if targeted {
+                dropTarget = day
+              } else if dropTarget == day {
+                dropTarget = nil
+              }
+            })
+        }
+      }
+      dayCard
+      weekPlansCard(
+        chosenDay, calendar: calendar, gifts: gifts, events: snapshot.dataset.events,
+        offersAgenda: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .topLeading)
+  }
+
+  private func ipadWeekContent(
+    calendar: SpendingCalendar, chosenDay: SpendingCalendarDay?, snapshot: DataSnapshot,
+    gifts: [GiftDay], dayCard: some View, columnWidth: CGFloat
+  ) -> some View {
+    HStack(alignment: .top, spacing: CalendarWeekMetrics.ipadColumnGap) {
+      VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+        scopeSwitch
+        CalendarWeekSelectorCard(
+          calendar: calendar, chosen: chosenDay?.day ?? snapshot.today,
+          summary: weekSummary(calendar, includesRange: false), choose: { chosen = $0 })
+      }
+      .frame(width: columnWidth > 0 ? columnWidth : nil, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+        dayCard
+        weekPlansCard(
+            chosenDay, calendar: calendar, gifts: gifts, events: snapshot.dataset.events)
+      }
+      .frame(width: columnWidth > 0 ? columnWidth : nil, alignment: .topLeading)
+    }
+  }
+
+  private func weekNavigation(_ calendar: SpendingCalendar) -> some View {
+    HStack(spacing: CalendarWeekMetrics.macControlGap) {
+      weekNavigationButton(t("calendar.previous")) {
+        anchor = SpendingCalendar.step(calendar.anchor, scope: scope, by: -1)
+      }
+      weekNavigationButton(t("calendar.today")) {
+        anchor = nil
+        chosen = nil
+      }
+      weekNavigationButton(t("calendar.next")) {
+        anchor = SpendingCalendar.step(calendar.anchor, scope: scope, by: 1)
+      }
+    }
+  }
+
+  private func weekNavigationButton(_ title: String, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+      Text(verbatim: title)
+        .appFont(.system(size: CalendarWeekMetrics.macControlFontSize))
+        .foregroundStyle(surfaces.primary)
+        .padding(.horizontal, CalendarWeekMetrics.macControlHorizontalPadding)
+        .padding(.vertical, CalendarWeekMetrics.macControlVerticalPadding)
+        .background(
+          theme.fillNeutral, in: .rect(cornerRadius: CalendarWeekMetrics.macControlRadius))
+        .overlay {
+          RoundedRectangle(cornerRadius: CalendarWeekMetrics.macControlRadius)
+            .strokeBorder(theme.borderOutline, lineWidth: SectionMetrics.cardEdge)
+        }
+    }
+    .buttonStyle(.plain)
+  }
+
+  private func weekSummary(_ calendar: SpendingCalendar, includesRange: Bool) -> String {
+    var values: [String] = []
+    if includesRange { values.append(CalendarText.title(of: calendar, environment)) }
+    if calendar.spent.raw > 0 {
+      values.append(
+        CalendarText.format(
+          "calendar.week.spent", environment,
+          CalendarText.money(calendar.spent, of: calendar, environment)))
+    } else {
+      values.append(CalendarText.t("calendar.nothingSpent", environment))
+    }
+    if let usual = calendar.usual {
+      values.append(
+        environment.format(
+          "calendar.usual", table: CalendarText.table,
+          CalendarText.money(usual, of: calendar, environment)))
+    } else {
+      values.append(CalendarText.t("calendar.lowData", environment))
+    }
+    if calendar.currency != .rub {
+      values.append(CalendarText.t("calendar.atTodaysRate", environment))
+    }
+    return values.joined(separator: " · ")
+  }
+
+  private func weekPlansCard(
+    _ day: SpendingCalendarDay?, calendar: SpendingCalendar, gifts: [GiftDay], events: [Event],
+    offersAgenda: Bool = false
+  ) -> some View {
+    VStack(alignment: .leading, spacing: SectionMetrics.cardGap) {
+      if offersAgenda {
+        Button {
+          panelMode = .plans
+        } label: {
+          SectionCardHeader(title: t("calendar.planned"))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(t("calendar.day.title"))
+        .accessibilityIdentifier("calendar.week.plans.open")
+      } else {
+        SectionCardHeader(title: t("calendar.planned"))
+      }
+      Divider()
+      plans(of: day, in: calendar, gifts: gifts, events: events, showsHeading: false)
+    }
+    .sectionCard()
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("calendar.week.plans")
+  }
+
+  private var plansModeSwitch: some View {
+    SectionSegments(
+      options: [
+        (CalendarPanelMode.operations, t("calendar.day.operations")),
+        (CalendarPanelMode.plans, t("calendar.day.plans")),
+      ],
+      selection: $panelMode, chipsOnTouch: false,
+      identifier: { "calendar.panel.\($0.rawValue)" }
+    )
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("calendar.panel")
+  }
+
+  private func macPlansContent(
+    calendar: SpendingCalendar, gifts: [DateOnly: [GiftDay]], contentWidth: CGFloat
+  ) -> some View {
+    let days = calendar.days.filter { !$0.plans.isEmpty || gifts[$0.day] != nil }
+    let leftWidth = CalendarPlansMetrics.leftColumnWidth(contentWidth: contentWidth)
+    return HStack(alignment: .top, spacing: CalendarPlansMetrics.columnGap) {
+      VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+        ForEach(days) { day in
+          CalendarPlansAgendaCard(
+            day: day, gifts: gifts[day.day] ?? [])
+        }
+      }
+      .frame(width: leftWidth, alignment: .topLeading)
+      CalendarPlansTotalsCard(calendar: calendar, days: days)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+    }
+    .frame(maxWidth: .infinity, alignment: .topLeading)
+    // A container keeps the cards' own identifiers instead of stamping its own on them.
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("calendar.plans.overview")
   }
 
   // MARK: - Moving and notes
@@ -275,7 +491,7 @@ struct CalendarView: View {
   @ViewBuilder
   private func plans(
     of day: SpendingCalendarDay?, in calendar: SpendingCalendar, gifts: [GiftDay] = [],
-    events: [Event] = []
+    events: [Event] = [], showsHeading: Bool = true
   ) -> some View {
     if let day {
       VStack(alignment: .leading, spacing: 4) {
@@ -284,9 +500,11 @@ struct CalendarView: View {
           note: compute.snapshot?.dataset.dayNotes.first { $0.day == day.day })
         ForEach(gifts) { gift in birthdayRow(gift, events: events) }
         if !day.plans.isEmpty {
-          Text(verbatim: t("calendar.planned"))
-            .appFont(.subheadline)
-            .secondaryInk()
+          if showsHeading {
+            Text(verbatim: t("calendar.planned"))
+              .appFont(.subheadline)
+              .secondaryInk()
+          }
           ForEach(day.plans) { plan in
             HStack(spacing: 6) {
               Image(systemName: CalendarText.symbol(of: plan.kind))
