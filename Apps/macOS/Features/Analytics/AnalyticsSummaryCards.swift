@@ -18,7 +18,8 @@ struct OverviewSummaryCards: View {
   var body: some View {
     let layout = OverviewSummaryLayout(isWide: isWide)
     if isWide {
-      HStack(alignment: .top, spacing: OverviewSummaryLayout.columnGap(LayoutIdiom.resolved(idiom))) {
+      HStack(alignment: .top, spacing: OverviewSummaryLayout.columnGap(LayoutIdiom.resolved(idiom)))
+      {
         column(layout.left)
         column(layout.right)
       }
@@ -107,7 +108,7 @@ struct OverviewSummaryCards: View {
       caption: found.map { environment.money.count(Int64($0.count)) }, style: .summary,
       state: state.block { $0.overview?.anomalies }, retry: retry
     ) { found in
-      VStack(alignment: .leading, spacing: 10) { // Figma 5:37011, 5:6926
+      VStack(alignment: .leading, spacing: 10) {  // Figma 5:37011, 5:6926
         if let failure {
           Text(verbatim: t(failure))
             .appFont(AnalyticsCardType.subtitle)
@@ -141,7 +142,7 @@ struct OverviewSummaryLayout: Equatable {
   static func columnGap(_ idiom: LayoutIdiom) -> CGFloat { idiom == .pad ? 20 : columnGap }
   static let stackGap: CGFloat = 14
   /// The anomalies shown on the card: the first ones of the period; all of them under the tab.
-  static let anomalyRows = 2 // Figma 5:37011, 5:6926, 5:77504
+  static let anomalyRows = 2  // Figma 5:37011, 5:6926, 5:77504
 
   var left: [Card]
   var right: [Card]
@@ -359,26 +360,31 @@ private struct OverviewAnomalyRow: View {
   let hide: () -> Void
 
   @Environment(\.layoutIdiom) private var idiom
-  @AppStorage(AnalyticsWindow.sectionKey) private var sectionName = AnalyticsSection.overview.rawValue
+  @AppStorage(AnalyticsWindow.sectionKey) private var sectionName = AnalyticsSection.overview
+    .rawValue
 
   var body: some View {
     let warm = anomaly.rule == .largeExpense
     let platform = LayoutIdiom.resolved(idiom)
-    HStack(spacing: 10) { // Figma 5:37015, 5:6930
+    HStack(spacing: 10) {  // Figma 5:37015, 5:6930
       badge(warm: warm, platform: platform)
       VStack(alignment: .leading, spacing: 1) {
         Text(verbatim: AnalyticsText.t("analytics.anomaly.\(anomaly.rule.rawValue)", environment))
           .appFont(.system(size: 13, weight: .medium))
-        Text(verbatim:
-          "\(environment.dates.dayAndMonth(anomaly.day)) · \(AnalyticsText.anomalyDetail(anomaly, names: names, environment))")
-          .appFont(.system(size: 11).monospacedDigit())
-          .secondaryInk()
-          .fixedSize(horizontal: false, vertical: true)
+        Text(
+          verbatim:
+            "\(environment.dates.dayAndMonth(anomaly.day)) · \(AnalyticsText.anomalyDetail(anomaly, names: names, environment))"
+        )
+        .appFont(.system(size: 11).monospacedDigit())
+        .secondaryInk()
+        .fixedSize(horizontal: false, vertical: true)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
-      Button(AnalyticsText.t(
-        anomaly.rule == .possibleDuplicate ? "analytics.anomaly.check" : "analytics.anomaly.normal",
-        environment)
+      Button(
+        AnalyticsText.t(
+          anomaly.rule == .possibleDuplicate
+            ? "analytics.anomaly.check" : "analytics.anomaly.normal",
+          environment)
       ) {
         if anomaly.rule == .possibleDuplicate {
           sectionName = AnalyticsSection.anomalies.rawValue
@@ -394,7 +400,7 @@ private struct OverviewAnomalyRow: View {
   }
 
   private func badge(warm: Bool, platform: LayoutIdiom) -> some View {
-    let size: CGFloat = platform == .mac ? 32 : 34 // Figma 5:37016, 5:6931, 5:77509
+    let size: CGFloat = platform == .mac ? 32 : 34  // Figma 5:37016, 5:6931, 5:77509
     let radius: CGFloat = platform == .phone ? 10 : size / 2
     return ZStack {
       RoundedRectangle(cornerRadius: radius)
@@ -402,7 +408,7 @@ private struct OverviewAnomalyRow: View {
       if platform == .phone {
         RoundedRectangle(cornerRadius: 6)
           .fill(warm ? theme.statusNegative : theme.accentDefault)
-          .frame(width: 12, height: 12) // Figma 5:6932
+          .frame(width: 12, height: 12)  // Figma 5:6932
       } else if platform == .mac {
         Image(warm ? "AnalyticsWarning" : "AnalyticsDuplicate")
           .renderingMode(.template)

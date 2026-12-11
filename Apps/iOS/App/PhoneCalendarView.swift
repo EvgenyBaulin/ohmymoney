@@ -231,11 +231,12 @@ struct PhoneCalendarDayChips: View {
             VStack(spacing: 2) {
               Text(
                 verbatim: environment.dates.shortWeekday(
-                  environment.calendar.weekdayIndex(day.day)))
-                .appFont(.caption)
+                  environment.calendar.weekdayIndex(day.day))
+              )
               Text(verbatim: "\(day.day.day)")
-                .appFont(.caption.weight(selected ? .semibold : .regular))
+                .fontWeight(selected ? .semibold : .regular)
             }
+            .appFont(.caption)
             .frame(minWidth: Self.side, minHeight: Self.side)
             .foregroundStyle(selected ? surfaces.onAccent : surfaces.primary)
             .background(

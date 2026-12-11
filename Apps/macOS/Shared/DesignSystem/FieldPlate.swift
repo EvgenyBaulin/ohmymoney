@@ -77,14 +77,16 @@ struct FieldPlate<Content: View>: View {
     content
       .padding(
         .horizontal,
-        phoneEntryPanel ? PhoneEntryPanelMetrics.fieldHorizontal : FieldPlateMetrics.horizontal)
+        phoneEntryPanel ? PhoneEntryPanelMetrics.fieldHorizontal : FieldPlateMetrics.horizontal
+      )
       .padding(.vertical, phoneEntryPanel ? PhoneEntryPanelMetrics.fieldVertical : 0)
       .frame(
         maxWidth: .infinity,
         minHeight: phoneEntryPanel
           ? PhoneEntryPanelMetrics.touchTarget
           : FieldPlateMetrics.height,
-        alignment: .leading)
+        alignment: .leading
+      )
       .background {
         if phoneEntryPanel {
           RoundedRectangle(cornerRadius: PhoneEntryPanelMetrics.fieldRadius)
@@ -99,7 +101,8 @@ struct FieldPlate<Content: View>: View {
         .rect(
           cornerRadius: phoneEntryPanel
             ? PhoneEntryPanelMetrics.fieldRadius
-            : FieldPlateMetrics.radius))
+            : FieldPlateMetrics.radius)
+      )
       .opacity(isEnabled ? 1 : 0.5)
   }
 }
@@ -167,7 +170,8 @@ struct FieldMenu<Value: Hashable, Content: View>: View {
               .appFont(
                 phonePanel
                   ? AppFont.system(size: PhoneEntryPanelMetrics.fieldText)
-                  : FieldPlateMetrics.text)
+                  : FieldPlateMetrics.text
+              )
               .foregroundStyle(isPlaceholder ? theme.contentSecondary : theme.contentPrimary)
               .lineLimit(1)
               .truncationMode(.tail)

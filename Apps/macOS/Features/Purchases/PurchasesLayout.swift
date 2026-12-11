@@ -7,14 +7,20 @@ import SwiftUI
 enum PurchasesMetrics {
   /// The Mac's frame sets the header 24 under the top of the window, 2 more than the others.
   static let macTopExtra: CGFloat = 2
-  static func pageSide(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? PhoneMetrics.screenMargin : StyleMetrics.pageSide } // Figma 61:79497
-  static func pageTop(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 8 : (idiom == .pad ? 12 : 24) } // Figma 61:77804
-  static func pageBottom(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 96 : 20 } // Figma 61:77804
-  static func listRadius(_ idiom: LayoutIdiom) -> CGFloat { idiom == .mac ? 12 : 22 } // Figma 61:79605
-  static func chipSize(_ idiom: LayoutIdiom) -> CGFloat { idiom == .mac ? 11 : 10 } // Figma 61:79611
-  static func tabVertical(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 6 : 5 } // Figma 61:77892
-  static func tabSize(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 13 : 12 } // Figma 61:77893
-  static func tabRadius(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 999 : (idiom == .pad ? 7 : 8) } // Figma 61:79592
+  static func pageSide(_ idiom: LayoutIdiom) -> CGFloat {
+    idiom == .phone ? PhoneMetrics.screenMargin : StyleMetrics.pageSide
+  }  // Figma 61:79497
+  static func pageTop(_ idiom: LayoutIdiom) -> CGFloat {
+    idiom == .phone ? 8 : (idiom == .pad ? 12 : 24)
+  }  // Figma 61:77804
+  static func pageBottom(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 96 : 20 }  // Figma 61:77804
+  static func listRadius(_ idiom: LayoutIdiom) -> CGFloat { idiom == .mac ? 12 : 22 }  // Figma 61:79605
+  static func chipSize(_ idiom: LayoutIdiom) -> CGFloat { idiom == .mac ? 11 : 10 }  // Figma 61:79611
+  static func tabVertical(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 6 : 5 }  // Figma 61:77892
+  static func tabSize(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 13 : 12 }  // Figma 61:77893
+  static func tabRadius(_ idiom: LayoutIdiom) -> CGFloat {
+    idiom == .phone ? 999 : (idiom == .pad ? 7 : 8)
+  }  // Figma 61:79592
   /// Between the header, the tabs, the button of a phone and the list: 14 on the Mac and a
   /// tablet, 12 on a phone.
   static func stackGap(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 12 : 14 }
@@ -54,7 +60,7 @@ enum PurchasesMetrics {
   /// The mark of a line of the shopping list: 20, 12 after the badge.
   static let markSize: CGFloat = 20
   /// Between the two columns of a card page: 16 on the Mac, as the other screens.
-  static func columnGap(_ idiom: LayoutIdiom) -> CGFloat { 16 } // Figma 61:80106
+  static func columnGap(_ idiom: LayoutIdiom) -> CGFloat { 16 }  // Figma 61:80106
 }
 
 /// The type of the list: the Mac's 13 medium name over 11, its figure 13 semibold, the chip 11
@@ -70,13 +76,13 @@ enum PurchasesType {
     .system(size: idiom == .phone ? 15 : 13, weight: .semibold).monospacedDigit()
   }
   static func cardTitle(_ idiom: LayoutIdiom) -> AppFont {
-    .system(size: idiom == .phone ? 16 : 14, weight: .semibold) // Figma 61:78385
+    .system(size: idiom == .phone ? 16 : 14, weight: .semibold)  // Figma 61:78385
   }
   static func cardFigure(_ idiom: LayoutIdiom) -> AppFont {
-    .system(size: idiom == .phone ? 17 : 15, weight: .semibold).monospacedDigit() // Figma 61:78387
+    .system(size: idiom == .phone ? 17 : 15, weight: .semibold).monospacedDigit()  // Figma 61:78387
   }
   static func action(_ idiom: LayoutIdiom) -> AppFont {
-    .system(size: idiom == .phone ? 15 : 13, weight: .medium) // Figma 61:78661
+    .system(size: idiom == .phone ? 15 : 13, weight: .medium)  // Figma 61:78661
   }
   static let chip = AppFont.system(size: 11, weight: .semibold)
   static let phoneButton = AppFont.system(size: 15, weight: .medium)
@@ -132,7 +138,8 @@ struct PurchasesListCard<Row: View>: View {
   @ViewBuilder let row: (Int) -> Row
 
   var body: some View {
-    let shape = RoundedRectangle(cornerRadius: PurchasesMetrics.listRadius(LayoutIdiom.resolved(idiom)))
+    let shape = RoundedRectangle(
+      cornerRadius: PurchasesMetrics.listRadius(LayoutIdiom.resolved(idiom)))
     VStack(spacing: 0) {
       ForEach(0..<count, id: \.self) { index in
         if index > 0 {
@@ -171,7 +178,7 @@ struct PurchasesRow: View {
     HStack(spacing: PurchasesMetrics.rowGap) {
       if design == .mac, let symbol {
         Image(systemName: symbol)
-          .appFont(.system(size: 16, weight: .medium)) // Figma 350:121402
+          .appFont(.system(size: 16, weight: .medium))  // Figma 350:121402
           .foregroundStyle(theme.accentDefault)
           .frame(width: PurchasesMetrics.badge, height: PurchasesMetrics.badge)
           .background(theme.accentTint, in: Circle())
@@ -263,7 +270,8 @@ struct PurchasesFactCard<Content: View>: View {
   @Environment(\.layoutIdiom) private var idiom
 
   var body: some View {
-    let shape = RoundedRectangle(cornerRadius: PurchasesMetrics.listRadius(LayoutIdiom.resolved(idiom)))
+    let shape = RoundedRectangle(
+      cornerRadius: PurchasesMetrics.listRadius(LayoutIdiom.resolved(idiom)))
     VStack(alignment: .leading, spacing: gap) { content }
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.horizontal, PurchasesMetrics.cardHorizontal + SectionMetrics.cardEdge)
@@ -287,14 +295,16 @@ struct PurchasesCardTitle: View {
   var body: some View {
     HStack(spacing: PurchasesMetrics.cardGap) {
       VStack(alignment: .leading, spacing: 2) {
-        Text(verbatim: title).appFont(PurchasesType.cardTitle(LayoutIdiom.resolved(idiom))).lineLimit(2)
+        Text(verbatim: title).appFont(PurchasesType.cardTitle(LayoutIdiom.resolved(idiom)))
+          .lineLimit(2)
         if let detail {
           Text(verbatim: detail).appFont(PurchasesType.cardLine).secondaryInk()
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       if let figure {
-        Text(verbatim: figure).appFont(PurchasesType.cardFigure(LayoutIdiom.resolved(idiom))).lineLimit(1).fixedSize()
+        Text(verbatim: figure).appFont(PurchasesType.cardFigure(LayoutIdiom.resolved(idiom)))
+          .lineLimit(1).fixedSize()
       }
     }
   }

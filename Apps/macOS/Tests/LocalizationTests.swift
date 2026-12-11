@@ -401,6 +401,8 @@ final class LocalizationTests: XCTestCase {
   func testNoRussianTextIsTheEnglishOneCopiedOver() throws {
     let meantToBeTheSame: Set<String> = [
       "common.debugBadge", "settings.language.en",
+      // The name of a file format reads the same in every language.
+      "reports.export.short",
       // The name of a service is one in both languages, like the name of the app.
       "entry.rateCoingecko", "currencies.source.network",
       "cloud.drive.dropbox", "cloud.drive.google", "cloud.drive.onedrive", "cloud.drive.supabase",

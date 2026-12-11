@@ -30,6 +30,8 @@ enum PlanningMetrics {
   }
 
   static let padColumnGap: CGFloat = 20  // Figma 5:76511
+  /// Below this content width (a Split View third) the two columns of 5:76511 do not fit.
+  static let padTwoColumnsFrom: CGFloat = 560
   static let padLeftColumnShare: CGFloat = 448.43316650390625 / 1_032  // Figma 5:76511
 
   /// Between the parts stacked down the page — the header, the tabs, the free sum, the next 14

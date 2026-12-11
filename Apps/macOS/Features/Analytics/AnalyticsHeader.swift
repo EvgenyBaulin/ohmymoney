@@ -135,8 +135,9 @@ struct AnalyticsMetrics: Equatable, Sendable {
   // Figma 5:6837 places the caption at 114 and the groups at 180.
   static let phonePeriodBottom: CGFloat = 38
 
-  static func contentTop(_ idiom: LayoutIdiom) -> CGFloat {
-    idiom == .mac ? 40 : of(idiom).stackGap
+  // Figma 61:60578: a section that opens with its line keeps it 16 under the tabs.
+  static func contentTop(_ idiom: LayoutIdiom, section: AnalyticsSection) -> CGFloat {
+    idiom == .mac && section == .overview ? 40 : of(idiom).stackGap
   }
 
   static func of(_ idiom: LayoutIdiom) -> AnalyticsMetrics {
@@ -152,11 +153,11 @@ struct AnalyticsMetrics: Equatable, Sendable {
 /// under the title 14 medium, 12 on a phone.
 enum AnalyticsType {
   static func group(_ idiom: LayoutIdiom) -> AppFont {
-    AppFont.system(size: 13) // Figma 192:68429, 199:127820
+    AppFont.system(size: 13)  // Figma 192:68429, 199:127820
   }
 
   static func chip(_ idiom: LayoutIdiom) -> AppFont {
-    AppFont.system(size: idiom == .phone ? 11 : 11.5) // Figma 5:6847, 199:127820
+    AppFont.system(size: idiom == .phone ? 11 : 11.5)  // Figma 5:6847, 199:127820
   }
 
   static func subtitle(_ idiom: LayoutIdiom) -> AppFont {
@@ -261,7 +262,10 @@ struct AnalyticsTabsRow: View {
       choose(item)
     } label: {
       Text(verbatim: AnalyticsText.t(item.titleKey, environment))
-        .appFont(AnalyticsType.chip(idiom).weight(selected ? .semibold : (idiom == .phone ? .medium : .regular)))
+        .appFont(
+          AnalyticsType.chip(idiom).weight(
+            selected ? .semibold : (idiom == .phone ? .medium : .regular))
+        )
         .foregroundStyle(chipInk(selected))
         .lineLimit(1)
         .padding(.horizontal, metrics.chipHorizontal)

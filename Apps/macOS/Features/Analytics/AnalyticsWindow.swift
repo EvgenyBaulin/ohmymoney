@@ -54,7 +54,8 @@ struct AnalyticsWindow: View {
       header
       AnalyticsSectionView(
         section: section, title: AnalyticsText.title(of: period, environment), state: state,
-        retry: retry, period: period, side: metrics.side, top: AnalyticsMetrics.contentTop(idiom)
+        retry: retry, period: period, side: metrics.side,
+        top: AnalyticsMetrics.contentTop(idiom, section: section)
       )
       .id(section)
     }

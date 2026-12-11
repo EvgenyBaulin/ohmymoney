@@ -127,7 +127,8 @@ struct DetailsPanel: View {
             .fill(theme.fillNeutral)
             .frame(
               width: PhoneEntryPanelMetrics.handleWidth,
-              height: PhoneEntryPanelMetrics.handleHeight)
+              height: PhoneEntryPanelMetrics.handleHeight
+            )
             .frame(maxWidth: .infinity)
             .accessibilityHidden(true)
           HStack(spacing: 8) {
@@ -394,7 +395,8 @@ struct DetailsPanel: View {
             .appFont(
               AppFont.system(
                 size: PhoneEntryPanelMetrics.kindText,
-                weight: selected ? .semibold : .medium))
+                weight: selected ? .semibold : .medium)
+            )
             .foregroundStyle(selected ? theme.contentPrimary : theme.contentSecondary)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
@@ -747,8 +749,8 @@ struct DetailsPanel: View {
   ) -> some View {
     HStack(
       alignment: .top,
-      spacing: phonePlates ? PhoneEntryPanelMetrics.columnGap : PhoneEditorMetrics.columnGap)
-    {
+      spacing: phonePlates ? PhoneEntryPanelMetrics.columnGap : PhoneEditorMetrics.columnGap
+    ) {
       VStack(alignment: .leading) { left() }.frame(maxWidth: .infinity)
       VStack(alignment: .leading) { right() }.frame(maxWidth: .infinity)
     }
@@ -955,8 +957,8 @@ struct DetailsPanel: View {
     VStack(
       alignment: .leading,
       spacing: phonePlates
-        ? PhoneEntryPanelMetrics.labelGap : platesShown ? FieldPlateMetrics.labelGap : 4)
-    {
+        ? PhoneEntryPanelMetrics.labelGap : platesShown ? FieldPlateMetrics.labelGap : 4
+    ) {
       if let key { fieldLabel(key, marked: marked) }
       control()
         .buttonSizing(.flexible)
@@ -1109,6 +1111,8 @@ struct DetailsPanel: View {
             .foregroundStyle(theme.contentPrimary)
             .accessibilityHidden(true)
           amountInput
+            // The big amount has no caption on screen; VoiceOver still names the field.
+            .accessibilityLabel(Text(verbatim: t("entry.amount")))
           Text(verbatim: environment.money.symbol(for: model.draft.currency))
             .appFont(EntryType.amount)
             .foregroundStyle(theme.contentPrimary)
@@ -1287,7 +1291,8 @@ struct DetailsPanel: View {
                   .padding(.vertical, 7)
                   .background(
                     selected ? theme.accentTint : theme.surfaceSegmented,
-                    in: Capsule())
+                    in: Capsule()
+                  )
                   .overlay {
                     if selected {
                       Capsule().strokeBorder(theme.accentDefault, lineWidth: 1)
@@ -1371,7 +1376,8 @@ struct DetailsPanel: View {
             .contentShape(Rectangle())
             .disabled(!model.canRateByHand(partBinding(0).wrappedValue))
             .accessibilityLabel(
-              Text(verbatim: environment.language(Palette.qualityKey(quality))))
+              Text(verbatim: environment.language(Palette.qualityKey(quality)))
+            )
             .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityIdentifier("entry.phone.quality.\(quality.rawValue)")
           }
@@ -1499,7 +1505,8 @@ struct DetailsPanel: View {
             .buttonStyle(.bordered)
             .controlSize(.small)
             .frame(
-              minHeight: phonePlates ? PhoneEntryPanelMetrics.touchTarget : nil)
+              minHeight: phonePlates ? PhoneEntryPanelMetrics.touchTarget : nil
+            )
             .help(t("entry.eventSuggested"))
           }
         }
@@ -1833,7 +1840,8 @@ struct DetailsPanel: View {
                 .appFont(
                   phonePlates
                     ? AppFont.system(size: PhoneEntryPanelMetrics.fieldText)
-                    : FieldPlateMetrics.text)
+                    : FieldPlateMetrics.text
+                )
                 .foregroundStyle(theme.contentPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
               FieldChevron()

@@ -224,7 +224,8 @@ struct AnalyticsCardFrame: ViewModifier {
   let style: AnalyticsCardStyle
 
   func body(content: Content) -> some View {
-    let shape = RoundedRectangle(cornerRadius: AnalyticsCardMetrics.radius(LayoutIdiom.resolved(idiom)))
+    let shape = RoundedRectangle(
+      cornerRadius: AnalyticsCardMetrics.radius(LayoutIdiom.resolved(idiom)))
     content
       .frame(maxWidth: .infinity, alignment: .topLeading)
       .padding(AnalyticsCardMetrics.padding(style) + AnalyticsCardMetrics.edge)

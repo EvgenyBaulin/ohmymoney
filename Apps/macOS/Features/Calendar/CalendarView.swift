@@ -345,7 +345,7 @@ struct CalendarView: View {
       VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
         dayCard
         weekPlansCard(
-            chosenDay, calendar: calendar, gifts: gifts, events: snapshot.dataset.events)
+          chosenDay, calendar: calendar, gifts: gifts, events: snapshot.dataset.events)
       }
       .frame(width: columnWidth > 0 ? columnWidth : nil, alignment: .topLeading)
     }
@@ -374,7 +374,8 @@ struct CalendarView: View {
         .padding(.horizontal, CalendarWeekMetrics.macControlHorizontalPadding)
         .padding(.vertical, CalendarWeekMetrics.macControlVerticalPadding)
         .background(
-          theme.fillNeutral, in: .rect(cornerRadius: CalendarWeekMetrics.macControlRadius))
+          theme.fillNeutral, in: .rect(cornerRadius: CalendarWeekMetrics.macControlRadius)
+        )
         .overlay {
           RoundedRectangle(cornerRadius: CalendarWeekMetrics.macControlRadius)
             .strokeBorder(theme.borderOutline, lineWidth: SectionMetrics.cardEdge)

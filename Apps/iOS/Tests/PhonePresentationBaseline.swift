@@ -31,6 +31,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Allocation/AllocationRulesSheet.swift": 1,
     "Apps/macOS/Features/Allocation/AllocationSheet.swift": 3,
     "Apps/macOS/Features/Analytics/AnalyticsWindow.swift": 1,
+    "Apps/macOS/Features/Analytics/Spending/ComparisonSection.swift": 1,
     "Apps/macOS/Features/Analytics/Spending/SpendingSections.swift": 1,
     "Apps/macOS/Features/Attachments/AttachmentsSection.swift": 1,
     "Apps/macOS/Features/Attachments/AttachmentsSettingsView.swift": 4,
@@ -97,7 +98,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Reconciliation/ReconcileSheet.swift": 1,
     "Apps/macOS/Features/Reports/ReportsStore.swift": 1,
     // The yearly sheet of tax deductions.
-    "Apps/macOS/Features/Reports/ReportsWindow.swift": 5,
+    "Apps/macOS/Features/Reports/ReportsWindow.swift": 6,
     "Apps/macOS/Features/Rules/RulesSettingsView.swift": 4,
     "Apps/macOS/Features/Rules/TagsPane.swift": 5,
     "Apps/macOS/Features/SelfEmployment/SelfEmploymentBlockView.swift": 1,

@@ -817,12 +817,22 @@ struct EntryBar<Accessory: View>: View {
         GlassCapsule(insets: capsuleInsets) {
           HStack(spacing: line.gap) {
             if idiom == .phone && !text.isEmpty {
-              Text(verbatim: "+")
-                .appFont(AppFont.system(size: 18, weight: .medium))
-                .foregroundStyle(surfaces.onAccent)
-                .frame(width: 32, height: 32)
-                .background(surfaces.accent, in: Circle())
-                .accessibilityHidden(true)
+              // The design's «+» before a typed line writes it, as Return does.
+              Button(action: save) {
+                Text(verbatim: "+")
+                  .appFont(AppFont.system(size: 18, weight: .medium))
+                  .foregroundStyle(surfaces.onAccent)
+                  .frame(width: 32, height: 32)
+                  .background(surfaces.accent, in: Circle())
+                  .frame(width: sendTouchTarget, height: sendTouchTarget)
+                  .contentShape(Rectangle())
+              }
+              .buttonStyle(.plain)
+              .disabled(!EntrySaving.isOffered(line: text, showsDetails: showsDetails))
+              .accessibilityLabel(
+                Text(verbatim: environment.language("entry.save", table: "Entry"))
+              )
+              .accessibilityIdentifier("entry.line.write")
             } else if idiom == .phone {
               Text(verbatim: "✦")
                 .appFont(AppFont.system(size: line.text, weight: .semibold))
@@ -927,7 +937,9 @@ struct EntryBar<Accessory: View>: View {
               questions.isActive
               ? !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
               : EntrySaving.isOffered(line: text, showsDetails: showsDetails)
-            Button(action: save) {
+            Button {
+              if chevronOpensDetails { toggleDetails() } else { save() }
+            } label: {
               if idiom == .phone && !text.isEmpty {
                 Image(systemName: "chevron.down")
                   .appFont(AppFont.system(size: 13, weight: .medium))
@@ -964,13 +976,16 @@ struct EntryBar<Accessory: View>: View {
               Text(
                 verbatim: questions.isActive
                   ? QuestionsText.t("questions.ask", environment)
-                  : environment.language("entry.save", table: "Entry"))
+                  : environment.language(
+                    chevronOpensDetails ? "entry.details" : "entry.save", table: "Entry"))
             )
             // While the panel is open Return saves wherever the focus is — a menu, the date,
             // a checkbox — as Enter in the line does. An open menu takes Return itself.
-            .keyboardShortcut(showsDetails ? .defaultAction : nil)
-            .disabled(!sendable)
-            .accessibilityIdentifier("entry.line.send")
+            .keyboardShortcut(showsDetails && !chevronOpensDetails ? .defaultAction : nil)
+            .disabled(chevronOpensDetails ? false : !sendable)
+            .accessibilityIdentifier(
+              chevronOpensDetails ? "entry.details.toggle" : "entry.line.send"
+            )
             .padding(.leading, symbolGap - line.gap)
           }
           .frame(minHeight: line.height - 2 * line.vertical)
@@ -1168,6 +1183,12 @@ struct EntryBar<Accessory: View>: View {
 
   /// The numbers of the line on this device.
   private var line: EntryLineMetrics { EntryLineMetrics.of(idiom) }
+
+  /// On a phone the typed line's chevron opens the sheet of the details; the «+» before the line
+  /// writes it.
+  private var chevronOpensDetails: Bool {
+    idiom == .phone && !text.isEmpty && !questions.isActive
+  }
 
   private var sendTouchTarget: CGFloat {
     idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.send
@@ -1429,7 +1450,8 @@ struct EntryBar<Accessory: View>: View {
     let barWidth = EntryBarMetrics.columnWidth(
       windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
     let horizontalOffset = width.map { idiom == .phone ? (barWidth - $0) / 2 : 0 } ?? 0
-    return view
+    return
+      view
       .frame(width: width, alignment: .leading)
       .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
       .offset(x: horizontalOffset)
@@ -1653,7 +1675,8 @@ struct EntryBar<Accessory: View>: View {
           .background(theme.surfaceSegmented, in: Circle())
           .frame(
             width: PhoneEntryPanelMetrics.touchTarget,
-            height: PhoneEntryPanelMetrics.touchTarget)
+            height: PhoneEntryPanelMetrics.touchTarget
+          )
           .contentShape(Rectangle())
       } else {
         Image(systemName: "xmark")

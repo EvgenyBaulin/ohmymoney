@@ -45,7 +45,8 @@ enum CalendarMetrics {
   static func cellSide(forWidth width: CGFloat, idiom: LayoutIdiom = .mac) -> CGFloat {
     let largest = idiom == .pad ? padCell : idiom == .phone ? phoneCell : cell
     guard width > 0 else { return largest }
-    return min(largest, ((width - CGFloat(columns - 1) * cellGap) / CGFloat(columns)).rounded(.down))
+    return min(
+      largest, ((width - CGFloat(columns - 1) * cellGap) / CGFloat(columns)).rounded(.down))
   }
 }
 
@@ -220,6 +221,8 @@ struct CalendarGridCell: View {
       }
     }
     .contentShape(shape)
+    // The design's 43-point day still takes a 44-point finger; the grid gives the point back.
+    .phoneTouchLabel(height: side, width: side)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(
       Text(
@@ -338,6 +341,7 @@ struct CalendarGridCard: View {
         isDropTarget: dropTarget == day.day)
     }
     .buttonStyle(.plain)
+    .phoneTouchLayout(height: side, width: side)
     .dropDestination(for: String.self) { items, _ in
       drop(items, day.day)
     } isTargeted: { targeted in
@@ -423,7 +427,8 @@ struct CalendarWeekDayCard: View {
         .lineLimit(1)
         Text(detail)
           .appFont(
-            .system(size: CalendarWeekMetrics.macBodyFontSize, weight: .medium).monospacedDigit())
+            .system(size: CalendarWeekMetrics.macBodyFontSize, weight: .medium).monospacedDigit()
+          )
           .foregroundStyle(surfaces.primary)
           .lineLimit(2)
         if let level = CalendarText.levelDetail(of: day, environment) {
@@ -435,7 +440,8 @@ struct CalendarWeekDayCard: View {
       }
       .frame(
         maxWidth: .infinity, minHeight: CalendarWeekMetrics.macCardMinimumHeight,
-        alignment: .topLeading)
+        alignment: .topLeading
+      )
       .padding(CalendarWeekMetrics.macCardPadding)
       .background(surfaces.card, in: .rect(cornerRadius: SectionMetrics.cardRadius))
       .overlay {
@@ -527,8 +533,11 @@ struct CalendarWeekSelectorCard: View {
           : "\(day.day.day)"
       )
       .appFont(
-        .system(size: CalendarWeekMetrics.ipadSummaryFontSize,
-          weight: selected ? .semibold : .regular).monospacedDigit())
+        .system(
+          size: CalendarWeekMetrics.ipadSummaryFontSize,
+          weight: selected ? .semibold : .regular
+        ).monospacedDigit()
+      )
       .foregroundStyle(selected ? surfaces.onAccent : surfaces.primary)
       .frame(width: CalendarWeekMetrics.ipadChipWidth, height: CalendarWeekMetrics.ipadChipHeight)
       .background(
@@ -538,7 +547,8 @@ struct CalendarWeekSelectorCard: View {
     .buttonStyle(.plain)
     .accessibilityLabel(environment.dates.longDay(day.day))
     .accessibilityAddTraits(selected ? [.isSelected] : [])
-    .accessibilityIdentifier("calendar.week.selector.\(weekday ? "weekday" : "date").\(day.day.iso)")
+    .accessibilityIdentifier(
+      "calendar.week.selector.\(weekday ? "weekday" : "date").\(day.day.iso)")
   }
 }
 
@@ -562,7 +572,8 @@ struct CalendarPlansAgendaCard: View {
             .appFont(.system(size: CalendarPlansMetrics.titleFontSize))
             .foregroundStyle(CalendarMark.ink(plan.source, theme))
             .frame(
-              width: CalendarPlansMetrics.iconWidth, height: CalendarPlansMetrics.iconHeight)
+              width: CalendarPlansMetrics.iconWidth, height: CalendarPlansMetrics.iconHeight
+            )
             .background(CalendarMark.fill(plan.source, theme), in: .capsule)
             .accessibilityHidden(true)
           VStack(alignment: .leading, spacing: SectionMetrics.rowLineGap) {
@@ -580,7 +591,8 @@ struct CalendarPlansAgendaCard: View {
               + CalendarText.amount(of: plan, environment)
           )
           .appFont(
-            .system(size: CalendarPlansMetrics.figureFontSize, weight: .medium).monospacedDigit())
+            .system(size: CalendarPlansMetrics.figureFontSize, weight: .medium).monospacedDigit()
+          )
           .foregroundStyle(plan.kind == .income ? theme.statusPositive : surfaces.primary)
           .lineLimit(1)
           .fixedSize()
@@ -595,7 +607,8 @@ struct CalendarPlansAgendaCard: View {
             .appFont(.system(size: CalendarPlansMetrics.titleFontSize))
             .foregroundStyle(surfaces.secondary)
             .frame(
-              width: CalendarPlansMetrics.iconWidth, height: CalendarPlansMetrics.iconHeight)
+              width: CalendarPlansMetrics.iconWidth, height: CalendarPlansMetrics.iconHeight
+            )
             .background(theme.fillNeutral, in: .capsule)
             .accessibilityHidden(true)
           Text(verbatim: PurchaseHookText.calendarLine(gift, environment))

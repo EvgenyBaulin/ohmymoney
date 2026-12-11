@@ -139,12 +139,16 @@ struct PlanningView: View {
           .planningCardSurface()
       }
     case .all:
-      if LayoutIdiom.resolved(idiom) == .pad {
+      // The two columns of the design need a full iPad window; a narrow Split View keeps one.
+      if LayoutIdiom.resolved(idiom) == .pad && !compact
+        && !(content > 0 && content < PlanningMetrics.padTwoColumnsFrom)
+      {
         padPage(snapshot: snapshot, free: free, picked: picked, content: content)
       } else {
         if layout.order.contains(.freeMoney) {
           Group {
-            if let figures = snapshot.flatMap({ Self.freeFigures($0, picked: picked, environment) }) {
+            if let figures = snapshot.flatMap({ Self.freeFigures($0, picked: picked, environment) })
+            {
               if compact {
                 PlanningFreeLine(figures: figures, phoneDesign: phoneDesign) { showsFree = true }
                   .padding(

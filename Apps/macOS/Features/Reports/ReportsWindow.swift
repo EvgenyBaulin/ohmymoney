@@ -233,12 +233,19 @@ struct ReportsWindow: View {
         .appFont(AppFont.system(size: 34, weight: .bold))
         .foregroundStyle(theme.contentPrimary)
       Spacer(minLength: 0)
-      Button(t("reports.export.short")) { export() }
-        .buttonStyle(.plain)
-        .appFont(AppFont.system(size: 15, weight: .medium))
-        .foregroundStyle(theme.accentContent)
-        .disabled(state.value == nil)
-        .accessibilityIdentifier("reports.header.export")
+      Button {
+        export()
+      } label: {
+        Text(verbatim: t("reports.export.short"))
+          .appFont(AppFont.system(size: 15, weight: .medium))
+          .foregroundStyle(theme.accentContent)
+          // A finger gets 44 points around the short word; the layout keeps the drawn size.
+          .phoneTouchLabel(height: 18, width: 30)
+      }
+      .buttonStyle(.plain)
+      .phoneTouchLayout(height: 18, width: 30)
+      .disabled(state.value == nil)
+      .accessibilityIdentifier("reports.header.export")
     }
     .padding(.horizontal, PhoneMetrics.screenMargin)
     .padding(.top, 12)
@@ -259,11 +266,17 @@ struct ReportsWindow: View {
 
   /// The yearly deductions stay available below the report without widening its header.
   private var deductionsButton: some View {
-    Button(DeductionsText.t("deductions.open", environment)) { deductionsOpen = true }
-      .buttonStyle(.quietAction)
-      .fixedSize()
-      .help(DeductionsText.t("deductions.open.help", environment))
-      .accessibilityIdentifier("reports.deductions")
+    let title = DeductionsText.t("deductions.open", environment)
+    return TouchButton(
+      title: title, identifier: "reports.deductions", idiom: idiom, alignment: .center
+    ) {
+      deductionsOpen = true
+    } drawn: { tap in
+      Button(title, action: tap)
+        .buttonStyle(.quietAction)
+        .fixedSize()
+        .help(DeductionsText.t("deductions.open.help", environment))
+    }
   }
 
   /// The phone: the period with its chevron at the left, «Выгрузить CSV…» in the accent at the

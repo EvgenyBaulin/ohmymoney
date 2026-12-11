@@ -224,6 +224,9 @@ final class PhoneEntryFlowTests: PhoneRootTestCase {
   /// above the line, clear of the top of the screen.
   func testTheDetailsPanelOpensWholeAboveTheLine() async throws {
     try tapPlus()
+    // A phone's line offers its chevron once something is typed, as the design draws it.
+    try XCTUnwrap(lineField(), "the field of the line").insertText("кофе 250")
+    harness.settleStable(window)
     let details = try XCTUnwrap(
       harness.leaves(of: window).first {
         $0.label == environment.language("entry.details", table: "Entry")

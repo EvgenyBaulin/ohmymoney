@@ -16,8 +16,9 @@ final class AnalyticsCardsFigmaTests: XCTestCase {
   private let today = DateOnly(year: 2026, month: 11, day: 10)
 
   func testAnalyticsUsesTheRequestedPlatformGeometry() {
-    XCTAssertEqual(AnalyticsMetrics.contentTop(.mac), 40)
-    XCTAssertEqual(AnalyticsMetrics.contentTop(.phone), 14)
+    XCTAssertEqual(AnalyticsMetrics.contentTop(.mac, section: .overview), 40)
+    XCTAssertEqual(AnalyticsMetrics.contentTop(.mac, section: .incomeSavings), 16)
+    XCTAssertEqual(AnalyticsMetrics.contentTop(.phone, section: .overview), 14)
     XCTAssertEqual(AnalyticsMetrics.phone.top, 6)
     XCTAssertEqual(AnalyticsMetrics.phonePeriodBottom, 38)
     XCTAssertEqual(OverviewSummaryLayout.columnGap(.mac), 16)
@@ -450,8 +451,9 @@ final class AnalyticsCardsFigmaWindowTests: XCTestCase {
     XCTAssertEqual(months.width, column, accuracy: 1.5, "a column: \(months)")
     XCTAssertEqual(categories.width, column, accuracy: 1.5, "a column: \(categories)")
     XCTAssertEqual(categories.minX - months.maxX, 16, accuracy: 1.5, "the columns' gap")
-    // y is up: the first cards 16 under the groups, both at one height.
-    XCTAssertEqual(groups.minY - months.maxY, 16, accuracy: 2, "groups → cards")
+    // y is up: the first cards 40 under the groups (tabs end at 135, cards start at 175),
+    // both at one height.
+    XCTAssertEqual(groups.minY - months.maxY, 40, accuracy: 2, "groups → cards")
     XCTAssertEqual(categories.maxY, months.maxY, accuracy: 1, "both columns start together")
     XCTAssertEqual(months.minY - anomalies.maxY, 14, accuracy: 1.5, "months → anomalies")
     XCTAssertEqual(categories.minY - quality.maxY, 14, accuracy: 1.5, "ring → ratings")

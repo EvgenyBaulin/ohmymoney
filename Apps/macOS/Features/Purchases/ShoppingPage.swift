@@ -80,7 +80,7 @@ struct ShoppingPage: View {
     HStack(spacing: PurchasesMetrics.rowGap) {
       if design == .mac {
         Image(systemName: "cart")
-          .appFont(.system(size: 16, weight: .medium)) // Figma 350:121402
+          .appFont(.system(size: 16, weight: .medium))  // Figma 350:121402
           .foregroundStyle(theme.accentDefault)
           .frame(width: PurchasesMetrics.badge, height: PurchasesMetrics.badge)
           .background(theme.accentTint, in: Circle())

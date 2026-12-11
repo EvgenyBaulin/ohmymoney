@@ -128,15 +128,25 @@ struct PurchasesScreen: View {
   private func tabTrack(_ design: LayoutIdiom) -> some View {
     HStack(spacing: 2) {
       ForEach(PurchasesText.Page.allCases, id: \.self) { page in
-        Button { selected = page } label: {
+        Button {
+          selected = page
+        } label: {
           Text(verbatim: t(page.titleKey))
-            .appFont(.system(size: PurchasesMetrics.tabSize(design),
-              weight: design == .phone ? .medium : (selected == page ? .semibold : (design == .pad ? .medium : .regular))))
-            .foregroundStyle(selected == page || design == .phone ? theme.contentPrimary : theme.contentSecondary)
+            .appFont(
+              .system(
+                size: PurchasesMetrics.tabSize(design),
+                weight: design == .phone
+                  ? .medium : (selected == page ? .semibold : (design == .pad ? .medium : .regular))
+              )
+            )
+            .foregroundStyle(
+              selected == page || design == .phone ? theme.contentPrimary : theme.contentSecondary
+            )
             .padding(.horizontal, design == .pad ? 4 : 12)
             .padding(.vertical, PurchasesMetrics.tabVertical(design))
             .frame(maxWidth: design == .pad ? .infinity : nil)
-            .background(selected == page ? theme.surfaceCard : .clear,
+            .background(
+              selected == page ? theme.surfaceCard : .clear,
               in: .rect(cornerRadius: PurchasesMetrics.tabRadius(design)))
         }
         .buttonStyle(.plain)
@@ -145,8 +155,10 @@ struct PurchasesScreen: View {
       }
     }
     .padding(design == .pad ? 2 : 3)
-    .background(theme.surfaceSegmented,
-      in: .rect(cornerRadius: design == .phone ? 999 : (design == .pad ? 9 : 10)))
+    .background(
+      theme.surfaceSegmented,
+      in: .rect(cornerRadius: design == .phone ? 999 : (design == .pad ? 9 : 10))
+    )
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("purchases.pages")
   }
@@ -157,7 +169,7 @@ struct PurchasesScreen: View {
     VStack(alignment: .leading, spacing: SectionMetrics.subtitleGap) {
       HStack {
         Text(verbatim: t("purchases.title"))
-          .appFont(.system(size: design == .phone ? 30 : 22, weight: .bold)) // Figma 61:77805
+          .appFont(.system(size: design == .phone ? 30 : 22, weight: .bold))  // Figma 61:77805
           .accessibilityAddTraits(.isHeader)
           .accessibilityIdentifier("purchases.title")
         Spacer(minLength: 8)

@@ -226,11 +226,15 @@ final class PhoneEditorFitTests: XCTestCase {
     // SwiftUI hands identifiers of plain views to accessibility only as labels here, so the
     // blocks are found by their visible titles.
     var orderedFrames: [CGRect] = []
-    orderedFrames.append(try frame(label: environment.language("entry.phone.title", table: "Entry")))
+    orderedFrames.append(
+      try frame(label: environment.language("entry.phone.title", table: "Entry")))
     orderedFrames.append(try frame(label: "Категория"))
     orderedFrames.append(
       try frame(label: environment.language("entry.phone.qualityTitle", table: "Entry")))
-    for label in ["Способ оплаты", "Дата", "Курс", "Комментарий"] {
+    for label in [
+      environment.language("entry.phone.paymentMethod", table: "Entry"), "Дата", "Курс",
+      "Комментарий",
+    ] {
       orderedFrames.append(try frame(label: label))
     }
     let saveTitle: String = environment.language("entry.save", table: "Entry")

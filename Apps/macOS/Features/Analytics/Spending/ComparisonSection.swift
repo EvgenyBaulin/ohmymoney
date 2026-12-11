@@ -136,7 +136,8 @@ struct ComparisonSection: View {
     _ title: String, @ViewBuilder control: () -> Control
   ) -> some View {
     let phone = LayoutIdiom.resolved(chosenIdiom) == .phone
-    let layout = phone
+    let layout =
+      phone
       ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
       : AnyLayout(HStackLayout(spacing: 10))
     return layout {
@@ -217,7 +218,6 @@ private struct ComparisonTable: View {
   private var changeWidth: CGFloat { ComparisonMetrics.changeWidth(idiom) }
   private var columnGap: CGFloat { idiom == .phone ? 8 : ComparisonMetrics.columnGap }
 
-
   var body: some View {
     let comparison = display.comparison
     VStack(alignment: .leading, spacing: ComparisonMetrics.rowGap) {
@@ -263,6 +263,8 @@ private struct ComparisonTable: View {
       Text(verbatim: baselineText)
         .appFont(.system(size: 13).monospacedDigit())
         .padding(16)
+        // On a phone the earlier sum stays a small bubble, not a sheet over the screen.
+        .presentationCompactAdaptation(.popover)
     }
   }
 
@@ -286,7 +288,8 @@ private struct ComparisonTable: View {
     return Group {
       if idiom == .phone {
         Button {
-          baselineText = "\(SpendingText.t("spending.cmp.col.baseline", environment)): \(money.rounded(row.baseline))"
+          baselineText =
+            "\(SpendingText.t("spending.cmp.col.baseline", environment)): \(money.rounded(row.baseline))"
           showingBaseline = true
         } label: {
           HStack(alignment: .firstTextBaseline, spacing: columnGap) {
@@ -298,22 +301,22 @@ private struct ComparisonTable: View {
         }
         .buttonStyle(.plain)
       } else {
-      ViewThatFits(in: .horizontal) {
-      HStack(alignment: .firstTextBaseline, spacing: columnGap) {
-        Text(verbatim: name).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
-        Text(verbatim: money.rounded(row.current))
-          .frame(width: figureWidth, alignment: .trailing)
-        Text(verbatim: money.rounded(row.baseline))
-          .frame(width: figureWidth, alignment: .trailing)
-        changeLabel(row).frame(width: changeWidth, alignment: .trailing)
-      }
-      VStack(alignment: .leading, spacing: 2) {
-        Text(verbatim: name)
-        Text(verbatim: "\(money.rounded(row.current)) · \(money.rounded(row.baseline))")
-          .secondaryInk()
-        changeLabel(row)
-      }
-    }
+        ViewThatFits(in: .horizontal) {
+          HStack(alignment: .firstTextBaseline, spacing: columnGap) {
+            Text(verbatim: name).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+            Text(verbatim: money.rounded(row.current))
+              .frame(width: figureWidth, alignment: .trailing)
+            Text(verbatim: money.rounded(row.baseline))
+              .frame(width: figureWidth, alignment: .trailing)
+            changeLabel(row).frame(width: changeWidth, alignment: .trailing)
+          }
+          VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: name)
+            Text(verbatim: "\(money.rounded(row.current)) · \(money.rounded(row.baseline))")
+              .secondaryInk()
+            changeLabel(row)
+          }
+        }
       }
     }
     .appFont(
