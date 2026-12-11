@@ -8,6 +8,7 @@ struct WaitingPage: View {
   @Dependency(\.environment) private var environment
   @Environment(\.dependencies) private var dependencies
   @Environment(\.appTheme) private var theme
+  @Environment(\.layoutIdiom) private var idiom
   let page: PurchasesPage
   let today: DateOnly
   let open: (PurchasesSheet) -> Void
@@ -16,7 +17,7 @@ struct WaitingPage: View {
   private func t(_ key: String) -> String { PurchasesText.t(key, environment) }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+    VStack(alignment: .leading, spacing: PurchasesMetrics.stackGap(LayoutIdiom.resolved(idiom))) {
       if page.waiting.items.isEmpty {
         Text(verbatim: t("purchases.waiting.empty"))
           .appFont(SectionType.rowDetail)

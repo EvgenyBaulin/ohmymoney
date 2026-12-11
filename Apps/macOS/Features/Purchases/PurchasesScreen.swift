@@ -75,19 +75,15 @@ struct PurchasesScreen: View {
   }
 
   var body: some View {
-    SectionPage {
+    ScrollView {
       VStack(alignment: .leading, spacing: PurchasesMetrics.stackGap(design)) {
-        SectionHeader(
-          title: t("purchases.title"),
-          identifier: "purchases.title",
-          primary: headerButton,
-          trailing: densityToggle)
+        header
         tabs(design)
         // A phone has no header button: «Добавить желание» stands under the tabs, as its frame.
-        if design == .phone, selected == .wishes, !environment.shield.isReadOnly {
-          Button(t("purchases.wishes.add")) { sheet = .newWish }
+        if design != .mac, let primary = headerButton, !environment.shield.isReadOnly {
+          Button(primary.title, action: primary.action)
             .buttonStyle(PhoneQuietButtonStyle())
-            .accessibilityIdentifier("purchases.wishes.add")
+            .accessibilityIdentifier(primary.identifier)
         }
         if let refusal {
           Label {
@@ -102,8 +98,10 @@ struct PurchasesScreen: View {
         content
           .listDensity(.purchases)
       }
-      // The frame sets the header 24 under the top, 2 lower than the other screens.
-      .padding(.top, design == .mac ? PurchasesMetrics.macTopExtra : 0)
+      .frame(maxWidth: .infinity, alignment: .topLeading)
+      .padding(.horizontal, PurchasesMetrics.pageSide(design))
+      .padding(.top, PurchasesMetrics.pageTop(design))
+      .padding(.bottom, PurchasesMetrics.pageBottom(design))
     }
     .environment(\.layoutIdiom, design)
     .task(id: compute.generation) { await load() }
@@ -119,18 +117,63 @@ struct PurchasesScreen: View {
   /// зачисления · Скидки. A phone scrolls them sideways in their track.
   @ViewBuilder
   private func tabs(_ design: LayoutIdiom) -> some View {
-    let options = PurchasesText.Page.allCases.map { ($0, t($0.titleKey)) }
-    let segments = SectionSegments(
-      options: options, selection: $selected, chipsOnTouch: false,
-      identifier: { "purchases.page.\($0.rawValue)" }
-    )
-    .accessibilityElement(children: .contain)
-    .accessibilityIdentifier("purchases.pages")
     if design == .phone {
-      ScrollView(.horizontal, showsIndicators: false) { segments }
+      ScrollView(.horizontal, showsIndicators: false) { tabTrack(design) }
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
     } else {
-      segments
+      tabTrack(design)
+    }
+  }
+
+  private func tabTrack(_ design: LayoutIdiom) -> some View {
+    HStack(spacing: 2) {
+      ForEach(PurchasesText.Page.allCases, id: \.self) { page in
+        Button { selected = page } label: {
+          Text(verbatim: t(page.titleKey))
+            .appFont(.system(size: PurchasesMetrics.tabSize(design),
+              weight: design == .phone ? .medium : (selected == page ? .semibold : (design == .pad ? .medium : .regular))))
+            .foregroundStyle(selected == page || design == .phone ? theme.contentPrimary : theme.contentSecondary)
+            .padding(.horizontal, design == .pad ? 4 : 12)
+            .padding(.vertical, PurchasesMetrics.tabVertical(design))
+            .frame(maxWidth: design == .pad ? .infinity : nil)
+            .background(selected == page ? theme.surfaceCard : .clear,
+              in: .rect(cornerRadius: PurchasesMetrics.tabRadius(design)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("purchases.page.\(page.rawValue)")
+        .accessibilityAddTraits(selected == page ? .isSelected : [])
+      }
+    }
+    .padding(design == .pad ? 2 : 3)
+    .background(theme.surfaceSegmented,
+      in: .rect(cornerRadius: design == .phone ? 999 : (design == .pad ? 9 : 10)))
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("purchases.pages")
+  }
+
+  @Environment(\.appTheme) private var theme
+
+  private var header: some View {
+    VStack(alignment: .leading, spacing: SectionMetrics.subtitleGap) {
+      HStack {
+        Text(verbatim: t("purchases.title"))
+          .appFont(.system(size: design == .phone ? 30 : 22, weight: .bold)) // Figma 61:77805
+          .accessibilityAddTraits(.isHeader)
+          .accessibilityIdentifier("purchases.title")
+        Spacer(minLength: 8)
+        if let densityToggle { densityToggle }
+        if design != .phone, let primary = headerButton, !environment.shield.isReadOnly {
+          Button(primary.title, action: primary.action)
+            .buttonStyle(.primaryAction)
+            .accessibilityIdentifier(primary.identifier)
+        }
+      }
+      .frame(minHeight: design == .phone ? nil : 34)
+      if design == .pad, selected == .wishes {
+        Text(verbatim: t("purchases.subtitle"))
+          .appFont(SectionType.subtitle(design))
+          .secondaryInk()
+      }
     }
   }
 

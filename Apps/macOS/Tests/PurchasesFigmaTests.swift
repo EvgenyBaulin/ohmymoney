@@ -39,6 +39,22 @@ final class PurchasesFigmaTests: SectionFigmaHarness {
     PurchasesNavigation.shared.page = .wishes
   }
 
+  func testTouchPurchasesGeometryAndTypography() {
+    XCTAssertEqual(PurchasesMetrics.listRadius(.mac), 12)
+    XCTAssertEqual(PurchasesMetrics.listRadius(.phone), 22)
+    XCTAssertEqual(PurchasesMetrics.listRadius(.pad), 22)
+    XCTAssertEqual(PurchasesMetrics.chipSize(.phone), 10)
+    XCTAssertEqual(PurchasesMetrics.chipSize(.pad), 10)
+    XCTAssertEqual(PurchasesMetrics.chipSize(.mac), 11)
+    XCTAssertEqual(PurchasesMetrics.tabVertical(.phone), 6)
+    XCTAssertEqual(PurchasesMetrics.tabVertical(.pad), 5)
+    XCTAssertEqual(PurchasesMetrics.tabRadius(.phone), 999)
+    XCTAssertEqual(PurchasesMetrics.tabRadius(.pad), 7)
+    XCTAssertEqual(PurchasesType.cardTitle(.phone).points(at: .regular), 16)
+    XCTAssertEqual(PurchasesType.cardFigure(.phone).points(at: .regular), 17)
+    XCTAssertEqual(PurchasesType.action(.phone).points(at: .regular), 15)
+  }
+
   func testTheNumbersOfTheFrame() {
     XCTAssertEqual(PurchasesMetrics.macTopExtra + StyleMetrics.pageTop, 24, "the header at 24")
     XCTAssertEqual(PurchasesMetrics.stackGap(.mac), 14)
