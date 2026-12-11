@@ -9793,7 +9793,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Export CSV…"
+            "value": "Export to CSV"
           }
         },
         "es": {
@@ -9895,7 +9895,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выгрузить CSV…"
+            "value": "Экспорт в CSV"
           }
         },
         "tg": {
@@ -13010,6 +13010,23 @@
         }
       }
     },
+    "reports.export.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV"
+          }
+        }
+      }
+    },
     "reports.line.difference": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -14155,6 +14172,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "期間總計"
+          }
+        }
+      }
+    },
+    "reports.month.fullTable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full month table"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полная таблица по месяцам"
           }
         }
       }
@@ -20476,6 +20510,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "期間總計"
+          }
+        }
+      }
+    },
+    "reports.total.quality": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending ratings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка расходов"
+          }
+        }
+      }
+    },
+    "reports.total.quality.bad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bad"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плохие"
+          }
+        }
+      }
+    },
+    "reports.total.quality.good": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хорошие"
+          }
+        }
+      }
+    },
+    "reports.total.quality.neutral": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordinary"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычные"
+          }
+        }
+      }
+    },
+    "reports.total.table": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report table"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таблица отчёта"
           }
         }
       }

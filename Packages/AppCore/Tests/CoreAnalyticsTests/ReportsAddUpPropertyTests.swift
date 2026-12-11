@@ -182,6 +182,22 @@ struct ReportsAddUpPropertyTests {
   }
 
   @Test(arguments: seeds)
+  func reportRatingsKeepExactAmountsAndAllocateOneHundredPercent(seed: UInt64) {
+    let ledger = TableBook(seed: seed).ledger
+    let builder = ReportBuilder(ledger: ledger, today: day("2026-09-15"))
+    for period in Self.periods {
+      let nodes = builder.qualityBreakdown(period: period)
+      #expect(nodes.map(\.key) == Quality.allCases.map { ReportKey.quality($0) })
+      for quality in Quality.allCases {
+        let expected = AmountE4.sum(
+          ledger.rows(in: period.range).filter { $0.quality == quality }.map(\.contribution))
+        #expect(nodes.first { $0.key == .quality(quality) }?.amount == expected)
+      }
+      checkShares(nodes, "report ratings")
+    }
+  }
+
+  @Test(arguments: seeds)
   func everyTableAddsUpToMyExpenses(seed: UInt64) {
     let ledger = TableBook(seed: seed).ledger
     let builder = ReportBuilder(ledger: ledger, today: day("2026-09-15"))
