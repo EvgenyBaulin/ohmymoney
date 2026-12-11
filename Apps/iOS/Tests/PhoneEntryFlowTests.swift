@@ -13,7 +13,7 @@ final class PhoneEntryFlowTests: PhoneRootTestCase {
   /// stand ahead of it and ask «Записать или запланировать?».
   override class var fixedNow: Date? { nil }
 
-  var prompt: String { environment.language("entry.placeholder", table: "Entry") }
+  var prompt: String { environment.language("entry.phone.placeholder", table: "Entry") }
 
   /// The field of the line: the one with the keyboard, else the lowest on screen (a tab not on
   /// show may keep a line of its own in the tree).

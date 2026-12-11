@@ -1,5 +1,9 @@
 import SwiftUI
 
+extension EnvironmentValues {
+  @Entry var phoneEntryPanel: Bool = false
+}
+
 /// The grey plate a field of the editor stands on, as the design draws it: the neutral fill,
 /// radius 10, 12 inside at each side, 8 between its text and its chevron. The phone and the
 /// tablet draw it 46 tall with 15 pt text over a 13 pt label (Figma 6:141508); the Mac 36 tall
@@ -66,15 +70,47 @@ struct FieldChevron: View {
 struct FieldPlate<Content: View>: View {
   @Environment(\.appTheme) private var theme
   @Environment(\.isEnabled) private var isEnabled
+  @Environment(\.phoneEntryPanel) private var phoneEntryPanel
   @ViewBuilder let content: Content
 
   var body: some View {
     content
-      .padding(.horizontal, FieldPlateMetrics.horizontal)
-      .frame(maxWidth: .infinity, minHeight: FieldPlateMetrics.height, alignment: .leading)
-      .background(theme.fillNeutral, in: .rect(cornerRadius: FieldPlateMetrics.radius))
-      .contentShape(.rect(cornerRadius: FieldPlateMetrics.radius))
+      .padding(
+        .horizontal,
+        phoneEntryPanel ? PhoneEntryPanelMetrics.fieldHorizontal : FieldPlateMetrics.horizontal)
+      .padding(.vertical, phoneEntryPanel ? PhoneEntryPanelMetrics.fieldVertical : 0)
+      .frame(
+        maxWidth: .infinity,
+        minHeight: phoneEntryPanel
+          ? PhoneEntryPanelMetrics.touchTarget
+          : FieldPlateMetrics.height,
+        alignment: .leading)
+      .background {
+        if phoneEntryPanel {
+          RoundedRectangle(cornerRadius: PhoneEntryPanelMetrics.fieldRadius)
+            .fill(theme.surfaceSegmented)
+            .padding(.vertical, PhoneEntryPanelMetrics.fieldHitInset)
+        } else {
+          RoundedRectangle(cornerRadius: FieldPlateMetrics.radius)
+            .fill(theme.fillNeutral)
+        }
+      }
+      .contentShape(
+        .rect(
+          cornerRadius: phoneEntryPanel
+            ? PhoneEntryPanelMetrics.fieldRadius
+            : FieldPlateMetrics.radius))
       .opacity(isEnabled ? 1 : 0.5)
+  }
+}
+
+private struct FieldPlateTextStyle: ViewModifier {
+  @Environment(\.phoneEntryPanel) private var phoneEntryPanel
+
+  func body(content: Content) -> some View {
+    content.appFont(
+      phoneEntryPanel
+        ? AppFont.system(size: PhoneEntryPanelMetrics.fieldText) : FieldPlateMetrics.text)
   }
 }
 
@@ -91,7 +127,7 @@ extension View {
   func platedField(_ plated: Bool) -> some View {
     if plated {
       textFieldStyle(.plain)
-        .appFont(FieldPlateMetrics.text)
+        .modifier(FieldPlateTextStyle())
         .fieldPlate()
     } else {
       self
@@ -103,6 +139,7 @@ extension View {
 /// with a chevron, the list opening as a menu; otherwise it is the system's menu.
 struct FieldMenu<Value: Hashable, Content: View>: View {
   @Environment(\.appTheme) private var theme
+  @Environment(\.phoneEntryPanel) private var phonePanel
   @Binding var selection: Value
   /// What the plate shows: the chosen value, or the dash while nothing is.
   let title: String
@@ -127,7 +164,10 @@ struct FieldMenu<Value: Hashable, Content: View>: View {
         FieldPlate {
           HStack(spacing: FieldPlateMetrics.gap) {
             Text(verbatim: title)
-              .appFont(FieldPlateMetrics.text)
+              .appFont(
+                phonePanel
+                  ? AppFont.system(size: PhoneEntryPanelMetrics.fieldText)
+                  : FieldPlateMetrics.text)
               .foregroundStyle(isPlaceholder ? theme.contentSecondary : theme.contentPrimary)
               .lineLimit(1)
               .truncationMode(.tail)
