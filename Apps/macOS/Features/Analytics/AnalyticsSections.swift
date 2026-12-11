@@ -93,12 +93,26 @@ private struct OverviewSection: View {
   let retry: () -> Void
   let isWide: Bool
   @State private var stepChoice = SeriesStepChoice()
+  @State private var showingDetails = AnalyticsMeasurement.isRequested
 
   var body: some View {
-    let names = state.value?.names ?? AnalyticsNames()
     VStack(alignment: .leading, spacing: 16) {
       OverviewSummaryCards(state: state, retry: retry, isWide: isWide)
 
+      DisclosureGroup(isExpanded: $showingDetails) {
+        overviewDetails
+      } label: {
+        Text(verbatim: t("analytics.overview.details"))
+          .appFont(AnalyticsCardType.subtitle)
+          .secondaryInk()
+      }
+      .accessibilityIdentifier("analytics.overview.details")
+    }
+  }
+
+  private var overviewDetails: some View {
+    let names = state.value?.names ?? AnalyticsNames()
+    return VStack(alignment: .leading, spacing: 16) {
       AnalyticsPair(isWide: isWide) {
         seriesCard
       } second: {

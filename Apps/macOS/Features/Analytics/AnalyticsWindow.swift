@@ -54,7 +54,7 @@ struct AnalyticsWindow: View {
       header
       AnalyticsSectionView(
         section: section, title: AnalyticsText.title(of: period, environment), state: state,
-        retry: retry, period: period, side: metrics.side, top: metrics.stackGap
+        retry: retry, period: period, side: metrics.side, top: AnalyticsMetrics.contentTop(idiom)
       )
       .id(section)
     }
@@ -251,6 +251,7 @@ struct AnalyticsWindow: View {
         }
       } else {
         phonePeriodLine
+          .padding(.bottom, AnalyticsMetrics.phonePeriodBottom)
       }
       AnalyticsTabsRow(section: section, metrics: metrics, idiom: idiom) { chosen in
         sectionName = chosen.rawValue

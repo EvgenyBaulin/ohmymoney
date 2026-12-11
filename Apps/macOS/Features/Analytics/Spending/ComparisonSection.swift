@@ -17,6 +17,22 @@ enum ComparisonMetrics {
   static let columnGap: CGFloat = 10
   static let figureWidth: CGFloat = 110
   static let changeWidth: CGFloat = 150
+  // Figma 61:61273 and 62:72863 retain their fractional tablet widths.
+  static func figureWidth(_ idiom: LayoutIdiom) -> CGFloat {
+    switch idiom {
+    case .mac: 110
+    case .pad: 88.448
+    case .phone: 60
+    }
+  }
+  // Figma 61:61275, 62:72864.
+  static func changeWidth(_ idiom: LayoutIdiom) -> CGFloat {
+    switch idiom {
+    case .mac: 150
+    case .pad: 120.611
+    case .phone: 96
+    }
+  }
 }
 
 /// «Сравнение»: two periods side by side by category, place or person; the ready-made pairs of
@@ -25,6 +41,7 @@ struct ComparisonSection: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
   let period: AnalyticsPeriod
+  @Environment(\.layoutIdiom) private var chosenIdiom
   @State private var setup: ComparisonSetup
 
   init(period: AnalyticsPeriod) {
@@ -118,9 +135,14 @@ struct ComparisonSection: View {
   private func controlRow<Control: View>(
     _ title: String, @ViewBuilder control: () -> Control
   ) -> some View {
-    HStack {
-      Text(verbatim: title).appFont(.system(size: 13))
-      Spacer(minLength: 12)
+    let phone = LayoutIdiom.resolved(chosenIdiom) == .phone
+    let layout = phone
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+      : AnyLayout(HStackLayout(spacing: 10))
+    return layout {
+      Text(verbatim: title)
+        .appFont(.system(size: 13))
+        .frame(maxWidth: .infinity, alignment: .leading)
       control()
     }
   }
@@ -186,23 +208,34 @@ private struct ComparisonTable: View {
   @Dependency(\.environment) private var environment
   let display: ComparisonDisplay
   @State private var exporting = false
+  @Environment(\.layoutIdiom) private var chosenIdiom
+  @State private var showingBaseline = false
+  @State private var baselineText = ""
+
+  private var idiom: LayoutIdiom { LayoutIdiom.resolved(chosenIdiom) }
+  private var figureWidth: CGFloat { ComparisonMetrics.figureWidth(idiom) }
+  private var changeWidth: CGFloat { ComparisonMetrics.changeWidth(idiom) }
+  private var columnGap: CGFloat { idiom == .phone ? 8 : ComparisonMetrics.columnGap }
+
 
   var body: some View {
     let comparison = display.comparison
     VStack(alignment: .leading, spacing: ComparisonMetrics.rowGap) {
-      HStack(spacing: ComparisonMetrics.columnGap) {
+      HStack(spacing: columnGap) {
         Spacer(minLength: 0)
         header(
           SpendingText.t("spending.cmp.col.current", environment),
           SpendingText.title(of: comparison.periods.current, environment), "current",
-          width: ComparisonMetrics.figureWidth)
-        header(
-          SpendingText.t("spending.cmp.col.baseline", environment),
-          SpendingText.title(of: comparison.periods.baseline, environment), "baseline",
-          width: ComparisonMetrics.figureWidth)
+          width: figureWidth)
+        if idiom != .phone {
+          header(
+            SpendingText.t("spending.cmp.col.baseline", environment),
+            SpendingText.title(of: comparison.periods.baseline, environment), "baseline",
+            width: figureWidth)
+        }
         header(
           SpendingText.t("spending.cmp.col.change", environment), nil, "change",
-          width: ComparisonMetrics.changeWidth)
+          width: changeWidth)
       }
       .appFont(.system(size: 11))
       .foregroundStyle(.secondary)
@@ -226,6 +259,11 @@ private struct ComparisonTable: View {
         exportButton
       }
     }
+    .popover(isPresented: $showingBaseline) {
+      Text(verbatim: baselineText)
+        .appFont(.system(size: 13).monospacedDigit())
+        .padding(16)
+    }
   }
 
   /// A column head of the frame; the period it stands for is its help and its spoken label.
@@ -245,20 +283,37 @@ private struct ComparisonTable: View {
 
   private func line(_ name: String, _ row: ComparisonRow, bold: Bool = false) -> some View {
     let money = environment.money
-    return ViewThatFits(in: .horizontal) {
-      HStack(alignment: .firstTextBaseline, spacing: ComparisonMetrics.columnGap) {
+    return Group {
+      if idiom == .phone {
+        Button {
+          baselineText = "\(SpendingText.t("spending.cmp.col.baseline", environment)): \(money.rounded(row.baseline))"
+          showingBaseline = true
+        } label: {
+          HStack(alignment: .firstTextBaseline, spacing: columnGap) {
+            Text(verbatim: name).frame(maxWidth: .infinity, alignment: .leading)
+            Text(verbatim: money.rounded(row.current))
+              .frame(width: figureWidth, alignment: .trailing)
+            changeLabel(row).frame(width: changeWidth, alignment: .trailing)
+          }
+        }
+        .buttonStyle(.plain)
+      } else {
+      ViewThatFits(in: .horizontal) {
+      HStack(alignment: .firstTextBaseline, spacing: columnGap) {
         Text(verbatim: name).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
         Text(verbatim: money.rounded(row.current))
-          .frame(width: ComparisonMetrics.figureWidth, alignment: .trailing)
+          .frame(width: figureWidth, alignment: .trailing)
         Text(verbatim: money.rounded(row.baseline))
-          .frame(width: ComparisonMetrics.figureWidth, alignment: .trailing)
-        changeLabel(row).frame(width: ComparisonMetrics.changeWidth, alignment: .trailing)
+          .frame(width: figureWidth, alignment: .trailing)
+        changeLabel(row).frame(width: changeWidth, alignment: .trailing)
       }
       VStack(alignment: .leading, spacing: 2) {
         Text(verbatim: name)
         Text(verbatim: "\(money.rounded(row.current)) · \(money.rounded(row.baseline))")
           .secondaryInk()
         changeLabel(row)
+      }
+    }
       }
     }
     .appFont(
