@@ -181,7 +181,8 @@ enum StatementCSVParser {
     let split = layout.amountStyle == .splitIncomeExpense
     let currencyCode: (String) -> CurrencyCode = { text in
       let upper = StatementText.collapse(text).uppercased()
-      return upper.isEmpty ? .rub : CurrencyCode(upper)
+      // «RUR» is the old code of the rouble that some banks still print.
+      return upper.isEmpty || upper == "RUR" ? .rub : CurrencyCode(upper)
     }
 
     var result = StatementParseResult(

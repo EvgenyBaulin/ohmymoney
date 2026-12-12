@@ -41,12 +41,12 @@ struct AccuracyCorpusStatementTests {
     report.finish(
       "statement-csv",
       floors: [
-        "amount": 126,
-        "card": 126,
-        "currency": 126,
-        "day": 126,
-        "merchant": 126,
-        "type": 126,
+        "amount": 129,
+        "card": 129,
+        "currency": 129,
+        "day": 129,
+        "merchant": 129,
+        "type": 129,
       ])
   }
 
@@ -753,5 +753,21 @@ struct AccuracyCorpusStatementTests {
         + "388,40;USD;0,00;0,00;Внесение наличных через ATM;Внесение "
         + "наличных через ATM;;;;;Операция выполнена",
       amount: "2388.4", currency: "USD", kind: "cashDeposit", merchant: "nil", card: "nil"),
+    // The Alfa-Bank table: separate income and expense columns, the unused one a zero.
+    .init(
+      header: alfaHeader,
+      csv: "Текущий;40817000000000000001;RUR;24.11.2026;REF0001;Комиссия за обслуживание;0;150,00",
+      amount: "-150", currency: "RUB", kind: "bankFee", merchant: "nil", card: "nil"),
+    .init(
+      header: alfaHeader,
+      csv: "Текущий;40817000000000000001;RUR;24.11.2026;REF0002;Пополнение;5 000,00;0",
+      amount: "5000", currency: "RUB", kind: "unknown", merchant: "nil", card: "nil"),
+    .init(
+      header: alfaHeader,
+      csv: "Текущий;40817000000000000001;USD;24.11.2026;REF0003;Внесение;12,50;0,00",
+      amount: "12.5", currency: "USD", kind: "unknown", merchant: "nil", card: "nil"),
   ]
+
+  private static let alfaHeader =
+    "Тип счёта;Номер счета;Валюта;Дата операции;Референс проводки;Описание операции;Приход;Расход"
 }
