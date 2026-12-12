@@ -13,10 +13,11 @@ struct ModelAccuracyChart: View {
 
   var body: some View {
     let lines = Self.series(months, environment)
+    let timeline = ModelAccuracyTimeline(months: months)
     let spansYears = Set(months.map { $0.month.year }).count > 1
     let labels = Dictionary(
       uniqueKeysWithValues: months.map {
-        (Self.position($0.month), environment.dates.shortMonth($0.month, withYear: spansYears))
+        (timeline.position($0.month), environment.dates.shortMonth($0.month, withYear: spansYears))
       })
     VStack(alignment: .leading, spacing: 6) {
       Chart {
@@ -50,6 +51,7 @@ struct ModelAccuracyChart: View {
             .accessibilityHidden(true)
         }
       }
+      .chartXScale(domain: timeline.domain)
       .chartYScale(domain: 0...10_000)
       .chartYAxis {
         AxisMarks(values: [0, 3_333, 6_667, 10_000]) { _ in AxisGridLine() }
@@ -72,7 +74,8 @@ struct ModelAccuracyChart: View {
   static func series(
     _ months: [PrequentialEvaluation.Month], _ environment: AppEnvironment
   ) -> [ChartLineSeries] {
-    [
+    let timeline = ModelAccuracyTimeline(months: months)
+    return [
       (
         "model", "settings.categoryHints.model",
         ChartSeriesStyle(
@@ -89,12 +92,11 @@ struct ModelAccuracyChart: View {
         points: months.map { month in
           let value = id == "model" ? month.accuracyBp : month.historyBp
           return ChartLinePoint(
-            x: position(month.month), value: Int64(value),
+            x: timeline.position(month.month), value: Int64(value),
             spokenLabel: environment.dates.monthTitle(month.month),
             valueText: environment.money.percent(basisPoints: value, fractionDigits: 0))
         })
     }
   }
 
-  private static func position(_ month: MonthKey) -> Int { month.year * 12 + month.month - 1 }
 }

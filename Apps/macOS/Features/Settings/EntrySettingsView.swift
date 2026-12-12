@@ -14,6 +14,7 @@ struct EntrySettingsView: View {
   @Dependency(\.environment) private var environment
   /// Read again whenever the app comes back to the front: the owner may have just turned
   /// «Навигация с клавиатуры» on in System Settings.
+  @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.scenePhase) private var scenePhase
   @State private var appleModelAvailability = AppleInputHinter().availability
   @State private var fullKeyboardAccess = PanelTabOrder.fullKeyboardAccess
@@ -33,46 +34,23 @@ struct EntrySettingsView: View {
       #if os(macOS)
         // The design's card (Figma 61:29927): rows of 16 × 11, name 13 medium, switch at the right.
         SettingsCard {
-          SettingsCardRow(title: t(words.label), compact: true) {
-            Picker(
+          SettingsCardRow(title: t(words.label), showsDivider: false, compact: true) {
+            FieldMenu(
               selection: Binding(
-                get: { environment.entryStyle }, set: { environment.entryStyle = $0 })
+                get: { environment.entryStyle }, set: { environment.entryStyle = $0 }),
+              title: t(environment.entryStyle == .line ? words.line : words.form),
+              label: t(words.label), plated: true
             ) {
               choice(words.line, detail: words.lineDetail).tag(EntryStyle.line)
               choice(words.form, detail: words.formDetail).tag(EntryStyle.form)
-            } label: {
-              Text(verbatim: t(words.label))
             }
             .labelsHidden()
             .fixedSize()
             .accessibilityIdentifier("settings.entry.style")
           }
-          SettingsCardRow(title: t("settings.entry.chips"), compact: true) {
-            Toggle(
-              "",
-              isOn: Binding(
-                get: { environment.entryChipsShown }, set: { environment.entryChipsShown = $0 })
-            )
-            .labelsHidden().toggleStyle(.switch)
-            .accessibilityLabel(Text(verbatim: t("settings.entry.chips")))
-            .accessibilityIdentifier("settings.entry.chips")
-          }
-          SettingsCardRow(
-            title: t("settings.entry.historyHints"), showsDivider: false, compact: true
-          ) {
-            Toggle(
-              "",
-              isOn: Binding(
-                get: { environment.entryHistoryHintsShown },
-                set: { environment.entryHistoryHintsShown = $0 })
-            )
-            .labelsHidden().toggleStyle(.switch)
-            .accessibilityLabel(Text(verbatim: t("settings.entry.historyHints")))
-            .accessibilityIdentifier("settings.entry.historyHints")
-          }
+
         }
         hint(words.hint)
-        hint("settings.entry.hintsHint")
       #else
         Picker(
           selection: Binding(
@@ -92,6 +70,7 @@ struct EntrySettingsView: View {
           isOn: Binding(
             get: { environment.entryChipsShown }, set: { environment.entryChipsShown = $0 })
         )
+        .phoneToggleRow()
         .accessibilityIdentifier("settings.entry.chips")
         Toggle(
           t("settings.entry.historyHints"),
@@ -99,15 +78,16 @@ struct EntrySettingsView: View {
             get: { environment.entryHistoryHintsShown },
             set: { environment.entryHistoryHintsShown = $0 })
         )
+        .phoneToggleRow()
         .accessibilityIdentifier("settings.entry.historyHints")
         hint("settings.entry.hintsHint")
       #endif
-      appleHintsSetting
-      EntryLinkedSettings()
-      Divider()
       SmallPurchaseLimitField()
-      Divider()
 
+      #if os(macOS)
+        Text(verbatim: t("settings.entry.order"))
+          .appFont(AppFont.system(size: 13, weight: .semibold))
+      #endif
       List {
         Section {
           ForEach(environment.entryFieldOrder, id: \.self) { field in
@@ -118,19 +98,63 @@ struct EntrySettingsView: View {
           }
         } header: {
           #if os(macOS)
-            Text(verbatim: t("settings.entry.order")).appFont(AppFont.body.weight(.semibold))
+            EmptyView()
           #else
             Text(verbatim: t("settings.entry.order")).settingsHeaderStyle()
           #endif
         }
       }
       .frame(minHeight: 200)
+      #if os(macOS)
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .background(surfaces.card, in: .rect(cornerRadius: SettingsCardMetrics.radius))
+        .overlay {
+          RoundedRectangle(cornerRadius: SettingsCardMetrics.radius)
+            .strokeBorder(surfaces.cardBorder, lineWidth: SettingsCardMetrics.hairline)
+        }
+      #endif
 
       HStack {
         Button(t("settings.entry.reset")) { EntrySettingsActions.reset(environment) }
           .disabled(EntryFieldOrder.isStandard(environment.entryFieldOrder))
         Spacer()
       }
+      #if os(macOS)
+        DisclosureGroup(t("settings.entry.additional")) {
+          SettingsCard {
+            SettingsCardRow(title: t("settings.entry.chips"), compact: true) {
+              Toggle(
+                "",
+                isOn: Binding(
+                  get: { environment.entryChipsShown }, set: { environment.entryChipsShown = $0 })
+              )
+              .labelsHidden().toggleStyle(.switch)
+              .accessibilityLabel(Text(verbatim: t("settings.entry.chips")))
+              .accessibilityIdentifier("settings.entry.chips")
+            }
+            SettingsCardRow(
+              title: t("settings.entry.historyHints"), showsDivider: false, compact: true
+            ) {
+              Toggle(
+                "",
+                isOn: Binding(
+                  get: { environment.entryHistoryHintsShown },
+                  set: { environment.entryHistoryHintsShown = $0 })
+              )
+              .labelsHidden().toggleStyle(.switch)
+              .accessibilityLabel(Text(verbatim: t("settings.entry.historyHints")))
+              .accessibilityIdentifier("settings.entry.historyHints")
+            }
+          }
+          appleHintsSetting
+          EntryLinkedSettings()
+          hint("settings.entry.hintsHint")
+        }
+      #else
+        appleHintsSetting
+        EntryLinkedSettings()
+      #endif
       hint("settings.entry.orderHint")
       hint("settings.entry.returnHint")
       if !fullKeyboardAccess {
@@ -177,6 +201,7 @@ struct EntrySettingsView: View {
           set: { environment.entryAppleHintsEnabled = $0 })
       )
       .disabled(availability != .available)
+      .phoneToggleRow()
       .accessibilityIdentifier("settings.entry.appleHints")
       if let key { hint(key) }
     }
@@ -200,7 +225,8 @@ struct EntrySettingsView: View {
   private func row(_ field: EntryField) -> some View {
     let name = Self.name(of: field, environment)
     return HStack(spacing: 8) {
-      Image(systemName: "line.3.horizontal")
+      Image(systemName: "list.bullet")
+        .frame(width: 20, height: 20)  // Figma 61:30163
         .secondaryInk()
         .accessibilityHidden(true)
       Text(verbatim: name)
@@ -327,6 +353,22 @@ struct EntryStyleWords: Equatable {
       UIDevice.current.userInterfaceIdiom == .pad
     #else
       false
+    #endif
+  }
+}
+
+extension View {
+  /// A switch row on a phone keeps the 44 pt touch height the plain stack would not give it. The
+  /// frame alone leaves the switch itself — what a finger and VoiceOver hit — 28 pt tall, so the
+  /// row is made one element of the frame's height, the switch's action and value with it.
+  @ViewBuilder
+  fileprivate func phoneToggleRow() -> some View {
+    #if os(iOS)
+      frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    #else
+      self
     #endif
   }
 }

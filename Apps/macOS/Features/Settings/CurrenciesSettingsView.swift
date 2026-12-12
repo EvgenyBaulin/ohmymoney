@@ -111,7 +111,7 @@ struct CurrenciesSettingsView: View {
               row: row, subtitle: subtitle(row), warning: warning(row),
               rate: rateText(row.rate, of: currency), compact: true)
           }
-          .toggleStyle(.checkbox)
+          .neutralCheckbox()
           .disabled(row.lock != nil || currency == .rub || row.entry.isCustom)
           .help(row.lock.map(tooltip) ?? "")
         }

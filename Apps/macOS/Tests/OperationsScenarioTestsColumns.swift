@@ -26,18 +26,28 @@ final class OperationsScenarioColumnsTests: XCTestCase {
       .localizedString(forKey: key, value: nil, table: "Transactions") ?? key
   }
 
-  func testNarrowCardsKeepAllChosenColumnsAndProtectTheTimeAndAmount() {
+  /// Question 82 А with its note of 15.11: beside the editor column the columns shrink to their
+  /// minimums, never below them — a category squeezed to 24 pt read «По…» —; where even the
+  /// minimums do not fit (windows of 1 000 and 1 120 pt: cards of 383 and 503 pt), the optional
+  /// columns go from the last in the order, the time last; the description and the amount stay.
+  func testNarrowCardsShrinkToTheMinimumsAndThenHideTheOptionalColumns() {
     let original = OperationColumnLayout.standard
-    for room in [383, 503, 700] {
+    for room in [383, 503, 700, 900] {
       let fitted = original.fitted(toRoom: room)
-      XCTAssertEqual(fitted.visible, original.visible)
+      XCTAssertTrue(fitted.visible.contains(.description), "\(room)")
+      XCTAssertTrue(fitted.visible.contains(.amount), "\(room)")
       let total =
         fitted.visible.reduce(0) { $0 + fitted.width(of: $1) }
         + OperationColumnLayout.tableInsets(of: fitted.visible.count)
-      XCTAssertLessThanOrEqual(total, room)
-      XCTAssertGreaterThanOrEqual(fitted.width(of: .amount), OperationColumn.amount.minimumWidth)
-      XCTAssertGreaterThanOrEqual(fitted.width(of: .time), OperationColumn.time.minimumWidth)
+      XCTAssertLessThanOrEqual(total, room, "\(room)")
+      for column in fitted.visible {
+        XCTAssertGreaterThanOrEqual(
+          fitted.width(of: column), column.minimumWidth, "\(column) at \(room)")
+      }
     }
+    XCTAssertEqual(original.fitted(toRoom: 383).visible, [.description, .time, .amount])
+    XCTAssertEqual(original.fitted(toRoom: 503).visible, [.description, .time, .amount])
+    XCTAssertEqual(original.fitted(toRoom: 700).visible, original.visible, "all five fit")
     XCTAssertEqual(OperationColumnLayout.standard, original)
   }
 

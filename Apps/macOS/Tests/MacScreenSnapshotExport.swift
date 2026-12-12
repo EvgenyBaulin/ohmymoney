@@ -278,6 +278,18 @@ final class MacScreenSnapshotExport: SectionFigmaHarness {
       return
     }
     let cast = try XCTUnwrap(cast)
+    // «Делёжка»: three share a bill of 6 000, the summary and the shares under the choices.
+    let sharing = EntryDraftModel(environment: environment)
+    sharing.reload()
+    sharing.setTotal(AmountE4(whole: 6_000))
+    sharing.draft.paymentMethodId = cast.card.id
+    sharing.setCategory(cast.cafe.id, forPartAt: 0)
+    sharing.choosePayingFor(.evenly([cast.alex.id, cast.long_.id]))
+    try shoot(
+      screenWindow(
+        EntrySplitSheet(model: sharing), idiom: .mac, width: SplitSheetMetrics.width,
+        height: SplitSheetMetrics.height),
+      "split-sheet", run)
     for (name, paid) in [("entry-panel-split", false), ("entry-panel-for-other", true)] {
       let model = EntryDraftModel(environment: environment)
       model.reload()

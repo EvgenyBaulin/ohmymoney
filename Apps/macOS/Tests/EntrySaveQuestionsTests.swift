@@ -237,8 +237,9 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
 
   // MARK: The line and the form, in windows
 
-  /// The same repeat is asked in the line at the bottom and in the form at the side: a sheet
-  /// comes up over the window and nothing is written.
+  /// The same repeat is asked in the line at the bottom and in the form at the side: the repeat
+  /// is written first and a sheet comes up over the window after it (0560: the question tells,
+  /// it does not hold the record back).
   func testTheLineAndTheFormAskAboutARepeatAlike() async throws {
     for style in [EntryStyle.line, .form] {
       let cafe = CoreKit.Category(kind: .expense, name: "Cafe", quality: .neutral)
@@ -263,7 +264,7 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
       }
       XCTAssertTrue(
         host.settle(until: { host.window.attachedSheet != nil }), "\(style): no question")
-      XCTAssertEqual(try host.transactions.count(), 1, "\(style): nothing written yet")
+      XCTAssertEqual(try host.transactions.count(), 2, "\(style): written before the question")
     }
   }
 

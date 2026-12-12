@@ -20,7 +20,7 @@ enum PhoneTouchTargetBaseline {
     "settings.backups": 1,
     "settings.categories": 24,
     "settings.currencies": 1,
-    "settings.entry": 7,
+    "settings.entry": 5,
     "settings.general": 1,
     "settings.planning": 1,
     "settings.purchases": 2,

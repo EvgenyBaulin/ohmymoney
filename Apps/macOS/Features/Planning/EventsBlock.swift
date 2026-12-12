@@ -32,7 +32,7 @@ struct EventsBlock: View {
             Spacer()
             Button(t("events.add")) { form = EventFormItem(event: nil) }
               .requiresWritableBook()
-              .buttonStyle(.bordered)
+              .neutralActionButton()
               .controlSize(.small)
           }
         }

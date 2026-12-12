@@ -264,7 +264,9 @@ final class EntryScenarioQuestionTests: EntryScenarioCase {
     XCTAssertNil(again.repeatedOperation())
   }
 
-  func testAnOperationOfAnotherDayWrittenNowIsStillARepeat() throws {
+  /// A repeat is of the same day as well (question 93 Б, which replaces the moment written alone
+  /// of 0289): a batch entered for yesterday and today is two purchases, not a double press.
+  func testAnOperationOfAnotherDayWrittenNowIsNoRepeat() throws {
     let first = book.model()
     try book.enter("кофе 250 вчера", into: first)
     first.setCategory(book.coffeeShops.id, forPartAt: 0)
@@ -272,7 +274,10 @@ final class EntryScenarioQuestionTests: EntryScenarioCase {
 
     let again = book.model()
     try book.enter("кофе 250", into: again)
-    XCTAssertEqual(again.repeatedOperation()?.id, written.id, "the moment written counts")
+    XCTAssertNil(again.repeatedOperation(), "another day is another purchase")
+    let sameDay = book.model()
+    try book.enter("кофе 250 вчера", into: sameDay)
+    XCTAssertEqual(sameDay.repeatedOperation()?.id, written.id, "the same day is a repeat")
   }
 
   func testTheLatestOfTwoRepeatsIsShown() throws {

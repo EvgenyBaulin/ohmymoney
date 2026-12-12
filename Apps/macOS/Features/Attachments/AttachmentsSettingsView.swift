@@ -66,7 +66,7 @@ struct AttachmentsSettingsView: View {
           Text(verbatim: "\(summary.files)").monospacedDigit()
         }
         LabeledContent(t("att.settings.size")) {
-          Text(verbatim: AttachmentsText.size(summary.bytes)).monospacedDigit()
+          Text(verbatim: AttachmentsText.size(summary.bytes, locale: environment.language.locale)).monospacedDigit()
         }
         LabeledContent(t("att.settings.inTrash")) {
           Text(verbatim: "\(summary.inTrash)").monospacedDigit()
@@ -235,7 +235,7 @@ struct AttachmentTrashView: View {
   private func subtitle(_ item: AttachedFile) -> String {
     let days = AttachmentRetention.daysLeftInTrash(item, settings: settings, now: Date()) ?? 0
     return [
-      t("att.owner.\(item.ownerKind.rawValue)"), AttachmentsText.size(item.byteSize),
+      t("att.owner.\(item.ownerKind.rawValue)"), AttachmentsText.size(item.byteSize, locale: environment.language.locale),
       environment.format("att.trash.daysLeft", table: AttachmentsText.table, counts: days),
     ].joined(separator: " · ")
   }
@@ -257,7 +257,7 @@ struct AttachmentTrashView: View {
         VStack(alignment: .leading, spacing: SettingsControlMetrics.blockGap) {
           SettingsCard {
             count(t("att.settings.files"), "\(summary.files)")
-            count(t("att.settings.size"), AttachmentsText.size(summary.bytes))
+            count(t("att.settings.size"), AttachmentsText.size(summary.bytes, locale: environment.language.locale))
             count(t("att.settings.inTrash"), "\(summary.inTrash)", last: true)
           }
           Button(t("att.settings.openTrash")) { showsTrash = true }

@@ -75,7 +75,9 @@ final class UtilitiesRelease34WindowTests: CapitalStoreTestCase {
       elements(window).first {
         WindowAccessibility.attribute($0, "accessibilityRole") as? String
           == NSAccessibility.Role.textField.rawValue
-          && WindowAccessibility.attribute($0, "accessibilityLabel") as? String == label
+          // The field says the prompt it shows first: «0, Показание, м³».
+          && (WindowAccessibility.attribute($0, "accessibilityLabel") as? String)?.hasSuffix(
+            label) == true
       }, label)
     WindowAccessibility.click(field, in: window)
     settle()

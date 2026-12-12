@@ -40,6 +40,7 @@ struct ReferenceBooksView: View {
 
   enum Book: String, CaseIterable, Identifiable {
     case people, places, events
+    static let macOrder: [Book] = [.people, .events, .places]
     var id: String { rawValue }
 
     var titleKey: String {
@@ -135,7 +136,7 @@ struct ReferenceBooksView: View {
     Toggle(isOn: $showsArchive) {
       Text(verbatim: t("references.showArchive"))
     }
-    .toggleStyle(.checkbox)
+    .neutralCheckbox()
   }
 
   private var formLayout: some View {
@@ -1034,13 +1035,13 @@ enum ReferenceNames {
         VStack(alignment: .leading, spacing: SettingsControlMetrics.blockGap) {
           HStack(spacing: 12) {
             SettingsTabs(
-              selection: $book, choices: Book.allCases,
+              selection: $book, choices: Book.macOrder,
               title: { t($0.titleKey) }, identifier: "references.book")
             Spacer(minLength: 0)
             Toggle(isOn: $showsArchive) {
               Text(verbatim: t("references.showArchive"))
             }
-            .toggleStyle(.checkbox)
+            .toggleStyle(.switch)
           }
           macRows
           macDetail
@@ -1059,6 +1060,7 @@ enum ReferenceNames {
             }
             .onSubmit(add)
             Button(t("references.add"), action: add)
+              .buttonStyle(SettingsActionButtonStyle())
               .disabled(!canAddNewName)
           }
           newNameNotice

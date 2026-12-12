@@ -178,22 +178,27 @@ struct OperationColumnLayout: Hashable, Sendable {
   /// (measured: 100 pt for the five default ones).
   static func tableInsets(of columns: Int) -> Int { 20 * columns }
 
-  /// The narrow card keeps the chosen columns. Text may truncate further than the widths the
-  /// settings allow, while the time and amount retain the space their fixed text needs.
+  /// The layout laid out for a card `room` points wide, table insets included (question 82 А
+  /// with its note of 15.11). Columns are squeezed to their minimums (`fitted(toWidth:)`), never
+  /// below: a category squeezed to 24 pt read «По…». If even the minimums do not fit — beside the
+  /// editor column in windows of 1 000 and 1 120 pt —, the optional columns go, from the last in
+  /// the order to the first and the time last, until they do. The description and the amount
+  /// always stay. The stored layout is untouched.
   func fitted(toRoom room: Int, step: Int = 1) -> OperationColumnLayout {
-    let available = max(0, room - Self.tableInsets(of: visible.count)) / max(1, step) * max(1, step)
-    let fitted = fitted(toWidth: available)
-    var widths = fitted.widths
-    var excess = visible.reduce(0) { $0 + fitted.width(of: $1) } - available
-    let flexible = visible.filter { $0 != .time && !$0.isNumeric }
-    for column in flexible {
-      let floor = column == .description ? 48 : 24
-      let current = fitted.width(of: column)
-      let reduction = min(max(0, excess), max(0, current - floor))
-      widths[column] = current - reduction
-      excess -= reduction
+    var layout = self
+    func narrowest(_ layout: OperationColumnLayout) -> Int {
+      layout.visible.reduce(0) { $0 + $1.minimumWidth }
+        + Self.tableInsets(of: layout.visible.count)
     }
-    return OperationColumnLayout(order: order, hidden: hidden, widths: widths)
+    let droppable = visible.filter { $0.canBeHidden }
+    let order = droppable.filter { $0 != .time }.reversed() + droppable.filter { $0 == .time }
+    for column in order where narrowest(layout) > room {
+      layout.hidden.insert(column)
+    }
+    // The widths follow the room in `step`s (never below the minimums), so that a window edge
+    // being dragged does not change them on every point.
+    let columns = max(0, room - Self.tableInsets(of: layout.visible.count))
+    return layout.fitted(toWidth: columns / max(1, step) * max(1, step))
   }
 
   /// A temporary fit may truncate text below the minimum permitted in saved preferences.

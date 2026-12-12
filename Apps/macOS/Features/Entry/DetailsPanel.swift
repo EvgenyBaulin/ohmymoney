@@ -367,7 +367,7 @@ struct DetailsPanel: View {
   private var kindTabs: some View {
     EntryKindTabs(
       tiles: EntryKindTabs.designOrder.filter { $0 != .transfer || offersTransfer },
-      chosen: model.transfer == nil ? .kind(model.draft.kind) : .transfer,
+      chosen: model.transfer == nil && phoneMode == nil ? .kind(model.draft.kind) : nil,
       title: { tile in
         switch tile {
         case .kind(let kind): environment.language("kind.\(kind.rawValue)")
@@ -375,7 +375,11 @@ struct DetailsPanel: View {
         }
       },
       locked: model.hasClosedPart || model.isReconcileDifference,
-      choose: { chooseKind($0) }
+      modes: panelModes,
+      choose: {
+        phoneMode = nil
+        chooseKind($0)
+      }
     )
     // The defaults also drop a category of the other kind from every part, so switching an
     // expense to income never leaves an expense category behind.
@@ -428,6 +432,23 @@ struct DetailsPanel: View {
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("entry.kind.track")
     .onChange(of: model.draft.kind) { _, _ in model.applyDefaults(today: environment.today) }
+  }
+
+  /// «Цель» and «Долг» after the kinds of the ↓ panel (Figma 132:139622, 132:139624): an expense
+  /// entered as a contribution to a goal or as a payment of a debt — the goal or the debt field
+  /// comes into view and the keyboard goes to it.
+  private var panelModes: [EntryKindTabs.Mode] {
+    guard offersTransfer, !phonePlates else { return [] }
+    return [
+      EntryKindTabs.Mode(
+        id: "goal", title: t("entry.phone.kind.goal"),
+        isChosen: phoneMode == .goal || (phoneMode == nil && model.isGoalContribution(model.part(at: 0)))
+      ) { choosePhoneKind(.goal) },
+      EntryKindTabs.Mode(
+        id: "debt", title: t("entry.phone.kind.debt"),
+        isChosen: phoneMode == .debt || (phoneMode == nil && model.draft.debtId != nil)
+      ) { choosePhoneKind(.debt) },
+    ]
   }
 
   private func phoneKindIsSelected(_ kind: PhoneEntryKind) -> Bool {
@@ -540,10 +561,8 @@ struct DetailsPanel: View {
       ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
         rows(for: field)
       }
-      // «За кого» after the fields of the order: Tab from the line reaches the first of them.
-      if model.offersPayingFor || model.payingForWay != nil {
-        payingForRows
-      }
+      // What a person chosen in «На кого» comes to, after the fields of the order.
+      if showsPayingForOutcome { payingForRows }
     }
   }
 
@@ -672,7 +691,7 @@ struct DetailsPanel: View {
           default: rows(for: field)
           }
         }
-        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        if showsPayingForOutcome { payingForRows }
       }
     }
   }
@@ -681,7 +700,7 @@ struct DetailsPanel: View {
     VStack(alignment: .leading, spacing: PhoneEntryPanelMetrics.rowGap) {
       fields {
         accountChargeRow
-        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        if showsPayingForOutcome { payingForRows }
         incomeMonthRows
       }
     }
@@ -695,10 +714,20 @@ struct DetailsPanel: View {
       amountExtras
       categoryExtras
       accountExtras
-      if model.has(.fromPerson) { forWhomRow }
+      if model.has(.fromPerson) || pinnedFields.contains(.forWhom) { forWhomRow }
+      if pinnedFields.contains(.forWhom) && showsPayingForOutcome { payingForRows }
+      if pinnedFields.contains(.event) { eventRow }
+      if macCashbackOutside { cashbackRow }
+      if pinnedFields.contains(.debt) { debtRow }
       goalRow
       incomeMonthRows
     }
+  }
+
+  /// The Mac sheet folds «Кэшбэк» with a figure too (the block opens for it); pinned by the order
+  /// or expected by the rules, it stands outside.
+  private var macCashbackOutside: Bool {
+    pinnedFields.contains(.cashback) || model.expectsCashbackByRules
   }
 
   /// «Дополнительно» of the Mac's sheet: everything the design's pairs do not show — for whom,
@@ -708,12 +737,12 @@ struct DetailsPanel: View {
   private var macAdditionalFields: some View {
     DisclosureGroup(isExpanded: $additionalExpanded) {
       fields {
-        if !model.has(.fromPerson) { forWhomRow }
-        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        if !model.has(.fromPerson) && !pinnedFields.contains(.forWhom) { forWhomRow }
+        if showsPayingForOutcome && !pinnedFields.contains(.forWhom) { payingForRows }
         if !phonePlates { currencyRows }
-        if !phonePlates { eventRow }
-        cashbackRow
-        if !phonePlates { debtRow }
+        if !phonePlates && !pinnedFields.contains(.event) { eventRow }
+        if !macCashbackOutside { cashbackRow }
+        if !phonePlates && !pinnedFields.contains(.debt) { debtRow }
         oneOffRow
         taxDeductionRow
         if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 == nil {
@@ -798,35 +827,20 @@ struct DetailsPanel: View {
 
   // MARK: За кого
 
-  /// «За кого»: Себе, За другого, Пополам, Поровну — the people, «Вернёт?», and under them what
-  /// comes of it in plain words (`PayingForRules`).
+  /// No segment «За кого» (questions 74 Б, 75 А, 147 Б; replaces 0334's segment and 0506):
+  /// «На кого» is always there, and a person chosen in it is paid for — «Вернёт ли человек
+  /// деньги?» under it says whether it is owed or a gift. «Пополам» and «Поровну» come from the
+  /// line or the sheet «Делёжка»; what they come to is said here in plain words.
+  private var showsPayingForOutcome: Bool {
+    model.billPayerId != nil
+      || (model.draft.kind == .expense && model.canMarkPaidForSomeone && model.payingFor != .me)
+  }
+
+  /// What the choice of «На кого» or of the line comes to: the question «Вернёт?» for one
+  /// person, the sentence of the shares for «Пополам» and «Поровну» (`PayingForRules`).
   @ViewBuilder
   private var payingForRows: some View {
-    let way = model.shownPayingForWay
-    fieldRow("entry.payingFor") {
-      Picker(
-        selection: Binding(
-          get: { model.shownPayingForWay }, set: { model.choosePayingForWay($0) })
-      ) {
-        ForEach(EntryDraftModel.PayingForWay.allCases, id: \.self) { way in
-          Text(verbatim: t("entry.payingFor.\(way.rawValue)")).tag(way)
-        }
-      } label: {
-        Text(verbatim: t("entry.payingFor"))
-      }
-      .labelsHidden()
-      .modifier(
-        PayingForStyle(arrangement: arrangement, hasRoomForSegments: hasRoomForSegments)
-      )
-      .accessibilityIdentifier("entry.payingFor")
-      .guideTarget("entry.forWhom")
-    }
-    if way != .me {
-      fieldRow(way == .evenly ? "entry.payingFor.people" : "entry.payingFor.person") {
-        payingForPeople(way)
-      }
-    }
-    if way == .somebody {
+    if case .somebody = model.payingFor {
       fieldRow(nil, alone: true) { paysBackBlock }
     } else if let payer = model.people.first(where: { $0.id == model.billPayerId }),
       let recording = model.otherPaidRecording
@@ -902,42 +916,6 @@ struct DetailsPanel: View {
     }
   }
 
-  @ViewBuilder
-  private func payingForPeople(_ way: EntryDraftModel.PayingForWay) -> some View {
-    let people = model.payingForPeople
-    let options = model.people.filter { !$0.archived }.map { ($0.id, $0.name) }
-    let slots = way == .evenly ? people.count + 1 : 1
-    buttonRow(spacing: 8).callAsFunction {
-      ForEach(0..<slots, id: \.self) { slot in
-        referencePicker(
-          selection: Binding(
-            get: { slot < people.count ? people[slot] : nil },
-            set: { model.setPayingForPerson($0, slot: slot) }),
-          options: options, adding: .payingFor(slot: slot)
-        )
-        .frame(maxWidth: 160)
-        .accessibilityIdentifier("entry.payingFor.person.\(slot)")
-      }
-    }
-  }
-
-  /// Four ways side by side want about 340 pt in Russian, more than the column has: there they
-  /// are a menu as wide as the column, and in the inspector a menu.
-  private struct PayingForStyle: ViewModifier {
-    let arrangement: Arrangement
-    let hasRoomForSegments: Bool
-
-    func body(content: Content) -> some View {
-      switch arrangement {
-      case .wide where hasRoomForSegments: content.pickerStyle(.segmented)
-      case .wide: content.pickerStyle(.menu)
-      case .column:
-        content.pickerStyle(.menu).buttonSizing(.flexible)
-          .frame(maxWidth: .infinity, alignment: .leading)
-      }
-    }
-  }
-
   /// What «За кого» comes to, under its fields (`PayingForSentence`).
   private var payingForSentence: String? {
     PayingForSentence.text(of: model, environment: environment)
@@ -1004,11 +982,11 @@ struct DetailsPanel: View {
     case .quality: qualityRow
     case .forWhom: forWhomRow
     case .place: placeRow
-    case .event: if hasEvent { eventRow }
+    case .event: if eventOutside { eventRow }
     case .account: accountRows
-    case .cashback: if model.draft.cashback != nil { cashbackRow }
+    case .cashback: if cashbackOutside { cashbackRow }
     case .goal: goalRow
-    case .debt: if model.draft.debtId != nil { debtRow }
+    case .debt: if debtOutside { debtRow }
     case .note:
       noteRow
       oneOffRow
@@ -1024,6 +1002,24 @@ struct DetailsPanel: View {
 
   private var hasEvent: Bool { model.draft.parts.contains { $0.eventId != nil } }
 
+  /// Question 149 Г: the fields the owner put among the first three of his order are never
+  /// folded into «Дополнительно» — his order (0253) above the fold of question 80 Д.
+  private var pinnedFields: Set<EntryField> {
+    Self.pinnedFields(of: fieldOrder ?? environment.entryFieldOrder)
+  }
+
+  static func pinnedFields(of order: [EntryField]) -> Set<EntryField> { Set(order.prefix(3)) }
+
+  /// The rare fields stand outside the fold when they hold something or are pinned by the
+  /// order; «Кэшбэк» also when the rules of the card expect some (question 149 В).
+  private var eventOutside: Bool { hasEvent || pinnedFields.contains(.event) }
+  private var cashbackOutside: Bool {
+    model.draft.cashback != nil || pinnedFields.contains(.cashback) || model.expectsCashbackByRules
+  }
+  private var debtOutside: Bool {
+    model.draft.debtId != nil || pinnedFields.contains(.debt) || phoneMode == .debt
+  }
+
   private var hasWarranty: Bool {
     model.draft.warrantyUntil != nil || model.draft.returnUntil != nil
       || !(model.draft.warrantyWhere ?? "").isEmpty
@@ -1032,9 +1028,9 @@ struct DetailsPanel: View {
   private var additionalFields: some View {
     DisclosureGroup(isExpanded: $additionalExpanded) {
       fields {
-        if !hasEvent { eventRow }
-        if model.draft.cashback == nil { cashbackRow }
-        if model.draft.debtId == nil { debtRow }
+        if !eventOutside { eventRow }
+        if !cashbackOutside { cashbackRow }
+        if !debtOutside { debtRow }
         if model.draft.discountE4 == nil, PurchaseFieldRules.showsDiscount(model.draft) {
           fieldRow(nil) {
             PurchaseFields(
@@ -1086,17 +1082,17 @@ struct DetailsPanel: View {
     if !model.isSplit && model.hasQuality && model.has(.quality) { shown.insert(.quality) }
     if model.has(.fromPerson) {
       shown.insert(.forPerson)
-    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
+    } else if model.has(.forWhom) {
       shown.insert(.forWhom)
     }
     if model.has(.place) { shown.insert(.place) }
-    if model.has(.event) && (hasEvent || additionalExpanded) { shown.insert(.event) }
+    if model.has(.event) && (eventOutside || additionalExpanded) { shown.insert(.event) }
     if model.needsCharge { shown.insert(.charge) }
-    if model.showsCashback && (model.draft.cashback != nil || additionalExpanded) {
+    if model.showsCashback && (cashbackOutside || additionalExpanded) {
       shown.insert(.cashback)
     }
     if showsGoal { shown.insert(.goal) }
-    if showsDebt && (model.draft.debtId != nil || additionalExpanded) { shown.insert(.debt) }
+    if showsDebt && (debtOutside || additionalExpanded) { shown.insert(.debt) }
     if model.draft.kind == .income {
       shown.insert(.incomeMonth)
       if !openExpectations.isEmpty, model.linksExpectedIncome { shown.insert(.expected) }
@@ -1110,32 +1106,45 @@ struct DetailsPanel: View {
 
   @ViewBuilder
   private var amountRows: some View {
-    amountPrimary
+    if inspectorHead {
+      // The large amount takes a row of its own, above the pairs of fields.
+      fieldRow(nil, alone: true) { amountPrimary }
+    } else {
+      amountPrimary
+    }
     amountExtras
   }
 
   @ViewBuilder
   private var amountPrimary: some View {
-    if phonePlates {
+    if bigAmount {
       VStack(alignment: .leading, spacing: 2) {
         HStack(alignment: .firstTextBaseline, spacing: FieldPlateMetrics.gap) {
           Text(verbatim: model.draft.kind == .expense ? "−" : "+")
-            .appFont(EntryType.amount)
+            .appFont(bigAmountFont)
             .foregroundStyle(theme.contentPrimary)
             .accessibilityHidden(true)
           amountInput
-            // The big amount has no caption on screen; VoiceOver still names the field.
-            .accessibilityLabel(Text(verbatim: t("entry.amount")))
           Text(verbatim: environment.money.symbol(for: model.draft.currency))
-            .appFont(EntryType.amount)
+            .appFont(bigAmountFont)
             .foregroundStyle(theme.contentPrimary)
+          // The inspector sets the words beside the figure, the phone's sheet under it.
+          if inspectorHead, let note = model.draft.note, !note.isEmpty {
+            Text(verbatim: note)
+              .appFont(AppFont.system(size: 14))
+              .foregroundStyle(theme.contentSecondary)
+          }
         }
-        if let note = model.draft.note, !note.isEmpty {
+        if !inspectorHead, let note = model.draft.note, !note.isEmpty {
           Text(verbatim: note)
             .appFont(AppFont.system(size: 14))
             .foregroundStyle(theme.contentSecondary)
         }
       }
+      #if os(macOS)
+        // As a container, so the field inside keeps its own identifier.
+        .accessibilityElement(children: .contain)
+      #endif
       .accessibilityIdentifier("entry.phone.amount")
     } else {
       fieldRow("entry.amount", alone: !platesShown) {
@@ -1157,17 +1166,49 @@ struct DetailsPanel: View {
     }
   }
 
+  /// The Mac's inspector heads its column with the amount, large and without a caption, as the
+  /// design draws it (Figma 6:89253): «−450 ₽ обед».
+  private var inspectorHead: Bool {
+    #if os(macOS)
+      model.editsSavedOperation && arrangement == .wide && !hasRoomForSegments && !macPairs
+        && model.transfer == nil
+    #else
+      false
+    #endif
+  }
+
+  private var bigAmount: Bool { phonePlates || inspectorHead }
+
+  private var bigAmountFont: AppFont { inspectorHead ? EntryType.inspectorAmount : EntryType.amount }
+
+  @ViewBuilder
   private var amountInput: some View {
+    if inspectorHead {
+      // A text field has no width of its own on the Mac: the figure is sized by a hidden copy of
+      // its text, so the sign, the figure and the currency stand together as one amount.
+      Text(verbatim: AmountField.text(for: model.draft.amount) + "0")
+        .appFont(EntryType.inspectorAmount)
+        .hidden()
+        .overlay(alignment: .leading) { amountField }
+    } else {
+      amountField
+    }
+  }
+
+  private var amountField: some View {
     AmountField(
       amount: totalBinding,
       // The text goes along: a formula typed here is kept in `amount_expr`.
       onTyped: { model.setTotal($0, typed: $1) },
-      prominent: !model.editsSavedOperation || phonePlates
+      prominent: !model.editsSavedOperation || bigAmount,
+      font: inspectorHead ? EntryType.inspectorAmount : nil
     )
-    .platedField(platesShown && !pairLayout)
-    .frame(width: phonePlates ? nil : (platesShown ? nil : 180))
+    .platedField(platesShown && !pairLayout && !inspectorHead)
+    .frame(width: bigAmount ? nil : (platesShown ? nil : 180))
     .frame(minHeight: phonePlates ? PhoneEntryPanelMetrics.touchTarget : nil)
     .fixedSize(horizontal: phonePlates, vertical: false)
+    // The big amount has no caption on screen; VoiceOver still names the field.
+    .accessibilityLabel(Text(verbatim: t("entry.amount")))
     .accessibilityIdentifier("entry.totalAmount")
     .focused($focus, equals: .amount)
     // One part is the whole operation: its amount is the total.
@@ -1340,14 +1381,69 @@ struct DetailsPanel: View {
   @ViewBuilder
   private var qualityRow: some View {
     if !model.isSplit && model.hasQuality && model.has(.quality) {
-      fieldRow("entry.quality", alone: true) {
-        // A menu like every other field: chosen by a click, and from the keyboard with Space,
-        // the arrows and Return — a segmented control took Return for nothing.
-        qualityMenu(for: partBinding(0))
-          .accessibilityIdentifier("entry.quality")
-          .focused($focus, equals: .quality)
-      }
+      #if os(macOS)
+        fieldRow(
+          macPairs ? "entry.quality" : "entry.phone.qualityTitle",
+          alone: true
+        ) {
+          if macPairs {
+            // The Mac's edit sheet draws the rating in a plate of its own (Figma 6:141413).
+            qualityMenu(for: partBinding(0))
+              .accessibilityIdentifier("entry.quality")
+              .focused($focus, equals: .quality)
+          } else {
+            qualitySegments
+          }
+        }
+      #else
+        fieldRow("entry.quality", alone: true) {
+          qualityMenu(for: partBinding(0))
+            .accessibilityIdentifier("entry.quality")
+            .focused($focus, equals: .quality)
+        }
+      #endif
     }
+  }
+
+  /// «Оценка расхода» as three segments (Figma 6:86504 in the ↓ panel, 6:89271 in the
+  /// inspector), each with its mark and its name. The arrows move the choice from the keyboard.
+  private var qualitySegments: some View {
+    let part = partBinding(0)
+    let selection = qualitySelection(for: part)
+    let compact = isSideForm || !hasRoomForSegments
+    return SegmentTrack(
+      values: Quality.allCases, chosen: selection.wrappedValue,
+      metrics: compact ? .qualityInspector : .qualityPanel,
+      enabled: model.canRateByHand(part.wrappedValue),
+      title: { environment.language(Palette.qualityKey($0)) },
+      ink: { quality in
+        switch quality {
+        case .good: theme.statusPositive
+        case .neutral: nil
+        case .bad: theme.contentWarning
+        }
+      },
+      mark: { AnyView(QualityMark(quality: $0)) },
+      identifier: { "entry.quality.\($0.rawValue)" },
+      choose: { selection.wrappedValue = $0 }
+    )
+    .focusable()
+    .focused($focus, equals: .quality)
+    .onKeyPress(.leftArrow) { stepQuality(-1, selection) }
+    .onKeyPress(.rightArrow) { stepQuality(1, selection) }
+    .accessibilityIdentifier("entry.quality")
+  }
+
+  private func stepQuality(_ step: Int, _ selection: Binding<Quality?>) -> KeyPress.Result {
+    let all = Quality.allCases
+    guard let current = selection.wrappedValue.flatMap({ all.firstIndex(of: $0) }) else {
+      selection.wrappedValue = all[step > 0 ? 0 : all.count - 1]
+      return .handled
+    }
+    let next = current + step
+    guard all.indices.contains(next) else { return .handled }
+    selection.wrappedValue = all[next]
+    return .handled
   }
 
   @ViewBuilder
@@ -1455,18 +1551,12 @@ struct DetailsPanel: View {
         )
         .focused($focus, equals: .forPerson)
       }
-    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
+    } else if model.has(.forWhom) {
       fieldRow(forWhomKey) {
         forWhomPicker(forPartAt: 0, focusing: true)
+          .guideTarget("entry.forWhom")
       }
     }
-  }
-
-  /// «За кого» above already names the people when the expense is paid for somebody: a second
-  /// «На кого» under it would say the same thing twice. For «Себе» it stays, to tell which of
-  /// my own groups the money went to.
-  private var forWhomIsSaidByPayingFor: Bool {
-    model.offersPayingFor && model.shownPayingForWay != .me
   }
 
   @ViewBuilder
@@ -1530,8 +1620,28 @@ struct DetailsPanel: View {
   @ViewBuilder
   private var accountRows: some View {
     // «Со счёта» for spending, «На счёт» for money that comes in, «Счёт» for a goal.
-    accountPrimary
-    accountExtras
+    if paymentMethodJoined {
+      // The design joins «Карта · Счёт» and the account in one row under «Способ оплаты»
+      // (Figma 6:86536, 6:89298).
+      fieldRow("entry.phone.paymentMethod", alone: true) {
+        HStack(spacing: 8) {
+          payWithPicker
+          accountPicker.frame(maxWidth: .infinity)
+        }
+      }
+      accountChargeRow
+    } else {
+      accountPrimary
+      accountExtras
+    }
+  }
+
+  private var paymentMethodJoined: Bool {
+    #if os(macOS)
+      model.offersCardOrAccount && !macPairs
+    #else
+      false
+    #endif
   }
 
   private var accountPrimary: some View {
@@ -1572,7 +1682,25 @@ struct DetailsPanel: View {
     accountChargeRow
   }
 
+  @ViewBuilder
   private var payWithPicker: some View {
+    #if os(macOS)
+      // «Карта · Счёт» as the design draws it (Figma 6:86540, 6:89302): two chips in a track.
+      SegmentTrack(
+        values: [true, false], chosen: model.paysWithCard, metrics: .payWith, expands: false,
+        enabled: !moneyLocked,
+        title: { t($0 ? "entry.payWith.card" : "entry.payWith.account") },
+        identifier: { $0 ? "entry.payWith.card" : "entry.payWith.account" },
+        choose: { model.setPaysFromAccount(!$0) }
+      )
+      .help(t("entry.payWith.help"))
+      .accessibilityIdentifier("entry.payWith")
+    #else
+      payWithSystemPicker
+    #endif
+  }
+
+  private var payWithSystemPicker: some View {
     Picker(
       selection: Binding(
         get: { model.paysWithCard }, set: { model.setPaysFromAccount(!$0) })
@@ -1650,7 +1778,7 @@ struct DetailsPanel: View {
   /// The goal row: for a part that goes to a goal («цель — если выбрана категория Goals»).
   private var showsGoal: Bool {
     model.has(.goal)
-      && (model.isGoalContribution(model.part(at: 0)) || phonePlates)
+      && (model.isGoalContribution(model.part(at: 0)) || phonePlates || phoneMode == .goal)
   }
 
   @ViewBuilder
@@ -1744,6 +1872,7 @@ struct DetailsPanel: View {
           Toggle(isOn: $model.draft.isOneOff) {
             Text(verbatim: SpendingText.t("spending.oneOff", environment))
           }
+          .neutralCheckbox()
           .accessibilityIdentifier("entry.oneOff")
           Text(verbatim: SpendingText.t("spending.oneOff.hint", environment))
             .appFont(.caption)
@@ -2212,7 +2341,7 @@ struct DetailsPanel: View {
     Toggle(isOn: partBinding(index).reimbursable) {
       Text(verbatim: t("entry.paidForSomeone"))
     }
-    .toggleStyle(.checkbox)
+    .neutralCheckbox()
     // Its money came back: the part stays paid for them.
     .disabled(model.isClosedPart(id: part.id))
     if part.reimbursable {
@@ -2328,7 +2457,7 @@ struct DetailsPanel: View {
           Toggle(isOn: onCreditBinding) {
             Text(verbatim: t("entry.onCredit"))
           }
-          .toggleStyle(.checkbox)
+          .neutralCheckbox()
           .disabled(!model.canChangeCredit)
         }
 
@@ -2353,7 +2482,7 @@ struct DetailsPanel: View {
           Text(verbatim: t("entry.closesTerm"))
             .fixedSize(horizontal: false, vertical: true)
         }
-        .toggleStyle(.checkbox)
+        .neutralCheckbox()
         .help(t("entry.closesTerm.help"))
         .accessibilityIdentifier("entry.closesTerm")
       }
@@ -2404,7 +2533,7 @@ struct DetailsPanel: View {
           ) {
             Text(verbatim: t("entry.instalments"))
           }
-          .toggleStyle(.checkbox)
+          .neutralCheckbox()
           .accessibilityIdentifier("entry.instalments")
         }
       }
@@ -2664,19 +2793,25 @@ struct DetailsPanel: View {
     Binding(
       get: {
         if let id = part.wrappedValue.forPersonId { return .person(id) }
+        // Paid for somebody who pays it back: the person is the part's debtor.
+        if !model.isSplit, part.wrappedValue.reimbursable,
+          let id = part.wrappedValue.debtorPersonId
+        {
+          return .person(id)
+        }
         return .group(part.wrappedValue.forWhom)
       },
       set: { choice in
         model.appleHintWasEdited(.forWhom)
         switch choice {
         case .group(let value):
-          guard value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
+          guard
+            value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
+              || (!model.isSplit && part.wrappedValue.debtorPersonId != nil)
           else { return }
-          part.wrappedValue.forWhom = value
-          part.wrappedValue.forPersonId = nil
+          model.setRecipient(group: value, person: nil, part: index)
         case .person(let id):
-          part.wrappedValue.forWhom = .other
-          part.wrappedValue.forPersonId = id
+          model.setRecipient(group: .other, person: id, part: index)
         case .add:
           model.adding = .person(part: index)
         }
@@ -2981,6 +3116,8 @@ struct AmountField: View {
   private var reads: Binding<Bool>?
   /// The amount of an operation, large as the design draws it: the number the form is about.
   private let prominent: Bool
+  /// The type of a prominent amount where it is not the ↓ panel's 28 bold.
+  private let font: AppFont?
   /// What the empty field shows. A second amount in the same panel (the discount) shows another
   /// one, so that «0» names the amount of the operation alone.
   private let prompt: String
@@ -2995,9 +3132,11 @@ struct AmountField: View {
   /// `locale` is accepted and not needed: amounts are written the same way in every language.
   init(
     amount: Binding<AmountE4>, locale _: Locale? = nil, reads: Binding<Bool>? = nil,
-    onTyped: ((AmountE4, String) -> Void)? = nil, prominent: Bool = false, prompt: String = "0"
+    onTyped: ((AmountE4, String) -> Void)? = nil, prominent: Bool = false, font: AppFont? = nil,
+    prompt: String = "0"
   ) {
     self.prominent = prominent
+    self.font = font
     self.prompt = prompt
     self._amount = amount
     self.reads = reads
@@ -3020,7 +3159,7 @@ struct AmountField: View {
       Text(verbatim: prompt)
     }
     .labelsHidden()
-    .appFont(prominent ? EntryType.amount : .body.monospacedDigit())
+    .appFont(prominent ? (font ?? EntryType.amount) : .body.monospacedDigit())
     .focused($isFocused)
     .overlay {
       if unreadable {

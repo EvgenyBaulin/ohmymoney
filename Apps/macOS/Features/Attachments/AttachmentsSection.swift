@@ -21,8 +21,8 @@ enum AttachmentsText {
     t("att.kind.\(kind.rawValue)", environment)
   }
 
-  static func size(_ bytes: Int64) -> String {
-    ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+  static func size(_ bytes: Int64, locale: Locale = .current) -> String {
+    bytes.formatted(.byteCount(style: .file, allowedUnits: [.kb, .mb, .gb, .tb], spellsOutZero: false).locale(locale))
   }
 }
 
@@ -351,7 +351,7 @@ struct AttachmentsSection: View {
     case .removedByRule: return t("att.removedByRule")
     case .missing: return t("att.missing")
     case .present:
-      return [AttachmentsText.kind(file.kind, environment), AttachmentsText.size(file.byteSize)]
+      return [AttachmentsText.kind(file.kind, environment), AttachmentsText.size(file.byteSize, locale: environment.language.locale)]
         .joined(separator: " · ")
     }
   }
