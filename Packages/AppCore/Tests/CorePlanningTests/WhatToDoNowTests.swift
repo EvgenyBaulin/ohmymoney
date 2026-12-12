@@ -106,4 +106,45 @@ struct WhatToDoNowTests {
     #expect(list.items.count == 1)
     #expect(list.items.first?.day == first.due)
   }
+  /// «Заявление на досрочку» (0398, 0575): the application for an early repayment the owner
+  /// planned asks from its day of filing through the day of the repayment, after the payments due
+  /// and before the incomes that did not come; the other debt reminders stay in the full list.
+  @Test func aPrepayApplicationAsksAfterDuePaymentsAndBeforeIncomes() throws {
+    let debt = UUID()
+    let fileBy = today.adding(days: -1)
+    let prepayOn = today.adding(days: 2)
+    let reminders: [DebtReminder] = [
+      .creditHistory(half: HalfYear(containing: today)),
+      .prepayNotice(
+        debtId: debt, fileBy: fileBy, prepayOn: prepayOn, amountE4: AmountE4(whole: 50_000)),
+      .pledgeDue(debtId: UUID(), returnBy: today, overdue: false),
+    ]
+    let prepay = DoNowSources.prepayNotices(reminders)
+    #expect(prepay.count == 1)
+    let item = try #require(prepay.first)
+    #expect(item.action == .prepay)
+    #expect(item.debtId == debt)
+    #expect(item.day == fileBy)
+    #expect(item.scheduled == prepayOn)
+    #expect(item.amountE4 == AmountE4(whole: 50_000))
+    // «Готово» here puts the line of «Стоит посмотреть» away too: one key for both.
+    #expect(item.id == reminders[1].id)
+    let late = OverdueIncomeItem(
+      incomeId: UUID(), name: "Project", due: today.adding(days: -3), rub: nil, isOneOff: true)
+    let list = WhatToDoNow.list(
+      payments: [payment("p", due: today)], overdueIncomes: [late], prepayNotices: prepay,
+      reviews: [DoNowSource(id: "inbox", count: 3)], today: today)
+    #expect(list.items.map(\.action) == [.post, .prepay, .income])
+    #expect(list.more == 1)
+  }
+
+  @Test func twoPrepayApplicationsAskTheEarliestFilingFirst() {
+    let early = DebtReminder.prepayNotice(
+      debtId: UUID(), fileBy: today.adding(days: -2), prepayOn: today, amountE4: AmountE4(whole: 1))
+    let later = DebtReminder.prepayNotice(
+      debtId: UUID(), fileBy: today, prepayOn: today.adding(days: 1), amountE4: AmountE4(whole: 1))
+    let list = WhatToDoNow.list(
+      payments: [], prepayNotices: DoNowSources.prepayNotices([later, early]), today: today)
+    #expect(list.items.map(\.id) == [early.id, later.id])
+  }
 }

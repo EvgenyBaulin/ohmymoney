@@ -2,8 +2,9 @@ import CoreAnalytics
 import CoreKit
 import Foundation
 
-/// Where the «Разобрать» and «Загрузить» items of «Что сделать сейчас» come from. Both are
-/// read off the operations already in the book; nothing is guessed.
+/// Where the «Разобрать», «Загрузить» and «Заявление на досрочку» items of «Что сделать сейчас»
+/// come from. They are read off the operations and the debt reminders already in the book;
+/// nothing is guessed.
 public enum DoNowSources {
   /// An operation that is a week old or younger and has a part without a category is the recent
   /// «Разобрать» source.
@@ -65,6 +66,21 @@ public enum DoNowSources {
       guard day <= limit, !skips.isQuiet(account, today: today) else { return nil }
       let ago = day.days(to: today)
       return DoNowSource(id: account.uuidString, count: 1, accountId: account, daysAgo: ago)
+    }
+  }
+
+  /// «Заявление на досрочку»: the reminders of the applications for a planned early repayment
+  /// (`DebtReminders`, from the day to file by through the day of the repayment; one put away
+  /// with «Готово» is not among them). The item keeps the reminder's key, so «Готово» on either
+  /// list puts both away. The other debt reminders — the credit history among them — have no
+  /// button that settles them here and stay in the full list of «Стоит посмотреть».
+  public static func prepayNotices(_ reminders: [DebtReminder]) -> [DoNowItem] {
+    reminders.compactMap { reminder in
+      guard case .prepayNotice(let debtId, let fileBy, let prepayOn, let amount) = reminder
+      else { return nil }
+      return DoNowItem(
+        id: reminder.id, action: .prepay, day: fileBy, scheduled: prepayOn, debtId: debtId,
+        amountE4: amount)
     }
   }
 }

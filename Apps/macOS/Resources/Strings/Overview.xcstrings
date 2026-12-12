@@ -32613,6 +32613,40 @@
         }
       }
     },
+    "overview.doNow.prepay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Early repayment application for “%@”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заявление на досрочку «%@»"
+          }
+        }
+      }
+    },
+    "overview.doNow.prepayDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File: %1$@ · repayment %2$@ · %3$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подать: %1$@ · досрочка %2$@ · %3$@"
+          }
+        }
+      }
+    },
     "overview.doNow.review": {
       "extractionState": "manual",
       "localizations": {

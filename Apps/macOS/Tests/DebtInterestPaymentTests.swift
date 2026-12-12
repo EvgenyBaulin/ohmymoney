@@ -154,6 +154,41 @@ final class DebtInterestPaymentTests: XCTestCase {
     XCTAssertEqual(try journal(debt).filter { $0.kind == .payment }, [])
   }
 
+  /// The education loan of the state programme in its grace period (0355, 0356, 0361): 3 %,
+  /// interest first, the main schedule a year off. The payment of a grace due writes the interest
+  /// it pays as an expense of its own in «Кредиты»; the tranche was the spending, the payment
+  /// itself is not.
+  func testAPaymentOfTheGracePeriodWritesItsInterest() async throws {
+    let debt = Debt(
+      direction: .iOwe, type: .loan, name: "Study by the programme", interestRate: 3,
+      paymentDay: 5, paymentsAreExpenses: false, accruesInterest: true,
+      grace: DebtGrace(mainFrom: today.adding(days: 400), payment: .programme), repayMonths: 180)
+    XCTAssertTrue(
+      actions.create(
+        debt, balance: AmountE4(whole: 100_000), on: today.adding(days: -60),
+        moneyMovedNow: false))
+    try await show()
+    let saved = try XCTUnwrap(
+      try XCTUnwrap(environment.references).debts(includeClosed: true).first { $0.id == debt.id })
+    XCTAssertNotNil(saved.grace, "still in its grace period")
+    let expected = DebtInterest.split(
+      payment: AmountE4(whole: 600), on: today, debt: saved, journal: try journal(saved),
+      calendar: calendar)
+    XCTAssertGreaterThan(expected.interestE4.raw, 0, "sixty days of 3 % accrued")
+    XCTAssertLessThan(expected.interestE4, AmountE4(whole: 600))
+    XCTAssertTrue(
+      actions.pay(saved, amount: AmountE4(whole: 600), on: noon(today), paymentMethodId: card.id))
+
+    let payment = try XCTUnwrap(try entries().first { $0.transaction.debtId == debt.id })
+    let interest = try XCTUnwrap(try interest(of: payment), "the interest is written")
+    XCTAssertEqual(interest.transaction.amountE4, expected.interestE4)
+    XCTAssertEqual(interest.transaction.kind, .expense)
+    XCTAssertEqual(interest.transaction.creditDebtId, debt.id)
+    XCTAssertEqual(interest.parts.first?.categoryId, loans.id, "in «Кредиты»")
+    let debts = Dictionary(uniqueKeysWithValues: [(debt.id, saved)])
+    XCTAssertEqual(MyExpensesRule.total(entries: try entries(), debts: debts), expected.interestE4)
+  }
+
   /// A payment smaller than the interest accrued is interest all of it: no operation of nought
   /// for its principal.
   func testAPaymentThatIsAllInterestIsWrittenWhole() async throws {
