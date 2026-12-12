@@ -85,7 +85,8 @@ struct OverviewSummaryCards: View {
       state: state.block { $0.overview?.categories }, retry: retry
     ) { values in
       OverviewDonutView(
-        donut: OverviewDonut.make(values), names: state.value?.names ?? AnalyticsNames())
+        donut: OverviewDonut.make(values), names: state.value?.names ?? AnalyticsNames(),
+        period: state.value?.request.period)
     }
     .accessibilityIdentifier("analytics.overview.categories")
   }
@@ -167,6 +168,18 @@ struct OverviewDonut: Equatable {
     var key: ReportKey?
     var value: Int64
     var basisPoints: Int
+
+    var isUncategorized: Bool { key == .uncategorized }
+
+    /// What «Операции» shows for a tap on this part: the category (its subcategories too) or
+    /// the parts without one, in the period of the card. «Прочее» is many categories: no filter.
+    func operationsFilter(in period: Period) -> EntryFilter? {
+      switch key {
+      case .category(let id): EntryFilter(period: period, kind: .expense, categoryId: id)
+      case .uncategorized: EntryFilter(period: period, kind: .expense, uncategorizedOnly: true)
+      default: nil
+      }
+    }
   }
 
   static let shown = 4
@@ -203,6 +216,8 @@ private struct OverviewDonutView: View {
   @Environment(\.appTheme) private var theme
   let donut: OverviewDonut
   let names: AnalyticsNames
+  /// The period of the card; a tap on a part opens its operations in it.
+  var period: Period?
 
   var body: some View {
     HStack(alignment: .center, spacing: OverviewDonutMetrics.ringToLegend) {
@@ -214,30 +229,59 @@ private struct OverviewDonutView: View {
         },
         figure: AnalyticsText.thousands(donut.total, environment),
         caption: AnalyticsText.t("analytics.donut.caption", environment),
-        side: OverviewDonutMetrics.ring)
+        side: OverviewDonutMetrics.ring,
+        onSelect: { id in Int(id).map(open) })
       VStack(alignment: .leading, spacing: OverviewDonutMetrics.legendGap) {
         ForEach(donut.parts.indices, id: \.self) { index in
           let part = donut.parts[index]
-          HStack(spacing: OverviewDonutMetrics.legendWordGap) {
-            RoundedRectangle(cornerRadius: OverviewDonutMetrics.squareRadius)
-              .fill(tint(index))
-              .frame(width: OverviewDonutMetrics.square, height: OverviewDonutMetrics.square)
-              .accessibilityHidden(true)
-            Text(verbatim: name(part))
-              .appFont(.system(size: 12))
-              .lineLimit(1)
-            Text(
-              verbatim: environment.money.percent(basisPoints: part.basisPoints, fractionDigits: 0)
-            )
-            .appFont(.system(size: 12, weight: .semibold).monospacedDigit())
-            .secondaryInk()
-          }
-          .accessibilityElement(children: .combine)
+          legendRow(part, at: index)
         }
       }
       Spacer(minLength: 0)
     }
     .accessibilityElement(children: .contain)
+  }
+
+  /// A part of the ring that has operations behind it is a button, with the same words.
+  @ViewBuilder
+  private func legendRow(_ part: OverviewDonut.Part, at index: Int) -> some View {
+    if filter(of: part) != nil {
+      Button {
+        open(index)
+      } label: {
+        legendLabel(part, at: index)
+      }
+      .buttonStyle(.plain)
+      .accessibilityIdentifier("analytics.overview.categories.open.\(index)")
+    } else {
+      legendLabel(part, at: index)
+    }
+  }
+
+  private func filter(of part: OverviewDonut.Part) -> EntryFilter? {
+    period.flatMap { part.operationsFilter(in: $0) }
+  }
+
+  private func open(_ index: Int) {
+    guard donut.parts.indices.contains(index), let filter = filter(of: donut.parts[index])
+    else { return }
+    QuestionOpening.showOperations(OperationsFilterRequest(filter: filter, columns: nil))
+  }
+
+  private func legendLabel(_ part: OverviewDonut.Part, at index: Int) -> some View {
+    HStack(spacing: OverviewDonutMetrics.legendWordGap) {
+      RoundedRectangle(cornerRadius: OverviewDonutMetrics.squareRadius)
+        .fill(tint(index))
+        .frame(width: OverviewDonutMetrics.square, height: OverviewDonutMetrics.square)
+        .accessibilityHidden(true)
+      Text(verbatim: name(part))
+        .appFont(.system(size: 12))
+        .lineLimit(1)
+      Text(verbatim: environment.money.percent(basisPoints: part.basisPoints, fractionDigits: 0))
+        .appFont(.system(size: 12, weight: .semibold).monospacedDigit())
+        .secondaryInk()
+    }
+    .accessibilityElement(children: .combine)
   }
 
   private func name(_ part: OverviewDonut.Part) -> String {
@@ -247,7 +291,10 @@ private struct OverviewDonutView: View {
 
   /// The colours of the frame: the accent, then the third, second, fourth and fifth colours of
   /// the charts — «Прочее» always last, in the grey fifth.
+  /// «Без категории» is plain grey wherever it stands, as on the board of the periods; its name
+  /// and percent beside the ring say it, the colour only repeats it.
   private func tint(_ index: Int) -> Color {
+    if donut.parts[index].isUncategorized { return .gray }
     let tints = [theme.accentDefault, theme.chart3, theme.chart2, theme.chart4]
     if index < donut.parts.count - 1 || donut.parts.last?.key != nil {
       return index < tints.count ? tints[index] : theme.chart5
