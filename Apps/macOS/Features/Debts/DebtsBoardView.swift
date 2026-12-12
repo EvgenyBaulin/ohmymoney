@@ -396,6 +396,7 @@ private struct KindIcon: View {
 /// what of it is paid with its bar, and the rate, the payment and the nearest due. A click opens
 /// the debt or the person; «Удалить…» of a debt asks first and is not undone.
 struct DebtsBoardCard: View {
+  @Environment(\.layoutIdiom) private var idiom
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   let card: DebtsBoard.Card
@@ -439,7 +440,9 @@ struct DebtsBoardCard: View {
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       .debtsCardSurface()
       .overlay(alignment: .leading) {
-        if DebtPaymentMark.isShown, let stripe = card.stripe {
+        if LayoutIdiom.resolved(idiom) != .pad, DebtPaymentMark.isShown,
+          let stripe = card.stripe
+        {
           DebtStripeEdge(
             mark: stripe, padding: phone ? DebtsMetrics.phoneCardPadding : DebtsMetrics.cardPadding)
         }
@@ -554,6 +557,7 @@ private struct PaidShareLayout: Layout {
 /// when the last one goes and the interest the money above saves, and «Открыть лестницу…». On
 /// the phone the whole card opens the ladder and says only the date.
 struct DebtsLadderCardView: View {
+  @Environment(\.layoutIdiom) private var idiom
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   let ladder: DebtsLadderCard
@@ -587,6 +591,7 @@ struct DebtsLadderCardView: View {
       }
       ForEach(Array(ladder.steps.enumerated()), id: \.element.id) { index, step in
         stepView(index + 1, step)
+          .accessibilityIdentifier("debts.ladder.step.\(index + 1)")
       }
       VStack(alignment: .leading, spacing: DebtsMetrics.resultGap) {
         result(t("ladder.free.label"), freeText)
@@ -631,7 +636,7 @@ struct DebtsLadderCardView: View {
 
   @ViewBuilder
   private func stepView(_ number: Int, _ step: DebtsLadderCard.Step) -> some View {
-    if !phone {
+    if !phone && LayoutIdiom.resolved(idiom) != .pad {
       HStack(spacing: 2) {
         Text(verbatim: String(number))
           .appFont(DebtsType.stepNumber).foregroundStyle(theme.contentPrimary)
@@ -666,7 +671,7 @@ struct DebtsLadderCardView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
       }
       .padding(.horizontal, DebtsMetrics.stepHorizontal)
-      .padding(.vertical, phone ? DebtsMetrics.stepVertical : 8)
+      .padding(.vertical, phone ? DebtsMetrics.stepVertical : DebtsMetrics.padStepVertical)
       .background(theme.fillNeutral, in: .rect(cornerRadius: DebtsMetrics.stepRadius))
       .accessibilityElement(children: .combine)
     }
