@@ -27,13 +27,16 @@ public enum RuleProblem: Hashable, Sendable {
   case contradictoryAmounts
   /// Two different kinds of operation in one rule: an operation is of one kind.
   case contradictoryKinds
+  case impossibleAmount
+  case retiredPlace(UUID)
+  case retiredAccount(UUID)
 }
 
 public enum RuleValidator {
   /// What stops the rule being saved; empty when it is fine. `tags` is the set of live tags
   /// when the caller can name it.
   public static func problems(
-    of rule: Rule, tree: CategoryTree, tags: Set<UUID>? = nil
+    of rule: Rule, tree: CategoryTree, tags: Set<UUID>? = nil, live: RuleLiveReferences? = nil
   ) -> [RuleProblem] {
     var found: [RuleProblem] = []
     func add(_ problem: RuleProblem) { if !found.contains(problem) { found.append(problem) } }
@@ -63,7 +66,13 @@ public enum RuleValidator {
       if case .amountBelow(let amount) = condition { return amount }
       return nil
     }.min()
-    if let lowest, let highest, lowest >= highest { add(.contradictoryAmounts) }
+    // Strict bounds must leave at least one stored unit, including at the edges of Int64.
+    let minimum = max(0, lowest.map { Decimal($0.raw) + 1 } ?? 0)
+    let maximum = min(Decimal(Int64.max), highest.map { Decimal($0.raw) - 1 } ?? Decimal(Int64.max))
+    // Invalid bounds already have a problem, so feasibility is checked only for valid amounts.
+    if !found.contains(.negativeAmount), minimum > maximum {
+      add(lowest != nil && highest != nil ? .contradictoryAmounts : .impossibleAmount)
+    }
     let transactionKinds = Set(
       rule.conditions.compactMap { condition -> TransactionKind? in
         if case .kind(let kind) = condition { return kind }
@@ -106,6 +115,15 @@ public enum RuleValidator {
     {
       add(.categoryNeverFits)
     }
+    if let live {
+      for reference in deadReferences(of: rule, live: live) {
+        switch reference.kind {
+        case .place: add(.retiredPlace(reference.id))
+        case .account: add(.retiredAccount(reference.id))
+        case .card, .person, .category, .tag: break
+        }
+      }
+    }
     return found
   }
 }
@@ -147,9 +165,7 @@ public struct RuleDeadReference: Hashable, Sendable {
 }
 
 extension RuleValidator {
-  /// What keeps a saved rule from firing: places, accounts, cards and people it names that are
-  /// no longer alive. Not a reason to refuse saving (the rule stays as the owner wrote it), so
-  /// it is separate from `problems`. Empty when the rule is fine.
+  /// Dead references also cover cards and people so saved rules retain warnings beyond the place and account save checks.
   public static func deadReferences(
     of rule: Rule, live: RuleLiveReferences
   ) -> [RuleDeadReference] {

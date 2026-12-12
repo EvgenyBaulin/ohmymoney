@@ -156,6 +156,7 @@ private enum RulesSheet: Identifiable {
 
 /// The list of rules: switch, summary, order by drag (or by the menu), edit, delete.
 struct RulesPane: View {
+  @Environment(\.themeSurfaces) private var surfaces
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
   @Dependency(\.store) private var store
@@ -233,6 +234,7 @@ struct RulesPane: View {
     _ rule: Rule, in rules: [Rule], wording: RuleWording, live: RuleLiveReferences
   ) -> some View {
     let index = rules.firstIndex { $0.id == rule.id } ?? 0
+    let problems = compute.snapshot.map { compute.analysis.rules.problems(of: rule, in: $0) } ?? []
     return HStack(spacing: 8) {
       Toggle(
         isOn: Binding(
@@ -250,9 +252,15 @@ struct RulesPane: View {
             Text(verbatim: wording.summary(rule))
               .appFont(.callout).secondaryInk().lineLimit(2)
           }
-          if let dead = wording.deadReason(rule, live: live) {
+          ForEach(problems, id: \.self) { problem in
+            Label(wording.problem(problem), systemImage: "exclamationmark.triangle")
+              .appFont(.caption).foregroundStyle(surfaces.warning)
+              .fixedSize(horizontal: false, vertical: true)
+              .accessibilityIdentifier("rules.row.problem")
+          }
+          if let dead = wording.deadReason(rule, live: live, excludingValidated: true) {
             Label(dead, systemImage: "exclamationmark.triangle")
-              .appFont(.caption).foregroundStyle(.orange)
+              .appFont(.caption).foregroundStyle(surfaces.warning)
               .accessibilityIdentifier("rules.row.wontFire")
           }
           if let origin = wording.origin(rule.origin) {

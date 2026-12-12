@@ -187,14 +187,21 @@ struct RuleWording {
     case .categoryNeverFits: t("rules.problem.neverFits")
     case .contradictoryAmounts: t("rules.problem.contradictoryAmounts")
     case .contradictoryKinds: t("rules.problem.contradictoryKinds")
+    case .impossibleAmount: t("rules.problem.impossibleAmount")
+    case .retiredPlace(let id): f("rules.problem.retiredPlace", names.places[id] ?? "?")
+    case .retiredAccount(let id): f("rules.problem.retiredAccount", names.accounts[id] ?? "?")
     }
   }
 
   /// Why a saved rule will not fire, when it names a place, account, card or person that was
   /// deleted or archived; `nil` when nothing it names is gone.
-  func deadReason(_ rule: Rule, live: RuleLiveReferences) -> String? {
-    RuleValidator.deadReferences(of: rule, live: live).isEmpty
-      ? nil : t("rules.problem.wontFire")
+  func deadReason(
+    _ rule: Rule, live: RuleLiveReferences, excludingValidated: Bool = false
+  ) -> String? {
+    let dead = RuleValidator.deadReferences(of: rule, live: live).filter {
+      !excludingValidated || ($0.kind != .place && $0.kind != .account)
+    }
+    return dead.isEmpty ? nil : t("rules.problem.wontFire")
   }
 
   func fieldName(_ field: RuleField) -> String {

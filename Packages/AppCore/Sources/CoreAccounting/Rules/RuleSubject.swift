@@ -72,7 +72,10 @@ public struct RuleSubject: Hashable, Sendable {
       kind: transaction.kind, placeId: transaction.placeId,
       accountId: transaction.paymentMethodId, cardId: transaction.cardId,
       amountRubE4: transaction.amountRubE4, weekday: calendar.weekdayIndex(day),
-      minuteOfDay: Self.namedMinute(clock, at: transaction.occurredAt), texts: texts,
+      minuteOfDay: transaction.source == "statement" || transaction.source == "receipt"
+        || transaction.receipt != nil
+        ? clock.hour * 60 + clock.minute
+        : Self.namedMinute(clock, at: transaction.occurredAt), texts: texts,
       parts: entry.parts.map { part in
         PartFacts(
           partId: part.id, categoryScope: Self.scope(of: part.categoryId, in: tree),
@@ -80,9 +83,7 @@ public struct RuleSubject: Hashable, Sendable {
       })
   }
 
-  /// The minute of the day of `instant`, or `nil` for noon sharp to the second — the time an
-  /// operation gets when its day was named and its hour was not. A rule about the hour then has
-  /// nothing to judge; it is not guessed from when the owner sat down to write.
+  /// Noon sharp is the fallback for an unnamed time because older operations kept no explicit time flag.
   public static func namedMinute(_ clock: TimeOfDay, at instant: Date) -> Int? {
     let unnamed =
       clock.hour == 12 && clock.minute == 0

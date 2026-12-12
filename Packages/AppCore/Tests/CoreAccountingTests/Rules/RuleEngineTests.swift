@@ -103,6 +103,51 @@ struct RuleEngineTests {
     #expect(book.subject(entry).minuteOfDay == 12 * 60)
   }
 
+  @Test func storedNoonIsUnnamedOnlyWithoutStatementOrReceiptEvidence() throws {
+    let day = DateOnly(year: 2026, month: 9, day: 18)
+    let zone = try #require(TimeZone(identifier: "Asia/Kathmandu"))
+    let local = CalendarContext(timeZone: zone)
+    let noon = local.moment(day, hour: 12, minute: 0)
+    let midday = book.rule(
+      [.timeBetween(fromMinute: 11 * 60, toMinute: 14 * 60)], [.setQuality(.bad)])
+    let sources: [String?] = [nil, "manual", "screenshot", "statement", "receipt"]
+    for source in sources {
+      var entry = book.expense()
+      entry.transaction.occurredAt = noon
+      entry.transaction.timeZoneId = zone.identifier
+      entry.transaction.source = source
+      let original = entry
+      let subject = book.subject(entry)
+      let imported = source == "statement" || source == "receipt"
+      #expect(subject.minuteOfDay == (imported ? 720 : nil))
+      #expect(RuleEngine.matches(midday, subject) == imported)
+      #expect(subject.weekday == 5)
+      #expect(entry == original)
+    }
+    var linked = book.expense()
+    linked.transaction.occurredAt = noon
+    linked.transaction.timeZoneId = zone.identifier
+    linked.transaction.receipt = try #require(
+      ReceiptNumbers(fiscalDrive: "1234567890123456", documentNumber: "42"))
+    #expect(RuleEngine.matches(midday, book.subject(linked)))
+    for offset in [-1, 1] {
+      var entry = book.expense()
+      entry.transaction.occurredAt = noon.addingTimeInterval(TimeInterval(offset))
+      entry.transaction.timeZoneId = zone.identifier
+      #expect(RuleEngine.matches(midday, book.subject(entry)))
+    }
+  }
+
+  @Test func unnamedLiveTimeNeverMatchesDayEveningOrNight() {
+    let subject = RuleSubject(kind: .expense, weekday: 5)
+    for (from, to) in [(660, 840), (1080, 1380), (1380, 360)] {
+      let rule = book.rule(
+        [.timeBetween(fromMinute: from, toMinute: to)], [.setQuality(.bad)])
+      #expect(!RuleEngine.matches(rule, subject))
+    }
+    #expect(RuleEngine.matches(book.rule([.weekdays([5])], [.setQuality(.bad)]), subject))
+  }
+
   @Test func allConditionsMustHold() {
     let rule = book.rule(
       [.textContains("яндекс"), .amountAbove(AmountE4(whole: 1_000))], [.addTag(UUID())])

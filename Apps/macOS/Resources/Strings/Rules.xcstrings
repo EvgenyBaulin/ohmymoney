@@ -30217,6 +30217,23 @@
         }
       }
     },
+    "rules.problem.impossibleAmount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No valid amount can satisfy this rule’s amount condition."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ни одна допустимая сумма не удовлетворяет условию правила."
+          }
+        }
+      }
+    },
     "rules.problem.mixedKinds": {
       "extractionState": "manual",
       "localizations": {
@@ -31172,6 +31189,23 @@
         }
       }
     },
+    "rules.problem.retiredAccount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account “%@” is archived or deleted. Choose an active account."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Счёт «%@» в архиве или удалён. Выберите действующий счёт."
+          }
+        }
+      }
+    },
     "rules.problem.retiredCategory": {
       "extractionState": "manual",
       "localizations": {
@@ -31359,6 +31393,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "類別 «%@» 已封存，無法歸入任何交易。"
+          }
+        }
+      }
+    },
+    "rules.problem.retiredPlace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place “%@” is archived or deleted. Choose an active place."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Место «%@» в архиве или удалено. Выберите действующее место."
           }
         }
       }
