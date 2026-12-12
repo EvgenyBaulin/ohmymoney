@@ -1,3 +1,5 @@
+import AppCore
+import AppDatabase
 import XCTest
 
 @testable import OhMyMoney
@@ -51,5 +53,25 @@ final class WriteRefusalWordsTests: XCTestCase {
     store.isReadOnly = { true }
     XCTAssertTrue(store.refuses("save", #fileID))
     XCTAssertEqual(store.refusal, "write.refused.readOnly")
+  }
+
+  func testAReadOnlyStoreRefusesAPlanningChangeWithTheModeNotAFailure() {
+    let store = TransactionsStore()
+    store.isReadOnly = { true }
+    XCTAssertFalse(store.apply(PlanningChange(at: Date())))
+    XCTAssertEqual(store.refusal, "write.refused.readOnly")
+  }
+
+  func testTheNotSavedLineOfAPlanningFormSaysTheModeWhileReadOnly() {
+    let environment = AppEnvironment()
+    environment.language.choice = .english
+    let usual = environment.planningWords("form.notSaved")
+    XCTAssertNotEqual(usual, environment.language("write.refused.readOnly"))
+    environment.shield.turnReadOnlyOn()
+    XCTAssertEqual(
+      environment.planningWords("form.notSaved"), environment.language("write.refused.readOnly"))
+    XCTAssertEqual(
+      WriteRefusalWords.failureText(reason: "", environment),
+      environment.language("write.refused.readOnly"))
   }
 }

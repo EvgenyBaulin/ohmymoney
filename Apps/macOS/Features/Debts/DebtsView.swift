@@ -577,6 +577,7 @@ private struct DebtDetail: View {
             changed.paymentsAreExpenses.toggle()
             if let dependencies { DebtActions(dependencies).save(changed) }
           }
+          .requiresWritableBook()
         } message: {
           Text(verbatim: t("debts.toggleMessage"))
         }

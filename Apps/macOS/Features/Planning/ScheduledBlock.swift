@@ -216,7 +216,7 @@ struct ScheduledBlock: View {
     return latest?.transaction.note ?? candidate.key
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// The compact payment row uses one line on iPhone and a due subline on Mac while preserving
@@ -411,7 +411,7 @@ struct PlanningPhonePaymentRow: View {
     }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// One payment: when, what, how much, how it is paid and for whom, with «Mark as paid» and
@@ -976,7 +976,7 @@ private struct MatchedDues: View {
     } ?? "—"
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 extension ScheduledPayment {

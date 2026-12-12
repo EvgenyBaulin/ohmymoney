@@ -389,7 +389,7 @@ struct DebtWizard: View {
           .accessibilityIdentifier("debt.wizard.how")
       }
       if failed {
-        Text(verbatim: environment.language("form.notSaved", table: "Planning"))
+        Text(verbatim: WriteRefusalWords.failureText(reason: "", environment))
           .appFont(.caption).foregroundStyle(.red)
       }
       if model.step == .preview || (model.step == .amount && model.kind == .creditCard) {

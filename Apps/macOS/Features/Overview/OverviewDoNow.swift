@@ -586,7 +586,7 @@ struct OverviewDoNowCard: View {
     else { return }
     failure[item.id] =
       PlanningActions(dependencies).answerRemainder(answer, for: payment, due: due)
-      ? nil : environment.language("form.notSaved", table: "Planning")
+      ? nil : WriteRefusalWords.failureText(reason: "", environment)
   }
 
   /// «Провести» without a form, as a row of the reminders does it: on the payment's own account.

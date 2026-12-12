@@ -652,7 +652,7 @@ struct DebtSheetView: View {
   /// Why the action did not happen. Only a payment and an «Offset» write an operation that
   /// needs a rate; the other actions write the journal alone, so a rate is never the reason.
   private func failure() -> String {
-    let generic = environment.language("form.notSaved", table: "Planning")
+    let generic = WriteRefusalWords.failureText(reason: "", environment)
     guard let dependencies else { return generic }
     switch sheet {
     case .pay(let debt), .payAt(let debt, _, _), .repay(let debt, _, _), .offset(let debt):

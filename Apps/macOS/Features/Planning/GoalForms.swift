@@ -262,7 +262,7 @@ struct GoalForm: View {
     return enabled.contains(goal.currency) ? enabled : enabled + [goal.currency]
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 // MARK: - Where the money of a goal lies
@@ -322,7 +322,7 @@ struct GoalAccountFields: View {
     return goal
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 
   static let keys = [
     "form.goal.account", "form.goal.account.none", "form.goal.transfers",
@@ -512,7 +512,7 @@ struct GoalMoveForm: View {
       ? choices.currencies : [status.currency] + choices.currencies
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// A currency menu beside an amount field; `label` is what VoiceOver says of it.

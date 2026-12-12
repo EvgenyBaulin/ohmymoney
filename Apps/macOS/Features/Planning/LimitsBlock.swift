@@ -81,6 +81,7 @@ struct LimitsBlock: View {
           AdaptiveStack(spacing: 8) {
             if !(hosted && ranked.total == 0) {
               Button(t("limits.add")) { sheet = .budget(nil) }
+                .requiresWritableBook()
                 .neutralActionButton()
             }
             Button(t("limits.suggest.open")) {
@@ -128,7 +129,7 @@ struct LimitsBlock: View {
     return LimitWrites.changeAmount(of: budget, typed: text, deps: dependencies).map(t)
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// A limit of the tablet's card (Figma 5:76539): the name, at its right the spent and the limit
@@ -177,6 +178,7 @@ struct PlanningPadLimitRow: View {
     .contextMenu {
       Button(environment.language("action.edit")) { edit(line.budget) }
       Button(environment.language("action.delete")) { delete(line.budget) }
+        .requiresWritableBook()
     }
   }
 
@@ -230,6 +232,7 @@ struct PlanningMacLimitRow: View {
     .contextMenu {
       Button(environment.language("action.edit")) { edit(line.budget) }
       Button(environment.language("action.delete")) { delete(line.budget) }
+        .requiresWritableBook()
     }
   }
 
@@ -369,6 +372,7 @@ struct LimitRow: View {
     .contextMenu {
       Button(environment.language("action.edit")) { edit(line.budget) }
       Button(environment.language("action.delete")) { delete(line.budget) }
+        .requiresWritableBook()
     }
   }
 

@@ -19,6 +19,16 @@ extension View {
   }
 }
 
+extension AppEnvironment {
+  /// A word of the Planning table; the «not saved» line of any form there says the mode when
+  /// the book is read-only, so a refused write never reads like a breakage.
+  @MainActor
+  func planningWords(_ key: String) -> String {
+    if key == "form.notSaved", shield.isReadOnly { return language("write.refused.readOnly") }
+    return language(key, table: "Planning")
+  }
+}
+
 private struct WritableBookControl: ViewModifier {
   @Dependency(\.environment) private var environment
 

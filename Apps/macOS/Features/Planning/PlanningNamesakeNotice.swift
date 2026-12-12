@@ -286,7 +286,7 @@ private struct PlanningNamesakeRow: View {
     renaming = true
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 private struct NamesakeRenameAlert: ViewModifier {

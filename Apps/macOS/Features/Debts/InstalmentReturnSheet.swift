@@ -184,7 +184,7 @@ struct InstalmentReturnSheet: View {
       }
       .formStyle(.grouped)
       if failed {
-        Text(verbatim: environment.language("form.notSaved", table: "Planning"))
+        Text(verbatim: WriteRefusalWords.failureText(reason: "", environment))
           .appFont(.caption).foregroundStyle(.red)
       }
       HStack {

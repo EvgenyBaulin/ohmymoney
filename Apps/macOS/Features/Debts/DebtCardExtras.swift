@@ -83,7 +83,10 @@ struct DebtCardExtras: View {
       if part != .more { details(debt) }
       if part != .details { moreActions(debt) }
     }
-    .alert(t("keepOnlyAccount.failed"), isPresented: $keepFailed) {
+    .alert(
+      WriteRefusalWords.failureText(reason: t("keepOnlyAccount.failed"), environment),
+      isPresented: $keepFailed
+    ) {
       Button(environment.language("action.ok")) {}
     }
   }
@@ -149,7 +152,7 @@ struct DebtCardExtras: View {
     let more = DebtMoreAction.offered(for: debt)
     if !more.isEmpty {
       FlowButtons {
-        ForEach(more, id: \.self) { action in button(action) }
+        ForEach(more, id: \.self) { action in button(action).requiresWritableBook() }
       }
     }
   }

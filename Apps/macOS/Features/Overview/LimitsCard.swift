@@ -83,7 +83,7 @@ struct LimitsCard: View {
       name: .selectSection, object: MainWindow.Section.planning.shortcutIndex)
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// A limit on a tile: its name and «spent / available», under them a bar in the colour of its
@@ -255,5 +255,5 @@ private struct LimitAmountField: View {
     editing.editing.wrappedValue = nil
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }

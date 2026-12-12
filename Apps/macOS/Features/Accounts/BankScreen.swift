@@ -74,8 +74,16 @@ struct BankScreen: View {
           if !creditCards.isEmpty {
             CreditCardDebtCards(lines: creditCards) { openAccount($0) }
           }
-          if let count = cardCount { CardCountCard(status: count) }
-          if let year = interestYear { InterestTaxCard(year: year) }
+          if let count = cardCount {
+            CardCountCard(
+              status: count,
+              partHidden: compute.snapshot.map(BankHiddenPart.cards) ?? false)
+          }
+          if let year = interestYear {
+            InterestTaxCard(
+              year: year,
+              partHidden: compute.snapshot.map(BankHiddenPart.interest) ?? false)
+          }
           if !forgotten.isEmpty { forgottenCard }
           ForEach(lines.map(\.account.id), id: \.self) { id in
             AccountConditionsBlock(accountId: id)

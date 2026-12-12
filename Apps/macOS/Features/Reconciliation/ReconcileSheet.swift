@@ -949,7 +949,7 @@ struct ReconcileSheet: View {
       startingPoints: startingPoints, keepingFirstCounts: keeping)?.rawValue
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// «и ещё N» on the card of Overview: the sheet opens with its history, where every first count
