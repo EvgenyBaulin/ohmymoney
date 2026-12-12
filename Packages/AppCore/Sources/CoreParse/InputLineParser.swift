@@ -212,6 +212,7 @@ private struct ParseSession {
     readReturnSender()
     readSelfEmployed()
     readGoalAndDebt()
+    readBillPayer()
     readPeople()
     readWeekday()
     readMarkedPlace()
@@ -1030,8 +1031,30 @@ private struct ParseSession {
     return people.isEmpty ? nil : (people, at)
   }
 
-  /// «за машу», «угостил машу», «пополам с машей», «поровну с машей и петей» (see the type's
-  /// comment).
+  // Claiming the payer first keeps the guest list from changing who paid.
+  mutating func readBillPayer() {
+    guard result.kind == .expense, panelKind == nil || panelKind == .expense,
+      result.goalId == nil, result.debtId == nil
+    else { return }
+    for index in words.indices where !words[index].claimed {
+      var nameAt = index + 1
+      switch words[index].normalized {
+      case "платил", "платила", "оплатил", "оплатила": break
+      case "paid":
+        guard nameAt < words.count, words[nameAt].normalized == "by" else { continue }
+        nameAt += 1
+      default: continue
+      }
+      guard nameAt < words.count, !words[nameAt].claimed,
+        let person = personMatch(at: nameAt)
+      else { continue }
+      result.billPayerId = person.id
+      let phrase = index..<person.range.upperBound
+      claim(phrase, as: .person, text: marked(phrase))
+      return
+    }
+  }
+
   mutating func readPayingFor() {
     guard result.transfer == nil, result.kind == .expense,
       panelKind == nil || panelKind == .expense, result.goalId == nil, result.debtId == nil

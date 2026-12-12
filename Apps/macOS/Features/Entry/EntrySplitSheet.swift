@@ -7,6 +7,7 @@ struct EntrySplitSheet: View {
   @Environment(\.dismiss) private var dismiss
   @Bindable var model: EntryDraftModel
   @State private var selected: Set<UUID> = []
+  @State private var payer: UUID?
 
   private var people: [Person] { model.people.filter { !$0.archived } }
   private var chosen: [UUID] { people.filter { selected.contains($0.id) }.map(\.id) }
@@ -19,6 +20,17 @@ struct EntrySplitSheet: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
       Text(verbatim: t("entry.split.sharing.title")).appFont(.headline)
+      Toggle(t("entry.split.sharing.paidByOther"), isOn: Binding(
+        get: { payer != nil }, set: { payer = $0 ? people.first?.id : nil }))
+        .disabled(people.isEmpty || model.editsSavedOperation || model.isOnCredit)
+      Picker(t("entry.split.sharing.payer"), selection: $payer) {
+        Text(verbatim: t("entry.split.sharing.paidByMe")).tag(UUID?.none)
+        ForEach(people) { person in
+          Text(verbatim: person.name).tag(UUID?.some(person.id))
+        }
+      }
+      .accessibilityLabel(Text(verbatim: t("entry.split.sharing.payer")))
+      .disabled(model.editsSavedOperation || model.isOnCredit)
       ScrollView {
         VStack(alignment: .leading, spacing: 12) {
           ForEach(people) { person in
@@ -30,14 +42,24 @@ struct EntrySplitSheet: View {
               Text(verbatim: person.name)
             }
           }
-          if !chosen.isEmpty {
+          if !chosen.isEmpty || payer != nil {
             let outcome = PayingForRules.outcome(of: choice, total: model.draft.amount)
+            let mine = payer.map {
+              OtherPaidBill.myShare(total: model.draft.amount, payer: $0, participants: chosen)
+            } ?? outcome.mine
             Divider()
             LabeledContent(t("entry.split.sharing.mine")) {
-              Text(verbatim: environment.money.exact(outcome.mine, currency: model.draft.currency))
+              Text(verbatim: environment.money.exact(mine, currency: model.draft.currency))
                 .monospacedDigit()
             }
-            ForEach(chosen, id: \.self) { id in
+            if let payer, let person = people.first(where: { $0.id == payer }) {
+              Text(verbatim: environment.language.format(
+                "entry.split.sharing.iOwe", table: "SplitEditor", person.name,
+                environment.money.exact(mine, currency: model.draft.currency)))
+                .appFont(.body)
+                .monospacedDigit()
+            }
+            ForEach(payer == nil ? chosen : [], id: \.self) { id in
               if let person = people.first(where: { $0.id == id }),
                 let owed = outcome.owed.first(where: { $0.person == id })
               {
@@ -61,12 +83,20 @@ struct EntrySplitSheet: View {
         Button(environment.language("action.cancel"), role: .cancel) { dismiss() }
         Spacer()
         Button(t("entry.split.sharing.apply")) {
-          model.choosePayingFor(choice)
+          if let payer {
+            model.chooseBillPayer(payer, participants: chosen)
+          } else {
+            model.choosePayingFor(choice)
+          }
           dismiss()
         }
-        .disabled(chosen.isEmpty)
+        .disabled(chosen.isEmpty && payer == nil)
         .accessibilityIdentifier("entry.split.apply")
       }
+    }
+    .onAppear {
+      payer = model.billPayerId
+      selected = Set(model.billPayerId == nil ? model.payingForPeople : model.billParticipants)
     }
     .padding(20)
     .sheetFrame(width: 440, height: 420)

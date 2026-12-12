@@ -909,16 +909,16 @@ enum FormAccounts {
     }
     AppEnvironment.applyRate(to: &draft, from: table, calendar: calendar)
     let day = calendar.day(of: moment)
-    let figure = AccountRules.prefillLeg(
+    let estimate = AccountChargeEstimate.make(
       amount: amount, currency: currency, rate: draft.rate, day: day, account: account,
-      rates: dayRates(table))
+      rates: dayRates(table), ownRateIsProvisional: draft.rateProvisional,
+      targetRateIsProvisional: table.resolve(leg, on: day)?.isProvisional)
+    let figure = estimate?.amount
     // Either rate the figure goes through may be a guess the bank will refine: the operation's
     // own, or the one of the account's currency.
-    let ownIsProvisional = currency != .rub && draft.rateProvisional
-    let legIsProvisional = leg != .rub && (table.resolve(leg, on: day)?.isProvisional ?? true)
     return Charge(
       currency: leg, amount: figure,
-      provisional: figure != nil && (ownIsProvisional || legIsProvisional),
+      provisional: estimate?.isApproximate ?? false,
       basis: Basis(amount: amount, currency: currency, day: day, account: account.id))
   }
 
@@ -1124,7 +1124,7 @@ struct ChargeRow: View {
         }
       }
       if charge.provisional {
-        note("entry.accountCharge.provisional", symbol: "hourglass")
+        note("entry.rate.approximate", symbol: "approximately.equal")
           .help(t("entry.accountCharge.provisionalHelp"))
       }
       if charge.needsCheck {

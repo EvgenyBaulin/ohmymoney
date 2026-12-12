@@ -316,4 +316,55 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     }
   }
 
+  func testFutureDateReviewDoesNotBlockTheWriteAndPlanReplacementIsAtomic() async throws {
+    let account = try await make(PaymentMethod(name: "Synthetic cash"), openings: [.rub: rub(1000)])
+    let draft = try model(on: account, amount: 250)
+    draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 365))
+    XCTAssertNil(EntrySaveQuestions.next(
+      for: draft, environment: environment, money: .init(), now: Date(),
+      includeRecordReviews: false))
+    let question = try XCTUnwrap(EntrySaveQuestions.next(
+      for: draft, environment: environment, money: .init(), now: Date()))
+    guard case .ahead(let ahead) = question else { return XCTFail("missing year review") }
+    let written = try XCTUnwrap(EntrySave.write(draft, environment: environment, store: store))
+    XCTAssertNotNil(try environment.transactions?.entry(id: written.entry.id))
+    let review = RecordedInputReview(
+      entry: written.entry, draft: TransactionDraft(entry: written.entry), tree: draft.categoryTree)
+    XCTAssertTrue(store.apply(review.planChange(ahead, environment: environment)))
+    XCTAssertEqual(try environment.planning?.book().scheduled.count, 1)
+    XCTAssertTrue(try environment.transactions?.entry(id: written.entry.id)?.transaction.isDeleted == true)
+    store.undo()
+    XCTAssertEqual(try environment.planning?.book().scheduled.count, 0)
+    XCTAssertFalse(try XCTUnwrap(environment.transactions?.entry(id: written.entry.id)).transaction.isDeleted)
+  }
+
+  func testTodayAfterRecordingKeepsTheSameOperationAndAmount() async throws {
+    let account = try await make(PaymentMethod(name: "Synthetic cash"), openings: [.rub: rub(1000)])
+    let draft = try model(on: account, amount: 250)
+    draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 365))
+    let written = try XCTUnwrap(EntrySave.write(draft, environment: environment, store: store))
+    let review = RecordedInputReview(
+      entry: written.entry, draft: TransactionDraft(entry: written.entry), tree: draft.categoryTree)
+    let changed = try review.entryToday(environment: environment)
+    XCTAssertEqual(changed.id, written.entry.id)
+    XCTAssertEqual(changed.transaction.amountE4, rub(250))
+    XCTAssertEqual(changed.transaction.createdAt, written.entry.transaction.createdAt)
+    XCTAssertEqual(environment.calendar.day(of: changed.transaction), today)
+  }
+
+  func testBackdatedBatchDoesNotAskAboutOtherDays() async throws {
+    let account = try await make(PaymentMethod(name: "Synthetic cash"), openings: [.rub: rub(1000)])
+    let first = try model(on: account, amount: 120)
+    first.draft.occurredAt = environment.calendar.noon(of: today.adding(days: -1))
+    _ = try XCTUnwrap(EntrySave.write(first, environment: environment, store: store))
+    let next = try model(on: account, amount: 120)
+    next.draft.occurredAt = environment.calendar.noon(of: today.adding(days: -2))
+    XCTAssertNil(next.repeatedOperation())
+    next.draft.occurredAt = first.draft.occurredAt
+    XCTAssertNotNil(next.repeatedOperation())
+    XCTAssertNil(EntrySaveQuestions.next(
+      for: next, environment: environment, money: .init(), now: Date(),
+      includeRecordReviews: false))
+  }
+
 }

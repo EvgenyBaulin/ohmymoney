@@ -828,6 +828,17 @@ struct DetailsPanel: View {
     }
     if way == .somebody {
       fieldRow(nil, alone: true) { paysBackBlock }
+    } else if let payer = model.people.first(where: { $0.id == model.billPayerId }),
+      let recording = model.otherPaidRecording
+    {
+      fieldRow(nil) {
+        Text(verbatim: environment.language.format(
+          "entry.split.sharing.iOwe", table: "SplitEditor", payer.name,
+          environment.money.exact(recording.draft.amount, currency: model.draft.currency)))
+          .appFont(.caption)
+          .monospacedDigit()
+          .secondaryInk()
+      }
     } else if let sentence = payingForSentence {
       fieldRow(nil) {
         Text(verbatim: sentence)
@@ -3054,9 +3065,7 @@ struct AmountField: View {
   /// left in it (fourth review, 19.09) — the value of an expression that reads, and nothing
   /// while it is half typed, so the amount stays as it was.
   static func amount(from text: String) -> AmountE4? {
-    guard !text.trimmingCharacters(in: .whitespaces).isEmpty else { return .zero }
-    guard let value = try? ExpressionEvaluator.evaluate(text) else { return nil }
-    return try? AmountE4(decimal: value)
+    AmountInput.read(text)
   }
 
   /// The text once the owner is done with the field: the amount it reads as, written the way
@@ -3076,6 +3085,8 @@ struct AmountField: View {
 
   private func show(_ value: AmountE4) {
     lastShown = value
+    unreadable = false
+    if let reads, !reads.wrappedValue { reads.wrappedValue = true }
     text = Self.text(for: value)
   }
 

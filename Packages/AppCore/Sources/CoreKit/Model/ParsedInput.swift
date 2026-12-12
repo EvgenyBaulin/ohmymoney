@@ -217,6 +217,7 @@ public struct ParsedInput: Hashable, Sendable {
   public var transfer: TransferReading?
   /// «за машу», «пополам с машей», «угостил машу»: whom the expense was paid for, and how.
   public var payingFor: PayingForReading?
+  public var billPayerId: UUID? = nil
   /// «со счёта», «from account»: the line asks for no card — the money leaves the account
   /// itself, not its main card.
   public var withoutCard = false

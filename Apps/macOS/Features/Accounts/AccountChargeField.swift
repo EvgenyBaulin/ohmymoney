@@ -41,9 +41,9 @@ struct AccountChargeField: View {
       }
       if model.chargeIsProvisional {
         Label {
-          Text(verbatim: t("entry.accountCharge.provisional"))
+          Text(verbatim: t("entry.rate.approximate"))
         } icon: {
-          Image(systemName: "hourglass")
+          Image(systemName: "approximately.equal")
         }
         .appFont(.caption)
         .secondaryInk()

@@ -25,6 +25,10 @@ public struct DayRates: Hashable, Sendable {
 
   public static let empty = DayRates(series: [:])
 
+  public func hasRate(_ currency: CurrencyCode, on day: DateOnly) -> Bool {
+    currency == .rub || series[currency]?.contains(where: { $0.day == day }) == true
+  }
+
   /// Rubles for one unit on `day`: 1 for the ruble; otherwise the rate of the nearest day on
   /// or before it; before every rate known, the first one — a day earlier than the cache is
   /// best served by the closest rate there is; `nil` when the currency has none.
