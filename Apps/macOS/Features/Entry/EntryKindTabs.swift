@@ -16,7 +16,17 @@ struct EntryKindTabs: View {
   /// difference. The chosen one stays pressable.
   let locked: Bool
   var metrics: EntryKindTrackMetrics = .panel
+  /// Segments after the kinds that are not kinds of an operation but ways of entering one — a
+  /// contribution to a goal, a payment of a debt (Figma 132:139622, 132:139624).
+  var modes: [Mode] = []
   let choose: (EntryKindTile) -> Void
+
+  struct Mode: Identifiable {
+    let id: String
+    let title: String
+    let isChosen: Bool
+    let action: () -> Void
+  }
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.appTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
@@ -56,38 +66,52 @@ struct EntryKindTabs: View {
     HStack(spacing: metrics.equalWidths ? 2 : 0) {
       ForEach(tiles, id: \.self) { tile in
         let isChosen = tile == chosen
-        Button {
-          choose(tile)
-        } label: {
-          Text(verbatim: title(tile))
-            .appFont(
-              AppFont.system(
-                size: metrics.text,
-                weight: isChosen ? .semibold : (metrics.equalWidths ? .medium : .regular))
-            )
-            .foregroundStyle(isChosen ? surfaces.primary : surfaces.secondary)
-            .multilineTextAlignment(.center)
-            .lineLimit(metrics.equalWidths ? 2 : 1)
-            .fixedSize(horizontal: !metrics.equalWidths, vertical: true)
-            .padding(.horizontal, metrics.horizontal)
-            .padding(.vertical, metrics.vertical)
-            .frame(maxWidth: scrolls ? nil : .infinity, maxHeight: .infinity)
-            .background {
-              if isChosen {
-                RoundedRectangle(cornerRadius: metrics.chipRadius)
-                  .fill(Self.chipFill(card: surfaces.card, scheme: colorScheme))
-                  .strokeBorder(surfaces.cardBorder, lineWidth: 1)
-              }
-            }
-            .contentShape(RoundedRectangle(cornerRadius: metrics.chipRadius))
-        }
-        .buttonStyle(.plain)
-        .disabled(locked && !isChosen)
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
-        .accessibilityIdentifier(Self.identifier(of: tile))
+        segment(
+          title: title(tile), isChosen: isChosen, scrolls: scrolls,
+          identifier: Self.identifier(of: tile), disabled: locked && !isChosen
+        ) { choose(tile) }
+      }
+      ForEach(modes) { mode in
+        segment(
+          title: mode.title, isChosen: mode.isChosen, scrolls: scrolls,
+          identifier: "entry.kind.\(mode.id)", disabled: locked && !mode.isChosen,
+          action: mode.action)
       }
     }
     .fixedSize(horizontal: false, vertical: true)
+  }
+
+  private func segment(
+    title: String, isChosen: Bool, scrolls: Bool, identifier: String, disabled: Bool,
+    action: @escaping () -> Void
+  ) -> some View {
+    Button(action: action) {
+      Text(verbatim: title)
+        .appFont(
+          AppFont.system(
+            size: metrics.text,
+            weight: isChosen ? .semibold : (metrics.equalWidths ? .medium : .regular))
+        )
+        .foregroundStyle(isChosen ? surfaces.primary : surfaces.secondary)
+        .multilineTextAlignment(.center)
+        .lineLimit(metrics.equalWidths ? 2 : 1)
+        .fixedSize(horizontal: !metrics.equalWidths, vertical: true)
+        .padding(.horizontal, metrics.horizontal)
+        .padding(.vertical, metrics.vertical)
+        .frame(maxWidth: scrolls ? nil : .infinity, maxHeight: .infinity)
+        .background {
+          if isChosen {
+            RoundedRectangle(cornerRadius: metrics.chipRadius)
+              .fill(Self.chipFill(card: surfaces.card, scheme: colorScheme))
+              .strokeBorder(surfaces.cardBorder, lineWidth: 1)
+          }
+        }
+        .contentShape(RoundedRectangle(cornerRadius: metrics.chipRadius))
+    }
+    .buttonStyle(.plain)
+    .disabled(disabled)
+    .accessibilityAddTraits(isChosen ? .isSelected : [])
+    .accessibilityIdentifier(identifier)
   }
 
   /// The kinds in the order the design draws them: «Расход», «Доход», «Перевод», «Возврат

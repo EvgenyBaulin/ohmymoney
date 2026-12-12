@@ -118,6 +118,8 @@ enum EntryType {
   static let formTitle = AppFont.system(size: 17, weight: .bold)
   /// The amount of the panel and of the form: 28 bold, its figures of one width.
   static let amount = AppFont.system(size: 28, weight: .bold).monospacedDigit()
+  /// The amount heading the Mac's inspector, Figma 6:89255: 34 semibold, figures of one width.
+  static let inspectorAmount = AppFont.system(size: 34, weight: .semibold).monospacedDigit()
   /// The label over a field: 11 on the Mac, the system's subheadline there; the system's
   /// caption on a phone and a tablet.
   static var label: AppFont {
