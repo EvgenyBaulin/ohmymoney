@@ -73,6 +73,25 @@ public struct ReceiptDraft: Hashable, Sendable {
   /// Two to four of `sameDay` that add up to the sum of the receipt exactly: the receipt is
   /// most likely theirs. Empty when no such few exist.
   public var splitParts: [ReceiptCandidate] = []
+  /// Every operation of the receipt's kind written for its day that holds no receipt yet, of
+  /// any sum and currency, nearest to the receipt's moment first: before a new operation is
+  /// made the owner may tick those that are this very purchase («Это уже записано»). Never
+  /// ticked for the owner.
+  public var ofTheDay: [ReceiptCandidate] = []
+}
+
+/// What the operations ticked as «already recorded» add up to against the receipt.
+public struct ReceiptCover: Hashable, Sendable {
+  /// How many operations are ticked.
+  public var count: Int
+  /// Their sum when all are in the receipt's currency; `nil` when one is not (sums of two
+  /// currencies are not added) or none is ticked.
+  public var totalE4: AmountE4?
+  /// `totalE4` minus the receipt's sum; `nil` with it.
+  public var differenceE4: Int64?
+
+  /// The ticked operations add up to the receipt exactly.
+  public var isExact: Bool { count > 0 && differenceE4 == 0 }
 }
 
 public enum ReceiptMatch {
@@ -116,10 +135,13 @@ public enum ReceiptMatch {
         first, moment: receipt.moment(in: zone), others: Array(fitting.dropFirst()))
     }
     var draft = draft(for: receipt, calendar: calendar)
-    draft.nearby = nearby(to: receipt, among: candidates, calendar: calendar)
+    draft.nearby =
+      nearby(to: receipt, among: candidates, calendar: calendar)
+      + prepaid(to: receipt, among: candidates, calendar: calendar)
     draft.similar = draft.nearby.map(\.candidate)
     draft.sameDay = sameDay(of: receipt, among: candidates, calendar: calendar)
     draft.splitParts = split(receipt.amountE4, among: draft.sameDay)
+    draft.ofTheDay = ofTheDay(of: receipt, among: candidates, calendar: calendar)
     return .new(draft)
   }
 
@@ -196,6 +218,38 @@ public enum ReceiptMatch {
       .map(\.0)
   }
 
+  /// How far before the receipt's day a prepaid order may have been paid: two weeks. The money
+  /// leaves at the order, the shop's clock in the receipt is the day of the assembly or the
+  /// delivery (an assumption of the lane — the owner set no figure).
+  public static let prepaidWindowDays = 14
+
+  /// Operations of the receipt's kind and currency with the very sum of the receipt, written
+  /// two to `prepaidWindowDays` days before its day: a delivery or a marketplace order paid when
+  /// it was made. The ±1 day window of `propose` does not reach them. Shown as «similar» with
+  /// the days apart in `dayOffset`; the nearest day first. Only a suggestion: the owner picks
+  /// it, nothing is tied by itself.
+  public static func prepaid(
+    to receipt: ReceiptQR, among candidates: [ReceiptCandidate], calendar: CalendarContext
+  ) -> [ReceiptNearMatch] {
+    let kind = receipt.operation.transactionKind
+    return
+      candidates
+      .filter {
+        $0.kind == kind && $0.currency == receipt.currency && $0.receipt == nil
+          && $0.amountE4 == receipt.amountE4
+      }
+      .compactMap { candidate -> ReceiptNearMatch? in
+        let day = calendar.day(of: candidate.occurredAt, recordedIn: candidate.timeZoneId)
+        let offset = daysBetween(receipt.day, day, calendar)
+        guard offset <= -2, offset >= -prepaidWindowDays else { return nil }
+        return ReceiptNearMatch(candidate: candidate, sumDifferenceE4: 0, dayOffset: offset)
+      }
+      .sorted {
+        if $0.dayOffset != $1.dayOffset { return $0.dayOffset > $1.dayOffset }
+        return $0.candidate.id.uuidString < $1.candidate.id.uuidString
+      }
+  }
+
   /// How many operations of the day are looked at for a split: the combinations stay few.
   static let sameDayLimit = 12
 
@@ -219,6 +273,44 @@ public enum ReceiptMatch {
           return left != right ? left < right : $0.id.uuidString < $1.id.uuidString
         }
         .prefix(sameDayLimit))
+  }
+
+  /// How many operations of the day are listed to tick: the list stays readable.
+  public static let ofTheDayLimit = 12
+
+  /// The operations of the receipt's kind with no receipt whose own day (in the zone each was
+  /// recorded in) is the receipt's day, whatever their sum and currency — a purchase paid in
+  /// two ways, or written in another currency, is still this receipt; nearest to the receipt's
+  /// moment first.
+  public static func ofTheDay(
+    of receipt: ReceiptQR, among candidates: [ReceiptCandidate], calendar: CalendarContext
+  ) -> [ReceiptCandidate] {
+    let moment = receipt.moment(in: calendar)
+    let kind = receipt.operation.transactionKind
+    return Array(
+      candidates
+        .filter {
+          $0.kind == kind && $0.receipt == nil
+            && calendar.day(of: $0.occurredAt, recordedIn: $0.timeZoneId) == receipt.day
+        }
+        .sorted {
+          let left = abs($0.occurredAt.timeIntervalSince(moment))
+          let right = abs($1.occurredAt.timeIntervalSince(moment))
+          return left != right ? left < right : $0.id.uuidString < $1.id.uuidString
+        }
+        .prefix(ofTheDayLimit))
+  }
+
+  /// What `chosen` add up to against the receipt. Only operations of the receipt's currency
+  /// are summed; one of another currency leaves the total unsaid.
+  public static func cover(_ receipt: ReceiptQR, by chosen: [ReceiptCandidate]) -> ReceiptCover {
+    guard !chosen.isEmpty, chosen.allSatisfy({ $0.currency == receipt.currency }) else {
+      return ReceiptCover(count: chosen.count, totalE4: nil, differenceE4: nil)
+    }
+    let total = chosen.reduce(Int64(0)) { $0 + $1.amountE4.raw }
+    return ReceiptCover(
+      count: chosen.count, totalE4: AmountE4(raw: total),
+      differenceE4: total - receipt.amountE4.raw)
   }
 
   /// The fewest of `parts` (two to four) whose sums add up to `total` exactly, in the order they

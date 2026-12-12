@@ -565,7 +565,8 @@ final class ReceiptModelTests: XCTestCase {
       .payload(code("100.00", document: 1)),
     ])
     XCTAssertEqual(
-      model.stage, .queueDone(ReceiptQueueTally(recorded: 2, repeated: 1, unread: 1, left: 0)))
+      model.stage,
+      .queueDone(ReceiptQueueTally(recorded: 2, repeated: 1, unread: 1, left: 0, created: 2)))
     XCTAssertEqual(try live().count, 2, "the re-shot was not written twice")
   }
 
@@ -581,7 +582,9 @@ final class ReceiptModelTests: XCTestCase {
     XCTAssertEqual(model.chosenId, today.id)
     await model.confirmAndContinue()
     XCTAssertEqual(
-      model.stage, .queueDone(ReceiptQueueTally(recorded: 2, repeated: 0, unread: 0, left: 0)))
+      model.stage,
+      .queueDone(ReceiptQueueTally(recorded: 2, repeated: 0, unread: 0, left: 0, created: 1)),
+      "the owner chose the first; the queue made the second by itself")
   }
 
   func testSkippingTheReceiptThatWaitsLeavesItUnwritten() async throws {
@@ -638,5 +641,153 @@ final class ReceiptModelTests: XCTestCase {
     let text = model.reason(for: near)
     XCTAssertFalse(text.isEmpty)
     XCTAssertFalse(text.contains("receipt.near"), "the catalog has the words")
+  }
+
+  // MARK: «Это уже записано»
+
+  /// Paid 600 in cash and 400 by card, written as two; the receipt of 1 000 is ticked to both:
+  /// no third operation, both hold the receipt and its time, one ⌘Z takes both back.
+  func testTheOperationsOfTheDayTickedAsTheReceiptGetItInOneUndo() async throws {
+    let cash = try purchase("Наличные", rubles: 600, day: 29, hour: 18)
+    let card = try purchase("Карта", rubles: 400, day: 29, hour: 17)
+    let model = try await model()
+    let text = "t=20261029T183200&s=1000.00&fn=9999078900001111&i=9&fp=123456789&n=1"
+    model.read(payload: text)
+    XCTAssertEqual(model.stage, .found)
+    XCTAssertFalse(model.isSupplementing)
+    XCTAssertEqual(Set(model.ofTheDay.map(\.id)), [cash.id, card.id])
+    XCTAssertTrue(model.ticked.isEmpty, "nothing is ticked for the owner")
+    XCTAssertFalse(model.canMarkRecorded)
+
+    model.toggleTicked(cash.id)
+    model.toggleTicked(card.id)
+    XCTAssertEqual(model.tickedCover?.isExact, true)
+    XCTAssertFalse(model.tickedText.isEmpty)
+    XCTAssertFalse(model.tickedText.contains("receipt."), "the catalog has the words")
+    XCTAssertTrue(model.canMarkRecorded)
+
+    XCTAssertTrue(model.markRecorded())
+    XCTAssertEqual(model.stage, .done(.attached(2, "18:32")))
+    let written = try live()
+    XCTAssertEqual(written.count, 2, "no third operation")
+    for entry in written {
+      XCTAssertEqual(entry.transaction.receipt?.documentNumber, "9")
+      XCTAssertEqual(
+        CalendarContext.moscow.timeOfDay(entry.transaction.occurredAt),
+        TimeOfDay(hour: 18, minute: 32))
+    }
+
+    let again = try await self.model()
+    again.read(payload: text)
+    guard case .alreadyRecorded = again.stage else {
+      return XCTFail("the same receipt read again is already recorded")
+    }
+
+    store.undo()
+    let back = try live()
+    XCTAssertEqual(back.count, 2)
+    XCTAssertTrue(back.allSatisfy { $0.transaction.receipt == nil })
+    XCTAssertEqual(
+      back.first { $0.id == cash.id }?.transaction.occurredAt, cash.transaction.occurredAt)
+    XCTAssertEqual(
+      back.first { $0.id == card.id }?.transaction.occurredAt, card.transaction.occurredAt)
+  }
+
+  /// One ticked operation is a supplement: the time and the numbers of the receipt, nothing new.
+  func testOneTickedOperationTakesTheReceiptLikeAMatch() async throws {
+    let lunch = try purchase("Обед", rubles: 700, day: 29, hour: 13)
+    let model = try await model()
+    model.read(payload: "t=20261029T183200&s=1000.00&fn=9999078900001111&i=10&fp=1&n=1")
+    model.toggleTicked(lunch.id)
+    XCTAssertEqual(model.tickedCover?.differenceE4, -3_000_000)
+    XCTAssertTrue(model.markRecorded())
+    XCTAssertEqual(model.stage, .done(.timeAdded("18:32")))
+    XCTAssertEqual(try live().count, 1)
+    XCTAssertEqual(try live().first?.transaction.receipt?.documentNumber, "10")
+  }
+
+  func testTickingTwiceUnticksAndAnOperationOfAnotherDayIsNotTicked() async throws {
+    let today = try purchase("Сегодня", rubles: 600, day: 29)
+    let yesterday = try purchase("Вчера", rubles: 600, day: 27)
+    let model = try await model()
+    model.read(payload: "t=20261029T183200&s=1000.00&n=1")
+    model.toggleTicked(today.id)
+    model.toggleTicked(today.id)
+    XCTAssertTrue(model.ticked.isEmpty)
+    model.toggleTicked(yesterday.id)
+    XCTAssertTrue(model.ticked.isEmpty, "only the operations of the receipt's day")
+  }
+
+  /// In a queue the ticked operations end the receipt that waits, and the queue goes on.
+  func testInAQueueTheTickedOperationsEndTheReceiptThatWaits() async throws {
+    let cash = try purchase("Наличные", rubles: 600, day: 29, hour: 18)
+    let card = try purchase("Карта", rubles: 400, day: 29, hour: 17)
+    let model = try await model()
+    await model.start([.payload(code("1000.00", document: 1)), .payload("hello")])
+    XCTAssertTrue(model.awaitingOwner, "600 + 400 make the receipt doubtful")
+    model.toggleTicked(cash.id)
+    model.toggleTicked(card.id)
+    await model.markRecordedAndContinue()
+    guard case .queueDone(let tally) = model.stage else { return XCTFail("the queue ended") }
+    XCTAssertEqual(tally.recorded, 1)
+    XCTAssertEqual(tally.unread, 1)
+    XCTAssertEqual(try live().count, 2)
+  }
+
+  /// A delivery paid on the 25th and handed over on the 29th: the receipt has no pair within a
+  /// day, so the order is offered with the days said, and nothing is tied by itself.
+  func testAPrepaidOrderDaysBeforeTheReceiptIsOfferedNotChosen() async throws {
+    let order = try purchase("Доставка", rubles: 1_250, day: 25)
+    let model = try await model()
+    model.read(payload: "t=20261029T183200&s=1250.00&n=1")
+    XCTAssertFalse(model.isSupplementing)
+    XCTAssertNil(model.chosenId)
+    XCTAssertEqual(model.similar.map(\.id), [order.id])
+    let near = try XCTUnwrap(model.nearby.first)
+    XCTAssertEqual(near.dayOffset, -4)
+    XCTAssertTrue(model.reason(for: near).contains("4"), "the days apart are said")
+  }
+
+  // MARK: «Отменить созданные»
+
+  /// Three receipts: two nothing is near, one with its operation. The end says two new ones were
+  /// made; «Отменить созданные» deletes just those in one step, and ⌘Z brings them back.
+  func testTheNewOperationsOfAQueueAreTakenBackTogether() async throws {
+    let coffee = try purchase("Кофе", rubles: 250, day: 29)
+    let model = try await model()
+    await model.start([
+      .payload(code("100.00", document: 1)),
+      .payload(code("250.00", document: 2)),
+      .payload(code("50.00", document: 3)),
+    ])
+    guard case .queueDone(let tally) = model.stage else { return XCTFail("the queue ended") }
+    XCTAssertEqual(tally.recorded, 3)
+    XCTAssertEqual(tally.created, 2)
+    XCTAssertEqual(model.createdByQueue.count, 2)
+    XCTAssertFalse(model.createdByQueue.contains(coffee.id))
+    XCTAssertEqual(try live().count, 3)
+
+    XCTAssertTrue(model.undoCreated())
+    XCTAssertTrue(model.createdUndone)
+    XCTAssertEqual(try live().map(\.id), [coffee.id], "only the supplemented one stays")
+    XCTAssertNotNil(
+      try live().first?.transaction.receipt, "the supplement is not taken back with them")
+    XCTAssertFalse(model.undoCreated(), "once is enough")
+
+    store.undo()
+    XCTAssertEqual(try live().count, 3, "one ⌘Z brings both back")
+  }
+
+  /// A new operation the owner confirmed himself is his: it is not offered to be taken back.
+  func testANewOperationTheOwnerConfirmedIsNotTakenBack() async throws {
+    try purchase("Обед", rubles: 600, day: 29, hour: 18)
+    let model = try await model()
+    await model.start([.payload(code("1000.00", document: 1)), .payload("hello")])
+    XCTAssertTrue(model.awaitingOwner)
+    await model.confirmAndContinue()
+    guard case .queueDone(let tally) = model.stage else { return XCTFail("the queue ended") }
+    XCTAssertEqual(tally.created, 0)
+    XCTAssertFalse(model.undoCreated())
+    XCTAssertEqual(try live().count, 2)
   }
 }

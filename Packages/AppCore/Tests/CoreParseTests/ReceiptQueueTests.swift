@@ -33,6 +33,21 @@ struct ReceiptQueueTests {
     #expect(queue.tally.total == 5)
   }
 
+  /// A new operation the queue wrote by itself is recorded and counted apart, so that the end
+  /// of the queue can say «создано N новых» and offer to take them back.
+  @Test func aNewOperationWrittenByItselfIsRecordedAndCountedApart() {
+    var queue = ReceiptQueue(total: 3)
+    queue.settle(.created)
+    queue.settle(.created)
+    queue.settle(.recorded)
+    #expect(queue.isFinished)
+    #expect(queue.tally.recorded == 3)
+    #expect(queue.tally.created == 2)
+    #expect(queue.tally.total == 3, "a created one is one receipt, not two")
+    #expect(
+      queue.tally == ReceiptQueueTally(recorded: 3, repeated: 0, unread: 0, left: 0, created: 2))
+  }
+
   @Test func settlingAFinishedQueueChangesNothing() {
     var queue = ReceiptQueue(total: 1)
     queue.settle(.recorded)

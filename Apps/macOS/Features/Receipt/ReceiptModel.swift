@@ -1,4 +1,5 @@
 import AppCore
+import AppDatabase
 import CoreGraphics
 import Foundation
 import Observation
@@ -48,6 +49,9 @@ final class ReceiptModel {
   enum DoneKind: Equatable {
     case timeAdded(String)
     case created
+    /// The receipt went to several operations the owner ticked as already recorded: how many,
+    /// and the time each took.
+    case attached(Int, String)
   }
 
   enum FailureKind: Equatable {
@@ -73,6 +77,9 @@ final class ReceiptModel {
   var chosenId: UUID?
   /// «Это другая покупка»: a new operation although something fits.
   private(set) var wantsNew = false
+  /// The operations of the receipt's day the owner ticked as this very purchase («Это уже
+  /// записано»), in the order they are listed. Never ticked for the owner.
+  private(set) var ticked: [UUID] = []
   /// The receipt shared by hand between categories, for a new operation (the QR carries only
   /// the total). Empty: the whole receipt goes to «Не помню», as before.
   private(set) var splitLines: [ReceiptSplit.Line] = []
@@ -82,6 +89,12 @@ final class ReceiptModel {
   private var pending: [ReceiptInput] = []
   /// The receipt of the queue that waits for the owner's word.
   private(set) var awaitingOwner = false
+  /// The new operations the queue wrote by itself, for «Отменить созданные» at its end.
+  private(set) var createdByQueue: [UUID] = []
+  /// «Отменить созданные» was done: the operations are deleted, ⌘Z brings them back.
+  private(set) var createdUndone = false
+  /// The operation the last write made, `nil` when it supplemented one.
+  private var lastCreated: UUID?
 
   /// Whether a queue is still going: more receipts to read, or one waiting for the owner.
   var isQueueRunning: Bool { queue.map { !$0.isFinished } ?? false }
@@ -232,9 +245,13 @@ final class ReceiptModel {
     chosenId = nil
     wantsNew = false
     splitLines = []
+    ticked = []
     queue = nil
     pending = []
     awaitingOwner = false
+    createdByQueue = []
+    createdUndone = false
+    lastCreated = nil
   }
 
   private func accept(_ receipt: ReceiptQR, photo: ReceiptPhoto?, printed: PrintedReceipt? = nil) {
@@ -245,6 +262,7 @@ final class ReceiptModel {
     numbersRejected = printed?.numbersRejected ?? false
     wantsNew = false
     splitLines = []
+    ticked = []
     let proposed = ReceiptMatch.propose(
       receipt, among: candidates(for: receipt), calendar: environment.calendar)
     proposal = proposed
@@ -319,6 +337,10 @@ final class ReceiptModel {
 
   /// «Сумма на 0,50 ₽ меньше (округление) · в тот же день» for a near operation.
   func reason(for match: ReceiptNearMatch) -> String {
+    // An order paid days before its receipt: the very sum, so only the days are said.
+    if match.dayOffset < -1 {
+      return ReceiptText.format("receipt.near.day.earlier", environment, -match.dayOffset)
+    }
     let amount = environment.money.exact(
       AmountE4(raw: abs(match.sumDifferenceE4)), currency: match.candidate.currency)
     let sum: String
@@ -356,6 +378,96 @@ final class ReceiptModel {
   var splitSumText: String {
     splitParts.map { environment.money.exact($0.amountE4, currency: $0.currency) }
       .joined(separator: " + ")
+  }
+
+  /// Every operation of the receipt's day of its kind, to tick those that are this purchase:
+  /// a purchase paid in two ways, or written in another currency, is not a new one.
+  var ofTheDay: [ReceiptCandidate] {
+    guard case .new(let draft) = proposal, !wantsNew else { return [] }
+    return draft.ofTheDay
+  }
+
+  func toggleTicked(_ id: UUID) {
+    if let index = ticked.firstIndex(of: id) {
+      ticked.remove(at: index)
+    } else if ofTheDay.contains(where: { $0.id == id }) {
+      ticked = ofTheDay.map(\.id).filter { $0 == id || ticked.contains($0) }
+    }
+  }
+
+  private var tickedCandidates: [ReceiptCandidate] {
+    ofTheDay.filter { ticked.contains($0.id) }
+  }
+
+  /// What the ticked operations add up to against the receipt; `nil` when none is ticked.
+  var tickedCover: ReceiptCover? {
+    guard let receipt, !ticked.isEmpty else { return nil }
+    return ReceiptMatch.cover(receipt, by: tickedCandidates)
+  }
+
+  /// «Отмечено на 1 000,00 ₽ — как в чеке», «Отмечено на 600,00 ₽, в чеке 1 000,00 ₽» or
+  /// «Отмечено операций: 2» when their currencies differ; empty when none is ticked.
+  var tickedText: String {
+    guard let cover = tickedCover, let receipt else { return "" }
+    guard let total = cover.totalE4 else {
+      return ReceiptText.format("receipt.ofTheDay.count", environment, cover.count)
+    }
+    let ticked = environment.money.exact(total, currency: receipt.currency)
+    if cover.isExact { return ReceiptText.format("receipt.ofTheDay.equal", environment, ticked) }
+    return ReceiptText.format("receipt.ofTheDay.differs", environment, ticked, receiptSumText)
+  }
+
+  var canMarkRecorded: Bool { stage == .found && !ticked.isEmpty && !isSupplementing }
+
+  /// «Это уже записано»: the receipt goes to the ticked operations instead of a new one. One
+  /// operation is supplemented like an exact match; several take the time and the numbers of
+  /// the receipt in one write and one step of ⌘Z (the rows come back whole, the time too). Their
+  /// sums stay as the owner wrote them.
+  @discardableResult
+  func markRecorded() -> Bool {
+    guard canMarkRecorded, let receipt else { return false }
+    let ids = tickedCandidates.map(\.id)
+    if ids.count == 1, let only = ids.first { return supplement(only, receipt: receipt) }
+    // Read from the database, not from the lists: the lists may be a moment behind a write.
+    let fresh = ids.compactMap { (try? environment.transactions?.entry(id: $0)) ?? nil }
+      .filter { !$0.transaction.isDeleted }
+    guard fresh.count == ids.count else {
+      stage = .failed(.gone)
+      return false
+    }
+    let now = environment.now()
+    let rewritten = fresh.map { entry -> TransactionEntry in
+      var changed = entry
+      // A payment of a debt keeps its moment: its line in the debt's journal would not follow.
+      if entry.transaction.debtId == nil {
+        // The shop's clock is read in the zone each operation was recorded in.
+        let zone = CalendarContext(
+          timeZone: environment.calendar.zone(recordedIn: entry.transaction.timeZoneId))
+        changed.transaction.occurredAt = receipt.moment(in: zone)
+      }
+      changed.transaction.receipt = receipt.numbers
+      changed.transaction.updatedAt = now
+      return changed
+    }
+    // One write and one step of ⌘Z for all of them: the rows come back as they were.
+    guard store.apply(PlanningChange(rewritten: rewritten, at: now), file: #fileID) else {
+      stage = .failed(.notWritten)
+      return false
+    }
+    ids.forEach(keepPhoto(for:))
+    stage = .done(.attached(ids.count, receiptTimeText))
+    return true
+  }
+
+  /// «Это уже записано» on the receipt of a queue that waits: it ends recorded, the queue goes on.
+  func markRecordedAndContinue() async {
+    guard isQueueRunning, awaitingOwner else {
+      markRecorded()
+      return
+    }
+    queue?.settle(markRecorded() ? .recorded : .left)
+    awaitingOwner = false
+    await runQueue()
   }
 
   /// The owner picked a similar operation: the time goes to it like to an exact match.
@@ -538,7 +650,13 @@ final class ReceiptModel {
           chosenId = id
           queue?.settle(confirm() ? .recorded : .left)
         case .create:
-          queue?.settle(confirm() ? .recorded : .left)
+          // Nothing in the books is near: the queue writes it (0560) and keeps it to take back.
+          if confirm(), let id = lastCreated {
+            createdByQueue.append(id)
+            queue?.settle(.created)
+          } else {
+            queue?.settle(.left)
+          }
         case .ask:
           awaitingOwner = true
           return
@@ -573,6 +691,16 @@ final class ReceiptModel {
     await runQueue()
   }
 
+  /// «Отменить созданные»: the operations the queue wrote by itself are deleted in one write,
+  /// one step of ⌘Z. What the owner wrote or supplemented in the queue stays.
+  @discardableResult
+  func undoCreated() -> Bool {
+    guard !createdUndone, !createdByQueue.isEmpty else { return false }
+    guard store.delete(ids: createdByQueue) else { return false }
+    createdUndone = true
+    return true
+  }
+
   // MARK: Choices and the write
 
   func makeNew() {
@@ -589,6 +717,7 @@ final class ReceiptModel {
   /// The button: adds the time to the chosen operation, or writes the new one. Whether it landed.
   @discardableResult
   func confirm() -> Bool {
+    lastCreated = nil
     guard stage == .found, let receipt else { return false }
     if isSupplementing, let chosenId { return supplement(chosenId, receipt: receipt) }
     return create(receipt)
@@ -668,6 +797,7 @@ final class ReceiptModel {
       return false
     }
     keepPhoto(for: id)
+    lastCreated = id
     stage = .done(.created)
     return true
   }

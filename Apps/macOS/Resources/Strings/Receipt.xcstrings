@@ -3457,6 +3457,23 @@
         }
       }
     },
+    "receipt.done.attached": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The receipt went to %1$ld operations, time %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек приложен к операциям: %1$ld, время — %2$@"
+          }
+        }
+      }
+    },
     "receipt.done.created": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -6526,6 +6543,23 @@
         }
       }
     },
+    "receipt.near.day.earlier": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld days earlier, maybe a prepaid order"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "раньше на %ld дн., возможно предоплата"
+          }
+        }
+      }
+    },
     "receipt.near.day.same": {
       "extractionState": "manual",
       "localizations": {
@@ -9016,6 +9050,108 @@
         }
       }
     },
+    "receipt.ofTheDay.confirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already recorded"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это уже записано"
+          }
+        }
+      }
+    },
+    "receipt.ofTheDay.count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operations ticked: %ld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено операций: %ld"
+          }
+        }
+      }
+    },
+    "receipt.ofTheDay.differs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticked: %1$@, the receipt says %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено на %1$@, в чеке %2$@"
+          }
+        }
+      }
+    },
+    "receipt.ofTheDay.equal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticked: %@, as on the receipt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено на %@, как в чеке"
+          }
+        }
+      }
+    },
+    "receipt.ofTheDay.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The receipt goes to the ticked ones instead of a new operation, so a purchase paid in two ways is counted once."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек ляжет на отмеченные вместо новой операции, и покупка, оплаченная двумя способами, посчитается один раз."
+          }
+        }
+      }
+    },
+    "receipt.ofTheDay.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already recorded? Tick the operations of this day"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано? Отметьте операции этого дня"
+          }
+        }
+      }
+    },
     "receipt.operation.generic": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -9588,6 +9724,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "照片"
+          }
+        }
+      }
+    },
+    "receipt.queue.created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New operations created: %ld. Nothing in your records was near these receipts, so they went to “Don't remember”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создано новых операций: %ld. Рядом с этими чеками в учёте ничего не нашлось, и они записаны в «Не помню»."
+          }
+        }
+      }
+    },
+    "receipt.queue.createdUndone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The created operations are deleted. ⌘Z brings them back."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удалены. ⌘Z вернёт их."
           }
         }
       }
@@ -10543,6 +10713,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "已記錄 %1$ld 筆，重複 %2$ld 筆，未讀取 %3$ld 筆"
+          }
+        }
+      }
+    },
+    "receipt.queue.undoCreated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo the created ones"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить созданные"
           }
         }
       }
