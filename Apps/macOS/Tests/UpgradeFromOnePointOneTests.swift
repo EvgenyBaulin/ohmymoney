@@ -212,6 +212,7 @@ final class UpgradeFromOnePointOneTests: XCTestCase {
         "0033_transfer_and_reconciliation_time_zone",
         "0034_expected_income_dues",
         "0035_points_scope",
+        "0036_challenges_and_import_status_changes",
       ],
       "the copy is not the database as the version before left it")
     XCTAssertEqual(try DatabaseStack.rowCounts(fileAt: copy), counts)

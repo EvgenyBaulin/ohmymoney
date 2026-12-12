@@ -268,7 +268,7 @@ extension TransactionRepository {
     return try writer.write { db in
       let chosen = try choose.map { try $0(Self.entries(ids: ids, db: db)) } ?? ids
       let effects = try Self.softDeleteSettling(ids: chosen, at: instant, context: context, db: db)
-      if let importID { try Self.setImportUndone(importID, at: instant, db: db) }
+      if let importID { try Self.setImportUndone(importID, at: instant, moment: instant, db: db) }
       return effects
     }
   }
@@ -285,7 +285,7 @@ extension TransactionRepository {
     return try await writer.write { db in
       let chosen = try choose.map { try $0(Self.entries(ids: ids, db: db)) } ?? ids
       let effects = try Self.softDeleteSettling(ids: chosen, at: instant, context: context, db: db)
-      if let importID { try Self.setImportUndone(importID, at: instant, db: db) }
+      if let importID { try Self.setImportUndone(importID, at: instant, moment: instant, db: db) }
       return effects
     }
   }
@@ -304,7 +304,7 @@ extension TransactionRepository {
     return try writer.write { db in
       let counts = try Self.restoreSettling(
         ids: ids, at: instant, effects: effects, context: context, db: db)
-      if let importID { try Self.setImportUndone(importID, at: nil, db: db) }
+      if let importID { try Self.setImportUndone(importID, at: nil, moment: instant, db: db) }
       return counts
     }
   }
@@ -318,18 +318,68 @@ extension TransactionRepository {
     return try await writer.write { db in
       let counts = try Self.restoreSettling(
         ids: ids, at: instant, effects: effects, context: context, db: db)
-      if let importID { try Self.setImportUndone(importID, at: nil, db: db) }
+      if let importID { try Self.setImportUndone(importID, at: nil, moment: instant, db: db) }
       return counts
     }
   }
 
   /// The batch mark shares the deletion transaction so a refused mark rolls the deletion back.
-  private static func setImportUndone(_ id: String, at instant: Date?, db: Database) throws {
+  /// The statuses the import changed go back (or, when the undoing is undone, are set again) in
+  /// the same write: one step of ⌘Z.
+  private static func setImportUndone(
+    _ id: String, at instant: Date?, moment: Date, db: Database
+  ) throws {
     let condition = instant == nil ? "IS NOT NULL" : "IS NULL"
     try db.execute(
       sql: "UPDATE import_batches SET undone_at = ? WHERE id = ? AND undone_at \(condition)",
       arguments: [StoredInstant.databaseValue(instant), id])
     guard db.changesCount == 1 else { throw UnreadableValue(column: "import_batch_id") }
+    try statusChanges(ofImport: id, undone: instant != nil, at: moment, db: db)
+  }
+
+  /// Undoing an import puts back the status and the posting day of every operation it changed
+  /// (`import_status_changes`, schema 36) — only where the operation still has what the import
+  /// set: a status the owner or a later statement changed since stays. The row of the change
+  /// keeps the moment in `undone_at`, which is the operation's new `updated_at`, so putting a
+  /// status back is no edit of the owner either. Undoing the undoing sets the statuses again,
+  /// where they are still the ones put back. Returns how many operations changed.
+  @discardableResult
+  static func statusChanges(
+    ofImport id: String, undone: Bool, at moment: Date, db: Database
+  ) throws -> Int {
+    let stamp = StoredInstant.databaseValue(moment)
+    let rows = try Row.fetchAll(
+      db,
+      sql: undone
+        ? """
+        SELECT c.id, c.transaction_id, c.status_before AS status, c.posted_on_before AS posted_on
+        FROM import_status_changes c JOIN transactions t ON t.id = c.transaction_id
+        WHERE c.import_batch_id = ? AND c.undone_at IS NULL
+          AND t.bank_status IS c.status_after AND t.posted_on IS c.posted_on_after
+        ORDER BY c.rowid
+        """
+        : """
+        SELECT c.id, c.transaction_id, c.status_after AS status, c.posted_on_after AS posted_on
+        FROM import_status_changes c JOIN transactions t ON t.id = c.transaction_id
+        WHERE c.import_batch_id = ? AND c.undone_at IS NOT NULL
+          AND t.bank_status IS c.status_before AND t.posted_on IS c.posted_on_before
+        ORDER BY c.rowid
+        """,
+      arguments: [id])
+    for row in rows {
+      try db.execute(
+        sql: "UPDATE transactions SET bank_status = ?, posted_on = ?, updated_at = ? WHERE id = ?",
+        arguments: [
+          row["status"] as String?, row["posted_on"] as String?, stamp,
+          row["transaction_id"] as String?,
+        ])
+      try db.execute(
+        sql: undone
+          ? "UPDATE import_status_changes SET undone_at = ? WHERE id = ?"
+          : "UPDATE import_status_changes SET undone_at = NULL, changed_at = ? WHERE id = ?",
+        arguments: [stamp, row["id"] as String?])
+    }
+    return rows.count
   }
 
   // MARK: The counts these writes reach

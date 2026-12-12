@@ -59,11 +59,31 @@ public struct Challenge: Identifiable, Hashable, Sendable, Codable {
   public var kind: ChallengeKind? { ChallengeKind(rawValue: kindText) }
 }
 
-/// The challenges of the owner, the only thing the feature keeps. It lives as one text under a
-/// key of the `settings` table, so it travels with the archive and between devices like the
-/// other settings; an unreadable text reads as no challenges.
+/// The challenges of the owner, the only thing the feature keeps. Since schema 36 each is a row of
+/// the table `challenges`, which travels between devices with the journal of changes, the archive
+/// and the CSV; before, the whole book was one JSON text under `storageKey` of the `settings`
+/// table, which stayed on the device. The migration moved that text into rows; `storedText` and
+/// `init(storedText:)` still read and write the old form.
 public struct ChallengeBook: Hashable, Sendable, Codable {
+  /// The key of `settings` the book was kept under before schema 36.
   public static let storageKey = "challenges.items"
+
+  /// A list of a challenge as a column of `challenges` keeps it — `category_ids`, `keywords`,
+  /// `known_subscription_ids`: a JSON array of strings, without escaped slashes, the way SQLite's
+  /// own JSON writes it, so the text the migration moved and the text the app writes agree.
+  public static func storedList(_ values: [String]) -> String {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.withoutEscapingSlashes]
+    guard let data = try? encoder.encode(values), let text = String(data: data, encoding: .utf8)
+    else { return "[]" }
+    return text
+  }
+
+  /// The strings of such a column; `nil` for a text that is not a JSON array of strings.
+  public static func strings(ofStoredList text: String?) -> [String]? {
+    guard let data = (text ?? "[]").data(using: .utf8) else { return nil }
+    return try? JSONDecoder().decode([String].self, from: data)
+  }
 
   /// Oldest first.
   public var items: [Challenge]

@@ -178,8 +178,9 @@ struct Migration0034Tests {
   }
 
   @Test func theAnswersAreTheLastFileOfTheCSV() throws {
-    #expect(ExportTables.all.count == 60)
-    #expect(ExportTables.all.last == ExportTables.expectedIncomeDues)
+    // The last file of schema 34; the challenges of schema 36 came after it.
+    #expect(ExportTables.all.count == 61)
+    #expect(ExportTables.all.dropLast().last == ExportTables.expectedIncomeDues)
     let stack = try TestSupport.makeStack()
     try stack.writer.write { db in try db.execute(sql: Self.seed) }
     _ = try Self.write([Self.skipped, Self.moved], to: stack)

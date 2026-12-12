@@ -28,6 +28,7 @@ public struct AnonymizerLabels: Hashable, Sendable {
   public var eventItem: String
   public var eventTemplate: String
   public var ruleText: String
+  public var challenge: String = "Челлендж"
 
   public static let russian = AnonymizerLabels(
     person: "Человек", place: "Место", event: "Событие", account: "Счёт", bank: "Банк",
@@ -43,7 +44,7 @@ public struct AnonymizerLabels: Hashable, Sendable {
     debtGroup: "Debt group", asset: "Asset", ownedItem: "Item", wish: "Wish",
     shoppingItem: "Purchase", tag: "Tag", rule: "Rule", scheduledPayment: "Payment",
     expectedIncome: "Income", dayNote: "Note", eventItem: "Line", eventTemplate: "Template",
-    ruleText: "Text")
+    ruleText: "Text", challenge: "Challenge")
 
   /// The words in the language of the interface, by its two-letter code: Russian for «ru»,
   /// English for any other — the interface itself is English on every Mac that is not Russian.
@@ -66,6 +67,7 @@ public struct AnonymizerLabels: Hashable, Sendable {
 ///   the shopping list, tags, rules (name and the text a rule looks for), the day notes;
 /// * scheduled payments (name, cancel link), expected incomes (name), the articles and own
 ///   templates of events, the notes of bank conditions, the reminder text for a debtor;
+/// * challenges: the title is numbered, the words looked for are dropped;
 /// * transfers: the comment and an outside key; the words the model was taught
 ///   (`feedback`) are cleared; the dismissed anomalies and the saved filters and reports are
 ///   dropped altogether — their text names things.
@@ -100,7 +102,7 @@ public enum Anonymizer {
     "expectedIncome.name", "eventBudgetItem.title", "eventTemplate.name (own)",
     "eventTemplate.lines.title (own)", "bankConditions.note", "debtSettings.nudgeTemplate",
     "transfer.note", "transfer.externalId (outside keys)", "feedback.text",
-    "dismissals (dropped)", "savedViews (dropped)",
+    "dismissals (dropped)", "savedViews (dropped)", "challenge.title", "challenge.keywords",
   ]
 
   /// The prefixes of the keys the app itself writes into `external_id`; nothing of the
@@ -264,6 +266,15 @@ public enum Anonymizer {
     d.savedViews = SavedViewsBook()
     d.debtSettings.nudgeTemplate = nil
 
+    // Challenges: the title is numbered; the words looked for in descriptions go — the
+    // descriptions themselves are gone, and the words are the owner's.
+    var challenges = d.challenges
+    for index in challenges.items.indices {
+      challenges.items[index].title = name(labels.challenge, index)
+      challenges.items[index].keywords = []
+    }
+    d.challenges = challenges
+
     d.version &+= 1
     return d
   }
@@ -302,6 +313,7 @@ public enum Anonymizer {
     texts += dataset.planning.debtEntries.flatMap { [$0.groupName, $0.description, $0.note] }
     texts += dataset.transfers.map(\.note)
     texts += dataset.feedback.map(\.text)
+    texts += dataset.challenges.items.flatMap { [$0.title] + $0.keywords }
     return Set(
       texts.compactMap { $0 }.map { $0.trimmingCharacters(in: .whitespaces) }
         .filter { !$0.isEmpty })

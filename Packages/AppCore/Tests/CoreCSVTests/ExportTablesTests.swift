@@ -29,16 +29,16 @@ private let specifiedFileNames = [
   "no_spend_days.csv",
   "bank_cashback_categories.csv", "cashback_offers.csv", "credit_statements.csv",
   "thing_valuations.csv", "utility_meters.csv", "utility_readings.csv", "utility_bills.csv",
-  "utility_charges.csv", "expected_income_dues.csv",
+  "utility_charges.csv", "expected_income_dues.csv", "challenges.csv",
 ]
 
-@Suite("ExportTables describes the 60 files of the export")
+@Suite("ExportTables describes the 61 files of the export")
 struct ExportTablesDescriptionTests {
   @Test func theFortyFiveFilesInTheirOrder() {
-    #expect(ExportTables.all.count == 60)
+    #expect(ExportTables.all.count == 61)
     #expect(ExportTables.all.map(\.fileName) == specifiedFileNames)
     #expect(
-      ExportTables.all.dropLast(9).suffix(30) == [
+      ExportTables.all.dropLast(10).suffix(30) == [
         ExportTables.cards, ExportTables.cashbackRules, ExportTables.banks, ExportTables.assets,
         ExportTables.assetValuations, ExportTables.debtInstalments, ExportTables.debtCosts,
         ExportTables.allocationRules, ExportTables.customCurrencies, ExportTables.settings,
@@ -1448,7 +1448,8 @@ struct CustomCurrenciesCSVTests {
 @Suite("Answers for dues of expected incomes in the export")
 struct ExpectedIncomeDueExportTests {
   @Test func theFileComesLastAndASkippedDueHasNoDay() throws {
-    #expect(ExportTables.all.last == ExportTables.expectedIncomeDues)
+    // Last of schema 34; the challenges of schema 36 came after it.
+    #expect(ExportTables.all.dropLast().last == ExportTables.expectedIncomeDues)
     #expect(
       ExportTables.expectedIncomeDues.columns == [
         "id", "expected_income_id", "due_on", "moved_to",
@@ -1470,13 +1471,71 @@ struct ExpectedIncomeDueExportTests {
   }
 }
 
+/// The challenges of schema 36 go last, one file: the lists are the JSON arrays of the database,
+/// a limit and a baseline are decimal strings, empty for none, and a kind a newer build wrote
+/// keeps its word.
+@Suite("Challenges in the export")
+struct ChallengeExportTests {
+  @Test func theFileComesLastWithTheShapeOfItsHeader() throws {
+    #expect(ExportTables.all.last == ExportTables.challenges)
+    #expect(
+      ExportTables.challenges.columns == [
+        "id", "title", "kind", "start_on", "end_on", "category_ids", "keywords", "limit",
+        "baseline", "known_subscription_ids", "stopped_on", "created_on", "sort",
+      ])
+    let cafes = try #require(UUID(uuidString: "0E0E0E0E-0000-4000-8000-000000000001"))
+    let music = try #require(UUID(uuidString: "0E0E0E0E-0000-4000-8000-000000000002"))
+    let cap = Challenge(
+      id: try #require(UUID(uuidString: "0E0E0E0E-0000-4000-8000-0000000000C1")),
+      title: "Кафе, \"не больше\"", kind: .cap, start: DateOnly(year: 2026, month: 11, day: 1),
+      end: DateOnly(year: 2026, month: 11, day: 30), categoryIds: [cafes],
+      keywords: ["кофе/чай"], limit: AmountE4(whole: 5_000),
+      baseline: try AmountE4(decimal: Decimal(string: "8200.5")!),
+      knownSubscriptionIds: [music], stoppedOn: DateOnly(year: 2026, month: 11, day: 20),
+      createdOn: DateOnly(year: 2026, month: 10, day: 31))
+    var later = Challenge(
+      id: try #require(UUID(uuidString: "0E0E0E0E-0000-4000-8000-0000000000C2")),
+      title: "Later", kind: .avoid, start: DateOnly(year: 2026, month: 12, day: 1),
+      end: DateOnly(year: 2026, month: 12, day: 7))
+    later.kindText = "aNewerKind"
+    var writer = CSVWriter(columns: ExportTables.challenges.columns)
+    writer.append(ExportTables.row(cap, sort: 0))
+    writer.append(ExportTables.row(later, sort: 1))
+    let rows = try CSVReader.dictionaries(from: writer.data())
+    #expect(rows.count == 2)
+    let first = rows[0]
+    #expect(first["title"] == "Кафе, \"не больше\"")
+    #expect(first["kind"] == "cap")
+    #expect(first["start_on"] == "2026-11-01" && first["end_on"] == "2026-11-30")
+    #expect(first["category_ids"] == "[\"\(cafes.uuidString)\"]")
+    #expect(first["keywords"] == "[\"кофе/чай\"]", "slashes are not escaped, as SQLite writes")
+    #expect(first["limit"] == "5000" && first["baseline"] == "8200.5")
+    #expect(first["known_subscription_ids"] == "[\"\(music.uuidString)\"]")
+    #expect(first["stopped_on"] == "2026-11-20" && first["created_on"] == "2026-10-31")
+    #expect(first["sort"] == "0")
+    let second = rows[1]
+    #expect(second["kind"] == "aNewerKind")
+    #expect(second["category_ids"] == "[]" && second["keywords"] == "[]")
+    #expect(second["limit"] == "" && second["baseline"] == "" && second["stopped_on"] == "")
+    #expect(second["created_on"] == "2026-12-01" && second["sort"] == "1")
+  }
+
+  @Test func aStoredListReadsBackAndANonListIsNone() {
+    #expect(ChallengeBook.storedList(["a/b", "в"]) == "[\"a/b\",\"в\"]")
+    #expect(ChallengeBook.strings(ofStoredList: "[\"a/b\",\"в\"]") == ["a/b", "в"])
+    #expect(ChallengeBook.strings(ofStoredList: nil) == [])
+    #expect(ChallengeBook.strings(ofStoredList: "{oops") == nil)
+    #expect(ChallengeBook.strings(ofStoredList: "[1]") == nil)
+  }
+}
+
 /// The utilities of schema 30 go last, as four files, and their rows have the shape of their
 /// headers: a meter of a kind this build does not know keeps its word.
 @Suite("Utilities in the export")
 struct UtilityExportTests {
   @Test func theFourFilesComeLastAndRowsMatchTheirHeaders() {
     #expect(
-      ExportTables.all.dropLast(1).suffix(4) == [
+      ExportTables.all.dropLast(2).suffix(4) == [
         ExportTables.utilityMeters, ExportTables.utilityReadings, ExportTables.utilityBills,
         ExportTables.utilityCharges,
       ])

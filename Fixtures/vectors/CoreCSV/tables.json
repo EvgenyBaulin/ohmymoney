@@ -1211,6 +1211,29 @@
       "input" : {
         "position" : 59
       }
+    },
+    {
+      "expected" : {
+        "columns" : [
+          "id",
+          "title",
+          "kind",
+          "start_on",
+          "end_on",
+          "category_ids",
+          "keywords",
+          "limit",
+          "baseline",
+          "known_subscription_ids",
+          "stopped_on",
+          "created_on",
+          "sort"
+        ],
+        "file_name" : "challenges.csv"
+      },
+      "input" : {
+        "position" : 60
+      }
     }
   ],
   "schemaVersion" : 1

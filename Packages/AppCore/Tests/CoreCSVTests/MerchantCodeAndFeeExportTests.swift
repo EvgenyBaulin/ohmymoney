@@ -62,8 +62,8 @@ struct MerchantCodeAndFeeExportTests {
   }
 
   @Test func theValuationsAreTheLastOfFiftyFiveFiles() {
-    #expect(ExportTables.all.count == 60)
-    #expect(ExportTables.all.dropLast(5).last == ExportTables.thingValuations)
+    #expect(ExportTables.all.count == 61)
+    #expect(ExportTables.all.dropLast(6).last == ExportTables.thingValuations)
     #expect(
       ExportTables.thingValuations.columns == [
         "id", "owner_kind", "owner_id", "valued_on", "value", "currency", "note", "recorded_at",

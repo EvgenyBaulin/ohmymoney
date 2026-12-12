@@ -592,7 +592,19 @@ public enum ExportTables {
     fileName: "expected_income_dues.csv",
     columns: ["id", "expected_income_id", "due_on", "moved_to"])
 
-  /// All 60 tables, in the fixed order of the export: the 18 of the first schema, then the
+  /// Columns match `Schema/0036_challenges_and_import_status_changes.sql`: a challenge the owner
+  /// took on. `limit` and `baseline` are decimal strings, empty for none; `category_ids`,
+  /// `keywords` and `known_subscription_ids` are the JSON arrays of the database, as they are;
+  /// `sort` is the place in the list, oldest first. The statuses an import changed (the same
+  /// schema) are not exported, as the imports are not.
+  public static let challenges = ExportTable(
+    fileName: "challenges.csv",
+    columns: [
+      "id", "title", "kind", "start_on", "end_on", "category_ids", "keywords", "limit",
+      "baseline", "known_subscription_ids", "stopped_on", "created_on", "sort",
+    ])
+
+  /// All 61 tables, in the fixed order of the export: the 18 of the first schema, then the
   /// three the accounts brought, then the two of the cards, then the banks, then the assets
   /// and their valuations, then the instalments and costs of the debts, the allocation rules,
   /// the custom currencies and the settings, then the tags, their links, the rules and the notes
@@ -602,7 +614,7 @@ public enum ExportTables {
   /// and the days without spending, then the banks' tables of cashback categories and the offers
   /// of the months, then the statements of credit cards, then the valuations of things, then the
   /// meters of the home, their readings, the bills of the providers and the lines of the bills,
-  /// then the answers for single dues of recurring expected incomes.
+  /// then the answers for single dues of recurring expected incomes, then the challenges.
   public static let all: [ExportTable] = [
     transactions, transactionParts, reimbursementLinks, people, paymentMethods, places,
     events, categories, templates, scheduledPayments, subscriptionPrices, expectedIncome,
@@ -613,7 +625,7 @@ public enum ExportTables {
     subscriptionUsage, subscriptionUsers, subscriptionKeepGroups, bankConditions, depositOffers,
     attachments, wishes, wishPrices, shoppingItems, ownedItems, habitBadges, noSpendDays,
     bankCashbackCategories, cashbackOffers, creditStatements, thingValuations, utilityMeters,
-    utilityReadings, utilityBills, utilityCharges, expectedIncomeDues,
+    utilityReadings, utilityBills, utilityCharges, expectedIncomeDues, challenges,
   ]
 }
 
@@ -1236,6 +1248,18 @@ extension ExportTables {
     [
       due.id.uuidString, due.expectedIncomeId.uuidString, due.due.iso,
       CSVValue.string(day: due.movedTo),
+    ]
+  }
+
+  /// `sort` is the place of the challenge in its book (`ChallengeBook.items`).
+  public static func row(_ challenge: Challenge, sort: Int) -> [String] {
+    [
+      challenge.id.uuidString, challenge.title, challenge.kindText, challenge.start.iso,
+      challenge.end.iso, ChallengeBook.storedList(challenge.categoryIds.map(\.uuidString)),
+      ChallengeBook.storedList(challenge.keywords), CSVValue.string(amount: challenge.limit),
+      CSVValue.string(amount: challenge.baseline),
+      ChallengeBook.storedList(challenge.knownSubscriptionIds.map(\.uuidString)),
+      CSVValue.string(day: challenge.stoppedOn), challenge.createdOn.iso, String(sort),
     ]
   }
 

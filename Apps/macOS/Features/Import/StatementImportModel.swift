@@ -792,7 +792,8 @@ final class StatementImportModel {
           if let id = UUID(uuidString: existingID) {
             upgrades.append(
               StatementStatusWrite(
-                operationId: id, status: operation.status, postedOn: operation.postedOn))
+                operationId: id, status: operation.status, postedOn: operation.postedOn,
+                importBatchId: importID.uuidString))
             made.upgraded += 1
             fileChanged += 1
           }

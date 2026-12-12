@@ -294,6 +294,18 @@ public struct SQLAnonymizer: ExportCopyAnonymizing {
         MigrationSettings.categoryMapKey, MigrationSettings.mappingsKey,
         OwnSmsFormats.settingsKey, SmsFormatChoices.settingsKey,
       ])
+    try challenges(db)
+  }
+
+  /// The challenges (`Schema/0036_challenges_and_import_status_changes.sql`): the title is
+  /// numbered in the order of the list, as `Anonymizer` numbers the book; the words looked for in
+  /// descriptions go, as the descriptions do. Kinds, days, limits and categories stay. A text an
+  /// older build left under the old key of `settings` is the same list, and goes.
+  private func challenges(_ db: Database) throws {
+    try db.execute(sql: "DELETE FROM settings WHERE key = ?", arguments: [ChallengeBook.storageKey])
+    guard try db.tableExists("challenges") else { return }
+    try renameColumn(db, table: "challenges", column: "title", labels.challenge, order: "sort, id")
+    try db.execute(sql: "UPDATE challenges SET keywords = '[]'")
   }
 
   /// A setting an earlier build kept statement file names in; nothing reads it now, a copy drops it.

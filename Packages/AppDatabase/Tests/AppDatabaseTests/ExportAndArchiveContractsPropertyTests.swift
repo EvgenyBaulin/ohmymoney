@@ -145,7 +145,8 @@ struct ExportAndArchiveContractsPropertyTests {
       #expect(row["due_on"] == expected.due)
       #expect(row["moved_to"] == (expected.moved ?? ""))
     }
-    #expect(tables.last?.fileName == ExportTables.expectedIncomeDues.fileName)
+    // The last file of schema 34; the challenges of schema 36 came after it.
+    #expect(tables.dropLast().last?.fileName == ExportTables.expectedIncomeDues.fileName)
   }
 
   @Test(arguments: Array(UInt64(1)...UInt64(6)))

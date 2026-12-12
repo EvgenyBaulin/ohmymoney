@@ -67,7 +67,7 @@ public final class AppEnvironment {
   /// The badges, the days without spending and the settings of the habits
   /// (`Schema/0020_habits.sql`).
   public private(set) var habits: HabitRepository?
-  /// The challenges the owner took on (one setting of the database).
+  /// The challenges the owner took on (the table `challenges`, schema 36).
   public private(set) var challenges: ChallengeRepository?
   /// The settings of the privacy features (`privacy.*` keys of `settings`) and the hidden-account
   /// switch of an account (`Schema/0019_privacy.sql`).

@@ -1056,7 +1056,12 @@ public final class TransactionsStore {
   }
 
   /// A large cancellation keeps its place in history while both writes run off the main thread.
-  func cancelImport(id: String, operations: [UUID], file: String) -> Bool {
+  /// `bankStamps`: the `updated_at` of the operations a later statement changed the status of and
+  /// nobody else wrote since (`ImportedRow.touched`) — still that moment inside the write, such
+  /// an operation is as untouched as one never written again.
+  func cancelImport(
+    id: String, operations: [UUID], bankStamps: [UUID: Date] = [:], file: String
+  ) -> Bool {
     guard let repository, let batchID = UUID(uuidString: id), !isWritingInBackground else {
       return false
     }
@@ -1066,7 +1071,8 @@ public final class TransactionsStore {
     let choose: @Sendable ([TransactionEntry]) -> [UUID] = { rows in
       let untouched = rows.filter {
         $0.transaction.importBatchId == batchID
-          && $0.transaction.createdAt == $0.transaction.updatedAt
+          && ($0.transaction.createdAt == $0.transaction.updatedAt
+            || bankStamps[$0.transaction.id] == $0.transaction.updatedAt)
           && !$0.transaction.isDeleted
       }
       return Self.deletable(untouched, refunds: refunds, debts: debts)

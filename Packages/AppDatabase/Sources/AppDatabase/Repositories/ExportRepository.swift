@@ -438,6 +438,23 @@ public struct ExportRepository: Sendable {
           csv.append(Self.text(row, ["id", "expected_income_id", "due_on", "moved_to"]))
         }
       }
+    case ExportTables.challenges.fileName:
+      for stored in try ChallengeRepository.stored(db) {
+        // A row this build can not read still goes out, in the text of the database.
+        if let challenge = stored.challenge {
+          csv.append(ExportTables.row(challenge, sort: stored.sort))
+        } else {
+          let row = stored.row
+          csv.append(
+            Self.text(
+              row,
+              [
+                "id", "title", "kind", "start_on", "end_on", "category_ids", "keywords",
+              ]) + Self.amount(row, "limit_e4") + Self.amount(row, "baseline_e4")
+              + Self.text(row, ["known_subscription_ids", "stopped_on", "created_on"])
+              + Self.integer(row, "sort"))
+        }
+      }
     default:
       // A table the list gains before its rows are mapped still gets its header row.
       break

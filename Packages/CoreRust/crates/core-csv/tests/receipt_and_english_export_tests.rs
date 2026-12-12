@@ -48,7 +48,7 @@ fn theEnglishNameAndItsSourceGoLast() {
 
 #[test]
 fn theFilesStayFiftyThreeAndNoColumnEndsInE4() {
-    assert_eq!(ALL.len(), 60);
+    assert_eq!(ALL.len(), 61);
     for table in [export_tables::TRANSACTIONS, export_tables::CATEGORIES] {
         assert!(!table.columns.iter().any(|c| c.ends_with("_e4")));
     }
