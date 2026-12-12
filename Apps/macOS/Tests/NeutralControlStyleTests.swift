@@ -23,7 +23,9 @@ final class NeutralControlStyleTests: XCTestCase {
         .init(id: "synthetic.transfer", title: "Synthetic transfer", symbol: "arrow.left.arrow.right", run: {}),
         .init(id: "synthetic.reconcile", title: "Synthetic reconcile", symbol: "checkmark", run: {}),
       ]),
-      expected: [("Synthetic transfer", "AXButton"), ("Synthetic reconcile", "AXButton")])
+      expected: [("Synthetic transfer", "AXButton"), ("Synthetic reconcile", "AXButton")],
+      // The transfer action is the accent one on purpose; only the quiet one wears the plate.
+      plateHalves: [1])
   }
 
   func testFieldMenuUsesNeutralPlateWithoutPlatedFlag() throws {
@@ -35,12 +37,15 @@ final class NeutralControlStyleTests: XCTestCase {
         FieldMenu(selection: .constant(2), title: "Second", label: "Synthetic second", plated: true) {
           Text("Second").tag(2)
         }
-      }, expected: [("Synthetic first", nil), ("Synthetic second", nil)])
+      }, // A SwiftUI menu publishes no accessibility children to this walk, so only the plates
+      // are measured.
+      expected: [])
   }
 
   private func assertNeutralControls<Content: View>(
-    _ content: Content, expected: [(String, String?)]
+    _ content: Content, expected: [(String, String?)], plateHalves: [Int] = [0, 1]
   ) throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
     let theme = AppThemeColors.fallback
     let host = NSHostingView(rootView: content.padding(20).themed(theme, accent: .theme))
     let window = NSWindow(
@@ -73,11 +78,12 @@ final class NeutralControlStyleTests: XCTestCase {
     }
     let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
     host.cacheDisplay(in: host.bounds, to: bitmap)
-    let color = try XCTUnwrap(NSColor(theme.fillNeutral).usingColorSpace(.deviceRGB))
+    let color = try XCTUnwrap(NSColor(theme.fillNeutral).usingColorSpace(.sRGB))
     var matches = [0, 0]
     for y in 0..<bitmap.pixelsHigh {
       for x in 0..<bitmap.pixelsWide {
-        guard let pixel = bitmap.colorAt(x: x, y: y)?.usingColorSpace(.deviceRGB) else { continue }
+        // The pixel is read in the bitmap's own space: converting it again shifts the grey.
+        guard let pixel = bitmap.colorAt(x: x, y: y) else { continue }
         if abs(pixel.redComponent - color.redComponent) < 0.02,
           abs(pixel.greenComponent - color.greenComponent) < 0.02,
           abs(pixel.blueComponent - color.blueComponent) < 0.02 {
@@ -85,11 +91,12 @@ final class NeutralControlStyleTests: XCTestCase {
         }
       }
     }
-    XCTAssertGreaterThan(matches[0], 100)
-    XCTAssertGreaterThan(matches[1], 100)
+    // A plate covers thousands of pixels; text and edges alone never reach this.
+    for half in plateHalves { XCTAssertGreaterThan(matches[half], 1000, "half \(half)") }
   }
 
   func testAutomaticAndExplicitButtonsUseNeutralPlateInInactiveWindow() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
     let theme = AppThemeColors.fallback
     let host = NSHostingView(rootView:
       HStack(spacing: 20) {
@@ -127,11 +134,11 @@ final class NeutralControlStyleTests: XCTestCase {
 
     let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
     host.cacheDisplay(in: host.bounds, to: bitmap)
-    let expected = try XCTUnwrap(NSColor(theme.fillNeutral).usingColorSpace(.deviceRGB))
+    let expected = try XCTUnwrap(NSColor(theme.fillNeutral).usingColorSpace(.sRGB))
     var matches = [0, 0]
     for y in 0..<bitmap.pixelsHigh {
       for x in 0..<bitmap.pixelsWide {
-        guard let color = bitmap.colorAt(x: x, y: y)?.usingColorSpace(.deviceRGB) else { continue }
+        guard let color = bitmap.colorAt(x: x, y: y) else { continue }
         if abs(color.redComponent - expected.redComponent) < 0.02,
           abs(color.greenComponent - expected.greenComponent) < 0.02,
           abs(color.blueComponent - expected.blueComponent) < 0.02 {
@@ -139,7 +146,7 @@ final class NeutralControlStyleTests: XCTestCase {
         }
       }
     }
-    XCTAssertGreaterThan(matches[0], 100)
-    XCTAssertGreaterThan(matches[1], 100)
+    XCTAssertGreaterThan(matches[0], 1000)
+    XCTAssertGreaterThan(matches[1], 1000)
   }
 }
