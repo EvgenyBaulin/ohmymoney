@@ -3,6 +3,32 @@ import CoreAnalytics
 import CoreKit
 import Foundation
 
+public enum ScheduledPaymentTemplates {
+  /// The notice supplies the amount, so the template only chooses the annual due date.
+  public static func propertyTax(
+    name: String, today: DateOnly, prefilling payment: ScheduledPayment? = nil
+  ) -> ScheduledPayment {
+    let thisYear = DateOnly(year: today.year, month: 12, day: 1)
+    let due =
+      thisYear < today
+      ? DateOnly(year: today.year + 1, month: 12, day: 1) : thisYear
+    var result = payment ?? ScheduledPayment(name: name, amountE4: .zero)
+    // A foreign amount cannot become rubles just because a template was selected.
+    if result.currency != .rub { result.amountE4 = .zero }
+    result.name = name
+    result.kind = .bill
+    result.currency = .rub
+    result.freq = .yearly
+    result.interval = 1
+    result.day = 1
+    result.month = 12
+    result.nextDate = due
+    result.endDate = nil
+    result.trialEnd = nil
+    return result
+  }
+}
+
 // MARK: - Prices and equivalents
 
 /// A price change of a subscription announced ahead: from `date` on it costs `new` instead

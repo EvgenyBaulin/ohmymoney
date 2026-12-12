@@ -125,12 +125,27 @@ public enum UtilityUsage {
     return ordered(readings, of: meter).filter { ids.contains($0.id) }
   }
 
-  /// Whether a value about to be written is below the last reading without being a replacement:
-  /// the owner is asked once, and the write is never refused.
+  /// Ignoring unmarked decreases keeps a typo from becoming the next reading's baseline.
+  public static func baseline(
+    readings: [UtilityReading], of meter: UtilityMeter, on day: DateOnly? = nil
+  ) -> UtilityReading? {
+    var base: UtilityReading?
+    for reading in ordered(readings, of: meter) where day.map({ reading.day <= $0 }) ?? true {
+      if reading.restart || (base.map({ reading.valueE4 >= $0.valueE4 }) ?? true) {
+        base = reading
+      }
+    }
+    return base
+  }
+
+  /// Backdated readings use their own predecessor so a later reading never prompts a false warning.
   public static func isBelowLast(
-    _ value: AmountE4, restart: Bool, readings: [UtilityReading], of meter: UtilityMeter
+    _ value: AmountE4, restart: Bool, readings: [UtilityReading], of meter: UtilityMeter,
+    on day: DateOnly? = nil
   ) -> Bool {
-    guard !restart, let last = ordered(readings, of: meter).last else { return false }
+    guard !restart, let last = baseline(readings: readings, of: meter, on: day) else {
+      return false
+    }
     return value < last.valueE4
   }
 
@@ -230,21 +245,19 @@ public enum UtilityBills {
     func total(_ month: MonthKey) -> AmountE4? {
       let found = own.filter { $0.period == month }
       guard !found.isEmpty else { return nil }
-      var amounts: [AmountE4] = []
+      var total = Decimal.zero
       for bill in found {
         guard let amount = rubles(of: bill, ledger: ledger, dayRates: dayRates) else { return nil }
-        amounts.append(amount)
+        total += amount.decimal
       }
-      return AmountE4.sum(amounts)
+      return try? AmountE4(decimal: total)
     }
     return Comparison(
       month: month, current: total(month), previousMonth: total(month.previous),
       previousYear: total(MonthKey(year: month.year - 1, month: month.month)))
   }
 
-  /// A bill is compared in rubles, using the saved payment's effective rate when it is in the
-  /// same currency. Otherwise the daily rate is read on the payment's recorded day, or on the
-  /// bill's recording day when there is no live payment. A missing rate leaves the total unknown.
+  /// A missing payment rate falls back to the bill's day so unrelated payment currencies never choose its conversion date.
   private static func rubles(
     of bill: UtilityBill, ledger: Ledger?, dayRates: DayRates
   ) -> AmountE4? {
@@ -252,7 +265,7 @@ public enum UtilityBills {
     let calendar = ledger?.calendar ?? .system
     let payment = bill.transactionId.flatMap { ledger?.entry($0)?.transaction }
       .flatMap { $0.isDeleted ? nil : $0 }
-    let day = payment.map { calendar.day(of: $0) } ?? calendar.day(of: bill.recordedAt)
+    let day = calendar.day(of: bill.recordedAt)
     let savedRate = payment.flatMap { transaction -> Decimal? in
       guard transaction.currency == bill.currency else { return nil }
       return PurchaseRate.costRate(of: transaction)

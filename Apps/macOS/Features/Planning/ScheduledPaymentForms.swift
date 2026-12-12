@@ -27,6 +27,7 @@ struct ScheduledPaymentForm: View {
   @State private var loaded = false
   /// The owner picked the currency: an account chosen after it does not change it.
   @State private var currencyChosen = false
+  @State private var usingPropertyTaxTemplate = false
 
   var body: some View {
     let choices = PlanningChoices(compute, environment)
@@ -34,6 +35,20 @@ struct ScheduledPaymentForm: View {
       Text(verbatim: t(original == nil ? "form.payment.new" : "form.payment.edit"))
         .appFont(.headline)
       Form {
+        if original == nil, draft.payment.kind == .bill {
+          Button(t("form.template.propertyTax")) {
+            draft = ScheduledPaymentDraft(
+              opening: ScheduledPaymentTemplates.propertyTax(
+                name: t("form.template.propertyTax.name"), today: environment.today,
+                prefilling: draft.payment))
+            currencyChosen = true
+            usingPropertyTaxTemplate = true
+          }
+          if usingPropertyTaxTemplate {
+            Text(verbatim: t("form.template.propertyTax.hint"))
+              .appFont(.caption).secondaryInk()
+          }
+        }
         TextField(t("form.name"), text: $draft.payment.name)
         PlanningNamesakeNotice(
           kind: .scheduledPayment, id: draft.payment.id,

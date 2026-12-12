@@ -55792,6 +55792,57 @@
         }
       }
     },
+    "form.template.propertyTax": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template: property tax by 1 December"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаблон: налог на имущество к 1 декабря"
+          }
+        }
+      }
+    },
+    "form.template.propertyTax.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due every year by 1 December. Enter the amount from your notice — the tax is not calculated here."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ежегодно к 1 декабря. Введите сумму из уведомления — налог здесь не рассчитывается."
+          }
+        }
+      }
+    },
+    "form.template.propertyTax.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Property tax"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налог на имущество"
+          }
+        }
+      }
+    },
     "form.toAccount": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
