@@ -335,11 +335,15 @@ struct EntryStyleWords: Equatable {
 }
 
 extension View {
-  /// A switch row on a phone keeps the 44 pt touch height the plain stack would not give it.
+  /// A switch row on a phone keeps the 44 pt touch height the plain stack would not give it. The
+  /// frame alone leaves the switch itself — what a finger and VoiceOver hit — 28 pt tall, so the
+  /// row is made one element of the frame's height, the switch's action and value with it.
   @ViewBuilder
   fileprivate func phoneToggleRow() -> some View {
     #if os(iOS)
       frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     #else
       self
     #endif
