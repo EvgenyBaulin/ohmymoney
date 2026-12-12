@@ -44,7 +44,9 @@ enum AccountCardsMetrics {
 enum PadAccountColumns {
   /// `rows` is the number of accounts of each group card, in order; the result holds the indexes
   /// of the cards of the left and the right column.
-  static func deal(rows: [Int], heroRows: Int = AccountCardsMetrics.padHeroRows) -> (
+  static func deal(
+    rows: [Int], heroRows: Int = AccountCardsMetrics.padHeroRows
+  ) -> (
     left: [Int], right: [Int]
   ) {
     var left: [Int] = []
@@ -209,7 +211,9 @@ struct AccountCardsSection: View {
           .appFont(.system(size: AccountCardsMetrics.captionSize, weight: .medium))
           .opacity(AccountCardsMetrics.heroLabelOpacity)
         Text(verbatim: snapshot.inSummaryTotalRub.map { environment.money.rounded($0) } ?? "—")
-          .appFont(.system(size: AccountCardsMetrics.padHeroSize, weight: .semibold).monospacedDigit())
+          .appFont(
+            .system(size: AccountCardsMetrics.padHeroSize, weight: .semibold).monospacedDigit()
+          )
           .foregroundStyle(theme.contentPrimary)
           .lineLimit(1)
           .minimumScaleFactor(0.6)
@@ -241,7 +245,9 @@ struct AccountCardsSection: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(AccountCardsMetrics.heroPadding + SectionMetrics.cardEdge)
       .background(theme.surfaceCard, in: shape)
-      .overlay { shape.strokeBorder(Color(theme.palette.borderCard), lineWidth: SectionMetrics.cardEdge) }
+      .overlay {
+        shape.strokeBorder(Color(theme.palette.borderCard), lineWidth: SectionMetrics.cardEdge)
+      }
       .contentShape(shape)
     }
     .buttonStyle(.plain)
@@ -378,6 +384,13 @@ struct AccountCardsSection: View {
     }
   }
 
+  /// The sum the book can spend now, as the planning screen figures it (Figma 5:7273).
+  private var freeNow: String? {
+    compute.snapshot.flatMap {
+      PlanningView.freeFigures($0, picked: nil, environment)?.main.figure
+    }
+  }
+
   private func totalCard(_ snapshot: AccountsSnapshot) -> some View {
     let missing = snapshot.inSummaryWithoutRate
     return VStack(alignment: .leading, spacing: AccountCardsMetrics.heroGap) {
@@ -404,6 +417,11 @@ struct AccountCardsSection: View {
         Text(verbatim: withoutRate(missing.map(\.code).joined(separator: ", ")))
           .appFont(.system(size: AccountCardsMetrics.captionSize))
           .opacity(AccountCardsMetrics.heroCaptionOpacity)
+      }
+      if let free = freeNow {
+        Text(verbatim: environment.language("why.free.main", table: "Overview") + " " + free)
+          .appFont(.system(size: AccountCardsMetrics.detailSize))
+          .opacity(AccountCardsMetrics.padHeroFreeOpacity)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -518,9 +536,13 @@ struct AccountCardsSection: View {
       account.isBorrowed
       ? SidebarFigure.borrowed(account, snapshot: compute.snapshot, environment: environment)
       : SidebarFigure.of(line, money: environment.money, words: t, withoutRate: withoutRate)
-    let color =
-      account.accountAccent.map { Color(WindowTint.markColor(for: $0, colors: theme)) }
-      ?? theme.accentDefault
+    // A colour the owner chose for the account wins; otherwise the plate follows what the account
+    // is, as the design's rows do (Figma 5:7279, 5:7286, 5:7293).
+    let kindTint = Self.badgeTint(
+      of: account, negative: line.totalRub.map { $0 < .zero } ?? false, theme: theme)
+    let chosen = account.accountAccent.map { Color(WindowTint.markColor(for: $0, colors: theme)) }
+    let color = chosen ?? kindTint.ink
+    let plate = chosen.map { $0.opacity(1 - AccountCardsMetrics.heroLabelOpacity) } ?? kindTint.fill
     return Button {
       selection = .account(account.id)
     } label: {
@@ -529,10 +551,7 @@ struct AccountCardsSection: View {
           .fill(color)
           .frame(width: AccountCardsMetrics.markSize, height: AccountCardsMetrics.markSize)
           .frame(width: AccountCardsMetrics.tileSize, height: AccountCardsMetrics.tileSize)
-          .background(
-            color.opacity(1 - AccountCardsMetrics.heroLabelOpacity),
-            in: .rect(cornerRadius: AccountCardsMetrics.tileRadius)
-          )
+          .background(plate, in: .rect(cornerRadius: AccountCardsMetrics.tileRadius))
           .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: AccountCardsMetrics.detailGap) {
           Text(verbatim: account.name)

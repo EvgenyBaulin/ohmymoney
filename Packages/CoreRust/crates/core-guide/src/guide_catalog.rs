@@ -339,13 +339,13 @@ impl GuideCatalog {
                   hint!(
                     target: guide_targets::ENTRY_DETAILS,
                     text: t("Откройте все поля операции", "Open every field of the operation"),
-                    why: t("«За кого» — среди полей.", "«For whom» is among the fields."),
+                    why: t("«На кого» — среди полей.", "«For whom» is among the fields."),
                     keys: "Tab"),
                   hint!(
                     target: guide_targets::ENTRY_FOR_WHOM,
                     text: t(
-                      "В строке «За кого» выберите «За другого» или «Пополам»",
-                      "In «For whom», pick «For somebody» or «Half each»"),
+                      "В «На кого» выберите человека и ответьте, вернёт ли он деньги",
+                      "In «For whom», pick the person and say whether they will pay you back"),
                     why: t(
                       "Деньги, которые вам вернут, не станут вашей тратой.",
                       "Money you will get back does not count as your spending."),

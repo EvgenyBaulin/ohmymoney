@@ -396,7 +396,6 @@ private struct KindIcon: View {
 /// what of it is paid with its bar, and the rate, the payment and the nearest due. A click opens
 /// the debt or the person; «Удалить…» of a debt asks first and is not undone.
 struct DebtsBoardCard: View {
-  @Environment(\.layoutIdiom) private var idiom
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   let card: DebtsBoard.Card
@@ -417,14 +416,21 @@ struct DebtsBoardCard: View {
             .appFont(DebtsType.cardName).foregroundStyle(theme.contentPrimary)
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
-          if DebtPaymentMark.isShown, let stripe = card.stripe {
+          // On the phone the mark stands beside the figure: beside the name it cut the name short.
+          if !phone, DebtPaymentMark.isShown, let stripe = card.stripe {
             DebtStripeSymbol(mark: stripe, key: stripe.debtKey)
           }
           StatusLabel(tone: .neutral, text: t(card.labelKey))
         }
-        Text(verbatim: environment.money.rounded(card.amount, currency: card.currency))
-          .appFont(DebtsType.figure).foregroundStyle(theme.contentPrimary)
-          .lineLimit(1).shrinksToFit(0.5)
+        HStack(spacing: DebtsMetrics.cardIconGap) {
+          Text(verbatim: environment.money.rounded(card.amount, currency: card.currency))
+            .appFont(DebtsType.figure).foregroundStyle(theme.contentPrimary)
+            .lineLimit(1).shrinksToFit(0.5)
+          if phone, DebtPaymentMark.isShown, let stripe = card.stripe {
+            Spacer(minLength: 0)
+            DebtStripeSymbol(mark: stripe, key: stripe.debtKey)
+          }
+        }
         if let percent = card.percent, let paid = card.paid, let total = card.total {
           progress(percent: percent, paid: paid, total: total)
         }
@@ -439,14 +445,6 @@ struct DebtsBoardCard: View {
       .padding(phone ? DebtsMetrics.phoneCardPadding : DebtsMetrics.cardPadding)
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       .debtsCardSurface()
-      .overlay(alignment: .leading) {
-        if LayoutIdiom.resolved(idiom) != .pad, DebtPaymentMark.isShown,
-          let stripe = card.stripe
-        {
-          DebtStripeEdge(
-            mark: stripe, padding: phone ? DebtsMetrics.phoneCardPadding : DebtsMetrics.cardPadding)
-        }
-      }
       .contentShape(.rect(cornerRadius: ContentCard.cornerRadius))
     }
     .buttonStyle(.plain)

@@ -331,8 +331,9 @@ enum PlanningPageLayout {
     return result
   }
 
+  /// Payments and subscriptions are one card on the phone (Figma 52:737), so neither repeats here.
   static func phoneRemainingBlocks(_ shown: [PlanningBlock]) -> [PlanningBlock] {
-    gridBlocks(shown).filter { $0 != .payments && $0 != .limits }
+    gridBlocks(shown).filter { $0 != .payments && $0 != .subscriptions && $0 != .limits }
   }
 
   /// The blocks of the grid: the shown order without the free sum, which is the card above it.
@@ -859,7 +860,9 @@ struct PlanningPadFreeCard: View {
           .appFont(.system(size: PlanningMetrics.padFreeWordsSize, weight: .medium))
           .opacity(PlanningMetrics.padFreeLabelOpacity)
         Text(verbatim: figures.main.figure)
-          .appFont(.system(size: PlanningMetrics.padFreeFigureSize, weight: .semibold).monospacedDigit())
+          .appFont(
+            .system(size: PlanningMetrics.padFreeFigureSize, weight: .semibold).monospacedDigit()
+          )
           .foregroundStyle(theme.contentPrimary)
           .lineLimit(1)
           .shrinksToFit(0.6)

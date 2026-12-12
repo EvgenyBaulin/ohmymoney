@@ -31,8 +31,9 @@ final class OtherPaidBillFlowTests: DebtsScenarioCase {
     let opening = try XCTUnwrap(try journal(debt.id).first)
     XCTAssertEqual(opening.fullAmountE4, money(6000))
     XCTAssertEqual(opening.transactionId, written.entry.id)
-    XCTAssertTrue(actions.pay(
-      debt, amount: money(2000), on: noon(today), paymentMethodId: card.id))
+    XCTAssertTrue(
+      actions.pay(
+        debt, amount: money(2000), on: noon(today), paymentMethodId: card.id))
     try await show()
     XCTAssertEqual(try balance(debt.id), .zero)
     XCTAssertEqual(try snapshot.planning.spentWithoutGoals, money(2000))
@@ -47,14 +48,17 @@ final class OtherPaidBillFlowTests: DebtsScenarioCase {
     let guest = Person(name: "Sam")
     let model = EntryDraftModel(references: nil, transactions: nil, calendar: .utc)
     model.people = [payer, guest]
-    let parser = InputLineParser(vocabulary: ParserVocabulary(people: [
-      .init(id: payer.id, name: payer.name), .init(id: guest.id, name: guest.name),
-    ]), calendar: .utc)
-    model.apply(parser.read("dinner 6000 paid by Alex evenly with Sam", today: today),
+    let parser = InputLineParser(
+      vocabulary: ParserVocabulary(people: [
+        .init(id: payer.id, name: payer.name), .init(id: guest.id, name: guest.name),
+      ]), calendar: .utc)
+    model.apply(
+      parser.read("dinner 6000 paid by Alex evenly with Sam", today: today),
       amount: money(6000), today: today, whileTyping: true)
     XCTAssertEqual(model.billPayerId, payer.id)
     XCTAssertEqual(model.otherPaidRecording?.draft.amount, money(2000))
-    model.apply(parser.read("dinner 6000", today: today),
+    model.apply(
+      parser.read("dinner 6000", today: today),
       amount: money(6000), today: today, whileTyping: true)
     XCTAssertNil(model.billPayerId)
     XCTAssertNil(model.otherPaidRecording)

@@ -659,6 +659,16 @@ public final class EntryDraftModel {
       calendar: calendar)
   }
 
+  /// Whether the rules of the card or account expect cashback for the operation — «≈ 12 ₽» —
+  /// with nothing typed: the panel then shows «Кэшбэк» at once, not folded into «Дополнительно»
+  /// (question 149 Г).
+  public var expectsCashbackByRules: Bool {
+    guard showsCashback, draft.cashback == nil, let expectation = cashbackExpectation,
+      case .rules(let rules) = expectation.source, !rules.isEmpty
+    else { return false }
+    return !expectation.money.amount.isZero
+  }
+
   /// «Запомнить»: the typed percent becomes a rule — of the account, or of the card where the
   /// card differs from its account —, written by `write` as a step of ⌘Z of its own; once it
   /// is, the field is emptied — the rule says it now.
@@ -1013,9 +1023,10 @@ public final class EntryDraftModel {
     // «за машу», «пополам с машей», «угостил машу»: the parts laid out for it. A name the
     // dictionary does not know waits for «Добавить человека…».
     if let payer = parsed.billPayerId {
-      let participants = parsed.payingFor.map { reading in
-        reading.way == .evenly ? reading.people : reading.personId.map { [$0] } ?? []
-      } ?? []
+      let participants =
+        parsed.payingFor.map { reading in
+          reading.way == .evenly ? reading.people : reading.personId.map { [$0] } ?? []
+        } ?? []
       chooseBillPayer(payer, participants: participants)
     } else if let paying = parsed.payingFor, let person = paying.personId, offersPayingFor {
       switch paying.way {
@@ -1171,6 +1182,27 @@ public final class EntryDraftModel {
       } else {
         choosePayingFor(.evenly(people))
       }
+    }
+  }
+
+  /// «На кого» is the one place that names the person of a whole expense (no segment «За кого»,
+  /// questions 74 Б, 147 Б): a person chosen there is paid for — owed back as answered for the
+  /// person before, else «Да» —, a group of my own lays the expense out as mine. The parts of a
+  /// split keep their own recipients.
+  public func setRecipient(group: ForWhom, person: UUID?, part index: Int) {
+    guard draft.parts.indices.contains(index) else { return }
+    if !isSplit && draft.kind == .expense && canMarkPaidForSomeone && !isGoalOnly {
+      if let person {
+        let paysBack = paysBackMemory.answer(for: person) ?? true
+        choosePayingFor(.somebody(person, paysBack: paysBack))
+      } else {
+        if payingFor != .me || PayingForRules.reading(of: draft) != .me { choosePayingFor(.me) }
+        draft.parts[0].forWhom = group
+        draft.parts[0].forPersonId = nil
+      }
+    } else {
+      draft.parts[index].forWhom = group
+      draft.parts[index].forPersonId = person
     }
   }
 
@@ -2001,7 +2033,9 @@ public final class EntryDraftModel {
   /// an operation that moves money on it. A purchase on credit moves the debt, not the account,
   /// and a contribution to a goal leaves its money where it is.
   public var needsCharge: Bool {
-    guard let account = selectedAccount, !isOnCredit, billPayerId == nil, !isGoalOnly else { return false }
+    guard let account = selectedAccount, !isOnCredit, billPayerId == nil, !isGoalOnly else {
+      return false
+    }
     return AccountRules.legCurrency(for: draft.currency, account: account) != nil
   }
 

@@ -474,7 +474,9 @@ struct EntryBar<Accessory: View>: View {
           titleVisibility: .visible, presenting: aheadQuestion
         ) { question in
           if question.isFar(environment) {
-            Button(environment.language(question.recordKey(environment), table: "Entry"), role: .cancel) {
+            Button(
+              environment.language(question.recordKey(environment), table: "Entry"), role: .cancel
+            ) {
               recordAhead()
             }
             Button(environment.language("entry.ahead.today", table: "Entry")) {
@@ -486,7 +488,9 @@ struct EntryBar<Accessory: View>: View {
               }
             }
           } else {
-            Button(environment.language("entry.ahead.record", table: "Entry"), role: .cancel) { recordAhead() }
+            Button(environment.language("entry.ahead.record", table: "Entry"), role: .cancel) {
+              recordAhead()
+            }
             Button(environment.language(question.planKey, table: "Entry")) {
               makeAPlan(of: question)
             }
@@ -506,7 +510,9 @@ struct EntryBar<Accessory: View>: View {
             set: { if !$0 { repeatQuestion = nil; finishRecordedReviewAfterDismissal() } }),
           titleVisibility: .visible, presenting: repeatQuestion
         ) { _ in
-          Button(environment.language("entry.repeat.keep", table: "Entry"), role: .cancel) { addTheRepeat() }
+          Button(environment.language("entry.repeat.keep", table: "Entry"), role: .cancel) {
+            addTheRepeat()
+          }
           Button(environment.language("entry.repeat.remove", table: "Entry"), role: .destructive) {
             removeTheRecordedRepeat()
           }
@@ -2302,7 +2308,8 @@ struct EntryBar<Accessory: View>: View {
       let question = ReturnQuestion.afterSaving(
         written.entry, unclearReturn: model.lineHasUnclearReturn)
       let review = RecordedInputReview(
-        entry: written.entry, draft: TransactionDraft(entry: written.entry), tree: model.categoryTree,
+        entry: written.entry, draft: TransactionDraft(entry: written.entry),
+        tree: model.categoryTree,
         name: model.planName)
       let awaitsReview = reviewQuestion?.kind == .ahead || reviewQuestion?.kind == .repeated
       finishSaving(

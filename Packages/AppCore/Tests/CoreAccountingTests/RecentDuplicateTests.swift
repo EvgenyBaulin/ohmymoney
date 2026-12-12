@@ -27,7 +27,8 @@ struct RecentDuplicateTests {
   private func draft(
     _ amount: String, kind: TransactionKind = .expense, currency: CurrencyCode = .rub
   ) -> TransactionDraft {
-    var draft = TransactionDraft(kind: kind, occurredAt: now, currency: currency, amount: money(amount))
+    var draft = TransactionDraft(
+      kind: kind, occurredAt: now, currency: currency, amount: money(amount))
     draft.normalizeSinglePart()
     return draft
   }
@@ -125,8 +126,9 @@ struct RecentDuplicateTests {
   }
 
   @Test func anOperationCreatedAfterNowIsNoRepeat() {
-    #expect(RecentDuplicate.match(
-      of: draft("250"), among: [written("250", secondsAgo: -1)], now: now) == nil)
+    #expect(
+      RecentDuplicate.match(
+        of: draft("250"), among: [written("250", secondsAgo: -1)], now: now) == nil)
   }
 
   @Test func aZeroAmountRepeatsNothing() {

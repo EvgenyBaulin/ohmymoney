@@ -216,7 +216,13 @@ struct NewRecordForm {
     case .person(let part):
       guard model.draft.parts.indices.contains(part) else { return failed }
       switch person(named: name, context: context, model: model) {
-      case .success(let id): model.draft.parts[part].forPersonId = id
+      case .success(let id):
+        // Money back names who it came from; «На кого» of an expense pays for the person.
+        if model.has(.fromPerson) {
+          model.draft.parts[part].forPersonId = id
+        } else {
+          model.setRecipient(group: .other, person: id, part: part)
+        }
       case .failure(let failure): return failure
       }
     case .debtor(let part):

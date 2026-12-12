@@ -135,8 +135,10 @@ struct RuleModelTests {
       check([.amountAbove(AmountE4(raw: 10)), .amountBelow(AmountE4(raw: 11))])
         == [.contradictoryAmounts])
     #expect(
-      check([.amountAbove(.zero), .amountAbove(AmountE4(raw: 11)),
-        .amountBelow(AmountE4(raw: 12)), .amountBelow(AmountE4(raw: 100))])
+      check([
+        .amountAbove(.zero), .amountAbove(AmountE4(raw: 11)),
+        .amountBelow(AmountE4(raw: 12)), .amountBelow(AmountE4(raw: 100)),
+      ])
         == [.contradictoryAmounts])
     #expect(check([.amountAbove(AmountE4(raw: 10)), .amountBelow(AmountE4(raw: 12))]).isEmpty)
     #expect(check([.amountAbove(AmountE4(raw: Int64.max - 1))]).isEmpty)
@@ -166,7 +168,8 @@ struct RuleModelTests {
     #expect(
       RuleValidator.problems(
         of: rule, tree: book.tree,
-        live: RuleLiveReferences(places: [place], accounts: [account])).isEmpty)
+        live: RuleLiveReferences(places: [place], accounts: [account])
+      ).isEmpty)
     #expect(RuleValidator.problems(of: rule, tree: book.tree).isEmpty)
     #expect(
       RuleValidator.problems(

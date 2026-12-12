@@ -14874,16 +14874,190 @@
     "look.cardMinimumOverdue": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطاقة الائتمان «%1$@»: لم يُدفع الحد الأدنى للكشف — متأخرة. ادفع الحد الأدنى %2$@ — كان مستحقًا في %3$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredit kartı «%1$@»: hesabat üzrə minimum ödənilməyib — gecikmə. Minimumu %2$@ ödəyin — ödəniş vaxtı %3$@ idi"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Крэдытная картка «%1$@»: мінімум па выпісцы не ўнесены — прастрочка. Унясіце мінімум %2$@ — тэрмін быў %3$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kreditní karta «%1$@»: minimum z výpisu nebylo zaplaceno — po splatnosti. Zaplaťte minimum %2$@ — splatnost byla %3$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kreditkarte «%1$@»: Die Mindestzahlung der Abrechnung ist nicht eingegangen — überfällig. Zahlen Sie das Minimum %2$@ — fällig war es am %3$@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Credit card «%1$@»: the minimum of the statement is not paid — overdue. Pay the minimum %2$@ — it was due %3$@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarjeta de crédito «%1$@»: no se ha pagado el mínimo del extracto — vencido. Pague el mínimo %2$@ — vencía el %3$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte de crédit « %1$@ » : le minimum du relevé n’est pas réglé — en retard. Réglez le minimum %2$@ — échéance le %3$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיס אשראי «%1$@»: המינימום של דף החשבון לא שולם — באיחור. שלמו את המינימום %2$@ — המועד היה %3$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्रेडिट कार्ड «%1$@»: स्टेटमेंट का न्यूनतम भुगतान नहीं हुआ — अतिदेय। न्यूनतम %2$@ चुकाएँ — देय तिथि %3$@ थी"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Վարկային քարտ «%1$@»․ հաշվետվության նվազագույն վճարը չի կատարվել — ժամկետանց։ Վճարեք նվազագույնը՝ %2$@ — վճարման ժամկետը՝ %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu kredit «%1$@»: minimum tagihan belum dibayar — jatuh tempo. Bayar minimum %2$@ — jatuh tempo %3$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carta di credito «%1$@»: il minimo dell’estratto conto non è stato pagato — scaduto. Paga il minimo %2$@ — era scaduto il %3$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クレジットカード「%1$@」：利用明細の最低支払額が未払いです（延滞）。最低支払額%2$@を支払ってください。支払期限は%3$@でした"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "საკრედიტო ბარათი «%1$@»: ამონაწერის მინიმალური თანხა არ არის გადახდილი — ვადაგადაცილებული. გადაიხადეთ მინიმუმი %2$@ — ვადა იყო %3$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Несие картасы «%1$@»: көрсетілімнің минималды төлемі төленбеген — мерзімі өткен. Минимумды төлеңіз: %2$@ — мерзімі %3$@ болған"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "신용카드 «%1$@»: 명세서의 최소 결제액이 납부되지 않았습니다 — 연체. 최소 결제액 %2$@을(를) 납부하세요 — 납부 기한은 %3$@이었습니다"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кредиттик карта «%1$@»: выписка боюнча минимум төлөнгөн эмес — мөөнөтү өттү. Минимумду төлөңүз: %2$@ — мөөнөтү %3$@ болгон"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creditcard «%1$@»: het minimumbedrag van het overzicht is niet betaald — achterstallig. Betaal het minimum %2$@ — het was verschuldigd op %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karta kredytowa «%1$@»: minimalna płatność z wyciągu nie została wpłacona — zaległość. Wpłać minimum %2$@ — termin upłynął %3$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartão de crédito «%1$@»: o pagamento mínimo da fatura não foi feito — em atraso. Pague o mínimo de %2$@ — venceu em %3$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartão de crédito «%1$@»: o pagamento mínimo da fatura não foi feito — em atraso. Pague o mínimo de %2$@ — vencia em %3$@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Кредитка «%1$@»: минимум по выписке не внесён — просрочка. Внесите минимум %2$@ — срок был %3$@"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Корти кредитӣ «%1$@»: ҳадди ақали хисоботи ҳисоб пардохта нашудааст — мӯҳлат гузаштааст. Ҳадди ақали %2$@-ро пардохт кунед — мӯҳлаташ %3$@ буд"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัตรเครดิต «%1$@»: ยังไม่ได้ชำระยอดขั้นต่ำตามใบแจ้งยอด — เกินกำหนดแล้ว ชำระยอดขั้นต่ำ %2$@ — ครบกำหนดเมื่อ %3$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi kartı «%1$@»: ekstrenin asgari ödemesi yapılmadı — gecikmiş. Asgari %2$@ tutarını ödeyin — son ödeme tarihi %3$@ idi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кредитна картка «%1$@»: мінімум за випискою не внесено — прострочення. Внесіть мінімум %2$@ — термін був %3$@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredit kartasi «%1$@»: hisobot bo‘yicha minimal to‘lov amalga oshirilmagan — muddati o‘tgan. Minimal %2$@ to‘lang — muddati %3$@ edi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ tín dụng «%1$@»: chưa thanh toán mức tối thiểu của sao kê — quá hạn. Hãy thanh toán tối thiểu %2$@ — hạn là %3$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信用卡「%1$@」：账单的最低还款额未还 — 已逾期。请还最低还款额 %2$@ — 到期日为 %3$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信用卡「%1$@」：帳單的最低還款額未繳 — 已逾期。請還最低還款額 %2$@ — 到期日為 %3$@"
           }
         }
       }

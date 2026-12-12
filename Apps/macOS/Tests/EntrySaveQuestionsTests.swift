@@ -320,11 +320,13 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     let account = try await make(PaymentMethod(name: "Synthetic cash"), openings: [.rub: rub(1000)])
     let draft = try model(on: account, amount: 250)
     draft.draft.occurredAt = environment.calendar.noon(of: today.adding(days: 365))
-    XCTAssertNil(EntrySaveQuestions.next(
-      for: draft, environment: environment, money: .init(), now: Date(),
-      includeRecordReviews: false))
-    let question = try XCTUnwrap(EntrySaveQuestions.next(
-      for: draft, environment: environment, money: .init(), now: Date()))
+    XCTAssertNil(
+      EntrySaveQuestions.next(
+        for: draft, environment: environment, money: .init(), now: Date(),
+        includeRecordReviews: false))
+    let question = try XCTUnwrap(
+      EntrySaveQuestions.next(
+        for: draft, environment: environment, money: .init(), now: Date()))
     guard case .ahead(let ahead) = question else { return XCTFail("missing year review") }
     let written = try XCTUnwrap(EntrySave.write(draft, environment: environment, store: store))
     XCTAssertNotNil(try environment.transactions?.entry(id: written.entry.id))
@@ -332,10 +334,12 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
       entry: written.entry, draft: TransactionDraft(entry: written.entry), tree: draft.categoryTree)
     XCTAssertTrue(store.apply(review.planChange(ahead, environment: environment)))
     XCTAssertEqual(try environment.planning?.book().scheduled.count, 1)
-    XCTAssertTrue(try environment.transactions?.entry(id: written.entry.id)?.transaction.isDeleted == true)
+    XCTAssertTrue(
+      try environment.transactions?.entry(id: written.entry.id)?.transaction.isDeleted == true)
     store.undo()
     XCTAssertEqual(try environment.planning?.book().scheduled.count, 0)
-    XCTAssertFalse(try XCTUnwrap(environment.transactions?.entry(id: written.entry.id)).transaction.isDeleted)
+    XCTAssertFalse(
+      try XCTUnwrap(environment.transactions?.entry(id: written.entry.id)).transaction.isDeleted)
   }
 
   func testTodayAfterRecordingKeepsTheSameOperationAndAmount() async throws {
@@ -362,9 +366,10 @@ final class EntrySaveQuestionsTests: AccountsScenarioDatabaseCase {
     XCTAssertNil(next.repeatedOperation())
     next.draft.occurredAt = first.draft.occurredAt
     XCTAssertNotNil(next.repeatedOperation())
-    XCTAssertNil(EntrySaveQuestions.next(
-      for: next, environment: environment, money: .init(), now: Date(),
-      includeRecordReviews: false))
+    XCTAssertNil(
+      EntrySaveQuestions.next(
+        for: next, environment: environment, money: .init(), now: Date(),
+        includeRecordReviews: false))
   }
 
 }

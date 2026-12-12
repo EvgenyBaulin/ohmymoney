@@ -540,10 +540,8 @@ struct DetailsPanel: View {
       ForEach(fieldOrder ?? environment.entryFieldOrder, id: \.self) { field in
         rows(for: field)
       }
-      // «За кого» after the fields of the order: Tab from the line reaches the first of them.
-      if model.offersPayingFor || model.payingForWay != nil {
-        payingForRows
-      }
+      // What a person chosen in «На кого» comes to, after the fields of the order.
+      if showsPayingForOutcome { payingForRows }
     }
   }
 
@@ -672,7 +670,7 @@ struct DetailsPanel: View {
           default: rows(for: field)
           }
         }
-        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        if showsPayingForOutcome { payingForRows }
       }
     }
   }
@@ -681,7 +679,7 @@ struct DetailsPanel: View {
     VStack(alignment: .leading, spacing: PhoneEntryPanelMetrics.rowGap) {
       fields {
         accountChargeRow
-        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        if showsPayingForOutcome { payingForRows }
         incomeMonthRows
       }
     }
@@ -695,10 +693,20 @@ struct DetailsPanel: View {
       amountExtras
       categoryExtras
       accountExtras
-      if model.has(.fromPerson) { forWhomRow }
+      if model.has(.fromPerson) || pinnedFields.contains(.forWhom) { forWhomRow }
+      if pinnedFields.contains(.forWhom) && showsPayingForOutcome { payingForRows }
+      if pinnedFields.contains(.event) { eventRow }
+      if macCashbackOutside { cashbackRow }
+      if pinnedFields.contains(.debt) { debtRow }
       goalRow
       incomeMonthRows
     }
+  }
+
+  /// The Mac sheet folds «Кэшбэк» with a figure too (the block opens for it); pinned by the order
+  /// or expected by the rules, it stands outside.
+  private var macCashbackOutside: Bool {
+    pinnedFields.contains(.cashback) || model.expectsCashbackByRules
   }
 
   /// «Дополнительно» of the Mac's sheet: everything the design's pairs do not show — for whom,
@@ -708,12 +716,12 @@ struct DetailsPanel: View {
   private var macAdditionalFields: some View {
     DisclosureGroup(isExpanded: $additionalExpanded) {
       fields {
-        if !model.has(.fromPerson) { forWhomRow }
-        if model.offersPayingFor || model.payingForWay != nil { payingForRows }
+        if !model.has(.fromPerson) && !pinnedFields.contains(.forWhom) { forWhomRow }
+        if showsPayingForOutcome && !pinnedFields.contains(.forWhom) { payingForRows }
         if !phonePlates { currencyRows }
-        if !phonePlates { eventRow }
-        cashbackRow
-        if !phonePlates { debtRow }
+        if !phonePlates && !pinnedFields.contains(.event) { eventRow }
+        if !macCashbackOutside { cashbackRow }
+        if !phonePlates && !pinnedFields.contains(.debt) { debtRow }
         oneOffRow
         taxDeductionRow
         if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 == nil {
@@ -798,46 +806,33 @@ struct DetailsPanel: View {
 
   // MARK: За кого
 
-  /// «За кого»: Себе, За другого, Пополам, Поровну — the people, «Вернёт?», and under them what
-  /// comes of it in plain words (`PayingForRules`).
+  /// No segment «За кого» (questions 74 Б, 75 А, 147 Б; replaces 0334's segment and 0506):
+  /// «На кого» is always there, and a person chosen in it is paid for — «Вернёт ли человек
+  /// деньги?» under it says whether it is owed or a gift. «Пополам» and «Поровну» come from the
+  /// line or the sheet «Делёжка»; what they come to is said here in plain words.
+  private var showsPayingForOutcome: Bool {
+    model.billPayerId != nil
+      || (model.draft.kind == .expense && model.canMarkPaidForSomeone && model.payingFor != .me)
+  }
+
+  /// What the choice of «На кого» or of the line comes to: the question «Вернёт?» for one
+  /// person, the sentence of the shares for «Пополам» and «Поровну» (`PayingForRules`).
   @ViewBuilder
   private var payingForRows: some View {
-    let way = model.shownPayingForWay
-    fieldRow("entry.payingFor") {
-      Picker(
-        selection: Binding(
-          get: { model.shownPayingForWay }, set: { model.choosePayingForWay($0) })
-      ) {
-        ForEach(EntryDraftModel.PayingForWay.allCases, id: \.self) { way in
-          Text(verbatim: t("entry.payingFor.\(way.rawValue)")).tag(way)
-        }
-      } label: {
-        Text(verbatim: t("entry.payingFor"))
-      }
-      .labelsHidden()
-      .modifier(
-        PayingForStyle(arrangement: arrangement, hasRoomForSegments: hasRoomForSegments)
-      )
-      .accessibilityIdentifier("entry.payingFor")
-      .guideTarget("entry.forWhom")
-    }
-    if way != .me {
-      fieldRow(way == .evenly ? "entry.payingFor.people" : "entry.payingFor.person") {
-        payingForPeople(way)
-      }
-    }
-    if way == .somebody {
+    if case .somebody = model.payingFor {
       fieldRow(nil, alone: true) { paysBackBlock }
     } else if let payer = model.people.first(where: { $0.id == model.billPayerId }),
       let recording = model.otherPaidRecording
     {
       fieldRow(nil) {
-        Text(verbatim: environment.language.format(
-          "entry.split.sharing.iOwe", table: "SplitEditor", payer.name,
-          environment.money.exact(recording.draft.amount, currency: model.draft.currency)))
-          .appFont(.caption)
-          .monospacedDigit()
-          .secondaryInk()
+        Text(
+          verbatim: environment.language.format(
+            "entry.split.sharing.iOwe", table: "SplitEditor", payer.name,
+            environment.money.exact(recording.draft.amount, currency: model.draft.currency))
+        )
+        .appFont(.caption)
+        .monospacedDigit()
+        .secondaryInk()
       }
     } else if let sentence = payingForSentence {
       fieldRow(nil) {
@@ -896,42 +891,6 @@ struct DetailsPanel: View {
       case .wide where hasRoomForSegments: content.pickerStyle(.segmented).fixedSize()
       case .wide: content.pickerStyle(.menu).fixedSize()
       case .column: content.pickerStyle(.menu).buttonSizing(.flexible)
-      }
-    }
-  }
-
-  @ViewBuilder
-  private func payingForPeople(_ way: EntryDraftModel.PayingForWay) -> some View {
-    let people = model.payingForPeople
-    let options = model.people.filter { !$0.archived }.map { ($0.id, $0.name) }
-    let slots = way == .evenly ? people.count + 1 : 1
-    buttonRow(spacing: 8).callAsFunction {
-      ForEach(0..<slots, id: \.self) { slot in
-        referencePicker(
-          selection: Binding(
-            get: { slot < people.count ? people[slot] : nil },
-            set: { model.setPayingForPerson($0, slot: slot) }),
-          options: options, adding: .payingFor(slot: slot)
-        )
-        .frame(maxWidth: 160)
-        .accessibilityIdentifier("entry.payingFor.person.\(slot)")
-      }
-    }
-  }
-
-  /// Four ways side by side want about 340 pt in Russian, more than the column has: there they
-  /// are a menu as wide as the column, and in the inspector a menu.
-  private struct PayingForStyle: ViewModifier {
-    let arrangement: Arrangement
-    let hasRoomForSegments: Bool
-
-    func body(content: Content) -> some View {
-      switch arrangement {
-      case .wide where hasRoomForSegments: content.pickerStyle(.segmented)
-      case .wide: content.pickerStyle(.menu)
-      case .column:
-        content.pickerStyle(.menu).buttonSizing(.flexible)
-          .frame(maxWidth: .infinity, alignment: .leading)
       }
     }
   }
@@ -1002,11 +961,11 @@ struct DetailsPanel: View {
     case .quality: qualityRow
     case .forWhom: forWhomRow
     case .place: placeRow
-    case .event: if hasEvent { eventRow }
+    case .event: if eventOutside { eventRow }
     case .account: accountRows
-    case .cashback: if model.draft.cashback != nil { cashbackRow }
+    case .cashback: if cashbackOutside { cashbackRow }
     case .goal: goalRow
-    case .debt: if model.draft.debtId != nil { debtRow }
+    case .debt: if debtOutside { debtRow }
     case .note:
       noteRow
       oneOffRow
@@ -1022,6 +981,22 @@ struct DetailsPanel: View {
 
   private var hasEvent: Bool { model.draft.parts.contains { $0.eventId != nil } }
 
+  /// Question 149 Г: the fields the owner put among the first three of his order are never
+  /// folded into «Дополнительно» — his order (0253) above the fold of question 80 Д.
+  private var pinnedFields: Set<EntryField> {
+    Self.pinnedFields(of: fieldOrder ?? environment.entryFieldOrder)
+  }
+
+  static func pinnedFields(of order: [EntryField]) -> Set<EntryField> { Set(order.prefix(3)) }
+
+  /// The rare fields stand outside the fold when they hold something or are pinned by the
+  /// order; «Кэшбэк» also when the rules of the card expect some (question 149 В).
+  private var eventOutside: Bool { hasEvent || pinnedFields.contains(.event) }
+  private var cashbackOutside: Bool {
+    model.draft.cashback != nil || pinnedFields.contains(.cashback) || model.expectsCashbackByRules
+  }
+  private var debtOutside: Bool { model.draft.debtId != nil || pinnedFields.contains(.debt) }
+
   private var hasWarranty: Bool {
     model.draft.warrantyUntil != nil || model.draft.returnUntil != nil
       || !(model.draft.warrantyWhere ?? "").isEmpty
@@ -1030,9 +1005,9 @@ struct DetailsPanel: View {
   private var additionalFields: some View {
     DisclosureGroup(isExpanded: $additionalExpanded) {
       fields {
-        if !hasEvent { eventRow }
-        if model.draft.cashback == nil { cashbackRow }
-        if model.draft.debtId == nil { debtRow }
+        if !eventOutside { eventRow }
+        if !cashbackOutside { cashbackRow }
+        if !debtOutside { debtRow }
         if model.draft.discountE4 == nil, PurchaseFieldRules.showsDiscount(model.draft) {
           fieldRow(nil) {
             PurchaseFields(
@@ -1084,17 +1059,17 @@ struct DetailsPanel: View {
     if !model.isSplit && model.hasQuality && model.has(.quality) { shown.insert(.quality) }
     if model.has(.fromPerson) {
       shown.insert(.forPerson)
-    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
+    } else if model.has(.forWhom) {
       shown.insert(.forWhom)
     }
     if model.has(.place) { shown.insert(.place) }
-    if model.has(.event) && (hasEvent || additionalExpanded) { shown.insert(.event) }
+    if model.has(.event) && (eventOutside || additionalExpanded) { shown.insert(.event) }
     if model.needsCharge { shown.insert(.charge) }
-    if model.showsCashback && (model.draft.cashback != nil || additionalExpanded) {
+    if model.showsCashback && (cashbackOutside || additionalExpanded) {
       shown.insert(.cashback)
     }
     if showsGoal { shown.insert(.goal) }
-    if showsDebt && (model.draft.debtId != nil || additionalExpanded) { shown.insert(.debt) }
+    if showsDebt && (debtOutside || additionalExpanded) { shown.insert(.debt) }
     if model.draft.kind == .income {
       shown.insert(.incomeMonth)
       if !openExpectations.isEmpty, model.linksExpectedIncome { shown.insert(.expected) }
@@ -1453,18 +1428,12 @@ struct DetailsPanel: View {
         )
         .focused($focus, equals: .forPerson)
       }
-    } else if model.has(.forWhom) && !forWhomIsSaidByPayingFor {
+    } else if model.has(.forWhom) {
       fieldRow(forWhomKey) {
         forWhomPicker(forPartAt: 0, focusing: true)
+          .guideTarget("entry.forWhom")
       }
     }
-  }
-
-  /// «За кого» above already names the people when the expense is paid for somebody: a second
-  /// «На кого» under it would say the same thing twice. For «Себе» it stays, to tell which of
-  /// my own groups the money went to.
-  private var forWhomIsSaidByPayingFor: Bool {
-    model.offersPayingFor && model.shownPayingForWay != .me
   }
 
   @ViewBuilder
@@ -2663,19 +2632,25 @@ struct DetailsPanel: View {
     Binding(
       get: {
         if let id = part.wrappedValue.forPersonId { return .person(id) }
+        // Paid for somebody who pays it back: the person is the part's debtor.
+        if !model.isSplit, part.wrappedValue.reimbursable,
+          let id = part.wrappedValue.debtorPersonId
+        {
+          return .person(id)
+        }
         return .group(part.wrappedValue.forWhom)
       },
       set: { choice in
         model.appleHintWasEdited(.forWhom)
         switch choice {
         case .group(let value):
-          guard value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
+          guard
+            value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil
+              || (!model.isSplit && part.wrappedValue.debtorPersonId != nil)
           else { return }
-          part.wrappedValue.forWhom = value
-          part.wrappedValue.forPersonId = nil
+          model.setRecipient(group: value, person: nil, part: index)
         case .person(let id):
-          part.wrappedValue.forWhom = .other
-          part.wrappedValue.forPersonId = id
+          model.setRecipient(group: .other, person: id, part: index)
         case .add:
           model.adding = .person(part: index)
         }

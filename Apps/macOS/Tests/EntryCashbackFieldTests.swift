@@ -45,6 +45,7 @@ final class EntryCashbackFieldTests: XCTestCase {
       "the month's rule of «Кафе и рестораны»")
     XCTAssertEqual(model.cashbackContext.holderName, "Т-Банк › Black")
     XCTAssertNil(model.draft.cashback, "an expectation is no figure of the operation")
+    XCTAssertTrue(model.expectsCashbackByRules, "shown at once, not folded (149 В)")
     let saved = try book.save(model)
     XCTAssertNil(try book.stored(saved.id)?.transaction.cashback)
 
@@ -54,6 +55,7 @@ final class EntryCashbackFieldTests: XCTestCase {
     try book.enter("кофе 350 т-банк", into: account)
     XCTAssertEqual(account.cashbackHolder, .account(book.tBank.id))
     XCTAssertNil(account.cashbackExpectation)
+    XCTAssertFalse(account.expectsCashbackByRules)
     XCTAssertEqual(account.cashbackContext.holderName, "Т-Банк")
   }
 
@@ -289,7 +291,8 @@ final class EntryCashbackFieldTests: XCTestCase {
   }
 
   /// In the window: the panel shows «Кэшбэк» with what the rules of the main account expect as
-  /// its placeholder — in whole rubles, as a new account rounds.
+  /// its placeholder — in whole rubles, as a new account rounds —, without opening
+  /// «Дополнительно».
   func testThePanelShowsTheCashbackRow() async throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let book = try XCTUnwrap(self.book)
@@ -307,11 +310,7 @@ final class EntryCashbackFieldTests: XCTestCase {
     self.host = host
     try host.type("350", into: try host.field(prompt: "0"))
     host.settle()
-    // The expected cashback is no value yet, so «Кэшбэк» waits in «Дополнительно».
-    let additional = try XCTUnwrap(
-      WindowAccessibility.element(identified: "entry.additional", in: host.window))
-    WindowAccessibility.press(additional)
-    host.settle()
+    // What the rules expect is shown at once, not folded into «Дополнительно» (question 149 В).
     // «Сбер» is the main account: its 0.5 % of 350 ₽ is 1.75, which it rounds to 2.
     XCTAssertNoThrow(try host.field(prompt: "≈ 2"), "the placeholder says the expectation")
   }

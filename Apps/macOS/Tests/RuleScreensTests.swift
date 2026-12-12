@@ -316,10 +316,14 @@ final class RuleScreensTests: XCTestCase {
     let archivedPlace = Place(name: "Closed shop", archived: true)
     let archivedAccount = PaymentMethod(name: "Closed account", archived: true)
     let cases: [([RuleCondition], RuleProblem)] = [
-      ([.amountAbove(AmountE4(whole: 1_000)), .amountBelow(AmountE4(whole: 500))],
-        .contradictoryAmounts),
-      ([.amountAbove(AmountE4(whole: 500)), .amountBelow(AmountE4(whole: 500))],
-        .contradictoryAmounts),
+      (
+        [.amountAbove(AmountE4(whole: 1_000)), .amountBelow(AmountE4(whole: 500))],
+        .contradictoryAmounts
+      ),
+      (
+        [.amountAbove(AmountE4(whole: 500)), .amountBelow(AmountE4(whole: 500))],
+        .contradictoryAmounts
+      ),
       ([.kind(.expense), .kind(.income)], .contradictoryKinds),
       ([.amountBelow(.zero)], .impossibleAmount),
       ([.place(archivedPlace.id)], .retiredPlace(archivedPlace.id)),
@@ -328,7 +332,8 @@ final class RuleScreensTests: XCTestCase {
     for choice in [AppLanguage.Choice.russian, .english] {
       let env = environment(choice)
       for (conditions, problem) in cases {
-        let rule = Rule(name: "Synthetic rule", conditions: conditions, actions: [.setQuality(.bad)])
+        let rule = Rule(
+          name: "Synthetic rule", conditions: conditions, actions: [.setQuality(.bad)])
         let dataset = Dataset(
           places: [archivedPlace], paymentMethods: [archivedAccount], rules: [rule])
         let compute = ComputeStore(calendar: .utc, rebuildsInline: true)
@@ -369,11 +374,13 @@ final class RuleScreensTests: XCTestCase {
                 && WindowAccessibility.text(of: $0).contains(expected)
             }, "Missing problem in view \(index): \(expected)")
           if index == 0 {
-            let save = try XCTUnwrap(elements.first {
-              WindowAccessibility.attribute($0, "accessibilityRole") as? String == "AXButton"
-                && WindowAccessibility.text(of: $0) == env.language("action.save")
-            })
-            XCTAssertEqual(WindowAccessibility.attribute(save, "isAccessibilityEnabled") as? Bool, false)
+            let save = try XCTUnwrap(
+              elements.first {
+                WindowAccessibility.attribute($0, "accessibilityRole") as? String == "AXButton"
+                  && WindowAccessibility.text(of: $0) == env.language("action.save")
+              })
+            XCTAssertEqual(
+              WindowAccessibility.attribute(save, "isAccessibilityEnabled") as? Bool, false)
           }
         }
       }
