@@ -92,6 +92,7 @@ struct EntrySettingsView: View {
           isOn: Binding(
             get: { environment.entryChipsShown }, set: { environment.entryChipsShown = $0 })
         )
+        .phoneToggleRow()
         .accessibilityIdentifier("settings.entry.chips")
         Toggle(
           t("settings.entry.historyHints"),
@@ -99,6 +100,7 @@ struct EntrySettingsView: View {
             get: { environment.entryHistoryHintsShown },
             set: { environment.entryHistoryHintsShown = $0 })
         )
+        .phoneToggleRow()
         .accessibilityIdentifier("settings.entry.historyHints")
         hint("settings.entry.hintsHint")
       #endif
@@ -177,6 +179,7 @@ struct EntrySettingsView: View {
           set: { environment.entryAppleHintsEnabled = $0 })
       )
       .disabled(availability != .available)
+      .phoneToggleRow()
       .accessibilityIdentifier("settings.entry.appleHints")
       if let key { hint(key) }
     }
@@ -327,6 +330,18 @@ struct EntryStyleWords: Equatable {
       UIDevice.current.userInterfaceIdiom == .pad
     #else
       false
+    #endif
+  }
+}
+
+extension View {
+  /// A switch row on a phone keeps the 44 pt touch height the plain stack would not give it.
+  @ViewBuilder
+  fileprivate func phoneToggleRow() -> some View {
+    #if os(iOS)
+      frame(minHeight: 44)
+    #else
+      self
     #endif
   }
 }
