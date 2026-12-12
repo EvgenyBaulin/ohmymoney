@@ -135,7 +135,7 @@ struct ReferenceBooksView: View {
     Toggle(isOn: $showsArchive) {
       Text(verbatim: t("references.showArchive"))
     }
-    .toggleStyle(.checkbox)
+    .neutralCheckbox()
   }
 
   private var formLayout: some View {
@@ -1040,7 +1040,7 @@ enum ReferenceNames {
             Toggle(isOn: $showsArchive) {
               Text(verbatim: t("references.showArchive"))
             }
-            .toggleStyle(.checkbox)
+            .neutralCheckbox()
           }
           macRows
           macDetail

@@ -158,7 +158,7 @@ struct CategoriesSettingsView: View {
         Toggle(isOn: $showsArchived) {
           Text(verbatim: environment.language("categories.showArchived", table: "Settings"))
         }
-        .toggleStyle(.checkbox)
+        .neutralCheckbox()
         .fixedSizeUnlessLargeText()
         .onChange(of: showsArchived) { _, _ in reload() }
       }

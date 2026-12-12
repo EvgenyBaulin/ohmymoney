@@ -35,6 +35,9 @@ struct TripSummaryView: View {
       HStack {
         Spacer()
         Button(environment.language("action.ok")) { dismiss() }
+          #if os(macOS)
+            .neutralActionButton()
+          #endif
           .keyboardShortcut(.defaultAction)
           .accessibilityIdentifier("travel.summary.done")
       }
@@ -143,7 +146,7 @@ struct TripSummaryView: View {
           Text(verbatim: TravelText.t("travel.summary.export", environment))
             .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
+        .neutralActionButton()
         .disabled(files() == nil)
         .accessibilityIdentifier("travel.summary.export")
       }

@@ -34,14 +34,14 @@ struct EntrySettingsView: View {
         // The design's card (Figma 61:29927): rows of 16 × 11, name 13 medium, switch at the right.
         SettingsCard {
           SettingsCardRow(title: t(words.label), compact: true) {
-            Picker(
+            FieldMenu(
               selection: Binding(
-                get: { environment.entryStyle }, set: { environment.entryStyle = $0 })
+                get: { environment.entryStyle }, set: { environment.entryStyle = $0 }),
+              title: t(environment.entryStyle == .line ? words.line : words.form),
+              label: t(words.label), plated: true
             ) {
               choice(words.line, detail: words.lineDetail).tag(EntryStyle.line)
               choice(words.form, detail: words.formDetail).tag(EntryStyle.form)
-            } label: {
-              Text(verbatim: t(words.label))
             }
             .labelsHidden()
             .fixedSize()

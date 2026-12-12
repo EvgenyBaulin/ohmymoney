@@ -69,8 +69,7 @@ struct AccountColumns<Leading: View, Trailing: View, Stacked: View>: View {
   }
 }
 
-/// «Перевод…», «Сверить…», «Изменить…» as a row of equal buttons: the first stands out, the
-/// others are quiet. The words carry the meaning; the prominence only says which comes first.
+/// Account actions share the neutral Mac plate so native accent chrome cannot darken them.
 struct AccountActionRow: View {
   struct Action: Identifiable {
     var id: String
@@ -97,9 +96,13 @@ struct AccountActionRow: View {
         .controlSize(.large)
         .accessibilityIdentifier(action.id)
         if position == 0 {
-          button.buttonStyle(.borderedProminent)
+          #if os(macOS)
+            button.neutralActionButton()
+          #else
+            button.buttonStyle(.borderedProminent)
+          #endif
         } else {
-          button.buttonStyle(.bordered)
+          button.neutralActionButton()
         }
       }
     }
