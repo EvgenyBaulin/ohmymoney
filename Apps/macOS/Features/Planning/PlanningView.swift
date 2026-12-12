@@ -210,7 +210,9 @@ struct PlanningView: View {
   ) -> some View {
     Group {
       if let figures = snapshot.flatMap({ Self.freeFigures($0, picked: picked, environment) }) {
-        if compact && LayoutIdiom.resolved(idiom) != .pad {
+        if LayoutIdiom.resolved(idiom) == .pad {
+          PlanningPadFreeCard(figures: figures) { showsFree = true }
+        } else if compact {
           PlanningFreeLine(figures: figures, phoneDesign: phoneDesign) { showsFree = true }
             .padding(
               .top,
@@ -244,7 +246,7 @@ struct PlanningView: View {
           }
           if !editing {
             ForEach(columns[0], id: \.self) { block in
-              card(block, snapshot: snapshot, free: free)
+              card(block, snapshot: snapshot, free: free, padCompact: block == .limits)
             }
           }
         }
@@ -411,7 +413,7 @@ struct PlanningView: View {
 
   private func card(
     _ block: PlanningBlock, snapshot: DataSnapshot?, free: FreeMoney?, macWide: Bool = false,
-    padCombined: Bool = false
+    padCombined: Bool = false, padCompact: Bool = false
   )
     -> some View
   {
@@ -432,7 +434,7 @@ struct PlanningView: View {
         }),
       showAll: tab == .all ? PlanningTab.tab(of: block).map { target in { tab = target } } : nil
     ) {
-      content(of: block, macWide: macWide || padCombined)
+      content(of: block, macWide: macWide || padCombined || padCompact)
     }
   }
 

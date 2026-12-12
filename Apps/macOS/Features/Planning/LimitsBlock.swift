@@ -61,7 +61,11 @@ struct LimitsBlock: View {
             }
           }
           ForEach(ranked.shown, id: \.budget.id) { line in
-            if macCompact {
+            if macCompact && LayoutIdiom.resolved(idiom) == .pad {
+              PlanningPadLimitRow(
+                line: line, tree: snapshot.ledger.tree,
+                edit: { sheet = .budget($0) }, delete: { deleting = $0 })
+            } else if macCompact {
               PlanningMacLimitRow(
                 line: line, tree: snapshot.ledger.tree,
                 edit: { sheet = .budget($0) }, delete: { deleting = $0 })
@@ -125,6 +129,70 @@ struct LimitsBlock: View {
   }
 
   private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+}
+
+/// A limit of the tablet's card (Figma 5:76539): the name, at its right the spent and the limit
+/// with the word of the status — in red, with a «▲», when it is over — and a bar of the share.
+struct PlanningPadLimitRow: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  let line: LimitLine
+  let tree: CategoryTree
+  let edit: (Budget) -> Void
+  let delete: (Budget) -> Void
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: PlanningMetrics.padLimitGap) {
+      HStack(alignment: .firstTextBaseline, spacing: PlanningMetrics.padLimitGap) {
+        Text(verbatim: PlanningText.limitName(line.budget, tree: tree, environment))
+          .appFont(.system(size: PlanningMetrics.padLimitNameSize, weight: .medium))
+          .foregroundStyle(theme.contentPrimary)
+          .lineLimit(1)
+          .frame(maxWidth: .infinity, alignment: .leading)
+        Text(verbatim: figure)
+          .appFont(
+            .system(
+              size: PlanningMetrics.padLimitFigureSize,
+              weight: line.status == .over ? .semibold : .regular
+            ).monospacedDigit()
+          )
+          .foregroundStyle(line.status == .over ? theme.statusNegative : theme.contentSecondary)
+          .lineLimit(1)
+          .fixedSize()
+      }
+      let share = min(max(line.spentShareBp ?? 0, 0), 10_000)
+      RoundedRectangle(cornerRadius: PlanningMetrics.padLimitBarRadius)
+        .fill(theme.fillNeutral)
+        .overlay {
+          ProportionalRow(weights: [share, 10_000 - share]) {
+            RoundedRectangle(cornerRadius: PlanningMetrics.padLimitBarRadius).fill(ink)
+            Color.clear
+          }
+        }
+        .frame(height: PlanningMetrics.padLimitBarHeight)
+        .accessibilityHidden(true)
+    }
+    .accessibilityElement(children: .combine)
+    .accessibilityIdentifier("planning.pad.limit.row.\(line.budget.id)")
+    .contextMenu {
+      Button(environment.language("action.edit")) { edit(line.budget) }
+      Button(environment.language("action.delete")) { delete(line.budget) }
+    }
+  }
+
+  private var figure: String {
+    (line.status == .over ? "\u{25B2} " : "")
+      + environment.money.roundedRatio(line.spent, of: line.available) + " \u{00B7} "
+      + PlanningText.statusWord(line.status, environment)
+  }
+
+  private var ink: Color {
+    switch line.status {
+    case .over: theme.statusNegative
+    case .warning: theme.contentWarning
+    case .ok: theme.accentDefault
+    }
+  }
 }
 
 /// The compact Mac row: the spent amount, limit, bar and a word and symbol for its status.

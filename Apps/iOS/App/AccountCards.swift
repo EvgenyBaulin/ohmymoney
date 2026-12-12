@@ -26,6 +26,42 @@ enum AccountCardsMetrics {
   static let detailSize: CGFloat = 11  // Figma 5:7278
   static let detailGap: CGFloat = 1  // Figma 5:7278
   static let touchHeight: CGFloat = 44  // Figma 5:7278, expanded hit area
+
+  // The tablet's two columns of cards (Figma 5:77074).
+  static let padHeroSize: CGFloat = 34  // Figma 5:77084
+  static let padHeroFreeOpacity = 0.75  // Figma 5:77086
+  /// The weight of the hero card against a row of a group card, to share the cards between the
+  /// columns: the hero is about as tall as three rows.
+  static let padHeroRows = 3  // Figma 5:77082
+  /// The «+» of the header: 34 tall as the header's button row, 44 to touch.
+  static let padMenuSize: CGFloat = 34  // Figma 5:77076
+}
+
+/// Which cards stand in which column of the tablet's page: the hero opens the left column, and
+/// every next card goes under the shorter column (a row counts one, a heading one), the left one
+/// when they are level — as the design lays «Накопления» under the hero and «Основные» and
+/// «Не в сводке» in the right column.
+enum PadAccountColumns {
+  /// `rows` is the number of accounts of each group card, in order; the result holds the indexes
+  /// of the cards of the left and the right column.
+  static func deal(rows: [Int], heroRows: Int = AccountCardsMetrics.padHeroRows) -> (
+    left: [Int], right: [Int]
+  ) {
+    var left: [Int] = []
+    var right: [Int] = []
+    var leftHeight = heroRows
+    var rightHeight = 0
+    for (index, count) in rows.enumerated() {
+      if leftHeight <= rightHeight {
+        left.append(index)
+        leftHeight += count + 1
+      } else {
+        right.append(index)
+        rightHeight += count + 1
+      }
+    }
+    return (left, right)
+  }
 }
 
 /// The ordered snapshot is retained so grouping cannot reorder accounts.
@@ -42,8 +78,11 @@ struct AccountCardsSection: View {
   @Environment(\.appTheme) private var theme
   let model: AccountsSidebarModel
   @Binding var selection: SidebarItem
+  /// The tablet's page: the cards of the design on a page of their own, not rows of a list.
+  var pad = false
 
   @State private var banks: [UUID: String] = [:]
+  @State private var width: CGFloat = 0
 
   private func t(_ key: String) -> String { environment.language(key, table: AccountText.table) }
   private var actions: AccountActions { AccountActions(environment: environment, store: store) }
@@ -62,28 +101,248 @@ struct AccountCardsSection: View {
       snapshot?.sections.flatMap(\.accounts).map(\.account) ?? [],
       locale: environment.language.locale)
     Group {
-      addRow(live: live)
-      if let snapshot, !snapshot.sections.isEmpty {
-        totalCard(snapshot)
-        ForEach(snapshot.sections.filter(\.inSummary), id: \.sidebarId) { section in
-          groupCard([section], live: live, snapshot: snapshot)
+      if pad {
+        padPage(snapshot, live: live)
+      } else {
+        Group {
+          addRow(live: live)
+          if let snapshot, !snapshot.sections.isEmpty {
+            totalCard(snapshot)
+            ForEach(snapshot.sections.filter(\.inSummary), id: \.sidebarId) { section in
+              groupCard([section], live: live, snapshot: snapshot)
+            }
+            if !snapshot.excluded.isEmpty {
+              groupCard(snapshot.excluded, live: live, snapshot: snapshot)
+            }
+          }
+          HiddenAccountsRow()
         }
-        if !snapshot.excluded.isEmpty {
-          groupCard(snapshot.excluded, live: live, snapshot: snapshot)
-        }
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+        .listRowInsets(
+          EdgeInsets(
+            top: AccountCardsMetrics.cardGap / 2, leading: PhoneMetrics.screenMargin,
+            bottom: AccountCardsMetrics.cardGap / 2, trailing: PhoneMetrics.screenMargin)
+        )
       }
-      HiddenAccountsRow()
     }
-    .listRowBackground(Color.clear)
-    .listRowSeparator(.hidden)
-    .listRowInsets(
-      EdgeInsets(
-        top: AccountCardsMetrics.cardGap / 2, leading: PhoneMetrics.screenMargin,
-        bottom: AccountCardsMetrics.cardGap / 2, trailing: PhoneMetrics.screenMargin)
-    )
     .task(id: compute.generation) {
       banks = Dictionary(
         actions.banks.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+    }
+  }
+
+  // MARK: The tablet's page
+
+  private func padPage(_ snapshot: AccountsSnapshot?, live: [PaymentMethod]) -> some View {
+    SectionPage {
+      VStack(alignment: .leading, spacing: SectionMetrics.headerToContent) {
+        SectionHeader(
+          title: t("accounts.section.accounts") + " \u{00B7} " + t("sidebar.total"),
+          identifier: "accounts.title",
+          primary: (
+            environment.language("operations.new", table: "Transactions"),
+            "accounts.newOperation",
+            { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
+          ),
+          trailing: AnyView(addMenu(live: live, size: AccountCardsMetrics.padMenuSize)))
+        if let snapshot, !snapshot.sections.isEmpty {
+          padColumns(snapshot, live: live)
+        }
+        HiddenAccountsRow()
+      }
+      .measuredWidth($width)
+    }
+    .accessibilityIdentifier("accounts.pad")
+  }
+
+  @ViewBuilder
+  private func padColumns(_ snapshot: AccountsSnapshot, live: [PaymentMethod]) -> some View {
+    let groups: [[AccountsSnapshot.Section]] =
+      snapshot.sections.filter(\.inSummary).map { [$0] }
+      + (snapshot.excluded.isEmpty ? [] : [snapshot.excluded])
+    let dealt = PadAccountColumns.deal(
+      rows: groups.map { AccountCardsOrder.accounts(in: $0).count })
+    let hero = padHero(snapshot)
+    if CapitalLayout.columns(forContent: width, idiom: .pad) == 2 {
+      let widths = CapitalLayout.columnWidths(forContent: width, idiom: .pad)
+      HStack(alignment: .top, spacing: SectionMetrics.columnGap(.pad)) {
+        VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+          hero
+          padCards(groups, dealt.left, live, snapshot)
+        }
+        .frame(width: width > 0 ? widths.0 : nil, alignment: .topLeading)
+        VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+          padCards(groups, dealt.right, live, snapshot)
+        }
+        .frame(width: width > 0 ? widths.1 : nil, alignment: .topLeading)
+      }
+    } else {
+      VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+        hero
+        padCards(groups, Array(groups.indices), live, snapshot)
+      }
+    }
+  }
+
+  private func padCards(
+    _ groups: [[AccountsSnapshot.Section]], _ indexes: [Int], _ live: [PaymentMethod],
+    _ snapshot: AccountsSnapshot
+  ) -> some View {
+    ForEach(indexes, id: \.self) { index in
+      padGroupCard(groups[index], live: live, snapshot: snapshot)
+    }
+  }
+
+  /// «Всего на счетах» as the design draws it on a tablet: a card of the page, not a gradient.
+  private func padHero(_ snapshot: AccountsSnapshot) -> some View {
+    let missing = snapshot.inSummaryWithoutRate
+    let free = compute.snapshot.flatMap {
+      PlanningView.freeFigures($0, picked: nil, environment)?.main.figure
+    }
+    let shape = RoundedRectangle(cornerRadius: SectionMetrics.cardRadius)
+    return Button {
+      selection = .allAccounts
+    } label: {
+      VStack(alignment: .leading, spacing: AccountCardsMetrics.heroGap) {
+        Text(verbatim: t("accounts.summary.total"))
+          .appFont(.system(size: AccountCardsMetrics.captionSize, weight: .medium))
+          .opacity(AccountCardsMetrics.heroLabelOpacity)
+        Text(verbatim: snapshot.inSummaryTotalRub.map { environment.money.rounded($0) } ?? "—")
+          .appFont(.system(size: AccountCardsMetrics.padHeroSize, weight: .semibold).monospacedDigit())
+          .foregroundStyle(theme.contentPrimary)
+          .lineLimit(1)
+          .minimumScaleFactor(0.6)
+        Text(
+          verbatim: environment.format(
+            "accounts.summary.currencies", table: AccountText.table, summaryCurrencies(snapshot))
+        )
+        .appFont(.system(size: AccountCardsMetrics.captionSize))
+        .opacity(AccountCardsMetrics.heroCaptionOpacity)
+        if compute.snapshot?.coveredAccounts?.partHidden == true {
+          Text(verbatim: environment.language("privacy.partHidden", table: "PrivacyScreens"))
+            .appFont(.system(size: AccountCardsMetrics.captionSize))
+            .opacity(AccountCardsMetrics.heroCaptionOpacity)
+        }
+        if !missing.isEmpty {
+          Text(verbatim: withoutRate(missing.map(\.code).joined(separator: ", ")))
+            .appFont(.system(size: AccountCardsMetrics.captionSize))
+            .opacity(AccountCardsMetrics.heroCaptionOpacity)
+        }
+        if let free {
+          Text(
+            verbatim: environment.language("why.free.main", table: "Overview") + " " + free
+          )
+          .appFont(.system(size: AccountCardsMetrics.detailSize))
+          .opacity(AccountCardsMetrics.padHeroFreeOpacity)
+        }
+      }
+      .foregroundStyle(theme.contentSecondary)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(AccountCardsMetrics.heroPadding + SectionMetrics.cardEdge)
+      .background(theme.surfaceCard, in: shape)
+      .overlay { shape.strokeBorder(Color(theme.palette.borderCard), lineWidth: SectionMetrics.cardEdge) }
+      .contentShape(shape)
+    }
+    .buttonStyle(.plain)
+    .accessibilityElement(children: .combine)
+    .accessibilityIdentifier("accounts.total")
+  }
+
+  /// A group of the page: its name and what it holds over the rows of its accounts, which carry
+  /// the badge of their kind (the card, the cash, the account) as the design's rows do.
+  private func padGroupCard(
+    _ sections: [AccountsSnapshot.Section], live: [PaymentMethod], snapshot: AccountsSnapshot
+  ) -> some View {
+    let included = sections.first?.inSummary == true
+    let lines = AccountCardsOrder.accounts(in: sections)
+    let group = included ? sections.first?.group : nil
+    let heading = padHeading(sections, included: included, lines: lines)
+    return VStack(alignment: .leading, spacing: SectionMetrics.cardGap) {
+      if let group {
+        Button {
+          selection = .group(group.id)
+        } label: {
+          heading.phoneTouchLabel(height: SectionMetrics.rowHeight(.pad))
+        }
+        .buttonStyle(.plain)
+        .phoneTouchLayout(height: SectionMetrics.rowHeight(.pad))
+        .contextMenu { groupMenu(group, holdsMain: lines.contains { $0.account.isDefault }) }
+      } else {
+        heading
+      }
+      ForEach(lines, id: \.account.id) { line in
+        padRow(line, live: live, snapshot: snapshot)
+      }
+    }
+    .sectionCard()
+    .accessibilityIdentifier(
+      "accounts.group.\(included ? sections.first?.group?.id.uuidString ?? "ungrouped" : "excluded")"
+    )
+  }
+
+  private func padHeading(
+    _ sections: [AccountsSnapshot.Section], included: Bool, lines: [AccountsSnapshot.AccountLine]
+  ) -> some View {
+    let section = sections.first
+    let name =
+      included
+      ? (section?.group?.name ?? environment.language("tree.noGroup", table: EntryLinks.table))
+      : Self.sentence(t("sidebar.excluded"))
+    let total = included ? section?.totalRub.map { environment.money.rounded($0) } : nil
+    return SectionCardHeader(
+      title: name,
+      caption: environment.format("accounts.group.count", table: AccountText.table, lines.count)
+        + (total.map { " \u{00B7} \($0)" } ?? ""))
+  }
+
+  private func padRow(
+    _ line: AccountsSnapshot.AccountLine, live: [PaymentMethod], snapshot: AccountsSnapshot
+  ) -> some View {
+    let account = line.account
+    let figure =
+      account.isBorrowed
+      ? SidebarFigure.borrowed(account, snapshot: compute.snapshot, environment: environment)
+      : SidebarFigure.of(line, money: environment.money, words: t, withoutRate: withoutRate)
+    let negative = line.totalRub.map { $0 < .zero } ?? false
+    let tint = Self.badgeTint(of: account, negative: negative, theme: theme)
+    let design = LayoutIdiom.pad
+    return Button {
+      selection = .account(account.id)
+    } label: {
+      SectionRow(
+        badge: SectionBadge(
+          symbol: Self.badgeSymbol(of: account), tint: tint.ink, fill: tint.fill),
+        title: account.name,
+        detail: figure.caption
+          ?? [account.bankId.flatMap { banks[$0] }, t(AccountText.kindKey(account.kind))]
+          .compactMap { $0 }.joined(separator: " \u{00B7} "),
+        figure: figure.main,
+        figureInk: negative ? theme.statusNegative : theme.contentPrimary
+      )
+      .phoneTouchLabel(height: SectionMetrics.rowHeight(design))
+    }
+    .buttonStyle(.plain)
+    .phoneTouchLayout(height: SectionMetrics.rowHeight(design))
+    .contextMenu { accountMenu(account, live: live, snapshot: snapshot) }
+  }
+
+  /// The glyph of a row's badge: the card for a card, the wallet for cash and accounts.
+  static func badgeSymbol(of account: PaymentMethod) -> String {
+    account.kind == .card ? "creditcard" : "wallet.bifold"
+  }
+
+  /// The colours of a badge, by what the account is, never by its name: a debt red, the main
+  /// card the accent, a card green, cash grey, an account green.
+  static func badgeTint(
+    of account: PaymentMethod, negative: Bool, theme: AppThemeColors
+  ) -> (ink: Color, fill: Color) {
+    if negative { return (theme.statusNegative, theme.statusNegativeTint) }
+    if account.isDefault { return (theme.accentDefault, theme.accentTint) }
+    switch account.kind {
+    case .card: return (theme.chart2, theme.chart2Tint)
+    case .cash: return (theme.contentSecondary, theme.contentSecondaryTint)
+    case .account, .other: return (theme.statusPositive, theme.statusPositiveTint)
     }
   }
 
@@ -92,6 +351,12 @@ struct AccountCardsSection: View {
   private func addRow(live: [PaymentMethod]) -> some View {
     HStack {
       Spacer()
+      addMenu(live: live, size: 44)
+    }
+  }
+
+  private func addMenu(live: [PaymentMethod], size: CGFloat) -> some View {
+    Group {
       Menu {
         Button(t("accounts.newAccount")) { model.sheet = .account(nil) }
         Button(t("accounts.newGroup")) { model.sheet = .group(nil) }
@@ -102,11 +367,13 @@ struct AccountCardsSection: View {
       } label: {
         Image(systemName: "plus")
           .appFont(.title3)
-          .frame(width: 44, height: 44)
+          .frame(width: size, height: size)
           .background(Color(theme.palette.surfaceCard), in: .circle)
           .overlay { Circle().strokeBorder(Color(theme.palette.borderCard), lineWidth: 0.5) }
+          .phoneTouchLabel(height: size, width: size)
           .accessibilityLabel(Text(verbatim: t("sidebar.add")))
       }
+      .phoneTouchLayout(height: size, width: size)
       .accessibilityIdentifier("sidebar.accounts.add")
     }
   }

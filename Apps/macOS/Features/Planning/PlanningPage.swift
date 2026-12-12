@@ -30,6 +30,22 @@ enum PlanningMetrics {
   }
 
   static let padColumnGap: CGFloat = 20  // Figma 5:76511
+  /// The card of the free sum on a tablet: 18 inside its edge, 5 between its lines; the label
+  /// and the line under the figure 12, the figure 34, the deductions 11 (Figma 5:76519).
+  static let padFreeInset: CGFloat = 18  // Figma 5:76519
+  static let padFreeGap: CGFloat = 5  // Figma 5:76519
+  static let padFreeWordsSize: CGFloat = 12  // Figma 5:76520
+  static let padFreeFigureSize: CGFloat = 34  // Figma 5:76521
+  static let padFreeDeductionsSize: CGFloat = 11  // Figma 5:76523
+  static let padFreeLabelOpacity = 0.8  // Figma 5:76520
+  static let padFreeSpanOpacity = 0.85  // Figma 5:76522
+  static let padFreeDeductionsOpacity = 0.75  // Figma 5:76523
+  /// A limit on a tablet: name and figures on a row, 6 apart, over a bar 8 tall rounded 4.
+  static let padLimitGap: CGFloat = 6  // Figma 5:76539
+  static let padLimitBarHeight: CGFloat = 8  // Figma 5:76543
+  static let padLimitBarRadius: CGFloat = 4  // Figma 5:76543
+  static let padLimitNameSize: CGFloat = 13  // Figma 5:76541
+  static let padLimitFigureSize: CGFloat = 11  // Figma 5:76542
   /// Below this content width (a Split View third) the two columns of 5:76511 do not fit.
   static let padTwoColumnsFrom: CGFloat = 560
   static let padLeftColumnShare: CGFloat = 448.43316650390625 / 1_032  // Figma 5:76511
@@ -692,6 +708,11 @@ struct PlanningFreeFigures: Equatable {
   var recovery: String? = nil
   /// The one line a phone shows instead of the card: «Сейчас свободно 41 600 ₽ · до 1 386 ₽/день».
   var line: String
+  /// The tablet's card (Figma 5:76519): «Можно тратить сейчас», what the figure counts to, and
+  /// what was taken off it — «− платежи 32 100 · − цели 18 000 · − налог ≈ 4 200».
+  var padLabel = ""
+  var padSpan = ""
+  var padDeductions = ""
 
   /// `horizon` is the owner's when the screen shows the configured free sum, nil when a day
   /// was picked in the block of the free sum. `nil` while nothing is counted.
@@ -787,12 +808,86 @@ struct PlanningFreeFigures: Equatable {
       ? "\(title) \(figure)\n\(recovery)"
       : "\(title) \(figure) · "
         + environment.format("layout.free.phoneDaily", table: "Planning", daily)
+    // What the figure had taken off it, in the words the page already has for its blocks.
+    func taken(_ keys: [String]) -> AmountE4 {
+      free.lines.filter { keys.contains($0.key) }.reduce(AmountE4.zero) { $0 + $1.amount }
+    }
+    func whole(_ amount: AmountE4) -> String {
+      money.hidesAmounts
+        ? money.rounded(amount)
+        : money.number(DecimalMath.round(amount.decimal, scale: 0), fractionDigits: 0...0)
+    }
+    func word(_ key: String) -> String { t(key).lowercased(with: environment.language.locale) }
+    var deductions: [String] = []
+    let payments = taken([FreeMoney.Key.scheduled, FreeMoney.Key.debts])
+    if payments > .zero {
+      deductions.append(
+        PlanningText.sign(false) + " " + word("layout.block.payments") + " " + whole(payments))
+    }
+    let goals = taken([FreeMoney.Key.goalPlans])
+    if goals > .zero {
+      deductions.append(
+        PlanningText.sign(false) + " " + word("layout.tab.goals") + " " + whole(goals))
+    }
+    if tax > .zero {
+      deductions.append(
+        PlanningText.sign(false) + " " + word("scheduled.npd.symbol") + " ≈ " + whole(tax))
+    }
     return PlanningFreeFigures(
       title: title,
       main: Figure(
         figure: figure, words: free.dailyReductionRubles == nil ? span + reserve : span, id: "free"),
       columns: columns, metrics: metrics, hint: t("layout.free.hint"),
-      recovery: free.dailyReductionRubles == nil ? nil : recovery, line: line)
+      recovery: free.dailyReductionRubles == nil ? nil : recovery, line: line,
+      padLabel: environment.language("why.free.main", table: "Overview"), padSpan: span,
+      padDeductions: deductions.joined(separator: " \u{00B7} "))
+  }
+}
+
+/// The card at the top of the tablet's Planning (Figma 5:76519): «Можно тратить сейчас», the
+/// figure, what it counts to and what was taken off it. A tap opens the whole block of the free
+/// sum, where the day, the daily guide, the cushion and every line are.
+struct PlanningPadFreeCard: View {
+  @Environment(\.appTheme) private var theme
+  let figures: PlanningFreeFigures
+  let open: () -> Void
+
+  var body: some View {
+    Button(action: open) {
+      VStack(alignment: .leading, spacing: PlanningMetrics.padFreeGap) {
+        Text(verbatim: figures.padLabel)
+          .appFont(.system(size: PlanningMetrics.padFreeWordsSize, weight: .medium))
+          .opacity(PlanningMetrics.padFreeLabelOpacity)
+        Text(verbatim: figures.main.figure)
+          .appFont(.system(size: PlanningMetrics.padFreeFigureSize, weight: .semibold).monospacedDigit())
+          .foregroundStyle(theme.contentPrimary)
+          .lineLimit(1)
+          .shrinksToFit(0.6)
+          .accessibilityIdentifier("planning.hero.figure")
+        Text(verbatim: figures.padSpan)
+          .appFont(.system(size: PlanningMetrics.padFreeWordsSize))
+          .opacity(PlanningMetrics.padFreeSpanOpacity)
+        if !figures.padDeductions.isEmpty {
+          Text(verbatim: figures.padDeductions)
+            .appFont(.system(size: PlanningMetrics.padFreeDeductionsSize).monospacedDigit())
+            .opacity(PlanningMetrics.padFreeDeductionsOpacity)
+        }
+        if let recovery = figures.recovery {
+          Text(verbatim: recovery)
+            .appFont(.system(size: PlanningMetrics.padFreeDeductionsSize))
+            .accessibilityIdentifier("planning.free.recovery")
+        }
+      }
+      .foregroundStyle(theme.contentSecondary)
+      .multilineTextAlignment(.leading)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(PlanningMetrics.padFreeInset + PlanningMetrics.cardEdge)
+      .planningCardSurface()
+      .contentShape(.rect)
+    }
+    .buttonStyle(.plain)
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("planning.free")
   }
 }
 
