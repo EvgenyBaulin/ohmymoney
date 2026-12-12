@@ -1911,6 +1911,23 @@
         }
       }
     },
+    "entry.split.sharing.evenlyOn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Splitting %lld ways evenly"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Делим на %lld поровну"
+          }
+        }
+      }
+    },
     "entry.split.sharing.iOwe": {
       "extractionState": "manual",
       "localizations": {
@@ -3053,6 +3070,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "分攤帳單"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.whoOwes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who owes what"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кто сколько должен"
           }
         }
       }

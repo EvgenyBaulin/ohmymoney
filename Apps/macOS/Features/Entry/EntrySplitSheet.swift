@@ -52,6 +52,17 @@ struct EntrySplitSheet: View {
                 OtherPaidBill.myShare(total: model.draft.amount, payer: $0, participants: chosen)
               } ?? outcome.mine
             Divider()
+            // As the sheet «Делёжка» of the design says it: how many share the bill, then my
+            // part and who owes what.
+            if payer == nil {
+              Text(
+                verbatim: environment.language.format(
+                  "entry.split.sharing.evenlyOn", table: "SplitEditor", chosen.count + 1)
+              )
+              .appFont(.subheadline.weight(.semibold))
+              .accessibilityAddTraits(.isHeader)
+              .accessibilityIdentifier("entry.split.sharing.evenlyOn")
+            }
             LabeledContent(t("entry.split.sharing.mine")) {
               Text(verbatim: environment.money.exact(mine, currency: model.draft.currency))
                 .monospacedDigit()
@@ -64,6 +75,11 @@ struct EntrySplitSheet: View {
               )
               .appFont(.body)
               .monospacedDigit()
+            }
+            if payer == nil {
+              Text(verbatim: t("entry.split.sharing.whoOwes"))
+                .appFont(.subheadline.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             }
             ForEach(payer == nil ? chosen : [], id: \.self) { id in
               if let person = people.first(where: { $0.id == id }),
