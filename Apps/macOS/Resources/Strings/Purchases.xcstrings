@@ -15751,6 +15751,40 @@
         }
       }
     },
+    "purchases.settings.threshold": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A purchase is large when it exceeds"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Крупной считается покупка больше"
+          }
+        }
+      }
+    },
+    "purchases.settings.thresholdValue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of free money"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ свободной суммы"
+          }
+        }
+      }
+    },
     "purchases.settings.title": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",

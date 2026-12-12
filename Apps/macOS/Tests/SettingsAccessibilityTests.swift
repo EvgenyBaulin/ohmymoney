@@ -41,6 +41,54 @@ final class SettingsAccessibilityTests: XCTestCase {
     if let directory { try? FileManager.default.removeItem(at: directory) }
   }
 
+  func testPlanningStartsWithIncomeAndKeepsScreenPreferencesReachable() {
+    let deps = AppDependencies.forTests(environment)
+    let window = showInHostingView(PlanningSettingsView().appDependencies(deps))
+    waitFor { Self.control(identified: "settings.income.needs", in: window) != nil }
+    let headings = Self.elements(in: window, role: "AXStaticText").map(Self.spoken)
+    XCTAssertTrue(headings.contains { $0.contains(IncomeSavingsText.t("income.settings.title", environment)) })
+    let elements = Self.everything(in: window)
+    let identifiers = elements.compactMap {
+      Self.attribute($0, "accessibilityIdentifier") as? String
+    }
+    XCTAssertNotNil(Self.control(identified: "settings.income.reset", in: window))
+    let income = identifiers.firstIndex(of: "settings.income.needs")
+    let screen = identifiers.firstIndex(of: "settings.planning.listLength")
+    XCTAssertNotNil(income)
+    XCTAssertNotNil(screen)
+    if let income, let screen { XCTAssertLessThan(income, screen) }
+  }
+
+  func testPrivacyStartsWithOutsideSettingsAndKeepsTheScreenCard() {
+    let deps = AppDependencies.forTests(environment)
+    let window = showInHostingView(PrivacySettingsView().appDependencies(deps))
+    waitFor { Self.control(identified: "settings.mac.spotlight", in: window) != nil }
+    let identifiers = Self.everything(in: window).compactMap {
+      Self.attribute($0, "accessibilityIdentifier") as? String
+    }
+    let labels = Self.elements(in: window, role: "AXStaticText").map(Self.spoken)
+    XCTAssertTrue(labels.contains {
+      $0.contains(environment.language("mac.settings.title", table: MacCommands.table))
+    })
+    let outside = identifiers.firstIndex(of: "settings.mac.spotlight")
+    let screen = identifiers.firstIndex(of: "settings.privacy.autoHide")
+    XCTAssertNotNil(outside)
+    XCTAssertNotNil(screen)
+    if let outside, let screen { XCTAssertLessThan(outside, screen) }
+  }
+
+  private func showInHostingView(_ view: some View) -> NSWindow {
+    let window = NSWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 704, height: 900),
+      styleMask: [.titled, .closable], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = NSHostingView(rootView: view)
+    window.orderFront(nil)
+    windows.append(window)
+    settle(0.5)
+    return window
+  }
+
   /// The field for the balance now of a new account, one per currency, is named by the
   /// balance it holds — «Остаток сейчас, USD» —, not by its empty-state word «не считать»,
   /// which says nothing about which currency the number goes to.

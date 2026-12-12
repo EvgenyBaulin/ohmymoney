@@ -8,6 +8,30 @@ import XCTest
 /// 61:65167).
 @MainActor
 final class SettingsGeneralFigmaTests: XCTestCase {
+  func testTheGeneralSystemSchemeHasItsOwnLocalizedName() {
+    let environment = AppEnvironment()
+    let before = environment.language.choice
+    defer { environment.language.choice = before }
+    for (language, expected) in [(AppLanguage.Choice.russian, "Системная"), (.english, "System")] {
+      environment.language.choice = language
+      XCTAssertEqual(GeneralSettingsView.schemeTitle(.system, environment), expected)
+      XCTAssertEqual(
+        GeneralSettingsView.schemeTitle(.light, environment),
+        AppearanceSettingsView.schemeTitle(.light, environment))
+    }
+  }
+
+  func testThePaletteHasEightDistinctChoicesAndKeepsTheSystemChoiceSeparate() {
+    XCTAssertEqual(AccentSwatches.visibleAccents.count, 8)
+    XCTAssertFalse(AccentSwatches.visibleAccents.contains(.system))
+    XCTAssertFalse(AccentSwatches.visibleAccents.contains(.theme))
+    XCTAssertEqual(Set(AccentSwatches.visibleAccents).count, 8)
+  }
+
+  func testReferenceBookTabsFollowTheFrame() {
+    XCTAssertEqual(ReferenceBooksView.Book.macOrder, [.people, .events, .places])
+  }
+
   #if os(macOS)
     private func height<Content: View>(_ view: Content, width: CGFloat = 702) -> CGFloat {
       // dependencies: only the settings rows and cards are measured, and they read none
