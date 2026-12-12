@@ -81,6 +81,7 @@ struct LimitsBlock: View {
           AdaptiveStack(spacing: 8) {
             if !(hosted && ranked.total == 0) {
               Button(t("limits.add")) { sheet = .budget(nil) }
+                .requiresWritableBook()
                 .buttonStyle(.bordered)
             }
             Button(t("limits.suggest.open")) {
@@ -177,6 +178,7 @@ struct PlanningPadLimitRow: View {
     .contextMenu {
       Button(environment.language("action.edit")) { edit(line.budget) }
       Button(environment.language("action.delete")) { delete(line.budget) }
+        .requiresWritableBook()
     }
   }
 
@@ -230,6 +232,7 @@ struct PlanningMacLimitRow: View {
     .contextMenu {
       Button(environment.language("action.edit")) { edit(line.budget) }
       Button(environment.language("action.delete")) { delete(line.budget) }
+        .requiresWritableBook()
     }
   }
 
@@ -369,6 +372,7 @@ struct LimitRow: View {
     .contextMenu {
       Button(environment.language("action.edit")) { edit(line.budget) }
       Button(environment.language("action.delete")) { delete(line.budget) }
+        .requiresWritableBook()
     }
   }
 

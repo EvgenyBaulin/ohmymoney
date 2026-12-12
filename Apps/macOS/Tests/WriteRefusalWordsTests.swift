@@ -1,3 +1,5 @@
+import AppCore
+import AppDatabase
 import XCTest
 
 @testable import OhMyMoney
@@ -51,5 +53,21 @@ final class WriteRefusalWordsTests: XCTestCase {
     store.isReadOnly = { true }
     XCTAssertTrue(store.refuses("save", #fileID))
     XCTAssertEqual(store.refusal, "write.refused.readOnly")
+  }
+
+  func testAReadOnlyStoreRefusesAPlanningChangeWithTheModeNotAFailure() {
+    let store = TransactionsStore()
+    store.isReadOnly = { true }
+    XCTAssertFalse(store.apply(PlanningChange(at: Date())))
+    XCTAssertEqual(store.refusal, "write.refused.readOnly")
+  }
+
+  func testOnlyAHiddenSourceNeedsTheProofToMerge() {
+    var hidden = PaymentMethod(name: "Vault")
+    hidden.hidden = true
+    let shown = PaymentMethod(name: "Open")
+    XCTAssertTrue(AccountMergeSheet.needsProof(source: hidden, revealed: false))
+    XCTAssertFalse(AccountMergeSheet.needsProof(source: hidden, revealed: true))
+    XCTAssertFalse(AccountMergeSheet.needsProof(source: shown, revealed: false))
   }
 }

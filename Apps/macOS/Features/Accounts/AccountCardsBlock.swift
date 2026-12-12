@@ -177,6 +177,7 @@ struct AccountCardsBlock: View {
         }
         Button(t("card.archive")) { run(actions.archive(item.id)) }
         Button(t("card.delete"), role: .destructive) { deleting = item.card }
+          .requiresWritableBook()
       } label: {
         Image(systemName: "ellipsis.circle")
       }

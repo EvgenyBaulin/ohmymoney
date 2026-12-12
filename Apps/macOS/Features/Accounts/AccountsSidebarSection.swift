@@ -306,6 +306,7 @@ struct AccountsSidebarSection: View {
     Button(t("accounts.delete"), role: .destructive) {
       model.askToDelete(account, actions: actions)
     }
+    .requiresWritableBook()
   }
 
   /// The name of the bank an account is filed under; an account without one is its own bank.
@@ -329,6 +330,7 @@ struct AccountsSidebarSection: View {
     Button(t("accounts.delete"), role: .destructive) {
       model.askToDelete(group, accounts: actions.all)
     }
+    .requiresWritableBook()
   }
 
   // MARK: Actions

@@ -319,6 +319,7 @@ struct AccountTransferRow: View {
   private var items: some View {
     Button(t("accounts.edit"), action: edit)
     Button(t("transfer.row.delete"), role: .destructive, action: delete)
+      .requiresWritableBook()
   }
 
   /// «Перевод: Сбер → Kaspi», «Обмен в Freedom: RUB → KZT» — the words the lists of Overview

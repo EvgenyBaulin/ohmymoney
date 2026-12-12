@@ -158,6 +158,7 @@ struct ExpectedIncomeBlock: View {
             }
             Divider()
             Button(t("expected.delete")) { deleting = status.income }
+              .requiresWritableBook()
           }
         }
         PlanningShowAllButton(
@@ -166,6 +167,7 @@ struct ExpectedIncomeBlock: View {
         DepositPayoutRows(payouts: payouts, accounts: presented.dataset.paymentMethods)
         if !macCompact && !(hosted && statuses.isEmpty && deposits.isEmpty) {
           Button(t("expected.add")) { sheet = .expected(nil) }
+            .requiresWritableBook()
             .buttonStyle(.bordered)
             .controlSize(.small)
         }
@@ -245,6 +247,7 @@ struct ExpectedIncomeBlock: View {
             }
             Divider()
             Button(t("expected.delete")) { deleting = income }
+              .requiresWritableBook()
           }
         }
       } label: {
