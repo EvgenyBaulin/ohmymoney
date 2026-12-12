@@ -639,4 +639,95 @@ final class ReceiptModelTests: XCTestCase {
     XCTAssertFalse(text.isEmpty)
     XCTAssertFalse(text.contains("receipt.near"), "the catalog has the words")
   }
+
+  // MARK: «Это уже записано»
+
+  /// Paid 600 in cash and 400 by card, written as two; the receipt of 1 000 is ticked to both:
+  /// no third operation, both hold the receipt and its time, one ⌘Z takes both back.
+  func testTheOperationsOfTheDayTickedAsTheReceiptGetItInOneUndo() async throws {
+    let cash = try purchase("Наличные", rubles: 600, day: 29, hour: 18)
+    let card = try purchase("Карта", rubles: 400, day: 29, hour: 17)
+    let model = try await model()
+    let text = "t=20261029T183200&s=1000.00&fn=9999078900001111&i=9&fp=123456789&n=1"
+    model.read(payload: text)
+    XCTAssertEqual(model.stage, .found)
+    XCTAssertFalse(model.isSupplementing)
+    XCTAssertEqual(Set(model.ofTheDay.map(\.id)), [cash.id, card.id])
+    XCTAssertTrue(model.ticked.isEmpty, "nothing is ticked for the owner")
+    XCTAssertFalse(model.canMarkRecorded)
+
+    model.toggleTicked(cash.id)
+    model.toggleTicked(card.id)
+    XCTAssertEqual(model.tickedCover?.isExact, true)
+    XCTAssertFalse(model.tickedText.isEmpty)
+    XCTAssertFalse(model.tickedText.contains("receipt."), "the catalog has the words")
+    XCTAssertTrue(model.canMarkRecorded)
+
+    XCTAssertTrue(model.markRecorded())
+    XCTAssertEqual(model.stage, .done(.attached(2, "18:32")))
+    let written = try live()
+    XCTAssertEqual(written.count, 2, "no third operation")
+    for entry in written {
+      XCTAssertEqual(entry.transaction.receipt?.documentNumber, "9")
+      XCTAssertEqual(
+        CalendarContext.moscow.timeOfDay(entry.transaction.occurredAt),
+        TimeOfDay(hour: 18, minute: 32))
+    }
+
+    let again = try await self.model()
+    again.read(payload: text)
+    guard case .alreadyRecorded = again.stage else {
+      return XCTFail("the same receipt read again is already recorded")
+    }
+
+    store.undo()
+    let back = try live()
+    XCTAssertEqual(back.count, 2)
+    XCTAssertTrue(back.allSatisfy { $0.transaction.receipt == nil })
+    XCTAssertEqual(
+      back.first { $0.id == cash.id }?.transaction.occurredAt, cash.transaction.occurredAt)
+    XCTAssertEqual(
+      back.first { $0.id == card.id }?.transaction.occurredAt, card.transaction.occurredAt)
+  }
+
+  /// One ticked operation is a supplement: the time and the numbers of the receipt, nothing new.
+  func testOneTickedOperationTakesTheReceiptLikeAMatch() async throws {
+    let lunch = try purchase("Обед", rubles: 700, day: 29, hour: 13)
+    let model = try await model()
+    model.read(payload: "t=20261029T183200&s=1000.00&fn=9999078900001111&i=10&fp=1&n=1")
+    model.toggleTicked(lunch.id)
+    XCTAssertEqual(model.tickedCover?.differenceE4, -3_000_000)
+    XCTAssertTrue(model.markRecorded())
+    XCTAssertEqual(model.stage, .done(.timeAdded("18:32")))
+    XCTAssertEqual(try live().count, 1)
+    XCTAssertEqual(try live().first?.transaction.receipt?.documentNumber, "10")
+  }
+
+  func testTickingTwiceUnticksAndAnOperationOfAnotherDayIsNotTicked() async throws {
+    let today = try purchase("Сегодня", rubles: 600, day: 29)
+    let yesterday = try purchase("Вчера", rubles: 600, day: 27)
+    let model = try await model()
+    model.read(payload: "t=20261029T183200&s=1000.00&n=1")
+    model.toggleTicked(today.id)
+    model.toggleTicked(today.id)
+    XCTAssertTrue(model.ticked.isEmpty)
+    model.toggleTicked(yesterday.id)
+    XCTAssertTrue(model.ticked.isEmpty, "only the operations of the receipt's day")
+  }
+
+  /// In a queue the ticked operations end the receipt that waits, and the queue goes on.
+  func testInAQueueTheTickedOperationsEndTheReceiptThatWaits() async throws {
+    let cash = try purchase("Наличные", rubles: 600, day: 29, hour: 18)
+    let card = try purchase("Карта", rubles: 400, day: 29, hour: 17)
+    let model = try await model()
+    await model.start([.payload(code("1000.00", document: 1)), .payload("hello")])
+    XCTAssertTrue(model.awaitingOwner, "600 + 400 make the receipt doubtful")
+    model.toggleTicked(cash.id)
+    model.toggleTicked(card.id)
+    await model.markRecordedAndContinue()
+    guard case .queueDone(let tally) = model.stage else { return XCTFail("the queue ended") }
+    XCTAssertEqual(tally.recorded, 1)
+    XCTAssertEqual(tally.unread, 1)
+    XCTAssertEqual(try live().count, 2)
+  }
 }
