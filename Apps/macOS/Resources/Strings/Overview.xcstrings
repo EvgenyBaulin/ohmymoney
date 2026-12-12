@@ -14871,6 +14871,23 @@
         }
       }
     },
+    "look.cardMinimumOverdue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credit card «%1$@»: the minimum of the statement is not paid — overdue. Pay the minimum %2$@ — it was due %3$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кредитка «%1$@»: минимум по выписке не внесён — просрочка. Внесите минимум %2$@ — срок был %3$@"
+          }
+        }
+      }
+    },
     "look.cardOverLimit": {
       "extractionState": "manual",
       "localizations": {
