@@ -1,4 +1,5 @@
 import AppCore
+import Charts
 import SwiftUI
 
 /// An account's balance after known future movements and payments, in each held currency.
@@ -8,16 +9,24 @@ struct AccountForecastCard: View {
   @Dependency(\.compute) private var compute
 
   let accountId: UUID
+  var showsChart = false
+  var isBanner = false
 
   private func t(_ key: String) -> String { environment.language(key, table: AccountText.table) }
 
   var body: some View {
     ComputedBlock(
-      title: AccountForecastText.title(through: through, environment),
+      title: isBanner ? nil : AccountForecastText.title(through: through, environment),
       state: state, emptyReason: t("account.forecast.notCounted"),
       retry: { compute.retry(ComputeStep.data) }
     ) { model in
-      AccountForecastLines(model: model)
+      if isBanner {
+        AccountForecastBanner(model: model)
+      } else if showsChart {
+        AccountProjectionLines(model: model)
+      } else {
+        AccountForecastLines(model: model)
+      }
     }
     .accessibilityIdentifier("account.forecast")
   }
@@ -291,5 +300,123 @@ enum AccountForecastText {
   /// Rounds to no whole unit: a line of «0 ₽» says nothing and is left out.
   private static func isWholeZero(_ amount: AmountE4) -> Bool {
     DecimalMath.round(amount.decimal, scale: 0) == 0
+  }
+}
+
+// Figma 5:36589 and 5:36593.
+private struct AccountProjectionLines: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  let model: AccountForecastModel
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      ForEach(model.lines.filter { $0.status == .ready }, id: \.key) { line in
+        if let now = line.flows.now, let end = line.balance {
+          Text(verbatim: "≈ " + environment.money.rounded(end.middle, currency: line.key.currency))
+            .appFont(.system(size: 24, weight: .semibold)).monospacedDigit()
+          Chart {
+            LineMark(x: .value("Day", 0), y: .value("Balance", now.raw))
+            LineMark(x: .value("Day", 1), y: .value("Balance", end.middle.raw))
+          }
+          .foregroundStyle(theme.accentDefault)
+          .chartXAxis(.hidden)
+          .chartYAxis(.hidden)
+          .frame(height: AccountsMetrics.chartHeight)
+          .accessibilityLabel(Text(verbatim: AccountForecastText.title(through: model.through, environment)))
+        }
+      }
+      DisclosureGroup(environment.language("accounts.screen.details", table: AccountText.table)) {
+        AccountForecastLines(model: model)
+      }
+    }
+  }
+}
+
+// Figma 132:141484.
+struct AccountsSummaryProjection: View {
+  @Dependency(\.environment) private var environment
+  @Dependency(\.compute) private var compute
+  @Environment(\.appTheme) private var theme
+  let accountIds: Set<UUID>
+
+  var body: some View {
+    ComputedBlock(title: AccountForecastText.title(
+      through: compute.snapshot?.accountPlan.through ?? environment.today.monthKey.lastDay,
+      environment), state: state, retry: { compute.retry(ComputeStep.forecast) }) { model in
+      VStack(alignment: .leading, spacing: 6) {
+        ForEach(model.totals, id: \.currency) { total in
+          Text(verbatim: "≈ " + environment.money.rounded(total.middle, currency: total.currency))
+            .appFont(.system(size: 24, weight: .semibold)).monospacedDigit()
+          HStack(alignment: .top, spacing: 16) {
+            Chart {
+              LineMark(x: .value("Day", 0), y: .value("Balance", model.moneyNow.raw))
+              LineMark(x: .value("Day", 1), y: .value("Balance", total.middle.raw))
+                .lineStyle(StrokeStyle(lineWidth: 3, dash: [6, 4]))
+            }
+            .foregroundStyle(theme.accentDefault)
+            .chartXAxis(.hidden)
+            .chartYAxis(.hidden)
+            .frame(height: 240)
+            VStack(alignment: .leading, spacing: 12) {
+              ForEach(Array(knownLines.enumerated()), id: \.offset) { _, line in
+                HStack {
+                  Text(verbatim: line.name)
+                  Spacer()
+                  Text(verbatim: environment.money.rounded(line.now, currency: line.currency))
+                    .foregroundStyle(theme.contentSecondary)
+                  Text(verbatim: "→ ≈ " + environment.money.rounded(line.middle, currency: line.currency))
+                }.appFont(.system(size: 12)).monospacedDigit()
+              }
+            }
+          }
+        }
+      }
+    }
+    .accessibilityIdentifier("accounts.summary.forecast")
+  }
+
+  private var knownLines: [BalanceForecastModel.Line] {
+    guard let snapshot = compute.snapshot else { return [] }
+    return BalanceForecastModel(
+      forecast: snapshot.accountPlan.knownBalances(), accountIds: Array(accountIds)).lines
+  }
+
+  private var state: BlockState<BalanceForecastModel> {
+    compute.states.forecast.flatMap { remainder, at in
+      guard let snapshot = compute.snapshot else { return .calculating }
+      let model = BalanceForecastModel(
+        forecast: snapshot.accountPlan.forecast(remainder: remainder), accountIds: Array(accountIds))
+      return model.totals.isEmpty ? .notEnoughData : .ready(model, at: at)
+    }
+  }
+}
+
+// Figma 5:36457.
+private struct AccountForecastBanner: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  let model: AccountForecastModel
+
+  var body: some View {
+    HStack(alignment: .top, spacing: StyleMetrics.mainCardGap) {
+      RoundedRectangle(cornerRadius: StyleMetrics.stripeRadius)
+        .fill(theme.statusPositive)
+        .frame(width: StyleMetrics.stripeWidth, height: StyleMetrics.stripeHeight)
+        .accessibilityHidden(true)
+      VStack(alignment: .leading, spacing: StyleMetrics.mainCardLineGap) {
+        Text(verbatim: model.lines.first?.flows.account.name ?? "")
+          .appFont(.system(size: 12)).foregroundStyle(theme.contentSecondary)
+        ForEach(AccountForecastText.pairs(model.lines, environment), id: \.id) { pair in
+          if let middle = pair.middle {
+            Text(verbatim: environment.format("accounts.forecast.remaining", table: AccountText.table,
+              environment.dates.dayAndMonth(model.through)) + " " + middle)
+              .appFont(.system(size: 24, weight: .bold)).monospacedDigit()
+          }
+        }
+      }
+      Spacer(minLength: 0)
+    }
+    .accessibilityIdentifier("account.forecast.banner")
   }
 }

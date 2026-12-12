@@ -12,6 +12,7 @@ struct BankScreen: View {
 
   let bankId: UUID
   @State private var feesOpen = false
+  @State private var accountEditorOpen = false
   @State private var forgottenOpen = false
 
   private func t(_ key: String) -> String { BankText.t(key, environment) }
@@ -64,40 +65,71 @@ struct BankScreen: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 14) {
         header
-        if let insurance { insuranceCard(insurance) }
-        if let year = interestYear { InterestTaxCard(year: year) }
-        if let count = cardCount { CardCountCard(status: count) }
-        accountsCard
-        if !creditCards.isEmpty {
-          CreditCardDebtCards(lines: creditCards) { id in
-            NotificationCenter.default.post(
-              name: .openSidebarItem, object: SidebarItem.account(id))
+        AccountColumns {
+          if let insurance {
+            VStack(alignment: .leading, spacing: 5) {
+              Text(verbatim: environment.language("accounts.screen.bankTotal", table: AccountText.table))
+                .appFont(.system(size: 13)).secondaryInk()
+              Text(verbatim: environment.money.rounded(insurance.totalRub))
+                .appFont(.system(size: 34, weight: .semibold)).monospacedDigit()
+            }
           }
+          accountsCard
+          if !creditCards.isEmpty {
+            CreditCardDebtCards(lines: creditCards) { id in
+              NotificationCenter.default.post(name: .openSidebarItem, object: SidebarItem.account(id))
+            }
+          }
+          if let count = cardCount { CardCountCard(status: count) }
+          if !forgotten.isEmpty { forgottenCard }
+        } trailing: {
+          ForEach(lines.map(\.account.id), id: \.self) { id in
+            AccountConditionsBlock(accountId: id)
+          }
+          if let insurance { insuranceCard(insurance) }
+          if let year = interestYear { InterestTaxCard(year: year) }
+        } stacked: {
+          accountsCard
+          if let insurance { insuranceCard(insurance) }
+          if let count = cardCount { CardCountCard(status: count) }
+          if let year = interestYear { InterestTaxCard(year: year) }
+          if !creditCards.isEmpty {
+            CreditCardDebtCards(lines: creditCards) { id in
+              NotificationCenter.default.post(name: .openSidebarItem, object: SidebarItem.account(id))
+            }
+          }
+          ForEach(lines.map(\.account.id), id: \.self) { id in
+            AccountConditionsBlock(accountId: id)
+          }
+          if !forgotten.isEmpty { forgottenCard }
         }
-        ForEach(lines.map(\.account.id), id: \.self) { id in
-          AccountConditionsBlock(accountId: id)
-        }
-        if !forgotten.isEmpty { forgottenCard }
-        Button {
-          feesOpen = true
-        } label: {
-          Label(t("bank.fees.open"), systemImage: "percent")
-        }
-        .accessibilityIdentifier("bank.fees.open")
       }
-      .padding(20)
+      .padding(.horizontal, StyleMetrics.pageSide)
+      .padding(.top, StyleMetrics.pageTop)
       .frame(maxWidth: .infinity, alignment: .leading)
     }
     .accessibilityIdentifier("bank.screen")
+    .sheet(isPresented: $accountEditorOpen) {
+      AccountEditor(previous: nil, defaultCurrency: environment.defaultCurrency, bank: bankId) { _ in
+        accountEditorOpen = false
+      }.handingOver(dependencies)
+    }
     .sheet(isPresented: $feesOpen) { BankFeesSheet().handingOver(dependencies) }
     .sheet(isPresented: $forgottenOpen) { ForgottenMoneySheet().handingOver(dependencies) }
   }
 
   private var header: some View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {
-      Image(systemName: "building.columns").secondaryInk().accessibilityHidden(true)
-      Text(verbatim: name).appFont(.title.bold()).accessibilityAddTraits(.isHeader)
+      Text(verbatim: name).appFont(.system(size: 22, weight: .bold)).accessibilityAddTraits(.isHeader)
       Spacer()
+      Button(t("bank.fees.open")) { feesOpen = true }
+        .buttonStyle(.quietAction)
+        .accessibilityIdentifier("bank.fees.open")
+      Button(environment.language("accounts.screen.addAccount", table: AccountText.table)) {
+        accountEditorOpen = true
+      }
+      .buttonStyle(.primaryAction)
+      .accessibilityIdentifier("bank.account.add")
     }
   }
 

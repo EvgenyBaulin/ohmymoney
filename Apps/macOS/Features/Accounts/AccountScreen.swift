@@ -458,6 +458,7 @@ struct AccountScreen: View {
 
   @State private var history: AccountHistory?
   @State private var sheet: Sheet?
+  @State private var paymentSheet: PlanningSheet?
 
   enum Sheet: Identifiable {
     case transfer(TransferForm)
@@ -497,36 +498,18 @@ struct AccountScreen: View {
     .sheet(item: $sheet) { sheet in
       sheetContent(sheet).handingOver(dependencies)
     }
+    .sheet(item: $paymentSheet) { payment in
+      PlanningSheetView(sheet: payment).handingOver(dependencies)
+    }
   }
 
   private var header: some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(alignment: .firstTextBaseline, spacing: 8) {
         if let account {
-          if let accent = account.accountAccent {
-            // A stripe in the colour of the account, standing by its name.
-            Capsule()
-              .fill(Color(WindowTint.markColor(for: accent, colors: theme)))
-              .frame(width: 4, height: 28)
-              .accessibilityHidden(true)
-              .accessibilityIdentifier("account.screen.accent")
-          }
-          Image(systemName: AccountText.kindSymbol(account.kind))
-            .secondaryInk()
-            .accessibilityHidden(true)
           Text(verbatim: account.name)
-            .appFont(.title.bold())
+            .appFont(.system(size: 22, weight: .bold))
             .accessibilityAddTraits(.isHeader)
-          if account.isDefault {
-            Label {
-              Text(verbatim: t("accounts.main"))
-            } icon: {
-              Image(systemName: "star.fill")
-            }
-            .labelStyle(.titleAndIcon)
-            .appFont(.caption)
-            .secondaryInk()
-          }
           if account.isBorrowed {
             Label {
               Text(
@@ -553,7 +536,12 @@ struct AccountScreen: View {
           }
         }
         Spacer()
+        actionRow
       }
+      .contextMenu {
+        Button(t("accounts.edit")) { if let account { sheet = .edit(account) } }
+      }
+      if line != nil, hasBalance { AccountForecastCard(accountId: accountId, isBanner: true) }
       LastRecordCaption(history: history)
       if let caption = groupCaption {
         Text(verbatim: caption)
@@ -582,13 +570,14 @@ struct AccountScreen: View {
       balance
       if account != nil {
         AccountCreditBlock(accountId: accountId)
-        AccountCardsBlock(accountId: accountId)
-        AccountConditionsBlock(accountId: accountId)
         AccountPaymentsBlock(accountId: accountId)
+        DisclosureGroup(t("accounts.screen.details")) {
+          AccountCardsBlock(accountId: accountId)
+          AccountConditionsBlock(accountId: accountId)
+        }
       }
     } trailing: {
-      actionRow
-      if line != nil, hasBalance { AccountForecastCard(accountId: accountId) }
+      if line != nil, hasBalance { AccountForecastCard(accountId: accountId, showsChart: true) }
       if account != nil {
         if earnsCashback { AccountCashbackBlock(accountId: accountId) }
         AccountInterestBlock(accountId: accountId)
@@ -597,8 +586,6 @@ struct AccountScreen: View {
       }
     } stacked: {
       balance
-      actionRow
-      if line != nil, hasBalance { AccountForecastCard(accountId: accountId) }
       if account != nil {
         AccountCreditBlock(accountId: accountId)
         AccountCardsBlock(accountId: accountId)
@@ -633,7 +620,7 @@ struct AccountScreen: View {
       BorrowedCardSpentCard(account: account)
     } else if let line {
       if line.account.credit == nil {
-        ScreenHero(
+        AccountBalanceHero(
           caption: hero(line).caption, figure: hero(line).figure, lines: hero(line).lines,
           figureIdentifier: "account.screen.hero.figure")
       }
@@ -696,7 +683,18 @@ struct AccountScreen: View {
         id: "account.edit", title: t("accounts.edit"), symbol: "pencil",
         run: { if let account { sheet = .edit(account) } }),
     ]
-    return hasBalance ? all : all.filter { $0.id != "account.reconcile" }
+    let extras: [AccountActionRow.Action] = [
+      .init(id: "account.payment", title: t("account.header.payment"), symbol: "plus", run: {
+        paymentSheet = AccountPaymentsBlock.newPaymentSheet(
+          on: accountId, accounts: compute.snapshot?.dataset.paymentMethods ?? [],
+          defaultCurrency: environment.defaultCurrency, today: environment.today)
+      }),
+      .init(id: "account.statement", title: t("account.header.statement"), symbol: "square.and.arrow.down", run: {
+        environment.statementImportRequest = StatementImportRequest(urls: [])
+      }),
+    ]
+    let ordered = [all[1]] + extras + [all[0]]
+    return hasBalance ? ordered : ordered.filter { $0.id != "account.reconcile" }
   }
 
   /// The group of the account, and that its money is kept out of the summary.

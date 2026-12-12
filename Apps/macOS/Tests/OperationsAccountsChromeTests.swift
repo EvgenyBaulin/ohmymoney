@@ -1,5 +1,7 @@
 import AppCore
 import XCTest
+import AppKit
+import SwiftUI
 
 @testable import OhMyMoney
 
@@ -165,5 +167,102 @@ final class OperationsAccountsChromeTests: XCTestCase {
       line: line(account, [key(account, .rub, nil)]), words: words, money: money)
     XCTAssertEqual(hero.figure, "\u{2014}")
     XCTAssertEqual(hero.lines, ["not counted yet"])
+  }
+}
+
+@MainActor
+final class AccountsFigmaGeometryTests: XCTestCase {
+  func testMacColumnsKeepFigmaWidthsAndGap() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let root = AccountColumns {
+      tile("Left card")
+      tile("Lower card")
+    } trailing: {
+      tile("Right card")
+    } stacked: {
+      tile("Stacked card")
+    }
+    let host = NSHostingView(rootView: root.frame(width: 1152, height: 600, alignment: .top))
+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1152, height: 600),
+      styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = host
+    window.orderFront(nil)
+    defer { window.close() }
+    let deadline = Date().addingTimeInterval(3)
+    while find("Right card", in: host) == nil && Date() < deadline {
+      RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+    }
+    let left = try frame("Left card", in: host)
+    let right = try frame("Right card", in: host)
+    let lower = try frame("Lower card", in: host)
+    XCTAssertEqual(left.width, 568, accuracy: 0.5)
+    XCTAssertEqual(right.width, 568, accuracy: 0.5)
+    XCTAssertEqual(right.minX - left.maxX, 16, accuracy: 0.5)
+    XCTAssertEqual(left.minY - lower.maxY, 14, accuracy: 0.5)
+  }
+
+  func testHeaderActionsKeepIntrinsicWidthsAndEightPointGap() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let root = AccountActionRow(actions: [
+      .init(id: "test.reconcile", title: "Reconcile…", symbol: "checkmark", run: {}),
+      .init(id: "test.transfer", title: "Transfer…", symbol: "arrow.right", run: {}),
+    ])
+    .environment(\.appFontSize, .regular)
+    .frame(width: 1152, height: 100, alignment: .topTrailing)
+    let host = NSHostingView(rootView: root)
+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1152, height: 100),
+      styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = host
+    window.orderFront(nil)
+    defer { window.close() }
+    RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+    let reconcile = try frame("Reconcile…", in: host)
+    let transfer = try frame("Transfer…", in: host)
+    XCTAssertEqual(transfer.minX - reconcile.maxX, 8, accuracy: 0.5)
+    XCTAssertEqual(reconcile.height, 34, accuracy: 1)
+    XCTAssertEqual(transfer.height, 34, accuracy: 1)
+    XCTAssertLessThan(reconcile.width, 200)
+    XCTAssertLessThan(transfer.width, 200)
+  }
+
+  func testNewAccountScreenWordsExistInRussianAndEnglish() {
+    let language = AppLanguage()
+    for choice in [AppLanguage.Choice.russian, .english] {
+      language.choice = choice
+      for key in ["accounts.screen.total", "accounts.screen.balance", "accounts.screen.group",
+        "accounts.screen.editGroup", "account.header.payment", "account.header.statement",
+        "accounts.screen.bankTotal", "accounts.screen.addAccount", "accounts.screen.details",
+        "accounts.forecast.remaining"] {
+        XCTAssertNotEqual(language(key, table: "Accounts"), key)
+      }
+    }
+  }
+
+  private func tile(_ label: String) -> some View {
+    Color.clear.frame(height: 137)
+      .accessibilityElement(children: .ignore)
+      .accessibilityLabel(Text(verbatim: label))
+      .accessibilityAddTraits(.isImage)
+  }
+
+  private func find(_ label: String, in element: NSObject) -> NSObject? {
+    if attribute(element, "accessibilityLabel") as? String == label
+      || attribute(element, "accessibilityTitle") as? String == label { return element }
+    for child in attribute(element, "accessibilityChildren") as? [NSObject] ?? [] {
+      if let found = find(label, in: child) { return found }
+    }
+    return nil
+  }
+
+  private func frame(_ label: String, in element: NSObject) throws -> CGRect {
+    let node = try XCTUnwrap(find(label, in: element))
+    return try XCTUnwrap(attribute(node, "accessibilityFrame") as? NSValue).rectValue
+  }
+
+  private func attribute(_ object: NSObject, _ name: String) -> Any? {
+    guard object.responds(to: NSSelectorFromString(name)) else { return nil }
+    return object.value(forKey: name)
   }
 }
