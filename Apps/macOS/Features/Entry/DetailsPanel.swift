@@ -2345,6 +2345,8 @@ struct DetailsPanel: View {
       Text(verbatim: t("entry.paidForSomeone"))
     }
     .neutralCheckbox()
+    // The whole words on the plate: the menus of the row give way, not the switch («Paid for so…»).
+    .fixedSize()
     // Its money came back: the part stays paid for them.
     .disabled(model.isClosedPart(id: part.id))
     if part.reimbursable {

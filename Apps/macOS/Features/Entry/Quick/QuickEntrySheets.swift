@@ -211,6 +211,7 @@ struct BillListSheet: View {
   let write: ([BankImportCandidate]) -> Void
   @Dependency(\.environment) private var environment
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.themeSurfaces) private var surfaces
 
   var body: some View {
     let ticked = list.candidates.filter(\.isSelected).count
@@ -236,7 +237,14 @@ struct BillListSheet: View {
         dismiss()
       }
       .keyboardShortcut(.defaultAction)
-      .buttonStyle(.borderedProminent)
+      #if os(macOS)
+        // The accent plate of the design, as tall as the neutral plate of «Отмена» beside it:
+        // the system's shorter button would sit off the foot's 14.
+        .buttonStyle(
+          EntryFormSaveStyle(fill: surfaces.accent, ink: surfaces.onAccent, stretches: false))
+      #else
+        .buttonStyle(.borderedProminent)
+      #endif
       .disabled(ticked == 0)
       .accessibilityIdentifier("quick.bills.write")
     }

@@ -51,7 +51,9 @@ struct ModelAccuracyChart: View {
             .accessibilityHidden(true)
         }
       }
-      .chartXScale(domain: timeline.domain)
+      // A month of room at each end: Charts speaks the axis in steps of half a month, and the
+      // step after the last month left the plot (and the iPad's screen) when the scale ended on it.
+      .chartXScale(domain: (timeline.domain.lowerBound - 1)...(timeline.domain.upperBound + 1))
       .chartYScale(domain: 0...10_000)
       .chartYAxis {
         AxisMarks(values: [0, 3_333, 6_667, 10_000]) { _ in AxisGridLine() }

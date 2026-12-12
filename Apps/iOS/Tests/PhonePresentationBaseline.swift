@@ -18,9 +18,11 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Accounts/AccountInterestBlock.swift": 1,
     "Apps/macOS/Features/Accounts/AccountPaymentsBlock.swift": 1,
     "Apps/macOS/Features/Accounts/AccountSavingsPointsBlocks.swift": 1,
-    "Apps/macOS/Features/Accounts/AccountScreen.swift": 3,
+    // The new payment of an account opens the planning form the payments block opens.
+    "Apps/macOS/Features/Accounts/AccountScreen.swift": 4,
     "Apps/macOS/Features/Accounts/AccountsSidebarSection.swift": 4,
-    "Apps/macOS/Features/Accounts/BankScreen.swift": 2,
+    // «Add account» of a bank opens the account editor the accounts list opens.
+    "Apps/macOS/Features/Accounts/BankScreen.swift": 3,
     "Apps/macOS/Features/Accounts/BankSheets.swift": 1,
     "Apps/macOS/Features/Accounts/GroupPlanBlock.swift": 1,
     "Apps/macOS/Features/Accounts/GroupScreen.swift": 1,

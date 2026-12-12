@@ -136,8 +136,10 @@ final class AddFromPickerSheetTests: XCTestCase {
     return found
   }
 
+  /// A field menu on the plate of the design is a menu button, a system one a pop-up button:
+  /// VoiceOver finds and presses either.
   private func menus(in window: NSWindow) -> [NSObject] {
-    elements(in: window, role: "AXPopUpButton")
+    elements(in: window, role: "AXPopUpButton") + elements(in: window, role: "AXMenuButton")
   }
 
   /// What a menu shows: its chosen item.
@@ -168,7 +170,7 @@ final class AddFromPickerSheetTests: XCTestCase {
     ) { note in
       guard let open = note.object as? NSMenu else { return }
       tracked.menu = open
-      tracked.items = open.items.map { $0.isSeparatorItem ? "|" : $0.title }
+      tracked.items = menuItemsDrawn(open.items).map { $0.isSeparatorItem ? "|" : $0.title }
       let index = title.flatMap { title in open.items.firstIndex { $0.title == title } }
       RunLoop.main.perform(inModes: [.common]) {
         MainActor.assumeIsolated {
@@ -467,4 +469,14 @@ final class AddFromPickerSheetTests: XCTestCase {
     XCTAssertEqual(model.draft, draft)
     XCTAssertEqual(try references.places().map(\.id), [market.id])
   }
+}
+
+/// The items a menu draws. A field menu on its plate is a `Menu` around an inline picker, and
+/// SwiftUI puts a separator before and after the picker's section; AppKit draws none at the
+/// edges of a menu (the menu is as tall as without them), so they are not read either.
+func menuItemsDrawn(_ items: [NSMenuItem]) -> ArraySlice<NSMenuItem> {
+  var items = items[...]
+  while items.first?.isSeparatorItem == true { items = items.dropFirst() }
+  while items.last?.isSeparatorItem == true { items = items.dropLast() }
+  return items
 }
