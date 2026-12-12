@@ -2,11 +2,12 @@ import CoreAnalytics
 import CoreKit
 import Foundation
 
-/// A note, not a calculation: ordinary cashback is not taxed, but a large cashback of a year or a
-/// prize or a gift from a bank over 4 000 rubles a year may be. The app never works the tax out.
+/// A note, not a calculation: ordinary cashback is not taxed, but a prize or a gift from a bank
+/// over 4 000 rubles a year may be. The note counts only the accruals the owner's own words call
+/// a prize, a gift or a promotion; it never works the tax out and names no threshold figure.
 public struct CashbackTaxNote: Hashable, Sendable {
   public var year: Int
-  /// The cashback written on the year's operations, in rubles.
+  /// The promotional accruals of the year, in rubles.
   public var totalRub: AmountE4
 
   public init(year: Int, totalRub: AmountE4) {
@@ -16,22 +17,38 @@ public struct CashbackTaxNote: Hashable, Sendable {
 }
 
 public enum CashbackTax {
-  /// Prizes and gifts past this sum in a year are taxed by law.
+  /// Prizes and gifts past this sum in a year are taxed by law. It decides whether the note
+  /// shows; the note's text does not print it.
   public static let giftFreeYearlyE4 = AmountE4(whole: 4_000)
-  /// From this much cashback in a year the note shows. The law has no such figure; it is only
-  /// where «large» starts for the hint.
-  public static let largeYearlyE4 = AmountE4(whole: 100_000)
 
-  /// The cashback of `today`'s year in rubles: what the rules of the cards promise or the owner
-  /// typed for the purchases, or what was received as income, whichever is more
-  /// (`CashbackReport`).
+  /// The words of a promotional accrual, lowercased: a promotion, a prize, a gift, a draw.
+  public static let promoWords = [
+    "акци", "приз", "подар", "розыгрыш", "промо", "promo", "prize", "gift", "giveaway", "draw",
+  ]
+
+  /// An accrual in the cashback category is promotional when its comment or its place says so.
+  static func isPromo(_ text: String) -> Bool {
+    let folded = text.lowercased()
+    return promoWords.contains { folded.contains($0) }
+  }
+
+  /// The promotional accruals of `today`'s year in rubles, shown once the year's sum passes the
+  /// free sum. Ordinary cashback, however large, never brings the note.
   public static func note(ledger: Ledger, today: DateOnly) -> CashbackTaxNote? {
-    let report = CashbackReport(ledger: ledger, period: .year(today.year))
-    let months = report.byMonth()
-    let expected = AmountE4.sum(months.map(\.expectedRub))
-    let received = AmountE4.sum(months.map(\.receivedRub))
-    let total = max(expected, received)
-    guard total >= largeYearlyE4 else { return nil }
+    guard let cashbackId = ledger.dataset.settings.cashbackCategoryId else { return nil }
+    let categories = Set([cashbackId] + ledger.tree.children(of: cashbackId).map(\.id))
+    let places = Dictionary(
+      ledger.dataset.places.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+    var total = AmountE4.zero
+    for row in ledger.incomeRows(in: .year(today.year)) {
+      guard let categoryId = row.categoryId, categories.contains(categoryId),
+        let entry = ledger.entry(row.transactionId)
+      else { continue }
+      let place = entry.transaction.placeId.flatMap { places[$0] } ?? ""
+      guard isPromo((entry.transaction.note ?? "") + " " + place) else { continue }
+      total += row.amountRubE4
+    }
+    guard total > giftFreeYearlyE4 else { return nil }
     return CashbackTaxNote(year: today.year, totalRub: total)
   }
 }

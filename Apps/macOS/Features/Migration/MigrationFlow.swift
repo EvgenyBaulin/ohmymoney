@@ -161,6 +161,12 @@ struct MigrationFlow: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: 460)
         .accessibilityIdentifier("migration.done.reconcile")
+      // The link is the reconciliation sheet of the main window: the move closes first.
+      Button(t("migration.done.reconcileLink")) {
+        dismiss()
+        environment.showsReconciliation = true
+      }
+      .accessibilityIdentifier("migration.done.reconcileLink")
       Text(verbatim: t("migration.done.undo"))
         .appFont(.callout).secondaryInk()
         .multilineTextAlignment(.center)

@@ -1292,7 +1292,18 @@ public final class EntryDraftModel {
     if let bank = bankFields {
       // What a pasted text of a bank said beyond the line; a field the owner set stays his.
       if written.mcc == nil { written.mcc = bank.mcc }
-      if written.feeE4 == nil { written.feeE4 = bank.commission(in: written.currency) }
+      if let wallet = bank.wallet, written.kind == .expense {
+        written.note = wallet.tagged(written.note)
+      }
+      if written.feeE4 == nil, let fee = bank.commission(in: written.currency) {
+        // A spending takes the commission as a part of its own, under «Комиссии», so the balance
+        // is what the bank shows (question 100); without such a category it stays a note.
+        if let split = BankFeePart.applying(fee: fee, to: written, categories: categories) {
+          written = split
+        } else {
+          written.feeE4 = fee
+        }
+      }
     }
     return KindFields.stripped(written, tree: categoryTree).draft
   }
