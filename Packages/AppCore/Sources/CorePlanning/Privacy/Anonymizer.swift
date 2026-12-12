@@ -70,6 +70,9 @@ public struct AnonymizerLabels: Hashable, Sendable {
 ///   (`feedback`) are cleared; the dismissed anomalies and the saved filters and reports are
 ///   dropped altogether — their text names things.
 ///
+/// (The copy the owner exports, `SQLAnonymizer` in AppDatabase, goes further: it numbers the
+/// owner's own categories and the labels of a bank's cashback, question 66.)
+///
 /// **What does not change** — sums, dates, currencies, rates, kinds, categories (the tree is
 /// the app's, not a name of a person) with the English names made of them and their symbol and
 /// colour, grades, links between records (every id stays, so a
