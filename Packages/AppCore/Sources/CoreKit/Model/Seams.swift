@@ -25,6 +25,27 @@ public protocol ArchiveCipher: Sendable {
   func seal(plaintext: Data, key: Data, nonce: Data) throws -> Data
   /// Takes ciphertext followed by the tag and returns the plaintext.
   func open(sealed: Data, key: Data, nonce: Data) throws -> Data
+  /// The same with associated data: bytes the tag covers without being in the ciphertext (the
+  /// name of a journal file). Opening with other associated data fails like a wrong key.
+  func seal(plaintext: Data, key: Data, nonce: Data, authenticating: Data) throws -> Data
+  func open(sealed: Data, key: Data, nonce: Data, authenticating: Data) throws -> Data
+}
+
+/// A cipher written before associated data existed refuses any: it can not check it.
+public enum ArchiveCipherError: Error, Hashable, Sendable {
+  case associatedDataUnsupported
+}
+
+extension ArchiveCipher {
+  public func seal(plaintext: Data, key: Data, nonce: Data, authenticating: Data) throws -> Data {
+    guard authenticating.isEmpty else { throw ArchiveCipherError.associatedDataUnsupported }
+    return try seal(plaintext: plaintext, key: key, nonce: nonce)
+  }
+
+  public func open(sealed: Data, key: Data, nonce: Data, authenticating: Data) throws -> Data {
+    guard authenticating.isEmpty else { throw ArchiveCipherError.associatedDataUnsupported }
+    return try open(sealed: sealed, key: key, nonce: nonce)
+  }
 }
 
 /// Rates for one day, as published by the Bank of Russia.

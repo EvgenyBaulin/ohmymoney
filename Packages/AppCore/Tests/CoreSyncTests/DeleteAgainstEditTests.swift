@@ -38,7 +38,8 @@ private let deleted: [String: SyncValue] = [
 /// The owner's rule for a delete against an edit made on another device: the delete stands
 /// when nobody edited the operation after it; an edit made after the delete brings the
 /// operation back. Neither waits in the list of conflicts, and the order the files arrive in
-/// changes nothing.
+/// changes nothing. An edit the delete overruled is not lost: the deleted row holds it, so it
+/// comes back with the row (answer to question 138, В; replaces "the edit stays only history").
 @Suite("Delete against edit")
 struct DeleteAgainstEditTests {
   private let key = RecordKey(table: "transactions", uuid: "op")
@@ -60,6 +61,93 @@ struct DeleteAgainstEditTests {
     #expect(s.conflicts().isEmpty)
     // The edit is not lost: it stays a version of the row, for the history.
     #expect(record.conflicts.map(\.stamp) == [stamp(5, "mac")])
+    // And it goes to the trash with the row: the deleted row holds the edit, still deleted, so
+    // bringing it back brings the edit back (answer to question 138, В).
+    #expect(record.keptEdits.map(\.stamp) == [stamp(5, "mac")])
+    #expect(
+      record.storedFields
+        == ["description": .string("tea"), "deleted_at": .string("2026-11-01T09:00:09Z")])
+  }
+
+  /// The same with the files in any order, on both devices, and with random edits: the deleted
+  /// row always holds the latest edit nobody built on, and never loses its deletion mark.
+  @Test func theTrashHoldsTheLatestEditInAnyOrder() throws {
+    var rng = SeededGenerator(seed: 138)
+    for _ in 0..<40 {
+      let deleteAt = Int.random(in: 20...40, using: &rng)
+      var files = [created]
+      var latest: (Int, String)?
+      for sequence in 1...Int.random(in: 1...4, using: &rng) {
+        let time = Int.random(in: 2..<deleteAt, using: &rng)
+        let note = "edit-\(sequence)-\(time)"
+        files.append(
+          file(
+            "phone", sequence - 1,
+            [entry("op", .updated, ["description": .string(note)], time, base: stamp(1, "mac"))]))
+        // Two edits of one second: the later file is the later edit.
+        if latest.map({ time >= $0.0 }) ?? true { latest = (time, note) }
+      }
+      files.append(
+        file("mac", 1, [entry("op", .deleted, deleted, deleteAt, base: stamp(1, "mac"))]))
+      let reference = try state(files)
+      for _ in 0..<5 {
+        let s = try state(files.shuffled(using: &rng))
+        #expect(s == reference)
+        let record = try #require(s.resolve(key))
+        #expect(record.isDeleted)
+        #expect(record.storedFields["description"] == .string(latest!.1))
+        #expect(record.storedFields["deleted_at"] == deleted["deleted_at"])
+        #expect(s.openConflicts(ownDeviceId: "mac").isEmpty)
+      }
+    }
+  }
+
+  /// An edit the delete was made on top of is in the deleted row already: nothing is kept apart.
+  @Test func aDeleteMadeOnTopOfTheEditKeepsNothingApart() throws {
+    let edit = file(
+      "phone", 0,
+      [entry("op", .updated, ["description": .string("tea")], 5, base: stamp(1, "mac"))])
+    let delete = file(
+      "mac", 1,
+      [
+        entry(
+          "op", .deleted, ["description": .string("tea"), "deleted_at": .string("x")], 9,
+          base: stamp(5, "phone"))
+      ])
+    let record = try #require(try state([created, edit, delete]).resolve(key))
+    #expect(record.keptEdits.isEmpty)
+    #expect(record.storedFields == record.fields)
+  }
+
+  /// A row deleted for good (a table without a deletion mark) has no row to hold the edit: the
+  /// edit is kept as a version of the row on every device, and the row is gone.
+  @Test func aRowDeletedForGoodKeepsTheEditAsAVersion() throws {
+    let valuation = RecordKey(table: "asset_valuations", uuid: "v")
+    let files = [
+      file("mac", 0, [entry("v", .created, ["value_e4": .int(10_000)], 1, table: valuation.table)]),
+      file(
+        "phone", 0,
+        [
+          entry(
+            "v", .updated, ["value_e4": .int(20_000)], 5, table: valuation.table,
+            base: stamp(1, "mac"))
+        ]),
+      file("mac", 1, [entry("v", .deleted, [:], 9, table: valuation.table, base: stamp(1, "mac"))]),
+    ]
+    let record = try #require(try state(files).resolve(valuation))
+    #expect(record.isDeleted)
+    #expect(record.storedFields.isEmpty)
+    #expect(record.keptEdits.map { $0.fields["value_e4"] } == [.int(20_000)])
+  }
+
+  /// An edit made after the delete is no kept edit: it brings the row back.
+  @Test func nothingIsKeptWhenTheRowLives() throws {
+    let delete = file("phone", 0, [entry("op", .deleted, deleted, 5, base: stamp(1, "mac"))])
+    let edit = file(
+      "mac", 1, [entry("op", .updated, ["description": .string("tea")], 9, base: stamp(1, "mac"))])
+    let record = try #require(try state([created, delete, edit]).resolve(key))
+    #expect(record.keptEdits.isEmpty)
+    #expect(record.storedFields == record.fields)
   }
 
   @Test func anEditMadeAfterTheDeleteBringsTheOperationBack() throws {

@@ -124,3 +124,66 @@ fn theFormatSealsWithTheRealCipherToo() {
     let stranger = SealedPayloadCodec::new(Box::new(core_archive::Aes256GcmCipher), &other_key(), true);
     assert_eq!(JournalCoder::decode(&sealed, &stranger), Err(SyncError::Codec));
 }
+
+// Port of NamedSealTests and PlainAfterSealedTests (SealedPayloadCodecTests.swift).
+
+#[test]
+fn aNamedSealOpensUnderItsOwnNameOnly() {
+    let file = journal();
+    for real in [false, true] {
+        let codec = if real {
+            SealedPayloadCodec::new(Box::new(core_archive::Aes256GcmCipher), &key(), true)
+        } else {
+            codec()
+        };
+        let sealed = JournalCoder::encode_named(&file, &codec).unwrap();
+        assert_eq!(&sealed[..8], b"OMMSEAL2");
+        assert_eq!(SealedPayloadCodec::envelope(&sealed), Some(2));
+        assert_eq!(JournalCoder::decode_named(&sealed, &codec, &file.name()).unwrap(), file);
+        assert_eq!(JournalCoder::decode(&sealed, &codec), Err(SyncError::Codec));
+        for other in ["journal-mac-0000000004.json", "journal-phone-0000000003.json", ""] {
+            assert_eq!(JournalCoder::decode_named(&sealed, &codec, other), Err(SyncError::Codec));
+        }
+        // The first envelope opens with any name or none.
+        let old = JournalCoder::encode(&file, &codec).unwrap();
+        assert_eq!(JournalCoder::decode_named(&old, &codec, "journal-x-0000000001.json").unwrap(), file);
+        assert_eq!(JournalCoder::decode(&old, &codec).unwrap(), file);
+    }
+}
+
+#[test]
+fn aPlainFileAfterTheDeviceBeganSealingIsRefused() {
+    let entry = |uuid: &str, second: i64| {
+        SyncEntry::new(
+            "transactions",
+            uuid,
+            SyncOp::Created,
+            fields([("amount_e4", SyncValue::Int(10_000))]),
+            SyncInstant::new(&format!("2026-11-01T10:00:{second:02}Z")).unwrap(),
+        )
+    };
+    let folder = InMemoryFolder::new();
+    let plain = |sequence: i64, uuid: &str| JournalFile::new("mac", "mac", sequence, vec![entry(uuid, sequence)]);
+    for (file, seal) in [(plain(0, "old"), false), (plain(1, "sealed"), true), (plain(2, "planted"), false)] {
+        let data = if seal {
+            JournalCoder::encode(&file, &codec()).unwrap()
+        } else {
+            JournalCoder::encode(&file, &IdentityCodec).unwrap()
+        };
+        folder.plant(&file.name(), &data);
+    }
+    let applier = InMemoryApplier::new();
+    let store = InMemoryStateStore::new();
+    let report = SyncRun::with_codec("phone", Box::new(codec())).run(&folder, &applier, &store).unwrap();
+    assert_eq!(report.files_applied, 2);
+    assert_eq!(report.plain_refused(), 1);
+    assert_eq!(report.files_refused.get("journal-mac-0000000002.json"), Some(&SyncError::PlainAfterSealed));
+    let mut uuids: Vec<String> = applier.records().keys().map(|key| key.uuid.clone()).collect();
+    uuids.sort();
+    assert_eq!(uuids, vec!["old".to_string(), "sealed".to_string()]);
+    // The stored memory keeps the rule, in the Swift core's form.
+    let state = store.load().unwrap();
+    assert!(state.refuses_plain("mac", 2));
+    assert!(state.encoded().contains("\"sealedSince\":{\"mac\":1}"));
+    assert_eq!(SyncState::decoded(state.encoded().as_bytes()), Some(state));
+}

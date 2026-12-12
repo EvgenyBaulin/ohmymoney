@@ -254,6 +254,13 @@ final class SyncCoordinator {
           "conflicts that differed only in bookkeeping were settled without asking",
           [LogPair("count", .count(outcome.settledAsSame))])
       }
+      if outcome.filesPlainRefused > 0 {
+        // Counts only: which device's name a planted file carried is no business of the log.
+        AppLog.warning(
+          "sync.plainRefused", .db,
+          "plain journal files of devices that already seal theirs were refused",
+          [LogPair("count", .count(outcome.filesPlainRefused))])
+      }
       lastOutcome = outcome
       conflicts = (try? exchange.conflicts()) ?? conflicts
       if outcome.filesDamaged > 0 || outcome.filesFromNewerVersion > 0 {

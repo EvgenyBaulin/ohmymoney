@@ -42,6 +42,9 @@ public struct SyncOutcome: Sendable, Equatable {
   public var filesFromNewerVersion = 0
   /// Files that are cut short or damaged; they are read again next time, nothing of them used.
   public var filesDamaged = 0
+  /// Plain (unsealed) files of a device that already writes sealed ones: only someone else
+  /// could have put them there. Refused, and refused again every time.
+  public var filesPlainRefused = 0
   /// Rows of the existing books put into the outbox because this device had never exchanged.
   public var rowsSeeded = 0
   /// A fresh copy of the whole database was put in the folder (set by the caller that does it).
@@ -58,6 +61,7 @@ public struct SyncOutcome: Sendable, Equatable {
       ("conflicts", conflictsOpen), ("deferred", deferred), ("newer", filesFromNewerVersion),
       ("damaged", filesDamaged), ("seeded", rowsSeeded),
       ("snapshot", snapshotWritten ? 1 : 0), ("same", settledAsSame),
+      ("plain", filesPlainRefused),
     ]
   }
 }
@@ -189,7 +193,13 @@ public final class SyncExchange: Sendable {
       if planned.consumedUpTo > 0 { try retire(planned) }
       return 0
     }
-    let journal = JournalWriter(deviceId: deviceId, deviceName: deviceName, codec: journalCodec)
+    // The files are bound to their names once every other device reads such files; until then
+    // they say this build does, so that the others can begin.
+    let bindsName = try store.load().everyPeerOpens(
+      envelope: SealedPayloadCodec.newestEnvelope, ownDeviceId: deviceId)
+    let journal = JournalWriter(
+      deviceId: deviceId, deviceName: deviceName, codec: journalCodec, bindsName: bindsName,
+      opensEnvelope: SealedPayloadCodec.newestEnvelope)
     var index = 0
     while index < planned.entries.count {
       let end = min(index + maxEntriesPerFile, planned.entries.count)
@@ -281,7 +291,9 @@ public final class SyncExchange: Sendable {
         report.filesRefused.values.filter {
           if case .unsupportedFormatVersion = $0 { return true } else { return false }
         }.count
-      outcome.filesDamaged = report.filesRefused.count - outcome.filesFromNewerVersion
+      outcome.filesPlainRefused = report.plainRefused
+      outcome.filesDamaged =
+        report.filesRefused.count - outcome.filesFromNewerVersion - outcome.filesPlainRefused
 
       // Rows put off because an edit of mine was not in a file yet: write it, then look again.
       if try !writer.read({ try SyncBook.deferredKeys($0) }).isEmpty {

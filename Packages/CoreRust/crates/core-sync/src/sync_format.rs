@@ -375,6 +375,9 @@ pub struct JournalFile {
     pub device_name: String,
     pub sequence: i64,
     pub entries: Vec<SyncEntry>,
+    /// The newest sealed envelope the writer opens (`SealedPayloadCodec::NEWEST_ENVELOPE`);
+    /// absent in every file of a build that only opens the first.
+    pub opens_envelope: Option<i64>,
 }
 
 impl JournalFile {
@@ -385,6 +388,7 @@ impl JournalFile {
             device_name: device_name.to_string(),
             sequence,
             entries,
+            opens_envelope: None,
         }
     }
 
@@ -410,6 +414,9 @@ pub enum SyncError {
         name: String,
     },
     Codec,
+    /// A plain (unsealed) file of a device already seen writing sealed ones: only a stranger
+    /// with write access to the storage could have put it there. Never applied.
+    PlainAfterSealed,
 }
 
 impl fmt::Display for SyncError {
@@ -422,6 +429,7 @@ impl fmt::Display for SyncError {
             SyncError::NameMismatch => f.write_str("nameMismatch"),
             SyncError::FileChanged { name } => write!(f, "fileChanged(name: {name})"),
             SyncError::Codec => f.write_str("codec"),
+            SyncError::PlainAfterSealed => f.write_str("plainAfterSealed"),
         }
     }
 }
@@ -440,6 +448,16 @@ impl SyncError {
 pub trait PayloadCodec: Send + Sync {
     fn encode(&self, plain: &[u8]) -> Result<Vec<u8>, SeamError>;
     fn decode(&self, stored: &[u8]) -> Result<Vec<u8>, SeamError>;
+
+    /// The same bound to the name of the file (`SealedPayloadCodec`'s second envelope). A codec
+    /// that has nothing to bind it to ignores the name.
+    fn encode_named(&self, plain: &[u8], _name: &str) -> Result<Vec<u8>, SeamError> {
+        self.encode(plain)
+    }
+
+    fn decode_named(&self, stored: &[u8], _name: &str) -> Result<Vec<u8>, SeamError> {
+        self.decode(stored)
+    }
 }
 
 #[derive(Debug, Clone, Copy, Default)]
@@ -499,13 +517,17 @@ fn entry_json(entry: &SyncEntry) -> JsonValue {
 }
 
 pub(crate) fn journal_json(file: &JournalFile) -> JsonValue {
-    JsonValue::object(vec![
+    let mut members = vec![
         ("formatVersion", JsonValue::int(file.format_version)),
         ("deviceId", JsonValue::string(&file.device_id)),
         ("deviceName", JsonValue::string(&file.device_name)),
         ("sequence", JsonValue::int(file.sequence)),
         ("entries", JsonValue::Array(file.entries.iter().map(entry_json).collect())),
-    ])
+    ];
+    if let Some(opens) = file.opens_envelope {
+        members.push(("opensEnvelope", JsonValue::int(opens)));
+    }
+    JsonValue::object(members)
 }
 
 /// A decoding step that failed; the caller turns it into its own error.
@@ -609,6 +631,7 @@ fn decode_journal(value: &JsonValue) -> Decoded<JournalFile> {
         device_name: decode_string(member(value, "deviceName")?)?,
         sequence: decode_int(member(value, "sequence")?)?,
         entries: decode_array(member(value, "entries")?)?.iter().map(decode_entry).collect::<Decoded<Vec<_>>>()?,
+        opens_envelope: optional_member(value, "opensEnvelope")?.map(decode_int).transpose()?,
     })
 }
 
@@ -620,9 +643,24 @@ impl JournalCoder {
         codec.encode(json::compact(&journal_json(file)).as_bytes())
     }
 
+    /// The same sealed to the file's own name, so that it opens under no other.
+    pub fn encode_named(file: &JournalFile, codec: &dyn PayloadCodec) -> Result<Vec<u8>, SeamError> {
+        codec.encode_named(json::compact(&journal_json(file)).as_bytes(), &file.name())
+    }
+
     /// The file of `data`, or why it is refused.
     pub fn decode(data: &[u8], codec: &dyn PayloadCodec) -> Result<JournalFile, SyncError> {
         let plain = codec.decode(data).map_err(|_| SyncError::Codec)?;
+        Self::decode_plain(&plain)
+    }
+
+    /// The file of `data` found under `name`, which a file bound to its name must carry.
+    pub fn decode_named(data: &[u8], codec: &dyn PayloadCodec, name: &str) -> Result<JournalFile, SyncError> {
+        let plain = codec.decode_named(data, name).map_err(|_| SyncError::Codec)?;
+        Self::decode_plain(&plain)
+    }
+
+    fn decode_plain(plain: &[u8]) -> Result<JournalFile, SyncError> {
         let document = json::parse(&plain).ok_or(SyncError::Malformed)?;
         let version =
             member(&document, "formatVersion").and_then(decode_int).map_err(|Undecodable| SyncError::Malformed)?;

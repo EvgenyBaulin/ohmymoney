@@ -9,28 +9,42 @@ struct RecoveryPayloadCodec: PayloadCodec {
   let purpose: SyncKey.Purpose
 
   func encode(_ plain: Data) throws -> Data {
-    // The first device makes the key explicitly; a joining device enters its recovery words.
-    // Inventing a new key here would publish unreadable files into an existing shared folder.
-    guard let key = try store.read() else { throw SyncError.codec }
-    return try sealed(key).encode(plain)
+    try sealed().encode(plain)
+  }
+
+  /// The second envelope: the file's name is checked with the tag (journal files only).
+  func encode(_ plain: Data, boundTo name: String) throws -> Data {
+    try sealed().encode(plain, boundTo: name)
   }
 
   func decode(_ stored: Data) throws -> Data {
-    if !SealedPayloadCodec.isSealed(stored) {
-      switch purpose {
-      case .journal:
-        if stored.first == UInt8(ascii: "{") { return stored }
-      case .snapshot:
-        if stored.starts(with: Data("SQLite format 3\0".utf8)) { return stored }
-      }
-      throw SyncError.codec
-    }
-    guard let key = try store.read() else { throw SyncError.codec }
-    return try sealed(key).decode(stored)
+    if let plain = try plainFile(stored) { return plain }
+    return try sealed().decode(stored)
   }
 
-  private func sealed(_ key: SyncKey) -> SealedPayloadCodec {
-    SealedPayloadCodec(
+  func decode(_ stored: Data, boundTo name: String) throws -> Data {
+    if let plain = try plainFile(stored) { return plain }
+    return try sealed().decode(stored, boundTo: name)
+  }
+
+  /// A file of before sealing, as it is; `nil` for a sealed one. Whether the exchange takes a
+  /// plain journal is its own rule (`SyncRun`: not after its device began sealing).
+  private func plainFile(_ stored: Data) throws -> Data? {
+    guard !SealedPayloadCodec.isSealed(stored) else { return nil }
+    switch purpose {
+    case .journal:
+      if stored.first == UInt8(ascii: "{") { return stored }
+    case .snapshot:
+      if stored.starts(with: Data("SQLite format 3\0".utf8)) { return stored }
+    }
+    throw SyncError.codec
+  }
+
+  private func sealed() throws -> SealedPayloadCodec {
+    // The first device makes the key explicitly; a joining device enters its recovery words.
+    // Inventing a new key here would publish unreadable files into an existing shared folder.
+    guard let key = try store.read() else { throw SyncError.codec }
+    return SealedPayloadCodec(
       cipher: CryptoKitArchiveCipher(), key: key.key(for: purpose), acceptsPlain: false)
   }
 }

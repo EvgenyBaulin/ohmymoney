@@ -8,6 +8,7 @@ use crate::sync_format::{
     IdentityCodec, JournalCoder, JournalFile, PayloadCodec, RecordKey, SeamError, SyncDevice, SyncEntry, SyncError,
     SyncFormat,
 };
+use crate::sealed_payload_codec::SealedPayloadCodec;
 use crate::sync_state::{ResolvedRecord, SyncState};
 
 /// The shared folder, as the exchange needs it. `put` + `rename` is the two-step write that keeps
@@ -47,6 +48,11 @@ pub struct SyncReport {
 }
 
 impl SyncReport {
+    /// Plain files refused because their device already writes sealed ones.
+    pub fn plain_refused(&self) -> i64 {
+        self.files_refused.values().filter(|error| **error == SyncError::PlainAfterSealed).count() as i64
+    }
+
     /// `key=value` pairs for the log, nothing else.
     pub fn log_pairs(&self) -> Vec<(&'static str, i64)> {
         vec![
@@ -86,16 +92,25 @@ impl SyncRun {
         let mut touched: HashSet<RecordKey> = HashSet::new();
         let mut names = folder.list_names()?;
         names.sort_by(|a, b| crate::swift_text::order(a, b));
-        for name in names {
-            if SyncFormat::parse_file_name(&name).is_none() {
-                continue;
-            }
-            let bytes = folder.read(&name)?;
-            let outcome = JournalCoder::decode(&bytes, self.codec.as_ref()).and_then(|file| {
-                let was_applied = state.is_applied(&name);
-                touched.extend(state.ingest(&file, &name, &bytes)?);
-                Ok(was_applied)
-            });
+        let codec = self.codec.as_ref();
+        let mut take = |name: String, bytes: &[u8], sealed: bool| {
+            let was_applied = state.is_applied(&name);
+            let refused = !sealed
+                && !was_applied
+                && SyncFormat::parse_file_name(&name)
+                    .is_some_and(|(device, sequence)| state.refuses_plain(&device, sequence));
+            let outcome = if refused {
+                Err(SyncError::PlainAfterSealed)
+            } else {
+                JournalCoder::decode_named(bytes, codec, &name).and_then(|file| {
+                    touched.extend(state.ingest(&file, &name, bytes)?);
+                    // Only a file that opened with the key proves the device seals.
+                    if sealed {
+                        state.note_sealed(&file.device_id, file.sequence);
+                    }
+                    Ok(was_applied)
+                })
+            };
             match outcome {
                 Ok(true) => report.files_already_applied += 1,
                 Ok(false) => report.files_applied += 1,
@@ -105,6 +120,23 @@ impl SyncRun {
                     report.files_refused.insert(name, error);
                 }
             }
+        };
+        // Sealed files as they come, plain ones after, so a plain file is judged against every
+        // sealed file of its device in the folder, whatever the order of the listing.
+        let mut plain: Vec<(String, Vec<u8>)> = Vec::new();
+        for name in names {
+            if SyncFormat::parse_file_name(&name).is_none() {
+                continue;
+            }
+            let bytes = folder.read(&name)?;
+            if SealedPayloadCodec::is_sealed(&bytes) {
+                take(name, &bytes, true);
+            } else {
+                plain.push((name, bytes));
+            }
+        }
+        for (name, bytes) in plain {
+            take(name, &bytes, false);
         }
         let mut keys: Vec<RecordKey> = touched.into_iter().collect();
         keys.sort();
@@ -128,19 +160,26 @@ pub struct JournalWriter {
     pub device_id: String,
     pub device_name: String,
     pub codec: Box<dyn PayloadCodec>,
+    /// Seal every file to its own name (the second envelope): only once every other device
+    /// opens it (`SyncState::every_peer_opens`).
+    pub binds_name: bool,
+    /// What the files say this build opens (`JournalFile::opens_envelope`).
+    pub opens_envelope: Option<i64>,
 }
 
 impl JournalWriter {
     pub fn new(device_id: &str, device_name: &str) -> JournalWriter {
-        JournalWriter {
-            device_id: device_id.to_string(),
-            device_name: device_name.to_string(),
-            codec: Box::new(IdentityCodec),
-        }
+        Self::with_codec(device_id, device_name, Box::new(IdentityCodec))
     }
 
     pub fn with_codec(device_id: &str, device_name: &str, codec: Box<dyn PayloadCodec>) -> JournalWriter {
-        JournalWriter { device_id: device_id.to_string(), device_name: device_name.to_string(), codec }
+        JournalWriter {
+            device_id: device_id.to_string(),
+            device_name: device_name.to_string(),
+            codec,
+            binds_name: false,
+            opens_envelope: None,
+        }
     }
 
     /// One file for `entries`, numbered after this device's last file in the folder. `None` when
@@ -159,8 +198,13 @@ impl JournalWriter {
             .filter(|(device, _)| crate::swift_text::equal(device, &self.device_id))
             .map(|(_, sequence)| sequence)
             .max();
-        let file = JournalFile::new(&self.device_id, &self.device_name, last.unwrap_or(-1) + 1, entries.to_vec());
-        let data = JournalCoder::encode(&file, self.codec.as_ref())?;
+        let mut file = JournalFile::new(&self.device_id, &self.device_name, last.unwrap_or(-1) + 1, entries.to_vec());
+        file.opens_envelope = self.opens_envelope;
+        let data = if self.binds_name {
+            JournalCoder::encode_named(&file, self.codec.as_ref())?
+        } else {
+            JournalCoder::encode(&file, self.codec.as_ref())?
+        };
         let temporary = format!("{}{}", SyncFormat::TEMPORARY_PREFIX, file.name());
         folder.put(&temporary, &data)?;
         folder.rename(&temporary, &file.name())?;
