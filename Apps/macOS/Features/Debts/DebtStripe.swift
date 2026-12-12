@@ -68,22 +68,7 @@ struct DebtStripeMark: View {
   }
 }
 
-/// The long bar of a debt card, along its leading edge inside the padding.
-struct DebtStripeEdge: View {
-  @Environment(\.appTheme) private var theme
-  let mark: DebtPaymentMark
-  let padding: CGFloat
-
-  var body: some View {
-    Capsule().fill(mark.color(in: theme))
-      .frame(width: DebtStripeMetrics.barWidth)
-      .padding(.vertical, padding)
-      .padding(.leading, (padding - DebtStripeMetrics.barWidth) / 2)
-      .accessibilityHidden(true)
-  }
-}
-
-/// The symbol of a debt card's stripe, spoken as `key`; the bar itself is `DebtStripeEdge`.
+/// The symbol of a debt card's stripe, spoken as `key`.
 struct DebtStripeSymbol: View {
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme

@@ -313,13 +313,14 @@ struct PlanningView: View {
         ribbon: Self.ribbon(of: snapshot, shown: compute.snapshot), open: open,
         showAll: { tab = .payments })
     }
-    if shown(snapshot).contains(.payments) {
+    if shown(snapshot).contains(.payments) || shown(snapshot).contains(.subscriptions) {
       PlanningPhoneCard(
-        icon: "PlanIconRepeat", title: PlanningBlockText.name(of: .payments, environment),
+        icon: "PlanIconRepeat",
+        title: PlanningBlockText.t("layout.block.paymentsSubscriptions", environment),
         link: PlanningBlockText.t("layout.card.all", environment),
         identifier: "planning.card.payments", open: { tab = .payments }
       ) {
-        ScheduledBlock(sheet: $sheet, kind: .bill, phonePreview: true)
+        ScheduledBlock(sheet: $sheet, kind: nil, phonePreview: true)
       }
     }
     if shown(snapshot).contains(.limits) {

@@ -75,7 +75,7 @@ final class PlanningFigmaNumbersTests: XCTestCase {
     ]
     XCTAssertEqual(
       PlanningPageLayout.phoneRemainingBlocks(order),
-      [.events, .subscriptions, .goals, .expectedIncome, .advice])
+      [.events, .goals, .expectedIncome, .advice])
     XCTAssertFalse(PlanningPageLayout.usesPhoneDesign(width: 390, idiom: .pad))
     XCTAssertFalse(PlanningPageLayout.usesPhoneDesign(width: 1_024, idiom: .mac))
     XCTAssertTrue(PlanningPageLayout.usesPhoneDesign(width: 390, idiom: .phone))
