@@ -2119,6 +2119,23 @@
         }
       }
     },
+    "entry.split.sharing.me": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я"
+          }
+        }
+      }
+    },
     "entry.split.sharing.mine": {
       "extractionState": "manual",
       "localizations": {
@@ -2306,6 +2323,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "我的份額"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.myShareNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "my share"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "моя доля"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.newExpense": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New expense"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новая трата"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.owesMeNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "owes me · waiting to pay back"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "должен мне · ждёт возврата"
           }
         }
       }
@@ -2879,6 +2947,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "付款人"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.rowDivide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Splitting"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Делим"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.rowEvenly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ways evenly"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "на %lld поровну"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.rowPaid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid by"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Платил"
+          }
+        }
+      }
+    },
+    "entry.split.sharing.rowPaidMe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "me"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "я"
           }
         }
       }
