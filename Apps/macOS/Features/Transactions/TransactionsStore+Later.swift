@@ -194,8 +194,11 @@ extension TransactionsStore {
       guard try imports.imports().contains(where: { $0.id == id && !$0.isUndone })
       else { return false }
       let rows = try imports.operations(ofImport: id)
-      let untouched = rows.filter { !$0.touched && !$0.deleted }.map(\.operationId)
-      return cancelImport(id: id, operations: untouched, file: file)
+      let untouched = rows.filter { !$0.touched && !$0.deleted }
+      var bankStamps: [UUID: Date] = [:]
+      for row in untouched { bankStamps[row.operationId] = row.updatedAt }
+      return cancelImport(
+        id: id, operations: untouched.map(\.operationId), bankStamps: bankStamps, file: file)
     } catch {
       failed(.change, error, file: file)
       return false

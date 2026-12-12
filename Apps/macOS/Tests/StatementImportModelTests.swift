@@ -948,6 +948,42 @@ final class StatementImportModelTests: XCTestCase {
     XCTAssertEqual(all[0].transaction.bankStatus, "posted")
   }
 
+  /// Schema 36 (3.3, п. 1.5): the second statement posting the held line is no edit of the owner.
+  /// Undoing the second puts «в обработке» back — and ⌘Z of that posts it again —; undoing the
+  /// first then takes the line away, as if the second had never touched it.
+  func testUndoingTheStatementThatPostedALinePutsItsStatusBackAndTheLineStaysUntouched()
+    async throws
+  {
+    let account = try makeAccount("Основной")
+    let held = purchase("14.09.2026", "100,0", "SAMPLE A").replacingOccurrences(
+      of: "Операция выполнена", with: "В обработке")
+    let first = try await model()
+    await first.add(urls: [try file("held.csv", csv([held]))])
+    first.setAccount(account.id, for: first.files[0].id)
+    XCTAssertTrue(first.apply())
+    let firstId = try XCTUnwrap(first.outcome?.imports.first)
+
+    let second = try await model()
+    await second.add(urls: [
+      try file("posted.csv", csv([purchase("14.09.2026", "100,0", "SAMPLE A")]))
+    ])
+    second.setAccount(account.id, for: second.files[0].id)
+    XCTAssertTrue(second.apply())
+    let secondId = try XCTUnwrap(second.outcome?.imports.first)
+    XCTAssertEqual(try liveOperations()[0].transaction.bankStatus, "posted")
+    let imports = try XCTUnwrap(environment.statementImports)
+    XCTAssertEqual(try imports.operations(ofImport: firstId).first?.touched, false)
+
+    XCTAssertTrue(store.undoImport(id: secondId))
+    XCTAssertEqual(try liveOperations().count, 1)
+    XCTAssertEqual(try liveOperations()[0].transaction.bankStatus, "pending")
+    store.undo()
+    XCTAssertEqual(try liveOperations()[0].transaction.bankStatus, "posted")
+
+    XCTAssertTrue(store.undoImport(id: firstId))
+    XCTAssertTrue(try liveOperations().isEmpty, "the posted line went with its first statement")
+  }
+
   // MARK: Refusing
 
   func testAStatementWhoseFooterDoesNotAddUpCanBeWritten() async throws {
