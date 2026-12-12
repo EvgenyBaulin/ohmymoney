@@ -25,6 +25,7 @@ struct SyncSettingsView: View {
         Text(verbatim: ConflictText.t("sync.cloudKit.note", environment))
       }
       .task { await coordinator.syncNow() }
+      KeptEditsSection(coordinator: coordinator)
       SyncKeySection(coordinator: coordinator)
       SyncBootstrapSection(coordinator: coordinator)
     }

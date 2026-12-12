@@ -9846,6 +9846,74 @@
         }
       }
     },
+    "sync.kept.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · deleted on another device"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · удалено на другом устройстве"
+          }
+        }
+      }
+    },
+    "sync.kept.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device deleted these while an edit made here was still waiting to be sent. The edit is kept: restore the item with it, or leave it deleted."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другое устройство удалило эти записи, пока здесь лежала неотправленная правка. Правка сохранена: верните запись вместе с ней или оставьте удалённой."
+          }
+        }
+      }
+    },
+    "sync.kept.restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернуть"
+          }
+        }
+      }
+    },
+    "sync.kept.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved edits"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённые правки"
+          }
+        }
+      }
+    },
     "sync.key.recoveryHint": {
       "extractionState": "manual",
       "localizations": {
