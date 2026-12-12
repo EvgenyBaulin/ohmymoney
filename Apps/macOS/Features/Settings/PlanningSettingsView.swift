@@ -25,7 +25,18 @@ struct PlanningSettingsView: View {
   var layout: PlanningLayoutStore = .shared
 
   var body: some View {
+    #if os(macOS)
+      ScrollView { settingsForm }
+    #else
+      settingsForm
+    #endif
+  }
+
+  private var settingsForm: some View {
     Form {
+      #if os(macOS)
+        IncomeSavingsSettingsSection()
+      #endif
       screenSection
 
       Section {
@@ -52,7 +63,9 @@ struct PlanningSettingsView: View {
       // section, written as steps of ⌘Z (the database) or switches of this Mac (the hints).
       SelfEmploymentSettingsSection()
       AllocationSettingsSection()
-      IncomeSavingsSettingsSection()
+      #if !os(macOS)
+        IncomeSavingsSettingsSection()
+      #endif
       PlanningHintsSection()
       SummariesSettingsSection()
       HabitsSettingsSection()
@@ -202,7 +215,11 @@ struct PlanningSettingsView: View {
           .secondaryInk()
       }
     }
-    .formStyle(.grouped)
+    #if os(macOS)
+      .formStyle(.columns)
+    #else
+      .formStyle(.grouped)
+    #endif
     .padding()
     .task { load() }
     .refusedWriteAlert($refused, environment)

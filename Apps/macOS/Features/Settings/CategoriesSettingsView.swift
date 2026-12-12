@@ -1731,7 +1731,7 @@ enum EssentialChoice: String, CaseIterable, Hashable {
         .pickerStyle(.inline)
         .labelsHidden()
       } label: {
-        Text(verbatim: quality.map { environment.language(Palette.qualityKey($0)) } ?? "—")
+        Text(verbatim: quality.map { t("categories.qualityChip.\($0.rawValue)") } ?? "—")
           .appFont(AppFont.system(size: 11, weight: .semibold))
           .foregroundStyle(ink)
           .padding(.horizontal, CategoriesMacMetrics.chipHorizontal)
@@ -1741,7 +1741,8 @@ enum EssentialChoice: String, CaseIterable, Hashable {
           // menu itself never reached its button.
           .accessibilityLabel(Text(verbatim: Self.qualityLabel(of: category.name, environment)))
       }
-      .menuStyle(.borderlessButton)
+      .menuStyle(.button)
+      .buttonStyle(.plain)
       .menuIndicator(.hidden)
       .fixedSize()
       .disabled(Self.qualityIsFixed(category, in: wholeTree()))

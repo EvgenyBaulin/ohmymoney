@@ -15,7 +15,7 @@
           .listRowInsets(EdgeInsets())
         OverviewTilesSection()
       }
-      .formStyle(.grouped)
+      .formStyle(.columns)
       .scrollContentBackground(.hidden)
       .accessibilityIdentifier("settings.appearance")
       // A sheet is a host of its own: the dependencies are handed over.
@@ -31,7 +31,7 @@
     fileprivate func macBlocks(theme: AppTheme) -> some View {
       @Bindable var theme = theme
       return VStack(alignment: .leading, spacing: SettingsControlMetrics.blockGap) {
-        labelled("settings.appearance.scheme", hint: nil) {
+        labelled("settings.appearance.mode", hint: nil) {
           SettingsSegmented(
             selection: $theme.scheme, choices: Self.schemeOrder,
             title: { Self.schemeTitle($0, environment) },
@@ -39,7 +39,7 @@
         }
         VStack(alignment: .leading, spacing: SettingsControlMetrics.labelGap) {
           captionRow(
-            title: environment.language("appearance.themes.title", table: "Appearance"),
+            title: environment.language("appearance.themes.count", table: "Appearance"),
             hint: environment.language("appearance.themes.hint", table: "Appearance"))
           MacThemeTiles(
             chosen: theme.themeID, scheme: colorScheme,
@@ -97,7 +97,7 @@
       HStack(spacing: 8) {
         if let symbol {
           Image(systemName: symbol)
-            .font(.system(size: 13))  // font-fixed: 16 pt symbol beside a 13 pt title
+            .appFont(AppFont.system(size: 13))
             .frame(
               width: SettingsControlMetrics.labelIcon, height: SettingsControlMetrics.labelIcon
             )
@@ -122,7 +122,29 @@
     let chosenLabel: String
     let open: (ThemeID) -> Void
 
+    @State private var showsAllThemes = false
+
+    static let featuredThemes = Array(ThemeCatalog.all.prefix(6))
+
     var body: some View {
+      VStack(alignment: .leading, spacing: SettingsControlMetrics.labelGap) {
+        ScrollView(.horizontal) {
+          HStack(spacing: SettingsControlMetrics.themeGap) {
+            ForEach(Self.featuredThemes, id: \.id) { tile($0) }
+          }
+        }
+        .scrollIndicators(.hidden)
+        Button(environment.language("appearance.themes.all", table: "Appearance")) {
+          showsAllThemes.toggle()
+        }
+        .accessibilityIdentifier("settings.appearance.themes.all")
+        if showsAllThemes { allThemes }
+      }
+      .accessibilityElement(children: .contain)
+      .accessibilityIdentifier("settings.appearance.themes")
+    }
+
+    private var allThemes: some View {
       LazyVGrid(
         columns: [
           GridItem(

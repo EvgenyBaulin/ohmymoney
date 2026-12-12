@@ -180,4 +180,31 @@
         .contentShape(.rect(cornerRadius: Self.radius))
     }
   }
+
+  /// The backup actions use the frame's outlined neutral buttons instead of native filled bezels.
+  struct SettingsBackupButtonStyle: ButtonStyle {
+    static let horizontal = SettingsActionButtonStyle.horizontal
+    static let vertical: CGFloat = 8  // Figma 131:69478
+    static let radius = SettingsActionButtonStyle.radius
+    static let outline = SettingsCardMetrics.hairline
+    static let fontSize: CGFloat = 11  // Figma I131:69478;28:129
+    @Environment(\.appTheme) private var theme
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+      configuration.label
+        .appFont(AppFont.system(size: Self.fontSize))
+        .foregroundStyle(isEnabled ? theme.contentPrimary : theme.contentSecondary)
+        .padding(.horizontal, Self.horizontal)
+        .padding(.vertical, Self.vertical)
+        .background(
+          configuration.isPressed ? theme.fillStrong : theme.fillNeutral,
+          in: .rect(cornerRadius: Self.radius))
+        .overlay {
+          RoundedRectangle(cornerRadius: Self.radius)
+            .strokeBorder(theme.borderOutline, lineWidth: Self.outline)
+        }
+        .contentShape(.rect(cornerRadius: Self.radius))
+    }
+  }
 #endif

@@ -7,7 +7,12 @@
   /// text of a bank) keep their form sections below.
   extension PrivacySettingsView {
     var macBody: some View {
+      ScrollView { macForm }
+    }
+
+    private var macForm: some View {
       Form {
+        MacFeaturesSettingsSection()
         Section {
           VStack(alignment: .leading, spacing: SettingsControlMetrics.blockGap) {
             group("privacy.settings.screen") {
@@ -79,16 +84,15 @@
         }
         .listRowBackground(Color.clear)
         .listRowInsets(EdgeInsets())
-        MacFeaturesSettingsSection()
         AutoEntrySettingsSection()
       }
-      .formStyle(.grouped)
+      .formStyle(.columns)
       .scrollContentBackground(.hidden)
     }
 
     private var chevron: some View {
       Image(systemName: "chevron.right")
-        .font(.system(size: 11, weight: .semibold))  // font-fixed: chevron in a 15 pt slot
+        .appFont(AppFont.system(size: 11, weight: .semibold))
         .secondaryInk()
         .accessibilityHidden(true)
     }
@@ -110,7 +114,9 @@
       _ header: String, footer: String? = nil, @ViewBuilder content: () -> Content
     ) -> some View {
       VStack(alignment: .leading, spacing: 6) {
-        Text(verbatim: t(header)).settingsHeaderStyle()
+        Text(verbatim: t(header))
+          .appFont(AppFont.system(size: 13, weight: .semibold))
+          .accessibilityAddTraits(.isHeader)
         content()
         if let footer {
           Text(verbatim: t(footer))
