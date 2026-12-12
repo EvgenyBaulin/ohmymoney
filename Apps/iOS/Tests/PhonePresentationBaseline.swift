@@ -95,6 +95,8 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Purchases/WishesPage.swift": 1,
     "Apps/macOS/Features/Questions/QuestionsHost.swift": 5,
     "Apps/macOS/Features/Receipt/ReceiptSheet.swift": 4,
+    // The phone asks with a system alert before it creates a likely duplicate from a screenshot.
+    "Apps/macOS/Features/Receipt/ScreenshotOperationSheet.swift": 1,
     "Apps/macOS/Features/Reconciliation/ReconcileSheet.swift": 1,
     "Apps/macOS/Features/Reports/ReportsStore.swift": 1,
     // The yearly sheet of tax deductions.
