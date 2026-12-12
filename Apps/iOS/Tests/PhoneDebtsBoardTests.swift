@@ -98,6 +98,70 @@ final class PhoneDebtsBoardTests: XCTestCase {
     return fitting.height
   }
 
+  func testPadLadderRowsFillTheCardContent() throws {
+    AXTree.enable()
+    let environment = AppEnvironment()
+    let model = try XCTUnwrap(ladder(board))
+    let width = DebtsMetrics.padColumns(in: 1_060).ladder
+    let view = DebtsLadderCardView(ladder: model, phone: false, open: {})
+      .environment(\.layoutIdiom, .pad)
+      .appDependencies(AppDependencies(
+        environment: environment, store: TransactionsStore(),
+        compute: ComputeStore(calendar: .system)))
+    let controller = UIHostingController(rootView: view)
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: width, height: 462))
+    window.rootViewController = controller
+    window.makeKeyAndVisible()
+    defer { window.isHidden = true }
+    for _ in 0..<12 {
+      controller.view.layoutIfNeeded()
+      RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+    }
+    let leaves = AXTree.leaves(in: controller.view, window: window)
+    // iOS shows no identifiers of plain views: a step is found by its combined label.
+    for step in model.steps {
+      let row = try XCTUnwrap(
+        leaves.first { $0.label.contains(step.name) }, "the step «\(step.name)»")
+      XCTAssertEqual(row.frame.width, width - 2 * DebtsMetrics.ladderPadding, accuracy: 1)
+    }
+  }
+
+  func testPadDebtCardHasNoLeadingStripe() throws {
+    let environment = AppEnvironment()
+    let original = try XCTUnwrap(board.groups.first?.cards.first)
+    func leadingPixels(mark: DebtPaymentMark?) throws -> Data {
+      var card = original
+      card.stripe = mark
+      let view = DebtsBoardCard(card: card, phone: false, open: {}, delete: { _ in })
+        .environment(\.layoutIdiom, .pad)
+        .appDependencies(AppDependencies(
+          environment: environment, store: TransactionsStore(),
+          compute: ComputeStore(calendar: .system)))
+      let controller = UIHostingController(rootView: view)
+      let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 343.1755676269531, height: 240))
+      window.rootViewController = controller
+      window.makeKeyAndVisible()
+      defer { window.isHidden = true }
+      for _ in 0..<12 {
+        controller.view.layoutIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+      }
+      // The leading padding contains the edge stripe but excludes the status symbol.
+      let format = UIGraphicsImageRendererFormat()
+      format.scale = 1
+      let image = UIGraphicsImageRenderer(
+        size: CGSize(width: 12, height: 240), format: format
+      ).image { context in
+        controller.view.layer.render(in: context.cgContext)
+      }
+      return try XCTUnwrap(image.pngData())
+    }
+    let plain = try leadingPixels(mark: nil)
+    for mark in [DebtPaymentMark.regular, .extra, .overdue] {
+      XCTAssertEqual(try leadingPixels(mark: mark), plain)
+    }
+  }
+
   func testTheCardsOfTouchAreRoundedTo22() {
     XCTAssertEqual(ContentCard.cornerRadius, 22)
     XCTAssertEqual(DebtsMetrics.phoneCardPadding, 14)
