@@ -693,10 +693,20 @@ struct DetailsPanel: View {
       amountExtras
       categoryExtras
       accountExtras
-      if model.has(.fromPerson) { forWhomRow }
+      if model.has(.fromPerson) || pinnedFields.contains(.forWhom) { forWhomRow }
+      if pinnedFields.contains(.forWhom) && showsPayingForOutcome { payingForRows }
+      if pinnedFields.contains(.event) { eventRow }
+      if macCashbackOutside { cashbackRow }
+      if pinnedFields.contains(.debt) { debtRow }
       goalRow
       incomeMonthRows
     }
+  }
+
+  /// The Mac sheet folds «Кэшбэк» with a figure too (the block opens for it); pinned by the order
+  /// or expected by the rules, it stands outside.
+  private var macCashbackOutside: Bool {
+    pinnedFields.contains(.cashback) || model.expectsCashbackByRules
   }
 
   /// «Дополнительно» of the Mac's sheet: everything the design's pairs do not show — for whom,
@@ -706,12 +716,12 @@ struct DetailsPanel: View {
   private var macAdditionalFields: some View {
     DisclosureGroup(isExpanded: $additionalExpanded) {
       fields {
-        if !model.has(.fromPerson) { forWhomRow }
-        if showsPayingForOutcome { payingForRows }
+        if !model.has(.fromPerson) && !pinnedFields.contains(.forWhom) { forWhomRow }
+        if showsPayingForOutcome && !pinnedFields.contains(.forWhom) { payingForRows }
         if !phonePlates { currencyRows }
-        if !phonePlates { eventRow }
-        cashbackRow
-        if !phonePlates { debtRow }
+        if !phonePlates && !pinnedFields.contains(.event) { eventRow }
+        if !macCashbackOutside { cashbackRow }
+        if !phonePlates && !pinnedFields.contains(.debt) { debtRow }
         oneOffRow
         taxDeductionRow
         if PurchaseFieldRules.showsDiscount(model.draft), model.draft.discountE4 == nil {
@@ -951,11 +961,11 @@ struct DetailsPanel: View {
     case .quality: qualityRow
     case .forWhom: forWhomRow
     case .place: placeRow
-    case .event: if hasEvent { eventRow }
+    case .event: if eventOutside { eventRow }
     case .account: accountRows
-    case .cashback: if model.draft.cashback != nil { cashbackRow }
+    case .cashback: if cashbackOutside { cashbackRow }
     case .goal: goalRow
-    case .debt: if model.draft.debtId != nil { debtRow }
+    case .debt: if debtOutside { debtRow }
     case .note:
       noteRow
       oneOffRow
@@ -971,6 +981,22 @@ struct DetailsPanel: View {
 
   private var hasEvent: Bool { model.draft.parts.contains { $0.eventId != nil } }
 
+  /// Question 149 Г: the fields the owner put among the first three of his order are never
+  /// folded into «Дополнительно» — his order (0253) above the fold of question 80 Д.
+  private var pinnedFields: Set<EntryField> {
+    Self.pinnedFields(of: fieldOrder ?? environment.entryFieldOrder)
+  }
+
+  static func pinnedFields(of order: [EntryField]) -> Set<EntryField> { Set(order.prefix(3)) }
+
+  /// The rare fields stand outside the fold when they hold something or are pinned by the
+  /// order; «Кэшбэк» also when the rules of the card expect some (question 149 В).
+  private var eventOutside: Bool { hasEvent || pinnedFields.contains(.event) }
+  private var cashbackOutside: Bool {
+    model.draft.cashback != nil || pinnedFields.contains(.cashback) || model.expectsCashbackByRules
+  }
+  private var debtOutside: Bool { model.draft.debtId != nil || pinnedFields.contains(.debt) }
+
   private var hasWarranty: Bool {
     model.draft.warrantyUntil != nil || model.draft.returnUntil != nil
       || !(model.draft.warrantyWhere ?? "").isEmpty
@@ -979,9 +1005,9 @@ struct DetailsPanel: View {
   private var additionalFields: some View {
     DisclosureGroup(isExpanded: $additionalExpanded) {
       fields {
-        if !hasEvent { eventRow }
-        if model.draft.cashback == nil { cashbackRow }
-        if model.draft.debtId == nil { debtRow }
+        if !eventOutside { eventRow }
+        if !cashbackOutside { cashbackRow }
+        if !debtOutside { debtRow }
         if model.draft.discountE4 == nil, PurchaseFieldRules.showsDiscount(model.draft) {
           fieldRow(nil) {
             PurchaseFields(
@@ -1037,13 +1063,13 @@ struct DetailsPanel: View {
       shown.insert(.forWhom)
     }
     if model.has(.place) { shown.insert(.place) }
-    if model.has(.event) && (hasEvent || additionalExpanded) { shown.insert(.event) }
+    if model.has(.event) && (eventOutside || additionalExpanded) { shown.insert(.event) }
     if model.needsCharge { shown.insert(.charge) }
-    if model.showsCashback && (model.draft.cashback != nil || additionalExpanded) {
+    if model.showsCashback && (cashbackOutside || additionalExpanded) {
       shown.insert(.cashback)
     }
     if showsGoal { shown.insert(.goal) }
-    if showsDebt && (model.draft.debtId != nil || additionalExpanded) { shown.insert(.debt) }
+    if showsDebt && (debtOutside || additionalExpanded) { shown.insert(.debt) }
     if model.draft.kind == .income {
       shown.insert(.incomeMonth)
       if !openExpectations.isEmpty, model.linksExpectedIncome { shown.insert(.expected) }

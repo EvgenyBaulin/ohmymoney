@@ -659,6 +659,16 @@ public final class EntryDraftModel {
       calendar: calendar)
   }
 
+  /// Whether the rules of the card or account expect cashback for the operation — «≈ 12 ₽» —
+  /// with nothing typed: the panel then shows «Кэшбэк» at once, not folded into «Дополнительно»
+  /// (question 149 Г).
+  public var expectsCashbackByRules: Bool {
+    guard showsCashback, draft.cashback == nil, let expectation = cashbackExpectation,
+      case .rules(let rules) = expectation.source, !rules.isEmpty
+    else { return false }
+    return !expectation.money.amount.isZero
+  }
+
   /// «Запомнить»: the typed percent becomes a rule — of the account, or of the card where the
   /// card differs from its account —, written by `write` as a step of ⌘Z of its own; once it
   /// is, the field is emptied — the rule says it now.
