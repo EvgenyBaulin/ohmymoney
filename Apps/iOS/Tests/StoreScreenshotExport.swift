@@ -49,12 +49,8 @@ final class StoreScreenshotExport: XCTestCase {
       .appendingPathComponent("\(code)-\(dark ? "dark" : "light")", isDirectory: true)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     let harness = try await PhoneHarness.make(language: language, now: ScreenSnapshots.fixedNow)
-    // «Операции» lists what the database holds, not the pipeline's book: the same book is
-    // written into the test database too, or the list would stand empty.
-    let set = SampleDataGenerator(seed: 20_261_112).generate(
-      months: 6, endingOn: harness.environment.today, calendar: .system, language: code
-    ).withEveryFeature(seed: 20_261_112, calendar: .system, language: code)
-    try XCTUnwrap(harness.environment.transactions).insert(HistoryBatch(sample: set))
+    // «Операции» list the pipeline's own book now, the one every other screen draws: writing
+    // it into the database again collides with the system categories a new book already has.
     let before = harness.environment.theme.themeID
     harness.environment.theme.themeID = try XCTUnwrap(ThemeID(rawValue: "01"))
     for (name, screen) in Self.screens {
