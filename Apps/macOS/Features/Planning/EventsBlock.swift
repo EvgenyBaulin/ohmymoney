@@ -31,7 +31,7 @@ struct EventsBlock: View {
             }
             Spacer()
             Button(t("events.add")) { form = EventFormItem(event: nil) }
-              .buttonStyle(.bordered)
+              .neutralActionButton()
               .controlSize(.small)
           }
         }

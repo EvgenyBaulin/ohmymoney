@@ -81,20 +81,20 @@ struct LimitsBlock: View {
           AdaptiveStack(spacing: 8) {
             if !(hosted && ranked.total == 0) {
               Button(t("limits.add")) { sheet = .budget(nil) }
-                .buttonStyle(.bordered)
+                .neutralActionButton()
             }
             Button(t("limits.suggest.open")) {
               editing = nil
               suggests = true
             }
-            .buttonStyle(.bordered)
+            .neutralActionButton()
             .accessibilityIdentifier("limits.suggest.open")
             if ranked.total > ranked.shown.count {
               Button(environment.format("limits.all", table: "Planning", counts: ranked.total)) {
                 editing = nil
                 showsAll = true
               }
-              .buttonStyle(.bordered)
+              .neutralActionButton()
               .accessibilityIdentifier("limits.all")
             }
           }

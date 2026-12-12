@@ -490,3 +490,15 @@ struct RowBadge: View {
       .accessibilityHidden(true)
   }
 }
+
+extension View {
+  /// Mac neutral actions use the design plate while iOS keeps its native button chrome.
+  @ViewBuilder
+  func neutralActionButton() -> some View {
+    #if os(macOS)
+      buttonStyle(.rowAction)
+    #else
+      buttonStyle(.bordered)
+    #endif
+  }
+}
