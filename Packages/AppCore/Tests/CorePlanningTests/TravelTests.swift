@@ -275,6 +275,31 @@ struct TripAllowanceTests {
     #expect(today.perDay == money("8333.3333"))
   }
 
+  @Test func beforeTheTripStartsTheShareIsOverTheDaysOfTheTripItself() throws {
+    // 140 000, 60 000 already paid; the trip is 1..14 December, today is 20 November (question 115).
+    let early = try #require(
+      TripAllowance.make(
+        budget: money("140000"), spentBeforeToday: money("60000"), spentToday: .zero,
+        startDate: day("2026-12-01"), endDate: day("2026-12-14"), today: day("2026-11-20")))
+    #expect(early.beforeStart)
+    #expect(early.daysLeft == 14)
+    #expect(early.perDay == money("5714.2857"))
+    // The first day of the trip is a trip day: the share is the same, and the note is gone.
+    let first = try #require(
+      TripAllowance.make(
+        budget: money("140000"), spentBeforeToday: money("60000"), spentToday: .zero,
+        startDate: day("2026-12-01"), endDate: day("2026-12-14"), today: day("2026-12-01")))
+    #expect(!first.beforeStart)
+    #expect(first.daysLeft == 14)
+    #expect(first.perDay == early.perDay)
+    // Without a start day (old callers) the count is from today, as before.
+    let plain = try #require(
+      TripAllowance.make(
+        budget: money("140000"), spentBeforeToday: money("60000"), spentToday: .zero,
+        endDate: day("2026-12-14"), today: day("2026-11-20")))
+    #expect(!plain.beforeStart && plain.daysLeft == 25)
+  }
+
   @Test func theLastDayAndADayAfterTheEndStillShareByOne() throws {
     let last = try #require(
       TripAllowance.make(
@@ -443,6 +468,22 @@ struct TripSummaryTests {
     #expect(allowance.perDay == money("10000") && allowance.leftToday == money("5000"))
     let without = TripSummary(event: book.tripEvent, ledger: book.ledger(), budgetRub: nil)
     #expect(without.allowance(event: book.tripEvent, today: day("2026-10-10")) == nil)
+  }
+
+  @Test func aPrepaidOperationDatedLaterInTheTripIsAlreadySpent() throws {
+    var book = TripBook()
+    _ = book.add("2026-07-01", "40000")  // the tickets
+    _ = book.add("2026-10-13", "30000")  // the hotel, paid in advance, dated the check-in
+    _ = book.add("2026-10-20", "9999")  // after the trip: not part of its days
+    _ = book.add("2026-10-10", "5000")
+    let summary = TripSummary(
+      event: book.tripEvent, ledger: book.ledger(), budgetRub: money("100000"))
+    let allowance = try #require(summary.allowance(event: book.tripEvent, today: day("2026-10-10")))
+    #expect(allowance.spentBeforeToday == money("70000"))
+    #expect(allowance.spentToday == money("5000"))
+    // (100 000 − 70 000) over the 6 days 10..15.
+    #expect(allowance.perDay == money("5000"))
+    #expect(allowance.leftToday == .zero)
   }
 }
 

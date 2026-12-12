@@ -127,10 +127,18 @@ public struct TripSummary: Hashable, Sendable {
     AmountE4.sum(byDay.filter { $0.day < day }.map(\.amount))
   }
 
-  /// «Сегодня потрачено / осталось на день» of the trip on `today`.
+  /// What the trip cost after `day`, up to and including `last`.
+  public func spent(after day: DateOnly, through last: DateOnly) -> AmountE4 {
+    AmountE4.sum(byDay.filter { $0.day > day && $0.day <= last }.map(\.amount))
+  }
+
+  /// «Сегодня потрачено / осталось на день» of the trip on `today`. What is dated later inside
+  /// the trip (a prepaid hotel) counts as spent already.
   public func allowance(event: Event, today: DateOnly) -> TripAllowance? {
     TripAllowance.make(
-      budget: budget, spentBeforeToday: spent(before: today), spentToday: spent(on: today),
-      endDate: event.endDate, today: today)
+      budget: budget,
+      spentBeforeToday: spent(before: today) + spent(after: today, through: event.endDate),
+      spentToday: spent(on: today), startDate: event.startDate, endDate: event.endDate,
+      today: today)
   }
 }

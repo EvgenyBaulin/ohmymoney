@@ -107,6 +107,11 @@ struct WarrantyScreen: View {
           .appFont(.callout)
           .secondaryInk()
       }
+      if item.isPartlyReturned {
+        Label(t("warranty.returned.partly"), systemImage: "arrow.uturn.backward.circle")
+          .appFont(.callout)
+          .secondaryInk()
+      }
       if !item.isReturned, let until = item.warrantyUntil {
         termLine(
           symbol: "checkmark.shield", key: "warranty.row.until", day: until,
