@@ -101,8 +101,7 @@ enum BanksRuText {
 
   static func cashbackNote(totalRub: AmountE4, _ environment: AppEnvironment) -> String {
     environment.format(
-      "banksRu.cashback.note", table: table, environment.money.rounded(totalRub),
-      environment.money.rounded(CashbackTax.giftFreeYearlyE4))
+      "banksRu.cashback.note", table: table, environment.money.rounded(totalRub))
   }
 
   /// «Сверх бесплатного лимита банк возьмёт около 100 ₽ …»; `nil` while nothing is past it.

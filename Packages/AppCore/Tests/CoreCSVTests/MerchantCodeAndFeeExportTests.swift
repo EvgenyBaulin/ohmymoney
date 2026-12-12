@@ -103,4 +103,22 @@ struct MerchantCodeAndFeeExportTests {
       now: Date(timeIntervalSince1970: 1_800_000_000))
     #expect(plain.transaction.mcc == nil)
   }
+
+  /// Question 97 (В): a line the bank says went through SberPay carries the tag in its note, and
+  /// the account is still the card's.
+  @Test func aWalletPaymentLineIsTaggedAndKeepsItsAccount() {
+    let line = ImportedOperation(
+      profileID: "p", sourceIndex: 0,
+      moment: StatementMoment(day: DateOnly(year: 2026, month: 9, day: 14), minuteOfDay: 615),
+      status: .posted, amount: AmountE4(whole: -100), currency: .rub, kind: .purchase,
+      description: "Оплата SberPay SAMPLE CAFE", counterparty: .init(), merchant: "SAMPLE CAFE")
+    let rubles = StatementRubleResolver.resolve(line) { _, _ in nil }!
+    let account = UUID()
+    let entry = StatementEntryBuilder.entry(
+      for: line, accountID: account, accountKey: "a", importID: UUID(),
+      zoneID: TravelDay.moscowId, rubles: rubles, choice: StatementEntryChoice(categoryID: nil),
+      now: Date(timeIntervalSince1970: 1_800_000_000))
+    #expect(entry.transaction.note == "SAMPLE CAFE · SberPay")
+    #expect(entry.transaction.paymentMethodId == account)
+  }
 }

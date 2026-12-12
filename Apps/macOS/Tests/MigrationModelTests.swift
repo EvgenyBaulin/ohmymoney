@@ -421,7 +421,9 @@ final class MigrationModelTests: XCTestCase {
     for code in ["en", "ru"] {
       let bundle = try XCTUnwrap(
         Bundle.main.path(forResource: code, ofType: "lproj").flatMap(Bundle.init(path:)))
-      for key in ["migration.account.new", "migration.done.reconcile"] {
+      for key in [
+        "migration.account.new", "migration.done.reconcile", "migration.done.reconcileLink",
+      ] {
         XCTAssertNotEqual(bundle.localizedString(forKey: key, value: nil, table: "Migration"), key)
       }
     }

@@ -673,6 +673,51 @@ struct CashbackMerchantCodeTests {
         == money("690"))
   }
 
+  /// Question 103 (А): a row of the bank with exclusions only is the owner's category minus the
+  /// excluded codes. «Супермаркеты, кроме 5499» over «Продукты»: a purchase in «Продукты» with
+  /// 5411 earns, with 5499 does not; a purchase in «Кафе» with 5411 earns nothing — the code
+  /// alone does not bring it into the row.
+  @Test func anExclusionOnlyRowIsTheOwnersCategoryMinusTheExcludedCodes() {
+    let row = BankCategoryMapping(
+      bankId: Book.bank, label: "Супермаркеты", categoryId: Book.supermarkets,
+      excludeCodes: MerchantCodeList(parsing: "5499")!)
+    let tree = Self.history().tree
+    #expect(
+      BankCategoryMapping.covers([row], categoryId: Book.supermarkets, mcc: "5411", tree: tree))
+    #expect(
+      !BankCategoryMapping.covers([row], categoryId: Book.supermarkets, mcc: "5499", tree: tree))
+    #expect(!BankCategoryMapping.covers([row], categoryId: Book.cafes, mcc: "5411", tree: tree))
+    // A purchase with no code at all goes by the category, as before codes existed.
+    #expect(
+      BankCategoryMapping.covers([row], categoryId: Book.supermarkets, mcc: nil, tree: tree))
+    #expect(!BankCategoryMapping.names([row], mcc: "5411"), "no include list names no code")
+  }
+
+  @Test func theSpendingOfAnExclusionOnlyRowCountsTheOwnersCategoryOnly() {
+    var entries: [TransactionEntry] = []
+    var n = 9100
+    for month in ["07", "08", "09"] {
+      for (category, amount, mcc) in [
+        (Book.supermarkets, "600", "5411"), (Book.supermarkets, "300", "5499"),
+        (Book.cafes, "200", "5411"),
+      ] as [(UUID, String, String?)] {
+        var entry = Book.buy(n, "\(month)-10", category, amount, on: Book.alpha)
+        entry.transaction.mcc = mcc
+        entries.append(entry)
+        n += 1
+      }
+    }
+    let ledger = Book.ledger(entries)
+    let row = BankCategoryMapping(
+      bankId: Book.bank, label: "Супермаркеты", categoryId: Book.supermarkets,
+      excludeCodes: MerchantCodeList(parsing: "5499")!)
+    let coded = CashbackChoiceAdvisor.monthlyCodedSpending(ledger: ledger, before: Book.october)
+    #expect(
+      CashbackChoiceAdvisor.spending(
+        of: "Супермаркеты", bankId: Book.bank, mappings: [row], coded: coded, tree: ledger.tree)
+        == money("600"))
+  }
+
   @Test func twoLabelsOverTheSameCodeCountOnceAtTheHigherPercent() throws {
     let ledger = Self.history()
     let coded = CashbackChoiceAdvisor.monthlyCodedSpending(ledger: ledger, before: Book.october)

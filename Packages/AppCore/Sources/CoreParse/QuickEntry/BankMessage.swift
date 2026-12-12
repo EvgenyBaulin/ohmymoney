@@ -103,8 +103,14 @@ public struct BankMessage: Hashable, Sendable {
   /// What the text says beyond the line that the operation stores: the merchant code and the
   /// commission. `nil` when it names neither.
   public var storedFields: BankStoredFields? {
-    let fields = BankStoredFields(mcc: merchantCode, fee: fee)
-    return fields.mcc == nil && fields.fee == nil ? nil : fields
+    let fields = BankStoredFields(mcc: merchantCode, fee: fee, wallet: wallet)
+    return fields.mcc == nil && fields.fee == nil && fields.wallet == nil ? nil : fields
+  }
+
+  /// The phone wallet or QR the text says the payment went through (SberPay, T-Pay, Mir Pay,
+  /// СБП QR). The money is the bound card's all the same; the wallet is only a tag.
+  public var wallet: PayWallet? {
+    PayWallet.detect(in: [source, merchant ?? ""].joined(separator: " "))
   }
 
   /// The balance is offered as «Сверить «Платинум» на 52 340,11?» after the operation is
@@ -148,10 +154,13 @@ public struct BankMessage: Hashable, Sendable {
 public struct BankStoredFields: Hashable, Sendable, Codable {
   public var mcc: String?
   public var fee: Money?
+  /// The wallet the payment went through; goes to the note of the operation as a tag.
+  public var wallet: PayWallet?
 
-  public init(mcc: String? = nil, fee: Money? = nil) {
+  public init(mcc: String? = nil, fee: Money? = nil, wallet: PayWallet? = nil) {
     self.mcc = MerchantCode.normalized(mcc)
     self.fee = fee
+    self.wallet = wallet
   }
 
   /// The commission, when it is above zero and in `currency` — the currency of the operation it

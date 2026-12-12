@@ -1766,6 +1766,39 @@ extension EntryDraftModelTests {
     XCTAssertEqual(model.draft.parts[0].qualitySource, .category)
   }
 
+  /// Question 100: the commission of a bank's text is a part of its own under «Комиссии»; with
+  /// no such category it stays a note on the operation, as before.
+  func testTheCommissionOfABankTextIsAPartUnderFees() throws {
+    let other = CoreKit.Category(kind: .expense, name: "Other", quality: .neutral)
+    let fees = CoreKit.Category(parentId: other.id, kind: .expense, name: "Fees", quality: .bad)
+    try references.save(other)
+    try references.save(fees)
+    let model = makeModel()
+    model.draft.amount = AmountE4(whole: 450)
+    model.draft.normalizeSinglePart()
+    model.bankFields = BankStoredFields(
+      mcc: "5411", fee: Money(amount: AmountE4(whole: 50), currency: .rub))
+
+    let written = model.draftForSaving
+    XCTAssertEqual(written.amount, AmountE4(whole: 500))
+    XCTAssertEqual(written.parts.map(\.amount), [AmountE4(whole: 450), AmountE4(whole: 50)])
+    XCTAssertEqual(written.parts[1].categoryId, fees.id)
+    XCTAssertNil(written.feeE4)
+    XCTAssertEqual(written.mcc, "5411")
+  }
+
+  func testWithoutAFeesCategoryTheCommissionStaysANote() throws {
+    let model = makeModel()
+    model.draft.amount = AmountE4(whole: 450)
+    model.draft.normalizeSinglePart()
+    model.bankFields = BankStoredFields(fee: Money(amount: AmountE4(whole: 50), currency: .rub))
+
+    let written = model.draftForSaving
+    XCTAssertEqual(written.amount, AmountE4(whole: 450))
+    XCTAssertEqual(written.parts.count, 1)
+    XCTAssertEqual(written.feeE4, AmountE4(whole: 50))
+  }
+
   /// A category re-rated in Settings while the line is ready gives its new quality to the
   /// next operation filed there.
   func testACategoryReRatedAfterTheLineWasReadyGivesItsNewQuality() throws {
