@@ -36,12 +36,14 @@ struct WarrantyRefundTests {
     #expect(try #require(items.first).isReturned)
     #expect(WarrantyReminders.list(items, today: today).isEmpty)
     #expect(items.first?.nextEnd(today: today) == nil)
+    #expect(try #require(items.first).isPartlyReturned == false)
   }
 
   @Test func aPartialRefundSilencesOnlyTheReturnTerm() throws {
     let items = WarrantyList.items(from: entries(refund: 10))
     let item = try #require(items.first)
     #expect(!item.isReturned)
+    #expect(item.isPartlyReturned)
     #expect(item.returnUntil == nil)
     #expect(item.warrantyUntil == today)
     #expect(WarrantyReminders.list(items, today: today).count == 1)
@@ -51,6 +53,7 @@ struct WarrantyRefundTests {
     for entries in [entries(refund: 100, waiting: true), entries(refund: 100, deleted: true)] {
       let items = WarrantyList.items(from: entries)
       #expect(!(try #require(items.first)).isReturned)
+      #expect(!(try #require(items.first)).isPartlyReturned)
       #expect(WarrantyReminders.list(items, today: today).count == 2)
     }
   }

@@ -42,9 +42,11 @@ public struct TimeToAfford: Hashable, Sendable {
     self.lowData = lowData
   }
 
-  /// The price is covered, but spending it would leave no free money.
+  /// The price is covered, but spending it would leave less than a tenth of the free money
+  /// there is now («в обрез», question 88): exactly a tenth is still comfortable.
   public var usesAllFreeMoney: Bool {
-    outcome == .affordableNow && priceRubE4 == savedE4
+    guard outcome == .affordableNow, let price = priceRubE4, price.raw > 0 else { return false }
+    return (savedE4.raw - price.raw) * 10 < savedE4.raw
   }
 
   /// The free sum available to a purchase after payments due before the next income.
