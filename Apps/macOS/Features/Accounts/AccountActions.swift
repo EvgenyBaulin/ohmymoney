@@ -1412,13 +1412,18 @@ struct AccountMergeSheet: View {
   /// «Показать скрытые» (Touch ID or the password of the Mac), unless the hidden accounts are
   /// already shown.
   private func merge() {
-    guard source.hidden, !environment.shield.isRevealed else {
+    guard Self.needsProof(source: source, revealed: environment.shield.isRevealed) else {
       performMerge()
       return
     }
     Task {
       if await environment.revealHiddenAccounts() { performMerge() }
     }
+  }
+
+  /// Only a hidden source asks for the proof, and not while the hidden accounts are shown.
+  static func needsProof(source: PaymentMethod, revealed: Bool) -> Bool {
+    source.hidden && !revealed
   }
 
   private func performMerge() {
