@@ -1542,7 +1542,8 @@ struct EntryBar<Accessory: View>: View {
     GlassPanel(
       padding: idiom == .phone ? PhoneEntryPanelMetrics.padding : EntryPanelMetrics.padding,
       cornerRadius: idiom == .phone ? PhoneEntryPanelMetrics.radius : EntryPanelMetrics.radius,
-      fill: idiom == .phone ? surfaces.card : nil
+      // Opaque on every device, as the design draws it: the fields on it must stay readable.
+      fill: surfaces.card
     ) {
       VStack(alignment: .leading, spacing: 4) {
         ScrollView {
