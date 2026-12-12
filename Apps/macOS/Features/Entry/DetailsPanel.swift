@@ -832,12 +832,14 @@ struct DetailsPanel: View {
       let recording = model.otherPaidRecording
     {
       fieldRow(nil) {
-        Text(verbatim: environment.language.format(
-          "entry.split.sharing.iOwe", table: "SplitEditor", payer.name,
-          environment.money.exact(recording.draft.amount, currency: model.draft.currency)))
-          .appFont(.caption)
-          .monospacedDigit()
-          .secondaryInk()
+        Text(
+          verbatim: environment.language.format(
+            "entry.split.sharing.iOwe", table: "SplitEditor", payer.name,
+            environment.money.exact(recording.draft.amount, currency: model.draft.currency))
+        )
+        .appFont(.caption)
+        .monospacedDigit()
+        .secondaryInk()
       }
     } else if let sentence = payingForSentence {
       fieldRow(nil) {

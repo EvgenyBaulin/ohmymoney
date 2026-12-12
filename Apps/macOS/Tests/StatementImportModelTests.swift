@@ -422,7 +422,8 @@ final class StatementImportModelTests: XCTestCase {
           StatementRowView(model: model, file: loaded, row: row).appDependencies(deps))
       window.makeKeyAndOrderFront(nil)
       defer { window.contentView = nil; window.close() }
-      RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+      window.contentView?.layoutSubtreeIfNeeded()
+      try await Task.sleep(for: .milliseconds(100))
       let expected =
         choice == .russian
         ? "Сумма изменится с %@ на %@" : "Amount will change from %@ to %@"

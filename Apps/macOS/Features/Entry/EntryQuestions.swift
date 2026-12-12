@@ -226,7 +226,9 @@ enum EntrySaveQuestions {
     if includeRecordReviews, let same = model.repeatedOperation(now: now) {
       return .repeated(RepeatQuestion(entry: same))
     }
-    if model.billPayerId == nil, let pause = model.pauseQuestion(money: money) { return .pause(pause) }
+    if model.billPayerId == nil, let pause = model.pauseQuestion(money: money) {
+      return .pause(pause)
+    }
     if let mileage = model.mileageQuestion(money: money) { return .mileage(mileage) }
     return nil
   }
@@ -245,17 +247,21 @@ struct RecordedInputReview {
     let name = self.name ?? draft.note?.trimmingCharacters(in: .whitespacesAndNewlines)
     switch question.plan {
     case .payment:
-      rows.scheduled = [OperationAhead.scheduledPayment(
-        from: draft,
-        named: name.flatMap { $0.isEmpty ? nil : $0 }
-          ?? environment.language("entry.ahead.payment", table: "Entry"),
-        calendar: environment.calendar, tree: tree)]
+      rows.scheduled = [
+        OperationAhead.scheduledPayment(
+          from: draft,
+          named: name.flatMap { $0.isEmpty ? nil : $0 }
+            ?? environment.language("entry.ahead.payment", table: "Entry"),
+          calendar: environment.calendar, tree: tree)
+      ]
     case .income:
-      rows.expected = [OperationAhead.expectedIncome(
-        from: draft,
-        named: name.flatMap { $0.isEmpty ? nil : $0 }
-          ?? environment.language("entry.ahead.income", table: "Entry"),
-        calendar: environment.calendar)]
+      rows.expected = [
+        OperationAhead.expectedIncome(
+          from: draft,
+          named: name.flatMap { $0.isEmpty ? nil : $0 }
+            ?? environment.language("entry.ahead.income", table: "Entry"),
+          calendar: environment.calendar)
+      ]
     }
     return PlanningChange(upsert: rows, softDeleted: [entry.id])
   }

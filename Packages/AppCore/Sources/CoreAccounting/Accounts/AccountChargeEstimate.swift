@@ -15,9 +15,11 @@ public struct AccountChargeEstimate: Equatable, Sendable {
       let figure = AccountRules.prefillLeg(
         amount: amount, currency: currency, rate: rate, day: day, account: account, rates: rates)
     else { return nil }
-    let own = currency != .rub
+    let own =
+      currency != .rub
       && (ownRateIsProvisional ?? (rate == nil && !rates.hasRate(currency, on: day)))
-    let target = leg != .rub
+    let target =
+      leg != .rub
       && (targetRateIsProvisional ?? !rates.hasRate(leg, on: day))
     return AccountChargeEstimate(amount: figure, isApproximate: own || target)
   }

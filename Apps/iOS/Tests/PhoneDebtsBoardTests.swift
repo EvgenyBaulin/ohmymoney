@@ -105,9 +105,10 @@ final class PhoneDebtsBoardTests: XCTestCase {
     let width = DebtsMetrics.padColumns(in: 1_060).ladder
     let view = DebtsLadderCardView(ladder: model, phone: false, open: {})
       .environment(\.layoutIdiom, .pad)
-      .appDependencies(AppDependencies(
-        environment: environment, store: TransactionsStore(),
-        compute: ComputeStore(calendar: .system)))
+      .appDependencies(
+        AppDependencies(
+          environment: environment, store: TransactionsStore(),
+          compute: ComputeStore(calendar: .system)))
     let controller = UIHostingController(rootView: view)
     let window = UIWindow(frame: CGRect(x: 0, y: 0, width: width, height: 462))
     window.rootViewController = controller
@@ -134,9 +135,10 @@ final class PhoneDebtsBoardTests: XCTestCase {
       card.stripe = mark
       let view = DebtsBoardCard(card: card, phone: false, open: {}, delete: { _ in })
         .environment(\.layoutIdiom, .pad)
-        .appDependencies(AppDependencies(
-          environment: environment, store: TransactionsStore(),
-          compute: ComputeStore(calendar: .system)))
+        .appDependencies(
+          AppDependencies(
+            environment: environment, store: TransactionsStore(),
+            compute: ComputeStore(calendar: .system)))
       let controller = UIHostingController(rootView: view)
       let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 343.1755676269531, height: 240))
       window.rootViewController = controller

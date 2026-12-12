@@ -12,7 +12,7 @@ struct AccountsTab<Entry: View>: View {
 
   @Environment(\.appTheme) private var theme
   @Environment(\.horizontalSizeClass) private var sizeClass
-    @State private var model = AccountsSidebarModel()
+  @State private var model = AccountsSidebarModel()
   @State private var selection: SidebarItem = .allAccounts
   @State private var shown: SidebarItem?
 
@@ -20,7 +20,11 @@ struct AccountsTab<Entry: View>: View {
 
   /// A tap on a card opens that screen, also when it is the one chosen before.
   private var openingSelection: Binding<SidebarItem> {
-    Binding(get: { selection }, set: { selection = $0; shown = $0 })
+    Binding(
+      get: { selection },
+      set: {
+        selection = $0; shown = $0
+      })
   }
 
   private var showsDetail: Binding<Bool> {

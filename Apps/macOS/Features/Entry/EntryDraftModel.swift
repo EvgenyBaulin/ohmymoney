@@ -1013,9 +1013,10 @@ public final class EntryDraftModel {
     // «за машу», «пополам с машей», «угостил машу»: the parts laid out for it. A name the
     // dictionary does not know waits for «Добавить человека…».
     if let payer = parsed.billPayerId {
-      let participants = parsed.payingFor.map { reading in
-        reading.way == .evenly ? reading.people : reading.personId.map { [$0] } ?? []
-      } ?? []
+      let participants =
+        parsed.payingFor.map { reading in
+          reading.way == .evenly ? reading.people : reading.personId.map { [$0] } ?? []
+        } ?? []
       chooseBillPayer(payer, participants: participants)
     } else if let paying = parsed.payingFor, let person = paying.personId, offersPayingFor {
       switch paying.way {
@@ -2001,7 +2002,9 @@ public final class EntryDraftModel {
   /// an operation that moves money on it. A purchase on credit moves the debt, not the account,
   /// and a contribution to a goal leaves its money where it is.
   public var needsCharge: Bool {
-    guard let account = selectedAccount, !isOnCredit, billPayerId == nil, !isGoalOnly else { return false }
+    guard let account = selectedAccount, !isOnCredit, billPayerId == nil, !isGoalOnly else {
+      return false
+    }
     return AccountRules.legCurrency(for: draft.currency, account: account) != nil
   }
 

@@ -44,7 +44,9 @@ enum AccountCardsMetrics {
 enum PadAccountColumns {
   /// `rows` is the number of accounts of each group card, in order; the result holds the indexes
   /// of the cards of the left and the right column.
-  static func deal(rows: [Int], heroRows: Int = AccountCardsMetrics.padHeroRows) -> (
+  static func deal(
+    rows: [Int], heroRows: Int = AccountCardsMetrics.padHeroRows
+  ) -> (
     left: [Int], right: [Int]
   ) {
     var left: [Int] = []
@@ -209,7 +211,9 @@ struct AccountCardsSection: View {
           .appFont(.system(size: AccountCardsMetrics.captionSize, weight: .medium))
           .opacity(AccountCardsMetrics.heroLabelOpacity)
         Text(verbatim: snapshot.inSummaryTotalRub.map { environment.money.rounded($0) } ?? "—")
-          .appFont(.system(size: AccountCardsMetrics.padHeroSize, weight: .semibold).monospacedDigit())
+          .appFont(
+            .system(size: AccountCardsMetrics.padHeroSize, weight: .semibold).monospacedDigit()
+          )
           .foregroundStyle(theme.contentPrimary)
           .lineLimit(1)
           .minimumScaleFactor(0.6)
@@ -241,7 +245,9 @@ struct AccountCardsSection: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(AccountCardsMetrics.heroPadding + SectionMetrics.cardEdge)
       .background(theme.surfaceCard, in: shape)
-      .overlay { shape.strokeBorder(Color(theme.palette.borderCard), lineWidth: SectionMetrics.cardEdge) }
+      .overlay {
+        shape.strokeBorder(Color(theme.palette.borderCard), lineWidth: SectionMetrics.cardEdge)
+      }
       .contentShape(shape)
     }
     .buttonStyle(.plain)

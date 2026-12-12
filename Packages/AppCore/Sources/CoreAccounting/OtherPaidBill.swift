@@ -37,7 +37,8 @@ public enum OtherPaidBill {
   ) throws -> Recording {
     guard source.kind == .expense, source.amount > .zero,
       !source.parts.isEmpty, source.unallocated.isZero,
-      source.parts.allSatisfy({ $0.amount > .zero && $0.goalId == nil && $0.refundOfPartId == nil }),
+      source.parts.allSatisfy({ $0.amount > .zero && $0.goalId == nil && $0.refundOfPartId == nil }
+      ),
       source.debtId == nil, source.creditDebtId == nil
     else { throw Failure.unsupportedDraft }
     let amount = myShare(total: source.amount, payer: payer.id, participants: participants)
@@ -54,7 +55,8 @@ public enum OtherPaidBill {
     draft.accountAmount = nil
     draft.cashback = nil
     draft.creditDebtId = debt.id
-    let shares = amount.allocated(proportionallyTo: source.parts.map(\.amount), outOf: source.amount)
+    let shares = amount.allocated(
+      proportionallyTo: source.parts.map(\.amount), outOf: source.amount)
     draft.parts = zip(source.parts, shares).compactMap { original, share in
       guard share > .zero else { return nil }
       var part = original

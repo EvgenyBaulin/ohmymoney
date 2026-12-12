@@ -437,13 +437,15 @@ final class DebtFormsTests: XCTestCase {
     let debt = try await loan(currency: .usd)
     let oldDay = environment.today.adding(days: -365)
     let table = try XCTUnwrap(environment.rates).table()
-    let charge = try XCTUnwrap(FormAccounts.charge(
-      amount: AmountE4(whole: 20), currency: .usd, at: at(oldDay, 12), rate: nil,
-      account: card, table: table, calendar: calendar))
+    let charge = try XCTUnwrap(
+      FormAccounts.charge(
+        amount: AmountE4(whole: 20), currency: .usd, at: at(oldDay, 12), rate: nil,
+        account: card, table: table, calendar: calendar))
     XCTAssertEqual(charge.amount, AmountE4(whole: 1800))
     XCTAssertTrue(charge.provisional)
-    XCTAssertTrue(actions.pay(
-      debt, amount: AmountE4(whole: 20), on: at(oldDay, 12), paymentMethodId: card.id))
+    XCTAssertTrue(
+      actions.pay(
+        debt, amount: AmountE4(whole: 20), on: at(oldDay, 12), paymentMethodId: card.id))
     XCTAssertEqual(try entries().first?.transaction.accountAmountE4, AmountE4(whole: 1800))
   }
 

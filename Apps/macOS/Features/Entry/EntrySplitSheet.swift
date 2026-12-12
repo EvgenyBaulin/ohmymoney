@@ -20,9 +20,12 @@ struct EntrySplitSheet: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
       Text(verbatim: t("entry.split.sharing.title")).appFont(.headline)
-      Toggle(t("entry.split.sharing.paidByOther"), isOn: Binding(
-        get: { payer != nil }, set: { payer = $0 ? people.first?.id : nil }))
-        .disabled(people.isEmpty || model.editsSavedOperation || model.isOnCredit)
+      Toggle(
+        t("entry.split.sharing.paidByOther"),
+        isOn: Binding(
+          get: { payer != nil }, set: { payer = $0 ? people.first?.id : nil })
+      )
+      .disabled(people.isEmpty || model.editsSavedOperation || model.isOnCredit)
       Picker(t("entry.split.sharing.payer"), selection: $payer) {
         Text(verbatim: t("entry.split.sharing.paidByMe")).tag(UUID?.none)
         ForEach(people) { person in
@@ -44,20 +47,23 @@ struct EntrySplitSheet: View {
           }
           if !chosen.isEmpty || payer != nil {
             let outcome = PayingForRules.outcome(of: choice, total: model.draft.amount)
-            let mine = payer.map {
-              OtherPaidBill.myShare(total: model.draft.amount, payer: $0, participants: chosen)
-            } ?? outcome.mine
+            let mine =
+              payer.map {
+                OtherPaidBill.myShare(total: model.draft.amount, payer: $0, participants: chosen)
+              } ?? outcome.mine
             Divider()
             LabeledContent(t("entry.split.sharing.mine")) {
               Text(verbatim: environment.money.exact(mine, currency: model.draft.currency))
                 .monospacedDigit()
             }
             if let payer, let person = people.first(where: { $0.id == payer }) {
-              Text(verbatim: environment.language.format(
-                "entry.split.sharing.iOwe", table: "SplitEditor", person.name,
-                environment.money.exact(mine, currency: model.draft.currency)))
-                .appFont(.body)
-                .monospacedDigit()
+              Text(
+                verbatim: environment.language.format(
+                  "entry.split.sharing.iOwe", table: "SplitEditor", person.name,
+                  environment.money.exact(mine, currency: model.draft.currency))
+              )
+              .appFont(.body)
+              .monospacedDigit()
             }
             ForEach(payer == nil ? chosen : [], id: \.self) { id in
               if let person = people.first(where: { $0.id == id }),

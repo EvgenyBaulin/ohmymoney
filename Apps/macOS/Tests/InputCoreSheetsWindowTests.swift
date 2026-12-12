@@ -37,11 +37,15 @@ final class InputCoreSheetsWindowTests: DebtsScenarioCase {
     let deadline = Date().addingTimeInterval(3)
     repeat {
       if let found = WindowAccessibility.elements(in: window).first(where: { candidate in
-        let matchesRole = role.map { wanted in
-          WindowAccessibility.attribute(candidate, "accessibilityRole") as? String == wanted.rawValue
-        } ?? true
+        let matchesRole =
+          role.map { wanted in
+            WindowAccessibility.attribute(candidate, "accessibilityRole") as? String
+              == wanted.rawValue
+          } ?? true
         return matchesRole && WindowAccessibility.text(of: candidate) == label
-      }) { return found }
+      }) {
+        return found
+      }
       pump()
     } while Date() < deadline
     return nil
@@ -84,11 +88,15 @@ final class InputCoreSheetsWindowTests: DebtsScenarioCase {
     model.chooseBillPayer(payer.id, participants: [guest.id])
     try host(EntrySplitSheet(model: model))
     let table = "SplitEditor"
-    XCTAssertNotNil(element(label: environment.language("entry.split.sharing.paidByOther", table: table)))
+    XCTAssertNotNil(
+      element(label: environment.language("entry.split.sharing.paidByOther", table: table)))
     XCTAssertNotNil(element(label: environment.language("entry.split.sharing.payer", table: table)))
-    XCTAssertNotNil(element(label: environment.language("entry.split.sharing.byCategory", table: table), role: .button))
-    let apply = try XCTUnwrap(element(
-      label: environment.language("entry.split.sharing.apply", table: table), role: .button))
+    XCTAssertNotNil(
+      element(
+        label: environment.language("entry.split.sharing.byCategory", table: table), role: .button))
+    let apply = try XCTUnwrap(
+      element(
+        label: environment.language("entry.split.sharing.apply", table: table), role: .button))
     WindowAccessibility.press(apply)
     pump()
     XCTAssertEqual(model.billPayerId, payer.id)
@@ -109,7 +117,8 @@ final class InputCoreSheetsWindowTests: DebtsScenarioCase {
     for language in [AppLanguage.Choice.russian, .english] {
       environment.language.choice = language
       try host(ChargeForm(charge: charge))
-      XCTAssertNotNil(element(label: environment.language("entry.rate.approximate", table: "Entry")))
+      XCTAssertNotNil(
+        element(label: environment.language("entry.rate.approximate", table: "Entry")))
       window?.contentView = nil
       window?.close()
     }

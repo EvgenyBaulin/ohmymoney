@@ -859,7 +859,9 @@ struct PlanningPadFreeCard: View {
           .appFont(.system(size: PlanningMetrics.padFreeWordsSize, weight: .medium))
           .opacity(PlanningMetrics.padFreeLabelOpacity)
         Text(verbatim: figures.main.figure)
-          .appFont(.system(size: PlanningMetrics.padFreeFigureSize, weight: .semibold).monospacedDigit())
+          .appFont(
+            .system(size: PlanningMetrics.padFreeFigureSize, weight: .semibold).monospacedDigit()
+          )
           .foregroundStyle(theme.contentPrimary)
           .lineLimit(1)
           .shrinksToFit(0.6)

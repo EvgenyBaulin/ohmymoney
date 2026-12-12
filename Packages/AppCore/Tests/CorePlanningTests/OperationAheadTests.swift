@@ -48,7 +48,8 @@ struct OperationAheadTests {
   @Test func aYearTypoStillOffersAPlanAndTheSixtyDayBoundaryIsExact() {
     for distance in [1, 60, 61, 365] {
       let date = today.adding(days: distance)
-      #expect(OperationAhead.plan(for: draft(on: date), today: today, calendar: calendar) == .payment)
+      #expect(
+        OperationAhead.plan(for: draft(on: date), today: today, calendar: calendar) == .payment)
       #expect(OperationAhead.requiresDateConfirmation(on: date, today: today) == (distance > 60))
     }
   }

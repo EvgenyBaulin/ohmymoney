@@ -43,7 +43,9 @@ enum TravelText {
     return line + " · " + t("travel.day.notStarted", environment)
   }
 
-  private static func dayFigures(_ allowance: TripAllowance, _ environment: AppEnvironment)
+  private static func dayFigures(
+    _ allowance: TripAllowance, _ environment: AppEnvironment
+  )
     -> String
   {
     let money = environment.money
