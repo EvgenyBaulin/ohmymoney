@@ -5,9 +5,9 @@ import XCTest
 
 @testable import OhMyMoney
 
-/// The stripes of the debt cards on the phone, at the two phone widths of the frames (402 and
-/// 375): each mark's colour is on screen, as a bar of its own width inside the card's padding,
-/// and drawing the stripes changes nothing of the layout.
+/// The marks of the debt cards on the phone, at the two phone widths of the frames (402 and
+/// 375): no coloured bar is drawn, the mark is a symbol, and drawing it changes nothing of the
+/// layout.
 @MainActor
 final class PhoneDebtStripesTests: XCTestCase {
   private func line(_ name: String, stripe: DebtPaymentMark?, day: Int) -> DebtLine {
@@ -107,7 +107,9 @@ final class PhoneDebtStripesTests: XCTestCase {
     return (CGFloat(low) / scale...CGFloat(high + 1) / scale, count)
   }
 
-  func testTheThreeStripesAreOnScreenAsBarsInsideTheCardPadding() throws {
+  /// The design's debt card (Figma 5:6966) has no coloured bar along its edge: the mark is
+  /// the symbol beside the figure, in the ink of the text.
+  func testNoColouredBarIsDrawnAlongTheCardEdge() throws {
     let palette = AppThemeColors.fallback.palette
     let colors = [
       palette.debtStripeOverdue, palette.debtStripeExtra, palette.debtStripeRegular,
@@ -116,14 +118,7 @@ final class PhoneDebtStripesTests: XCTestCase {
       let drawing = try draw(board(striped: true), width: width)
       for color in colors {
         let found = try columns(of: color, in: drawing.image)
-        let range = try XCTUnwrap(found.range, "a stripe is missing at \(width)")
-        XCTAssertGreaterThan(found.count, 100, "the stripe is a bar, not a speck, at \(width)")
-        XCTAssertLessThanOrEqual(range.upperBound - range.lowerBound, 6, "a bar \(width)")
-        // The bar lies inside the card, in the padding: right of the page margin, left of the
-        // icon of the card.
-        XCTAssertGreaterThanOrEqual(range.lowerBound, PhoneMetrics.screenMargin)
-        XCTAssertLessThanOrEqual(
-          range.upperBound, PhoneMetrics.screenMargin + DebtsMetrics.phoneCardPadding)
+        XCTAssertEqual(found.count, 0, "a stripe bar is drawn at \(width)")
       }
     }
   }
