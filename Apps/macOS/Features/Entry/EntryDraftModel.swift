@@ -12,6 +12,10 @@ import Observation
 public final class EntryDraftModel {
   public var draft = TransactionDraft() {
     didSet {
+      if draft.kind != .expense {
+        billPayerId = nil
+        billParticipants = []
+      }
       appleHintedFields = appleHintedFields.filter { Self.sameHintField($0, draft, oldValue) }
       // The editor opened another saved operation: what it is is read once, and the cashback
       // kept with it is written into the field, so a save of any other change keeps it. A part
@@ -316,7 +320,7 @@ public final class EntryDraftModel {
   private func layTheCashRate() {
     guard !editsSavedOperation else { return }
     var average: Decimal?
-    if draft.kind == .expense, !isOnCredit, !isGoalOnly, draft.currency != .rub,
+    if draft.kind == .expense, !isOnCredit, billPayerId == nil, !isGoalOnly, draft.currency != .rub,
       let account = selectedAccount, account.kind == .cash,
       AccountRules.legCurrency(for: draft.currency, account: account) == nil
     {
@@ -922,6 +926,10 @@ public final class EntryDraftModel {
       lastLineText = text
     }
     lineHasUnclearReturn = parsed.unclearReturn
+    if lastLine?.billPayerId != nil, parsed.billPayerId == nil {
+      billPayerId = nil
+      billParticipants = []
+    }
     takeBackWhatTheTypedLineNoLongerSays(parsed)
     let before = TypedState(of: self)
     // A kind chosen in the panel is not overwritten by a line that says nothing about it:
@@ -1004,7 +1012,12 @@ public final class EntryDraftModel {
     if appleHintedFields.isEmpty { applyDefaults(today: today) }
     // «за машу», «пополам с машей», «угостил машу»: the parts laid out for it. A name the
     // dictionary does not know waits for «Добавить человека…».
-    if let paying = parsed.payingFor, let person = paying.personId, offersPayingFor {
+    if let payer = parsed.billPayerId {
+      let participants = parsed.payingFor.map { reading in
+        reading.way == .evenly ? reading.people : reading.personId.map { [$0] } ?? []
+      } ?? []
+      chooseBillPayer(payer, participants: participants)
+    } else if let paying = parsed.payingFor, let person = paying.personId, offersPayingFor {
       switch paying.way {
       case .forSomebody: choosePayingFor(.somebody(person, paysBack: true))
       case .gift: choosePayingFor(.somebody(person, paysBack: false))
@@ -1052,12 +1065,35 @@ public final class EntryDraftModel {
 
   /// The parts laid out for `choice`: one step, and the qualities of new parts resolved.
   public func choosePayingFor(_ choice: PayingFor) {
+    billPayerId = nil
+    billParticipants = []
     payingFor = choice
     payingForWay = nil
     draft = PayingForRules.laying(choice, on: draft)
     for index in draft.parts.indices where draft.parts[index].quality == nil {
       resolveQuality(ofPartAt: index, in: categoryTree)
     }
+    refreshCharge()
+  }
+
+  public private(set) var billPayerId: UUID?
+  public private(set) var billParticipants: [UUID] = []
+
+  public var otherPaidRecording: OtherPaidBill.Recording? {
+    guard let payer = people.first(where: { $0.id == billPayerId && !$0.archived }) else {
+      return nil
+    }
+    return try? OtherPaidBill.prepare(draftForSaving, payer: payer, participants: billParticipants)
+  }
+
+  public func chooseBillPayer(_ payer: UUID, participants: [UUID]) {
+    guard !editsSavedOperation, draft.kind == .expense, !isOnCredit,
+      people.contains(where: { $0.id == payer && !$0.archived })
+    else { return }
+    if PayingForRules.reading(of: draft) != nil { choosePayingFor(.me) }
+    billPayerId = payer
+    billParticipants = OtherPaidBill.company(payer: payer, participants: participants)
+    refreshCharge()
   }
 
   /// The amount changed: the shares follow it.
@@ -1965,7 +2001,7 @@ public final class EntryDraftModel {
   /// an operation that moves money on it. A purchase on credit moves the debt, not the account,
   /// and a contribution to a goal leaves its money where it is.
   public var needsCharge: Bool {
-    guard let account = selectedAccount, !isOnCredit, !isGoalOnly else { return false }
+    guard let account = selectedAccount, !isOnCredit, billPayerId == nil, !isGoalOnly else { return false }
     return AccountRules.legCurrency(for: draft.currency, account: account) != nil
   }
 
@@ -2885,8 +2921,8 @@ public final class EntryDraftModel {
     guard !editsSavedOperation, !repeatConfirmed, let transactions else { return nil }
     let since = now.addingTimeInterval(-RecentDuplicate.window)
     let recent = (try? transactions.entries(recordedSince: since)) ?? []
-    // No calendar: a repeat is judged by when it was written, whatever date it carries.
-    return RecentDuplicate.match(of: draftForSaving, among: recent, now: now)
+    let candidate = otherPaidRecording?.draft ?? draftForSaving
+    return RecentDuplicate.match(of: candidate, among: recent, now: now, calendar: calendar)
   }
 
   /// The operation a saved-operation editor opened, as it was saved: what an edit is compared
@@ -2939,7 +2975,7 @@ public final class EntryDraftModel {
   public func creditLimitWarning(
     cards: [UUID: CreditCardNow]
   ) -> (account: String, over: AmountE4, currency: CurrencyCode)? {
-    guard draft.kind == .expense, !isOnCredit,
+    guard draft.kind == .expense, !isOnCredit, billPayerId == nil,
       !isReconcileDifference, !isGoalOnly,
       let account = selectedAccount, account.credit != nil, !account.archived,
       account.mainCurrency == draft.currency, let now = cards[account.id],
@@ -2959,7 +2995,7 @@ public final class EntryDraftModel {
   public func minBalanceWarning(
     accounts: AccountsSnapshot, bank: BankData
   ) -> MinBalanceWarning? {
-    guard draft.kind == .expense, !isOnCredit,
+    guard draft.kind == .expense, !isOnCredit, billPayerId == nil,
       !isReconcileDifference, !isGoalOnly,
       let account = selectedAccount, !account.archived,
       let conditions = bank.conditions(account: account.id),
@@ -2983,6 +3019,7 @@ public final class EntryDraftModel {
   }
 
   public func planAhead(today: DateOnly) -> OperationAhead.Plan? {
+    guard billPayerId == nil else { return nil }
     guard !editsSavedOperation, !aheadAnswered, !isOnCredit, !isReconcileDifference else {
       return nil
     }
@@ -3028,6 +3065,9 @@ public final class EntryDraftModel {
   /// uncategorised.
   public var saveRefusalKey: String? {
     guard !hasUnreadableAmount else { return "entry.error.amountUnreadable" }
+    guard billPayerId == nil || otherPaidRecording != nil else {
+      return "entry.error.billPayer"
+    }
     guard !draft.amount.isZero else {
       return zeroWasTyped ? "entry.error.amountNotPositive" : "entry.error.amountMissing"
     }
@@ -3071,7 +3111,7 @@ public final class EntryDraftModel {
     switch saveRefusalKey {
     case "entry.error.amountNotPositive", "entry.error.debtorMissing", "entry.error.goalMissing",
       "entry.error.goalCategoryMismatch", "entry.error.creditNotPurchase",
-      "entry.error.chargeMissing", "entry.error.refundOneAmount":
+      "entry.error.chargeMissing", "entry.error.refundOneAmount", "entry.error.billPayer":
       saveRefusalKey
     default: nil
     }
@@ -3088,6 +3128,7 @@ public final class EntryDraftModel {
     let first = draft.parts.first ?? PartDraft()
     let byTheDraft =
       draft.kind != .expense || isSplit || draft.placeId != nil || draft.debtId != nil
+      || billPayerId != nil
       || draft.currency != (currencyFromDefaults ?? defaultCurrency) || chargeTyped
       || (draft.periodMonth != nil && draft.periodMonth != periodMonthFromDefaults)
       || (draft.paymentMethodId != nil && draft.paymentMethodId != paymentMethodFromDefaults)
@@ -3192,7 +3233,9 @@ public final class EntryDraftModel {
 
   /// Only a purchase is bought on credit: an income or a refund on credit opened an instalment
   /// debt that nothing bought. The switch is offered for a purchase in the entry line.
-  public var offersCredit: Bool { canChangeCredit && draft.kind.canBeBoughtOnCredit }
+  public var offersCredit: Bool {
+    canChangeCredit && billPayerId == nil && draft.kind.canBeBoughtOnCredit
+  }
 
   /// An income or a refund saved on credit before only a purchase could be — such rows exist —
   /// is edited as it is: its note or category changes, and the debt stays as it was saved.
@@ -3325,6 +3368,9 @@ public final class EntryDraftModel {
   }
 
   public func reset() {
+    billPayerId = nil
+    billParticipants = []
+    hasUnreadableAmount = false
     clearAppleHints(retract: false)
     appleHintBlockedFields = []
     // A transfer written or thrown away: the next entry is an operation again.

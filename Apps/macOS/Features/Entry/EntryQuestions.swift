@@ -1,9 +1,9 @@
 import AppCore
+import AppDatabase
 import Foundation
 import SwiftUI
 
-/// «Такая же операция уже записана»: asked before a new operation that repeats one written a
-/// moment ago is written again. «Добавить» writes it, «Не добавлять» leaves the line as it was.
+// Reviewing an already saved duplicate keeps dismissal from losing the new record.
 struct RepeatQuestion: Identifiable {
   let entry: TransactionEntry
   var id: UUID { entry.id }
@@ -14,13 +14,12 @@ struct RepeatQuestion: Identifiable {
     let money = environment.money.exact(written.amountE4, currency: written.currency)
     let note = written.note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     return environment.language.format(
-      "entry.repeat.message", table: "Entry", note.isEmpty ? money : "\(money) · \(note)",
+      "entry.repeat.recorded", table: "Entry", note.isEmpty ? money : "\(money) · \(note)",
       environment.dates.time(written.createdAt))
   }
 }
 
-/// «Запись или план?»: asked once before an operation dated after today is written. «Записать
-/// как есть» writes it on its date, the other button makes a plan of it instead (`OperationAhead`).
+// A saved future operation can keep its date or become a plan without another entry.
 struct AheadQuestion: Identifiable {
   let plan: OperationAhead.Plan
   let day: DateOnly
@@ -32,6 +31,10 @@ struct AheadQuestion: Identifiable {
   @MainActor func title(_ environment: AppEnvironment) -> String {
     // A date far ahead names the distance too: a typo in the year must not pass for a plan.
     if let months = OperationAhead.monthsAhead(of: day, today: environment.today) {
+      if months == 12 {
+        return environment.language.format(
+          "entry.ahead.titleYear", table: "Entry", environment.dates.longDay(day))
+      }
       return environment.language.format(
         "entry.ahead.titleFar", table: "Entry", environment.dates.longDay(day), months)
     }
@@ -42,6 +45,11 @@ struct AheadQuestion: Identifiable {
   /// A date so far ahead that it may be a typo of the year: «Да, оставить дату» or «Сегодня».
   @MainActor func isFar(_ environment: AppEnvironment) -> Bool {
     OperationAhead.requiresDateConfirmation(on: day, today: environment.today)
+  }
+
+  @MainActor func recordKey(_ environment: AppEnvironment) -> String {
+    OperationAhead.monthsAhead(of: day, today: environment.today) == 12
+      ? "entry.ahead.keepYear" : "entry.dateConfirm.record"
   }
 
   /// The key of the button that makes the plan.
@@ -199,27 +207,90 @@ enum EntrySaveQuestions {
   /// The first question the operation as it stands has to answer, or `nil` when it can be
   /// written.
   static func next(
-    for model: EntryDraftModel, environment: AppEnvironment, money: Money, now: Date
+    for model: EntryDraftModel, environment: AppEnvironment, money: Money, now: Date,
+    includeRecordReviews: Bool = true
   ) -> Question? {
     let day = environment.calendar.day(of: model.draft.occurredAt)
     // A date after today asks once whether it is a record or a plan (0290), and every date
     // further than `OperationAhead.farDays` asks, even where no plan is possible, as it may be
     // a typo of the year.
-    if let plan = model.planAhead(today: environment.today) {
+    if includeRecordReviews, let plan = model.planAhead(today: environment.today) {
       return .ahead(AheadQuestion(plan: plan, day: day))
     }
-    if !model.aheadAnswered,
+    if includeRecordReviews, !model.aheadAnswered,
       OperationAhead.requiresDateConfirmation(on: day, today: environment.today)
     {
       let plan: OperationAhead.Plan = model.draft.kind == .income ? .income : .payment
       return .ahead(AheadQuestion(plan: plan, day: day, canPlan: false))
     }
-    if let same = model.repeatedOperation(now: now) {
+    if includeRecordReviews, let same = model.repeatedOperation(now: now) {
       return .repeated(RepeatQuestion(entry: same))
     }
-    if let pause = model.pauseQuestion(money: money) { return .pause(pause) }
+    if model.billPayerId == nil, let pause = model.pauseQuestion(money: money) { return .pause(pause) }
     if let mileage = model.mileageQuestion(money: money) { return .mileage(mileage) }
     return nil
+  }
+}
+
+// The saved entry stays intact when the owner dismisses an informational question.
+@MainActor
+struct RecordedInputReview {
+  var entry: TransactionEntry
+  var draft: TransactionDraft
+  var tree: CategoryTree
+  var name: String? = nil
+
+  func planChange(_ question: AheadQuestion, environment: AppEnvironment) -> PlanningChange {
+    var rows = PlanningRows.empty
+    let name = self.name ?? draft.note?.trimmingCharacters(in: .whitespacesAndNewlines)
+    switch question.plan {
+    case .payment:
+      rows.scheduled = [OperationAhead.scheduledPayment(
+        from: draft,
+        named: name.flatMap { $0.isEmpty ? nil : $0 }
+          ?? environment.language("entry.ahead.payment", table: "Entry"),
+        calendar: environment.calendar, tree: tree)]
+    case .income:
+      rows.expected = [OperationAhead.expectedIncome(
+        from: draft,
+        named: name.flatMap { $0.isEmpty ? nil : $0 }
+          ?? environment.language("entry.ahead.income", table: "Entry"),
+        calendar: environment.calendar)]
+    }
+    return PlanningChange(upsert: rows, softDeleted: [entry.id])
+  }
+
+  func todayChange(environment: AppEnvironment) throws -> PlanningChange {
+    let changed = try entryToday(environment: environment)
+    var rows = PlanningRows.empty
+    let debtIds = Set([entry.transaction.debtId, entry.transaction.creditDebtId].compactMap { $0 })
+    for id in debtIds {
+      let journal = try environment.references?.debtEntries(debtId: id) ?? []
+      rows.debtEntries += journal.filter { $0.transactionId == entry.id }.map { original in
+        var line = original
+        line.date = environment.calendar.day(of: changed.transaction)
+        if line.occurredAt != nil { line.occurredAt = changed.transaction.occurredAt }
+        return line
+      }
+    }
+    return PlanningChange(upsert: rows, rewritten: [changed])
+  }
+
+  func entryToday(environment: AppEnvironment) throws -> TransactionEntry {
+    var changed = TransactionDraft(entry: entry)
+    changed.occurredAt = environment.calendar.noon(of: environment.today)
+    environment.applyRate(to: &changed)
+    let accounts = try environment.references?.paymentMethods(includeArchived: true) ?? []
+    if let account = accounts.first(where: { $0.id == changed.paymentMethodId }) {
+      let table = (try? environment.rates?.table()) ?? RateTable()
+      let leg = AccountRules.legAfterEdit(
+        before: entry, after: changed, account: account, rates: FormAccounts.dayRates(table),
+        calendar: environment.calendar)
+      changed.accountCurrency = leg.currency
+      changed.accountAmount = leg.amount
+    }
+    return try changed.materialize(
+      updating: entry, rublesConverter: environment.rublesConverter(for: changed))
   }
 }
 

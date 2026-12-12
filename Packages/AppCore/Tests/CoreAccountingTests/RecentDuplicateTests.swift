@@ -27,7 +27,7 @@ struct RecentDuplicateTests {
   private func draft(
     _ amount: String, kind: TransactionKind = .expense, currency: CurrencyCode = .rub
   ) -> TransactionDraft {
-    var draft = TransactionDraft(kind: kind, currency: currency, amount: money(amount))
+    var draft = TransactionDraft(kind: kind, occurredAt: now, currency: currency, amount: money(amount))
     draft.normalizeSinglePart()
     return draft
   }
@@ -117,12 +117,16 @@ struct RecentDuplicateTests {
     yesterday.occurredAt = now.addingTimeInterval(-86_400)
     #expect(
       RecentDuplicate.match(of: yesterday, among: recent, now: now, calendar: calendar) == nil)
-    // Without a calendar the day is not looked at, as before.
-    #expect(RecentDuplicate.match(of: yesterday, among: recent, now: now) != nil)
+    #expect(RecentDuplicate.match(of: yesterday, among: recent, now: now) == nil)
     var today = draft("120")
     today.occurredAt = now
     #expect(
       RecentDuplicate.match(of: today, among: recent, now: now, calendar: calendar)?.id == id(1))
+  }
+
+  @Test func anOperationCreatedAfterNowIsNoRepeat() {
+    #expect(RecentDuplicate.match(
+      of: draft("250"), among: [written("250", secondsAgo: -1)], now: now) == nil)
   }
 
   @Test func aZeroAmountRepeatsNothing() {

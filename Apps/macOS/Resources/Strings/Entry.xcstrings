@@ -3646,6 +3646,23 @@
         }
       }
     },
+    "entry.ahead.keepYear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, a year from now"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Да, через год"
+          }
+        }
+      }
+    },
     "entry.ahead.message": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -5374,6 +5391,23 @@
         }
       }
     },
+    "entry.ahead.recorded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The operation is recorded. Keep the date or make a plan? A plan waits in Planning for its day."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Операция записана. Оставить дату или запланировать? План ждёт своего дня в «Планировании»."
+          }
+        }
+      }
+    },
     "entry.ahead.title": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -5602,7 +5636,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The operation is dated %@ — %lld months ahead"
+            "value": "Is this %@, %lld months from now?"
           }
         },
         "es": {
@@ -5704,7 +5738,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Операция на %@ — через %lld мес. вперёд"
+            "value": "Это %@, через %lld мес.?"
           }
         },
         "tg": {
@@ -5753,6 +5787,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "該交易日期為 %@ — 提前 %lld 個月"
+          }
+        }
+      }
+    },
+    "entry.ahead.titleYear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is this %@, a year from now?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это %@, через год?"
           }
         }
       }
@@ -15729,6 +15780,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法計算此算式"
+          }
+        }
+      }
+    },
+    "entry.error.billPayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose who paid the bill and check the shares."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите, кто оплатил счёт, и проверьте доли."
           }
         }
       }
@@ -38948,6 +39016,23 @@
         }
       }
     },
+    "entry.rate.approximate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ rate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ курс"
+          }
+        }
+      }
+    },
     "entry.rateCoingecko": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -40483,6 +40568,23 @@
         }
       }
     },
+    "entry.repeat.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep both records"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оставить обе записи"
+          }
+        }
+      }
+    },
     "entry.repeat.message": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -40671,6 +40773,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@——已於 %@ 記錄。要再加入一筆嗎？"
+          }
+        }
+      }
+    },
+    "entry.repeat.recorded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — already recorded at %@. The new record is saved; keep both?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — уже записана в %@. Новая запись сохранена; оставить обе?"
+          }
+        }
+      }
+    },
+    "entry.repeat.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove new record"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить новую запись"
           }
         }
       }
