@@ -68,16 +68,30 @@ public enum AttachmentRetention {
     /// The file is not in the folder, and a rule or the owner removed it after the copy the row
     /// came from was made: «удалено по правилу хранения», not an error.
     case removedByRule
+    /// The row came from another device through the exchange, which carries rows and never
+    /// files: «не передано на это устройство», not an error either.
+    case notTransferred
     /// A file kept for good that is not there: a real loss.
     case missing
   }
 
+  /// Whether the retention rule never touches the file: the owner pinned it, or it is a document
+  /// or a warranty. Those are pinned by default, read from the kind, so old rows need no
+  /// migration.
+  public static func isPinned(_ attachment: AttachedFile) -> Bool {
+    attachment.keepForever || attachment.kind == .document || attachment.kind == .warranty
+  }
+
   /// A restored old copy names files that were deleted afterwards by the trash, the receipt rule
-  /// or the owner; none of that is damage. Only a file the owner pinned (`keepForever`) that is
-  /// not there is reported as lost.
-  public static func availability(of attachment: AttachedFile, fileExists: Bool) -> Availability {
+  /// or the owner; none of that is damage. A row another device made names a file this device
+  /// never had (`cameFromAnotherDevice`). Only a pinned file this device had that is not there
+  /// is reported as lost.
+  public static func availability(
+    of attachment: AttachedFile, fileExists: Bool, cameFromAnotherDevice: Bool = false
+  ) -> Availability {
     if fileExists { return .present }
-    return attachment.keepForever ? .missing : .removedByRule
+    if cameFromAnotherDevice { return .notTransferred }
+    return isPinned(attachment) ? .missing : .removedByRule
   }
 }
 
