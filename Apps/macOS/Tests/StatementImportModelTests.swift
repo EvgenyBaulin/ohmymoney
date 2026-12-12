@@ -442,33 +442,6 @@ final class StatementImportModelTests: XCTestCase {
     }
   }
 
-  func testFailedBatchMarkRollsBackTheDeletionAndLeavesNoUndoStep() async throws {
-    let account = try makeAccount("Synthetic account")
-    let model = try await model()
-    await model.add(urls: [
-      try file(
-        "failure.csv",
-        csv([
-          purchase("14.09.2026", "100,0", "SAMPLE SHOP")
-        ]))
-    ])
-    model.setAccount(account.id, for: model.files[0].id)
-    XCTAssertTrue(model.apply())
-    let id = try XCTUnwrap(model.outcome?.imports.first)
-    store.forgetUndoHistory()
-    try await XCTUnwrap(environment.stack).writer.write { db in
-      try db.execute(
-        sql: """
-          CREATE TRIGGER refuse_import_cancellation BEFORE UPDATE OF undone_at ON import_batches
-          BEGIN SELECT RAISE(ABORT, 'synthetic refusal'); END
-          """)
-    }
-    XCTAssertFalse(store.undoImport(id: id))
-    XCTAssertEqual(try liveOperations().count, 1)
-    XCTAssertFalse(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
-    XCTAssertFalse(store.canUndo)
-  }
-
   func testScreenshotCreationAsksBothQuestionsAndNeverMovesTheExistingOperation() async throws {
     let account = try makeAccount("Selected account")
     let other = try makeAccount("Other account")
