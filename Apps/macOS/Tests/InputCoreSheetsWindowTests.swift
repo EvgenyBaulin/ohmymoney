@@ -64,19 +64,50 @@ final class InputCoreSheetsWindowTests: DebtsScenarioCase {
     }
   }
 
+  /// Types into the field as the keyboard does, through the window's field editor: an
+  /// accessibility value set on the cell does not reach the text SwiftUI keeps.
+  private func type(_ text: String, into field: NSObject) throws {
+    let window = try XCTUnwrap(window)
+    WindowAccessibility.click(field, in: window)
+    pump()
+    let editor = try XCTUnwrap(window.firstResponder as? NSTextView, "the field editor")
+    editor.insertText(
+      text, replacementRange: NSRange(location: 0, length: editor.string.utf16.count))
+    pump()
+  }
+
+  /// Whether the button is on. The getter of the attribute is `isAccessibilityEnabled`, so the
+  /// value is asked by key and not through `WindowAccessibility.attribute`.
+  private func isEnabled(_ button: NSObject) -> Bool? {
+    button.value(forKey: "accessibilityEnabled") as? Bool
+  }
+
+  /// The field's own label follows the prompt it shows («0, Synthetic amount»).
+  private func amountField(_ label: String) -> NSObject? {
+    guard let window else { return nil }
+    return WindowAccessibility.elements(in: window).first {
+      WindowAccessibility.attribute($0, "accessibilityRole") as? String
+        == NSAccessibility.Role.textField.rawValue
+        && WindowAccessibility.text(of: $0).hasSuffix(label)
+    }
+  }
+
   func testUnreadableAmountIsVisibleAndSaveStaysOffUntilItIsRepaired() throws {
     try host(AmountForm())
-    let field = try XCTUnwrap(element(label: "Synthetic amount", role: .textField))
-    let setter = NSSelectorFromString("setAccessibilityValue:")
-    XCTAssertTrue(field.responds(to: setter))
-    _ = field.perform(setter, with: "5000×" as NSString)
-    pump()
-    XCTAssertNotNil(element(label: environment.language("amount.unreadable")))
+    let field = try XCTUnwrap(amountField("Synthetic amount"))
     let save = try XCTUnwrap(element(label: "Save synthetic amount", role: .button))
-    XCTAssertEqual(WindowAccessibility.attribute(save, "accessibilityEnabled") as? Bool, false)
-    _ = field.perform(setter, with: "5000×2" as NSString)
-    pump()
-    XCTAssertEqual(WindowAccessibility.attribute(save, "accessibilityEnabled") as? Bool, true)
+    XCTAssertEqual(isEnabled(save), true)
+    try type("5000×", into: field)
+    // The caption under the field carries the label given to the field too, so it is found by
+    // what it says.
+    let words = environment.language("amount.unreadable")
+    XCTAssertTrue(
+      WindowAccessibility.elements(in: try XCTUnwrap(window)).contains {
+        WindowAccessibility.attribute($0, "accessibilityValue") as? String == words
+      }, "the field says it does not read")
+    XCTAssertEqual(isEnabled(save), false)
+    try type("5000×2", into: field)
+    XCTAssertEqual(isEnabled(save), true)
   }
 
   func testSplitSheetNamesTheOtherPayerAndKeepsTheCategorySplitReachable() throws {
