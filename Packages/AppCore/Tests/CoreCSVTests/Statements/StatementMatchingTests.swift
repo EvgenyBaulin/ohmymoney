@@ -389,6 +389,35 @@ struct StatementQuestionTests {
     #expect(groups[1].topic == .merchant && groups[1].rememberByDefault)
   }
 
+  @Test func aRecipientInTheDirectoryIsSuggestedNotSet() {
+    let ivan = Person(name: "Иван Петров")
+    let anna = Person(name: "Анна Титова", aliases: ["Аня"])
+    let other = Person(name: "Иван Сидоров")
+    let people = [ivan, anna, other]
+    #expect(StatementPersonMatch.suggest(name: "Иван П.", among: people) == ivan.id)
+    #expect(StatementPersonMatch.suggest(name: "Иван Петрович П", among: people) == ivan.id)
+    #expect(StatementPersonMatch.suggest(name: "Анна Ивановна Т", among: people) == anna.id)
+    #expect(StatementPersonMatch.suggest(name: "аня", among: people) == anna.id)
+    // «Иван» with the wrong initial, and one that fits two people, suggest nobody.
+    #expect(StatementPersonMatch.suggest(name: "Иван К.", among: people) == nil)
+    #expect(StatementPersonMatch.suggest(name: "Иван Сидоров", among: people) == other.id)
+    #expect(StatementPersonMatch.suggest(name: "Иван", among: people) == nil)
+    #expect(StatementPersonMatch.suggest(name: "Иван П.", among: []) == nil)
+    var archived = ivan
+    archived.archived = true
+    #expect(StatementPersonMatch.suggest(name: "Иван П.", among: [archived]) == nil)
+
+    let sent = op(
+      -1_000, kind: .sbpTransferOut,
+      counterparty: StatementCounterparty(name: "Иван П.", phone: "79005550000"))
+    let groups = StatementQuestions.group(
+      operations: [sent], selfEmploymentEnabled: false, people: people)
+    #expect(groups[0].suggestedPersonID == ivan.id)
+    let shop = StatementQuestions.group(
+      operations: [op(-300)], selfEmploymentEnabled: false, people: people)
+    #expect(shop[0].suggestedPersonID == nil)
+  }
+
   @Test func answeredOperationsAndDeclinedOnesAreNotAsked() {
     let shop = op(-300, text: "SAMPLE SHOP")
     var declined = op(-300, text: "OTHER")

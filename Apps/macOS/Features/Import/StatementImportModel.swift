@@ -579,7 +579,8 @@ final class StatementImportModel {
     }
     let selfEmployed = dataset()?.selfEmployment.enabled ?? false
     let groups = StatementQuestions.group(
-      operations: operations, selfEmploymentEnabled: selfEmployed)
+      operations: operations, selfEmploymentEnabled: selfEmployed,
+      people: dataset()?.people ?? [])
     questions = groups.map { group in
       let lines = group.indices.map { refs[$0] }
       let first = operations[group.indices[0]]
