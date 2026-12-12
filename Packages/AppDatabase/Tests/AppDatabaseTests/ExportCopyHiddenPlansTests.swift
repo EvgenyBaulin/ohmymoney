@@ -92,6 +92,27 @@ struct ExportCopyHiddenPlansTests {
     #expect(with.plansLeftOut == 0)
   }
 
+  /// «Убрано: …» says each kind with its own number; «Останутся без счёта» counts the accounts
+  /// that stay and lose the link to a hidden account of points or of interest.
+  @Test func thePreviewCountsByKindAndTheAccountsLeftWithoutALink() throws {
+    let (stack, directory) = try Self.make()
+    defer { try? FileManager.default.removeItem(at: directory) }
+    try stack.writer.write { db in
+      try db.execute(
+        sql: "UPDATE payment_methods SET interest_account_id = ? WHERE id = ?",
+        arguments: [Self.uid(0, "H"), Self.uid(0, "V")])
+    }
+    let previewer = ExportCopyPreviewer(writer: stack.writer)
+    let without = try previewer.counts(for: ExportCopyRequest(includeHidden: false, password: "pw"))
+    #expect(
+      without.hiddenPlans
+        == HiddenPlansLeftOut(scheduledPayments: 1, expectedIncomes: 1, debtEntries: 1, goals: 1))
+    #expect(without.staysWithoutAccount == 1)
+    let with = try previewer.counts(for: ExportCopyRequest(includeHidden: true, password: "pw"))
+    #expect(with.hiddenPlans == HiddenPlansLeftOut())
+    #expect(with.staysWithoutAccount == 0)
+  }
+
   /// Regression: with «Вложения» on, the count read the files through a second read of the same
   /// database inside its own, which GRDB stops with a trap — the dialog «Выгрузить копию…» of
   /// 2.20.0 quit the app as soon as it opened in a book with a file attached (report 02.12).

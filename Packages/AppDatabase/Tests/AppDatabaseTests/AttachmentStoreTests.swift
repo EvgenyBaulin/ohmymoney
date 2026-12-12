@@ -239,6 +239,28 @@ struct AttachmentStoreTests {
     _ = fresh
   }
 
+  /// A row another device wrote names a file the exchange never carried here: said so, and not
+  /// called lost — whatever the kind, a document included.
+  @Test func aRowFromAnotherDeviceIsNotTransferredNotLost() throws {
+    let rig = try Rig()
+    defer { rig.cleanUp() }
+    let document = try rig.add("passport scan", kind: .document)
+    try rig.service.store.remove(hash: document.contentHash)
+    // The pinned document this device wrote itself and lost is a real loss.
+    #expect(rig.service.availability(of: document, ownDeviceId: "mine") == .missing)
+    try rig.stack.writer.write { db in
+      try db.execute(
+        sql: """
+          INSERT INTO sync_heads (table_name, row_key, updated_at, device_id)
+          VALUES ('attachments', ?, '2026-10-29T10:00:00Z', 'other')
+          """, arguments: [document.id.uuidString])
+    }
+    #expect(rig.service.availability(of: document, ownDeviceId: "mine") == .notTransferred)
+    #expect(rig.service.availability(of: document, ownDeviceId: "other") == .missing)
+    // Without the exchange the question is not asked.
+    #expect(rig.service.availability(of: document) == .missing)
+  }
+
   @Test func aRestoredOldCopyNamesAFileThatIsGoneWithoutAnError() throws {
     let rig = try Rig()
     defer { rig.cleanUp() }
