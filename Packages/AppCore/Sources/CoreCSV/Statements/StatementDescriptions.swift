@@ -146,9 +146,20 @@ public enum StatementMonthName {
 enum StatementDateText {
   /// `dd.MM.yyyy` → a day; `nil` for anything that is not a real date.
   static func day(_ text: String) -> DateOnly? {
+    if let iso = isoDay(text) { return iso }
     let parts = text.split(separator: ".", omittingEmptySubsequences: false)
     guard parts.count == 3, parts[0].count == 2, parts[1].count == 2, parts[2].count == 4,
       let d = Int(parts[0]), let m = Int(parts[1]), let y = Int(parts[2])
+    else { return nil }
+    let date = DateOnly(year: y, month: m, day: d)
+    return StatementCivil.isValid(date) ? date : nil
+  }
+
+  /// `yyyy-MM-dd`, the way a spreadsheet date cell arrives.
+  private static func isoDay(_ text: String) -> DateOnly? {
+    let parts = text.split(separator: "-", omittingEmptySubsequences: false)
+    guard parts.count == 3, parts[0].count == 4, parts[1].count == 2, parts[2].count == 2,
+      let y = Int(parts[0]), let m = Int(parts[1]), let d = Int(parts[2])
     else { return nil }
     let date = DateOnly(year: y, month: m, day: d)
     return StatementCivil.isValid(date) ? date : nil

@@ -166,7 +166,7 @@ public struct StatementDescriptionRule: Sendable, Codable, Hashable {
 /// The bank formats known so far. The list is data: adding a bank means adding a profile and
 /// a fixture, never touching the readers.
 public enum StatementProfiles {
-  public static let all: [StatementProfile] = [vtbCSV, raiffeisenCSV, tbankCSV, tbankPDF]
+  public static let all: [StatementProfile] = [vtbCSV, raiffeisenCSV, tbankCSV, tbankPDF, alfaTable]
 
   public static func profile(id: String) -> StatementProfile? { all.first { $0.id == id } }
 
@@ -307,6 +307,29 @@ public enum StatementProfiles {
         ["merchant"], direction: .income),
       rule("tbc-fee", #"^Комиссия"#, .bankFee, direction: .expense),
       rule("tbc-purchase", #"^Оплата в\s+(.+)$"#, .purchase, ["merchant"], direction: .expense),
+    ])
+
+  /// Alfa-Bank account statement as a table (`.xlsx` or CSV). Written from the public column
+  /// names alone, with no real file at hand: the wording rules are the bare minimum and every
+  /// other line falls to `unknown` and the question queue. Income and expense are separate
+  /// columns, the unused one holding a zero.
+  public static let alfaTable = StatementProfile(
+    id: "alfa-table-v1", bankName: "Альфа-Банк", fileNamesTheBank: true,
+    layout: .delimited(
+      StatementDelimitedLayout(
+        delimiter: ";",
+        requiredHeaders: [
+          "Номер счета", "Дата операции", "Референс проводки", "Описание операции", "Приход",
+          "Расход",
+        ],
+        columns: [
+          .account: "Номер счета", .moment: "Дата операции", .documentID: "Референс проводки",
+          .details: "Описание операции", .incomeAmount: "Приход", .expenseAmount: "Расход",
+          .currency: "Валюта",
+        ],
+        amountStyle: .splitIncomeExpense, descriptionFields: [.details])),
+    descriptionRules: [
+      rule("alfa-fee", #"^Комиссия"#, .bankFee, direction: .expense)
     ])
 
   /// T-Bank «account turnover certificate», read from its text layer.

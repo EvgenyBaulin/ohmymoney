@@ -204,7 +204,7 @@ final class StatementImportModel {
     SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
   }
 
-  /// The reading itself, off the main actor: CSV by its header, PDF by its text layer.
+  /// The reading itself, off the main actor: CSV and Excel by their header, PDF by its text layer.
   nonisolated static func read(
     _ data: Data, fileExtension: String, owned: [StatementProfile]
   ) async -> Reading {
@@ -218,6 +218,8 @@ final class StatementImportModel {
           return .scan
         }
         result = StatementImporter.parsePDFText(lines, profiles: profiles)
+      } else if let sheet = StatementImporter.parseSpreadsheet(data, profiles: profiles) {
+        result = sheet
       } else {
         result = StatementImporter.parseCSV(data, profiles: profiles)
       }
