@@ -4,8 +4,9 @@ import Foundation
 /// «Что сделать сейчас»: the few things on the Overview that have a button to press. Only an
 /// item with an action is here — a tip with nothing to press stays in the full «Стоит
 /// посмотреть» list. The order is fixed: questions about closing partly paid payments, payments
-/// overdue and due today (the oldest first), expected incomes that did not come, then things to
-/// sort out («Разобрать») and statements to load («Загрузить»); at most three are shown.
+/// overdue and due today (the oldest first), applications for a planned early repayment due to be
+/// filed, expected incomes that did not come, then things to sort out («Разобрать») and
+/// statements to load («Загрузить»); at most three are shown.
 public struct DoNowItem: Hashable, Sendable, Identifiable {
   /// What the button does.
   public enum Action: String, Hashable, Sendable {
@@ -20,6 +21,9 @@ public struct DoNowItem: Hashable, Sendable, Identifiable {
     case review
     /// «Загрузить»: load a bank statement.
     case load
+    /// «Заявление на досрочку»: the application for the early repayment the owner planned is to
+    /// be filed with the bank. «Готово» puts it away, as on its line of «Стоит посмотреть».
+    case prepay
     case summary
     case reconciliation
   }
@@ -44,12 +48,18 @@ public struct DoNowItem: Hashable, Sendable, Identifiable {
   public var accountId: UUID?
   /// How many days ago the last statement of that account was loaded.
   public var daysAgo: Int
+  /// The debt of a «Заявление на досрочку» item; `day` is the day to file it by, `scheduled`
+  /// the day of the repayment and `amountE4` its planned sum, in the debt's currency.
+  public var debtId: UUID?
+  public var amountE4: AmountE4?
 
   public init(
     id: String, action: Action, paymentId: UUID? = nil, day: DateOnly? = nil, count: Int = 1,
     accountId: UUID? = nil, daysAgo: Int = 0, incomeId: UUID? = nil, scheduled: DateOnly? = nil,
-    recurring: Bool = false
+    recurring: Bool = false, debtId: UUID? = nil, amountE4: AmountE4? = nil
   ) {
+    self.debtId = debtId
+    self.amountE4 = amountE4
     self.incomeId = incomeId
     self.scheduled = scheduled
     self.recurring = recurring
@@ -111,7 +121,8 @@ public enum WhatToDoNow {
 
   public static func list(
     payments: [ScheduledPayment], overdueIncomes: [OverdueIncomeItem] = [],
-    partQuestions: [DoNowItem] = [], reviews: [DoNowSource] = [],
+    partQuestions: [DoNowItem] = [], prepayNotices: [DoNowItem] = [],
+    reviews: [DoNowSource] = [],
     statements: [DoNowSource] = [], today: DateOnly
   ) -> DoNowList {
     let questions = partQuestions.filter { $0.action == .closeRemainder }
@@ -143,7 +154,11 @@ public enum WhatToDoNow {
           day: item.due, incomeId: item.incomeId, scheduled: item.scheduled,
           recurring: !item.isOneOff)
       }
-    let all = questions + due + incomes + items(reviews, .review) + items(statements, .load)
+    // The day to file by comes first; it is never later than today while the item is asked.
+    let prepay = prepayNotices.filter { $0.action == .prepay }
+      .sorted { ($0.day ?? today, $0.id) < ($1.day ?? today, $1.id) }
+    let all =
+      questions + due + prepay + incomes + items(reviews, .review) + items(statements, .load)
     return DoNowList(items: Array(all.prefix(limit)), more: max(0, all.count - limit))
   }
 }

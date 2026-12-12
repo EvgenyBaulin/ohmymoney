@@ -119,6 +119,52 @@ final class OverviewDoNowTests: XCTestCase {
     return false
   }
 
+  /// «Заявление на досрочку» (0398, 0575): from the day to file the application by through the
+  /// day of the repayment the planned early repayment of a loan asks on Overview, with its name,
+  /// the day to file by, the day and the sum, and «Готово». One put away («Готово» here or on its
+  /// line of «Стоит посмотреть», one key) asks no more; the credit history never asks here.
+  func testAPlannedEarlyRepaymentAsksToFileTheApplication() throws {
+    let today = environment.today
+    let loan = Debt(
+      direction: .iOwe, type: .loan, name: "Synthetic loan",
+      prepayNoticeDays: 2,
+      plannedPrepay: PlannedPrepay(day: today.adding(days: 2), amountE4: AmountE4(whole: 50_000)))
+    let quiet = Debt(
+      direction: .iOwe, type: .loan, name: "Later loan",
+      plannedPrepay: PlannedPrepay(day: today.adding(days: 30), amountE4: AmountE4(whole: 1)))
+    let dataset = Dataset(categories: [food], debts: [loan, quiet])
+    let asking = DataSnapshot.build(
+      dataset: dataset, calendar: .system, today: today, context: SnapshotContext(),
+      version: DataVersion(load: 0))
+    let list = OverviewDoNow.list(snapshot: asking, environment: environment)
+    let items = list.items.filter { $0.action == .prepay }
+    XCTAssertEqual(items.map(\.debtId), [loan.id], "the later repayment does not ask yet")
+    let item = try XCTUnwrap(items.first)
+    XCTAssertEqual(item.day, today)
+    XCTAssertTrue(OverviewGroupedGrid.extras(asking, environment).contains(.doNow))
+    let text = OverviewDoNow.text(item, snapshot: asking, environment: environment)
+    XCTAssertEqual(text.title, "Заявление на досрочку «Synthetic loan»")
+    XCTAssertTrue(text.detail.hasPrefix("Подать: сегодня · досрочка "), text.detail)
+    XCTAssertEqual(text.button, "Готово")
+    XCTAssertTrue(text.urgent)
+    environment.language.choice = .english
+    let english = OverviewDoNow.text(item, snapshot: asking, environment: environment)
+    XCTAssertEqual(english.title, "Early repayment application for “Synthetic loan”")
+    XCTAssertTrue(english.detail.hasPrefix("File: today · repayment "), english.detail)
+    XCTAssertEqual(english.button, "Done")
+    environment.language.choice = .russian
+
+    var context = SnapshotContext()
+    context.debtReminders.dismissed = [item.id]
+    let putAway = DataSnapshot.build(
+      dataset: dataset, calendar: .system, today: today, context: context,
+      version: DataVersion(load: 0))
+    XCTAssertFalse(
+      OverviewDoNow.list(snapshot: putAway, environment: environment).items.contains {
+        $0.action == .prepay
+      })
+  }
+
   /// Nothing waits: the list is empty and Overview puts no card in its grid.
   func testWithNothingToDoThereIsNoCard() throws {
     let calm = snapshot([try entry(daysAgo: 1), try entry(daysAgo: 30)])

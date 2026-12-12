@@ -48,6 +48,12 @@ enum OverviewDoNow {
     return OperationsFilterRequest(filter: filters.entryFilter(today: today), columns: nil)
   }
 
+  /// «Открыть «Долги»» of a «Заявление на досрочку» row, as its line of «Стоит посмотреть» does.
+  static func openDebts() {
+    NotificationCenter.default.post(
+      name: .selectSection, object: MainWindow.Section.debts.shortcutIndex)
+  }
+
   /// The list the block shows, from the snapshot: due payments, operations to sort out and
   /// banks whose statement is old. Accounts hidden by «Только просмотр» stay out of the lists.
   @MainActor
@@ -88,6 +94,7 @@ enum OverviewDoNow {
       payments: payments,
       overdueIncomes: IncomeEstimate.overdue(statuses: expected, today: environment.today),
       partQuestions: partQuestions,
+      prepayNotices: DoNowSources.prepayNotices(snapshot.planning.debtReminders),
       reviews: DoNowSources.reviews(
         entries: entries, today: environment.today, calendar: environment.calendar),
       statements: DoNowSources.statements(
@@ -156,6 +163,25 @@ enum OverviewDoNow {
         title: environment.format("overview.doNow.post", table: table, payment?.name ?? ""),
         detail: environment.format("overview.doNow.postDetail", table: table, when, amount),
         button: environment.language("overview.doNow.postButton", table: table), urgent: true)
+    case .prepay:
+      let debt = snapshot.dataset.debts.first { $0.id == item.debtId }
+      let fileBy = item.day ?? environment.today
+      let when: String
+      if fileBy == environment.today {
+        when = environment.language("overview.doNow.today", table: table)
+      } else if fileBy < environment.today {
+        when = environment.format(
+          "overview.doNow.overdue", table: table, environment.dates.dayAndMonth(fileBy))
+      } else {
+        when = environment.dates.dayAndMonth(fileBy)
+      }
+      let amount = item.amountE4.map { money.rounded($0, currency: debt?.currency ?? .rub) } ?? ""
+      return DoNowRowText(
+        title: environment.format("overview.doNow.prepay", table: table, debt?.name ?? "—"),
+        detail: environment.format(
+          "overview.doNow.prepayDetail", table: table, when,
+          environment.dates.dayAndMonth(item.scheduled ?? fileBy), amount),
+        button: environment.language("look.action.done", table: table), urgent: true)
     case .income:
       let status = snapshot.planning.expected.first { $0.id == item.incomeId }
       let due = item.day ?? environment.today
@@ -361,6 +387,9 @@ struct OverviewDoNowCard: View {
             skipTick += 1
           }
         }
+        if item.action == .prepay {
+          Button(t("look.action.openDebts")) { OverviewDoNow.openDebts() }
+        }
       }
       .padding(.vertical, StyleMetrics.doNowRowVertical)
       if let message = failure[item.id] {
@@ -514,6 +543,11 @@ struct OverviewDoNowCard: View {
       QuestionOpening.showOperations(request)
     case .load:
       environment.statementImportRequest = StatementImportRequest(urls: [])
+    case .prepay:
+      // The application is filed with the bank, not here: «Готово» puts the reminder away on
+      // both lists, under the key «Стоит посмотреть» uses.
+      DebtReminderMarks.dismiss(item.id, in: .standard)
+      compute.refreshLight()
     }
   }
 
