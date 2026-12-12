@@ -24,7 +24,8 @@ final class BankHiddenPartTests: XCTestCase {
     let whole = DataSnapshot.build(
       dataset: dataset, calendar: .system, today: today, context: SnapshotContext(),
       version: DataVersion(load: 0))
-    return covered ? whole.presented(hiding: HiddenAccounts(accounts: dataset.paymentMethods)) : whole
+    return covered
+      ? whole.presented(hiding: HiddenAccounts(accounts: dataset.paymentMethods)) : whole
   }
 
   func testTheInterestTaxSaysPartHiddenOnlyWhenACoveredAccountEarns() {

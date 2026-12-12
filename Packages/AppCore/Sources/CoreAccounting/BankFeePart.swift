@@ -21,8 +21,9 @@ public enum BankFeePart {
     guard split.isBalanced, split.parts.allSatisfy({ $0.refundOfPartId == nil }) else {
       return nil
     }
-    guard case .existing(let categoryId) = TransferRules.feeCategory(
-      categories: categories, remembered: nil)
+    guard
+      case .existing(let categoryId) = TransferRules.feeCategory(
+        categories: categories, remembered: nil)
     else { return nil }
     let tree = CategoryTree(categories)
     var part = PartDraft(categoryId: categoryId, categorySource: .system, amount: fee)

@@ -848,8 +848,10 @@ struct SQLAnonymizerTests {
         // A built-in name in another language of the app is still the app's.
         try Self.put(
           db, "categories",
-          [("id", builtInKid), ("parent_id", builtIn), ("kind", "expense"),
-            ("name", "Food out"), ("sort", 1)])
+          [
+            ("id", builtInKid), ("parent_id", builtIn), ("kind", "expense"),
+            ("name", "Food out"), ("sort", 1),
+          ])
         try Self.put(
           db, "categories",
           [

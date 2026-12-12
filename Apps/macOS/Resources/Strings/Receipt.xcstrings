@@ -9762,6 +9762,23 @@
         }
       }
     },
+    "receipt.queue.createdUndone.touch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The created operations are deleted. “Undo” brings them back."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удалены. «Отменить» вернёт их."
+          }
+        }
+      }
+    },
     "receipt.queue.decide": {
       "extractionState": "manual",
       "localizations": {

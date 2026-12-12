@@ -89,7 +89,8 @@ final class BanksRuTextTests: XCTestCase {
     for environment in environments() {
       let note = BanksRuText.cashbackNote(totalRub: rub(7_500), environment)
       XCTAssertTrue(note.contains("7"), note)
-      XCTAssertFalse(note.contains("4,000") || note.contains("4 000") || note.contains("4000"), note)
+      XCTAssertFalse(
+        note.contains("4,000") || note.contains("4 000") || note.contains("4000"), note)
       XCTAssertFalse(note.contains("100"), note)
     }
   }
