@@ -72,9 +72,12 @@ final class PurchasesFigmaTests: SectionFigmaHarness {
   /// «можно» — the money is there, «ждать» — some months away, «нет срока» — no pace or no rate,
   /// «пора» — the prices say so; nothing for a wish without a price.
   func testTheChipOfAWishSaysTheVerdictInWords() {
-    func line(_ outcome: TimeToAfford.Outcome, rateMissing: Bool = false) -> WishLine {
+    func line(
+      _ outcome: TimeToAfford.Outcome, rateMissing: Bool = false, saved: Int64 = 5_000
+    ) -> WishLine {
       var afford = TimeToAfford.estimate(
-        priceRubE4: AmountE4(whole: 1_000), monthlySavingE4: nil, today: environment.today)
+        priceRubE4: AmountE4(whole: 1_000), savedE4: AmountE4(whole: saved),
+        monthlySavingE4: nil, today: environment.today)
       afford.outcome = outcome
       return WishLine(
         wish: Self.wishes[0],
@@ -83,6 +86,9 @@ final class PurchasesFigmaTests: SectionFigmaHarness {
         afford: afford, priceRubE4: AmountE4(whole: 1_000), rateMissing: rateMissing)
     }
     XCTAssertEqual(PurchasesWishVerdict.of(line(.affordableNow)), .now)
+    // «в обрез»: less than a tenth of the free money stays after the purchase (question 88 Б).
+    XCTAssertEqual(PurchasesWishVerdict.of(line(.affordableNow, saved: 1_200)), .now)
+    XCTAssertEqual(PurchasesWishVerdict.of(line(.affordableNow, saved: 1_100)), .tight)
     XCTAssertEqual(PurchasesWishVerdict.of(line(.months(3))), .wait)
     XCTAssertEqual(PurchasesWishVerdict.of(line(.noSavingPace)), PurchasesWishVerdict.none)
     XCTAssertEqual(
