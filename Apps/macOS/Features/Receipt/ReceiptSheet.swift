@@ -231,6 +231,19 @@ struct ReceiptSheet: View {
         Text(verbatim: ReceiptText.format("receipt.queue.left", environment, tally.left))
           .secondaryInk()
       }
+      if tally.created > 0 {
+        if model.createdUndone {
+          Text(verbatim: t("receipt.queue.createdUndone")).secondaryInk()
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("receipt.queue.createdUndone")
+        } else {
+          Text(verbatim: ReceiptText.format("receipt.queue.created", environment, tally.created))
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("receipt.queue.created")
+          Button(t("receipt.queue.undoCreated")) { model.undoCreated() }
+            .accessibilityIdentifier("receipt.queue.undoCreated")
+        }
+      }
       if tally.recorded > 0 {
         Text(verbatim: t("receipt.done.undo")).secondaryInk()
       }

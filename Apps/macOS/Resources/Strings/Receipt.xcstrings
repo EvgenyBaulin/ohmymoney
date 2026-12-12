@@ -6543,6 +6543,23 @@
         }
       }
     },
+    "receipt.near.day.earlier": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld days earlier, maybe a prepaid order"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "раньше на %ld дн., возможно предоплата"
+          }
+        }
+      }
+    },
     "receipt.near.day.same": {
       "extractionState": "manual",
       "localizations": {
@@ -9711,6 +9728,40 @@
         }
       }
     },
+    "receipt.queue.created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New operations created: %ld. Nothing in your records was near these receipts, so they went to “Don't remember”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создано новых операций: %ld. Рядом с этими чеками в учёте ничего не нашлось, и они записаны в «Не помню»."
+          }
+        }
+      }
+    },
+    "receipt.queue.createdUndone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The created operations are deleted. ⌘Z brings them back."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удалены. ⌘Z вернёт их."
+          }
+        }
+      }
+    },
     "receipt.queue.decide": {
       "extractionState": "manual",
       "localizations": {
@@ -10662,6 +10713,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "已記錄 %1$ld 筆，重複 %2$ld 筆，未讀取 %3$ld 筆"
+          }
+        }
+      }
+    },
+    "receipt.queue.undoCreated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo the created ones"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить созданные"
           }
         }
       }

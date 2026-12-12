@@ -89,6 +89,12 @@ final class ReceiptModel {
   private var pending: [ReceiptInput] = []
   /// The receipt of the queue that waits for the owner's word.
   private(set) var awaitingOwner = false
+  /// The new operations the queue wrote by itself, for «Отменить созданные» at its end.
+  private(set) var createdByQueue: [UUID] = []
+  /// «Отменить созданные» was done: the operations are deleted, ⌘Z brings them back.
+  private(set) var createdUndone = false
+  /// The operation the last write made, `nil` when it supplemented one.
+  private var lastCreated: UUID?
 
   /// Whether a queue is still going: more receipts to read, or one waiting for the owner.
   var isQueueRunning: Bool { queue.map { !$0.isFinished } ?? false }
@@ -243,6 +249,9 @@ final class ReceiptModel {
     queue = nil
     pending = []
     awaitingOwner = false
+    createdByQueue = []
+    createdUndone = false
+    lastCreated = nil
   }
 
   private func accept(_ receipt: ReceiptQR, photo: ReceiptPhoto?, printed: PrintedReceipt? = nil) {
@@ -328,6 +337,10 @@ final class ReceiptModel {
 
   /// «Сумма на 0,50 ₽ меньше (округление) · в тот же день» for a near operation.
   func reason(for match: ReceiptNearMatch) -> String {
+    // An order paid days before its receipt: the very sum, so only the days are said.
+    if match.dayOffset < -1 {
+      return ReceiptText.format("receipt.near.day.earlier", environment, -match.dayOffset)
+    }
     let amount = environment.money.exact(
       AmountE4(raw: abs(match.sumDifferenceE4)), currency: match.candidate.currency)
     let sum: String
@@ -637,7 +650,13 @@ final class ReceiptModel {
           chosenId = id
           queue?.settle(confirm() ? .recorded : .left)
         case .create:
-          queue?.settle(confirm() ? .recorded : .left)
+          // Nothing in the books is near: the queue writes it (0560) and keeps it to take back.
+          if confirm(), let id = lastCreated {
+            createdByQueue.append(id)
+            queue?.settle(.created)
+          } else {
+            queue?.settle(.left)
+          }
         case .ask:
           awaitingOwner = true
           return
@@ -672,6 +691,16 @@ final class ReceiptModel {
     await runQueue()
   }
 
+  /// «Отменить созданные»: the operations the queue wrote by itself are deleted in one write,
+  /// one step of ⌘Z. What the owner wrote or supplemented in the queue stays.
+  @discardableResult
+  func undoCreated() -> Bool {
+    guard !createdUndone, !createdByQueue.isEmpty else { return false }
+    guard store.delete(ids: createdByQueue) else { return false }
+    createdUndone = true
+    return true
+  }
+
   // MARK: Choices and the write
 
   func makeNew() {
@@ -688,6 +717,7 @@ final class ReceiptModel {
   /// The button: adds the time to the chosen operation, or writes the new one. Whether it landed.
   @discardableResult
   func confirm() -> Bool {
+    lastCreated = nil
     guard stage == .found, let receipt else { return false }
     if isSupplementing, let chosenId { return supplement(chosenId, receipt: receipt) }
     return create(receipt)
@@ -767,6 +797,7 @@ final class ReceiptModel {
       return false
     }
     keepPhoto(for: id)
+    lastCreated = id
     stage = .done(.created)
     return true
   }

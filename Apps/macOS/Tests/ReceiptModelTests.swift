@@ -565,7 +565,8 @@ final class ReceiptModelTests: XCTestCase {
       .payload(code("100.00", document: 1)),
     ])
     XCTAssertEqual(
-      model.stage, .queueDone(ReceiptQueueTally(recorded: 2, repeated: 1, unread: 1, left: 0)))
+      model.stage,
+      .queueDone(ReceiptQueueTally(recorded: 2, repeated: 1, unread: 1, left: 0, created: 2)))
     XCTAssertEqual(try live().count, 2, "the re-shot was not written twice")
   }
 
@@ -581,7 +582,9 @@ final class ReceiptModelTests: XCTestCase {
     XCTAssertEqual(model.chosenId, today.id)
     await model.confirmAndContinue()
     XCTAssertEqual(
-      model.stage, .queueDone(ReceiptQueueTally(recorded: 2, repeated: 0, unread: 0, left: 0)))
+      model.stage,
+      .queueDone(ReceiptQueueTally(recorded: 2, repeated: 0, unread: 0, left: 0, created: 1)),
+      "the owner chose the first; the queue made the second by itself")
   }
 
   func testSkippingTheReceiptThatWaitsLeavesItUnwritten() async throws {
@@ -728,6 +731,63 @@ final class ReceiptModelTests: XCTestCase {
     guard case .queueDone(let tally) = model.stage else { return XCTFail("the queue ended") }
     XCTAssertEqual(tally.recorded, 1)
     XCTAssertEqual(tally.unread, 1)
+    XCTAssertEqual(try live().count, 2)
+  }
+
+  /// A delivery paid on the 25th and handed over on the 29th: the receipt has no pair within a
+  /// day, so the order is offered with the days said, and nothing is tied by itself.
+  func testAPrepaidOrderDaysBeforeTheReceiptIsOfferedNotChosen() async throws {
+    let order = try purchase("Доставка", rubles: 1_250, day: 25)
+    let model = try await model()
+    model.read(payload: "t=20261029T183200&s=1250.00&n=1")
+    XCTAssertFalse(model.isSupplementing)
+    XCTAssertNil(model.chosenId)
+    XCTAssertEqual(model.similar.map(\.id), [order.id])
+    let near = try XCTUnwrap(model.nearby.first)
+    XCTAssertEqual(near.dayOffset, -4)
+    XCTAssertTrue(model.reason(for: near).contains("4"), "the days apart are said")
+  }
+
+  // MARK: «Отменить созданные»
+
+  /// Three receipts: two nothing is near, one with its operation. The end says two new ones were
+  /// made; «Отменить созданные» deletes just those in one step, and ⌘Z brings them back.
+  func testTheNewOperationsOfAQueueAreTakenBackTogether() async throws {
+    let coffee = try purchase("Кофе", rubles: 250, day: 29)
+    let model = try await model()
+    await model.start([
+      .payload(code("100.00", document: 1)),
+      .payload(code("250.00", document: 2)),
+      .payload(code("50.00", document: 3)),
+    ])
+    guard case .queueDone(let tally) = model.stage else { return XCTFail("the queue ended") }
+    XCTAssertEqual(tally.recorded, 3)
+    XCTAssertEqual(tally.created, 2)
+    XCTAssertEqual(model.createdByQueue.count, 2)
+    XCTAssertFalse(model.createdByQueue.contains(coffee.id))
+    XCTAssertEqual(try live().count, 3)
+
+    XCTAssertTrue(model.undoCreated())
+    XCTAssertTrue(model.createdUndone)
+    XCTAssertEqual(try live().map(\.id), [coffee.id], "only the supplemented one stays")
+    XCTAssertNotNil(
+      try live().first?.transaction.receipt, "the supplement is not taken back with them")
+    XCTAssertFalse(model.undoCreated(), "once is enough")
+
+    store.undo()
+    XCTAssertEqual(try live().count, 3, "one ⌘Z brings both back")
+  }
+
+  /// A new operation the owner confirmed himself is his: it is not offered to be taken back.
+  func testANewOperationTheOwnerConfirmedIsNotTakenBack() async throws {
+    try purchase("Обед", rubles: 600, day: 29, hour: 18)
+    let model = try await model()
+    await model.start([.payload(code("1000.00", document: 1)), .payload("hello")])
+    XCTAssertTrue(model.awaitingOwner)
+    await model.confirmAndContinue()
+    guard case .queueDone(let tally) = model.stage else { return XCTFail("the queue ended") }
+    XCTAssertEqual(tally.created, 0)
+    XCTAssertFalse(model.undoCreated())
     XCTAssertEqual(try live().count, 2)
   }
 }

@@ -135,7 +135,9 @@ public enum ReceiptMatch {
         first, moment: receipt.moment(in: zone), others: Array(fitting.dropFirst()))
     }
     var draft = draft(for: receipt, calendar: calendar)
-    draft.nearby = nearby(to: receipt, among: candidates, calendar: calendar)
+    draft.nearby =
+      nearby(to: receipt, among: candidates, calendar: calendar)
+      + prepaid(to: receipt, among: candidates, calendar: calendar)
     draft.similar = draft.nearby.map(\.candidate)
     draft.sameDay = sameDay(of: receipt, among: candidates, calendar: calendar)
     draft.splitParts = split(receipt.amountE4, among: draft.sameDay)
@@ -214,6 +216,38 @@ public enum ReceiptMatch {
         return $0.0.candidate.id.uuidString < $1.0.candidate.id.uuidString
       }
       .map(\.0)
+  }
+
+  /// How far before the receipt's day a prepaid order may have been paid: two weeks. The money
+  /// leaves at the order, the shop's clock in the receipt is the day of the assembly or the
+  /// delivery (an assumption of the lane — the owner set no figure).
+  public static let prepaidWindowDays = 14
+
+  /// Operations of the receipt's kind and currency with the very sum of the receipt, written
+  /// two to `prepaidWindowDays` days before its day: a delivery or a marketplace order paid when
+  /// it was made. The ±1 day window of `propose` does not reach them. Shown as «similar» with
+  /// the days apart in `dayOffset`; the nearest day first. Only a suggestion: the owner picks
+  /// it, nothing is tied by itself.
+  public static func prepaid(
+    to receipt: ReceiptQR, among candidates: [ReceiptCandidate], calendar: CalendarContext
+  ) -> [ReceiptNearMatch] {
+    let kind = receipt.operation.transactionKind
+    return
+      candidates
+      .filter {
+        $0.kind == kind && $0.currency == receipt.currency && $0.receipt == nil
+          && $0.amountE4 == receipt.amountE4
+      }
+      .compactMap { candidate -> ReceiptNearMatch? in
+        let day = calendar.day(of: candidate.occurredAt, recordedIn: candidate.timeZoneId)
+        let offset = daysBetween(receipt.day, day, calendar)
+        guard offset <= -2, offset >= -prepaidWindowDays else { return nil }
+        return ReceiptNearMatch(candidate: candidate, sumDifferenceE4: 0, dayOffset: offset)
+      }
+      .sorted {
+        if $0.dayOffset != $1.dayOffset { return $0.dayOffset > $1.dayOffset }
+        return $0.candidate.id.uuidString < $1.candidate.id.uuidString
+      }
   }
 
   /// How many operations of the day are looked at for a split: the combinations stay few.
