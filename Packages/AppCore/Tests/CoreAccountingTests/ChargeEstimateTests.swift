@@ -20,7 +20,7 @@ struct ChargeEstimateTests {
     let when = day("2026-11-15")
     let rates = DayRates(series: [
       .usd: [DayRate(day: when, perUnit: Decimal(string: "90")!)],
-      .eur: [DayRate(day: when.adding(days: -1), perUnit: Decimal(string: "100")!)],
+      .eur: [DayRate(day: day("2026-11-14"), perUnit: Decimal(string: "100")!)],
     ])
     let estimate = try #require(AccountChargeEstimate.make(
       amount: money(20), currency: .usd, rate: nil, day: when,
