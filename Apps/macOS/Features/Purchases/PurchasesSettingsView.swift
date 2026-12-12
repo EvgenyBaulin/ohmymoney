@@ -8,6 +8,7 @@ import SwiftUI
 struct PurchasesSettingsView: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
+  @Environment(\.appTheme) private var theme
   @State private var values = PurchaseSettings()
 
   private func t(_ key: String) -> String { PurchasesText.t(key, environment) }
@@ -130,13 +131,14 @@ struct PurchasesSettingsView: View {
             switchRow(
               "purchases.settings.pause", hint: "purchases.settings.pauseHint",
               flag(\.pauseEnabled), id: "pause")
-            if values.pauseEnabled {
-              SettingsCardRow(
-                title: PurchasesText.f(
-                  "purchases.settings.pausePercent", environment,
-                  PurchasesText.percent(values.pausePercent, environment)),
-                compact: true
-              ) {
+            SettingsCardRow(title: t("purchases.settings.threshold"), compact: true) {
+              HStack(spacing: 8) {
+                Text(verbatim: PurchasesText.f(
+                  "purchases.settings.thresholdValue", environment,
+                  PurchasesText.percent(values.pausePercent, environment)))
+                  .appFont(AppFont.system(size: 13, weight: .semibold))
+                  .monospacedDigit()
+                  .foregroundStyle(theme.accentContent)
                 Stepper("", value: pausePercent, in: 5...100, step: 5).labelsHidden()
                   .accessibilityIdentifier("settings.purchases.pausePercent")
               }

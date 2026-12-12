@@ -490,3 +490,53 @@ struct RowBadge: View {
       .accessibilityHidden(true)
   }
 }
+
+extension View {
+  /// Mac neutral actions use the design plate while iOS keeps its native button chrome.
+  @ViewBuilder
+  func neutralActionButton() -> some View {
+    #if os(macOS)
+      buttonStyle(.rowAction)
+    #else
+      buttonStyle(.bordered)
+    #endif
+  }
+}
+
+#if os(macOS)
+  /// A checkbox keeps the neutral action plate even when its window is inactive.
+  struct NeutralCheckboxToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+      Button {
+        configuration.isOn.toggle()
+      } label: {
+        HStack(spacing: FieldPlateMetrics.gap) {
+          Image("NeutralCheckboxCheck")
+            .renderingMode(.template)
+            .resizable()
+            .frame(width: StyleMetrics.tileIcon, height: StyleMetrics.tileIcon)
+            .opacity(configuration.isOn ? 1 : 0)
+            .accessibilityHidden(true)
+          configuration.label
+        }
+      }
+      .buttonStyle(.rowAction)
+      .accessibilityRepresentation {
+        Toggle(isOn: configuration.$isOn) { configuration.label }
+          .toggleStyle(.checkbox)
+      }
+    }
+  }
+#endif
+
+extension View {
+  /// The shared Mac checkbox replaces native accent-filled chrome without changing its binding.
+  @ViewBuilder
+  func neutralCheckbox() -> some View {
+    #if os(macOS)
+      toggleStyle(NeutralCheckboxToggleStyle())
+    #else
+      self
+    #endif
+  }
+}

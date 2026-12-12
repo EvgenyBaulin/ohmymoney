@@ -191,6 +191,14 @@ struct AccentSwatches: View {
   @Binding var selection: AppTheme.Accent
   let name: (AppTheme.Accent) -> String
 
+  static var visibleAccents: [AppTheme.Accent] {
+    #if os(macOS)
+      AppTheme.Accent.allCases.filter { $0 != .theme && $0 != .system }
+    #else
+      AppTheme.Accent.allCases.filter { $0 != .theme }
+    #endif
+  }
+
   static var diameter: CGFloat {
     #if os(macOS)
       SettingsControlMetrics.accentCircle - 6
@@ -236,7 +244,7 @@ struct AccentSwatches: View {
       .accessibilityAddTraits(followsTheme ? [.isSelected] : [])
       .accessibilityIdentifier("settings.appearance.accent.theme")
 
-      ForEach(AppTheme.Accent.allCases.filter { $0 != .theme }, id: \.self) { accent in
+      ForEach(Self.visibleAccents, id: \.self) { accent in
         let chosen = accent == selection
         Button {
           selection = accent
@@ -261,6 +269,13 @@ struct AccentSwatches: View {
         .accessibilityAddTraits(chosen ? [.isSelected] : [])
         .accessibilityIdentifier("settings.appearance.accent.\(accent.rawValue)")
       }
+      #if os(macOS)
+        Button(name(.system)) { selection = .system }
+          .appFont(.callout)
+          .buttonStyle(.plain)
+          .accessibilityAddTraits(selection == .system ? [.isSelected] : [])
+          .accessibilityIdentifier("settings.appearance.accent.system")
+      #endif
     }
     .accessibilityElement(children: .contain)
   }

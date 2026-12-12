@@ -104,21 +104,19 @@ struct IncomeSavingsSettingsSection: View {
                 .secondaryInk()
             }
             .accessibilityIdentifier("settings.income.savings")
-            if values.proportions != .rule503020 {
-              Button {
-                save { $0.proportions = .rule503020 }
-              } label: {
-                Text(verbatim: t("income.settings.reset"))
-                  .appFont(AppFont.system(size: 13, weight: .medium))
-                  .foregroundStyle(Color.accentColor)
-              }
-              .buttonStyle(.plain)
-              .padding(.horizontal, SettingsCardMetrics.rowHorizontal)
-              .padding(.vertical, SettingsCardMetrics.compactVertical)
-              .frame(maxWidth: .infinity, alignment: .leading)
-              .accessibilityIdentifier("settings.income.reset")
-              Divider().opacity(0.6)
+            Button {
+              save { $0.proportions = .rule503020 }
+            } label: {
+              Text(verbatim: t("income.settings.reset"))
+                .appFont(AppFont.system(size: 13, weight: .medium))
+                .foregroundStyle(Color.accentColor)
             }
+            .buttonStyle(.plain)
+            .padding(.horizontal, SettingsCardMetrics.rowHorizontal)
+            .padding(.vertical, SettingsCardMetrics.compactVertical)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("settings.income.reset")
+            Divider().opacity(0.6)
             SettingsCardRow(
               title: t("income.settings.earningsOnly"), hint: t("income.settings.earningsOnlyHint"),
               compact: true

@@ -76,6 +76,9 @@ struct ListDensityToggle: View {
         Image(systemName: compact ? "list.bullet" : "list.dash")
       }
     }
+    #if os(macOS)
+      .neutralActionButton()
+    #endif
     .help(compact ? detailedTitle : compactTitle)
     .accessibilityIdentifier("density.\(list.rawValue)")
   }

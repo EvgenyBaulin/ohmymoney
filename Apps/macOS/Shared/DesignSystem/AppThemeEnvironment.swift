@@ -31,7 +31,8 @@ extension View {
     let accountTint = account.map { WindowTint.themeColor(for: $0, colors: colors) }
     // Hierarchical `.secondary` must use the theme's opaque ink too; otherwise SwiftUI dims
     // the primary ink over our custom backgrounds, independently of the contrast tokens.
-    return foregroundStyle(colors.contentPrimary, colors.contentSecondary)
+    return defaultControlStyle()
+      .foregroundStyle(colors.contentPrimary, colors.contentSecondary)
       .environment(\.appTheme, colors)
       .environment(\.appAccent, accountTint.map { Color($0) } ?? accent.resolved(in: colors))
       .environment(\.windowTint, accountTint ?? accent.paletteColor)
@@ -111,4 +112,21 @@ extension View {
   /// page, card and neutral fill in every theme, so it stays as it is. A secondary `Text` that
   /// is joined with `+` cannot take this modifier (it is a `View`) and keeps `.secondary`.
   func secondaryInk() -> some View { modifier(SecondaryInk()) }
+}
+
+private struct DefaultControlStyle: ViewModifier {
+  func body(content: Content) -> some View {
+    #if os(macOS)
+      content.buttonStyle(.rowAction)
+    #else
+      content
+    #endif
+  }
+}
+
+extension View {
+  /// Native automatic buttons otherwise derive their plate from the window accent.
+  fileprivate func defaultControlStyle() -> some View {
+    modifier(DefaultControlStyle())
+  }
 }

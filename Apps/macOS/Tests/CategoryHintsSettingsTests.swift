@@ -49,6 +49,34 @@ final class CategoryHintsSettingsTests: XCTestCase {
     }
   }
 
+  func testTheTimelineStartsAtZeroAcrossYearsAndKeepsMissingMonths() {
+    let months = [
+      PrequentialEvaluation.Month(
+        month: MonthKey(year: 2027, month: 3), asked: 10, accuracyBp: 9000, historyBp: 7000),
+      PrequentialEvaluation.Month(
+        month: MonthKey(year: 2026, month: 12), asked: 10, accuracyBp: 8000, historyBp: 6000),
+    ]
+    let timeline = ModelAccuracyTimeline(months: months)
+    XCTAssertEqual(timeline.domain, 0...3)
+    XCTAssertEqual(months.map { timeline.position($0.month) }, [3, 0])
+    let series = ModelAccuracyChart.series(months, AppEnvironment())
+    XCTAssertEqual(series[0].points.map(\.x), [3, 0])
+    XCTAssertTrue(series.flatMap(\.points).allSatisfy { timeline.domain.contains($0.x) })
+    XCTAssertEqual(ModelAccuracyTimeline(months: []).domain, 0...1)
+    XCTAssertEqual(ModelAccuracyTimeline(months: [months[0]]).domain, 0...1)
+  }
+
+  func testAttachmentByteSizesFollowTheAppLanguageAndNeverSpellOutZero() {
+    for (code, unit) in [("ru", "КБ"), ("en", "KB")] {
+      let locale = Locale(identifier: code)
+      let zero = AttachmentsText.size(0, locale: locale)
+        .replacingOccurrences(of: "\u{00A0}", with: " ")
+        .replacingOccurrences(of: "\u{202F}", with: " ")
+      XCTAssertEqual(zero, "0 \(unit)")
+      XCTAssertTrue(AttachmentsText.size(1000, locale: locale).contains(unit))
+    }
+  }
+
   func testTheGraphHasTwoNamedDistinguishableIntegerSeriesAndKeepsMonthGaps() {
     let months = [
       PrequentialEvaluation.Month(

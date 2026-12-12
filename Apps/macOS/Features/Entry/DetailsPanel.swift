@@ -1872,6 +1872,7 @@ struct DetailsPanel: View {
           Toggle(isOn: $model.draft.isOneOff) {
             Text(verbatim: SpendingText.t("spending.oneOff", environment))
           }
+          .neutralCheckbox()
           .accessibilityIdentifier("entry.oneOff")
           Text(verbatim: SpendingText.t("spending.oneOff.hint", environment))
             .appFont(.caption)
@@ -2340,7 +2341,7 @@ struct DetailsPanel: View {
     Toggle(isOn: partBinding(index).reimbursable) {
       Text(verbatim: t("entry.paidForSomeone"))
     }
-    .toggleStyle(.checkbox)
+    .neutralCheckbox()
     // Its money came back: the part stays paid for them.
     .disabled(model.isClosedPart(id: part.id))
     if part.reimbursable {
@@ -2456,7 +2457,7 @@ struct DetailsPanel: View {
           Toggle(isOn: onCreditBinding) {
             Text(verbatim: t("entry.onCredit"))
           }
-          .toggleStyle(.checkbox)
+          .neutralCheckbox()
           .disabled(!model.canChangeCredit)
         }
 
@@ -2481,7 +2482,7 @@ struct DetailsPanel: View {
           Text(verbatim: t("entry.closesTerm"))
             .fixedSize(horizontal: false, vertical: true)
         }
-        .toggleStyle(.checkbox)
+        .neutralCheckbox()
         .help(t("entry.closesTerm.help"))
         .accessibilityIdentifier("entry.closesTerm")
       }
@@ -2532,7 +2533,7 @@ struct DetailsPanel: View {
           ) {
             Text(verbatim: t("entry.instalments"))
           }
-          .toggleStyle(.checkbox)
+          .neutralCheckbox()
           .accessibilityIdentifier("entry.instalments")
         }
       }
