@@ -12,6 +12,7 @@ import Observation
 public final class EntryDraftModel {
   public var draft = TransactionDraft() {
     didSet {
+      appleHintedFields = appleHintedFields.filter { Self.sameHintField($0, draft, oldValue) }
       // The editor opened another saved operation: what it is is read once, and the cashback
       // kept with it is written into the field, so a save of any other change keeps it. A part
       // the draft already had becoming its first — the first part removed — opens nothing.
@@ -565,6 +566,8 @@ public final class EntryDraftModel {
   /// A choice of the account picker: a card brings its account, an account names no card. Either
   /// is the owner's, as an account picked is. A kind that names no card takes the account alone.
   public func setAccountOrCard(_ id: UUID?) {
+    appleHintedFields.subtract([.account, .card])
+    appleHintBlockedFields.formUnion([.account, .card])
     let resolved = CardRules.resolve(selection: id, cards: cards)
     setPaymentMethod(resolved.accountId)
     draft.cardId = has(.card) ? resolved.cardId : nil
@@ -709,6 +712,133 @@ public final class EntryDraftModel {
     let allCategories = (try? references.categories(includeArchived: true)) ?? []
     categories = allCategories.filter { !$0.archived }
     archivedCategories = allCategories.filter(\.archived)
+  }
+
+  /// Provenance belongs to the preview, never to the saved transaction.
+  private(set) var appleHintedFields: Set<InputHintField> = []
+  private var appleHintBase: TransactionDraft?
+  private var appleHintBlockedFields: Set<InputHintField> = []
+  private struct AppleHintDefaults {
+    var account: UUID?
+    var card: UUID?
+    var displacedCard: UUID?
+    var accountFromScreen: Bool
+    var forWhom: ForWhomChoice?
+  }
+  private var appleHintBaseDefaults: AppleHintDefaults?
+
+  static func sameHintField(
+    _ field: InputHintField, _ lhs: TransactionDraft, _ rhs: TransactionDraft
+  ) -> Bool {
+    switch field {
+    case .account: lhs.paymentMethodId == rhs.paymentMethodId
+    case .card: lhs.cardId == rhs.cardId && lhs.paymentMethodId == rhs.paymentMethodId
+    case .category: lhs.parts.first?.categoryId == rhs.parts.first?.categoryId
+    case .merchant: lhs.placeId == rhs.placeId
+    case .forWhom:
+      lhs.parts.first?.forWhom == rhs.parts.first?.forWhom
+        && lhs.parts.first?.forPersonId == rhs.parts.first?.forPersonId
+    }
+  }
+
+  func appleHintWasEdited(_ field: InputHintField) {
+    appleHintedFields.remove(field)
+    appleHintBlockedFields.insert(field)
+  }
+
+  /// A new line retracts only suggestions the owner has not edited.
+  func clearAppleHints(retract: Bool) {
+    let fields = appleHintedFields
+    appleHintedFields = []
+    defer {
+      appleHintBase = nil
+      appleHintBaseDefaults = nil
+    }
+    guard retract, let base = appleHintBase else { return }
+    if let defaults = appleHintBaseDefaults {
+      if fields.contains(.account) {
+        paymentMethodFromDefaults = defaults.account
+        accountFromTheScreen = defaults.accountFromScreen
+      }
+      if fields.contains(.card) || fields.contains(.account) { cardFromDefaults = defaults.card }
+      if fields.contains(.forWhom) { forWhomFromDefaults = defaults.forWhom }
+    }
+    var next = draft
+    for field in fields {
+      switch field {
+      case .account:
+        next.paymentMethodId = base.paymentMethodId
+        if let defaults = appleHintBaseDefaults, next.cardId == nil,
+          !appleHintBlockedFields.contains(.card)
+        {
+          next.cardId = defaults.displacedCard
+        }
+      case .card: next.cardId = base.cardId
+      case .category:
+        if !next.parts.isEmpty, let part = base.parts.first {
+          next.parts[0].categoryId = part.categoryId
+          next.parts[0].categorySource = part.categorySource
+        }
+      case .merchant: next.placeId = base.placeId
+      case .forWhom:
+        if !next.parts.isEmpty, let part = base.parts.first {
+          next.parts[0].forWhom = part.forWhom
+          next.parts[0].forPersonId = part.forPersonId
+        }
+      }
+    }
+    draft = next
+  }
+
+  /// Do not overwrite a field edited while inference was running. Only hintable fields move;
+  /// no defaults are recomputed here, so an account hint cannot change currency or amount.
+  func applyAppleHints(_ merge: InputHintMerge, requestedDraft: TransactionDraft) {
+    guard !editsSavedOperation, transfer == nil, draft.parts.count == 1 else { return }
+    let parsed = merge.parsed
+    let defaults = AppleHintDefaults(
+      account: paymentMethodFromDefaults, card: cardFromDefaults, displacedCard: draft.cardId,
+      accountFromScreen: accountFromTheScreen, forWhom: forWhomFromDefaults)
+    var next = draft
+    var fields: Set<InputHintField> = []
+    for field in InputHintField.allCases
+    where merge.hintedFields.contains(field) && !appleHintBlockedFields.contains(field)
+      && Self.sameHintField(field, draft, requestedDraft)
+    {
+      switch field {
+      case .account:
+        guard has(.account), parsed.paymentMethodId != nil else { continue }
+        next.paymentMethodId = parsed.paymentMethodId
+        // A card of the previous default account cannot follow an account suggestion.
+        if let card = next.cardId,
+          !cards.contains(where: { $0.id == card && $0.accountId == next.paymentMethodId })
+        {
+          next.cardId = nil
+        }
+        paymentMethodFromDefaults = nil
+        accountFromTheScreen = false
+      case .card:
+        guard has(.card), parsed.paymentMethodId == next.paymentMethodId else { continue }
+        next.cardId = parsed.cardId
+        cardFromDefaults = nil
+      case .category:
+        guard has(.category), next.parts[0].categoryId == nil else { continue }
+        next.parts[0].categoryId = parsed.categoryId
+        next.parts[0].categorySource = .model
+      case .merchant:
+        guard has(.place) else { continue }
+        next.placeId = parsed.placeId
+      case .forWhom:
+        guard has(.forWhom), has(.forPerson) else { continue }
+        next.parts[0].forWhom = parsed.forWhom ?? next.parts[0].forWhom
+        next.parts[0].forPersonId = parsed.personId
+        forWhomFromDefaults = nil
+      }
+      fields.insert(field)
+    }
+    appleHintBase = draft
+    appleHintBaseDefaults = defaults
+    draft = next
+    appleHintedFields = fields
   }
 
   // MARK: Parsed line
@@ -869,7 +999,9 @@ public final class EntryDraftModel {
       let missing = leftOut.filter { !note.contains($0) }
       if !missing.isEmpty { draft.note = ([note] + missing).joined(separator: " ") }
     }
-    applyDefaults(today: today)
+    // A suggested place/account must not silently change other preview fields through
+    // history defaults on the second Return. The own parser still applies every fact above.
+    if appleHintedFields.isEmpty { applyDefaults(today: today) }
     // «за машу», «пополам с машей», «угостил машу»: the parts laid out for it. A name the
     // dictionary does not know waits for «Добавить человека…».
     if let paying = parsed.payingFor, let person = paying.personId, offersPayingFor {
@@ -1346,6 +1478,10 @@ public final class EntryDraftModel {
   public func setCategory(
     _ id: UUID?, forPartAt index: Int, source: CategorySource = .manual
   ) {
+    if source == .manual {
+      appleHintedFields.remove(.category)
+      appleHintBlockedFields.insert(.category)
+    }
     guard draft.parts.indices.contains(index) else { return }
     guard categoryOfPart(draft.parts[index]) != id else { return }
     draft.parts[index].categoryId = id
@@ -1691,7 +1827,7 @@ public final class EntryDraftModel {
   public func prepareForPanel(today: DateOnly, now: Date = Date()) {
     reload()
     takeTheMomentOfSaving(now: now)
-    applyDefaults(today: today)
+    if appleHintedFields.isEmpty { applyDefaults(today: today) }
   }
 
   /// Dates the new operation by the moment it is saved, unless somebody chose the date: the
@@ -1713,6 +1849,8 @@ public final class EntryDraftModel {
   /// A place chosen in the panel brings what a place named in the line brings: its category
   /// while none is chosen, and its last payment method unless one was chosen by hand.
   public func setPlace(_ id: UUID?, today: DateOnly) {
+    appleHintedFields.remove(.merchant)
+    appleHintBlockedFields.insert(.merchant)
     guard draft.placeId != id else { return }
     draft.placeId = id
     if !assisted { fileByThePlace() }
@@ -1742,6 +1880,8 @@ public final class EntryDraftModel {
   /// An account chosen by hand stays whatever place is chosen after it, and its main currency
   /// becomes the operation's unless a currency was named.
   public func setPaymentMethod(_ id: UUID?) {
+    appleHintWasEdited(.account)
+    appleHintWasEdited(.card)
     noteTheOpenedDraft()
     draft.paymentMethodId = id
     // A card stays only with its own account.
@@ -3185,6 +3325,8 @@ public final class EntryDraftModel {
   }
 
   public func reset() {
+    clearAppleHints(retract: false)
+    appleHintBlockedFields = []
     // A transfer written or thrown away: the next entry is an operation again.
     transfer = nil
     lineHasUnclearReturn = false

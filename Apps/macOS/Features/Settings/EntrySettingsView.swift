@@ -14,6 +14,8 @@ struct EntrySettingsView: View {
   @Dependency(\.environment) private var environment
   /// Read again whenever the app comes back to the front: the owner may have just turned
   /// «Навигация с клавиатуры» on in System Settings.
+  @Environment(\.scenePhase) private var scenePhase
+  @State private var appleModelAvailability = AppleInputHinter().availability
   @State private var fullKeyboardAccess = PanelTabOrder.fullKeyboardAccess
 
   /// 18 between the blocks on the Mac, as drawn; 10 on a phone and a tablet.
@@ -100,6 +102,7 @@ struct EntrySettingsView: View {
         .accessibilityIdentifier("settings.entry.historyHints")
         hint("settings.entry.hintsHint")
       #endif
+      appleHintsSetting
       EntryLinkedSettings()
       Divider()
       SmallPurchaseLimitField()
@@ -141,6 +144,10 @@ struct EntrySettingsView: View {
         .fixedSize(horizontal: false, vertical: true)
       }
     }
+    .onAppear { appleModelAvailability = AppleInputHinter().availability }
+    .onChange(of: scenePhase) { _, phase in
+      if phase == .active { appleModelAvailability = AppleInputHinter().availability }
+    }
     .accessibilityElement(children: .contain)
     #if os(macOS)
       .padding(.horizontal, SettingsChromeMetrics.contentInset)
@@ -155,6 +162,37 @@ struct EntrySettingsView: View {
         fullKeyboardAccess = PanelTabOrder.fullKeyboardAccess
       }
     #endif
+  }
+
+  private var appleHintsSetting: some View {
+    let hinter = AppleInputHinter()
+    let availability = appleModelAvailability
+    let supportsLanguage = hinter.supportsLocale(environment.language.locale)
+    let key = Self.appleHintsAvailabilityKey(availability, supportsLanguage: supportsLanguage)
+    return VStack(alignment: .leading, spacing: 6) {
+      Toggle(
+        t("settings.entry.appleHints"),
+        isOn: Binding(
+          get: { environment.entryAppleHintsEnabled },
+          set: { environment.entryAppleHintsEnabled = $0 })
+      )
+      .disabled(availability != .available)
+      .accessibilityIdentifier("settings.entry.appleHints")
+      if let key { hint(key) }
+    }
+  }
+
+  static func appleHintsAvailabilityKey(
+    _ availability: QuestionModelAvailability, supportsLanguage: Bool
+  ) -> String? {
+    switch availability {
+    case .available:
+      supportsLanguage ? nil : "settings.entry.appleHints.unsupportedLanguage"
+    case .notEnabled: "settings.entry.appleHints.enable"
+    case .deviceNotEligible: "settings.entry.appleHints.device"
+    case .notReady: "settings.entry.appleHints.notReady"
+    case .unsupported: "settings.entry.appleHints.unsupported"
+    }
   }
 
   /// A field: the handle to drag it by, its name, and «Выше» / «Ниже» for the keyboard and

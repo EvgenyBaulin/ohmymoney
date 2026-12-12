@@ -47,6 +47,7 @@ extension EntryDraftModel {
   /// back — the one of the place or the main one, and for an account of several cards with no
   /// main one the first of them.
   public func setPaysFromAccount(_ fromAccount: Bool) {
+    appleHintWasEdited(.card)
     paysFromAccountByTheLine = false
     paysFromAccount = fromAccount
     if fromAccount {

@@ -2491,9 +2491,21 @@ struct DetailsPanel: View {
       phonePlates
       ? AppFont.system(size: PhoneEntryPanelMetrics.labelText)
       : platesShown ? FieldPlateMetrics.label : EntryType.label
-    return Text(verbatim: t(key))
-      .appFont(marked ? font.weight(.semibold) : font)
-      .foregroundStyle(marked ? theme.contentPrimary : theme.contentSecondary)
+    return HStack(spacing: 4) {
+      Text(verbatim: t(key))
+        .appFont(marked ? font.weight(.semibold) : font)
+        .foregroundStyle(marked ? theme.contentPrimary : theme.contentSecondary)
+      if isAppleHintLabel(key) { AppleInputHintMarker(environment: environment) }
+    }
+  }
+
+  private func isAppleHintLabel(_ key: String) -> Bool {
+    let fields = model.appleHintedFields
+    if key == "entry.category" { return fields.contains(.category) }
+    if key == "entry.place" { return fields.contains(.merchant) }
+    if key == forWhomKey { return fields.contains(.forWhom) }
+    if key == model.accountFieldKey { return fields.contains(.account) || fields.contains(.card) }
+    return false
   }
 
   /// The category of a part. Choosing one drops whatever subcategory was under the
@@ -2642,6 +2654,7 @@ struct DetailsPanel: View {
         return .group(part.wrappedValue.forWhom)
       },
       set: { choice in
+        model.appleHintWasEdited(.forWhom)
         switch choice {
         case .group(let value):
           guard value != part.wrappedValue.forWhom || part.wrappedValue.forPersonId != nil

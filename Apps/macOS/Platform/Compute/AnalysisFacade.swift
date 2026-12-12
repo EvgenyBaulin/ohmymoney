@@ -381,7 +381,9 @@ struct RulesFacade: Sendable {
   /// can be saved.
   func problems(of rule: Rule, in snapshot: DataSnapshot) -> [RuleProblem] {
     let live = Set(snapshot.dataset.tagBook.tags.filter { !$0.archived }.map(\.id))
-    return RuleValidator.problems(of: rule, tree: snapshot.ledger.tree, tags: live)
+    return RuleValidator.problems(
+      of: rule, tree: snapshot.ledger.tree, tags: live,
+      live: RuleLiveReferences(dataset: snapshot.dataset))
   }
 
   /// The dry run of rules over the whole history: `rules` (default: the saved ones, which a

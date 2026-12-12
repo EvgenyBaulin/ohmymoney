@@ -103928,6 +103928,108 @@
         }
       }
     },
+    "settings.entry.appleHints": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence hints"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подсказки ИИ Apple"
+          }
+        }
+      }
+    },
+    "settings.entry.appleHints.device": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device cannot run the Apple Intelligence language model."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это устройство не может запустить языковую модель Apple Intelligence."
+          }
+        }
+      }
+    },
+    "settings.entry.appleHints.enable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Apple Intelligence in System Settings to get entry hints."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите Apple Intelligence в системных настройках, чтобы получать подсказки для строки ввода."
+          }
+        }
+      }
+    },
+    "settings.entry.appleHints.notReady": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The language model is still downloading; hints will work when it is ready."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Языковая модель ещё загружается; подсказки заработают, когда она будет готова."
+          }
+        }
+      }
+    },
+    "settings.entry.appleHints.unsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The language model is not available in this region or language."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Языковая модель недоступна в этом регионе или языке."
+          }
+        }
+      }
+    },
+    "settings.entry.appleHints.unsupportedLanguage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence does not currently support this language. Entry works without AI."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence пока не поддерживает этот язык. Строка ввода работает без ИИ."
+          }
+        }
+      }
+    },
     "settings.entry.chips": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",

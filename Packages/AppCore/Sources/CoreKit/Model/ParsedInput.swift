@@ -175,6 +175,9 @@ public struct ParsedInput: Hashable, Sendable {
   /// A return with no named sender: save as a refund, then ask what came back (0699).
   public var unclearReturn = false
 
+  /// Optional classification filled by a validated hinter, never by rewriting the note.
+  public var categoryId: UUID? = nil
+
   public var kind: TransactionKind
   public var amount: Decimal?
   /// The expression exactly as typed, kept when the amount was a formula.
@@ -225,6 +228,7 @@ public struct ParsedInput: Hashable, Sendable {
     amountCanonicalText: String? = nil,
     amountProblem: AmountProblem? = nil,
     currency: CurrencyCode? = nil,
+    categoryId: UUID? = nil,
     date: DateOnly? = nil,
     forWhom: ForWhom? = nil,
     personId: UUID? = nil,
@@ -248,6 +252,7 @@ public struct ParsedInput: Hashable, Sendable {
     self.amountCanonicalText = amountCanonicalText
     self.amountProblem = amountProblem
     self.currency = currency
+    self.categoryId = categoryId
     self.date = date
     self.forWhom = forWhom
     self.personId = personId

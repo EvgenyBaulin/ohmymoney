@@ -9,6 +9,7 @@ struct RuleEditorSheet: View {
   @Dependency(\.compute) private var compute
   @Dependency(\.store) private var store
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.themeSurfaces) private var surfaces
 
   @State var draft: RuleDraft
   @State private var trial: RuleTrial = .waiting
@@ -23,7 +24,8 @@ struct RuleEditorSheet: View {
     let choices = dataset.map(RuleChoices.init(dataset:)) ?? RuleChoices()
     let book = dataset?.tagBook ?? TagBook()
     let wording = RuleWording(environment: environment, names: names)
-    let found = draft.problems(tree: names.tree, book: book)
+    let found = draft.problems(
+      tree: names.tree, book: book, live: dataset.map(RuleLiveReferences.init(dataset:)))
     VStack(spacing: 0) {
       Form {
         Section {
@@ -300,7 +302,7 @@ struct RuleEditorSheet: View {
           } icon: {
             Image(systemName: "exclamationmark.triangle")
           }
-          .foregroundStyle(.orange)
+          .foregroundStyle(surfaces.warning)
         }
         if found.unfinished > 0 {
           Label {
@@ -308,7 +310,7 @@ struct RuleEditorSheet: View {
           } icon: {
             Image(systemName: "exclamationmark.triangle")
           }
-          .foregroundStyle(.orange)
+          .foregroundStyle(surfaces.warning)
         }
       }
       .accessibilityIdentifier("rules.editor.problems")
