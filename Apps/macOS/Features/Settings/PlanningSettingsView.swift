@@ -24,12 +24,11 @@ struct PlanningSettingsView: View {
   /// The layout of the Planning screen on this Mac, kept in `UserDefaults`, not in the database.
   var layout: PlanningLayoutStore = .shared
 
+  /// A grouped form on the Mac too: in a form of columns every label shares one column, and the
+  /// long labels with their hints pushed the controls past the smallest window (850 pt with the
+  /// sidebar). The grouped form wraps them and scrolls by itself.
   var body: some View {
-    #if os(macOS)
-      ScrollView { settingsForm }
-    #else
-      settingsForm
-    #endif
+    settingsForm
   }
 
   private var settingsForm: some View {
@@ -215,11 +214,7 @@ struct PlanningSettingsView: View {
           .secondaryInk()
       }
     }
-    #if os(macOS)
-      .formStyle(.columns)
-    #else
-      .formStyle(.grouped)
-    #endif
+    .formStyle(.grouped)
     .padding()
     .task { load() }
     .refusedWriteAlert($refused, environment)

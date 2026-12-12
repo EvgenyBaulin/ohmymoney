@@ -45,12 +45,11 @@ struct GeneralSettingsView: View {
     @State private var automaticUpdates = AutomaticUpdates().isOn
   #endif
 
+  /// A grouped form on the Mac too: in a form of columns every label shares one column, and the
+  /// long labels with their hints pushed the controls past the smallest window (850 pt with the
+  /// sidebar). The grouped form wraps them and scrolls by itself.
   var body: some View {
-    #if os(macOS)
-      ScrollView { settingsForm }
-    #else
-      settingsForm
-    #endif
+    settingsForm
   }
 
   @ViewBuilder
@@ -214,11 +213,7 @@ struct GeneralSettingsView: View {
         }
       #endif
     }
-    #if os(macOS)
-      .formStyle(.columns)
-    #else
-      .formStyle(.grouped)
-    #endif
+    .formStyle(.grouped)
     .accessibilityElement(children: .contain)
     .padding()
     .onAppear(perform: reloadPeople)

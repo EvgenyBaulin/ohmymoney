@@ -96,9 +96,12 @@ final class SettingsControlsNamedTests: XCTestCase {
 
   // MARK: Helpers
 
+  /// The text of an attribute. SwiftUI hands the name of a menu on a plate of its own
+  /// (`menuStyle(.button)`) as the attributed title VoiceOver reads, not as a label.
   private static func attribute(_ object: NSObject, _ name: String) -> String? {
     guard object.responds(to: NSSelectorFromString(name)) else { return nil }
-    return object.value(forKey: name) as? String
+    let value = object.value(forKey: name)
+    return value as? String ?? (value as? NSAttributedString)?.string
   }
 
   /// What tells an unnamed control apart in a failure message.

@@ -211,6 +211,9 @@ struct AccountRecentOperations: View {
       }
     }
     .contentCard()
+    // A group of its own: an identifier set on a bare stack is handed to every row inside and
+    // would hide the rows' own.
+    .accessibilityElement(children: .contain)
     .accessibilityIdentifier(single ? "group.recent" : "account.recent")
   }
 

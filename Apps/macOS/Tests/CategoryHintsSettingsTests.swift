@@ -66,14 +66,20 @@ final class CategoryHintsSettingsTests: XCTestCase {
     XCTAssertEqual(ModelAccuracyTimeline(months: [months[0]]).domain, 0...1)
   }
 
+  /// Nothing is «0 KB» in the language of the app, as a kilobyte is written there — neither
+  /// «Zero KB» nor «0 bytes» — and a few bytes are a kilobyte, not bytes.
   func testAttachmentByteSizesFollowTheAppLanguageAndNeverSpellOutZero() {
-    for (code, unit) in [("ru", "КБ"), ("en", "KB")] {
-      let locale = Locale(identifier: code)
-      let zero = AttachmentsText.size(0, locale: locale)
-        .replacingOccurrences(of: "\u{00A0}", with: " ")
+    func plain(_ text: String) -> String {
+      text.replacingOccurrences(of: "\u{00A0}", with: " ")
         .replacingOccurrences(of: "\u{202F}", with: " ")
-      XCTAssertEqual(zero, "0 \(unit)")
-      XCTAssertTrue(AttachmentsText.size(1000, locale: locale).contains(unit))
+    }
+    for (code, unit, bytesWord) in [("ru", "кБ", "байт"), ("en", "kB", "byte")] {
+      let locale = Locale(identifier: code)
+      XCTAssertEqual(plain(AttachmentsText.size(0, locale: locale)), "0 \(unit)")
+      XCTAssertEqual(plain(AttachmentsText.size(400, locale: locale)), "1 \(unit)")
+      XCTAssertEqual(plain(AttachmentsText.size(1000, locale: locale)), "1 \(unit)")
+      XCTAssertFalse(AttachmentsText.size(999, locale: locale).contains(bytesWord))
+      XCTAssertTrue(AttachmentsText.size(2_000_000, locale: locale).hasPrefix("2"))
     }
   }
 
