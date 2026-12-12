@@ -202,6 +202,89 @@ final class AccountsFigmaGeometryTests: XCTestCase {
     XCTAssertEqual(left.minY - lower.maxY, 14, accuracy: 0.5)
   }
 
+  func testBankColumnsUse560And568With24BetweenThem() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let root = BankColumnsLayout { tile("Bank accounts"); tile("Bank conditions") }
+      .frame(width: 1152, height: 600, alignment: .top)
+    let host = NSHostingView(rootView: root)
+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1152, height: 600),
+      styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = host
+    window.orderFront(nil)
+    defer { window.close() }
+    RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+    let left = try frame("Bank accounts", in: host)
+    let right = try frame("Bank conditions", in: host)
+    XCTAssertEqual(left.width, 560, accuracy: 0.5)
+    XCTAssertEqual(right.width, 568, accuracy: 0.5)
+    XCTAssertEqual(right.minX - left.maxX, 24, accuracy: 0.5)
+    XCTAssertEqual(right.maxY, left.maxY, accuracy: 0.5)
+  }
+
+  func testAccountPlotKeepsIts90PointHeight() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let deps = AppDependencies(environment: environment, store: TransactionsStore(),
+      compute: ComputeStore(calendar: .system))
+    let model = AccountBalanceChart(actual: [.init(day: 1, middle: AmountE4(whole: 100)),
+      .init(day: 15, middle: AmountE4(whole: 80))], today: 15, dayCount: 31,
+      end: .init(low: AmountE4(whole: 40), middle: AmountE4(whole: 60), high: AmountE4(whole: 70)))
+    let root = AccountBalancePlot(model: model, compact: true)
+      .frame(width: 538, height: 90).appDependencies(deps)
+    let host = NSHostingView(rootView: root)
+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 538, height: 90),
+      styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = host
+    window.orderFront(nil)
+    defer { window.close() }
+    let deadline = Date().addingTimeInterval(3)
+    while find("account.forecast.plot", in: host) == nil && Date() < deadline {
+      RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+    }
+    let plot = try frame("account.forecast.plot", in: host)
+    XCTAssertEqual(plot.height, 90, accuracy: 0.5)
+    XCTAssertEqual(plot.width, 538, accuracy: 0.5)
+  }
+
+  func testRecentOperationsKeepThePreviewShortAndTheHistoryComplete() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let compute = ComputeStore(calendar: .system)
+    let deps = AppDependencies(environment: environment, store: TransactionsStore(), compute: compute)
+    let account = PaymentMethod(name: "Synthetic account", currency: .rub, isDefault: true)
+    let entries = (0..<4).map { index in
+      TransactionEntry(transaction: Transaction(kind: .expense,
+        occurredAt: Date(timeIntervalSince1970: 1_790_000_000 - TimeInterval(index)),
+        amountE4: AmountE4(whole: Int64(index + 1)), note: "Synthetic row \(index)",
+        paymentMethodId: account.id), parts: [])
+    }
+    let history = AccountHistory.build(accountIds: [account.id],
+      dataset: Dataset(entries: entries, paymentMethods: [account]), calendar: .system)
+    let root = AccountRecentOperations(history: history, accountIds: [account.id],
+      actions: OperationActions()) { _, _ in }
+      .frame(width: 568).appDependencies(deps)
+    let host = NSHostingView(rootView: root)
+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 568, height: 300),
+      styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = host
+    window.orderFront(nil)
+    defer { window.close() }
+    let first = "account.recent.op.\(entries[0].id.uuidString)"
+    let deadline = Date().addingTimeInterval(3)
+    while find(first, in: host) == nil && Date() < deadline {
+      RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+    }
+    for entry in entries.prefix(3) {
+      let row = try XCTUnwrap(find("account.recent.op.\(entry.id.uuidString)", in: host))
+      XCTAssertEqual(attribute(row, "accessibilityRole") as? String, NSAccessibility.Role.button.rawValue)
+    }
+    XCTAssertNil(find("account.recent.op.\(entries[3].id.uuidString)", in: host))
+    XCTAssertEqual(history.operationIds.count, 4)
+  }
+
   func testHeaderActionsKeepIntrinsicWidthsAndEightPointGap() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let root = AccountActionRow(actions: [
@@ -234,7 +317,10 @@ final class AccountsFigmaGeometryTests: XCTestCase {
       for key in ["accounts.screen.total", "accounts.screen.balance", "accounts.screen.group",
         "accounts.screen.editGroup", "account.header.payment", "account.header.statement",
         "accounts.screen.bankTotal", "accounts.screen.addAccount", "accounts.screen.details",
-        "accounts.forecast.remaining"] {
+        "accounts.forecast.remaining", "accounts.recent.title", "accounts.recent.last",
+        "accounts.recent.added", "accounts.forecast.monthEnd", "accounts.forecast.basis",
+        "accounts.forecast.current", "accounts.chart.actual", "accounts.chart.projection",
+        "accounts.chart.interval", "accounts.forecast.known"] {
         XCTAssertNotEqual(language(key, table: "Accounts"), key)
       }
     }
@@ -249,7 +335,8 @@ final class AccountsFigmaGeometryTests: XCTestCase {
 
   private func find(_ label: String, in element: NSObject) -> NSObject? {
     if attribute(element, "accessibilityLabel") as? String == label
-      || attribute(element, "accessibilityTitle") as? String == label { return element }
+      || attribute(element, "accessibilityTitle") as? String == label
+      || attribute(element, "accessibilityIdentifier") as? String == label { return element }
     for child in attribute(element, "accessibilityChildren") as? [NSObject] ?? [] {
       if let found = find(label, in: child) { return found }
     }

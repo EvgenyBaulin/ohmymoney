@@ -1,6 +1,176 @@
 {
   "sourceLanguage": "en",
   "strings": {
+  "accounts.forecast.known": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Known payments and income included"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Платежи и поступления учтены"
+        }
+      }
+    }
+  },
+  "accounts.recent.title": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Recent operations"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Последние операции"
+        }
+      }
+    }
+  },
+  "accounts.recent.last": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Last operation"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Последняя операция"
+        }
+      }
+    }
+  },
+  "accounts.recent.added": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "added %@"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "добавлена %@"
+        }
+      }
+    }
+  },
+  "accounts.forecast.monthEnd": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Month-end forecast"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Прогноз на конец месяца"
+        }
+      }
+    }
+  },
+  "accounts.forecast.basis": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "≈ from plans and habits"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "≈ по плану и привычкам"
+        }
+      }
+    }
+  },
+  "accounts.forecast.current": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "now %@"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "сейчас %@"
+        }
+      }
+    }
+  },
+  "accounts.chart.actual": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Actual"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Факт"
+        }
+      }
+    }
+  },
+  "accounts.chart.projection": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Forecast (dashes, diamonds)"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Прогноз (пунктир, ромбы)"
+        }
+      }
+    }
+  },
+  "accounts.chart.interval": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Interval"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Интервал"
+        }
+      }
+    }
+  },
   "accounts.forecast.remaining": {
     "extractionState": "manual",
     "localizations": {

@@ -16,7 +16,7 @@ struct AccountForecastCard: View {
 
   var body: some View {
     ComputedBlock(
-      title: isBanner ? nil : AccountForecastText.title(through: through, environment),
+      title: isBanner || showsChart ? nil : AccountForecastText.title(through: through, environment),
       state: state, emptyReason: t("account.forecast.notCounted"),
       retry: { compute.retry(ComputeStep.data) }
     ) { model in
@@ -306,34 +306,36 @@ enum AccountForecastText {
 // Figma 5:36589 and 5:36593.
 private struct AccountProjectionLines: View {
   @Dependency(\.environment) private var environment
+  @Dependency(\.compute) private var compute
   @Environment(\.appTheme) private var theme
   let model: AccountForecastModel
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
       ForEach(model.lines.filter { $0.status == .ready }, id: \.key) { line in
-        if let now = line.flows.now, let end = line.balance {
-          Text(verbatim: "≈ " + environment.money.rounded(end.middle, currency: line.key.currency))
-            .appFont(.system(size: 24, weight: .semibold)).monospacedDigit()
-          Chart {
-            LineMark(x: .value("Day", 0), y: .value("Balance", now.raw))
-            LineMark(x: .value("Day", 1), y: .value("Balance", end.middle.raw))
+        if let end = line.balance, let snapshot = compute.snapshot {
+          HStack {
+            Text(verbatim: environment.language("accounts.forecast.monthEnd", table: AccountText.table))
+              .appFont(.system(size: 14, weight: .semibold))
+            Spacer()
+            Text(verbatim: "≈ " + environment.money.rounded(end.middle, currency: line.key.currency))
+              .appFont(.system(size: 12)).monospacedDigit().foregroundStyle(theme.contentSecondary)
           }
-          .foregroundStyle(theme.accentDefault)
-          .chartXAxis(.hidden)
-          .chartYAxis(.hidden)
-          .frame(height: AccountsMetrics.chartHeight)
-          .accessibilityLabel(Text(verbatim: AccountForecastText.title(through: model.through, environment)))
+          AccountBalancePlot(model: AccountBalanceChart.build(
+            balances: snapshot.planning.accounts.balances,
+            forecast: snapshot.accountPlan.knownBalances(), accountIds: [line.key.accountId],
+            rates: snapshot.planning.rubPerUnit, calendar: environment.calendar,
+            currency: line.key.currency), compact: true)
+          Text(verbatim: AccountForecastText.pair(line, showsCurrency: false, environment).range
+            ?? environment.language("accounts.forecast.known", table: AccountText.table))
+            .appFont(.system(size: 11)).monospacedDigit().foregroundStyle(theme.contentSecondary)
         }
-      }
-      DisclosureGroup(environment.language("accounts.screen.details", table: AccountText.table)) {
-        AccountForecastLines(model: model)
       }
     }
   }
 }
 
-// Figma 132:141484.
+// Figma 132:141484 and 350:118802.
 struct AccountsSummaryProjection: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
@@ -341,45 +343,71 @@ struct AccountsSummaryProjection: View {
   let accountIds: Set<UUID>
 
   var body: some View {
-    ComputedBlock(title: AccountForecastText.title(
-      through: compute.snapshot?.accountPlan.through ?? environment.today.monthKey.lastDay,
-      environment), state: state, retry: { compute.retry(ComputeStep.forecast) }) { model in
+    ComputedBlock(title: nil, state: state, style: .plain,
+      retry: { compute.retry(ComputeStep.forecast) }) { model in
       VStack(alignment: .leading, spacing: 6) {
+        HStack {
+          Text(verbatim: environment.format("accounts.forecast.remaining", table: AccountText.table,
+            environment.dates.dayAndMonth(model.through)))
+            .appFont(.system(size: 13, weight: .semibold))
+          Spacer()
+          Text(verbatim: environment.language("accounts.forecast.basis", table: AccountText.table))
+            .appFont(.system(size: 11)).foregroundStyle(theme.contentSecondary)
+        }
         ForEach(model.totals, id: \.currency) { total in
           Text(verbatim: "≈ " + environment.money.rounded(total.middle, currency: total.currency))
-            .appFont(.system(size: 24, weight: .semibold)).monospacedDigit()
-          HStack(alignment: .top, spacing: 16) {
-            Chart {
-              LineMark(x: .value("Day", 0), y: .value("Balance", model.moneyNow.raw))
-              LineMark(x: .value("Day", 1), y: .value("Balance", total.middle.raw))
-                .lineStyle(StrokeStyle(lineWidth: 3, dash: [6, 4]))
-            }
-            .foregroundStyle(theme.accentDefault)
-            .chartXAxis(.hidden)
-            .chartYAxis(.hidden)
-            .frame(height: 240)
-            VStack(alignment: .leading, spacing: 12) {
-              ForEach(Array(knownLines.enumerated()), id: \.offset) { _, line in
-                HStack {
-                  Text(verbatim: line.name)
-                  Spacer()
-                  Text(verbatim: environment.money.rounded(line.now, currency: line.currency))
-                    .foregroundStyle(theme.contentSecondary)
-                  Text(verbatim: "→ ≈ " + environment.money.rounded(line.middle, currency: line.currency))
-                }.appFont(.system(size: 12)).monospacedDigit()
-              }
-            }
+            .appFont(.system(size: 24, weight: .bold)).monospacedDigit()
+        }
+        Text(verbatim: environment.format("accounts.forecast.current", table: AccountText.table,
+          environment.money.rounded(model.moneyNow)))
+          .appFont(.system(size: 11)).foregroundStyle(theme.contentSecondary).monospacedDigit()
+        ViewThatFits(in: .horizontal) {
+          HStack(alignment: .top, spacing: AccountsMetrics.summaryChartGap) {
+            plot.frame(width: AccountsMetrics.summaryChartWidth)
+            accountRows.frame(maxWidth: .infinity)
+          }
+          VStack(alignment: .leading, spacing: AccountsMetrics.summaryChartGap) {
+            plot
+            accountRows
           }
         }
       }
     }
+    .padding(AccountsMetrics.summaryPadding)
+    .padding(StyleMetrics.cardBorder)
+    .background(theme.surfaceCard, in: .rect(cornerRadius: StyleMetrics.cardRadius))
+    .overlay { RoundedRectangle(cornerRadius: StyleMetrics.cardRadius).strokeBorder(theme.borderCard, lineWidth: StyleMetrics.cardBorder) }
     .accessibilityIdentifier("accounts.summary.forecast")
+  }
+
+  @ViewBuilder private var plot: some View {
+    if let snapshot = compute.snapshot, let remainder = compute.states.forecast.value {
+      AccountBalancePlot(model: AccountBalanceChart.build(
+        balances: snapshot.planning.accounts.balances,
+        forecast: snapshot.accountPlan.forecast(remainder: remainder), accountIds: accountIds,
+        rates: snapshot.planning.rubPerUnit, calendar: environment.calendar, combined: true))
+    }
+  }
+
+  private var accountRows: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      ForEach(Array(knownLines.enumerated()), id: \.offset) { _, line in
+        HStack(spacing: 8) {
+          Text(verbatim: line.name)
+          Spacer()
+          Text(verbatim: environment.money.rounded(line.now, currency: line.currency))
+            .foregroundStyle(theme.contentSecondary)
+          Text(verbatim: "→ ≈ " + environment.money.rounded(line.middle, currency: line.currency))
+            .appFont(.system(size: 12, weight: .semibold))
+            .foregroundStyle(line.middle < .zero ? theme.statusNegative : line.middle > line.now ? theme.statusPositive : theme.contentPrimary)
+        }.appFont(.system(size: 12)).monospacedDigit()
+      }
+    }
   }
 
   private var knownLines: [BalanceForecastModel.Line] {
     guard let snapshot = compute.snapshot else { return [] }
-    return BalanceForecastModel(
-      forecast: snapshot.accountPlan.knownBalances(), accountIds: Array(accountIds)).lines
+    return BalanceForecastModel(forecast: snapshot.accountPlan.knownBalances(), accountIds: Array(accountIds)).lines
   }
 
   private var state: BlockState<BalanceForecastModel> {
@@ -389,6 +417,116 @@ struct AccountsSummaryProjection: View {
         forecast: snapshot.accountPlan.forecast(remainder: remainder), accountIds: Array(accountIds))
       return model.totals.isEmpty ? .notEnoughData : .ready(model, at: at)
     }
+  }
+}
+
+// Figma 5:36593 and I350:118802;30:3508.
+struct AccountBalancePlot: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
+  let model: AccountBalanceChart
+  var compact = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: AccountsMetrics.plotGap) {
+      Chart {
+        if !compact {
+          ForEach(model.projection, id: \.day) { point in
+            AreaMark(x: .value("Day", point.day), yStart: .value("Low", point.low.raw), yEnd: .value("High", point.high.raw))
+              .foregroundStyle(theme.accentTintStrong)
+          }
+        }
+        if compact {
+          ForEach(model.actual + model.projection.dropFirst(), id: \.day) { point in
+            AreaMark(x: .value("Day", point.day), yStart: .value("Baseline", baseline), yEnd: .value("Balance", point.middle.raw))
+              .foregroundStyle(theme.accentTint)
+          }
+        }
+        ForEach(model.actual, id: \.day) { point in
+          LineMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw), series: .value("Series", "actual"))
+            .foregroundStyle(theme.accentDefault).lineStyle(StrokeStyle(lineWidth: compact ? 2 : 3))
+        }
+        ForEach(model.projection, id: \.day) { point in
+          LineMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw), series: .value("Series", "projection"))
+            .foregroundStyle(theme.accentDefault)
+            .lineStyle(StrokeStyle(lineWidth: compact ? 2 : 3, dash: compact ? [] : ChartSeriesStyle.projection.dash))
+          if !compact && (point.day % 5 == 1 || point.day == model.dayCount) {
+            PointMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw))
+              .symbol(.diamond).symbolSize(50).foregroundStyle(theme.accentDefault)
+            PointMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw))
+              .symbol(.diamond).symbolSize(16).foregroundStyle(theme.surfaceCard)
+          }
+        }
+        if compact, let point = model.projection.last ?? model.actual.last {
+          PointMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw))
+            .symbolSize(90).foregroundStyle(theme.accentDefault)
+          PointMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw))
+            .symbolSize(45).foregroundStyle(theme.surfaceCard)
+        }
+      }
+      .chartXScale(domain: 1...max(2, model.dayCount))
+      .chartYScale(domain: baseline...ceiling)
+      .chartXAxis(.hidden).chartYAxis(.hidden)
+      .chartPlotStyle { plot in
+        plot.background {
+          if compact {
+            VStack {
+              ForEach(0..<4) { index in
+                Rectangle().fill(theme.borderHairline).frame(height: 1)
+                if index != 3 { Spacer(minLength: 0) }
+              }
+            }.padding(.vertical, 6)
+          } else {
+            VStack { Spacer(); Rectangle().fill(theme.borderHairline).frame(height: 1) }
+          }
+        }
+      }
+      .frame(height: compact ? AccountsMetrics.chartHeight : AccountsMetrics.summaryPlotHeight)
+      .accessibilityIdentifier(compact ? "account.forecast.plot" : "accounts.summary.plot")
+      if !compact {
+        HStack(spacing: 0) {
+          ForEach([1, 6, 11, 16, 21, 26, model.dayCount], id: \.self) { day in
+            Text(verbatim: String(day)).frame(maxWidth: .infinity)
+          }
+        }.appFont(.system(size: AccountsMetrics.plotCaption)).foregroundStyle(theme.contentSecondary)
+          .frame(height: AccountsMetrics.plotCaptionHeight)
+        HStack(spacing: AccountsMetrics.plotLegendGap) {
+          legend("accounts.chart.actual", dashed: false)
+          legend("accounts.chart.projection", dashed: true)
+          HStack(spacing: AccountsMetrics.plotLegendWordGap) {
+            Rectangle().fill(theme.accentTintStrong).frame(width: 14.4, height: 12)
+            Text(verbatim: environment.language("accounts.chart.interval", table: AccountText.table))
+          }
+        }.appFont(.system(size: AccountsMetrics.plotCaption)).foregroundStyle(theme.contentSecondary)
+          .frame(height: AccountsMetrics.plotCaptionHeight)
+      }
+    }
+    .padding(compact ? 0 : AccountsMetrics.plotPadding)
+  }
+
+  private func legend(_ key: String, dashed: Bool) -> some View {
+    HStack(spacing: AccountsMetrics.plotLegendWordGap) {
+      ChartSampleLine().stroke(theme.accentDefault,
+        style: StrokeStyle(lineWidth: 3, dash: dashed ? ChartSeriesStyle.projection.dash : []))
+        .frame(width: dashed ? 36 : 31.2, height: 12)
+        .overlay {
+          if dashed { Image(systemName: "diamond").appFont(.system(size: 10)).foregroundStyle(theme.accentDefault) }
+        }
+      Text(verbatim: environment.language(key, table: AccountText.table))
+    }
+  }
+
+  private var baseline: Int64 { bounds.lowerBound }
+  private var ceiling: Int64 { bounds.upperBound }
+  // chart-only
+  private var bounds: ClosedRange<Int64> {
+    let points = model.actual + model.projection
+    let low = points.map(\.low.raw).min() ?? 0
+    let high = points.map(\.high.raw).max() ?? 1
+    let padding = max(1, (Decimal(high) - Decimal(low)) / 2)
+    let bottom = (try? DecimalMath.int64(rounding: Decimal(low) - padding)) ?? low
+    let top = (try? DecimalMath.int64(rounding: Decimal(high) + padding)) ?? high
+    return bottom...max(bottom + 1, top)
   }
 }
 
@@ -418,5 +556,14 @@ private struct AccountForecastBanner: View {
       Spacer(minLength: 0)
     }
     .accessibilityIdentifier("account.forecast.banner")
+  }
+}
+
+private struct ChartSampleLine: Shape {
+  func path(in rect: CGRect) -> Path {
+    Path { path in
+      path.move(to: CGPoint(x: rect.minX, y: rect.midY))
+      path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+    }
   }
 }

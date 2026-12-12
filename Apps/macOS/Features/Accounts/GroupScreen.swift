@@ -102,12 +102,13 @@ struct GroupScreen: View {
         } else {
           AccountColumns {
             summary(section)
-            LastRecordCaption(history: history).contentCard()
+            recentOperation
           } trailing: {
             accounts(section)
             GroupPlanBlock(accountIds: section.accountIds)
           } stacked: {
             summary(section)
+            recentOperation
             accounts(section)
             GroupPlanBlock(accountIds: section.accountIds)
           }
@@ -115,6 +116,13 @@ struct GroupScreen: View {
       }
     }
     .padding(.vertical, 8)
+  }
+
+  private var recentOperation: some View {
+    AccountRecentOperations(history: history, accountIds: accountIds, actions: actions, single: true) { transfer, fee in
+      sheet = .transfer(TransferForm(editing: transfer, fee: fee?.transaction.amountE4,
+        calendar: environment.calendar))
+    }
   }
 
   private var groupCards: [GroupContent] {

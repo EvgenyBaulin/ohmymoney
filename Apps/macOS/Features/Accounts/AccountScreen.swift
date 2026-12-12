@@ -504,7 +504,7 @@ struct AccountScreen: View {
   }
 
   private var header: some View {
-    VStack(alignment: .leading, spacing: 12) {
+    VStack(alignment: .leading, spacing: AccountsMetrics.cardGap) {
       HStack(alignment: .firstTextBaseline, spacing: 8) {
         if let account {
           Text(verbatim: account.name)
@@ -542,20 +542,7 @@ struct AccountScreen: View {
         Button(t("accounts.edit")) { if let account { sheet = .edit(account) } }
       }
       if line != nil, hasBalance { AccountForecastCard(accountId: accountId, isBanner: true) }
-      LastRecordCaption(history: history)
-      if let caption = groupCaption {
-        Text(verbatim: caption)
-          .appFont(.caption)
-          .secondaryInk()
-      }
       cards
-      Label {
-        Text(verbatim: t("account.screen.entryHint"))
-      } icon: {
-        Image(systemName: "text.cursor")
-      }
-      .appFont(.caption)
-      .secondaryInk()
     }
     .padding(.vertical, 8)
   }
@@ -571,10 +558,8 @@ struct AccountScreen: View {
       if account != nil {
         AccountCreditBlock(accountId: accountId)
         AccountPaymentsBlock(accountId: accountId)
-        DisclosureGroup(t("accounts.screen.details")) {
-          AccountCardsBlock(accountId: accountId)
-          AccountConditionsBlock(accountId: accountId)
-        }
+        recentOperations
+        accountDetails
       }
     } trailing: {
       if line != nil, hasBalance { AccountForecastCard(accountId: accountId, showsChart: true) }
@@ -586,16 +571,42 @@ struct AccountScreen: View {
       }
     } stacked: {
       balance
+      recentOperations
+      if line != nil, hasBalance { AccountForecastCard(accountId: accountId, showsChart: true) }
       if account != nil {
         AccountCreditBlock(accountId: accountId)
-        AccountCardsBlock(accountId: accountId)
-        AccountConditionsBlock(accountId: accountId)
+        accountDetails
         if earnsCashback { AccountCashbackBlock(accountId: accountId) }
         AccountInterestBlock(accountId: accountId)
         AccountSavingsBlock(accountId: accountId)
         AccountPointsBlock(accountId: accountId)
         AccountPaymentsBlock(accountId: accountId)
       }
+    }
+  }
+
+  private var accountDetails: some View {
+    DisclosureGroup(t("accounts.screen.details")) {
+      if hasBalance { AccountForecastCard(accountId: accountId) }
+      LastRecordCaption(history: history)
+      if let caption = groupCaption {
+        Text(verbatim: caption).appFont(.caption).secondaryInk()
+      }
+      Label {
+        Text(verbatim: t("account.screen.entryHint"))
+      } icon: {
+        Image(systemName: "text.cursor")
+      }
+      .appFont(.caption).secondaryInk()
+      AccountCardsBlock(accountId: accountId)
+      AccountConditionsBlock(accountId: accountId)
+    }
+  }
+
+  private var recentOperations: some View {
+    AccountRecentOperations(history: history, accountIds: [accountId], actions: actions) { transfer, fee in
+      sheet = .transfer(TransferForm(editing: transfer, fee: fee?.transaction.amountE4,
+        calendar: environment.calendar))
     }
   }
 
