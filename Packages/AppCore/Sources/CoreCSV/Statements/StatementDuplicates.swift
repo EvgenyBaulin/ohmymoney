@@ -306,7 +306,7 @@ public enum StatementManualMatcher {
       var index: Int
       var entry: StatementManualEntry
       var relative: Decimal
-      var delta: Int64
+      var delta: Decimal
       var days: Int
     }
     var pairs: [Pair] = []
@@ -318,8 +318,8 @@ public enum StatementManualMatcher {
       {
         let base = max(bank.magnitude.raw, entry.amount.magnitude.raw)
         guard base > 0 else { continue }
-        let delta = abs(bank.raw - entry.amount.raw)
-        let relative = Decimal(delta) / Decimal(base)
+        let delta = abs(Decimal(bank.raw) - Decimal(entry.amount.raw))
+        let relative = delta / Decimal(base)
         guard relative <= askTolerance else { continue }
         pairs.append(
           Pair(
@@ -339,7 +339,7 @@ public enum StatementManualMatcher {
       guard let best = free.first else { continue }
       let nearest = free.filter { $0.relative == best.relative && $0.days == best.days }
       let certainty: StatementManualMatch.Certainty =
-        best.relative <= mergeTolerance && best.delta <= mergeLimit.raw ? .merge : .ask
+        best.relative <= mergeTolerance && best.delta <= Decimal(mergeLimit.raw) ? .merge : .ask
       if nearest.count == 1 {
         claimed.insert(best.entry.id)
         matches.append(

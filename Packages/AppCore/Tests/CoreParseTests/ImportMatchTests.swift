@@ -256,6 +256,40 @@ struct ImportMatchTests {
 
   // MARK: A similar sum in the same shop
 
+  @Test func fivePercentIncludesBothBoundariesButNotOneE4Beyond() {
+    var purchase = item(time: TimeOfDay(hour: 12, minute: 0))
+    purchase.amount = AmountE4(raw: 10_000_020)
+    for raw in [Int64(9_500_019), 10_500_021] {
+      var nearby = candidate(1_000, at: at(13), note: "Кофейня")
+      nearby.amount = AmountE4(raw: raw)
+      #expect(propose(purchase, [nearby]).needsDuplicateConfirmation)
+    }
+    for raw in [Int64(9_500_018), 10_500_022] {
+      var outside = candidate(1_000, at: at(13), note: "Кофейня")
+      outside.amount = AmountE4(raw: raw)
+      #expect(!propose(purchase, [outside]).needsDuplicateConfirmation)
+    }
+  }
+
+  @Test func theSameShopAndDayWarnEvenWithoutAClock() {
+    let nearby = candidate(980, note: "Кофейня")
+    let proposal = propose(item(), [nearby])
+    #expect(proposal.outcome == .none)
+    #expect(proposal.needsDuplicateConfirmation)
+    #expect(
+      ImportMatch.resolve(.createNew(confirmedDuplicate: false), for: proposal)
+        == .failure(.duplicateNeedsConfirmation))
+    #expect(!propose(item(), [candidate(980, note: "Аптека")]).needsDuplicateConfirmation)
+    #expect(
+      !propose(item(), [candidate(980, at: timeless(dayOffset: 2), note: "Кофейня")])
+        .needsDuplicateConfirmation)
+  }
+
+  @Test func merchantTextMustMatchWholeWords() {
+    #expect(!ImportMatch.isSameMerchant("Бар", "Барбарис"))
+    #expect(ImportMatch.isSameMerchant("Coffee Bean", "Coffee Bean, #12"))
+  }
+
   @Test func aSimilarSumInTheSameShopNeedsTheSecondYes() {
     let sameShop = candidate(980, at: at(13), note: "кофейня у дома")
     let proposal = propose(item(time: TimeOfDay(hour: 12, minute: 0)), [sameShop])
@@ -372,6 +406,19 @@ struct ImportMatchTests {
   }
 
   // MARK: Helpers
+
+  @Test func aNewDraftKeepsTheRecognizedAccountAmountMerchantAndClock() throws {
+    let purchase = item(time: TimeOfDay(hour: 9, minute: 41))
+    let draft = try #require(ImportMatch.draft(for: purchase, calendar: calendar))
+    #expect(draft.paymentMethodId == account)
+    #expect(draft.amount == purchase.amount)
+    #expect(draft.note == purchase.merchant)
+    #expect(draft.occurredAt == at(9, 41))
+    #expect(draft.parts.count == 1)
+    #expect(draft.parts.first?.amount == purchase.amount)
+    #expect(ImportMatch.draft(for: item(account: .some(nil)), calendar: calendar) == nil)
+    #expect(ImportMatch.draft(for: item(0), calendar: calendar) == nil)
+  }
 
   private func split(total: Int64, parts: [Int64], at moment: Date) throws -> TransactionEntry {
     let id = UUID()

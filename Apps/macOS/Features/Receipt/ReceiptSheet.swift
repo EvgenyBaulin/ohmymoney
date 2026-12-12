@@ -146,7 +146,9 @@ struct ReceiptSheet: View {
     #endif
     .accessibilityIdentifier("receipt.sheet")
     .sheet(isPresented: $searchesScreenshot) {
-      ScreenshotOperationSheet(data: model?.photo?.data) { id in
+      ScreenshotOperationSheet(
+        data: model?.photo?.data, fileName: model?.photo?.filename ?? "screenshot.png"
+      ) { id in
         searchesScreenshot = false
         dismiss()
         OperationReveal.ask(id)

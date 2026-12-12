@@ -1,5 +1,7 @@
 import AppCore
 import AppDatabase
+import AppKit
+import SwiftUI
 import XCTest
 
 @testable import OhMyMoney
@@ -29,7 +31,8 @@ final class StatementImportModelTests: XCTestCase {
       try XCTUnwrap(environment.transactions), references: environment.references,
       planning: environment.planning, spending: environment.spendingRules,
       year: environment.yearPlan, subscriptions: environment.subscriptionBooks,
-      savedViews: environment.savedViews, imports: environment.statementImports)
+      savedViews: environment.savedViews, imports: environment.statementImports,
+      attachments: environment.attachments)
   }
 
   override func tearDown() async throws {
@@ -280,9 +283,295 @@ final class StatementImportModelTests: XCTestCase {
 
     // The way back of the way back: ⌘Z brings the import and its operations again.
     store.undo()
-    store.undo()
     XCTAssertEqual(try liveOperations().count, 1)
     XCTAssertFalse(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+    store.redo()
+    XCTAssertTrue(try liveOperations().isEmpty)
+    XCTAssertTrue(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+  }
+
+  func testLargeImportCancellationAndItsUndoAreOneBackgroundStep() async throws {
+    let account = try makeAccount("Synthetic account")
+    let model = try await model()
+    let count = TransactionsStore.backgroundThreshold + 1
+    await model.add(urls: [
+      try file(
+        "large.csv",
+        csv(
+          (0..<count).map {
+            purchase("14.09.2026", "100,0", "SAMPLE \($0)")
+          }))
+    ])
+    model.setAccount(account.id, for: model.files[0].id)
+    XCTAssertTrue(model.apply())
+    let id = try XCTUnwrap(model.outcome?.imports.first)
+    store.forgetUndoHistory()
+    XCTAssertTrue(store.undoImport(id: id))
+    XCTAssertTrue(store.isWritingInBackground)
+    let cancellation = try XCTUnwrap(store.backgroundWrite)
+    var laterDraft = TransactionDraft(amount: AmountE4(whole: 25), paymentMethodId: account.id)
+    laterDraft.normalizeSinglePart()
+    let later = try laterDraft.materialize()
+    XCTAssertTrue(store.save(later))
+    let cancelled = await cancellation.value
+    XCTAssertTrue(cancelled)
+    XCTAssertEqual(try liveOperations().map(\.id), [later.id])
+    XCTAssertTrue(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+
+    store.undo()
+    XCTAssertTrue(try liveOperations().isEmpty)
+    XCTAssertTrue(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+    store.undo()
+    let undo = try XCTUnwrap(store.backgroundWrite)
+    let restored = await undo.value
+    XCTAssertTrue(restored)
+    XCTAssertEqual(try liveOperations().count, count)
+    XCTAssertFalse(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+    XCTAssertFalse(store.canUndo)
+
+    store.redo()
+    let redo = try XCTUnwrap(store.backgroundWrite)
+    let repeated = await redo.value
+    XCTAssertTrue(repeated)
+    XCTAssertTrue(try liveOperations().isEmpty)
+    XCTAssertTrue(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+  }
+
+  func testMergePreviewCanDeclineAndRestoreTheMerge() async throws {
+    let account = try makeAccount("Synthetic account")
+    var draft = TransactionDraft(
+      occurredAt: StatementEntryBuilder.occurredAt(
+        StatementMoment(day: DateOnly(year: 2026, month: 9, day: 14)),
+        zoneID: TravelDay.moscowId), amount: AmountE4(whole: 11_990))
+    draft.paymentMethodId = account.id
+    draft.normalizeSinglePart()
+    let manual = try draft.materialize(timeZone: TimeZone(identifier: TravelDay.moscowId) ?? .gmt)
+    XCTAssertTrue(store.save(manual))
+    let model = try await model()
+    await model.add(urls: [
+      try file(
+        "merge.csv",
+        csv([
+          purchase("14.09.2026", "12000,0", "SAMPLE SHOP")
+        ]))
+    ])
+    model.setAccount(account.id, for: model.files[0].id)
+    let fileID = model.files[0].id
+    var loaded = model.files[0]
+    var row = try XCTUnwrap(loaded.preview?.rows.first)
+    XCTAssertEqual(model.amountChange(in: row, file: loaded)?.before, AmountE4(whole: 11_990))
+    XCTAssertEqual(model.amountChange(in: row, file: loaded)?.after, AmountE4(whole: 12_000))
+    model.setMergeDeclined(true, row: row.index, file: fileID)
+    loaded = model.files[0]
+    row = try XCTUnwrap(loaded.preview?.rows.first)
+    XCTAssertEqual(row.disposition, .new)
+    XCTAssertNil(model.amountChange(in: row, file: loaded))
+    XCTAssertEqual(model.plan.write, 1)
+    XCTAssertEqual(model.plan.change, 0)
+    XCTAssertTrue(loaded.ticks.contains(row.index))
+    model.setMergeDeclined(false, row: row.index, file: fileID)
+    XCTAssertEqual(
+      model.files[0].preview?.rows.first?.disposition,
+      .manualMerge(entryID: manual.id.uuidString))
+    model.setMergeDeclined(true, row: row.index, file: fileID)
+    XCTAssertTrue(model.apply())
+    XCTAssertEqual(model.outcome?.created, 1)
+    XCTAssertEqual(model.outcome?.merged, 0)
+    XCTAssertEqual(try liveOperations().count, 2)
+    XCTAssertEqual(
+      try liveOperations().first { $0.id == manual.id }?.transaction.amountE4,
+      AmountE4(whole: 11_990))
+  }
+
+  func testPreviewAnnouncesBothAmountsAndTheDoNotMergeCheckboxInBothLanguages() async throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let beforeLanguage = environment.language.choice
+    defer { environment.language.choice = beforeLanguage }
+    let account = try makeAccount("Synthetic account")
+    var draft = TransactionDraft(
+      occurredAt: StatementEntryBuilder.occurredAt(
+        StatementMoment(day: DateOnly(year: 2026, month: 9, day: 14)),
+        zoneID: TravelDay.moscowId), amount: AmountE4(whole: 11_990))
+    draft.paymentMethodId = account.id
+    draft.normalizeSinglePart()
+    XCTAssertTrue(
+      store.save(
+        try draft.materialize(
+          timeZone: TimeZone(identifier: TravelDay.moscowId) ?? .gmt)))
+    let model = try await model()
+    await model.add(urls: [
+      try file(
+        "preview.csv",
+        csv([
+          purchase("14.09.2026", "12000,0", "SAMPLE SHOP")
+        ]))
+    ])
+    model.setAccount(account.id, for: model.files[0].id)
+    let compute = ComputeStore(calendar: .utc, rebuildsInline: true)
+    let deps = AppDependencies(environment: environment, store: store, compute: compute)
+    for choice in [AppLanguage.Choice.russian, .english] {
+      environment.language.choice = choice
+      let loaded = model.files[0]
+      let row = try XCTUnwrap(loaded.preview?.rows.first)
+      let window = NSWindow(
+        contentRect: CGRect(x: 0, y: 0, width: 900, height: 300), styleMask: [.titled],
+        backing: .buffered, defer: false)
+      window.isReleasedWhenClosed = false
+      window.contentView = NSHostingView(
+        rootView:
+          StatementRowView(model: model, file: loaded, row: row).appDependencies(deps))
+      window.makeKeyAndOrderFront(nil)
+      defer { window.contentView = nil; window.close() }
+      RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+      let expected =
+        choice == .russian
+        ? "Сумма изменится с %@ на %@" : "Amount will change from %@ to %@"
+      let text = String(
+        format: expected,
+        environment.money.exact(AmountE4(whole: 11_990), currency: .rub),
+        environment.money.exact(AmountE4(whole: 12_000), currency: .rub))
+      let elements = WindowAccessibility.elements(in: window)
+      XCTAssertTrue(elements.contains { WindowAccessibility.text(of: $0) == text })
+      let label = choice == .russian ? "Не сливать" : "Do not merge"
+      let checkbox = elements.first {
+        WindowAccessibility.text(of: $0) == label
+          && WindowAccessibility.attribute($0, "accessibilityRole") as? String == "AXCheckBox"
+      }
+      XCTAssertNotNil(checkbox)
+    }
+  }
+
+  func testFailedBatchMarkRollsBackTheDeletionAndLeavesNoUndoStep() async throws {
+    let account = try makeAccount("Synthetic account")
+    let model = try await model()
+    await model.add(urls: [
+      try file(
+        "failure.csv",
+        csv([
+          purchase("14.09.2026", "100,0", "SAMPLE SHOP")
+        ]))
+    ])
+    model.setAccount(account.id, for: model.files[0].id)
+    XCTAssertTrue(model.apply())
+    let id = try XCTUnwrap(model.outcome?.imports.first)
+    store.forgetUndoHistory()
+    try await XCTUnwrap(environment.stack).writer.write { db in
+      try db.execute(
+        sql: """
+          CREATE TRIGGER refuse_import_cancellation BEFORE UPDATE OF undone_at ON import_batches
+          BEGIN SELECT RAISE(ABORT, 'synthetic refusal'); END
+          """)
+    }
+    XCTAssertFalse(store.undoImport(id: id))
+    XCTAssertEqual(try liveOperations().count, 1)
+    XCTAssertFalse(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+    XCTAssertFalse(store.canUndo)
+  }
+
+  func testScreenshotCreationAsksBothQuestionsAndNeverMovesTheExistingOperation() async throws {
+    let account = try makeAccount("Selected account")
+    let other = try makeAccount("Other account")
+    let day = DateOnly(year: 2026, month: 9, day: 14)
+    var draft = TransactionDraft(
+      occurredAt: environment.calendar.noon(of: day), amount: AmountE4(whole: 1_000),
+      note: "Synthetic cafe", paymentMethodId: other.id)
+    draft.normalizeSinglePart()
+    let elsewhere = try draft.materialize(timeZone: environment.calendar.timeZone)
+    XCTAssertTrue(store.save(elsewhere))
+    draft.paymentMethodId = account.id
+    draft.amount = AmountE4(whole: 980)
+    draft.normalizeSinglePart()
+    XCTAssertTrue(store.save(try draft.materialize(timeZone: environment.calendar.timeZone)))
+    let purchase = RecognizedPurchase(
+      amount: AmountE4(whole: 1_000), day: day, merchant: "Synthetic cafe", accountID: account.id)
+    let model = ScreenshotImportModel(environment: environment, store: store)
+    XCTAssertNil(model.create(purchase))
+    XCTAssertEqual(model.confirmation, .duplicate)
+    XCTAssertEqual(try liveOperations().count, 2)
+    XCTAssertNil(model.confirm())
+    XCTAssertEqual(model.confirmation, .otherAccount)
+    XCTAssertEqual(try liveOperations().count, 2)
+    let id = try XCTUnwrap(model.confirm())
+    XCTAssertEqual(try liveOperations().count, 3)
+    XCTAssertEqual(
+      try liveOperations().first { $0.id == id }?.transaction.paymentMethodId, account.id)
+    XCTAssertEqual(
+      try liveOperations().first { $0.id == elsewhere.id }?.transaction.paymentMethodId,
+      other.id)
+    store.undo()
+    XCTAssertEqual(try liveOperations().count, 2)
+  }
+
+  func testCancellingTheScreenshotQuestionWritesNothing() async throws {
+    let account = try makeAccount("Selected account")
+    let other = try makeAccount("Other account")
+    let day = DateOnly(year: 2026, month: 9, day: 14)
+    var draft = TransactionDraft(
+      occurredAt: environment.calendar.noon(of: day), amount: AmountE4(whole: 1_000),
+      paymentMethodId: other.id)
+    draft.normalizeSinglePart()
+    XCTAssertTrue(store.save(try draft.materialize(timeZone: environment.calendar.timeZone)))
+    store.forgetUndoHistory()
+    let model = ScreenshotImportModel(environment: environment, store: store)
+    XCTAssertNil(
+      model.create(
+        RecognizedPurchase(
+          amount: AmountE4(whole: 1_000), day: day, accountID: account.id)))
+    XCTAssertEqual(model.confirmation, .otherAccount)
+    model.cancel()
+    XCTAssertNil(model.confirm())
+    XCTAssertEqual(try liveOperations().count, 1)
+    XCTAssertFalse(store.canUndo)
+  }
+
+  func testScreenshotCreationAndItsOriginalFileAreOneUndoStep() async throws {
+    let account = try makeAccount("Selected account")
+    let model = ScreenshotImportModel(environment: environment, store: store)
+    let purchase = RecognizedPurchase(
+      amount: AmountE4(whole: 1_000), day: DateOnly(year: 2026, month: 9, day: 14),
+      merchant: "Synthetic cafe", accountID: account.id,
+      file: RecognizedFile(data: Data("synthetic screenshot".utf8), fileName: "sample.png"))
+    store.forgetUndoHistory()
+    let id = try XCTUnwrap(model.create(purchase))
+    let attachments = try XCTUnwrap(environment.attachments).repository
+    XCTAssertEqual(try attachments.attachments(of: .transaction, id: id).count, 1)
+    XCTAssertEqual(try liveOperations().count, 1)
+    store.undo()
+    XCTAssertTrue(try liveOperations().isEmpty)
+    XCTAssertTrue(try attachments.attachments(of: .transaction, id: id).isEmpty)
+    XCTAssertFalse(store.canUndo)
+    store.redo()
+    XCTAssertEqual(try liveOperations().count, 1)
+    XCTAssertEqual(try attachments.attachments(of: .transaction, id: id).count, 1)
+  }
+
+  func testCancellationPreservesEditedOperationsAndOneUndoRestoresOnlyUntouchedOnes() async throws {
+    let account = try makeAccount("Synthetic account")
+    let model = try await model()
+    await model.add(urls: [
+      try file(
+        "edited.csv",
+        csv([
+          purchase("14.09.2026", "100,0", "SAMPLE A"),
+          purchase("14.09.2026", "200,0", "SAMPLE B"),
+        ]))
+    ])
+    model.setAccount(account.id, for: model.files[0].id)
+    XCTAssertTrue(model.apply())
+    let id = try XCTUnwrap(model.outcome?.imports.first)
+    var edited = try XCTUnwrap(try liveOperations().first)
+    edited.transaction.note = "Edited by owner"
+    edited.transaction.updatedAt = edited.transaction.createdAt.addingTimeInterval(60)
+    XCTAssertTrue(store.save(edited))
+    store.forgetUndoHistory()
+    XCTAssertTrue(store.undoImport(id: id))
+    XCTAssertEqual(try liveOperations().map(\.id), [edited.id])
+    store.undo()
+    XCTAssertEqual(try liveOperations().count, 2)
+    XCTAssertEqual(
+      try liveOperations().first { $0.id == edited.id }?.transaction.note, "Edited by owner")
+    XCTAssertFalse(try XCTUnwrap(environment.statementImports).imports()[0].isUndone)
+    XCTAssertFalse(store.canUndo)
   }
 
   func testOneCommandZTakesTheOperationsOfTheLoadingBack() async throws {

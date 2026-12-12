@@ -110,6 +110,18 @@ public struct StatementPreview: Sendable, Hashable {
   public var changedCount: Int { rows.filter { $0.disposition.isChange }.count }
   public var unparsedCount: Int { unparsed.count }
   public var declinedCount: Int { declined.count }
+
+  /// Declining a manual merge preserves the bank row as a new operation for explicit import.
+  public func decliningManualMerges(at indices: Set<Int>) -> StatementPreview {
+    guard !indices.isEmpty else { return self }
+    var result = self
+    for index in result.rows.indices where indices.contains(result.rows[index].index) {
+      if case .manualMerge = result.rows[index].disposition {
+        result.rows[index].disposition = .new
+      }
+    }
+    return result
+  }
   /// How much money sat in the lines that could not be read.
   public var unparsedSum: AmountE4 { AmountE4.sum(unparsed.compactMap(\.amount)) }
 

@@ -52,6 +52,17 @@ struct ScreenshotMatchTests {
     #expect(match([otherDay]).matches == [otherDay])
   }
 
+  @Test func fivePercentUsesDecimalAtTheLargestStoredAmounts() {
+    let amount = AmountE4(raw: Int64.max - 100)
+    var near = candidate(1_000)
+    near.amount = AmountE4(raw: 8_800_000_000_000_000_000)
+    let proposal = ScreenshotMatch.propose(
+      amount: amount, kind: .expense, currency: .rub, accountID: account,
+      day: day, time: TimeOfDay(hour: 12, minute: 0), among: [near], calendar: .utc)
+    #expect(proposal.matches == [near])
+    #expect(proposal.isSimilar)
+  }
+
   @Test func aDateWithoutAClockCanMatchExactlyButCannotEstablishTwentyFourHours() {
     let similar = candidate(1_050)
     let exact = candidate(1_000)

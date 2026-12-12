@@ -261,7 +261,6 @@ final class ImportYearPlumbingTests: XCTestCase {
     XCTAssertTrue(alive.isEmpty, "the untouched operation went with the import")
     store.undo()
     XCTAssertTrue(try imports.imports().first?.isUndone == false)
-    store.undo()
     let back = try await loaded().entries.filter { !$0.transaction.isDeleted }
     XCTAssertEqual(back.count, 1)
     XCTAssertEqual(back.first?.transaction.dedupKey, "v1:aa")

@@ -81,8 +81,7 @@ public enum ImportMatchOutcome: Hashable, Sendable {
 /// What the import offers, and what a new operation would have to be confirmed against.
 public struct ImportProposal: Hashable, Sendable {
   public var outcome: ImportMatchOutcome
-  /// Offered operations a new one would most likely repeat: the one already holding the file,
-  /// every exact match, and a similar one whose note names the same shop.
+  /// Same-shop amounts on the known day also warn when a missing clock prevents an offer.
   public var duplicates: Set<UUID>
   /// Operations of the same kind, sum and day on another account. They are not offered (the
   /// account is part of a match), but a new operation is written only after «всё равно
@@ -136,6 +135,23 @@ public enum ImportRefusal: Error, Hashable, Sendable {
 }
 
 public enum ImportMatch {
+  /// Requiring the recognized account prevents a new import from falling back to another account.
+  public static func draft(
+    for item: RecognizedPurchase, calendar: CalendarContext
+  ) -> TransactionDraft? {
+    guard let account = item.accountID, item.amount.raw > 0 else { return nil }
+    let merchant = item.merchant?.trimmingCharacters(in: .whitespacesAndNewlines)
+    var draft = TransactionDraft(
+      kind: item.kind,
+      occurredAt: calendar.moment(
+        item.day, hour: item.time?.hour ?? 12, minute: item.time?.minute ?? 0),
+      currency: item.currency, amount: item.amount,
+      note: merchant.flatMap { $0.isEmpty ? nil : $0 }, paymentMethodId: account,
+      mcc: item.mcc)
+    draft.normalizeSinglePart()
+    return draft
+  }
+
   /// The account the card's last four digits name: the one live card with them. Two accounts
   /// with the same digits, or none, name nothing — the owner picks.
   public static func account(forCard last4: String?, cards: [PaymentCard]) -> UUID? {
@@ -171,9 +187,22 @@ public enum ImportMatch {
       case 1: .one(matches[0], isSimilar: proposal.isSimilar)
       default: .several(matches, isSimilar: proposal.isSimilar)
       }
-    let duplicates = matches.filter {
-      !proposal.isSimilar || isSameMerchant(item.merchant, $0.note)
-    }.map(\.id)
+    var duplicates = Set(
+      matches.filter {
+        !proposal.isSimilar || isSameMerchant(item.merchant, $0.note)
+      }.map(\.id))
+    // A known day and shop can warn about a duplicate even when neither supplies a clock.
+    for candidate in candidates
+    where candidate.accountID == account && !candidate.isTransfer
+      && candidate.kind == item.kind && isSameMerchant(item.merchant, candidate.note)
+      && calendar.day(of: candidate.occurredAt, recordedIn: candidate.timeZoneID) == item.day
+    {
+      if let amount = candidate.amount(in: item.currency),
+        ScreenshotMatch.isWithinFivePercent(amount, of: item.amount)
+      {
+        duplicates.insert(candidate.id)
+      }
+    }
     let elsewhere = candidates.filter {
       $0.accountID != account && !$0.isTransfer && $0.kind == item.kind
         && $0.amount(in: item.currency) == item.amount
@@ -183,7 +212,7 @@ public enum ImportMatch {
         ? $0.occurredAt < $1.occurredAt : $0.id.uuidString < $1.id.uuidString
     }
     return ImportProposal(
-      outcome: outcome, duplicates: Set(duplicates), otherAccount: elsewhere)
+      outcome: outcome, duplicates: duplicates, otherAccount: elsewhere)
   }
 
   /// Whether the shop a picture names is the one an operation's note names: the same words
@@ -193,12 +222,13 @@ public enum ImportMatch {
     func plain(_ text: String?) -> String {
       (text ?? "").lowercased()
         .replacingOccurrences(of: "ё", with: "е")
-        .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        .split(whereSeparator: { !$0.isLetter && !$0.isNumber }).joined(separator: " ")
     }
     let shop = plain(merchant)
     let written = plain(note)
     guard min(shop.count, written.count) >= 3 else { return false }
-    return written.contains(shop) || shop.contains(written)
+    return (" " + written + " ").contains(" " + shop + " ")
+      || (" " + shop + " ").contains(" " + written + " ")
   }
 
   /// Checks the owner's choice against what was offered. A new operation asks the questions in
