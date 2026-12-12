@@ -2848,10 +2848,22 @@ public final class EntryDraftModel {
   /// its currency, the account, the day and the note (`TransferForm(fromThePanel:)`).
   func chooseTransfer(calendar: CalendarContext) {
     guard transfer == nil else { return }
-    transfer = TransferEntry(
-      form: TransferForm(
-        fromThePanel: draft, account: selectedAccount, accounts: paymentMethods,
-        calendar: calendar))
+    var form = TransferForm(
+      fromThePanel: draft, account: selectedAccount, accounts: paymentMethods,
+      calendar: calendar)
+    takeBankFee(into: &form)
+    transfer = TransferEntry(form: form)
+  }
+
+  /// The commission a bank's text named goes to the fee of a transfer between accounts, which
+  /// writes it as an operation of its own (`TransferRules.feeDraft`, question 100 Д). A fee the
+  /// owner already typed stays; a commission in another currency than the one the money leaves
+  /// in is not taken.
+  func takeBankFee(into form: inout TransferForm) {
+    guard form.fee == .zero, let currency = form.fromCurrency,
+      let fee = bankFields?.commission(in: currency)
+    else { return }
+    form.fee = fee
   }
 
   /// The field Enter asks for before a new operation is saved (`EntryCompleteness`): the

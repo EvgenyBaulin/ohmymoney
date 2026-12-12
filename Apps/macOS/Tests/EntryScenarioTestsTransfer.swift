@@ -162,6 +162,24 @@ final class EntryScenarioTransferTests: EntryScenarioCase {
     XCTAssertFalse(form.note.isEmpty, "the note goes with it")
   }
 
+  /// A bank's text with a commission, read as a transfer, carries the commission into the fee
+  /// of the transfer (question 100 Д); the fee is written as an operation of its own.
+  func testTheCommissionOfABankTextBecomesTheFeeOfTheTransfer() throws {
+    let model = book.model()
+    try book.enter("300 т-банк", into: model)
+    model.bankFields = BankStoredFields(fee: Money(amount: AmountE4(whole: 15), currency: .rub))
+    model.chooseTransfer(calendar: book.calendar)
+    XCTAssertEqual(model.transfer?.form.fee, AmountE4(whole: 15))
+  }
+
+  func testACommissionInAnotherCurrencyIsNotTakenAsTheFee() throws {
+    let model = book.model()
+    try book.enter("300 т-банк", into: model)
+    model.bankFields = BankStoredFields(fee: Money(amount: AmountE4(whole: 15), currency: .usd))
+    model.chooseTransfer(calendar: book.calendar)
+    XCTAssertEqual(model.transfer?.form.fee, .zero)
+  }
+
   func testChoosingTheTransferTwiceKeepsTheFirstFields() throws {
     let model = book.model()
     try book.enter("300 т-банк", into: model)

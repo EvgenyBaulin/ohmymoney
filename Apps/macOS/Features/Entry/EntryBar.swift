@@ -647,9 +647,10 @@ struct EntryBar<Accessory: View>: View {
   /// (`TransferForm.fromTheLine`) — written at once when nothing is left to choose, else the
   /// panel opens on them, nothing written.
   private func startTransfer(fromTheLine reading: TransferReading, model: EntryDraftModel) {
-    let form = TransferForm(
+    var form = TransferForm(
       fromTheLine: reading, draft: model.draft, accounts: model.paymentMethods,
       calendar: environment.calendar)
+    model.takeBankFee(into: &form)
     let atOnce = form.savesAtOnce(reading)
     AppLog.info(
       "entry.transferFromLine", .ui, "the line named a transfer",
