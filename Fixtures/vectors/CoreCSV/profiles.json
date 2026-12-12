@@ -861,6 +861,87 @@
       "input" : {
         "position" : 3
       }
+    },
+    {
+      "expected" : {
+        "bank_name" : "Альфа-Банк",
+        "file_names_the_bank" : true,
+        "id" : "alfa-table-v1",
+        "layout" : {
+          "amount_style" : "splitIncomeExpense",
+          "columns" : [
+            [
+              "account",
+              "Номер счета"
+            ],
+            [
+              "currency",
+              "Валюта"
+            ],
+            [
+              "details",
+              "Описание операции"
+            ],
+            [
+              "documentID",
+              "Референс проводки"
+            ],
+            [
+              "expenseAmount",
+              "Расход"
+            ],
+            [
+              "incomeAmount",
+              "Приход"
+            ],
+            [
+              "moment",
+              "Дата операции"
+            ]
+          ],
+          "credit_words" : [
+
+          ],
+          "debit_words" : [
+
+          ],
+          "declined_markers" : [
+
+          ],
+          "delimiter" : ";",
+          "description_fields" : [
+            "details"
+          ],
+          "kind" : "delimited",
+          "pending_markers" : [
+
+          ],
+          "required_headers" : [
+            "Номер счета",
+            "Дата операции",
+            "Референс проводки",
+            "Описание операции",
+            "Приход",
+            "Расход"
+          ]
+        },
+        "rules" : [
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+
+            ],
+            "id" : "alfa-fee",
+            "kind" : "bankFee",
+            "pattern" : "^Комиссия"
+          }
+        ],
+        "time_zone" : "Europe/Moscow"
+      },
+      "input" : {
+        "position" : 4
+      }
     }
   ],
   "schemaVersion" : 1

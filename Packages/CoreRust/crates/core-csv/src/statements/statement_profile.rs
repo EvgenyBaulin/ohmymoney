@@ -209,7 +209,56 @@ fn person_in_pattern() -> String {
 
 /// The profiles the app knows, in the order they are tried.
 pub fn all() -> Vec<StatementProfile> {
-    vec![vtb_csv(), raiffeisen_csv(), tbank_csv(), tbank_pdf()]
+    vec![vtb_csv(), raiffeisen_csv(), tbank_csv(), tbank_pdf(), alfa_table()]
+}
+
+/// Alfa-Bank account statement as a table (`.xlsx` or CSV). Written from the public column names
+/// alone, with no real file at hand: the wording rules are the bare minimum. Income and expense
+/// are separate columns, the unused one holding a zero.
+pub fn alfa_table() -> StatementProfile {
+    use StatementField::*;
+    StatementProfile {
+        id: "alfa-table-v1".into(),
+        bank_name: "Альфа-Банк".into(),
+        file_names_the_bank: true,
+        time_zone_id: "Europe/Moscow".into(),
+        layout: Layout::Delimited {
+            layout: StatementDelimitedLayout::new(DelimitedParts {
+                delimiter: ";",
+                required_headers: &[
+                    "Номер счета",
+                    "Дата операции",
+                    "Референс проводки",
+                    "Описание операции",
+                    "Приход",
+                    "Расход",
+                ],
+                columns: &[
+                    (Account, "Номер счета"),
+                    (Moment, "Дата операции"),
+                    (DocumentId, "Референс проводки"),
+                    (Details, "Описание операции"),
+                    (IncomeAmount, "Приход"),
+                    (ExpenseAmount, "Расход"),
+                    (Currency, "Валюта"),
+                ],
+                amount_style: AmountStyle::SplitIncomeExpense,
+                description_fields: &[Details],
+                debit_words: &[],
+                credit_words: &[],
+                pending_markers: &[],
+                declined_markers: &[],
+            }),
+        },
+        description_rules: vec![rule(
+            "alfa-fee",
+            r#"^Комиссия"#,
+            StatementOperationKind::BankFee,
+            &[],
+            Dir::Expense,
+            CardCondition::Any,
+        )],
+    }
 }
 
 pub fn profile(id: &str) -> Option<StatementProfile> {

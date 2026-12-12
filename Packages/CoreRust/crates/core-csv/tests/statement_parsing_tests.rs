@@ -567,6 +567,74 @@ fn profilesAreDataThatSurvivesStorage() {
     }
 }
 
+fn alfa_row(day: &str, text: &str, income: &str, expense: &str) -> Vec<String> {
+    ["Текущий", "40817000000000000001", "RUR", day, "REF", text, income, expense]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+
+fn alfa_header() -> Vec<String> {
+    [
+        "Тип счёта",
+        "Номер счета",
+        "Валюта",
+        "Дата операции",
+        "Референс проводки",
+        "Описание операции",
+        "Приход",
+        "Расход",
+    ]
+    .iter()
+    .map(|s| s.to_string())
+    .collect()
+}
+
+#[test]
+fn aSpreadsheetTableIsFoundBelowATitleAndZeroColumnsAreEmpty() {
+    let rows = vec![
+        vec!["Выписка по счёту".to_string()],
+        alfa_header(),
+        alfa_row("24.11.2026", "Комиссия за обслуживание", "0", "150"),
+        alfa_row("2026-11-25 14:30", "SAMPLE SHOP", "0", "1234.5"),
+        alfa_row("26.11.2026", "Пополнение", "5000", "0"),
+    ];
+    let StatementOutcome::Parsed(result) = statement_parsers::parse_table(&rows, &statement_profile::all()) else {
+        panic!("not recognised");
+    };
+    assert_eq!(result.profile_id, "alfa-table-v1");
+    assert!(result.unparsed.is_empty());
+    assert_eq!(result.operations.len(), 3);
+    assert_eq!(result.operations[0].amount, AmountE4::new(-1_500_000));
+    assert_eq!(result.operations[0].kind, StatementOperationKind::BankFee);
+    assert_eq!(result.operations[0].currency, rub());
+    assert_eq!(result.operations[1].amount, AmountE4::new(-12_345_000));
+    assert_eq!(result.operations[1].moment.minute_of_day, Some(14 * 60 + 30));
+    assert_eq!(result.operations[2].amount, AmountE4::new(50_000_000));
+}
+
+#[test]
+fn aTableRowWithBothColumnsFilledIsNotGuessed() {
+    let rows = vec![alfa_header(), alfa_row("24.11.2026", "X", "10", "20")];
+    let StatementOutcome::Parsed(result) = statement_parsers::parse_table(&rows, &statement_profile::all()) else {
+        panic!("not recognised");
+    };
+    assert!(result.operations.is_empty());
+    assert_eq!(result.unparsed.len(), 1);
+}
+
+#[test]
+fn anUnknownTableIsReportedWithItsFirstRowAndTextIsNotAWorkbook() {
+    let rows = vec![vec!["a".to_string(), "b".to_string()], vec!["1".to_string(), "2".to_string()]];
+    let StatementOutcome::UnknownFormat { header_hint } =
+        statement_parsers::parse_table(&rows, &statement_profile::all())
+    else {
+        panic!("expected unknownFormat");
+    };
+    assert_eq!(header_hint, ["a", "b"]);
+    assert!(statement_parsers::parse_spreadsheet(b"a;b\n1;2\n", &statement_profile::all()).is_none());
+}
+
 #[test]
 fn everyRulePatternCompiles() {
     for profile in statement_profile::all() {

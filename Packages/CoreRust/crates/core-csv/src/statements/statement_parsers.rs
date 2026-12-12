@@ -15,6 +15,8 @@ use super::statement_profile::{
     AmountStyle, Layout, StatementDelimitedLayout, StatementField, StatementPdfTextLayout, StatementProfile,
 };
 use super::statement_text::{collapse, currency_for_mark, decode, delimited_rows, digits, parse_amount, words};
+use crate::migration::xlsx_reader;
+use crate::migration::zip_entries::ZipEntries;
 use crate::swift_text;
 
 /// `String.contains(_:)` of Swift for text against text (canonically equivalent pieces match).
@@ -102,6 +104,35 @@ pub fn parse_csv(data: &[u8], profiles: &[StatementProfile]) -> StatementOutcome
     }
 }
 
+/// Reads a spreadsheet statement (`.xlsx`): the first sheet is cut into cells and read like a
+/// delimited file. `None` when the bytes are not a workbook at all.
+pub fn parse_spreadsheet(data: &[u8], profiles: &[StatementProfile]) -> Option<StatementOutcome> {
+    if !ZipEntries::looks_like_zip(data) {
+        return None;
+    }
+    let zip = ZipEntries::new(data.to_vec()).ok()?;
+    let cells = xlsx_reader::first_sheet(&zip).ok()?;
+    Some(parse_table(&cells, profiles))
+}
+
+/// Reads rows of cells whose header may follow a few title rows.
+pub fn parse_table(rows: &[Vec<String>], profiles: &[StatementProfile]) -> StatementOutcome {
+    let filled: Vec<&Vec<String>> =
+        rows.iter().filter(|row| row.iter().any(|c| !text::trimmed_spaces(c).is_empty())).collect();
+    if filled.is_empty() {
+        return StatementOutcome::Unreadable;
+    }
+    for (offset, row) in filled.iter().take(20).enumerate() {
+        let Some(profile) = detect_header_row(row, profiles) else { continue };
+        let Layout::Delimited { layout } = &profile.layout else { continue };
+        let table: Vec<Vec<String>> = filled.iter().skip(offset).map(|r| (*r).clone()).collect();
+        if let Some(result) = parse_rows(&table, false, &profile, layout) {
+            return StatementOutcome::Parsed(Box::new(result));
+        }
+    }
+    StatementOutcome::UnknownFormat { header_hint: filled[0].iter().take(12).map(|c| text::prefix(c, 60)).collect() }
+}
+
 /// Reads the text layer of a PDF statement (already extracted, one string per line).
 pub fn parse_pdf_text(lines: &[String], profiles: &[StatementProfile]) -> StatementOutcome {
     if !lines.iter().any(|l| !text::trimmed_spaces(l).is_empty()) {
@@ -141,7 +172,8 @@ fn suffix(digits: &str, n: usize) -> String {
 
 fn currency_code(text: &str) -> CurrencyCode {
     let upper = text::uppercased(&collapse(text));
-    if upper.is_empty() { CurrencyCode::new("RUB") } else { CurrencyCode::new(&upper) }
+    // «RUR» is the old code of the rouble that some banks still print.
+    if upper.is_empty() || upper == "RUR" { CurrencyCode::new("RUB") } else { CurrencyCode::new(&upper) }
 }
 
 /// Reads a delimited statement with its profile; `None` when the file is not of it.
@@ -153,6 +185,16 @@ pub fn parse_delimited(
 ) -> Option<StatementParseResult> {
     let delimiter = layout.delimiter.chars().next()?;
     let rows = delimited_rows(text_body, delimiter);
+    parse_rows(&rows, used_legacy_encoding, profile, layout)
+}
+
+/// The same reading for a table that is already cut into cells (a spreadsheet).
+pub fn parse_rows(
+    rows: &[Vec<String>],
+    used_legacy_encoding: bool,
+    profile: &StatementProfile,
+    layout: &StatementDelimitedLayout,
+) -> Option<StatementParseResult> {
     let header_row = rows.first()?;
     let names: Vec<String> = header_row.iter().map(|h| collapse(h)).collect();
     if !layout.required_headers.iter().all(|r| names.iter().any(|n| swift_text::same(n, r))) {
@@ -200,8 +242,13 @@ pub fn parse_delimited(
         let mut amount_failure: Option<StatementUnparsedReason> = None;
         let mut account_amount: Option<AmountE4> = None;
         if split {
-            let income = cell(StatementField::IncomeAmount);
-            let expense = cell(StatementField::ExpenseAmount);
+            // A spreadsheet writes the unused column as a zero, a text file leaves it empty.
+            let filled = |field: StatementField| -> String {
+                let text = cell(field);
+                if parse_amount(&text).is_some_and(|a| a.is_zero()) { String::new() } else { text }
+            };
+            let income = filled(StatementField::IncomeAmount);
+            let expense = filled(StatementField::ExpenseAmount);
             if income.is_empty() == expense.is_empty() {
                 amount_failure = Some(StatementUnparsedReason::AmountColumnsConflict);
                 amount_column_violations += 1;
@@ -210,8 +257,8 @@ pub fn parse_delimited(
             } else {
                 amount_failure = Some(StatementUnparsedReason::BadAmount);
             }
-            let account_income = cell(StatementField::AccountIncomeAmount);
-            let account_expense = cell(StatementField::AccountExpenseAmount);
+            let account_income = filled(StatementField::AccountIncomeAmount);
+            let account_expense = filled(StatementField::AccountExpenseAmount);
             if account_income.is_empty() != account_expense.is_empty()
                 && let Some(parsed) =
                     parse_amount(if account_income.is_empty() { &account_expense } else { &account_income })

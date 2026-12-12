@@ -308,6 +308,9 @@ public struct StatementQuestionGroup: Sendable, Hashable {
   /// The «remember» tick is on for places and off for people: one person may be a debt today
   /// and a gift tomorrow.
   public var rememberByDefault: Bool
+  /// The person of the directory the recipient's name stands for, when exactly one does. Only a
+  /// suggestion for «за другого» or a debt's repayment: nothing is set by it (question 560).
+  public var suggestedPersonID: UUID?
 }
 
 public enum StatementQuestions {
@@ -315,7 +318,7 @@ public enum StatementQuestions {
   /// stands for the person's rules and the category model, which live elsewhere.
   public static func group(
     operations: [ImportedOperation], selfEmploymentEnabled: Bool,
-    isAnswered: (ImportedOperation) -> Bool = { _ in false }
+    people: [Person] = [], isAnswered: (ImportedOperation) -> Bool = { _ in false }
   ) -> [StatementQuestionGroup] {
     var groups: [String: StatementQuestionGroup] = [:]
     var order: [String] = []
@@ -334,7 +337,9 @@ public enum StatementQuestions {
         groups[key] = StatementQuestionGroup(
           topic: topic, key: raw, indices: [], total: .zero, from: operation.moment.day,
           to: operation.moment.day, messages: [],
-          rememberByDefault: topic != .person && topic != .unknownIncomingSource)
+          rememberByDefault: topic != .person && topic != .unknownIncomingSource,
+          suggestedPersonID: topic == .person
+            ? StatementPersonMatch.suggest(name: cp.name, among: people) : nil)
       }
       var group = groups[key]!
       group.indices.append(index)

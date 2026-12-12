@@ -179,11 +179,24 @@ fn split_keeping_empty(text: &str, separator: &str) -> Vec<String> {
 
 /// `dd.MM.yyyy` → a day; `None` for anything that is not a real date.
 pub fn date_day(input: &str) -> Option<DateOnly> {
+    if let Some(iso) = iso_day(input) {
+        return Some(iso);
+    }
     let parts = split_keeping_empty(input, ".");
     if parts.len() != 3 || text::count(&parts[0]) != 2 || text::count(&parts[1]) != 2 || text::count(&parts[2]) != 4 {
         return None;
     }
     let date = DateOnly::new(swift_int(&parts[2])?, swift_int(&parts[1])?, swift_int(&parts[0])?);
+    civil::is_valid(date).then_some(date)
+}
+
+/// `yyyy-MM-dd`, the way a spreadsheet date cell arrives.
+fn iso_day(input: &str) -> Option<DateOnly> {
+    let parts = split_keeping_empty(input, "-");
+    if parts.len() != 3 || text::count(&parts[0]) != 4 || text::count(&parts[1]) != 2 || text::count(&parts[2]) != 2 {
+        return None;
+    }
+    let date = DateOnly::new(swift_int(&parts[0])?, swift_int(&parts[1])?, swift_int(&parts[2])?);
     civil::is_valid(date).then_some(date)
 }
 

@@ -84,6 +84,38 @@ public enum StatementImporter {
     return .parsed(result)
   }
 
+  /// Reads a spreadsheet statement (`.xlsx`): the first sheet is cut into cells and read like
+  /// a delimited file. A title above the header row is skipped. `nil` when the bytes are not
+  /// a workbook at all.
+  public static func parseSpreadsheet(
+    _ data: Data, profiles: [StatementProfile] = StatementProfiles.all
+  ) -> StatementOutcome? {
+    let bytes = [UInt8](data)
+    guard ZipEntries.looksLikeZip(bytes), let zip = try? ZipEntries(bytes),
+      let cells = try? XLSXReader.firstSheet(zip)
+    else { return nil }
+    return parseTable(cells, profiles: profiles)
+  }
+
+  /// Reads rows of cells whose header may follow a few title rows.
+  public static func parseTable(
+    _ rows: [[String]], profiles: [StatementProfile] = StatementProfiles.all
+  ) -> StatementOutcome {
+    let filled = rows.filter { $0.contains { !$0.trimmingCharacters(in: .whitespaces).isEmpty } }
+    guard !filled.isEmpty else { return .unreadable }
+    for (offset, row) in filled.prefix(20).enumerated() {
+      guard let profile = detect(headerRow: row, profiles: profiles),
+        case .delimited(let layout) = profile.layout,
+        let result = StatementCSVParser.parse(
+          rows: Array(filled.dropFirst(offset)), usedLegacyEncoding: false, profile: profile,
+          layout: layout)
+      else { continue }
+      return .parsed(result)
+    }
+    let hint = (filled.first ?? []).prefix(12).map { String($0.prefix(60)) }
+    return .unknownFormat(headerHint: hint)
+  }
+
   /// Reads the text layer of a PDF statement (already extracted, one string per line).
   public static func parsePDFText(
     _ lines: [String], profiles: [StatementProfile] = StatementProfiles.all
@@ -120,6 +152,15 @@ enum StatementCSVParser {
   ) -> StatementParseResult? {
     guard let delimiter = layout.delimiter.unicodeScalars.first else { return nil }
     let rows = StatementDelimitedReader.rows(in: text, delimiter: delimiter)
+    return parse(
+      rows: rows, usedLegacyEncoding: usedLegacyEncoding, profile: profile, layout: layout)
+  }
+
+  /// The same reading for a table that is already cut into cells (a spreadsheet).
+  static func parse(
+    rows: [[String]], usedLegacyEncoding: Bool, profile: StatementProfile,
+    layout: StatementDelimitedLayout
+  ) -> StatementParseResult? {
     guard let headerRow = rows.first else { return nil }
     let names = headerRow.map(StatementText.collapse)
     guard layout.requiredHeaders.allSatisfy({ names.contains($0) }) else { return nil }
@@ -140,7 +181,8 @@ enum StatementCSVParser {
     let split = layout.amountStyle == .splitIncomeExpense
     let currencyCode: (String) -> CurrencyCode = { text in
       let upper = StatementText.collapse(text).uppercased()
-      return upper.isEmpty ? .rub : CurrencyCode(upper)
+      // «RUR» is the old code of the rouble that some banks still print.
+      return upper.isEmpty || upper == "RUR" ? .rub : CurrencyCode(upper)
     }
 
     var result = StatementParseResult(
@@ -164,8 +206,12 @@ enum StatementCSVParser {
       var amountFailure: StatementUnparsedReason?
       var accountAmount: AmountE4?
       if split {
-        let income = cell(.incomeAmount)
-        let expense = cell(.expenseAmount)
+        // A spreadsheet writes the unused column as a zero, a text file leaves it empty.
+        func filled(_ text: String) -> String {
+          StatementAmount.parse(text)?.isZero == true ? "" : text
+        }
+        let income = filled(cell(.incomeAmount))
+        let expense = filled(cell(.expenseAmount))
         if income.isEmpty == expense.isEmpty {
           amountFailure = .amountColumnsConflict
           amountColumnViolations += 1
@@ -174,8 +220,8 @@ enum StatementCSVParser {
         } else {
           amountFailure = .badAmount
         }
-        let accountIncome = cell(.accountIncomeAmount)
-        let accountExpense = cell(.accountExpenseAmount)
+        let accountIncome = filled(cell(.accountIncomeAmount))
+        let accountExpense = filled(cell(.accountExpenseAmount))
         if accountIncome.isEmpty != accountExpense.isEmpty,
           let parsed = StatementAmount.parse(accountIncome.isEmpty ? accountExpense : accountIncome)
         {
