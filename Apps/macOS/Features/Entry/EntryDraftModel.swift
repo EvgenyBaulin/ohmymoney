@@ -1175,6 +1175,27 @@ public final class EntryDraftModel {
     }
   }
 
+  /// «На кого» is the one place that names the person of a whole expense (no segment «За кого»,
+  /// questions 74 Б, 147 Б): a person chosen there is paid for — owed back as answered for the
+  /// person before, else «Да» —, a group of my own lays the expense out as mine. The parts of a
+  /// split keep their own recipients.
+  public func setRecipient(group: ForWhom, person: UUID?, part index: Int) {
+    guard draft.parts.indices.contains(index) else { return }
+    if !isSplit && draft.kind == .expense && canMarkPaidForSomeone && !isGoalOnly {
+      if let person {
+        let paysBack = paysBackMemory.answer(for: person) ?? true
+        choosePayingFor(.somebody(person, paysBack: paysBack))
+      } else {
+        if payingFor != .me || PayingForRules.reading(of: draft) != .me { choosePayingFor(.me) }
+        draft.parts[0].forWhom = group
+        draft.parts[0].forPersonId = nil
+      }
+    } else {
+      draft.parts[index].forWhom = group
+      draft.parts[index].forPersonId = person
+    }
+  }
+
   public func setPaysBack(_ paysBack: Bool) {
     guard case .somebody(let person, _) = payingFor else { return }
     paysBackMemory.remember(paysBack, for: person)

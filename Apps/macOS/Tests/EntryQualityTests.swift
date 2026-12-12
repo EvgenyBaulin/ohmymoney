@@ -111,31 +111,24 @@ final class EntryQualityTests: XCTestCase {
     let items = open(menu)
     XCTAssertEqual(items.map(\.title), names)
     XCTAssertTrue(items.allSatisfy { $0.image != nil }, "a symbol for every value")
-    // Only «За кого» of an expense is chosen by segments; the kinds are tabs, the quality is a
-    // menu.
+    // Nothing of an expense is chosen by segments (no «За кого», 74 Б): the kinds are tabs, the
+    // quality is a menu.
     let typeNames = TransactionKind.allCases.map { environment.language("kind.\($0.rawValue)") }
-    let groups = elements(in: window, role: "AXRadioGroup")
-    XCTAssertEqual(groups.count, 1, "«За кого» is the one segmented control")
+    XCTAssertEqual(elements(in: window, role: "AXRadioGroup").count, 0, "no segmented control")
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
     for kind in TransactionKind.allCases {
       XCTAssertNotNil(
         WindowAccessibility.element(identified: "entry.kind.\(kind.rawValue)", in: window),
         "a tab for \(kind.rawValue)")
     }
-    XCTAssertEqual(
-      groups.filter { attribute($0, "accessibilityIdentifier") as? String == "entry.payingFor" }
-        .count, 1, "one of them is «За кого»")
-    let payingForNames = EntryDraftModel.PayingForWay.allCases.map {
-      environment.language("entry.payingFor.\($0.rawValue)", table: "Entry")
-    }
     for name in names {
       XCTAssertFalse(typeNames.contains(name))
-      XCTAssertFalse(payingForNames.contains(name))
     }
   }
 
-  /// «За кого» names the people when an expense is paid for somebody, so «На кого» is not asked
-  /// a second time; the answer of «Вернёт?» stays in the block under it.
-  func testTheRecipientMenuGivesWayToPayingForWhenSomebodyElseIsChosen() throws {
+  /// No segment «За кого» (74 Б, 75 А, 147 Б): «На кого» stays where it is when somebody else is
+  /// paid for, and «Вернёт ли человек деньги?» is the block under it.
+  func testTheRecipientMenuStaysWhenSomebodyElseIsPaidFor() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let environment = AppEnvironment()
     let deps = AppDependencies(
@@ -145,8 +138,8 @@ final class EntryQualityTests: XCTestCase {
     model.draft.amount = AmountE4(whole: 1_000)
     model.choosePayingFor(.somebody(UUID(), paysBack: true))
     let window = show(DetailsPanel(model: model), with: deps)
-    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
-    XCTAssertNil(WindowAccessibility.element(identified: "entry.forWhom", in: window))
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.forWhom", in: window))
     XCTAssertNotNil(
       WindowAccessibility.element(identified: "entry.payingFor.paysBackBlock", in: window))
   }
