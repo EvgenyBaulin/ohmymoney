@@ -53,6 +53,30 @@ struct PeriodBoardAuditQuestionsTests {
     #expect(board.slices.map(\.shareBP).reduce(0, +) == Shares.whole)
   }
 
+  /// A tap on a category of the ring opens its operations of the period; the remaining
+  /// categories have no single list, so «rest» opens nothing.
+  @Test func aCategorySliceOpensItsOperationsOfThePeriod() throws {
+    let day = DateOnly(year: 2026, month: 11, day: 1)
+    let categories = (1...5).map { CoreKit.Category(kind: .expense, name: "Synthetic \($0)") }
+    let entries = categories.enumerated().map { index, category in
+      let id = UUID()
+      let amount = AmountE4(whole: Int64(500 - index * 10))
+      return TransactionEntry(
+        transaction: Transaction(
+          id: id, kind: .expense, occurredAt: CalendarContext.utc.noon(of: day), amountE4: amount),
+        parts: [TransactionPart(transactionId: id, categoryId: category.id, amountE4: amount)])
+    }
+    let ledger = Ledger(dataset: Dataset(entries: entries, categories: categories), calendar: .utc)
+    let board = try #require(PeriodBoard.build(.month(day.monthKey), ledger: ledger, today: day))
+    let first = try #require(board.slices.first { $0.categoryId == categories[0].id })
+    let filter = try #require(first.operationsFilter(in: board.range))
+    #expect(filter.categoryId == categories[0].id)
+    #expect(!filter.uncategorizedOnly)
+    #expect(filter.apply(to: ledger) == [entries[0].id])
+    let rest = try #require(board.slices.first { $0.id == "rest" })
+    #expect(rest.operationsFilter(in: board.range) == nil)
+  }
+
   @Test func savedUncategorizedFiltersRoundTripAndOlderFiltersStillRead() throws {
     let day = DateOnly(year: 2026, month: 11, day: 1)
     let saved = SavedFilter(

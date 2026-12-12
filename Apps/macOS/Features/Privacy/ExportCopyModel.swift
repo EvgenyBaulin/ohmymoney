@@ -232,6 +232,21 @@ final class ExportCopyModel {
   /// Plans, debt entries and goals of the hidden accounts the copy leaves out.
   var plansLeftOut: Int { counts?.plansLeftOut ?? 0 }
 
+  /// «Убрано: плановые платежи 2, ожидаемые доходы 1, …»: what goes with the hidden accounts,
+  /// by kind, the kinds with nothing in them left out.
+  var removedParts: [PreviewPart] {
+    guard let plans = counts?.hiddenPlans else { return [] }
+    return [
+      PreviewPart(key: "privacy.copy.removed.payments", count: plans.scheduledPayments),
+      PreviewPart(key: "privacy.copy.removed.incomes", count: plans.expectedIncomes),
+      PreviewPart(key: "privacy.copy.removed.debts", count: plans.debtEntries),
+      PreviewPart(key: "privacy.copy.removed.goals", count: plans.goals),
+    ].filter { $0.count > 0 }
+  }
+
+  /// Accounts that stay in the copy and lose the link to a hidden account.
+  var staysWithoutAccount: Int { counts?.staysWithoutAccount ?? 0 }
+
   /// The hidden accounts exist and go into the copy: the dialog warns.
   var warnsAboutHidden: Bool {
     includeHidden && (counts?.hiddenAccounts ?? 0) > 0

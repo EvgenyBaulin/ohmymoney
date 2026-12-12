@@ -154,15 +154,26 @@ struct ExportCopyView: View {
           )
           .appFont(.callout).secondaryInk()
         }
-        // Before the copy is made: what goes with the hidden accounts besides their operations.
-        if model.plansLeftOut > 0 {
+        // Before the copy is made: what goes with the hidden accounts besides their operations,
+        // by kind, and which accounts stay without a link.
+        if !model.removedParts.isEmpty {
+          Text(verbatim: removedText)
+            .appFont(.callout).secondaryInk()
+            .monospacedDigit()
+            .accessibilityIdentifier("privacy.copy.preview.plans")
+        }
+        if model.staysWithoutAccount > 0 {
           Text(
             verbatim: environment.format(
-              "privacy.copy.plansLeftOut", table: Self.table, counts: model.plansLeftOut)
+              "privacy.copy.keptWithoutAccount", table: Self.table, counts: model.staysWithoutAccount)
           )
           .appFont(.callout).secondaryInk()
-          .accessibilityIdentifier("privacy.copy.preview.plans")
+          .monospacedDigit()
+          .accessibilityIdentifier("privacy.copy.preview.withoutAccount")
         }
+        Text(verbatim: t("privacy.copy.places.hint"))
+          .appFont(.callout).secondaryInk()
+          .accessibilityIdentifier("privacy.copy.places.hint")
         Label {
           Text(verbatim: t("privacy.copy.originalStays"))
         } icon: {
@@ -275,6 +286,14 @@ struct ExportCopyView: View {
       environment.format($0.key, table: Self.table, counts: $0.count)
     }
     return t("privacy.copy.preview.lead") + " " + parts.joined(separator: ", ")
+  }
+
+  /// «Убрано: плановые платежи: 2, цели: 1».
+  private var removedText: String {
+    let parts = model.removedParts.map {
+      environment.format($0.key, table: Self.table, counts: $0.count)
+    }
+    return t("privacy.copy.removed.lead") + " " + parts.joined(separator: ", ")
   }
 
   private func text(of problem: ExportCopyModel.Problem) -> String {

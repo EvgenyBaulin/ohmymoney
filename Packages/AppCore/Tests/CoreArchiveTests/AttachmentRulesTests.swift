@@ -168,6 +168,27 @@ struct AttachmentRetentionTests {
     #expect(AttachmentRetention.availability(of: pinned, fileExists: false) == .missing)
   }
 
+  /// Three states of a missing file, told apart: removed by a rule, never sent to this device,
+  /// lost. Documents and warranties are pinned by their kind, an old row needs no migration.
+  @Test func aMissingFileHasThreeStates() {
+    let receipt = attachment()
+    let document = attachment(kind: .document)
+    let warranty = attachment(kind: .warranty)
+    #expect(!AttachmentRetention.isPinned(receipt))
+    #expect(AttachmentRetention.isPinned(document) && AttachmentRetention.isPinned(warranty))
+    #expect(AttachmentRetention.availability(of: receipt, fileExists: false) == .removedByRule)
+    #expect(AttachmentRetention.availability(of: document, fileExists: false) == .missing)
+    #expect(AttachmentRetention.availability(of: warranty, fileExists: false) == .missing)
+    for row in [receipt, document] {
+      #expect(
+        AttachmentRetention.availability(
+          of: row, fileExists: false, cameFromAnotherDevice: true) == .notTransferred)
+      #expect(
+        AttachmentRetention.availability(of: row, fileExists: true, cameFromAnotherDevice: true)
+          == .present)
+    }
+  }
+
   @Test func settingsReadTheirDefaultsFromNothing() {
     let settings = AttachmentSettings(storedValues: [:])
     #expect(settings.keepReceiptsForever)

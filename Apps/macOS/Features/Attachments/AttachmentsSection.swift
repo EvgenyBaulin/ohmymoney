@@ -284,7 +284,8 @@ struct AttachmentsSection: View {
   // MARK: Rows
 
   private func row(_ file: AttachedFile) -> some View {
-    let availability = service?.availability(of: file) ?? .present
+    let availability =
+      service?.availability(of: file, ownDeviceId: environment.sync?.exchange?.deviceId) ?? .present
     return HStack(spacing: 10) {
       Button {
         open(file)
@@ -365,6 +366,7 @@ struct AttachmentsSection: View {
   ) -> String {
     switch availability {
     case .removedByRule: return t("att.removedByRule")
+    case .notTransferred: return t("att.notTransferred")
     case .missing: return t("att.missing")
     case .present:
       return [

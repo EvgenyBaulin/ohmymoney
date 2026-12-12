@@ -30,8 +30,13 @@ public struct PeriodBoard: Hashable, Sendable {
     }
 
     public func operationsFilter(in range: DayRange) -> EntryFilter? {
-      guard isUncategorized else { return nil }
-      return EntryFilter(period: .days(range), kind: .expense, uncategorizedOnly: true)
+      if isUncategorized {
+        return EntryFilter(period: .days(range), kind: .expense, uncategorizedOnly: true)
+      }
+      // A named category opens its operations of the period (its subcategories too); the
+      // remaining categories are many, so «Остальное» has no one list to open.
+      guard let categoryId else { return nil }
+      return EntryFilter(period: .days(range), kind: .expense, categoryId: categoryId)
     }
   }
 

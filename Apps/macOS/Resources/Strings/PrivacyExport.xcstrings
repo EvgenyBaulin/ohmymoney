@@ -4548,6 +4548,23 @@
         }
       }
     },
+    "privacy.copy.keptWithoutAccount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay without an account (the account of points or of interest was hidden): %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останутся без счёта (скрыт счёт баллов или процентов): %lld"
+          }
+        }
+      }
+    },
     "privacy.copy.leftOut": {
       "extractionState": "manual",
       "localizations": {
@@ -5501,6 +5518,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "副本將使用此密碼鎖定。沒有密碼便無法開啟，且密碼無法復原。原始資料仍由你保管，不會變更。"
+          }
+        }
+      }
+    },
+    "privacy.copy.places.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marks of places travel inside the copy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отметки мест едут внутри копии."
           }
         }
       }
@@ -8122,6 +8156,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "期間為空：結束日期早於開始日期。"
+          }
+        }
+      }
+    },
+    "privacy.copy.removed.debts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "debt payments: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "платежи по долгам: %lld"
+          }
+        }
+      }
+    },
+    "privacy.copy.removed.goals": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "goals: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "цели: %lld"
+          }
+        }
+      }
+    },
+    "privacy.copy.removed.incomes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expected incomes: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ожидаемые доходы: %lld"
+          }
+        }
+      }
+    },
+    "privacy.copy.removed.lead": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed with the hidden accounts:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрано вместе со скрытыми счетами:"
+          }
+        }
+      }
+    },
+    "privacy.copy.removed.payments": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "planned payments: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "плановые платежи: %lld"
           }
         }
       }

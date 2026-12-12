@@ -75,7 +75,8 @@ final class AutoEntryCenter {
     var outcome = CommandOutcome.done(words.t("autoEntry.duplicate"))
     var draftId: UUID?
     if action == .write {
-      let written = await commands.add(line: line, bankFields: message.storedFields)
+      let written = await commands.add(
+        line: line, bankFields: message.storedFields, merchant: message.merchant)
       if case .done = written {
         outcome = written
       } else {
@@ -142,7 +143,8 @@ final class AutoEntryCenter {
     guard let draft = store.load().first(where: { $0.id == id }) else { return false }
     guard
       case .done = await commands.add(
-        line: draft.text, bankFields: AutoEntryLearning.fields(ofDraft: id, defaults: defaults))
+        line: draft.text, bankFields: AutoEntryLearning.fields(ofDraft: id, defaults: defaults),
+        merchant: AutoEntryLearning.merchant(ofDraft: id, defaults: defaults))
     else { return false }
     _ = store.save(store.load().filter { $0.id != id })
     _ = AutoEntryLearning.takeMerchant(ofDraft: id, defaults: defaults)

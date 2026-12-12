@@ -21,6 +21,27 @@ final class PrivacyExportScreensTests: XCTestCase {
       today: today, calendar: .moscow, attachmentsByDefault: attachments, format: format)
   }
 
+  /// «Убрано: …» names each kind that went with a hidden account, the empty kinds left out; the
+  /// accounts that lose a link are said apart, and a dialog that counted nothing says nothing.
+  @MainActor
+  func testTheRemovedLineNamesEachKindAndSkipsTheEmptyOnes() {
+    let form = model()
+    XCTAssertTrue(form.removedParts.isEmpty)
+    XCTAssertEqual(form.staysWithoutAccount, 0)
+    form.counts = ExportCopyCounts(
+      plansLeftOut: 3,
+      hiddenPlans: HiddenPlansLeftOut(
+        scheduledPayments: 2, expectedIncomes: 0, debtEntries: 0, goals: 1),
+      staysWithoutAccount: 4)
+    XCTAssertEqual(
+      form.removedParts,
+      [
+        ExportCopyModel.PreviewPart(key: "privacy.copy.removed.payments", count: 2),
+        ExportCopyModel.PreviewPart(key: "privacy.copy.removed.goals", count: 1),
+      ])
+    XCTAssertEqual(form.staysWithoutAccount, 4)
+  }
+
   // MARK: Validation
 
   @MainActor

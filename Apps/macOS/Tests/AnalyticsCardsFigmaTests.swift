@@ -87,6 +87,24 @@ final class AnalyticsCardsFigmaTests: XCTestCase {
     XCTAssertEqual(MonthBarsMetrics.radius, 6)
   }
 
+  /// A part of the ring opens «Операции» for its category in the card's period; «Без категории»
+  /// opens the parts without one (grey in the view); «Прочее» is many categories and opens none.
+  func testAPartOfTheRingOpensItsOperations() throws {
+    let category = UUID()
+    let period = Period.month(MonthKey(year: 2026, month: 11))
+    let named = OverviewDonut.Part(key: .category(category), value: 10, basisPoints: 5_000)
+    let filter = try XCTUnwrap(named.operationsFilter(in: period))
+    XCTAssertEqual(filter.categoryId, category)
+    XCTAssertEqual(filter.period, period)
+    XCTAssertEqual(filter.kind, .expense)
+    let none = OverviewDonut.Part(key: .uncategorized, value: 5, basisPoints: 2_500)
+    XCTAssertTrue(none.isUncategorized)
+    XCTAssertTrue(try XCTUnwrap(none.operationsFilter(in: period)).uncategorizedOnly)
+    XCTAssertFalse(named.isUncategorized)
+    XCTAssertNil(
+      OverviewDonut.Part(key: nil, value: 5, basisPoints: 2_500).operationsFilter(in: period))
+  }
+
   /// The ring: the four largest categories and «Прочее» last, whole shares that make 100 %.
   func testTheRingShowsFourCategoriesAndTheRest() {
     let keys = (0..<6).map { _ in ReportKey.category(UUID()) }
