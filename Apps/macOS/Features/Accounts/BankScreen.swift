@@ -65,8 +65,12 @@ struct BankScreen: View {
       VStack(alignment: .leading, spacing: 14) {
         header
         if let insurance { insuranceCard(insurance) }
-        if let year = interestYear { InterestTaxCard(year: year) }
-        if let count = cardCount { CardCountCard(status: count) }
+        if let year = interestYear {
+          InterestTaxCard(year: year, partHidden: compute.snapshot.map(BankHiddenPart.interest) ?? false)
+        }
+        if let count = cardCount {
+          CardCountCard(status: count, partHidden: compute.snapshot.map(BankHiddenPart.cards) ?? false)
+        }
         accountsCard
         if !creditCards.isEmpty {
           CreditCardDebtCards(lines: creditCards) { id in
