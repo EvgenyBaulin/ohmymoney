@@ -106,7 +106,7 @@ private struct EntryImportFlow: View {
             urls: [], sharedPhoto: ReceiptPhoto(data: file.data, filename: file.filename)
           ).handingOver(dependencies)
         case .screenshot:
-          ScreenshotOperationSheet(data: file.data) { id in
+          ScreenshotOperationSheet(data: file.data, fileName: file.filename) { id in
             dismiss()
             OperationReveal.ask(id)
           }.handingOver(dependencies)

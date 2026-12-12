@@ -261,12 +261,15 @@ extension TransactionRepository {
   @discardableResult
   public func softDelete(
     ids: [UUID], at instant: Date = Date(),
+    undoingImport importID: String? = nil,
     choosing choose: (([TransactionEntry]) throws -> [UUID])? = nil
   ) throws -> DeletionEffects {
     let context = liveCounts
     return try writer.write { db in
       let chosen = try choose.map { try $0(Self.entries(ids: ids, db: db)) } ?? ids
-      return try Self.softDeleteSettling(ids: chosen, at: instant, context: context, db: db)
+      let effects = try Self.softDeleteSettling(ids: chosen, at: instant, context: context, db: db)
+      if let importID { try Self.setImportUndone(importID, at: instant, db: db) }
+      return effects
     }
   }
 
@@ -275,12 +278,15 @@ extension TransactionRepository {
   /// it — the app keeps its steps of undo in that order.
   public func softDeleteInBackground(
     ids: [UUID], at instant: Date = Date(),
+    undoingImport importID: String? = nil,
     choosing choose: (@Sendable ([TransactionEntry]) -> [UUID])? = nil
   ) async throws -> DeletionEffects {
     let context = liveCounts
     return try await writer.write { db in
       let chosen = try choose.map { try $0(Self.entries(ids: ids, db: db)) } ?? ids
-      return try Self.softDeleteSettling(ids: chosen, at: instant, context: context, db: db)
+      let effects = try Self.softDeleteSettling(ids: chosen, at: instant, context: context, db: db)
+      if let importID { try Self.setImportUndone(importID, at: instant, db: db) }
+      return effects
     }
   }
 
@@ -291,22 +297,39 @@ extension TransactionRepository {
   /// they return to follow the books in the same write; what they wrote comes back.
   @discardableResult
   public func restore(
-    ids: [UUID], at instant: Date = Date(), effects: DeletionEffects = .none
+    ids: [UUID], at instant: Date = Date(), effects: DeletionEffects = .none,
+    restoringImport importID: String? = nil
   ) throws -> CountsSettled {
     let context = liveCounts
     return try writer.write { db in
-      try Self.restoreSettling(ids: ids, at: instant, effects: effects, context: context, db: db)
+      let counts = try Self.restoreSettling(
+        ids: ids, at: instant, effects: effects, context: context, db: db)
+      if let importID { try Self.setImportUndone(importID, at: nil, db: db) }
+      return counts
     }
   }
 
   @discardableResult
   public func restoreInBackground(
-    ids: [UUID], at instant: Date = Date(), effects: DeletionEffects = .none
+    ids: [UUID], at instant: Date = Date(), effects: DeletionEffects = .none,
+    restoringImport importID: String? = nil
   ) async throws -> CountsSettled {
     let context = liveCounts
     return try await writer.write { db in
-      try Self.restoreSettling(ids: ids, at: instant, effects: effects, context: context, db: db)
+      let counts = try Self.restoreSettling(
+        ids: ids, at: instant, effects: effects, context: context, db: db)
+      if let importID { try Self.setImportUndone(importID, at: nil, db: db) }
+      return counts
     }
+  }
+
+  /// The batch mark shares the deletion transaction so a refused mark rolls the deletion back.
+  private static func setImportUndone(_ id: String, at instant: Date?, db: Database) throws {
+    let condition = instant == nil ? "IS NOT NULL" : "IS NULL"
+    try db.execute(
+      sql: "UPDATE import_batches SET undone_at = ? WHERE id = ? AND undone_at \(condition)",
+      arguments: [StoredInstant.databaseValue(instant), id])
+    guard db.changesCount == 1 else { throw UnreadableValue(column: "import_batch_id") }
   }
 
   // MARK: The counts these writes reach

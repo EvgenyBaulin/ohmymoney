@@ -186,20 +186,16 @@ extension TransactionsStore {
     }
   }
 
-  /// Undoes an import: the operations nobody touched since go to the bin (one step, as any
-  /// deletion), then the import is marked undone (a second step). The operations the owner
-  /// edited stay and are the screen's to ask about; they are `ImportedRow.touched`.
+  /// Cancellation keeps the untouched operations and the batch mark in the same undo record.
   @discardableResult
   public func undoImport(id: String, file: String = #fileID) -> Bool {
-    guard !refuses("undoImport", file), let imports else { return false }
+    guard !refuses("undoImport", file), let imports, !isWritingInBackground else { return false }
     do {
+      guard try imports.imports().contains(where: { $0.id == id && !$0.isUndone })
+      else { return false }
       let rows = try imports.operations(ofImport: id)
       let untouched = rows.filter { !$0.touched && !$0.deleted }.map(\.operationId)
-      if !untouched.isEmpty { delete(ids: untouched, file: file) }
-      return laterWrite(file: file) {
-        try imports.markUndone(id: id)
-        return .importUndone(id: id)
-      }
+      return cancelImport(id: id, operations: untouched, file: file)
     } catch {
       failed(.change, error, file: file)
       return false

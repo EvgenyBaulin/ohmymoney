@@ -15526,6 +15526,57 @@
         }
       }
     },
+    "screenshot.create": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create new operation"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать новую операцию"
+          }
+        }
+      }
+    },
+    "screenshot.createAnyway": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create anyway"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё равно создать"
+          }
+        }
+      }
+    },
+    "screenshot.createFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the operation. Check the amount, currency and account."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить операцию. Проверьте сумму, валюту и счёт."
+          }
+        }
+      }
+    },
     "screenshot.currency": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -15906,6 +15957,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "日期"
+          }
+        }
+      }
+    },
+    "screenshot.duplicateConfirmation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to create another operation?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Точно создать ещё одну?"
           }
         }
       }
@@ -16486,6 +16554,23 @@
         }
       }
     },
+    "screenshot.merchant": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merchant"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Магазин"
+          }
+        }
+      }
+    },
     "screenshot.needsTime": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",
@@ -16866,6 +16951,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有符合的交易"
+          }
+        }
+      }
+    },
+    "screenshot.otherAccountConfirmation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This looks like an operation on another account — create anyway?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Похоже на операцию на другом счёте — всё равно создать?"
           }
         }
       }

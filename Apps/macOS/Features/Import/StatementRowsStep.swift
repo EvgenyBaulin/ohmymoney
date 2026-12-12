@@ -143,6 +143,7 @@ struct StatementRowView: View {
   let row: StatementPreviewRow
 
   @Dependency(\.environment) private var environment
+  @Environment(\.appTheme) private var theme
 
   private func t(_ key: String) -> String { ImportText.t(key, environment) }
   private var ref: StatementRowRef { StatementRowRef(file: file.id, row: row.index) }
@@ -163,7 +164,8 @@ struct StatementRowView: View {
           Spacer(minLength: 8)
           Text(verbatim: amount(operation))
             .monospacedDigit()
-            .foregroundStyle(operation.amount.isNegative ? Color.primary : Color.green)
+            .foregroundStyle(
+              operation.amount.isNegative ? theme.contentPrimary : theme.statusPositive)
         }
         HStack(spacing: 10) {
           Text(verbatim: when(operation))
@@ -173,7 +175,7 @@ struct StatementRowView: View {
             Label(
               filing.text, systemImage: filing.isUnsorted ? "tray" : "folder"
             )
-            .appFont(.caption).foregroundStyle(.secondary).lineLimit(1)
+            .appFont(.caption).secondaryInk().lineLimit(1)
           }
           if model.learnedFills[ref] != nil {
             Label(
@@ -181,7 +183,7 @@ struct StatementRowView: View {
                 "statementLearning.row.learned", table: "StatementLearning"),
               systemImage: "clock.arrow.circlepath"
             )
-            .appFont(.caption).foregroundStyle(.secondary).lineLimit(1)
+            .appFont(.caption).secondaryInk().lineLimit(1)
             .help(
               environment.language(
                 "statementLearning.row.learnedHelp", table: "StatementLearning")
@@ -190,11 +192,11 @@ struct StatementRowView: View {
           }
           if row.isOwnTransfer {
             Label(t("import.row.ownTransfer"), systemImage: "arrow.left.arrow.right")
-              .appFont(.caption).foregroundStyle(.secondary)
+              .appFont(.caption).secondaryInk()
           }
           if operation.status == .pending {
             Label(t("import.row.pending"), systemImage: "hourglass")
-              .appFont(.caption).foregroundStyle(.secondary)
+              .appFont(.caption).secondaryInk()
           }
         }
         if let change = model.amountChange(in: row, file: file) {
@@ -208,8 +210,20 @@ struct StatementRowView: View {
             Image(systemName: "arrow.right")
           }
           .appFont(.caption)
-          .foregroundStyle(.orange)
+          .monospacedDigit()
+          .foregroundStyle(theme.contentWarning)
           .accessibilityIdentifier("import.row.amountChange")
+        }
+        if model.canDeclineMerge(row: row.index, file: file) {
+          Toggle(
+            t("import.row.doNotMerge"),
+            isOn: Binding(
+              get: { file.declinedMerges.contains(row.index) },
+              set: { model.setMergeDeclined($0, row: row.index, file: file.id) })
+          )
+          .toggleStyle(.checkbox)
+          .appFont(.caption)
+          .accessibilityIdentifier("import.row.doNotMerge")
         }
         if case .manualAsk(let candidates) = row.disposition {
           candidatePicker(candidates)

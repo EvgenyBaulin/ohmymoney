@@ -74,7 +74,11 @@ final class StatementImportModel {
     var fileHash: String?
     var reading: Reading
     var accountID: UUID?
-    var preview: StatementPreview?
+    var matchedPreview: StatementPreview?
+    var declinedMerges: Set<Int> = []
+    var preview: StatementPreview? {
+      matchedPreview?.decliningManualMerges(at: declinedMerges)
+    }
     /// The lines (positions in the file) that will be written.
     var ticks: Set<Int> = []
     /// For a line with several or farther hand-typed candidates: the one the person picked.
@@ -274,7 +278,8 @@ final class StatementImportModel {
     guard let index = files.firstIndex(where: { $0.id == id }), let parsed = files[index].parsed
     else { return }
     guard let accountID = files[index].accountID else {
-      files[index].preview = nil
+      files[index].matchedPreview = nil
+      files[index].declinedMerges = []
       files[index].ticks = []
       return
     }
@@ -291,7 +296,8 @@ final class StatementImportModel {
     let preview = StatementPreviewBuilder.build(
       parse: parsed, accountKey: accountID.uuidString, existing: existing, manual: manual,
       identity: identity, today: environment.today)
-    files[index].preview = preview
+    files[index].matchedPreview = preview
+    files[index].declinedMerges = []
     files[index].ticks = Set(preview.rows.filter(\.startsTicked).map(\.index))
     files[index].manualPicks = [:]
   }
@@ -313,6 +319,27 @@ final class StatementImportModel {
   }
 
   // MARK: Ticks
+
+  func canDeclineMerge(row: Int, file: LoadedFile) -> Bool {
+    guard let matched = file.matchedPreview?.rows.first(where: { $0.index == row })
+    else { return false }
+    if case .manualMerge = matched.disposition { return true }
+    return false
+  }
+
+  func setMergeDeclined(_ declined: Bool, row: Int, file: Int) {
+    guard let index = files.firstIndex(where: { $0.id == file }),
+      canDeclineMerge(row: row, file: files[index])
+    else { return }
+    if declined {
+      files[index].declinedMerges.insert(row)
+    } else {
+      files[index].declinedMerges.remove(row)
+    }
+    refreshRuleCategories()
+    refreshLearned()
+    refreshQuestions()
+  }
 
   func setTicked(_ on: Bool, row: Int, file: Int) {
     guard let index = files.firstIndex(where: { $0.id == file }) else { return }

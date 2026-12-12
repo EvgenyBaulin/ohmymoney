@@ -21369,7 +21369,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Amount will change: %@ → %@"
+            "value": "Amount will change from %@ to %@"
           }
         },
         "es": {
@@ -21471,7 +21471,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сумма изменится: %@ → %@"
+            "value": "Сумма изменится с %@ на %@"
           }
         },
         "tg": {
@@ -22093,6 +22093,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "相同紀錄"
+          }
+        }
+      }
+    },
+    "import.row.doNotMerge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do not merge"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не сливать"
           }
         }
       }
