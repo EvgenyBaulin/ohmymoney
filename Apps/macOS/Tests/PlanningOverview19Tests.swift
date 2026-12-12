@@ -588,6 +588,9 @@ final class PlanningOverview19Tests: XCTestCase {
         .cardPayBy(
           accountId: card, due: today.adding(days: 4), fullE4: rub(12_000), minimumE4: rub(600))),
       .debt(.cardGraceMissed(accountId: card, statementDay: today, estimateE4: rub(310))),
+      .debt(
+        .cardMinimumOverdue(
+          accountId: card, due: today.adding(days: -2), minimumE4: rub(600))),
       .npdDue(month),
       .salaryLate(
         PayHalf(
@@ -634,6 +637,9 @@ final class PlanningOverview19Tests: XCTestCase {
         case .debt(.cardPayBy):
           XCTAssertTrue(text.contains("T-Card"), text)
           XCTAssertTrue(text.contains(environment.money.rounded(rub(12_000))), text)
+          XCTAssertTrue(text.contains(environment.money.rounded(rub(600))), text)
+        case .debt(.cardMinimumOverdue):
+          XCTAssertTrue(text.contains("T-Card"), text)
           XCTAssertTrue(text.contains(environment.money.rounded(rub(600))), text)
         case .allocate:
           XCTAssertTrue(text.contains(environment.money.rounded(rub(70_000))), text)

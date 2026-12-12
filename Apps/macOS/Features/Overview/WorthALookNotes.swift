@@ -43,6 +43,9 @@ enum WorthALookNoteText {
       case .cardGraceMissed(let accountId, let statementDay, let estimate):
         return f(
           "look.cardGrace", accounts[accountId] ?? "—", day(statementDay), money.rounded(estimate))
+      case .cardMinimumOverdue(let accountId, let due, let minimum):
+        return f(
+          "look.cardMinimumOverdue", accounts[accountId] ?? "—", money.rounded(minimum), day(due))
       case .cardOverLimit(let accountId, let over):
         return f(
           "look.cardOverLimit", accounts[accountId] ?? "—",
@@ -102,6 +105,7 @@ enum WorthALookNoteText {
       case .creditHistory: "person.text.rectangle"
       case .cardPayBy: "creditcard"
       case .cardGraceMissed: "exclamationmark.triangle"
+      case .cardMinimumOverdue: "exclamationmark.circle"
       case .cardOverLimit: "exclamationmark.octagon"
       }
     case .npdDue(let month): month.state == .overdue ? "exclamationmark.circle" : "doc.text"
@@ -213,7 +217,7 @@ enum WorthALookNoteText {
       switch reminder {
       case .creditHistory: [.done, .stopCreditHistory]
       case .prepayNotice, .pledgeDue, .insuranceCooling: [.openDebts, .done]
-      case .cardPayBy, .cardGraceMissed: [.openAccount, .done]
+      case .cardPayBy, .cardGraceMissed, .cardMinimumOverdue: [.openAccount, .done]
       // Not put away: it stays until the excess is paid in.
       case .cardOverLimit: [.openAccount]
       }
@@ -250,6 +254,7 @@ enum WorthALookNoteText {
     [
       "look.prepay", "look.pledgeDue", "look.pledgeOverdue", "look.insurance",
       "look.creditHistory", "look.cardPayBy", "look.cardPayBy.minimum", "look.cardGrace",
+      "look.cardMinimumOverdue",
       "look.cardOverLimit",
       "look.npdDue", "look.npdOverdue", "look.salaryLate", "look.allocate", "look.monthRest",
       "look.npdLimit", "look.npdLimitExceeded", "look.burnout", "look.lowCopySpace",
@@ -583,7 +588,7 @@ struct WorthALookNoteRow: View {
       guard case .debt(let reminder) = note else { return }
       switch reminder {
       case .cardPayBy(let accountId, _, _, _), .cardGraceMissed(let accountId, _, _),
-        .cardOverLimit(let accountId, _):
+        .cardMinimumOverdue(let accountId, _, _), .cardOverLimit(let accountId, _):
         NotificationCenter.default.post(
           name: .openSidebarItem, object: SidebarItem.account(accountId))
       default: break
