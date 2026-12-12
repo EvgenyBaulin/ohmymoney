@@ -53,6 +53,7 @@ struct GeneralSettingsView: View {
     #endif
   }
 
+  @ViewBuilder
   private var settingsForm: some View {
     @Bindable var language = environment.language
     #if !os(macOS)
