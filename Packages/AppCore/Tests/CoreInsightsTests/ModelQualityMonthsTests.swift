@@ -9,6 +9,20 @@ import Testing
 
 @Suite("Model quality carries monthly replay to settings")
 struct ModelQualityMonthsTests {
+  @Test func chartPositionsUseTheFirstMonthAsOrigin() {
+    let months = [
+      PrequentialEvaluation.Month(
+        month: MonthKey(year: 2026, month: 12), asked: 10, accuracyBp: 8000, historyBp: 6000),
+      PrequentialEvaluation.Month(
+        month: MonthKey(year: 2027, month: 3), asked: 10, accuracyBp: 9000, historyBp: 7000),
+    ]
+    let timeline = ModelAccuracyTimeline(months: months)
+    #expect(months.map { timeline.position($0.month) } == [0, 3])
+    #expect(timeline.domain == 0...3)
+    #expect(ModelAccuracyTimeline(months: []).domain == 0...1)
+    #expect(ModelAccuracyTimeline(months: [months[0]]).domain == 0...1)
+  }
+
   @Test func theSummaryAndMonthsComeFromTheSameTrainingParts() throws {
     let category = CoreKit.Category(kind: .expense, name: "Synthetic groceries")
     let entries = try (0..<4).map { index in
