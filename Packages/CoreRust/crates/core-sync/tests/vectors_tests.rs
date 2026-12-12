@@ -26,6 +26,7 @@ const HANDLERS: &[(&str, vectors::Handler)] = &[
     ("merge", merge),
     ("run", run),
     ("sealed", sealed),
+    ("sealed-named", sealed_named),
     ("state", state),
 ];
 
@@ -205,6 +206,7 @@ fn error_text(error: &SyncError) -> String {
         SyncError::NameMismatch => "nameMismatch".into(),
         SyncError::FileChanged { name } => format!("fileChanged:{name}"),
         SyncError::Codec => "codec".into(),
+        SyncError::PlainAfterSealed => "plainAfterSealed".into(),
     }
 }
 
@@ -444,6 +446,46 @@ fn sealed(input: &Value) -> Result<Value, String> {
         "open" => {
             let reader = fake_codec(&key, 0, input["accepts_plain"].as_bool().ok_or("accepts_plain")?);
             Ok(json!(match JournalCoder::decode(&bytes(input, "bytes")?, &reader) {
+                Ok(file) => utf8(&encoded(&file)),
+                Err(error) => format!("error:{}", error_text(&error)),
+            }))
+        }
+        other => Err(format!("unknown kind {other}")),
+    }
+}
+
+/// The second envelope: the file's name in the tag. `name` null opens without a name.
+fn sealed_named(input: &Value) -> Result<Value, String> {
+    let key: Vec<u8> = (0..32u8).collect();
+    match text(input, "kind")? {
+        "seal" => {
+            let mut journal = JournalFile::new(
+                "mac",
+                "Mac",
+                3,
+                vec![SyncEntry::new(
+                    "transactions",
+                    "u1",
+                    SyncOp::Created,
+                    fields([("description", SyncValue::string("coffee")), ("amount_e4", SyncValue::Int(2_500_000))]),
+                    instant("2026-11-01T10:00:00Z"),
+                )],
+            );
+            journal.opens_envelope = Some(2);
+            if journal.name() != text(input, "name")? {
+                return Err("the name of the sealed file".into());
+            }
+            let codec = fake_codec(&key, int(input, "nonce")? as u8, true);
+            Ok(json!(base64_encode(&JournalCoder::encode_named(&journal, &codec).map_err(|e| e.to_string())?)))
+        }
+        "open" => {
+            let reader = fake_codec(&key, 0, true);
+            let data = bytes(input, "bytes")?;
+            let opened = match input["name"].as_str() {
+                Some(name) => JournalCoder::decode_named(&data, &reader, name),
+                None => JournalCoder::decode(&data, &reader),
+            };
+            Ok(json!(match opened {
                 Ok(file) => utf8(&encoded(&file)),
                 Err(error) => format!("error:{}", error_text(&error)),
             }))
