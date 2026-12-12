@@ -34,6 +34,7 @@ public enum SyncTables {
     "utility_meters": "id", "utility_readings": "id", "utility_bills": "id",
     "utility_charges": "id",
     "thing_valuations": "id", "expected_income_dues": "id",
+    "challenges": "id", "import_status_changes": "id",
   ]
 
   /// Tables that hold something of this device only — where the owner stands, not what he spent:

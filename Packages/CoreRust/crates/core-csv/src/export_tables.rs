@@ -779,7 +779,29 @@ pub const UTILITY_CHARGES: ExportTable = ExportTable {
 pub const EXPECTED_INCOME_DUES: ExportTable =
     ExportTable { file_name: "expected_income_dues.csv", columns: &["id", "expected_income_id", "due_on", "moved_to"] };
 
-/// The 60 files of Export, always in the same order.
+/// Columns match `Schema/0036_challenges_and_import_status_changes.sql`: a challenge the owner took
+/// on. `limit` and `baseline` are decimal strings, empty for none; the lists are the JSON arrays of
+/// the database; `sort` is the place in the list, oldest first.
+pub const CHALLENGES: ExportTable = ExportTable {
+    file_name: "challenges.csv",
+    columns: &[
+        "id",
+        "title",
+        "kind",
+        "start_on",
+        "end_on",
+        "category_ids",
+        "keywords",
+        "limit",
+        "baseline",
+        "known_subscription_ids",
+        "stopped_on",
+        "created_on",
+        "sort",
+    ],
+};
+
+/// The 61 files of Export, always in the same order.
 pub const ALL: &[ExportTable] = &[
     TRANSACTIONS,
     TRANSACTION_PARTS,
@@ -841,6 +863,7 @@ pub const ALL: &[ExportTable] = &[
     UTILITY_BILLS,
     UTILITY_CHARGES,
     EXPECTED_INCOME_DUES,
+    CHALLENGES,
 ];
 
 impl ExportRow for Transaction {
@@ -1543,6 +1566,33 @@ impl ExportRow for UtilityReading {
             cell::instant(&reading.recorded_at),
         ]
     }
+}
+
+/// A list of a challenge as the column of `challenges` keeps it: a JSON array of strings, slashes
+/// not escaped (`ChallengeBook.storedList` of the Swift core).
+pub fn challenge_list(values: &[String]) -> String {
+    serde_json::to_string(values).unwrap_or_else(|_| "[]".to_string())
+}
+
+/// The row of a challenge; `sort` is its place in the book (`ExportTables.row(_:sort:)` of the
+/// Swift core).
+pub fn challenge_row(challenge: &Challenge, sort: i64) -> Vec<String> {
+    let ids = |values: &[Uuid]| challenge_list(&values.iter().map(|v| v.uuid_string()).collect::<Vec<_>>());
+    vec![
+        challenge.id.uuid_string(),
+        challenge.title.clone(),
+        challenge.kind_text.clone(),
+        challenge.start.iso(),
+        challenge.end.iso(),
+        ids(&challenge.category_ids),
+        challenge_list(&challenge.keywords),
+        cell::amount(&challenge.limit),
+        cell::amount(&challenge.baseline),
+        ids(&challenge.known_subscription_ids),
+        cell::day(&challenge.stopped_on),
+        challenge.created_on.iso(),
+        sort.to_string(),
+    ]
 }
 
 impl ExportRow for UtilityBill {

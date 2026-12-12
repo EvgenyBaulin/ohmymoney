@@ -147,7 +147,8 @@ struct ChangeStreamTests {
     ] {
       #expect(DatabaseStack.ledgerTables.contains(table), "\(table) is not watched")
     }
-    #expect(DatabaseStack.ledgerTables.count == 63)
+    #expect(DatabaseStack.ledgerTables.contains("challenges"), "schema 36: challenges are rows")
+    #expect(DatabaseStack.ledgerTables.count == 64)
     #expect(Set(DatabaseStack.ledgerTables).count == DatabaseStack.ledgerTables.count)
   }
 

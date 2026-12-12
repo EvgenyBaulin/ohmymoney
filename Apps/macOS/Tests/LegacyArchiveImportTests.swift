@@ -284,6 +284,7 @@ final class LegacyArchiveImportTests: XCTestCase {
         "0033_transfer_and_reconciliation_time_zone",
         "0034_expected_income_dues",
         "0035_points_scope",
+        "0036_challenges_and_import_status_changes",
       ],
       "the copy is not the database as the older version left it")
     XCTAssertEqual(try DatabaseStack.rowCounts(fileAt: copy), counts)
@@ -401,6 +402,7 @@ final class MigrationAtStartTests: XCTestCase {
         "0033_transfer_and_reconciliation_time_zone",
         "0034_expected_income_dues",
         "0035_points_scope",
+        "0036_challenges_and_import_status_changes",
       ])
     // The copy, then what the update did — counts, never a value.
     var lines: [String] = []
@@ -468,6 +470,7 @@ final class MigrationAtStartTests: XCTestCase {
         "0033_transfer_and_reconciliation_time_zone",
         "0034_expected_income_dues",
         "0035_points_scope",
+        "0036_challenges_and_import_status_changes",
       ],
       "the database was updated without a copy")
     XCTAssertEqual(try DatabaseStack.rowCounts(fileAt: AppPaths.databaseURL), counts)
@@ -535,6 +538,7 @@ final class MigrationAtStartTests: XCTestCase {
         "0033_transfer_and_reconciliation_time_zone",
         "0034_expected_income_dues",
         "0035_points_scope",
+        "0036_challenges_and_import_status_changes",
       ],
       "a damaged database was updated")
     XCTAssertEqual(try DatabaseStack.rowCounts(fileAt: AppPaths.databaseURL), counts)

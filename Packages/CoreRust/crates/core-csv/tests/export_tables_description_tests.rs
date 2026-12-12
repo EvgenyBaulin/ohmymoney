@@ -1,4 +1,4 @@
-//! ExportTables describes the 60 files of the export.
+//! ExportTables describes the 61 files of the export.
 #![allow(non_snake_case)]
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -80,6 +80,7 @@ const SPECIFIED_FILE_NAMES: &[&str] = &[
     "utility_bills.csv",
     "utility_charges.csv",
     "expected_income_dues.csv",
+    "challenges.csv",
 ];
 
 fn file_names() -> Vec<&'static str> {
@@ -88,9 +89,9 @@ fn file_names() -> Vec<&'static str> {
 
 #[test]
 fn theFortyFiveFilesInTheirOrder() {
-    assert_eq!(ALL.len(), 60);
+    assert_eq!(ALL.len(), 61);
     assert_eq!(file_names(), SPECIFIED_FILE_NAMES);
-    let middle: Vec<ExportTable> = ALL[..ALL.len() - 9][ALL.len() - 9 - 30..].to_vec();
+    let middle: Vec<ExportTable> = ALL[..ALL.len() - 10][ALL.len() - 10 - 30..].to_vec();
     assert_eq!(
         middle,
         [
