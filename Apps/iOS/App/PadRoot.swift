@@ -26,6 +26,8 @@ struct PadRoot<Entry: View>: View {
   @State private var accounts = AccountsSidebarModel()
   @State private var accountSelection: SidebarItem = .allAccounts
   @State private var showsTools = false
+  /// «Всего» opened from its card on the page of the accounts.
+  @State private var showsSummary = false
 
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.appTheme) private var theme
@@ -109,6 +111,7 @@ struct PadRoot<Entry: View>: View {
     .background(surfaces.sidebar)
     .padSidebarFoot(background: surfaces.sidebar) { foot }
     .onChange(of: accountSelection) { _, new in
+      showsSummary = false
       if router.tab != .accounts || router.accountsSelection != nil { router.open(item: new) }
     }
     .onChange(of: router.accountsSelection, initial: true) { _, asked in
@@ -265,7 +268,30 @@ struct PadRoot<Entry: View>: View {
     case .bank(let id):
       BankScreen(bankId: id).id(id)
     default:
-      GroupScreen(scope: .summary, actions: actions) { accountSelection = .account($0) }
+      if showsSummary {
+        GroupScreen(scope: .summary, actions: actions) { accountSelection = .account($0) }
+          .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+              Button {
+                showsSummary = false
+              } label: {
+                Image(systemName: "chevron.backward").frame(width: 44, height: 44)
+              }
+              .accessibilityLabel(
+                Text(verbatim: environment.language("accounts.section.accounts", table: "Accounts"))
+              )
+              .accessibilityIdentifier("accounts.summary.back")
+            }
+          }
+      } else {
+        // «Всего» is the cards of the design; its card opens the whole screen of the summary.
+        AccountCardsSection(
+          model: accounts,
+          selection: Binding(
+            get: { accountSelection },
+            set: { if $0 == .allAccounts { showsSummary = true } else { accountSelection = $0 } }),
+          pad: true)
+      }
     }
   }
 }

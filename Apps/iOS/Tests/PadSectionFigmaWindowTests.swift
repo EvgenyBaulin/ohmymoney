@@ -44,6 +44,20 @@ final class PadSectionFigmaWindowTests: XCTestCase {
     XCTAssertNotNil(title, "the Planning header is on the page")
   }
 
+  func testPlanningPadFreeCardFollowsFigma5_76519() {
+    XCTAssertEqual(PlanningMetrics.padFreeInset, 18)
+    XCTAssertEqual(PlanningMetrics.padFreeGap, 5)
+    XCTAssertEqual(PlanningMetrics.padFreeWordsSize, 12)
+    XCTAssertEqual(PlanningMetrics.padFreeFigureSize, 34)
+    XCTAssertEqual(PlanningMetrics.padFreeDeductionsSize, 11)
+    XCTAssertEqual(PlanningMetrics.padFreeLabelOpacity, 0.8)
+    XCTAssertEqual(PlanningMetrics.padFreeSpanOpacity, 0.85)
+    XCTAssertEqual(PlanningMetrics.padFreeDeductionsOpacity, 0.75)
+    XCTAssertEqual(PlanningMetrics.padLimitBarHeight, 8)
+    XCTAssertEqual(PlanningMetrics.padLimitBarRadius, 4)
+    XCTAssertEqual(PlanningMetrics.padLimitGap, 6)
+  }
+
   func testPadCapitalAndDebtColumnsUseFrameWidths() {
     XCTAssertEqual(CapitalMetrics.padHeroHeight, 138)
     let capital = CapitalLayout.columnWidths(forContent: 1_052, idiom: .pad)
