@@ -67,7 +67,7 @@ struct UtilityMoneyAuditQuestionsTests {
     #expect(result.current == AmountE4(whole: 950))
   }
 
-  @Test func paymentInAnotherCurrencyUsesItsRecordedDayForTheBillCurrency() throws {
+  @Test func paymentWithoutABillCurrencyRateFallsBackToTheBillsDay() throws {
     let zone = try #require(TimeZone(identifier: "Asia/Makassar"))
     let day = month.firstDay
     let id = UUID()
@@ -79,16 +79,17 @@ struct UtilityMoneyAuditQuestionsTests {
       parts: [TransactionPart(transactionId: id, amountE4: AmountE4(whole: 900))])
     let bill = UtilityBill(
       provider: "Synthetic", period: month, totalE4: AmountE4(whole: 10), currency: .usd,
-      transactionId: id, recordedAt: at)
+      transactionId: id, recordedAt: CalendarContext.utc.noon(of: day.adding(days: 8)))
     let rates = DayRates(series: [
       .usd: [
-        DayRate(day: day.adding(days: -1), perUnit: 80), DayRate(day: day, perUnit: 90),
+        DayRate(day: day, perUnit: 90),
+        DayRate(day: day.adding(days: 8), perUnit: 100),
       ]
     ])
     let result = UtilityBills.compare(
       [bill], provider: bill.provider, month: month,
       ledger: Ledger(dataset: Dataset(entries: [payment]), calendar: .utc), dayRates: rates)
-    #expect(result.current == AmountE4(whole: 900))
+    #expect(result.current == AmountE4(whole: 1_000))
   }
 
   @Test func anUnpaidBillUsesItsRecordedDayAndTheLastPublishedRate() {

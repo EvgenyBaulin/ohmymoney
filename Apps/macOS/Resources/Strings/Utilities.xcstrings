@@ -17068,6 +17068,23 @@
         }
       }
     },
+    "utilities.reading.ask.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as entered"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить как есть"
+          }
+        }
+      }
+    },
     "utilities.reading.ask.message": {
       "extractionState": "manual",
       "localizations": {
@@ -17104,7 +17121,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Was the meter replaced, or is it a typo? Either way the reading is saved."
+            "value": "A replacement starts usage from this reading. You can correct a typo or save the reading as entered."
           }
         },
         "es": {
@@ -17206,7 +17223,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Счётчик заменили или это опечатка? В обоих случаях показание сохранится."
+            "value": "При замене расход начнётся с этого показания. Опечатку можно исправить или сохранить показание как есть."
           }
         },
         "tg": {
@@ -17486,7 +17503,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The reading is lower than the last one"
+            "value": "Meter replacement or a typo?"
           }
         },
         "es": {
@@ -17588,7 +17605,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показание меньше прошлого"
+            "value": "Замена счётчика или опечатка?"
           }
         },
         "tg": {
