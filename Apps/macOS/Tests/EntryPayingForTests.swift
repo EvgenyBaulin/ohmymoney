@@ -64,7 +64,8 @@ final class EntryPayingForTests: XCTestCase {
   /// No segment «За кого» (74 Б, 147 Б): a person chosen in «На кого» is paid for, owed back as
   /// answered before for the person; a group of mine makes the expense mine again.
   func testTheRecipientMenuSetsWhoReturnsTheMoneyAndCanMakeItAGift() throws {
-    let memory = PaysBackMemory(defaults: try XCTUnwrap(UserDefaults(suiteName: "paysBack.\(UUID())")))
+    let memory = PaysBackMemory(
+      defaults: try XCTUnwrap(UserDefaults(suiteName: "paysBack.\(UUID())")))
     memory.remember(false, for: petya.id)
     let model = makeModel()
     model.paysBackMemory = memory

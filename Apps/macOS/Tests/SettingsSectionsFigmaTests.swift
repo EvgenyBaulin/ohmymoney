@@ -34,8 +34,9 @@ final class SettingsSectionsFigmaTests: XCTestCase {
       let view = MacThemeTiles(
         chosen: .theme01, scheme: .light,
         name: { environment.language($0.nameKey, table: "Themes") },
-        chosenLabel: "Chosen", open: { _ in })
-        .appDependencies(deps)
+        chosenLabel: "Chosen", open: { _ in }
+      )
+      .appDependencies(deps)
       let host = NSHostingView(rootView: view)
       let window = NSWindow(
         contentRect: NSRect(x: 0, y: 0, width: 704, height: 200),
@@ -55,7 +56,8 @@ final class SettingsSectionsFigmaTests: XCTestCase {
           return object.perform(selector)?.takeUnretainedValue()
         }
         if attribute("accessibilityRole") as? String == "AXButton",
-          let label = attribute("accessibilityLabel") as? String {
+          let label = attribute("accessibilityLabel") as? String
+        {
           buttons.append(label)
         }
         for child in attribute("accessibilityChildren") as? [Any] ?? [] {
@@ -68,7 +70,8 @@ final class SettingsSectionsFigmaTests: XCTestCase {
       }
       XCTAssertEqual(expected.count, 6)
       for label in expected { XCTAssertTrue(buttons.contains(label), label) }
-      XCTAssertTrue(buttons.contains(environment.language("appearance.themes.all", table: "Appearance")))
+      XCTAssertTrue(
+        buttons.contains(environment.language("appearance.themes.all", table: "Appearance")))
       XCTAssertEqual(buttons.filter { expected.contains($0) }.count, 6)
       XCTAssertEqual(ThemeCatalog.all.count, 30)
     }

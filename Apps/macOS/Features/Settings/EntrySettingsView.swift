@@ -111,7 +111,7 @@ struct EntrySettingsView: View {
         .background(surfaces.card, in: .rect(cornerRadius: SettingsCardMetrics.radius))
         .overlay {
           RoundedRectangle(cornerRadius: SettingsCardMetrics.radius)
-            .strokeBorder(surfaces.cardBorder, lineWidth: SettingsCardMetrics.hairline)
+          .strokeBorder(surfaces.cardBorder, lineWidth: SettingsCardMetrics.hairline)
         }
       #endif
 

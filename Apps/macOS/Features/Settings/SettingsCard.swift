@@ -199,7 +199,8 @@
         .padding(.vertical, Self.vertical)
         .background(
           configuration.isPressed ? theme.fillStrong : theme.fillNeutral,
-          in: .rect(cornerRadius: Self.radius))
+          in: .rect(cornerRadius: Self.radius)
+        )
         .overlay {
           RoundedRectangle(cornerRadius: Self.radius)
             .strokeBorder(theme.borderOutline, lineWidth: Self.outline)

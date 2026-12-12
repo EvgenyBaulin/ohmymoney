@@ -46,7 +46,8 @@ final class SettingsAccessibilityTests: XCTestCase {
     let window = showInHostingView(PlanningSettingsView().appDependencies(deps))
     waitFor { Self.control(identified: "settings.income.needs", in: window) != nil }
     let headings = Self.elements(in: window, role: "AXStaticText").map(Self.spoken)
-    XCTAssertTrue(headings.contains { $0.contains(IncomeSavingsText.t("income.settings.title", environment)) })
+    XCTAssertTrue(
+      headings.contains { $0.contains(IncomeSavingsText.t("income.settings.title", environment)) })
     let elements = Self.everything(in: window)
     let identifiers = elements.compactMap {
       Self.attribute($0, "accessibilityIdentifier") as? String
@@ -67,9 +68,10 @@ final class SettingsAccessibilityTests: XCTestCase {
       Self.attribute($0, "accessibilityIdentifier") as? String
     }
     let labels = Self.elements(in: window, role: "AXStaticText").map(Self.spoken)
-    XCTAssertTrue(labels.contains {
-      $0.contains(environment.language("mac.settings.title", table: MacCommands.table))
-    })
+    XCTAssertTrue(
+      labels.contains {
+        $0.contains(environment.language("mac.settings.title", table: MacCommands.table))
+      })
     let outside = identifiers.firstIndex(of: "settings.mac.spotlight")
     let screen = identifiers.firstIndex(of: "settings.privacy.autoHide")
     XCTAssertNotNil(outside)

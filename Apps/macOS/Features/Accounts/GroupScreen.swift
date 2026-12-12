@@ -82,11 +82,13 @@ struct GroupScreen: View {
         if scope == .summary {
           AccountColumns {
             summary(section)
-            ForEach(Array(groupCards.enumerated()).filter { $0.offset % 2 == 1 }, id: \.offset) { _, group in
+            ForEach(Array(groupCards.enumerated()).filter { $0.offset % 2 == 1 }, id: \.offset) {
+              _, group in
               accounts(group)
             }
           } trailing: {
-            ForEach(Array(groupCards.enumerated()).filter { $0.offset % 2 == 0 }, id: \.offset) { _, group in
+            ForEach(Array(groupCards.enumerated()).filter { $0.offset % 2 == 0 }, id: \.offset) {
+              _, group in
               accounts(group)
             }
           } stacked: {
@@ -119,17 +121,23 @@ struct GroupScreen: View {
   }
 
   private var recentOperation: some View {
-    AccountRecentOperations(history: history, accountIds: accountIds, actions: actions, single: true) { transfer, fee in
-      sheet = .transfer(TransferForm(editing: transfer, fee: fee?.transaction.amountE4,
-        calendar: environment.calendar))
+    AccountRecentOperations(
+      history: history, accountIds: accountIds, actions: actions, single: true
+    ) { transfer, fee in
+      sheet = .transfer(
+        TransferForm(
+          editing: transfer, fee: fee?.transaction.amountE4,
+          calendar: environment.calendar))
     }
   }
 
   private var groupCards: [GroupContent] {
-    (compute.snapshot?.planning.accounts.ordered(locale: environment.language.locale).sections ?? []).map {
-      GroupContent(group: $0.group, accounts: $0.accounts, inSummary: $0.inSummary,
-        totalRub: $0.totalRub, withoutRate: $0.withoutRate)
-    }
+    (compute.snapshot?.planning.accounts.ordered(locale: environment.language.locale).sections ?? [])
+      .map {
+        GroupContent(
+          group: $0.group, accounts: $0.accounts, inSummary: $0.inSummary,
+          totalRub: $0.totalRub, withoutRate: $0.withoutRate)
+      }
   }
 
   private var actionRow: some View {
@@ -169,7 +177,9 @@ struct GroupScreen: View {
       lines.append(environment.language("privacy.partHidden", table: "PrivacyScreens"))
     }
     return AccountBalanceHero(
-      caption: section.group.map { environment.format("accounts.screen.group", table: AccountText.table, $0.name) } ?? t("accounts.screen.balance"),
+      caption: section.group.map {
+        environment.format("accounts.screen.group", table: AccountText.table, $0.name)
+      } ?? t("accounts.screen.balance"),
       figure: section.totalRub.map { environment.money.rounded($0) } ?? "\u{2014}",
       lines: lines, figureIdentifier: "group.screen.hero.figure")
   }
@@ -177,9 +187,12 @@ struct GroupScreen: View {
   /// The accounts of the group with their balances; a click opens the account.
   private func accounts(_ section: GroupContent) -> some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text(verbatim: scope == .summary ? (section.group?.name ?? t("account.group.accounts")) : t("account.group.accounts"))
-        .appFont(.system(size: 14, weight: .semibold))
-        .accessibilityAddTraits(.isHeader)
+      Text(
+        verbatim: scope == .summary
+          ? (section.group?.name ?? t("account.group.accounts")) : t("account.group.accounts")
+      )
+      .appFont(.system(size: 14, weight: .semibold))
+      .accessibilityAddTraits(.isHeader)
       ForEach(section.accounts, id: \.account.id) { line in
         let figure = SidebarFigure.of(
           line, money: environment.money, words: t,

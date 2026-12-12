@@ -442,7 +442,8 @@ struct DetailsPanel: View {
     return [
       EntryKindTabs.Mode(
         id: "goal", title: t("entry.phone.kind.goal"),
-        isChosen: phoneMode == .goal || (phoneMode == nil && model.isGoalContribution(model.part(at: 0)))
+        isChosen: phoneMode == .goal
+          || (phoneMode == nil && model.isGoalContribution(model.part(at: 0)))
       ) { choosePhoneKind(.goal) },
       EntryKindTabs.Mode(
         id: "debt", title: t("entry.phone.kind.debt"),
@@ -1179,7 +1180,9 @@ struct DetailsPanel: View {
 
   private var bigAmount: Bool { phonePlates || inspectorHead }
 
-  private var bigAmountFont: AppFont { inspectorHead ? EntryType.inspectorAmount : EntryType.amount }
+  private var bigAmountFont: AppFont {
+    inspectorHead ? EntryType.inspectorAmount : EntryType.amount
+  }
 
   @ViewBuilder
   private var amountInput: some View {

@@ -89,7 +89,8 @@ struct BankScreen: View {
     }
     .accessibilityIdentifier("bank.screen")
     .sheet(isPresented: $accountEditorOpen) {
-      AccountEditor(previous: nil, defaultCurrency: environment.defaultCurrency, bank: bankId) { _ in
+      AccountEditor(previous: nil, defaultCurrency: environment.defaultCurrency, bank: bankId) {
+        _ in
         accountEditorOpen = false
       }.handingOver(dependencies)
     }
@@ -99,7 +100,8 @@ struct BankScreen: View {
 
   private var header: some View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {
-      Text(verbatim: name).appFont(.system(size: 22, weight: .bold)).accessibilityAddTraits(.isHeader)
+      Text(verbatim: name).appFont(.system(size: 22, weight: .bold)).accessibilityAddTraits(
+        .isHeader)
       Spacer()
       Button(t("bank.fees.open")) { feesOpen = true }
         .buttonStyle(.quietAction)
@@ -128,8 +130,12 @@ struct BankScreen: View {
         sectionHeading(t("bank.screen.credit")).padding(.top, BankScreenMetrics.sectionGap)
         VStack(spacing: 0) {
           ForEach(creditCards) { card in
-            Button { openAccount(card.accountId) } label: {
-              bankRow(name: card.name, caption: environment.language("account.kind.card", table: AccountText.table),
+            Button {
+              openAccount(card.accountId)
+            } label: {
+              bankRow(
+                name: card.name,
+                caption: environment.language("account.kind.card", table: AccountText.table),
                 amount: "−" + environment.money.rounded(card.debtE4, currency: card.currency),
                 symbol: "creditcard", negative: true)
             }.buttonStyle(.plain)
@@ -162,7 +168,8 @@ struct BankScreen: View {
           .padding(.horizontal, BankScreenMetrics.rowHorizontal)
           .overlay(alignment: .bottom) {
             if index < conditionRows.count - 1 {
-              Rectangle().fill(theme.borderHairline).frame(height: 1).padding(.horizontal, BankScreenMetrics.rowHorizontal)
+              Rectangle().fill(theme.borderHairline).frame(height: 1).padding(
+                .horizontal, BankScreenMetrics.rowHorizontal)
             }
           }
         }
@@ -174,7 +181,8 @@ struct BankScreen: View {
           let words = BankText.insuranceLines(insurance, environment)
           Text(verbatim: words[1]).appFont(.system(size: 14, weight: .medium))
             .foregroundStyle(insurance.isOver ? theme.statusNegative : theme.contentPrimary)
-          Text(verbatim: words[2]).appFont(.system(size: 12)).foregroundStyle(theme.contentSecondary)
+          Text(verbatim: words[2]).appFont(.system(size: 12)).foregroundStyle(
+            theme.contentSecondary)
         }
         .monospacedDigit()
         .frame(maxWidth: .infinity, minHeight: BankScreenMetrics.rowHeight, alignment: .leading)
@@ -203,23 +211,30 @@ struct BankScreen: View {
         Text(verbatim: t("bank.screen.noAccounts")).secondaryInk().padding(15)
       }
       ForEach(Array(nonDebtAccounts.enumerated()), id: \.element.account.id) { index, line in
-        Button { openAccount(line.account.id) } label: {
-          bankRow(name: line.account.name,
-            caption: environment.language("account.kind.\(line.account.kind.rawValue)", table: AccountText.table),
+        Button {
+          openAccount(line.account.id)
+        } label: {
+          bankRow(
+            name: line.account.name,
+            caption: environment.language(
+              "account.kind.\(line.account.kind.rawValue)", table: AccountText.table),
             amount: line.totalRub.map { environment.money.rounded($0) } ?? "—",
             symbol: line.account.kind == .card ? "creditcard" : "wallet", negative: false)
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
           if index < nonDebtAccounts.count - 1 {
-            Rectangle().fill(theme.borderHairline).frame(height: 1).padding(.horizontal, BankScreenMetrics.rowHorizontal)
+            Rectangle().fill(theme.borderHairline).frame(height: 1).padding(
+              .horizontal, BankScreenMetrics.rowHorizontal)
           }
         }
       }
     }.bankSurface(theme)
   }
 
-  private func bankRow(name: String, caption: String, amount: String, symbol: String, negative: Bool) -> some View {
+  private func bankRow(
+    name: String, caption: String, amount: String, symbol: String, negative: Bool
+  ) -> some View {
     HStack(spacing: BankScreenMetrics.iconGap) {
       Image(systemName: symbol).appFont(.system(size: 16))
         .foregroundStyle(theme.accentDefault).frame(width: 32, height: 32)
@@ -253,19 +268,27 @@ struct BankScreen: View {
     for line in lines {
       let id = line.account.id
       for limit in report.limits(of: id) {
-        rows.append(ConditionRow(title: BankText.kindName(limit.kind, environment),
-          detail: BankText.limitLine(limit, environment)))
+        rows.append(
+          ConditionRow(
+            title: BankText.kindName(limit.kind, environment),
+            detail: BankText.limitLine(limit, environment)))
       }
       if let service = report.service(of: id) {
-        rows.append(ConditionRow(title: t("bank.service.title"),
-          detail: BankText.serviceLines(service, environment).joined(separator: " · ")))
+        rows.append(
+          ConditionRow(
+            title: t("bank.service.title"),
+            detail: BankText.serviceLines(service, environment).joined(separator: " · ")))
       }
       if let conditions = snapshot.dataset.bankData.conditions(account: id),
-        let minimum = conditions.minBalanceE4 {
+        let minimum = conditions.minBalanceE4
+      {
         let balance = line.keys.first { $0.key.currency == conditions.currency }?.balance
-        rows.append(ConditionRow(title: t("bank.cond.minBalance"),
-          detail: BankText.minBalanceLine(balanceE4: balance, minimumE4: minimum,
-            currency: conditions.currency, environment)))
+        rows.append(
+          ConditionRow(
+            title: t("bank.cond.minBalance"),
+            detail: BankText.minBalanceLine(
+              balanceE4: balance, minimumE4: minimum,
+              currency: conditions.currency, environment)))
       }
     }
     return rows
@@ -287,15 +310,18 @@ struct BankScreen: View {
 private extension View {
   func bankSurface(_ theme: AppThemeColors) -> some View {
     background(theme.surfaceCard, in: .rect(cornerRadius: StyleMetrics.cardRadius))
-      .overlay { RoundedRectangle(cornerRadius: StyleMetrics.cardRadius).strokeBorder(theme.borderCard, lineWidth: StyleMetrics.cardBorder) }
+      .overlay {
+        RoundedRectangle(cornerRadius: StyleMetrics.cardRadius).strokeBorder(
+          theme.borderCard, lineWidth: StyleMetrics.cardBorder)
+      }
   }
 }
 
 enum BankScreenMetrics {
-  static let rowHeight: CGFloat = 60 // Figma 59:27671.
-  static let rowHorizontal: CGFloat = 15 // Figma 59:27652.
-  static let rowGap: CGFloat = 3 // Figma 59:27657 and 59:27658.
-  static let iconGap: CGFloat = 12 // Figma 59:27652 and 59:27657.
-  static let sectionGap: CGFloat = 12 // Figma 59:27670.
-  static let headingGap: CGFloat = 8 // Figma 59:27650 and 59:27651.
+  static let rowHeight: CGFloat = 60  // Figma 59:27671.
+  static let rowHorizontal: CGFloat = 15  // Figma 59:27652.
+  static let rowGap: CGFloat = 3  // Figma 59:27657 and 59:27658.
+  static let iconGap: CGFloat = 12  // Figma 59:27652 and 59:27657.
+  static let sectionGap: CGFloat = 12  // Figma 59:27670.
+  static let headingGap: CGFloat = 8  // Figma 59:27650 and 59:27651.
 }

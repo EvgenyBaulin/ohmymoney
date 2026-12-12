@@ -24,12 +24,14 @@ struct EntryLinkedSettings: View {
           FieldMenu(
             selection: Binding(
               get: { environment.entryFirstPurchase }, set: { environment.entryFirstPurchase = $0 }),
-            title: t(environment.entryFirstPurchase == .card
-              ? "settings.entry.firstPurchase.card" : "settings.entry.firstPurchase.account"),
+            title: t(
+              environment.entryFirstPurchase == .card
+                ? "settings.entry.firstPurchase.card" : "settings.entry.firstPurchase.account"),
             label: t("settings.entry.firstPurchase"), plated: true
           ) {
             Text(verbatim: t("settings.entry.firstPurchase.card")).tag(FirstPurchasePayment.card)
-            Text(verbatim: t("settings.entry.firstPurchase.account")).tag(FirstPurchasePayment.account)
+            Text(verbatim: t("settings.entry.firstPurchase.account")).tag(
+              FirstPurchasePayment.account)
           }
           .fixedSizeUnlessLargeText()
           .accessibilityIdentifier("settings.entry.firstPurchase")
@@ -40,7 +42,8 @@ struct EntryLinkedSettings: View {
             get: { environment.entryFirstPurchase }, set: { environment.entryFirstPurchase = $0 })
         ) {
           Text(verbatim: t("settings.entry.firstPurchase.card")).tag(FirstPurchasePayment.card)
-          Text(verbatim: t("settings.entry.firstPurchase.account")).tag(FirstPurchasePayment.account)
+          Text(verbatim: t("settings.entry.firstPurchase.account")).tag(
+            FirstPurchasePayment.account)
         } label: {
           Text(verbatim: t("settings.entry.firstPurchase"))
         }

@@ -31,11 +31,14 @@ public struct AccountBalanceChart: Hashable, Sendable {
     for day in today...dayCount {
       let share = Decimal(day - today) / Decimal(dayCount - today)
       func interpolate(_ target: AmountE4) -> AmountE4 {
-        let raw = Decimal(start.middle.raw) + (Decimal(target.raw) - Decimal(start.middle.raw)) * share
+        let raw =
+          Decimal(start.middle.raw) + (Decimal(target.raw) - Decimal(start.middle.raw)) * share
         return AmountE4(raw: (try? DecimalMath.int64(rounding: raw)) ?? start.middle.raw)
       }
-      projection.append(Point(day: day, middle: interpolate(end.middle),
-        low: interpolate(end.low), high: interpolate(end.high)))
+      projection.append(
+        Point(
+          day: day, middle: interpolate(end.middle),
+          low: interpolate(end.low), high: interpolate(end.high)))
     }
   }
 
@@ -56,8 +59,10 @@ public struct AccountBalanceChart: Hashable, Sendable {
       var values: [AmountE4] = []
       var complete = !lines.isEmpty
       for line in lines {
-        guard let value = day == today.day ? line.flows.now : balances.balance(line.key, at: instant),
-          let rate = combined ? (line.key.currency == .rub ? Decimal(1) : rates[line.key.currency]) : Decimal(1)
+        guard
+          let value = day == today.day ? line.flows.now : balances.balance(line.key, at: instant),
+          let rate = combined
+            ? (line.key.currency == .rub ? Decimal(1) : rates[line.key.currency]) : Decimal(1)
         else { complete = false; break }
         guard let converted = try? AmountE4(decimal: value.decimal * rate) else {
           complete = false
@@ -73,14 +78,20 @@ public struct AccountBalanceChart: Hashable, Sendable {
     for line in lines {
       if let band = combined ? line.balanceRub : line.balance {
         let correction = combined ? line.internalTransfersAheadRub : .zero
-        bands.append(.init(low: band.low - correction, middle: band.middle - correction,
-          high: band.high - correction))
+        bands.append(
+          .init(
+            low: band.low - correction, middle: band.middle - correction,
+            high: band.high - correction))
       }
     }
-    let end: AccountForecast.Band? = bands.isEmpty ? nil : .init(
-      low: AmountE4.sum(bands.map(\.low)), middle: AmountE4.sum(bands.map(\.middle)),
-      high: AmountE4.sum(bands.map(\.high)))
-    return AccountBalanceChart(actual: actual, today: today.day,
+    let end: AccountForecast.Band? =
+      bands.isEmpty
+      ? nil
+      : .init(
+        low: AmountE4.sum(bands.map(\.low)), middle: AmountE4.sum(bands.map(\.middle)),
+        high: AmountE4.sum(bands.map(\.high)))
+    return AccountBalanceChart(
+      actual: actual, today: today.day,
       dayCount: forecast.through.day, end: end)
   }
 }

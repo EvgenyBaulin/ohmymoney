@@ -20,8 +20,11 @@ final class NeutralControlStyleTests: XCTestCase {
   func testAccountActionsBypassNativeBorderedStyles() throws {
     try assertNeutralControls(
       AccountActionRow(actions: [
-        .init(id: "synthetic.transfer", title: "Synthetic transfer", symbol: "arrow.left.arrow.right", run: {}),
-        .init(id: "synthetic.reconcile", title: "Synthetic reconcile", symbol: "checkmark", run: {}),
+        .init(
+          id: "synthetic.transfer", title: "Synthetic transfer", symbol: "arrow.left.arrow.right",
+          run: {}),
+        .init(
+          id: "synthetic.reconcile", title: "Synthetic reconcile", symbol: "checkmark", run: {}),
       ]),
       expected: [("Synthetic transfer", "AXButton"), ("Synthetic reconcile", "AXButton")],
       // The transfer action is the accent one on purpose; only the quiet one wears the plate.
@@ -31,13 +34,15 @@ final class NeutralControlStyleTests: XCTestCase {
   func testFieldMenuUsesNeutralPlateWithoutPlatedFlag() throws {
     try assertNeutralControls(
       HStack(spacing: 20) {
-        FieldMenu(selection: .constant(1), title: "First", label: "Synthetic first", plated: false) {
+        FieldMenu(selection: .constant(1), title: "First", label: "Synthetic first", plated: false)
+        {
           Text("First").tag(1)
         }
-        FieldMenu(selection: .constant(2), title: "Second", label: "Synthetic second", plated: true) {
+        FieldMenu(selection: .constant(2), title: "Second", label: "Synthetic second", plated: true)
+        {
           Text("Second").tag(2)
         }
-      }, // A SwiftUI menu publishes no accessibility children to this walk, so only the plates
+      },  // A SwiftUI menu publishes no accessibility children to this walk, so only the plates
       // are measured.
       expected: [])
   }
@@ -65,7 +70,8 @@ final class NeutralControlStyleTests: XCTestCase {
       if object.responds(to: NSSelectorFromString("accessibilityLabel")),
         object.responds(to: NSSelectorFromString("accessibilityRole")),
         let label = object.value(forKey: "accessibilityLabel") as? String,
-        let role = object.value(forKey: "accessibilityRole") as? String {
+        let role = object.value(forKey: "accessibilityRole") as? String
+      {
         elements.append((label, role))
       }
       if object.responds(to: NSSelectorFromString("accessibilityChildren")) {
@@ -86,7 +92,8 @@ final class NeutralControlStyleTests: XCTestCase {
         guard let pixel = bitmap.colorAt(x: x, y: y) else { continue }
         if abs(pixel.redComponent - color.redComponent) < 0.02,
           abs(pixel.greenComponent - color.greenComponent) < 0.02,
-          abs(pixel.blueComponent - color.blueComponent) < 0.02 {
+          abs(pixel.blueComponent - color.blueComponent) < 0.02
+        {
           matches[x < bitmap.pixelsWide / 2 ? 0 : 1] += 1
         }
       }
@@ -98,13 +105,14 @@ final class NeutralControlStyleTests: XCTestCase {
   func testAutomaticAndExplicitButtonsUseNeutralPlateInInactiveWindow() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let theme = AppThemeColors.fallback
-    let host = NSHostingView(rootView:
-      HStack(spacing: 20) {
-        Button("Automatic action") {}.accessibilityLabel("Automatic action")
-        Button("Row action") {}.buttonStyle(.rowAction).accessibilityLabel("Row action")
-      }
-      .padding(20)
-      .themed(theme, accent: .theme)
+    let host = NSHostingView(
+      rootView:
+        HStack(spacing: 20) {
+          Button("Automatic action") {}.accessibilityLabel("Automatic action")
+          Button("Row action") {}.buttonStyle(.rowAction).accessibilityLabel("Row action")
+        }
+        .padding(20)
+        .themed(theme, accent: .theme)
     )
     let window = NSWindow(
       contentRect: NSRect(x: 0, y: 0, width: 400, height: 100),
@@ -121,7 +129,8 @@ final class NeutralControlStyleTests: XCTestCase {
     func walk(_ value: Any) {
       guard let object = value as? NSObject else { return }
       if object.responds(to: NSSelectorFromString("accessibilityLabel")),
-        let label = object.value(forKey: "accessibilityLabel") as? String {
+        let label = object.value(forKey: "accessibilityLabel") as? String
+      {
         labels.append(label)
       }
       if object.responds(to: NSSelectorFromString("accessibilityChildren")) {
@@ -141,7 +150,8 @@ final class NeutralControlStyleTests: XCTestCase {
         guard let color = bitmap.colorAt(x: x, y: y) else { continue }
         if abs(color.redComponent - expected.redComponent) < 0.02,
           abs(color.greenComponent - expected.greenComponent) < 0.02,
-          abs(color.blueComponent - expected.blueComponent) < 0.02 {
+          abs(color.blueComponent - expected.blueComponent) < 0.02
+        {
           matches[x < bitmap.pixelsWide / 2 ? 0 : 1] += 1
         }
       }

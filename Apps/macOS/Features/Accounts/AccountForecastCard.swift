@@ -16,7 +16,8 @@ struct AccountForecastCard: View {
 
   var body: some View {
     ComputedBlock(
-      title: isBanner || showsChart ? nil : AccountForecastText.title(through: through, environment),
+      title: isBanner || showsChart
+        ? nil : AccountForecastText.title(through: through, environment),
       state: state, emptyReason: t("account.forecast.notCounted"),
       retry: { compute.retry(ComputeStep.data) }
     ) { model in
@@ -315,20 +316,27 @@ private struct AccountProjectionLines: View {
       ForEach(model.lines.filter { $0.status == .ready }, id: \.key) { line in
         if let end = line.balance, let snapshot = compute.snapshot {
           HStack {
-            Text(verbatim: environment.language("accounts.forecast.monthEnd", table: AccountText.table))
-              .appFont(.system(size: 14, weight: .semibold))
+            Text(
+              verbatim: environment.language("accounts.forecast.monthEnd", table: AccountText.table)
+            )
+            .appFont(.system(size: 14, weight: .semibold))
             Spacer()
-            Text(verbatim: "≈ " + environment.money.rounded(end.middle, currency: line.key.currency))
-              .appFont(.system(size: 12)).monospacedDigit().foregroundStyle(theme.contentSecondary)
+            Text(
+              verbatim: "≈ " + environment.money.rounded(end.middle, currency: line.key.currency)
+            )
+            .appFont(.system(size: 12)).monospacedDigit().foregroundStyle(theme.contentSecondary)
           }
-          AccountBalancePlot(model: AccountBalanceChart.build(
-            balances: snapshot.planning.accounts.balances,
-            forecast: snapshot.accountPlan.knownBalances(), accountIds: [line.key.accountId],
-            rates: snapshot.planning.rubPerUnit, calendar: environment.calendar,
-            currency: line.key.currency), compact: true)
-          Text(verbatim: AccountForecastText.pair(line, showsCurrency: false, environment).range
-            ?? environment.language("accounts.forecast.known", table: AccountText.table))
-            .appFont(.system(size: 11)).monospacedDigit().foregroundStyle(theme.contentSecondary)
+          AccountBalancePlot(
+            model: AccountBalanceChart.build(
+              balances: snapshot.planning.accounts.balances,
+              forecast: snapshot.accountPlan.knownBalances(), accountIds: [line.key.accountId],
+              rates: snapshot.planning.rubPerUnit, calendar: environment.calendar,
+              currency: line.key.currency), compact: true)
+          Text(
+            verbatim: AccountForecastText.pair(line, showsCurrency: false, environment).range
+              ?? environment.language("accounts.forecast.known", table: AccountText.table)
+          )
+          .appFont(.system(size: 11)).monospacedDigit().foregroundStyle(theme.contentSecondary)
         }
       }
     }
@@ -343,13 +351,18 @@ struct AccountsSummaryProjection: View {
   let accountIds: Set<UUID>
 
   var body: some View {
-    ComputedBlock(title: nil, state: state, style: .plain,
-      retry: { compute.retry(ComputeStep.forecast) }) { model in
+    ComputedBlock(
+      title: nil, state: state, style: .plain,
+      retry: { compute.retry(ComputeStep.forecast) }
+    ) { model in
       VStack(alignment: .leading, spacing: 6) {
         HStack {
-          Text(verbatim: environment.format("accounts.forecast.remaining", table: AccountText.table,
-            environment.dates.dayAndMonth(model.through)))
-            .appFont(.system(size: 13, weight: .semibold))
+          Text(
+            verbatim: environment.format(
+              "accounts.forecast.remaining", table: AccountText.table,
+              environment.dates.dayAndMonth(model.through))
+          )
+          .appFont(.system(size: 13, weight: .semibold))
           Spacer()
           Text(verbatim: environment.language("accounts.forecast.basis", table: AccountText.table))
             .appFont(.system(size: 11)).foregroundStyle(theme.contentSecondary)
@@ -358,9 +371,12 @@ struct AccountsSummaryProjection: View {
           Text(verbatim: "≈ " + environment.money.rounded(total.middle, currency: total.currency))
             .appFont(.system(size: 24, weight: .bold)).monospacedDigit()
         }
-        Text(verbatim: environment.format("accounts.forecast.current", table: AccountText.table,
-          environment.money.rounded(model.moneyNow)))
-          .appFont(.system(size: 11)).foregroundStyle(theme.contentSecondary).monospacedDigit()
+        Text(
+          verbatim: environment.format(
+            "accounts.forecast.current", table: AccountText.table,
+            environment.money.rounded(model.moneyNow))
+        )
+        .appFont(.system(size: 11)).foregroundStyle(theme.contentSecondary).monospacedDigit()
         ViewThatFits(in: .horizontal) {
           HStack(alignment: .top, spacing: AccountsMetrics.summaryChartGap) {
             plot.frame(width: AccountsMetrics.summaryChartWidth)
@@ -376,16 +392,20 @@ struct AccountsSummaryProjection: View {
     .padding(AccountsMetrics.summaryPadding)
     .padding(StyleMetrics.cardBorder)
     .background(theme.surfaceCard, in: .rect(cornerRadius: StyleMetrics.cardRadius))
-    .overlay { RoundedRectangle(cornerRadius: StyleMetrics.cardRadius).strokeBorder(theme.borderCard, lineWidth: StyleMetrics.cardBorder) }
+    .overlay {
+      RoundedRectangle(cornerRadius: StyleMetrics.cardRadius).strokeBorder(
+        theme.borderCard, lineWidth: StyleMetrics.cardBorder)
+    }
     .accessibilityIdentifier("accounts.summary.forecast")
   }
 
   @ViewBuilder private var plot: some View {
     if let snapshot = compute.snapshot, let remainder = compute.states.forecast.value {
-      AccountBalancePlot(model: AccountBalanceChart.build(
-        balances: snapshot.planning.accounts.balances,
-        forecast: snapshot.accountPlan.forecast(remainder: remainder), accountIds: accountIds,
-        rates: snapshot.planning.rubPerUnit, calendar: environment.calendar, combined: true))
+      AccountBalancePlot(
+        model: AccountBalanceChart.build(
+          balances: snapshot.planning.accounts.balances,
+          forecast: snapshot.accountPlan.forecast(remainder: remainder), accountIds: accountIds,
+          rates: snapshot.planning.rubPerUnit, calendar: environment.calendar, combined: true))
     }
   }
 
@@ -399,7 +419,10 @@ struct AccountsSummaryProjection: View {
             .foregroundStyle(theme.contentSecondary)
           Text(verbatim: "→ ≈ " + environment.money.rounded(line.middle, currency: line.currency))
             .appFont(.system(size: 12, weight: .semibold))
-            .foregroundStyle(line.middle < .zero ? theme.statusNegative : line.middle > line.now ? theme.statusPositive : theme.contentPrimary)
+            .foregroundStyle(
+              line.middle < .zero
+                ? theme.statusNegative
+                : line.middle > line.now ? theme.statusPositive : theme.contentPrimary)
         }.appFont(.system(size: 12)).monospacedDigit()
       }
     }
@@ -407,14 +430,17 @@ struct AccountsSummaryProjection: View {
 
   private var knownLines: [BalanceForecastModel.Line] {
     guard let snapshot = compute.snapshot else { return [] }
-    return BalanceForecastModel(forecast: snapshot.accountPlan.knownBalances(), accountIds: Array(accountIds)).lines
+    return BalanceForecastModel(
+      forecast: snapshot.accountPlan.knownBalances(), accountIds: Array(accountIds)
+    ).lines
   }
 
   private var state: BlockState<BalanceForecastModel> {
     compute.states.forecast.flatMap { remainder, at in
       guard let snapshot = compute.snapshot else { return .calculating }
       let model = BalanceForecastModel(
-        forecast: snapshot.accountPlan.forecast(remainder: remainder), accountIds: Array(accountIds))
+        forecast: snapshot.accountPlan.forecast(remainder: remainder), accountIds: Array(accountIds)
+      )
       return model.totals.isEmpty ? .notEnoughData : .ready(model, at: at)
     }
   }
@@ -432,24 +458,38 @@ struct AccountBalancePlot: View {
       Chart {
         if !compact {
           ForEach(model.projection, id: \.day) { point in
-            AreaMark(x: .value("Day", point.day), yStart: .value("Low", point.low.raw), yEnd: .value("High", point.high.raw))
-              .foregroundStyle(theme.accentTintStrong)
+            AreaMark(
+              x: .value("Day", point.day), yStart: .value("Low", point.low.raw),
+              yEnd: .value("High", point.high.raw)
+            )
+            .foregroundStyle(theme.accentTintStrong)
           }
         }
         if compact {
           ForEach(model.actual + model.projection.dropFirst(), id: \.day) { point in
-            AreaMark(x: .value("Day", point.day), yStart: .value("Baseline", baseline), yEnd: .value("Balance", point.middle.raw))
-              .foregroundStyle(theme.accentTint)
+            AreaMark(
+              x: .value("Day", point.day), yStart: .value("Baseline", baseline),
+              yEnd: .value("Balance", point.middle.raw)
+            )
+            .foregroundStyle(theme.accentTint)
           }
         }
         ForEach(model.actual, id: \.day) { point in
-          LineMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw), series: .value("Series", "actual"))
-            .foregroundStyle(theme.accentDefault).lineStyle(StrokeStyle(lineWidth: compact ? 2 : 3))
+          LineMark(
+            x: .value("Day", point.day), y: .value("Balance", point.middle.raw),
+            series: .value("Series", "actual")
+          )
+          .foregroundStyle(theme.accentDefault).lineStyle(StrokeStyle(lineWidth: compact ? 2 : 3))
         }
         ForEach(model.projection, id: \.day) { point in
-          LineMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw), series: .value("Series", "projection"))
-            .foregroundStyle(theme.accentDefault)
-            .lineStyle(StrokeStyle(lineWidth: compact ? 2 : 3, dash: compact ? [] : ChartSeriesStyle.projection.dash))
+          LineMark(
+            x: .value("Day", point.day), y: .value("Balance", point.middle.raw),
+            series: .value("Series", "projection")
+          )
+          .foregroundStyle(theme.accentDefault)
+          .lineStyle(
+            StrokeStyle(
+              lineWidth: compact ? 2 : 3, dash: compact ? [] : ChartSeriesStyle.projection.dash))
           if !compact && (point.day % 5 == 1 || point.day == model.dayCount) {
             PointMark(x: .value("Day", point.day), y: .value("Balance", point.middle.raw))
               .symbol(.diamond).symbolSize(50).foregroundStyle(theme.accentDefault)
@@ -477,7 +517,9 @@ struct AccountBalancePlot: View {
               }
             }.padding(.vertical, 6)
           } else {
-            VStack { Spacer(); Rectangle().fill(theme.borderHairline).frame(height: 1) }
+            VStack {
+              Spacer(); Rectangle().fill(theme.borderHairline).frame(height: 1)
+            }
           }
         }
       }
@@ -488,17 +530,22 @@ struct AccountBalancePlot: View {
           ForEach([1, 6, 11, 16, 21, 26, model.dayCount], id: \.self) { day in
             Text(verbatim: String(day)).frame(maxWidth: .infinity)
           }
-        }.appFont(.system(size: AccountsMetrics.plotCaption)).foregroundStyle(theme.contentSecondary)
-          .frame(height: AccountsMetrics.plotCaptionHeight)
+        }.appFont(.system(size: AccountsMetrics.plotCaption)).foregroundStyle(
+          theme.contentSecondary
+        )
+        .frame(height: AccountsMetrics.plotCaptionHeight)
         HStack(spacing: AccountsMetrics.plotLegendGap) {
           legend("accounts.chart.actual", dashed: false)
           legend("accounts.chart.projection", dashed: true)
           HStack(spacing: AccountsMetrics.plotLegendWordGap) {
             Rectangle().fill(theme.accentTintStrong).frame(width: 14.4, height: 12)
-            Text(verbatim: environment.language("accounts.chart.interval", table: AccountText.table))
+            Text(
+              verbatim: environment.language("accounts.chart.interval", table: AccountText.table))
           }
-        }.appFont(.system(size: AccountsMetrics.plotCaption)).foregroundStyle(theme.contentSecondary)
-          .frame(height: AccountsMetrics.plotCaptionHeight)
+        }.appFont(.system(size: AccountsMetrics.plotCaption)).foregroundStyle(
+          theme.contentSecondary
+        )
+        .frame(height: AccountsMetrics.plotCaptionHeight)
       }
     }
     .padding(compact ? 0 : AccountsMetrics.plotPadding)
@@ -506,12 +553,17 @@ struct AccountBalancePlot: View {
 
   private func legend(_ key: String, dashed: Bool) -> some View {
     HStack(spacing: AccountsMetrics.plotLegendWordGap) {
-      ChartSampleLine().stroke(theme.accentDefault,
-        style: StrokeStyle(lineWidth: 3, dash: dashed ? ChartSeriesStyle.projection.dash : []))
-        .frame(width: dashed ? 36 : 31.2, height: 12)
-        .overlay {
-          if dashed { Image(systemName: "diamond").appFont(.system(size: 10)).foregroundStyle(theme.accentDefault) }
+      ChartSampleLine().stroke(
+        theme.accentDefault,
+        style: StrokeStyle(lineWidth: 3, dash: dashed ? ChartSeriesStyle.projection.dash : [])
+      )
+      .frame(width: dashed ? 36 : 31.2, height: 12)
+      .overlay {
+        if dashed {
+          Image(systemName: "diamond").appFont(.system(size: 10)).foregroundStyle(
+            theme.accentDefault)
         }
+      }
       Text(verbatim: environment.language(key, table: AccountText.table))
     }
   }
@@ -547,9 +599,12 @@ private struct AccountForecastBanner: View {
           .appFont(.system(size: 12)).foregroundStyle(theme.contentSecondary)
         ForEach(AccountForecastText.pairs(model.lines, environment), id: \.id) { pair in
           if let middle = pair.middle {
-            Text(verbatim: environment.format("accounts.forecast.remaining", table: AccountText.table,
-              environment.dates.dayAndMonth(model.through)) + " " + middle)
-              .appFont(.system(size: 24, weight: .bold)).monospacedDigit()
+            Text(
+              verbatim: environment.format(
+                "accounts.forecast.remaining", table: AccountText.table,
+                environment.dates.dayAndMonth(model.through)) + " " + middle
+            )
+            .appFont(.system(size: 24, weight: .bold)).monospacedDigit()
           }
         }
       }

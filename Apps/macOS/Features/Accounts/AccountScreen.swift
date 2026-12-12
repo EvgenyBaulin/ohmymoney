@@ -604,9 +604,12 @@ struct AccountScreen: View {
   }
 
   private var recentOperations: some View {
-    AccountRecentOperations(history: history, accountIds: [accountId], actions: actions) { transfer, fee in
-      sheet = .transfer(TransferForm(editing: transfer, fee: fee?.transaction.amountE4,
-        calendar: environment.calendar))
+    AccountRecentOperations(history: history, accountIds: [accountId], actions: actions) {
+      transfer, fee in
+      sheet = .transfer(
+        TransferForm(
+          editing: transfer, fee: fee?.transaction.amountE4,
+          calendar: environment.calendar))
     }
   }
 
@@ -695,14 +698,19 @@ struct AccountScreen: View {
         run: { if let account { sheet = .edit(account) } }),
     ]
     let extras: [AccountActionRow.Action] = [
-      .init(id: "account.payment", title: t("account.header.payment"), symbol: "plus", run: {
-        paymentSheet = AccountPaymentsBlock.newPaymentSheet(
-          on: accountId, accounts: compute.snapshot?.dataset.paymentMethods ?? [],
-          defaultCurrency: environment.defaultCurrency, today: environment.today)
-      }),
-      .init(id: "account.statement", title: t("account.header.statement"), symbol: "square.and.arrow.down", run: {
-        environment.statementImportRequest = StatementImportRequest(urls: [])
-      }),
+      .init(
+        id: "account.payment", title: t("account.header.payment"), symbol: "plus",
+        run: {
+          paymentSheet = AccountPaymentsBlock.newPaymentSheet(
+            on: accountId, accounts: compute.snapshot?.dataset.paymentMethods ?? [],
+            defaultCurrency: environment.defaultCurrency, today: environment.today)
+        }),
+      .init(
+        id: "account.statement", title: t("account.header.statement"),
+        symbol: "square.and.arrow.down",
+        run: {
+          environment.statementImportRequest = StatementImportRequest(urls: [])
+        }),
     ]
     let ordered = [all[1]] + extras + [all[0]]
     return hasBalance ? ordered : ordered.filter { $0.id != "account.reconcile" }

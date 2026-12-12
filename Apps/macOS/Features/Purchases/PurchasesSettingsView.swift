@@ -133,12 +133,14 @@ struct PurchasesSettingsView: View {
               flag(\.pauseEnabled), id: "pause")
             SettingsCardRow(title: t("purchases.settings.threshold"), compact: true) {
               HStack(spacing: 8) {
-                Text(verbatim: PurchasesText.f(
-                  "purchases.settings.thresholdValue", environment,
-                  PurchasesText.percent(values.pausePercent, environment)))
-                  .appFont(AppFont.system(size: 13, weight: .semibold))
-                  .monospacedDigit()
-                  .foregroundStyle(theme.accentContent)
+                Text(
+                  verbatim: PurchasesText.f(
+                    "purchases.settings.thresholdValue", environment,
+                    PurchasesText.percent(values.pausePercent, environment))
+                )
+                .appFont(AppFont.system(size: 13, weight: .semibold))
+                .monospacedDigit()
+                .foregroundStyle(theme.accentContent)
                 Stepper("", value: pausePercent, in: 5...100, step: 5).labelsHidden()
                   .accessibilityIdentifier("settings.purchases.pausePercent")
               }
