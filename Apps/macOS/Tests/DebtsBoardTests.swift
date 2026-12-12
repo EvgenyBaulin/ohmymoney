@@ -130,6 +130,34 @@ final class DebtsBoardTests: XCTestCase {
     XCTAssertEqual(board.rows(columns: 1).map(\.id), [[.iOwe], [.owedToMe], [.instalments]])
   }
 
+  func testDebtTypesChooseSeparateWideSectionsWithoutChangingPhoneGroups() throws {
+    var overview = DebtsFigmaBoard.overview
+    let instalment = Debt(direction: .iOwe, type: .installment, name: "Synthetic instalment")
+    overview.iOwe = [
+      DebtsFigmaBoard.line(
+        instalment, borrowed: 100, balance: 80, next: DateOnly(year: 2026, month: 12, day: 5)),
+      overview.iOwe[2],
+    ]
+    let board = DebtsBoard(overview: overview, people: [DebtsFigmaBoard.anna])
+    XCTAssertEqual(board.groups.map(\.kind), [.iOwe, .owedToMe, .instalments])
+    XCTAssertEqual(board.groups[0].cards.map(\.selection), [.debt(DebtsFigmaBoard.credit.id)])
+    XCTAssertEqual(board.groups[1].cards.map(\.selection), [.person(DebtsFigmaBoard.anna.id)])
+    XCTAssertEqual(board.groups[2].cards.map(\.selection), [.debt(instalment.id)])
+    XCTAssertEqual(board.groups[2].cards.first?.labelKey, "debts.badge.instalment")
+    XCTAssertEqual(board.phoneGroups.first?.cards.count, 2)
+    XCTAssertEqual(board.rows(columns: 2).map(\.id), [[.iOwe], [.owedToMe, .instalments]])
+  }
+
+  func testSecondarySectionsShareColumnsEvenWithMultipleCards() {
+    var board = DebtsFigmaBoard.board
+    let person = board.groups[1].cards[0]
+    let plan = board.groups[2].cards[0]
+    board.groups[1] = DebtsBoard.Group(kind: .owedToMe, cards: [person, person])
+    board.groups[2] = DebtsBoard.Group(kind: .instalments, cards: [plan, plan])
+    XCTAssertEqual(board.rows(columns: 2).map(\.id), [[.iOwe], [.owedToMe, .instalments]])
+    XCTAssertEqual(board.rows(columns: 1).map(\.id), [[.iOwe], [.owedToMe], [.instalments]])
+  }
+
   func testAClosedGroupNeverSharesARow() {
     var board = DebtsFigmaBoard.board
     let closed = DebtsBoard.card(
@@ -402,6 +430,25 @@ final class DebtsBoardTests: XCTestCase {
     }
     let ladder = try frame(of: "debts.ladder.card", in: window)
     XCTAssertEqual(ladder.width, 440 - 2 * side, accuracy: 1.5)
+  }
+
+  func testPhoneBlockOrderMatchesTheFrame() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    for width in [CGFloat(375), CGFloat(440)] {
+      let window = show(width: width, height: 1_600)
+      let summary = try frame(of: "debts.summary", in: window)
+      let cards = DebtsFigmaBoard.board.phoneGroups.flatMap(\.cards)
+      var previous = summary
+      for card in cards {
+        let current = try frame(of: DebtsBoardCard.identifier(of: card.selection), in: window)
+        XCTAssertLessThan(current.maxY, previous.minY)
+        XCTAssertEqual(current.minX, summary.minX, accuracy: 1)
+        previous = current
+      }
+      let ladder = try frame(of: "debts.ladder.card", in: window)
+      XCTAssertLessThan(ladder.maxY, previous.minY)
+      XCTAssertNotNil(lookUp("debts.new", in: window))
+    }
   }
 
   /// «Закрытые» stays folded until its name is pressed: closed debts pile up over the years, and

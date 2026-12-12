@@ -103,7 +103,7 @@ PYENV_MARKER := $(PYENV)/pandas.ok
 # were downloaded (SourcePackages) stay shared. `REUSE_BUILD=1` builds incrementally in the
 # folders of before, for debugging by hand. The goals that open the app (`run`, `sample`, `demo`,
 # `bench-app`) are left incremental: the app they open lives in the build folder.
-FRESH_GOALS := build test test-one test-ui test-solo test-slow test-core test-db bench build-ios test-ios \
+FRESH_GOALS := smoke-store-ios coverage build test test-one test-ui test-solo test-slow test-core test-db bench build-ios test-ios \
 	    test-rust build-core-rust \
 	    run-ios build-appstore check-appstore-clean archive-appstore archive-appstore-ios upload-appstore upload-appstore-ios eval-model eval-forecast migration-dry-run \
 	    verify verify-full
@@ -119,7 +119,7 @@ $(filter-out $(firstword $(GOALS)),$(GOALS)):
 	@:
 else
 
-.PHONY: all generate build-dir build run test test-core test-db test-ui test-zones check-test-zones fmt lint verify test-one eval-model eval-forecast migration-dry-run \
+.PHONY: smoke-store-ios coverage all generate build-dir build run test test-core test-db test-ui test-zones check-test-zones fmt lint verify test-one eval-model eval-forecast migration-dry-run \
 	    verify-full verify-first test-solo test-slow drop-package-builds check-offline packages check-core-linux check-build-warnings \
 	    check-core-purity check-toolchain check-warnings check-scripts check-chart-double check-privacy check-environment check-geometry check-stale check-attribution check-native check-glass check-fonts check-names check-ci check-log-names check-strings ci-checks hooks clean install \
 	    archive-appstore build-appstore check-appstore-clean release-local release-check sample sample-large demo \
@@ -191,6 +191,17 @@ build-ios: generate
 	@mkdir -p $(LOGS)
 	set -o pipefail; $(IOS_XCB) -configuration Debug -destination 'generic/platform=iOS Simulator' build \
 	    2>&1 | tee $(LOGS)/build-ios.log
+
+# Fresh AppStore simulator install and two launches; IPAD=1 selects an iPad clone.
+smoke-store-ios: generate
+	@DERIVED="$(DERIVED)" LOGS="$(LOGS)" SPM_PKGS="$(SPM_PKGS)" IOS_SIM="$(IOS_SIM)" scripts/smoke-store-ios.sh
+
+# Line coverage and the 15 least covered sources; COVERAGE_ONLY=core|db|mac|ios.
+# Intentionally outside verify: this runs the whole application test targets.
+coverage: generate check-toolchain
+	@DERIVED="$(DERIVED)" SPM_SCRATCH="$(SPM_SCRATCH)" LOGS="$(LOGS)" SPM_PKGS="$(SPM_PKGS)" \
+	    SPM_SOURCES="$(SPM_SOURCES)" IOS_SIM="$(IOS_SIM)" SIGN_IDENTITY="$(DEV_IDENTITY)" \
+	    OHMYMONEY_PYTHON="$(PYENV_PYTHON)" scripts/coverage.sh
 
 # `T=Class[/test]` runs one class or one test of OhMyMoneyTests-iOS instead of the whole bundle.
 test-ios: generate

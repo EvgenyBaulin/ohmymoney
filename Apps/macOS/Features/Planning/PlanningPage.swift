@@ -5,8 +5,8 @@ import SwiftUI
 /// two narrower frames at 1280 and 1024 —, so the screen and its frames agree to the point. The
 /// margins of the page are the one style's (`StyleMetrics`); what is Planning's own is here.
 enum PlanningMetrics {
-  /// The margins of the page: 28 at the sides, 22 above, 24 below on the Mac; 16 each on a phone
-  /// and a tablet, as their frames draw every screen.
+  /// The margins of the page: 28 at the sides, 22 above, 24 below on the Mac; 16 on a phone and
+  /// 32 on a tablet, as their frames draw every screen.
   static var pageSide: CGFloat {
     #if os(iOS)
       16
@@ -28,6 +28,11 @@ enum PlanningMetrics {
       StyleMetrics.pageBottom
     #endif
   }
+
+  static let padColumnGap: CGFloat = 20  // Figma 5:76511
+  /// Below this content width (a Split View third) the two columns of 5:76511 do not fit.
+  static let padTwoColumnsFrom: CGFloat = 560
+  static let padLeftColumnShare: CGFloat = 448.43316650390625 / 1_032  // Figma 5:76511
 
   /// Between the parts stacked down the page — the header, the tabs, the free sum, the next 14
   /// days, the blocks —, between the title and its subtitle, and between two cards: 14.
@@ -69,6 +74,8 @@ enum PlanningMetrics {
   /// The header of a card: its symbol 16, 8 from the title.
   static let headerIcon: CGFloat = 16
   static let headerIconGap: CGFloat = 8
+  /// The ladder selector width measured from the 1440 × 900 Mac frame.
+  static let macLadderSegmentWidth: CGFloat = 183
 
   /// The narrowest card of three columns, at «Обычный»: three of them and two gaps (928) fit the
   /// 992 of the 1280 frame and not the 736 of the 1024 one.
@@ -77,9 +84,8 @@ enum PlanningMetrics {
   /// of the master holds them, the 992 of the 1280 frame shows the four metrics.
   static let sixColumnsFrom: CGFloat = 1_072
 
-  /// A phone's width (the iPhone master, 440 wide): 8 between the parts; a card 13 inside its
-  /// edge and 6 between its rows; the days 4 apart, 2 × 6 inside, radius 8, 2 to the mark of 11,
-  /// seven of them on the screen and the rest a swipe away.
+  /// Legacy compact blocks and the narrow tablet ribbon retain their existing measurements;
+  /// the four phone summaries use `PlanningPhoneMetrics` below.
   static let phoneStackGap: CGFloat = 8
   static let phoneCardInset: CGFloat = 13
   static let phoneCardGap: CGFloat = 6
@@ -94,6 +100,133 @@ enum PlanningMetrics {
   /// The inset and the row gap of a card on a phone's width or a wider one.
   static func cardInset(compact: Bool) -> CGFloat { compact ? phoneCardInset : cardInset }
   static func cardGap(compact: Bool) -> CGFloat { compact ? phoneCardGap : cardGap }
+}
+
+// Figma 52:700: phone-only numbers keep the desktop and tablet layouts intact.
+enum PlanningPhoneMetrics {
+  static let side: CGFloat = 16
+  static let blockGap: CGFloat = 8
+  static let lineTop: CGFloat = 4  // Figma 52:701
+  static let lineHeight: CGFloat = 17
+  // Figma 52:702, 52:737, 52:753, 52:795.
+  static let cardPadding: CGFloat = 14
+  static let cardGap: CGFloat = 6
+  static let cardBorder: CGFloat = 1
+  static var cardRadius: CGFloat {
+    #if os(iOS)
+      ContentCard.cornerRadius
+    #else
+      22
+    #endif
+  }
+  // Figma 52:703.
+  static let icon: CGFloat = 16
+  static let iconGap: CGFloat = 8
+  static let headingHeight: CGFloat = 18
+  static let linkTouchWidth: CGFloat = 0
+  static let title = AppFont.system(size: 15, weight: .semibold)
+  static let link = AppFont.system(size: 12)
+  static let freeLine = AppFont.system(size: 13, weight: .medium)
+  // Figma 52:709, 671:51587.
+  static let dayColumns = 7
+  static let dayRows = 2
+  static let dayGap: CGFloat = 4
+  static let dayHorizontal: CGFloat = 2
+  static let dayVertical: CGFloat = 6
+  static let dayRadius: CGFloat = 8
+  static let dayLineGap: CGFloat = 2
+  static let dayMark: CGFloat = 11
+  static let dayHeight: CGFloat = 39
+  static let dayNumber = AppFont.system(size: 12, weight: .semibold)
+  // Figma 52:744.
+  static let paymentCount = 3
+  static let rowHeight: CGFloat = 15
+  static let row = AppFont.system(size: 12)
+  static let amount = AppFont.system(size: 12, weight: .medium)
+  // Figma 52:762, 52:767.
+  static let limitCount = 3
+  static let limitGap: CGFloat = 3
+  static let limitRowHeight: CGFloat = 31
+  static let barWidth: CGFloat = 210
+  static let barHeight: CGFloat = 6
+  static let barRadius: CGFloat = 99
+  static let statusGap: CGFloat = 8
+  static let statusIconGap: CGFloat = 4
+  static let statusIcon: CGFloat = 12
+  static let status = AppFont.system(size: 11, weight: .medium)
+  // Figma 52:804.
+  static let segmentWidth: CGFloat = 326
+  static let segmentRadius: CGFloat = 10
+  static let segmentPadding: CGFloat = 3
+  static let segmentGap: CGFloat = 2
+  static let segmentItemRadius: CGFloat = 8
+  static let segmentVertical: CGFloat = 7
+  static let segmentHorizontal: CGFloat = 10
+  static let segmentHeight: CGFloat = 29
+  static let selectedSegment = AppFont.system(size: 12, weight: .semibold)
+  static let caption = AppFont.system(size: 11)
+}
+
+/// The phone header is shared so the four cards use the same ink and touch targets.
+struct PlanningPhoneCardHeader: View {
+  @Environment(\.appTheme) private var theme
+  let icon: String
+  let title: String
+  let link: String
+  let identifier: String
+  let open: () -> Void
+
+  var body: some View {
+    HStack(spacing: PlanningPhoneMetrics.iconGap) {
+      Image(icon)
+        .renderingMode(.template)
+        .resizable().scaledToFit()
+        .frame(width: PlanningPhoneMetrics.icon, height: PlanningPhoneMetrics.icon)
+        .foregroundStyle(theme.accentContent)
+        .accessibilityHidden(true)
+      Text(verbatim: title)
+        .appFont(PlanningPhoneMetrics.title)
+        .foregroundStyle(theme.contentPrimary)
+        .accessibilityAddTraits(.isHeader)
+        .layoutPriority(1)
+      Spacer(minLength: 0)
+      Button(action: open) {
+        Text(verbatim: link)
+          .appFont(PlanningPhoneMetrics.link)
+          .foregroundStyle(theme.accentContent)
+          .frame(minHeight: PlanningPhoneMetrics.headingHeight)
+          .phoneTouchLabel(
+            height: PlanningPhoneMetrics.headingHeight, width: PlanningPhoneMetrics.linkTouchWidth)
+      }
+      .buttonStyle(.plain)
+      .phoneTouchLayout(
+        height: PlanningPhoneMetrics.headingHeight, width: PlanningPhoneMetrics.linkTouchWidth
+      )
+      .accessibilityIdentifier(identifier + ".all")
+    }
+  }
+}
+
+struct PlanningPhoneCard<Content: View>: View {
+  let icon: String
+  let title: String
+  let link: String
+  let identifier: String
+  let open: () -> Void
+  @ViewBuilder let content: () -> Content
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: PlanningPhoneMetrics.cardGap) {
+      PlanningPhoneCardHeader(
+        icon: icon, title: title, link: link, identifier: identifier, open: open)
+      content().environment(\.planningCardHosted, true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(PlanningPhoneMetrics.cardPadding)
+    .planningCardSurface(phone: true)
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier(identifier)
+  }
 }
 
 /// The type of Planning, in points at «Обычный»; each grows with the size of the text chosen in
@@ -129,10 +262,19 @@ enum PlanningType {
 /// is the content's — the window less the sidebar, the form at the right and the margins — and
 /// every threshold grows with the size of the text.
 enum PlanningPageLayout {
+  static func usesPhoneDesign(width: CGFloat, idiom: LayoutIdiom) -> Bool {
+    ScreenWidth.isCompact(width) && idiom != .pad
+  }
+
+  /// A tablet draws two columns of blocks, never three (Figma 5:76511); the Mac three.
   static func blockColumns(
-    forContent width: CGFloat, fontSize: AppFontSize = .regular, textScale: CGFloat = 1
+    forContent width: CGFloat, fontSize: AppFontSize = .regular, textScale: CGFloat = 1,
+    idiom: LayoutIdiom = .mac
   ) -> Int {
     let card = fontSize.points(fromRegular: PlanningMetrics.cardMinWidth, textScale: textScale)
+    if idiom == .pad {
+      return width >= 2 * card + PlanningMetrics.columnGap ? 2 : 1
+    }
     return width >= 3 * card + 2 * PlanningMetrics.columnGap ? 3 : 1
   }
 
@@ -146,6 +288,13 @@ enum PlanningPageLayout {
   static func cardWidth(forContent width: CGFloat, columns: Int) -> CGFloat {
     let count = CGFloat(max(1, columns))
     return max(0, (width - (count - 1) * PlanningMetrics.columnGap) / count)
+  }
+
+  /// The asymmetric columns in the iPad frame, scaled to the available content width.
+  static func padColumnWidths(forContent width: CGFloat) -> (CGFloat, CGFloat) {
+    let room = max(width - PlanningMetrics.padColumnGap, 0)
+    let left = room * PlanningMetrics.padLeftColumnShare
+    return (left, room - left)
   }
 
   /// The blocks in `count` columns, each column a run of the order: the first blocks fill the
@@ -166,9 +315,68 @@ enum PlanningPageLayout {
     return result
   }
 
+  static func phoneRemainingBlocks(_ shown: [PlanningBlock]) -> [PlanningBlock] {
+    gridBlocks(shown).filter { $0 != .payments && $0 != .limits }
+  }
+
   /// The blocks of the grid: the shown order without the free sum, which is the card above it.
   static func gridBlocks(_ shown: [PlanningBlock]) -> [PlanningBlock] {
     shown.filter { $0 != .freeMoney }
+  }
+
+  /// The iPad's two main columns merge payments and subscriptions into their one visible card.
+  static func padStandardColumns(_ shown: [PlanningBlock]) -> [[PlanningBlock]] {
+    let visible = Set(gridBlocks(shown))
+    var left: [PlanningBlock] = []
+    var right: [PlanningBlock] = []
+    if visible.contains(.expectedIncome) { left.append(.expectedIncome) }
+    if visible.contains(.limits) { left.append(.limits) }
+    if visible.contains(.payments) || visible.contains(.subscriptions) {
+      right.append(.payments)
+    }
+    if visible.contains(.goals) { right.append(.goals) }
+    return [left, right]
+  }
+
+  /// The standard Mac order follows the three-column frame. A saved custom order keeps its
+  /// previous behavior, with payments and subscriptions represented by the same card.
+  static func macWideColumns(
+    _ shown: [PlanningBlock], order: [PlanningBlock]
+  ) -> [[PlanningBlock]] {
+    let visible = gridBlocks(shown)
+    if PlanningBlocks.isStandard(order) {
+      var first: [PlanningBlock] = []
+      if visible.contains(.payments) || visible.contains(.subscriptions) {
+        first.append(.payments)
+      }
+      if visible.contains(.expectedIncome) { first.append(.expectedIncome) }
+      let second: [PlanningBlock] = visible.contains(.limits) ? [.limits] : []
+      let pinned: Set<PlanningBlock> = [
+        .freeMoney, .payments, .subscriptions, .expectedIncome, .limits, .events, .goals,
+      ]
+      var third: [PlanningBlock] = []
+      if visible.contains(.events) { third.append(.events) }
+      if visible.contains(.goals) { third.append(.goals) }
+      third += visible.filter { !pinned.contains($0) }
+      return [first, second, third]
+    }
+
+    var merged: [PlanningBlock] = []
+    for block in order where visible.contains(block) {
+      if block == .payments || block == .subscriptions {
+        if !merged.contains(.payments) { merged.append(.payments) }
+      } else if !merged.contains(block) {
+        merged.append(block)
+      }
+    }
+    for block in visible {
+      if block == .payments || block == .subscriptions {
+        if !merged.contains(.payments) { merged.append(.payments) }
+      } else if !merged.contains(block) {
+        merged.append(block)
+      }
+    }
+    return deal(merged, into: 3)
   }
 }
 
@@ -211,38 +419,58 @@ enum PlanningTab: String, CaseIterable, Identifiable {
 /// button «+ Добавить ▾», whose menu holds the six forms. The questions of the screen — «Хватит
 /// ли?», «Что если…», the warranties — wait in the quiet menu before it, and «Изменить», the
 /// order of the blocks, is a button of its own between the two (Figma 607:125806).
-/// On a phone's width the large title of the design stands alone with one menu at its right.
+/// On a phone the title and edit action use the shared header style; the other actions remain in
+/// menus.
 struct PlanningHeader: View {
   @Dependency(\.environment) private var environment
   @Environment(\.openWindow) private var openWindow
   @Environment(\.dependencies) private var dependencies
   @Environment(\.windowWidth) private var windowWidth
+  @Environment(\.layoutIdiom) private var idiom
   @State private var asksAfford = false
   @State private var showsWarranty = false
   @State private var showsUtilities = false
   @State private var showsChallenges = false
   @Binding var editing: Bool
+  @Binding var tab: PlanningTab
   let add: (PlanningAddition) -> Void
 
   private var compact: Bool { ScreenWidth.isCompact(windowWidth) }
+  private var design: LayoutIdiom { LayoutIdiom.resolved(idiom) }
+  private var mac: Bool { design == .mac }
+  private var pad: Bool { design == .pad }
 
   var body: some View {
     VStack(
       alignment: .leading,
-      spacing: compact ? PlanningMetrics.phoneStackGap : PlanningMetrics.stackGap
+      spacing: compact && !pad ? PlanningMetrics.phoneStackGap : PlanningMetrics.stackGap
     ) {
       HStack(alignment: .center, spacing: 12) {
         Text(verbatim: environment.language("section.planning"))
-          .appFont(Self.titleFont)
+          .appFont(Self.titleFont(for: design))
           .lineLimit(1)
           #if os(iOS)
-            .shrinksToFit(compact ? 0.8 : 1)
+            .shrinksToFit(compact && !pad ? 0.8 : 1)
           #endif
           .accessibilityAddTraits(.isHeader)
           .accessibilityIdentifier("planning.title")
         Spacer(minLength: 8)
-        if compact {
+        if compact && !pad {
+          // The phone: the screen's own menu and «Изменить», as the design draws the header
+          // (Figma 5:7751); the shell's actions are in «Ещё», as on Overview.
           actionsMenu
+          #if os(iOS)
+            PhoneHeaderTextButton(
+              title: PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment),
+              identifier: "planning.edit"
+            ) {
+              editing.toggle()
+            }
+          #else
+            editButton
+          #endif
+        } else if mac {
+          addMenu
         } else {
           HStack(spacing: StyleMetrics.headerButtonGap) {
             moreMenu
@@ -251,8 +479,13 @@ struct PlanningHeader: View {
           }
         }
       }
+      #if os(iOS)
+        // The page header of the phone (Figma 56:40592): 12 above, 8 below.
+        .padding(.top, compact ? PhoneMetrics.headerTop : 0)
+        .padding(.bottom, compact ? PhoneMetrics.headerBottom : 0)
+      #endif
       // A phone's frame has no subtitle: the free sum's line stands under the title.
-      if !compact {
+      if !compact || pad {
         Text(verbatim: Self.subtitle(environment))
           .appFont(PlanningType.subtitle)
           .secondaryInk()
@@ -265,13 +498,17 @@ struct PlanningHeader: View {
     .sheet(isPresented: $showsChallenges) { ChallengesScreen().handingOver(dependencies) }
   }
 
-  /// The title as the design sets it: 22 bold on the Mac, the large title on touch devices.
-  private static var titleFont: AppFont {
-    #if os(iOS)
-      .largeTitle.bold()
-    #else
-      PlanningType.title
-    #endif
+  /// The title as the design sets it: 22 bold on the Mac and iPad, 34 bold on the iPhone.
+  static func titleFont(for idiom: LayoutIdiom) -> AppFont {
+    switch idiom {
+    case .pad, .mac: PlanningType.title
+    case .phone:
+      #if os(iOS)
+        .system(size: PhoneMetrics.headerTitlePoints, weight: .bold)
+      #else
+        PlanningType.title
+      #endif
+    }
   }
 
   /// «Ноябрь 2026»: the month of today, in the language of the interface.
@@ -290,7 +527,7 @@ struct PlanningHeader: View {
     }
   }
 
-  /// The questions of the screen; on a phone's one menu the order of the blocks is among them.
+  /// The questions of the screen; the phone's order control is the header button.
   @ViewBuilder
   private var questionItems: some View {
     Button(environment.language("afford.title", table: "WhatIf")) { asksAfford = true }
@@ -303,12 +540,6 @@ struct PlanningHeader: View {
       .accessibilityIdentifier("planning.utilities")
     Button(ChallengeText.t("challenges.title", environment)) { showsChallenges = true }
       .accessibilityIdentifier("planning.challenges")
-    if compact {
-      Button(PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment)) {
-        editing.toggle()
-      }
-      .accessibilityIdentifier("planning.edit")
-    }
   }
 
   /// «Изменить» / «Готово»: the order of the blocks. The neutral fill of the header, 13 medium,
@@ -326,6 +557,15 @@ struct PlanningHeader: View {
   private var addMenu: some View {
     Menu {
       addItems
+      if mac {
+        Divider()
+        questionItems
+        Divider()
+        Button(PlanningBlockText.t(editing ? "layout.done" : "layout.edit", environment)) {
+          editing.toggle()
+        }
+        .accessibilityIdentifier("planning.edit")
+      }
     } label: {
       HStack(spacing: 6) {
         Image(systemName: "plus")
@@ -351,6 +591,15 @@ struct PlanningHeader: View {
   private var moreMenu: some View {
     Menu {
       questionItems
+      if !mac {
+        Divider()
+        ForEach(PlanningTab.allCases) { destination in
+          Button(PlanningBlockText.t(destination.titleKey, environment)) {
+            tab = destination
+          }
+          .accessibilityIdentifier("planning.tab.\(destination.rawValue)")
+        }
+      }
     } label: {
       Image(systemName: "ellipsis")
         .accessibilityLabel(Text(verbatim: PlanningBlockText.t("layout.more", environment)))
@@ -363,7 +612,7 @@ struct PlanningHeader: View {
     .accessibilityIdentifier("planning.more")
   }
 
-  /// One round button on a phone: the forms first, then the questions and the order.
+  /// The phone's round menu: forms first, then questions; editing stays in the header.
   private var actionsMenu: some View {
     Menu {
       Section { addItems }
@@ -666,20 +915,22 @@ struct PlanningFreeCard: View {
 struct PlanningFreeLine: View {
   @Environment(\.appTheme) private var theme
   let figures: PlanningFreeFigures
+  var phoneDesign = false
   let open: () -> Void
 
   var body: some View {
     Button(action: open) {
       Text(verbatim: figures.line)
-        .appFont(PlanningType.phoneLine)
+        .appFont(phoneDesign ? PlanningPhoneMetrics.freeLine : PlanningType.phoneLine)
         .foregroundStyle(theme.contentPrimary)
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .phoneTouchLabel(height: 17)
+        .frame(minHeight: phoneDesign ? PlanningPhoneMetrics.lineHeight : nil)
+        .phoneTouchLabel(height: PlanningPhoneMetrics.lineHeight)
     }
     .buttonStyle(.plain)
-    .phoneTouchLayout(height: 17)
+    .phoneTouchLayout(height: PlanningPhoneMetrics.lineHeight)
     .accessibilityIdentifier("planning.free.line")
   }
 }
@@ -687,21 +938,26 @@ struct PlanningFreeLine: View {
 extension View {
   /// The surface of a card of Planning: the theme's card colour, its hairline at 1 pt, radius 12
   /// (22 on touch devices, as their cards), the separator edge too under «Увеличить контраст».
-  func planningCardSurface() -> some View {
-    modifier(PlanningCardSurface())
+  func planningCardSurface(phone: Bool = false) -> some View {
+    modifier(PlanningCardSurface(phone: phone))
   }
 }
 
 private struct PlanningCardSurface: ViewModifier {
+  var phone = false
+  @Environment(\.appTheme) private var theme
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.colorSchemeContrast) private var contrast
 
   func body(content: Content) -> some View {
-    let shape = RoundedRectangle(cornerRadius: ContentCard.cornerRadius)
+    let shape = RoundedRectangle(
+      cornerRadius: phone ? PlanningPhoneMetrics.cardRadius : ContentCard.cornerRadius)
     content
-      .background(surfaces.card, in: shape)
+      .background(phone ? theme.surfaceCard : surfaces.card, in: shape)
       .overlay {
-        shape.strokeBorder(surfaces.cardBorder, lineWidth: PlanningMetrics.cardEdge)
+        shape.strokeBorder(
+          phone ? theme.borderHairline : surfaces.cardBorder,
+          lineWidth: phone ? PlanningPhoneMetrics.cardBorder : PlanningMetrics.cardEdge)
         if contrast == .increased { shape.strokeBorder(.separator, lineWidth: 1) }
       }
   }

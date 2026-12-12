@@ -1,6 +1,579 @@
 {
   "sourceLanguage": "en",
   "strings": {
+  "accounts.summary.total": {
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "إجمالي الحسابات"
+        }
+      },
+      "az": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hesablardakı cəmi"
+        }
+      },
+      "be": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Усяго на рахунках"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Celkem na účtech"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Gesamt auf Konten"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Total in accounts"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Total en cuentas"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Total sur les comptes"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "סך הכול בחשבונות"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "खातों में कुल"
+        }
+      },
+      "hy": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Հաշիվների ընդհանուր գումարը"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Total di rekening"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Totale sui conti"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "口座の合計"
+        }
+      },
+      "ka": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ანგარიშებზე სულ"
+        }
+      },
+      "kk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Шоттардағы барлығы"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "계좌 총액"
+        }
+      },
+      "ky": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Эсептердеги жалпы сумма"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Totaal op rekeningen"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Łącznie na kontach"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Total nas contas"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Total nas contas"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Всего на счетах"
+        }
+      },
+      "tg": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ҳамагӣ дар ҳисобҳо"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ยอดรวมในบัญชี"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hesaplardaki toplam"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Усього на рахунках"
+        }
+      },
+      "uz": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hisoblardagi jami"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Tổng trong tài khoản"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "账户总额"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "帳戶總額"
+        }
+      }
+    }
+  },
+  "accounts.summary.subtitle": {
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "جميع الحسابات في الملخص"
+        }
+      },
+      "az": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Xülasədəki bütün hesablar"
+        }
+      },
+      "be": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Усе рахункі ў зводцы"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Všechny účty v přehledu"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alle Konten in der Übersicht"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "All accounts in the summary"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Todas las cuentas del resumen"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Tous les comptes du récapitulatif"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "כל החשבונות בסיכום"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "सारांश में सभी खाते"
+        }
+      },
+      "hy": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ամփոփման բոլոր հաշիվները"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Semua rekening dalam ringkasan"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Tutti i conti nel riepilogo"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "集計対象のすべての口座"
+        }
+      },
+      "ka": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ყველა ანგარიში შეჯამებაში"
+        }
+      },
+      "kk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Жиынтықтағы барлық шоттар"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "요약에 포함된 모든 계좌"
+        }
+      },
+      "ky": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Жыйынтыктагы бардык эсептер"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alle rekeningen in het overzicht"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Wszystkie konta w podsumowaniu"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Todas as contas no resumo"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Todas as contas no resumo"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Все счета в сводке"
+        }
+      },
+      "tg": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ҳамаи ҳисобҳо дар ҷамъбаст"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "บัญชีทั้งหมดในสรุป"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Özetteki tüm hesaplar"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Усі рахунки у зведенні"
+        }
+      },
+      "uz": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Jamlanmadagi barcha hisoblar"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Tất cả tài khoản trong tổng hợp"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "汇总中的所有账户"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "彙總中的所有帳戶"
+        }
+      }
+    }
+  },
+  "accounts.summary.currencies": {
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "في الملخص · %@"
+        }
+      },
+      "az": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "xülasədə · %@"
+        }
+      },
+      "be": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "у зводцы · %@"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "v přehledu · %@"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "in der Übersicht · %@"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "in summary · %@"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "en el resumen · %@"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "dans le récapitulatif · %@"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "בסיכום · %@"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "सारांश में · %@"
+        }
+      },
+      "hy": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ամփոփման մեջ · %@"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "dalam ringkasan · %@"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "nel riepilogo · %@"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "集計対象 · %@"
+        }
+      },
+      "ka": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "შეჯამებაში · %@"
+        }
+      },
+      "kk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "жиынтықта · %@"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "요약에 포함 · %@"
+        }
+      },
+      "ky": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "жыйынтыкта · %@"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "in overzicht · %@"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "w podsumowaniu · %@"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "no resumo · %@"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "no resumo · %@"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "в сводке · %@"
+        }
+      },
+      "tg": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "дар ҷамъбаст · %@"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ในสรุป · %@"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "özette · %@"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "у зведенні · %@"
+        }
+      },
+      "uz": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "jamlanmada · %@"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "trong tổng hợp · %@"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "汇总中 · %@"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "彙總中 · %@"
+        }
+      }
+    }
+  },
     "account.accent.01": {
       "extractionState": "manual",
       "localizations": {

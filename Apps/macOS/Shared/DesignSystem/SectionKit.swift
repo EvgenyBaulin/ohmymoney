@@ -6,7 +6,7 @@ import SwiftUI
 /// segments with a track of 3. What one of the three screens has of its own is in its own metrics.
 enum SectionMetrics {
   /// The margins at the sides: 28 on the Mac (the content starts 28 from the sidebar), 32 on a
-  /// tablet (282 from the 250 of its sidebar), the phone's screen margin (20) on a phone.
+  /// tablet (282 from the 250 of its sidebar), the phone's screen margin (16) on a phone.
   static func side(_ idiom: LayoutIdiom) -> CGFloat {
     switch idiom {
     case .mac: StyleMetrics.pageSide
@@ -66,7 +66,10 @@ enum SectionMetrics {
 enum SectionType {
   /// The name of the screen: 22 bold on the Mac and a tablet, 34 bold on a phone.
   static func title(_ idiom: LayoutIdiom) -> AppFont {
-    .system(size: idiom == .phone ? 34 : 22, weight: .bold)
+    switch idiom {
+    case .phone: .system(size: 34, weight: .bold)
+    case .pad, .mac: .system(size: 22, weight: .bold)
+    }
   }
   /// The subtitle under it («Октябрь 2026»): 14 medium; 12 on a phone.
   static func subtitle(_ idiom: LayoutIdiom) -> AppFont {

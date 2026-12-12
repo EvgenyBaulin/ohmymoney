@@ -150,6 +150,8 @@ enum AnalyticsCardMetrics {
   static let captionGap: CGFloat = 8
   /// The radius: 12 on the Mac, 22 on a phone and a tablet, as every card of the app.
   static var radius: CGFloat { ContentCard.cornerRadius }
+  // Figma 5:36982, 5:6856 and 5:77523 use the radius of the layout being rendered.
+  static func radius(_ idiom: LayoutIdiom) -> CGFloat { idiom == .mac ? 12 : 22 }
 }
 
 /// The type of the cards of Analytics at «Обычный»; each grows with the size chosen in Settings.
@@ -216,12 +218,14 @@ extension AnalyticsCardHeader where Accessory == EmptyView {
 /// The surface of a card of Analytics: the theme's card, its edge of 1, the margin of the style
 /// inside it. Content, never glass; «Увеличить контраст» adds the separator edge.
 struct AnalyticsCardFrame: ViewModifier {
+  @Environment(\.layoutIdiom) private var idiom
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.colorSchemeContrast) private var contrast
   let style: AnalyticsCardStyle
 
   func body(content: Content) -> some View {
-    let shape = RoundedRectangle(cornerRadius: AnalyticsCardMetrics.radius)
+    let shape = RoundedRectangle(
+      cornerRadius: AnalyticsCardMetrics.radius(LayoutIdiom.resolved(idiom)))
     content
       .frame(maxWidth: .infinity, alignment: .topLeading)
       .padding(AnalyticsCardMetrics.padding(style) + AnalyticsCardMetrics.edge)

@@ -13,13 +13,22 @@ struct ScheduledBlock: View {
   @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
   @Environment(\.planningCardHosted) private var hosted
+  @Environment(\.windowWidth) private var windowWidth
+  @Environment(\.layoutIdiom) private var idiom
   @Binding var sheet: PlanningSheet?
   /// Which payments the block lists; `nil` — both kinds.
   var kind: ScheduledKind? = nil
   /// How many of the nearest payments show before «Показать все».
   var length: PlanningListLength = .all
+  var phonePreview = false
+  /// The single compact payment-and-subscription list on a wide Mac.
+  var macCompact = false
   @State private var showsAll = false
   @State private var showsScreen = false
+
+  private var phoneDesign: Bool {
+    PlanningPageLayout.usesPhoneDesign(width: windowWidth, idiom: LayoutIdiom.resolved(idiom))
+  }
 
   var body: some View {
     ComputedBlock(
@@ -32,84 +41,108 @@ struct ScheduledBlock: View {
       let hidden = HiddenPlans(snapshot: presented)
       let all = planning.scheduled.filter { kind == nil || $0.payment.kind == kind }
       let statuses = Self.listed(all, hiding: hidden)
-      let shown = PlanningShortListView.shown(
-        statuses, length: length, expanded: showsAll, date: { $0.nextUnpaid })
-      VStack(alignment: .leading, spacing: 10) {
-        if kind == nil || (kind == .subscription && !statuses.isEmpty) {
-          Text(
-            verbatim: environment.language.format(
-              "scheduled.totals", table: "Planning",
-              environment.money.rounded(planning.subscriptionsMonthly),
-              environment.money.rounded(planning.subscriptionsYearly))
-          )
-          .appFont(.caption.monospacedDigit())
-          .secondaryInk()
-        }
-        // The totals keep the payments of a hidden account the list does not show.
-        if statuses.count != all.count { PartHiddenNote() }
-        if statuses.isEmpty, hosted, kind == .bill {
-          PlanningEmptyHint(block: .payments) { add() }
-            .guideTarget("planning.addPayment")
-        } else if statuses.isEmpty, hosted, kind == .subscription {
-          PlanningEmptyHint(block: .subscriptions) { add() }
-        } else {
-          HStack {
-            if statuses.isEmpty {
-              Text(verbatim: t("scheduled.none")).secondaryInk()
-            }
-            Spacer()
-            if kind == .subscription {
-              addButton
-            } else {
-              addButton.guideTarget("planning.addPayment")
-            }
+      if phonePreview && phoneDesign {
+        VStack(alignment: .leading, spacing: PlanningPhoneMetrics.cardGap) {
+          if statuses.isEmpty {
+            PlanningEmptyHint(block: .payments) { add() }
+              .guideTarget("planning.addPayment")
+          }
+          ForEach(Self.phoneShown(statuses)) { status in
+            PlanningPhonePaymentRow(status: status, matches: planning.matches, sheet: $sheet)
           }
         }
-        ForEach(shown.items) { status in
-          ScheduledRow(
-            status: status, prices: planning.book.prices, matches: planning.matches,
-            sheet: $sheet)
-        }
-        if kind != .subscription {
-          NPDPaymentRows(
-            months: NPDPaymentRows.rows(
-              npd: planning.npd, categories: snapshot.dataset.categories, today: snapshot.today),
-            quarters: NPDPaymentRows.quarterRows(npd: planning.npd))
-        }
-        PlanningShowAllButton(
-          block: kind == .subscription ? .subscriptions : .payments, total: statuses.count,
-          hidden: shown.hidden, expanded: $showsAll)
-        if kind == .subscription, !statuses.isEmpty {
-          Button(SubscriptionsText.t("subs.open", environment)) { showsScreen = true }
-            .buttonStyle(.link)
-            .appFont(.callout)
-            .accessibilityIdentifier("planning.subscriptions.screen")
-        }
-        if kind != .subscription, !planning.funding.isEmpty {
-          FundingLines(
-            lines: Self.funding(planning.funding, hiding: presented.hiding),
-            methods: presented.dataset.paymentMethods)
-        }
-        if kind != .bill {
-          ForEach(
-            Self.candidates(planning.candidates, hiding: HiddenOperations(snapshot: presented))
-              .prefix(3)
-          ) { candidate in
-            HStack(spacing: 6) {
-              Image(systemName: "sparkle.magnifyingglass").accessibilityHidden(true)
-              Text(
-                verbatim: environment.language.format(
-                  "scheduled.candidate", table: "Planning", candidateName(candidate, snapshot),
-                  environment.money.rounded(candidate.typicalAmount, currency: candidate.currency))
-              )
-              Spacer()
-              Button(t("scheduled.candidateCreate")) {
-                sheet = .subscription(from: candidate, name: candidateName(candidate, snapshot))
-              }
-              .buttonStyle(.link)
-            }
-            .appFont(.caption)
+      } else {
+        let shown = PlanningShortListView.shown(
+          statuses, length: length, expanded: showsAll, date: { $0.nextUnpaid })
+        VStack(alignment: .leading, spacing: 10) {
+          if !macCompact && (kind == nil || (kind == .subscription && !statuses.isEmpty)) {
+            Text(
+              verbatim: environment.language.format(
+                "scheduled.totals", table: "Planning",
+                environment.money.rounded(planning.subscriptionsMonthly),
+                environment.money.rounded(planning.subscriptionsYearly))
+            )
+            .appFont(.caption.monospacedDigit())
             .secondaryInk()
+          }
+          // The totals keep the payments of a hidden account the list does not show.
+          if statuses.count != all.count { PartHiddenNote() }
+          if statuses.isEmpty, hosted, kind == .bill {
+            PlanningEmptyHint(block: .payments) { add() }
+              .guideTarget("planning.addPayment")
+          } else if statuses.isEmpty, hosted, kind == .subscription {
+            PlanningEmptyHint(block: .subscriptions) { add() }
+          } else if statuses.isEmpty, hosted, macCompact {
+            PlanningEmptyHint(block: .payments) { add() }
+          } else if !macCompact || statuses.isEmpty {
+            HStack {
+              if statuses.isEmpty {
+                Text(verbatim: t("scheduled.none")).secondaryInk()
+              }
+              Spacer()
+              if !macCompact {
+                if kind == .subscription {
+                  addButton
+                } else {
+                  addButton.guideTarget("planning.addPayment")
+                }
+              }
+            }
+          }
+          ForEach(shown.items) { status in
+            if macCompact {
+              PlanningPhonePaymentRow(
+                status: status, matches: planning.matches, sheet: $sheet, desktopLayout: true)
+            } else if phoneDesign, kind != .subscription {
+              PlanningPhonePaymentRow(status: status, matches: planning.matches, sheet: $sheet)
+            } else {
+              ScheduledRow(
+                status: status, prices: planning.book.prices, matches: planning.matches,
+                sheet: $sheet)
+            }
+          }
+          if kind != .subscription {
+            NPDPaymentRows(
+              months: NPDPaymentRows.rows(
+                npd: planning.npd, categories: snapshot.dataset.categories, today: snapshot.today),
+              quarters: NPDPaymentRows.quarterRows(npd: planning.npd))
+          }
+          PlanningShowAllButton(
+            block: kind == .subscription ? .subscriptions : .payments, total: statuses.count,
+            hidden: shown.hidden, expanded: $showsAll)
+          if kind == .subscription, !statuses.isEmpty {
+            Button(SubscriptionsText.t("subs.open", environment)) { showsScreen = true }
+              .buttonStyle(.link)
+              .appFont(.callout)
+              .accessibilityIdentifier("planning.subscriptions.screen")
+          }
+          if kind != .subscription, !planning.funding.isEmpty {
+            FundingLines(
+              lines: Self.funding(planning.funding, hiding: presented.hiding),
+              methods: presented.dataset.paymentMethods)
+          }
+          if kind != .bill {
+            ForEach(
+              Self.candidates(planning.candidates, hiding: HiddenOperations(snapshot: presented))
+                .prefix(3)
+            ) { candidate in
+              HStack(spacing: 6) {
+                Image(systemName: "sparkle.magnifyingglass").accessibilityHidden(true)
+                Text(
+                  verbatim: environment.language.format(
+                    "scheduled.candidate", table: "Planning", candidateName(candidate, snapshot),
+                    environment.money.rounded(candidate.typicalAmount, currency: candidate.currency)
+                  )
+                )
+                Spacer()
+                Button(t("scheduled.candidateCreate")) {
+                  sheet = .subscription(from: candidate, name: candidateName(candidate, snapshot))
+                }
+                .buttonStyle(.link)
+              }
+              .appFont(.caption)
+              .secondaryInk()
+            }
           }
         }
       }
@@ -117,6 +150,12 @@ struct ScheduledBlock: View {
     .sheet(isPresented: $showsScreen) {
       SubscriptionsScreen().handingOver(dependencies)
     }
+  }
+
+  static func phoneShown(_ statuses: [ScheduledStatus]) -> [ScheduledStatus] {
+    Array(
+      PlanningShortList.nearestFirst(statuses, date: { $0.nextUnpaid })
+        .prefix(PlanningPhoneMetrics.paymentCount))
   }
 
   private var addButton: some View {
@@ -175,6 +214,168 @@ struct ScheduledBlock: View {
       }
       .max { $0.transaction.occurredAt < $1.transaction.occurredAt }
     return latest?.transaction.note ?? candidate.key
+  }
+
+  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+}
+
+/// The compact payment row uses one line on iPhone and a due subline on Mac while preserving
+/// the same menu actions.
+struct PlanningPhonePaymentRow: View {
+  @Dependency(\.environment) private var environment
+  @Environment(\.dependencies) private var dependencies
+  @Environment(\.appTheme) private var theme
+  let status: ScheduledStatus
+  let matches: ScheduledMatches
+  @Binding var sheet: PlanningSheet?
+  var desktopLayout = false
+  @State private var answerFailed = false
+  @State private var confirmsDeletion = false
+  @State private var showsSubscriptions = false
+
+  var body: some View {
+    if desktopLayout {
+      paymentMenu
+    } else {
+      paymentMenu.phoneTouchLayout(height: PlanningPhoneMetrics.rowHeight)
+    }
+  }
+
+  private var paymentMenu: some View {
+    Menu {
+      if matches.parts(status.payment.id, status.nextUnpaid)?.needsCloseDecision == true {
+        Button(t("scheduled.closeRemainder.close")) { answer(.close) }
+          .requiresWritableBook()
+        Button(t("scheduled.closeRemainder.keep")) { answer(.keep) }
+          .requiresWritableBook()
+      } else if ScheduledRow.canPay(status, matches: matches) {
+        Button(t("scheduled.markAsPaid")) { sheet = .markAsPaid(ScheduledRow.paying(status)) }
+          .requiresWritableBook()
+          .accessibilityIdentifier("planning.payment.pay.\(status.id)")
+        Button(t("scheduled.skip")) {
+          if let dependencies {
+            PlanningActions(dependencies).skip(status.payment, due: status.nextUnpaid)
+          }
+        }
+        .requiresWritableBook()
+        .accessibilityIdentifier("planning.payment.skip.\(status.id)")
+      }
+      Button(environment.language("action.edit")) { sheet = .payment(status.payment) }
+        .accessibilityIdentifier("planning.payment.open.\(status.id)")
+      if desktopLayout && status.payment.kind == .subscription {
+        Button(SubscriptionsText.t("subs.open", environment)) { showsSubscriptions = true }
+      }
+      if desktopLayout {
+        Divider()
+        Button(environment.language("action.delete"), role: .destructive) {
+          confirmsDeletion = true
+        }
+        .requiresWritableBook()
+      }
+    } label: {
+      if desktopLayout {
+        HStack(spacing: PlanningPhoneMetrics.cardGap) {
+          VStack(alignment: .leading, spacing: PlanningPhoneMetrics.limitGap) {
+            Text(verbatim: status.payment.name)
+              .appFont(PlanningPhoneMetrics.row)
+              .lineLimit(1)
+              .foregroundStyle(theme.contentPrimary)
+            HStack(spacing: PlanningPhoneMetrics.limitGap) {
+              if showsDueWarning {
+                Image(systemName: "exclamationmark.triangle.fill")
+                  .appFont(.caption2)
+                  .accessibilityHidden(true)
+              }
+              Text(verbatim: desktopDueText)
+                .appFont(.caption)
+            }
+            .foregroundStyle(showsDueWarning ? theme.statusNegative : theme.contentSecondary)
+            .lineLimit(1)
+          }
+          Spacer(minLength: 0)
+          Text(
+            verbatim: environment.money.exact(
+              status.remainingNext, currency: status.payment.currency)
+          )
+          .appFont(PlanningPhoneMetrics.amount)
+          .monospacedDigit()
+          .foregroundStyle(theme.contentPrimary)
+          .fixedSize()
+        }
+        .accessibilityElement(children: .combine)
+      } else {
+        HStack(spacing: PlanningPhoneMetrics.cardGap) {
+          Text(verbatim: name)
+            .appFont(PlanningPhoneMetrics.row)
+            .lineLimit(1)
+          Spacer(minLength: 0)
+          Text(
+            verbatim: environment.money.exact(
+              status.remainingNext, currency: status.payment.currency)
+          )
+          .appFont(PlanningPhoneMetrics.amount)
+          .fixedSize()
+        }
+        .foregroundStyle(theme.contentPrimary)
+        .frame(minHeight: PlanningPhoneMetrics.rowHeight)
+        .phoneTouchLabel(height: PlanningPhoneMetrics.rowHeight)
+      }
+    }
+    .menuStyle(.button)
+    .buttonStyle(.plain)
+    .menuIndicator(.hidden)
+    .accessibilityIdentifier("planning.payment.row.\(status.id)")
+    .alert(t("form.notSaved"), isPresented: $answerFailed) {
+      Button(environment.language("action.ok")) {}
+    }
+    .confirmationDialog(
+      environment.format("scheduled.deleteTitle", table: "Planning", status.payment.name),
+      isPresented: $confirmsDeletion, titleVisibility: .visible
+    ) {
+      Button(environment.language("action.delete"), role: .destructive) {
+        if let dependencies { PlanningActions(dependencies).delete(status.payment) }
+      }
+    } message: {
+      Text(verbatim: t("scheduled.deleteMessage"))
+    }
+    .sheet(isPresented: $showsSubscriptions) {
+      SubscriptionsScreen().handingOver(dependencies)
+    }
+  }
+
+  private var showsDueWarning: Bool {
+    status.isOverdue
+      || (1...2).contains(status.nextUnpaid.dayNumber - environment.today.dayNumber)
+  }
+
+  private var desktopDueText: String {
+    if status.isOverdue { return t("planning.overdue") + " · " + dueDateText }
+    let days = status.nextUnpaid.dayNumber - environment.today.dayNumber
+    if (1...2).contains(days) {
+      return environment.language.format("scheduled.inDays", table: "Planning", counts: days)
+    }
+    return dueDateText
+  }
+
+  private var dueDateText: String {
+    status.nextUnpaid.year == environment.today.year
+      ? environment.dates.dayAndMonth(status.nextUnpaid)
+      : environment.dates.longDay(status.nextUnpaid)
+  }
+
+  private var name: String {
+    let day = status.nextUnpaid
+    let date =
+      day.year == environment.today.year
+      ? environment.dates.dayAndMonth(day) : environment.dates.longDay(day)
+    return status.payment.name + " · " + date
+  }
+
+  private func answer(_ answer: ScheduledPartAnswer) {
+    if let dependencies {
+      answerFailed = !PlanningActions(dependencies).answerRemainder(
+        answer, for: status.payment, due: status.nextUnpaid)
+    }
   }
 
   private func t(_ key: String) -> String { environment.language(key, table: "Planning") }

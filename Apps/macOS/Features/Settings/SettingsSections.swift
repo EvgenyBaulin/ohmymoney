@@ -83,8 +83,7 @@ enum SettingsSection: String, CaseIterable, Hashable, Sendable {
         .settings("settings.events.automatic"), .settings("settings.forWhomLabels"),
         .settings("settings.forWhom.people"), .settings("settings.updates"),
         .settings("settings.updates.automatic"), .settings("report.title"),
-        .sync("sync.folder.title"),
-      ]
+      ] + (CloudKitSync.isCompiledIn ? [.sync("sync.cloudKit.enabled")] : [])
     case .appearance:
       [
         .settings("settings.appearance.scheme"), .settings("settings.appearance.accent"),

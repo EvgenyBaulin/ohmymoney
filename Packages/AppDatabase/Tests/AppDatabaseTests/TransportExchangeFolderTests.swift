@@ -5,7 +5,7 @@ import Testing
 @testable import AppDatabase
 
 /// An envelope-shaped test double, not encryption. Real AES-GCM is covered by the app tests.
-private struct EnvelopeFixtureCodec: PayloadCodec {
+struct EnvelopeFixtureCodec: PayloadCodec {
   private let prefix = Data(SealedPayloadCodec.magic) + Data(repeating: 0, count: 12)
   func encode(_ plain: Data) throws -> Data { prefix + plain + Data(repeating: 0, count: 16) }
   func decode(_ stored: Data) throws -> Data {
@@ -16,7 +16,7 @@ private struct EnvelopeFixtureCodec: PayloadCodec {
   }
 }
 
-private final class FileTransportFixture: ExchangeFileTransport, @unchecked Sendable {
+final class FileTransportFixture: ExchangeFileTransport, @unchecked Sendable {
   private let lock = NSLock()
   private var bytes: [String: Data] = [:]
   private var commitFailure = false
@@ -247,14 +247,13 @@ struct TransportExchangeFolderTests {
     #expect(try DatabaseStack.check(fileAt: file, schema: TestSupport.schemaSource) == .sound)
   }
 
-  @Test func changingStorageCarriesExactHistoryAndRefusesMissingFiles() throws {
+  @Test func changingStorageCarriesExactHistory() throws {
     let mac = try device("mac")
     let source = InMemoryFolder()
     try mac.insertOperation("t1", note: "synthetic")
     _ = try mac.exchange.exchange(with: source)
     let transport = FileTransportFixture()
     let folder = TransportExchangeFolder(transport: transport)
-    #expect(throws: SyncFailure.folderNotReadable) { try mac.exchange.prepareRemoteFolder(folder) }
     try mac.exchange.prepareRemoteFolder(folder, copyingFrom: source)
     try mac.exchange.prepareRemoteFolder(folder, copyingFrom: source)
     for name in try source.listNames() {
@@ -278,5 +277,38 @@ struct TransportExchangeFolderTests {
     }
     #expect(try transport.files().isEmpty)
     #expect(try mac.note("t1") == "synthetic")
+  }
+
+  /// Regression (owner, 02.12): a Mac that had exchanged through a folder, then turned iCloud on
+  /// with the folder no longer at hand, was refused for good («folder-unreadable»): its books
+  /// remembered files the new storage could never get. An empty storage now starts over from
+  /// this device, and a phone that joins gets the same books.
+  @Test func anEmptyStorageStartsOverWhenTheOldFolderIsGone() throws {
+    let mac = try device("mac")
+    let gone = InMemoryFolder()
+    try mac.insertOperation("t1", note: "synthetic")
+    _ = try mac.exchange.exchange(with: gone)
+    let transport = FileTransportFixture()
+    let folder = TransportExchangeFolder(transport: transport)
+    try mac.exchange.prepareRemoteFolder(folder)
+    _ = try mac.exchange.exchange(with: folder)
+    #expect(try !folder.listNames().isEmpty)
+    let phone = try device("phone")
+    _ = try phone.exchange.exchange(with: folder)
+    #expect(try phone.books() == mac.books())
+    try mac.exchange.prepareRemoteFolder(folder)
+  }
+
+  /// A storage another device already writes to keeps its refusal: starting over there would cut
+  /// the history the other device relies on.
+  @Test func aStorageInUseIsStillRefusedWithoutTheOldFolder() throws {
+    let mac = try device("mac")
+    try mac.insertOperation("t1", note: "synthetic")
+    _ = try mac.exchange.exchange(with: InMemoryFolder())
+    let folder = TransportExchangeFolder(transport: FileTransportFixture())
+    let phone = try device("phone")
+    try phone.insertOperation("p1", note: "synthetic")
+    _ = try phone.exchange.exchange(with: folder)
+    #expect(throws: SyncFailure.folderNotReadable) { try mac.exchange.prepareRemoteFolder(folder) }
   }
 }

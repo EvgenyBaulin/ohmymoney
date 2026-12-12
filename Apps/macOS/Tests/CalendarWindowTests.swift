@@ -61,7 +61,8 @@ final class CalendarWindowTests: XCTestCase {
   private func waitFor(
     _ window: NSWindow, _ description: String, until ready: () -> Bool
   ) throws {
-    let deadline = Date().addingTimeInterval(5)
+    // Returns as soon as the layout settles; the long bound is for 10–16 hosts at once.
+    let deadline = Date().addingTimeInterval(20)
     var previousFrames: [CGRect] = []
     var stablePasses = 0
     while Date() < deadline {

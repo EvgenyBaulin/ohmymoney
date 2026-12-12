@@ -53,7 +53,7 @@ enum OverviewDoNow {
   @MainActor
   static func list(
     snapshot: DataSnapshot, environment: AppEnvironment, skipTick: Int = 0,
-    skips: StatementSkips = StatementSkipMarks.read()
+    summary: SummaryID? = nil, skips: StatementSkips = StatementSkipMarks.read()
   ) -> DoNowList {
     let hidden = snapshot.hiding
     let entries = snapshot.dataset.entries.filter {
@@ -84,7 +84,7 @@ enum OverviewDoNow {
         id: "close-remainder:\(status.payment.id.uuidString):\(due.iso)",
         action: .closeRemainder, paymentId: status.payment.id, day: due)
     }
-    return WhatToDoNow.list(
+    let base = WhatToDoNow.list(
       payments: payments,
       overdueIncomes: IncomeEstimate.overdue(statuses: expected, today: environment.today),
       partQuestions: partQuestions,
@@ -97,6 +97,9 @@ enum OverviewDoNow {
           snapshot.dataset.paymentMethods.filter(\.archived).map(\.id)),
         skips: skips),
       today: environment.today)
+    return WhatToDoNow.includingNotices(
+      in: base, summaryDue: summary != nil,
+      reconciliationDifference: snapshot.summary.reconciliationDifference)
   }
 
   /// What is still awaited for the item: of a recurring income, that one due — not every due
@@ -112,6 +115,16 @@ enum OverviewDoNow {
   ) -> DoNowRowText {
     let money = environment.money
     switch item.action {
+    case .summary:
+      return DoNowRowText(
+        title: environment.language("summaries.ready.week", table: "Summaries"), detail: "",
+        button: environment.language("summaries.ready.open", table: "Summaries"), urgent: false)
+    case .reconciliation:
+      return DoNowRowText(
+        title: environment.language("overview.reconciliation.difference", table: table),
+        detail: environment.money.exact(snapshot.summary.reconciliationDifference),
+        button: environment.language("overview.doNow.reviewButton", table: table), urgent: true)
+
     case .closeRemainder:
       let payment = snapshot.dataset.planning.scheduled.first { $0.id == item.paymentId }
       return DoNowRowText(
@@ -191,6 +204,7 @@ struct OverviewDoNowCard: View {
   let screen: OverviewScreen
   /// In a row of tiles the card takes the height of the row.
   var fillsHeight = false
+  @State private var summaries = SummariesModel(store: nil)
   @State private var failure: [String: String] = [:]
   /// Bumped by «Пропустить» so the list is read again: the skips live in the defaults.
   @State private var skipTick = 0
@@ -213,55 +227,96 @@ struct OverviewDoNowCard: View {
   }
 
   var body: some View {
-    if let snapshot = compute.snapshot {
-      let list = OverviewDoNow.list(
-        snapshot: snapshot, environment: environment, skipTick: skipTick)
-      if !list.isEmpty {
-        let shape = RoundedRectangle(cornerRadius: ContentCard.cornerRadius)
-        VStack(alignment: .leading, spacing: StyleMetrics.doNowGap) {
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(verbatim: t("overview.doNow.title"))
-              .appFont(StyleType.groupName)
-              .foregroundStyle(surfaces.primary)
-              .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: 8)
-            HStack(spacing: 0) {
-              Text(
-                verbatim: environment.format(
-                  "overview.doNow.count", table: OverviewDoNow.table, counts: list.items.count)
-                  + " · ")
-              TouchButton(
-                title: t("overview.doNow.all"), identifier: "overview.doNow.all",
-                idiom: LayoutIdiom.resolved(idiom), alignment: .trailing
-              ) {
-                screen.open(.worthALook)
-              } drawn: { tap in
-                Button(t("overview.doNow.all"), action: tap).buttonStyle(.plain)
+    Group {
+      if let snapshot = compute.snapshot {
+        let announcement = summaries.announcement(ledger: snapshot.ledger, today: snapshot.today)
+        let summary: SummaryID? = {
+          if case .summary(let id) = announcement { return id }
+          return nil
+        }()
+        let list = OverviewDoNow.list(
+          snapshot: snapshot, environment: environment, skipTick: skipTick, summary: summary)
+        if !list.isEmpty {
+          let shape = RoundedRectangle(cornerRadius: ContentCard.cornerRadius)
+          VStack(alignment: .leading, spacing: StyleMetrics.doNowGap) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+              Text(verbatim: t("overview.doNow.title"))
+                .appFont(StyleType.groupName)
+                .foregroundStyle(surfaces.primary)
+                .accessibilityAddTraits(.isHeader)
+              Spacer(minLength: 8)
+              HStack(spacing: 0) {
+                Text(
+                  verbatim: environment.format(
+                    "overview.doNow.count", table: OverviewDoNow.table, counts: list.items.count)
+                    + " · ")
+                TouchButton(
+                  title: t("overview.doNow.all"), identifier: "overview.doNow.all",
+                  idiom: LayoutIdiom.resolved(idiom), alignment: .trailing
+                ) {
+                  screen.open(.worthALook)
+                } drawn: { tap in
+                  Button(t("overview.doNow.all"), action: tap).buttonStyle(.plain)
+                }
+              }
+              .appFont(StyleType.rowDetail)
+              .foregroundStyle(Self.countInk(in: theme, idiom: LayoutIdiom.resolved(idiom)))
+            }
+            ForEach(Array(list.items.enumerated()), id: \.element.id) { position, item in
+              if position > 0 {
+                Rectangle().fill(theme.borderHairline).frame(height: 1)
+              }
+              if item.action == .summary, let summary {
+                noticeSummary(summary)
+              } else {
+                row(item, snapshot: snapshot)
               }
             }
-            .appFont(StyleType.rowDetail)
-            .foregroundStyle(Self.countInk(in: theme, idiom: LayoutIdiom.resolved(idiom)))
           }
-          ForEach(Array(list.items.enumerated()), id: \.element.id) { position, item in
-            if position > 0 {
-              Rectangle().fill(theme.borderHairline).frame(height: 1)
-            }
-            row(item, snapshot: snapshot)
+          .frame(
+            maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading
+          )
+          .padding(.horizontal, StyleMetrics.doNowHorizontal)
+          .padding(.top, StyleMetrics.doNowTop)
+          .padding(.bottom, StyleMetrics.doNowBottom)
+          .background(surfaces.card, in: shape)
+          .overlay {
+            shape.strokeBorder(surfaces.cardBorder, lineWidth: StyleMetrics.cardBorder)
+            if contrast == .increased { shape.strokeBorder(.separator, lineWidth: 1) }
           }
+          .accessibilityElement(children: .contain)
+          .accessibilityIdentifier("overview.doNow")
         }
-        .frame(
-          maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading
-        )
-        .padding(.horizontal, StyleMetrics.doNowHorizontal)
-        .padding(.top, StyleMetrics.doNowTop)
-        .padding(.bottom, StyleMetrics.doNowBottom)
-        .background(surfaces.card, in: shape)
-        .overlay {
-          shape.strokeBorder(surfaces.cardBorder, lineWidth: StyleMetrics.cardBorder)
-          if contrast == .increased { shape.strokeBorder(.separator, lineWidth: 1) }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("overview.doNow")
+      }
+    }
+    .task(id: compute.generation) {
+      summaries = SummariesModel(environment: environment)
+      await summaries.load()
+    }
+  }
+
+  private func noticeSummary(_ id: SummaryID) -> some View {
+    HStack(spacing: StyleMetrics.doNowRowGap) {
+      Circle().fill(theme.contentSecondary)
+        .frame(width: StyleMetrics.doNowDot, height: StyleMetrics.doNowDot)
+      Text(verbatim: SummaryAnnouncementText.headline(of: id, language: environment.language))
+        .appFont(StyleType.rowTitle)
+        .frame(maxWidth: .infinity, alignment: .leading)
+      let open = environment.language("summaries.ready.open", table: "Summaries")
+      TouchButton(
+        title: open, identifier: "overview.doNow.summary",
+        idiom: LayoutIdiom.resolved(idiom), alignment: .center
+      ) {
+        summaries.markShown(id)
+        SummariesRoute.open(id)
+      } drawn: { tap in
+        Button(open, action: tap).buttonStyle(.rowAction)
+      }
+    }
+    .padding(.vertical, StyleMetrics.doNowRowVertical)
+    .contextMenu {
+      Button(environment.language("summaries.ready.dismiss", table: "Summaries")) {
+        summaries.markShown(id)
       }
     }
   }
@@ -279,21 +334,11 @@ struct OverviewDoNowCard: View {
             .appFont(StyleType.rowTitle)
             .foregroundStyle(surfaces.primary)
           Text(verbatim: text.detail)
+            .monospacedDigit()
             .appFont(StyleType.rowDetail)
             .foregroundStyle(surfaces.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        if item.action == .load, let account = item.accountId {
-          TouchButton(
-            title: t("overview.doNow.skipButton"), identifier: "overview.doNow.skip",
-            idiom: LayoutIdiom.resolved(idiom), alignment: .center
-          ) {
-            StatementSkipMarks.skip(account, today: environment.today)
-            skipTick += 1
-          } drawn: { tap in
-            Button(t("overview.doNow.skipButton"), action: tap).buttonStyle(.rowAction)
-          }
-        }
         if item.action == .income {
           incomeMenu(item, text: text, snapshot: snapshot)
         } else if item.action == .closeRemainder {
@@ -306,6 +351,14 @@ struct OverviewDoNowCard: View {
             perform(item, snapshot: snapshot)
           } drawn: { tap in
             Button(text.button, action: tap).buttonStyle(.rowAction)
+          }
+        }
+      }
+      .contextMenu {
+        if item.action == .load, let account = item.accountId {
+          Button(t("overview.doNow.skipButton")) {
+            StatementSkipMarks.skip(account, today: environment.today)
+            skipTick += 1
           }
         }
       }
@@ -451,7 +504,8 @@ struct OverviewDoNowCard: View {
 
   private func perform(_ item: DoNowItem, snapshot: DataSnapshot) {
     switch item.action {
-    case .income, .closeRemainder: break
+    case .income, .closeRemainder, .summary: break
+    case .reconciliation: environment.showsReconciliation = true
     case .post: post(item, snapshot: snapshot)
     case .review:
       guard

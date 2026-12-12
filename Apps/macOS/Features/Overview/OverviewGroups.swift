@@ -107,36 +107,43 @@ struct OverviewEditBar: View {
   let screen: OverviewScreen
 
   var body: some View {
-    HStack(alignment: .center, spacing: 12) {
-      if LayoutIdiom.resolved(idiom) != .mac { LastRecordLine() }
-      Spacer(minLength: 8)
-      if screen.isEditing {
-        OverviewAddMenu()
-        // «Готово» stands in the navigation bar on a phone, beside the title.
+    if !editsInChrome || screen.isEditing {
+      HStack(alignment: .center, spacing: 12) {
         if !editsInChrome {
-          Button(t("overview.edit.done")) { screen.done() }
-            .buttonStyle(.primaryAction)
-            .accessibilityIdentifier("overview.edit.done")
+          Text(verbatim: environment.language("section.overview"))
+            .appFont(.system(size: 22, weight: .bold))
+            .accessibilityAddTraits(.isHeader)
         }
-      } else if !editsInChrome {
-        // One orange button with words at the right edge, the grey ones before it.
-        HStack(spacing: StyleMetrics.headerButtonGap) {
-          Button(t("overview.edit")) { screen.edit() }
-            .buttonStyle(.quietAction)
-            .accessibilityIdentifier("overview.edit")
-          // «Поездка»: the trip mode on for a trip to pick or make, or off again.
-          Button(t("overview.trip")) { environment.showsTrip = true }
-            .buttonStyle(.quietAction)
-            .help(TravelText.t("travel.start.help", environment))
-            .accessibilityIdentifier("overview.trip")
-          Button(t("overview.newOperation")) {
-            NotificationCenter.default.post(name: .focusEntryLine, object: nil)
+        Spacer(minLength: 8)
+        if screen.isEditing {
+          OverviewAddMenu()
+          // «Готово» stands in the navigation bar on a phone, beside the title.
+          if !editsInChrome {
+            Button(t("overview.edit.done")) { screen.done() }
+              .buttonStyle(.primaryAction)
+              .accessibilityIdentifier("overview.edit.done")
           }
-          .buttonStyle(.primaryAction)
-          .accessibilityIdentifier("overview.newOperation")
+        } else if !editsInChrome {
+          // One orange button with words at the right edge, the grey ones before it.
+          HStack(spacing: StyleMetrics.headerButtonGap) {
+            Button(t("overview.edit")) { screen.edit() }
+              .buttonStyle(.quietAction)
+              .accessibilityIdentifier("overview.edit")
+            // «Поездка»: the trip mode on for a trip to pick or make, or off again.
+            Button(t("overview.trip")) { environment.showsTrip = true }
+              .buttonStyle(.quietAction)
+              .help(TravelText.t("travel.start.help", environment))
+              .accessibilityIdentifier("overview.trip")
+            Button(t("overview.newOperation")) {
+              NotificationCenter.default.post(name: .focusEntryLine, object: nil)
+            }
+            .buttonStyle(.primaryAction)
+            .accessibilityIdentifier("overview.newOperation")
+          }
         }
       }
     }
+
   }
 
   private func t(_ key: String) -> String { environment.language(key, table: "Overview") }
@@ -253,7 +260,10 @@ struct OverviewGroupedGrid: View {
             if cells.isEmpty {
               OverviewEmptyGroup(group: group)
             } else {
-              grid(cells.map(OverviewGridItem.cell) + (group == doNowGroup ? extras : []))
+              grid(
+                Self.arranged(
+                  cells.map(OverviewGridItem.cell), extras: group == doNowGroup ? extras : [],
+                  idiom: LayoutIdiom.resolved(idiom), columns: columns))
             }
           }
         }
@@ -297,6 +307,19 @@ struct OverviewGroupedGrid: View {
     }
   }
 
+  static func arranged(
+    _ cells: [OverviewGridItem], extras: [OverviewGridItem], idiom: LayoutIdiom, columns: Int
+  ) -> [OverviewGridItem] {
+    var result = cells
+    if idiom == .pad, columns == 3, extras.contains(.freeSumParts) {
+      result.insert(.freeSumParts, at: min(4, result.count))
+      result += extras.filter { $0 != .freeSumParts }
+    } else {
+      result += extras
+    }
+    return result
+  }
+
   /// The two cards that explain the main card, each only when it has something to show.
   @MainActor
   static func extras(
@@ -307,7 +330,13 @@ struct OverviewGroupedGrid: View {
     if FreeSumParts.make(OverviewHeadline.configured(snapshot).free) != nil {
       items.append(.freeSumParts)
     }
-    if !OverviewDoNow.list(snapshot: snapshot, environment: environment).isEmpty {
+    let announcement = SummariesModel(environment: environment)
+      .announcement(ledger: snapshot.ledger, today: snapshot.today)
+    let summary: SummaryID? = {
+      if case .summary(let id) = announcement { return id }
+      return nil
+    }()
+    if !OverviewDoNow.list(snapshot: snapshot, environment: environment, summary: summary).isEmpty {
       items.append(.doNow)
     }
     return items

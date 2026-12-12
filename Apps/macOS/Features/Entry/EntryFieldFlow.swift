@@ -122,6 +122,10 @@ enum EntryFieldFlowMetrics {
   /// Between two cells and two rows of the form at the side (`EntryFormMetrics`).
   static let sideCellSpacing: CGFloat = EntryFormMetrics.fieldGap
   static let sideRowSpacing: CGFloat = EntryFormMetrics.gap
+  /// Between two cells of a row and two rows of the editor of a saved operation: Figma 6:141505
+  /// (12 between the columns) and 6:141498 (14 between the rows).
+  static let editorCellSpacing: CGFloat = 12
+  static let editorRowSpacing: CGFloat = 14
   /// Columns of the ↓ panel and the editor, up to 720 pt wide.
   static let panelColumns = 3
   /// Columns of the form at the side, about 380 pt wide, and of a phone sheet.

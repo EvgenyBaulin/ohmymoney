@@ -142,6 +142,123 @@ final class PhoneEditorFitTests: XCTestCase {
       asked.width, width + 0.5, "asked width at \(width)", file: file, line: line)
   }
 
+  func testPhoneSheetFigmaMetrics() {
+    XCTAssertEqual(PhoneEditorMetrics.horizontal, 16)
+    XCTAssertEqual(PhoneEditorMetrics.vertical, 8)
+    XCTAssertEqual(PhoneEditorMetrics.rowGap, 14)
+    XCTAssertEqual(PhoneEditorMetrics.columnGap, 12)
+    XCTAssertEqual(PhoneEditorMetrics.messageRadius, 10)
+    XCTAssertEqual(PhoneEditorMetrics.messagePadding, 12)
+    XCTAssertEqual(PhoneEditorMetrics.dot, 8)
+    XCTAssertEqual(PhoneEditorMetrics.messageGap, 10)
+    XCTAssertEqual(PhoneEditorMetrics.messageText, 12)
+    XCTAssertEqual(FieldPlateMetrics.height, 46)
+    XCTAssertEqual(FieldPlateMetrics.labelGap, 6)
+  }
+
+  func testPhoneSheetKeepsTheFourFigmaRows() throws {
+    let editor = TransactionEditorModel(entry: try savedOperation(), environment: environment)
+    let window = host(
+      DetailsPanel(model: editor.draft, phoneSheet: true, arrangement: .column),
+      size: CGSize(width: 402, height: 1800))
+    let all = elements(in: window)
+    // SwiftUI hands the walk no identifiers here, so the rows are told by the names over their
+    // plates: the narrowest element with that name is the name itself.
+    func frame(_ name: String) throws -> CGRect {
+      try XCTUnwrap(
+        all.filter { $0.label == name && $0.frame.width > 0 }.min {
+          $0.frame.width < $1.frame.width
+        }?
+        .frame,
+        "«\(name)» among \(all.map(\.label))")
+    }
+    let rows = [
+      ["Сумма", "Дата"],
+      ["Категория", "Оценка"],
+      ["Счёт или карта", "Место"],
+      ["Комментарий"],
+    ]
+    var previousBottom: CGFloat = 0
+    for row in rows {
+      let frames = try row.map { try frame($0) }
+      let first = try XCTUnwrap(frames.first)
+      XCTAssertGreaterThan(first.minY, previousBottom, "\(row)")
+      if frames.count == 2 {
+        XCTAssertEqual(first.midY, frames[1].midY, accuracy: 1, "\(row)")
+        XCTAssertLessThan(first.maxX, frames[1].minX, "\(row)")
+      }
+      previousBottom = frames.map(\.maxY).max() ?? previousBottom
+    }
+    // The second column starts at the middle of the sheet: two equal columns 12 apart.
+    let left = try frame("Сумма"), right = try frame("Дата")
+    XCTAssertEqual(right.minX - left.minX, (402 - 12) / 2 + 12, accuracy: 1)
+  }
+
+  func testPhoneEditorOfSavedOperationKeepsItsOwnFields() throws {
+    let editor = TransactionEditorModel(entry: try savedOperation(), environment: environment)
+    let window = host(
+      DetailsPanel(model: editor.draft, phoneSheet: true, arrangement: .column),
+      size: CGSize(width: 402, height: 2200))
+    let labels = elements(in: window).map(\.label)
+    XCTAssertTrue(labels.contains("Сумма"), "the amount keeps its field: \(labels)")
+    XCTAssertTrue(labels.contains("Разовое"), "«Разовое» stays: \(labels)")
+    XCTAssertFalse(
+      labels.contains(environment.language("entry.phone.title", table: "Entry")),
+      "the new-record title does not belong to the editor")
+  }
+
+  func testNewPhonePanelFigmaBlocksAreInOrder() throws {
+    let model = EntryDraftModel(environment: environment)
+    let window = host(
+      DetailsPanel(
+        model: model, phoneSheet: true, newRecordSheet: true, offersTransfer: true,
+        showsSave: true),
+      size: CGSize(width: 402, height: 1800))
+    let all = elements(in: window)
+    func frame(label: String) throws -> CGRect {
+      try XCTUnwrap(
+        all.filter { $0.label == label && $0.frame.width > 0 }.min {
+          $0.frame.width < $1.frame.width
+        }?.frame,
+        "«\(label)» among \(all.map(\.label))")
+    }
+
+    // SwiftUI hands identifiers of plain views to accessibility only as labels here, so the
+    // blocks are found by their visible titles.
+    var orderedFrames: [CGRect] = []
+    orderedFrames.append(
+      try frame(label: environment.language("entry.phone.title", table: "Entry")))
+    orderedFrames.append(try frame(label: "Категория"))
+    orderedFrames.append(
+      try frame(label: environment.language("entry.phone.qualityTitle", table: "Entry")))
+    for label in [
+      environment.language("entry.phone.paymentMethod", table: "Entry"), "Дата", "Курс",
+      "Комментарий",
+    ] {
+      orderedFrames.append(try frame(label: label))
+    }
+    let saveTitle: String = environment.language("entry.save", table: "Entry")
+    let saves = all.filter { $0.label == saveTitle && $0.frame.width > 0 }
+    let save = try XCTUnwrap(saves.max { $0.frame.width < $1.frame.width }?.frame, "«\(saveTitle)»")
+    orderedFrames.append(save)
+    for pair in zip(orderedFrames, orderedFrames.dropFirst()) {
+      // Fields stand in pairs, so two neighbours may share a row.
+      XCTAssertLessThanOrEqual(pair.0.minY, pair.1.minY)
+    }
+
+    let historyTitle: String = environment.language("entry.phone.historyTitle", table: "Entry")
+    let historyElement = all.first { element in
+      element.label == historyTitle && element.frame.height > 0
+    }
+    if let history: CGRect = historyElement?.frame {
+      let category = try frame(label: "Категория")
+      let quality = try frame(
+        label: environment.language("entry.phone.qualityTitle", table: "Entry"))
+      XCTAssertGreaterThan(history.minY, category.minY)
+      XCTAssertLessThan(history.minY, quality.minY)
+    }
+  }
+
   func testTheEditorFitsAnIPhoneProMaxScreen() throws { try assertEditorFits(width: 440) }
 
   func testTheEditorFitsAnIPhoneProScreen() throws { try assertEditorFits(width: 402) }

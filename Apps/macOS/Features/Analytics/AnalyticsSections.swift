@@ -92,13 +92,35 @@ private struct OverviewSection: View {
   let state: BlockState<AnalyticsModel>
   let retry: () -> Void
   let isWide: Bool
+  @Environment(AnalyticsStore.self) private var analytics: AnalyticsStore?
   @State private var stepChoice = SeriesStepChoice()
+  @State private var showingDetails = false
+
+  /// A measurement waits for every chart of the model, so it draws the folded ones too.
+  private var detailsShown: Binding<Bool> {
+    Binding(
+      get: { showingDetails || analytics?.measurement.isEnabled == true },
+      set: { showingDetails = $0 })
+  }
 
   var body: some View {
-    let names = state.value?.names ?? AnalyticsNames()
     VStack(alignment: .leading, spacing: 16) {
       OverviewSummaryCards(state: state, retry: retry, isWide: isWide)
 
+      DisclosureGroup(isExpanded: detailsShown) {
+        overviewDetails
+      } label: {
+        Text(verbatim: t("analytics.overview.details"))
+          .appFont(AnalyticsCardType.subtitle)
+          .secondaryInk()
+      }
+      .accessibilityIdentifier("analytics.overview.details")
+    }
+  }
+
+  private var overviewDetails: some View {
+    let names = state.value?.names ?? AnalyticsNames()
+    return VStack(alignment: .leading, spacing: 16) {
       AnalyticsPair(isWide: isWide) {
         seriesCard
       } second: {

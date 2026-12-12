@@ -313,11 +313,37 @@ final class OperationsFigmaTests: XCTestCase {
 
   /// The header of the table writes the names in capitals, in either language.
   func testTheColumnNamesAreInCapitals() {
-    XCTAssertEqual(
-      OperationColumn.description.headerTitle(language: environment.language), "ОПИСАНИЕ")
-    XCTAssertEqual(OperationColumn.account.headerTitle(language: environment.language), "СЧЁТ")
+    let russian: [(OperationColumn, String)] = [
+      (.description, "ОПИСАНИЕ"), (.category, "КАТЕГОРИЯ"), (.account, "СЧЁТ"),
+      (.time, "ВРЕМЯ"), (.amount, "СУММА"),
+    ]
+    for (column, title) in russian {
+      XCTAssertEqual(column.headerTitle(language: environment.language), title)
+    }
+
     environment.language.choice = .english
-    XCTAssertEqual(OperationColumn.amount.headerTitle(language: environment.language), "AMOUNT")
+    let english: [(OperationColumn, String)] = [
+      (.description, "DESCRIPTION"), (.category, "CATEGORY"), (.account, "ACCOUNT"),
+      (.time, "TIME"), (.amount, "AMOUNT"),
+    ]
+    for (column, title) in english {
+      XCTAssertEqual(column.headerTitle(language: environment.language), title)
+    }
+  }
+
+  func testOperationBadgeIs32PointAndRound() {
+    let badge = NSHostingView(
+      rootView: OperationBadge(kind: .expense).fixedSize()
+        .appDependencies(.forTests(environment)))
+    XCTAssertEqual(badge.fittingSize.width, OperationsMetrics.badge, accuracy: 1)
+    XCTAssertEqual(badge.fittingSize.height, OperationsMetrics.badge, accuracy: 1)
+
+    let frame = CGRect(
+      x: 0, y: 0, width: OperationsMetrics.badge, height: OperationsMetrics.badge)
+    let path = OperationBadge.shape.path(in: frame)
+    XCTAssertFalse(path.contains(.zero), "the badge's square corner is outside its round shape")
+    XCTAssertTrue(
+      path.contains(CGPoint(x: OperationsMetrics.badge / 2, y: OperationsMetrics.badge / 2)))
   }
 
   // MARK: The screen at the size of the frame
@@ -501,6 +527,8 @@ final class OperationsFigmaTests: XCTestCase {
       OperationsMetrics.headerBottom + OperationsMetrics.chipsTop + 28
         + OperationsMetrics.chipsToTable + OperationsMetrics.cardVertical - 1,
       accuracy: 4, "the table starts 16 under the chips, inside the card's 4")
+    let lastRecord = try frame(of: "overview.lastRecord", in: window)
+    XCTAssertLessThanOrEqual(lastRecord.maxY, card.minY + 1)
   }
 
   func testTheMarkedCategoriesOfTheFrameKeepTheirSymbolsAndTonesInTheListing() throws {

@@ -90,25 +90,4 @@ struct SyncFolderTests {
     }
   }
 
-  @Test func theDatabaseAndTheBackupFoldersAreNotAllowedAsTheExchangeFolder() {
-    let support = URL(fileURLWithPath: "/tmp/ohmymoney-policy/Application Support/OhMyMoney/Real")
-    let backups = URL(fileURLWithPath: "/tmp/ohmymoney-policy/Backups")
-    let mirror = URL(fileURLWithPath: "/tmp/ohmymoney-policy/iCloud/OhMyMoney Backups")
-    let protected = [support, backups, mirror]
-    #expect(!SyncFolderPolicy.allows(support, protecting: protected))
-    #expect(!SyncFolderPolicy.allows(support.appendingPathComponent("Logs"), protecting: protected))
-    #expect(!SyncFolderPolicy.allows(backups, protecting: protected))
-    #expect(!SyncFolderPolicy.allows(mirror, protecting: protected))
-    #expect(
-      !SyncFolderPolicy.allows(
-        URL(fileURLWithPath: "/tmp/ohmymoney-policy"), protecting: protected),
-      "a folder that holds the database is as bad as the database folder")
-    #expect(
-      SyncFolderPolicy.allows(
-        URL(fileURLWithPath: "/tmp/ohmymoney-policy/iCloud/OhMyMoney/Sync"), protecting: protected))
-    #expect(
-      SyncFolderPolicy.allows(
-        URL(fileURLWithPath: "/tmp/ohmymoney-policy/Backups-other"), protecting: protected),
-      "a name that merely starts the same is another folder")
-  }
 }

@@ -27,11 +27,14 @@ enum PhoneTabLabels {
   static let activeOnlyKey = "phone.tabLabels.activeOnly"
 }
 
-/// One section of the bar: a line symbol; the active one opens into a pill of the accent with
-/// its name beside the symbol. The name is also the accessibility label of the inactive ones.
+/// One section of the bar: a line icon with its name under it; the open one sits in a pill of the
+/// accent (Figma 54:3627). The name is also the accessibility label of the inactive ones.
 struct NavBarButton: View {
   let title: String
   let symbol: String
+  /// The icon of the design in the asset catalog (Figma 628:52335…), drawn instead of `symbol`;
+  /// a section the design has no icon for keeps its symbol.
+  var asset: String?
   let isActive: Bool
   let colors: NavBarColors
   /// Every tab shows its name under the symbol; the open one sits in the pill. When off, only the
@@ -40,11 +43,12 @@ struct NavBarButton: View {
   let action: () -> Void
 
   init(
-    title: String, symbol: String, isActive: Bool, colors: NavBarColors, labelsOnAll: Bool = false,
-    action: @escaping () -> Void
+    title: String, symbol: String, asset: String? = nil, isActive: Bool, colors: NavBarColors,
+    labelsOnAll: Bool = false, action: @escaping () -> Void
   ) {
     self.title = title
     self.symbol = symbol
+    self.asset = asset
     self.isActive = isActive
     self.colors = colors
     self.labelsOnAll = labelsOnAll
@@ -53,39 +57,54 @@ struct NavBarButton: View {
 
   /// The least height of a tab: the symbol with its name under it inside the pill, the same for
   /// the open tab and the rest. A name of two lines makes the tabs, and the bar, taller.
-  static let tabHeight: CGFloat = 52
-  /// The one size of every name under a symbol — the smallest the app allows (9 pt). A name too
-  /// long for its tab (the full «Планирование») wraps onto a second line: it is never shrunk
-  /// to look smaller than the rest and never cut to «Планиров…».
-  static let labelPointSize: CGFloat = 9
+  static let tabHeight: CGFloat = PhoneMetrics.tabHeight
+  /// The one size of every name under an icon: 10 pt (Figma 628:52337). A name too long for its
+  /// tab («Планирование» at 10 pt does not fit) stays on its one line and is drawn smaller rather
+  /// than broken in the middle of the word (owner, 03.12).
+  static let labelPointSize: CGFloat = PhoneMetrics.tabLabelPoints
   /// The most lines a name takes.
-  static let labelLines = 2
+  static let labelLines = 1
+  /// How far a name too long for its tab may be drawn smaller to stay whole on its line.
+  static let labelMinimumScale: CGFloat = 0.6
 
   static func horizontalPadding(isActive: Bool, labelsOnAll: Bool) -> CGFloat {
-    if labelsOnAll { return 1 }
+    if labelsOnAll { return 0 }
     return isActive ? 14 : 10
+  }
+
+  @ViewBuilder
+  private var icon: some View {
+    if let asset {
+      Image(asset)
+        .renderingMode(.template)
+        .resizable()
+        .frame(width: PhoneMetrics.tabIcon, height: PhoneMetrics.tabIcon)
+    } else {
+      Image(systemName: symbol)
+        .imageScale(.large)
+        .symbolVariant(.none)
+    }
   }
 
   var body: some View {
     Button(action: action) {
       Group {
         if labelsOnAll {
-          VStack(spacing: 2) {
-            Image(systemName: symbol)
-              .imageScale(.large)
-              .symbolVariant(.none)
+          VStack(spacing: PhoneMetrics.tabIconGap) {
+            icon
             Text(verbatim: title)
-              // One size for every tab name; a long one wraps instead of shrinking.
-              .appFont(AppFont.system(size: Self.labelPointSize, weight: .medium))
+              // One size for every tab name; only a name too long for its tab is drawn smaller,
+              // whole on one line. The open tab is semibold, the rest regular.
+              .appFont(
+                AppFont.system(size: Self.labelPointSize, weight: isActive ? .semibold : .regular)
+              )
               .lineLimit(Self.labelLines)
+              .minimumScaleFactor(Self.labelMinimumScale)
               .multilineTextAlignment(.center)
-              .fixedSize(horizontal: false, vertical: true)
           }
         } else {
           HStack(spacing: 6) {
-            Image(systemName: symbol)
-              .imageScale(.large)
-              .symbolVariant(.none)
+            icon
             if isActive {
               Text(verbatim: title)
                 .appFont(.footnote.weight(.semibold))
@@ -99,7 +118,10 @@ struct NavBarButton: View {
       .padding(.horizontal, Self.horizontalPadding(isActive: isActive, labelsOnAll: labelsOnAll))
       .frame(minWidth: 44, minHeight: labelsOnAll ? Self.tabHeight : 44)
       .background {
-        if isActive { Capsule().fill(colors.pill) }
+        if isActive {
+          RoundedRectangle(cornerRadius: PhoneMetrics.tabRadius, style: .continuous)
+            .fill(colors.pill)
+        }
       }
       .contentShape(Rectangle())
     }
@@ -111,7 +133,7 @@ struct NavBarButton: View {
 }
 
 /// The bar at the bottom of the phone: four sections the owner chose and «Ещё». The entry bar
-/// floats above it; the screens above fade into the colour of the page over the last 56 points.
+/// floats above it; the screens above fade into the colour of the page over the last stretch above it.
 struct PhoneTabBar: View {
   let layout: NavLayout
   let router: PhoneRouter
@@ -124,10 +146,29 @@ struct PhoneTabBar: View {
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @AppStorage(PhoneTabLabels.activeOnlyKey) private var activeLabelOnly = false
 
-  /// The height of the fade the screens wear over the bar.
-  static let fadeHeight: CGFloat = 56
-  /// The room the tabs keep inside the bar at each side.
-  static let innerPadding: CGFloat = 4
+  /// The height of the fade the screens wear above the bar: the fade of the design is 200 high
+  /// down to the bottom edge of the screen (Figma 49:23019), the bar and its margin take the
+  /// last 86.
+  static let fadeHeight: CGFloat =
+    200 - PhoneMetrics.barHeight - PhoneMetrics.barBottomMargin
+  /// The room the tabs keep inside the bar at each side (Figma 54:3627).
+  static let innerPadding: CGFloat = PhoneMetrics.barPaddingHorizontal
+  /// The icon of the design for a section; `nil` for one the design has no icon for.
+  static func asset(for item: NavItem) -> String? {
+    switch item {
+    case .overview: "PhoneTabOverview"
+    case .operations: "PhoneTabOperations"
+    case .planning: "PhoneTabPlanning"
+    case .accounts: "PhoneTabAccounts"
+    default: nil
+    }
+  }
+  /// The bar's bottom margin is counted from the edge of the screen; the safe area under the
+  /// bar (the home indicator) is already there, so the bar takes the difference (it may be
+  /// negative: the bar then stands over the indicator's zone, as in the design).
+  var bottomPadding: CGFloat { PhoneMetrics.barBottomMargin - safeBottom }
+  /// The height of the safe area under the bar, measured by the host.
+  var safeBottom: CGFloat = 0
 
   var body: some View {
     let colors = NavBarColors(theme: theme, colorScheme: colorScheme, contrast: contrast)
@@ -138,10 +179,11 @@ struct PhoneTabBar: View {
       && dynamicTypeSize != .xLarge
       && dynamicTypeSize != .xxLarge
       && !dynamicTypeSize.isAccessibilitySize
-    HStack(spacing: 0) {
+    HStack(spacing: PhoneMetrics.barGap) {
       ForEach(layout.visible) { item in
         NavBarButton(
-          title: title(item), symbol: item.symbol, isActive: router.current == item,
+          title: title(item), symbol: item.symbol, asset: Self.asset(for: item),
+          isActive: router.current == item,
           colors: colors, labelsOnAll: labelsOnAll
         ) { router.open(nav: item) }
         .frame(maxWidth: router.current == item && !labelsOnAll ? nil : .infinity)
@@ -150,7 +192,8 @@ struct PhoneTabBar: View {
         .layoutPriority(router.current == item && !labelsOnAll ? 1 : 0)
       }
       NavBarButton(
-        title: moreTitle, symbol: "ellipsis", isActive: router.isMoreLit(visible: layout.visible),
+        title: moreTitle, symbol: "ellipsis", asset: "PhoneTabMore",
+        isActive: router.isMoreLit(visible: layout.visible),
         colors: colors, labelsOnAll: labelsOnAll
       ) { router.open(PhoneRoute(tab: .more)) }
       .frame(
@@ -159,17 +202,19 @@ struct PhoneTabBar: View {
       .layoutPriority(router.isMoreLit(visible: layout.visible) && !labelsOnAll ? 1 : 0)
     }
     .padding(.horizontal, Self.innerPadding)
-    .padding(.vertical, 6)
+    .padding(.vertical, PhoneMetrics.barPaddingVertical)
     // The bar is chrome of a fixed height with five tabs in one row: its names follow the system's
     // text size up to «xxLarge», as the system's own tab bar does, and stay there at the
     // accessibility sizes, where five names no longer fit one row.
     .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-    .background(colors.background, in: RoundedRectangle(cornerRadius: 34, style: .continuous))
-    .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
-    // The bar floats: a margin on every side, the page shows around it (design: tab bar pill).
-    .padding(.horizontal, PhoneMetrics.screenMargin)
-    .padding(.top, 6)
-    .padding(.bottom, PhoneMetrics.barBottomMargin)
+    .background(
+      colors.background,
+      in: RoundedRectangle(cornerRadius: PhoneMetrics.barRadius, style: .continuous)
+    )
+    // The bar floats: 22 from the sides, 20 from the bottom edge of the screen; the design
+    // gives it no shadow.
+    .padding(.horizontal, PhoneMetrics.barSideMargin)
+    .padding(.bottom, bottomPadding)
   }
 }
 

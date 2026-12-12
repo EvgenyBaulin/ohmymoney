@@ -41,6 +41,8 @@ final class OverviewBesideTheFormTests: XCTestCase {
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     setenv("OHMYMONEY_DATA_DIR", directory.path, 1)
     environment = AppEnvironment()
+    // The book is drawn up to a fixed day: on a real day its dues, months and weeks move the figures.
+    environment.now = { ScreenSnapshots.fixedNow }
     await environment.start(preparing: {
       try DatabaseStack(inMemory: BundleSchemaSource(bundle: .main))
     })
@@ -48,7 +50,8 @@ final class OverviewBesideTheFormTests: XCTestCase {
     store.attach(
       try XCTUnwrap(environment.transactions), references: environment.references,
       planning: environment.planning)
-    compute = ComputeStore(calendar: .system, rebuildsInline: true)
+    compute = ComputeStore(
+      calendar: .system, clock: FixedClock(ScreenSnapshots.fixedNow), rebuildsInline: true)
     suiteName = "ohmymoney-overview-form-\(UUID().uuidString)"
     defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
     loadSnapshot(longNames: false)

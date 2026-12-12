@@ -445,6 +445,135 @@
       "expected" : {
         "bank_name" : "Т-Банк",
         "file_names_the_bank" : true,
+        "id" : "tbank-csv-v1",
+        "layout" : {
+          "amount_style" : "signed",
+          "columns" : [
+            [
+              "accountAmount",
+              "Сумма платежа"
+            ],
+            [
+              "accountCurrency",
+              "Валюта платежа"
+            ],
+            [
+              "amount",
+              "Сумма операции"
+            ],
+            [
+              "bankCategory",
+              "Категория"
+            ],
+            [
+              "card",
+              "Номер карты"
+            ],
+            [
+              "currency",
+              "Валюта операции"
+            ],
+            [
+              "details",
+              "Описание"
+            ],
+            [
+              "mcc",
+              "MCC"
+            ],
+            [
+              "moment",
+              "Дата операции"
+            ],
+            [
+              "posted",
+              "Дата платежа"
+            ],
+            [
+              "status",
+              "Статус"
+            ]
+          ],
+          "credit_words" : [
+
+          ],
+          "debit_words" : [
+
+          ],
+          "declined_markers" : [
+            "failed",
+            "declined",
+            "отклонен"
+          ],
+          "delimiter" : ";",
+          "description_fields" : [
+            "details"
+          ],
+          "kind" : "delimited",
+          "pending_markers" : [
+            "pending",
+            "в обработке"
+          ],
+          "required_headers" : [
+            "Дата операции",
+            "Дата платежа",
+            "Сумма платежа",
+            "Валюта платежа",
+            "Описание"
+          ]
+        },
+        "rules" : [
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tbc-refund",
+            "kind" : "purchaseRefund",
+            "pattern" : "^Возврат средств по операции оплаты\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tbc-cancel",
+            "kind" : "purchaseRefund",
+            "pattern" : "^Отмена операции оплаты\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+
+            ],
+            "id" : "tbc-fee",
+            "kind" : "bankFee",
+            "pattern" : "^Комиссия"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "tbc-purchase",
+            "kind" : "purchase",
+            "pattern" : "^Оплата в\\s+(.+)$"
+          }
+        ],
+        "time_zone" : "Europe/Moscow"
+      },
+      "input" : {
+        "position" : 2
+      }
+    },
+    {
+      "expected" : {
+        "bank_name" : "Т-Банк",
+        "file_names_the_bank" : true,
         "id" : "tbank-pdf-v1",
         "layout" : {
           "account_pattern" : "Номер лицевого сч[её]та:\\s*(\\d+)",
@@ -730,7 +859,7 @@
         "time_zone" : "Europe/Moscow"
       },
       "input" : {
-        "position" : 2
+        "position" : 3
       }
     }
   ],

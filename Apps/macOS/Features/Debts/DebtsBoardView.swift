@@ -40,6 +40,7 @@ struct DebtsBoardView: View {
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.layoutIdiom) private var idiom
   let board: DebtsBoard
   let ladder: DebtsLadderCard?
   let cardDebts: [CreditCardDebtLine]
@@ -87,6 +88,15 @@ struct DebtsBoardView: View {
 
   private var content: CGFloat { max(width - 2 * side, 0) }
   private var column: CGFloat { DebtsMetrics.column(in: content) }
+  private var padColumns: (groupCard: CGFloat, ladder: CGFloat) {
+    DebtsMetrics.padColumns(in: content)
+  }
+  private var groupCardColumn: CGFloat {
+    LayoutIdiom.resolved(idiom) == .pad && ladder != nil ? padColumns.groupCard : column
+  }
+  private var ladderColumn: CGFloat {
+    LayoutIdiom.resolved(idiom) == .pad ? padColumns.ladder : column
+  }
 
   private var wide: some View {
     VStack(alignment: .leading, spacing: 0) {
@@ -98,11 +108,11 @@ struct DebtsBoardView: View {
         HStack(alignment: .top, spacing: DebtsMetrics.columnGap) {
           groups(columns: ladder == nil ? 3 : 2)
             .frame(
-              width: ladder == nil ? content : 2 * column + DebtsMetrics.columnGap,
+              width: ladder == nil ? content : 2 * groupCardColumn + DebtsMetrics.columnGap,
               alignment: .topLeading)
           if let ladder {
             ladderCard(ladder)
-              .frame(width: column)
+              .frame(width: ladderColumn)
               .frame(maxHeight: .infinity, alignment: .top)
           }
         }
@@ -225,7 +235,7 @@ struct DebtsBoardView: View {
       ForEach(Array(stride(from: 0, to: group.cards.count, by: columns)), id: \.self) { start in
         GridRow {
           ForEach(group.cards[start..<min(start + columns, group.cards.count)]) { card in
-            cardView(card).frame(width: column)
+            cardView(card).frame(width: groupCardColumn)
           }
         }
       }
@@ -285,10 +295,15 @@ struct DebtsBoardView: View {
           .accessibilityAddTraits(.isHeader)
         Spacer(minLength: 8)
         Button(action: create) {
-          Image(systemName: "plus")
-            .font(.system(size: 20, weight: .regular))  // font-fixed: the 24 pt «+» of the bar
-            .frame(width: 24, height: 24)
-            .foregroundStyle(theme.accentDefault)
+          HStack(spacing: 6) {
+            Text(verbatim: t("debts.phone.new"))
+              .appFont(.system(size: 15, weight: .medium))
+              .foregroundStyle(theme.accentContent)
+            Image(systemName: "plus")
+              .font(.system(size: 20, weight: .regular))  // font-fixed: the 24 pt «+» of the bar
+              .frame(width: 24, height: 24)
+              .foregroundStyle(theme.contentPrimary)
+          }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: t("debts.new")))
@@ -309,7 +324,7 @@ struct DebtsBoardView: View {
         Text(verbatim: t("debts.none"))
           .appFont(DebtsType.caption).secondaryInk()
       }
-      ForEach(board.groups) { group in
+      ForEach(board.phoneGroups) { group in
         VStack(alignment: .leading, spacing: DebtsMetrics.groupTitleGap) {
           groupTitle(group)
           if shows(group) {
@@ -616,7 +631,7 @@ struct DebtsLadderCardView: View {
 
   @ViewBuilder
   private func stepView(_ number: Int, _ step: DebtsLadderCard.Step) -> some View {
-    #if os(macOS)
+    if !phone {
       HStack(spacing: 2) {
         Text(verbatim: String(number))
           .appFont(DebtsType.stepNumber).foregroundStyle(theme.contentPrimary)
@@ -635,7 +650,7 @@ struct DebtsLadderCardView: View {
       .padding(DebtsMetrics.macStepInset)
       .background(theme.surfaceSegmented, in: .rect(cornerRadius: DebtsMetrics.macStepRadius))
       .accessibilityElement(children: .combine)
-    #else
+    } else {
       HStack(spacing: DebtsMetrics.stepGap) {
         Text(verbatim: String(number))
           .appFont(DebtsType.stepNumber).foregroundStyle(theme.contentOnAccent)
@@ -654,7 +669,7 @@ struct DebtsLadderCardView: View {
       .padding(.vertical, phone ? DebtsMetrics.stepVertical : 8)
       .background(theme.fillNeutral, in: .rect(cornerRadius: DebtsMetrics.stepRadius))
       .accessibilityElement(children: .combine)
-    #endif
+    }
   }
 
   private func result(_ label: String, _ value: String) -> some View {

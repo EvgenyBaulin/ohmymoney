@@ -6,33 +6,46 @@ import Observation
 /// Account availability is checked without exposing SDK errors or server text to settings.
 @MainActor
 protocol CloudKitAccountChecking {
-  func isAvailable(containerIdentifier: String) async -> Bool
+  func isAvailable(containerIdentifier: String) async throws -> Bool
 }
 
 struct SystemCloudKitAccountChecker: CloudKitAccountChecking {
-  func isAvailable(containerIdentifier: String) async -> Bool {
+  func isAvailable(containerIdentifier: String) async throws -> Bool {
     #if OHMYMONEY_CLOUDKIT
-      return (try? await CKContainer(identifier: containerIdentifier).accountStatus()) == .available
+      do {
+        switch try await CKContainer(identifier: containerIdentifier).accountStatus() {
+        case .available: return true
+        case .noAccount: throw CloudKitFailure(reason: .notSignedIn)
+        case .restricted: throw CloudKitFailure(reason: .notPermitted)
+        case .couldNotDetermine, .temporarilyUnavailable: throw CloudKitFailure(reason: .other)
+        @unknown default: throw CloudKitFailure(reason: .other)
+        }
+      } catch {
+        throw CloudKitFailure.sanitized(error)
+      }
     #else
       return false
     #endif
   }
 }
 
-/// Device-local opt-in and account state, shared by the Mac and phone settings.
+/// Sync stays off until this device explicitly opts in.
 @MainActor
 @Observable
 final class CloudKitSyncSettings {
   let isVisible: Bool
   private(set) var isEnabled: Bool
-  private(set) var unavailableReasonKey: String?
+  private(set) var unavailableReason: CloudKitFailure.Reason?
+  var unavailableReasonKey: String? { unavailableReason?.messageKey }
+
+  func report(_ reason: CloudKitFailure.Reason) { unavailableReason = reason }
   private let defaults: UserDefaults
   private let accountChecker: any CloudKitAccountChecking
   private let makeFolder: () -> TransportExchangeFolder?
   private var folder: TransportExchangeFolder?
   private var folderIdentifier: String?
   private(set) var preferenceRevision = 0
-  private var accountCheck: Task<Bool, Never>?
+  private var accountCheck: Task<Result<Bool, CloudKitFailure>, Never>?
   private var checkingIdentifier: String?
   private var accountCheckRevision = 0
 
@@ -43,7 +56,7 @@ final class CloudKitSyncSettings {
   ) {
     self.defaults = defaults
     self.isVisible = isCompiledIn
-    self.isEnabled = defaults.bool(forKey: CloudKitSync.enabledKey)
+    self.isEnabled = CloudKitSync.isEnabled(defaults: defaults)
     self.accountChecker = accountChecker
     self.makeFolder = makeFolder ?? { CloudKitSync.makeFolder(defaults: defaults) }
   }
@@ -53,34 +66,40 @@ final class CloudKitSyncSettings {
     preferenceRevision += 1
     isEnabled = enabled
     defaults.set(enabled, forKey: CloudKitSync.enabledKey)
-    if !enabled { folder = nil }
+    if !enabled {
+      folder = nil
+      unavailableReason = nil
+    }
   }
 
   /// A fresh check precedes every CloudKit exchange, including retries after account changes.
   /// Concurrent callers share one account check. An answer arriving after an opt-in change
   /// cannot re-enable the old folder.
   func refreshFolder() async -> TransportExchangeFolder? {
-    guard isVisible else { return nil }
+    guard isVisible, isEnabled else { return nil }
     let checking = preferenceRevision
     guard let identifier = CloudKitSync.containerIdentifier(defaults: defaults) else {
-      unavailableReasonKey = "sync.cloudKit.unavailable"
+      unavailableReason = .other
       folder = nil
       return nil
     }
-    let task: Task<Bool, Never>
+    let task: Task<Result<Bool, CloudKitFailure>, Never>
     let checkRevision: Int
     if let accountCheck, checkingIdentifier == identifier {
       task = accountCheck
       checkRevision = accountCheckRevision
     } else {
       let checker = accountChecker
-      task = Task { await checker.isAvailable(containerIdentifier: identifier) }
+      task = Task {
+        do { return .success(try await checker.isAvailable(containerIdentifier: identifier)) } catch
+        { return .failure(CloudKitFailure.sanitized(error)) }
+      }
       accountCheck = task
       checkingIdentifier = identifier
       accountCheckRevision += 1
       checkRevision = accountCheckRevision
     }
-    let available = await task.value
+    let result = await task.value
     if accountCheckRevision == checkRevision {
       accountCheck = nil
       checkingIdentifier = nil
@@ -88,7 +107,15 @@ final class CloudKitSyncSettings {
     guard checking == preferenceRevision,
       identifier == CloudKitSync.containerIdentifier(defaults: defaults)
     else { return folder }
-    unavailableReasonKey = available ? nil : "sync.cloudKit.unavailable"
+    let available: Bool
+    switch result {
+    case .success(let value):
+      available = value
+      unavailableReason = value ? nil : .notSignedIn
+    case .failure(let failure):
+      available = false
+      unavailableReason = failure.reason
+    }
     guard isEnabled, available else {
       folder = nil
       return nil

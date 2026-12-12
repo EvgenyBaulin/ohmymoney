@@ -231,7 +231,8 @@ struct PhoneCalendarDayChips: View {
             VStack(spacing: 2) {
               Text(
                 verbatim: environment.dates.shortWeekday(
-                  environment.calendar.weekdayIndex(day.day)))
+                  environment.calendar.weekdayIndex(day.day))
+              )
               Text(verbatim: "\(day.day.day)")
                 .fontWeight(selected ? .semibold : .regular)
             }

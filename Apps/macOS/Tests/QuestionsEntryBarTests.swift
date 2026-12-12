@@ -35,6 +35,13 @@ final class QuestionsEntryBarTests: XCTestCase {
   }
 
   private func press(_ identifier: String, in host: EntryHost) throws {
+    // At rest the Mac's capsule shows only the sparkles, the words, the microphone and the
+    // arrow: the question button comes once the line has the keyboard.
+    if element(identified: identifier, in: host.window) == nil {
+      let line = try host.line()
+      host.window.makeFirstResponder(line)
+      host.settle(0.4)
+    }
     let target = try XCTUnwrap(element(identified: identifier, in: host.window), identifier)
     _ = target.perform(NSSelectorFromString("accessibilityPerformPress"))
     host.settle(0.4)

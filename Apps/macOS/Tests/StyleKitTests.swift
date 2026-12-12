@@ -8,6 +8,19 @@ import XCTest
 /// and its verdict, «Что сделать сейчас» without «Стоит посмотреть» among the tiles.
 @MainActor
 final class StyleKitTests: XCTestCase {
+  func testPhonePageMarginsAndEntryButtonMatchFigma() {
+    XCTAssertEqual(PhoneMetrics.screenMargin, 16)
+    XCTAssertEqual(OverviewPageMetrics.phone.side, 16)
+    XCTAssertEqual(PlanningPhoneMetrics.side, 16)
+    XCTAssertEqual(OperationsMetrics.phonePageSide, 16)
+    XCTAssertEqual(PhoneMetrics.headerActionPoints, 15)
+    XCTAssertEqual(PhoneMetrics.plusDiameter, 56)
+    XCTAssertEqual(PhoneMetrics.plusIconSize, 26)
+    XCTAssertEqual(PhoneMetrics.plusShadowOpacity, 0.16)
+    XCTAssertEqual(PhoneMetrics.plusShadowRadius, 8)
+    XCTAssertEqual(PhoneMetrics.plusShadowY, 4)
+  }
+
   func testCardsAreRoundedTwelveOnTheMacAndTwentyTwoOnThePhoneAndTablet() {
     #if os(iOS)
       XCTAssertEqual(ContentCard.cornerRadius, 22)

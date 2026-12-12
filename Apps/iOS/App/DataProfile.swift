@@ -36,8 +36,10 @@ enum DataProfile: String, CaseIterable, Sendable {
   }
 }
 
-/// Which set the owner works in, remembered between launches. The demo until the owner turns
-/// the real books on.
+/// Which set the owner works in, remembered between launches. The real books from the first
+/// launch: a phone that opened on six months of made-up spending looked as if someone else's
+/// records were in it (owner, 02.12). The demo stays a set the code can open, not a choice
+/// on the screen.
 struct ProfileStore {
   static let key = "ios.dataProfile"
   private let defaults: UserDefaults
@@ -47,7 +49,7 @@ struct ProfileStore {
   }
 
   var current: DataProfile {
-    get { defaults.string(forKey: Self.key).flatMap(DataProfile.init(rawValue:)) ?? .demo }
+    get { defaults.string(forKey: Self.key).flatMap(DataProfile.init(rawValue:)) ?? .real }
     nonmutating set { defaults.set(newValue.rawValue, forKey: Self.key) }
   }
 }

@@ -28,6 +28,8 @@ struct OperationDayCards<MenuItems: View>: View {
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   @Environment(\.layoutIdiom) private var idiom
+  /// What a phone's list opens with, scrolling with it: «Расходы по дням» (5:7991).
+  @Environment(\.operationsListLead) private var lead
 
   let deps: AppDependencies
   let listing: TransactionListing
@@ -83,6 +85,8 @@ struct OperationDayCards<MenuItems: View>: View {
         list.listStyle(.insetGrouped)
           .listSectionSpacing(OperationsMetrics.phoneStackGap)
           .contentMargins(.horizontal, OperationsMetrics.phonePageSide, for: .scrollContent)
+          // The card that opens the list sits right under the header's own 10.
+          .contentMargins(.top, lead == nil ? nil : 0, for: .scrollContent)
       }
     #else
       list
@@ -93,6 +97,15 @@ struct OperationDayCards<MenuItems: View>: View {
     // Read once outside the guides: their closures run off the main actor.
     let side = Self.rowSide(columns: columns)
     return List(selection: $selection) {
+      if !columns, let lead {
+        // 10 to the first day; the head of a day brings its own 6.
+        lead
+          .padding(.bottom, OperationsMetrics.phoneStackGap)
+          .listRowInsets(EdgeInsets())
+          .listRowBackground(Color.clear)
+          .listRowSeparator(.hidden)
+          .selectionDisabled()
+      }
       ForEach(listing.days) { day in
         Section {
           ForEach(day.rows) { item in

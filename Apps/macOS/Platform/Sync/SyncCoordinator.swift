@@ -3,41 +3,27 @@ import AppDatabase
 import Foundation
 import Observation
 
-/// The exchange with the other devices, as the screens see it: a status, the list of
-/// conflicts, the folder, and the actions «Повторить», «Оставить мою», «Взять другую».
-///
-/// The exchange itself is `SyncExchange` (the package); this class chooses when it runs, opens
-/// the folder the owner picked, keeps the result for the status row and writes the journal
-/// (identifiers and counts only, 0054). A data set (`exchange == nil`) never exchanges: it
-/// has no folder, writes no journal and shows nothing.
+/// Coordinates iCloud exchanges while the live database and its change journal stay local.
 @MainActor
 @Observable
 final class SyncCoordinator {
-  /// The key of the folder's bookmark, kept on this device and never carried by the archive.
-  static let folderKey = "sync.folder"
-
   private(set) var status: SyncStatus
   private(set) var conflicts: [SyncConflict] = []
-  /// The chosen folder as the screens name it; `nil` while none is chosen.
-  private(set) var folderName: String?
-  /// What the last exchange did, for the status row (rows sent from the existing books, a
-  /// fresh copy of the whole database in the folder).
+  /// The last completed exchange supplies the status details.
   private(set) var lastOutcome: SyncOutcome?
-  /// Where «Загрузить данные из папки» stands.
+  /// Snapshot loading is tracked separately from ordinary exchanges.
   private(set) var bootstrap: SyncBootstrapState = .idle
 
   let exchange: SyncExchange?
+  private(set) var recoverySheetKey: SyncKey?
+
   let cloudKit: CloudKitSyncSettings?
-  private let bookmarks: BookmarkStore
-  private let protectedFolders: @Sendable () -> [URL]
+  let keyStore: any SyncKeyStoring
   private let notifier: any SyncNotifying
-  private let defaults: UserDefaults
+  let defaults: UserDefaults
   private let snapshotCodec: any PayloadCodec
   private var remoteFolder: TransportExchangeFolder?
-  private var wiredRemoteFolder: TransportExchangeFolder?
   private var folderRevision = 0
-  /// A chosen cloud drive, as opposed to the CloudKit folder the wiring made.
-  private(set) var usesDrive = false
   private var isRunning = false
   private var isStopped = false
   private var debounce: Task<Void, Never>?
@@ -49,32 +35,25 @@ final class SyncCoordinator {
 
   init(
     exchange: SyncExchange?,
-    bookmarks: BookmarkStore = BookmarkStore(key: SyncCoordinator.folderKey),
-    protectedFolders: @escaping @Sendable () -> [URL] = { [] },
     notifier: any SyncNotifying = SystemSyncNotifier(), defaults: UserDefaults = .standard,
     snapshotCodec: any PayloadCodec = IdentityCodec(),
     remoteFolder: TransportExchangeFolder? = nil,
-    cloudKit: CloudKitSyncSettings? = nil
+    cloudKit: CloudKitSyncSettings? = nil,
+    keyStore: any SyncKeyStoring = KeychainSyncKeyStore()
   ) {
     self.exchange = exchange
     self.cloudKit = cloudKit
-    self.bookmarks = bookmarks
-    self.protectedFolders = protectedFolders
+    self.keyStore = keyStore
     self.notifier = notifier
     self.defaults = defaults
     self.snapshotCodec = snapshotCodec
     self.remoteFolder = remoteFolder
-    self.wiredRemoteFolder = remoteFolder
     self.status = .notConfigured
-    refreshFolderName()
   }
 
-  /// Replaces the optional wired transport without changing the outbox or immutable history.
-  /// A connected drive keeps priority; disconnecting it uses the latest wired transport.
+  /// A transport change leaves immutable history and the local outbox intact.
   func setWiredRemoteFolder(_ folder: TransportExchangeFolder?, thenSync: Bool = true) {
-    guard wiredRemoteFolder !== folder else { return }
-    wiredRemoteFolder = folder
-    guard !usesDrive else { return }
+    guard remoteFolder !== folder else { return }
     remoteFolder = folder
     folderChanged(thenSync: thenSync)
   }
@@ -82,7 +61,10 @@ final class SyncCoordinator {
   func setCloudKitEnabled(_ enabled: Bool) {
     guard let cloudKit, cloudKit.isVisible else { return }
     cloudKit.setEnabled(enabled)
-    if !enabled { setWiredRemoteFolder(nil, thenSync: false) }
+    if !enabled {
+      recoverySheetKey = nil
+      setWiredRemoteFolder(nil, thenSync: false)
+    }
     // A running exchange finishes its captured folder, then takes up the new setting.
     folderRevision += 1
     Task { await syncNow() }
@@ -92,13 +74,14 @@ final class SyncCoordinator {
     guard let cloudKit else { return }
     let folder = await cloudKit.refreshFolder()
     setWiredRemoteFolder(folder, thenSync: false)
+    if let reason = cloudKit.unavailableReason, !isRunning {
+      status = .cloudKitFailed(reason)
+    }
   }
 
   private func folderChanged(thenSync: Bool) {
     folderRevision += 1
     debounce?.cancel()
-    folderName = nil
-    refreshFolderName()
     if !isRunning {
       status = .notConfigured
       refresh()
@@ -108,94 +91,20 @@ final class SyncCoordinator {
 
   /// Whether this database exchanges at all.
   var isAvailable: Bool { exchange != nil }
-  var hasFolder: Bool { remoteFolder != nil || bookmarks.isStored }
+  var hasTransport: Bool { remoteFolder != nil }
   /// A recovery-key change must wait until all files of the current exchange are finished.
   var isUsingPayloadKey: Bool {
     if case .loading = bootstrap { return true }
     return isRunning
   }
 
-  // MARK: Folder
-
-  enum Choice: Equatable {
-    case accepted
-    /// The folder is, holds or lies in the database or its copies.
-    case refused
-  }
-
-  /// The owner confirmed a folder. The database and the folders of its copies are refused: only
-  /// journal files go to the exchange folder.
-  @discardableResult
-  /// `thenSync` starts the first exchange at once; a caller that wants to offer the snapshot of the
-  /// folder first (the empty device) or a test that must not race it passes `false`.
-  func choose(folder url: URL, thenSync: Bool = true) -> Choice {
-    guard SyncFolderPolicy.allows(url, protecting: protectedFolders()) else {
-      AppLog.warning("sync.folderRefused", .db, "the folder holds or lies in the books")
-      return .refused
-    }
-    do {
-      try bookmarks.save(url)
-    } catch {
-      AppLog.warning(
-        "sync.folderNotSaved", .db, "the bookmark was not written",
-        [LogPair("error", .error(error))])
-      status = .failed(.folderMissing)
-      return .accepted
-    }
-    refreshFolderName(url)
-    exchange.map { try? $0.setRecording(true) }
-    if thenSync { Task { await syncNow() } }
-    return .accepted
-  }
-
-  /// Exchanges through a cloud drive instead of a folder; `nil` goes back to what the wiring
-  /// made (the CloudKit folder, if any) or to the chosen folder. Nothing already sent or
-  /// waiting is lost.
-  func useDrive(_ drive: CloudDrive?, folder: TransportExchangeFolder? = nil, thenSync: Bool = true)
-  {
-    CloudDriveSelection.select(folder == nil ? nil : drive, in: defaults)
-    if let folder {
-      remoteFolder = folder
-      usesDrive = true
-      exchange.map { try? $0.setRecording(true) }
-    } else {
-      remoteFolder = wiredRemoteFolder
-      usesDrive = false
-    }
-    folderChanged(thenSync: thenSync)
-  }
-
-  /// «Не обмениваться»: the folder is forgotten. Nothing in it is deleted, and nothing that
-  /// waits to go out is lost: it goes when a folder is chosen again.
-  func forgetFolder() {
-    bookmarks.clear()
-    if usesDrive { useDrive(nil) }
-    folderName = nil
-    status = .notConfigured
-  }
-
-  private func refreshFolderName(_ known: URL? = nil) {
-    guard bookmarks.isStored else {
-      folderName = nil
-      return
-    }
-    if let known {
-      folderName = SyncFolderSuggestion.displayName(of: known)
-    } else if folderName == nil {
-      folderName = ""  // chosen, name not known until the bookmark opens
-    }
-  }
-
   // MARK: Triggers
 
-  /// The data changed (any committed write, the exchange's own included): the status shows what
-  /// waits, and one exchange runs once the changes have stopped coming. Without a folder there
-  /// is nothing to run.
+  /// Debouncing committed writes avoids running an exchange for every edit in a burst.
   func changed() {
     guard let exchange, !isStopped else { return }
     refresh()
-    // The journal of changes is kept with or without a folder: the change goes in now, off the
-    // main thread, before any exchange empties the outbox.
+    // History stays local even while iCloud is disabled or unavailable.
     Task.detached(priority: .utility) {
       do {
         try exchange.captureHistory()
@@ -205,7 +114,7 @@ final class SyncCoordinator {
           [LogPair("error", .error(error))])
       }
     }
-    guard hasFolder else { return }
+    guard hasTransport else { return }
     debounce?.cancel()
     let delay = debounceDelay
     debounce = Task { [weak self] in
@@ -252,21 +161,21 @@ final class SyncCoordinator {
 
   // MARK: Running
 
-  /// Looks at what is waiting without touching the folder.
+  /// Local pending counts remain available without contacting iCloud.
   func refresh() {
     guard let exchange else { return }
     conflicts = (try? exchange.conflicts()) ?? conflicts
-    guard hasFolder else {
-      status = .notConfigured
+    guard hasTransport else {
+      status = cloudKit?.unavailableReason.map(SyncStatus.cloudKitFailed) ?? .notConfigured
       return
     }
-    if case .failed = status { return }
+    if status.offersRetry || status == .needsRecoveryKey { return }
     if let pending = try? exchange.pendingCount(), pending > 0, !isRunning {
       status = .waiting(changes: pending)
     }
   }
 
-  /// One exchange: out, in, conflicts. Does nothing while one runs or when no folder is chosen.
+  /// One exchange runs at a time so outbox retirement and incoming changes stay ordered.
   func syncNow() async {
     guard let exchange, !isRunning, !isStopped else { return }
     isRunning = true
@@ -280,25 +189,23 @@ final class SyncCoordinator {
         if !isStopped { Task { await syncNow() } }
       }
     }
-    if !usesDrive, cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
+    if cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
     revision = folderRevision
     guard !isStopped else { return }
-    guard hasFolder else {
-      status = .notConfigured
+    guard hasTransport else {
+      status = cloudKit?.unavailableReason.map(SyncStatus.cloudKitFailed) ?? .notConfigured
       return
     }
     status = .running
-    guard let access = openFolder() else {
-      fail(.folderMissing)
-      return
+    guard let folder = remoteFolder else { return }
+    if cloudKit?.isEnabled == true {
+      do {
+        guard try await prepareSyncKey(in: folder) else { return }
+      } catch {
+        transportFailed(error)
+        return
+      }
     }
-    defer { closeFolder(access) }
-    if let url = access.url { refreshFolderName(url) }
-    let folder = access.folder
-    let remote = remoteFolder
-    // An existing folder supplies the original immutable history when storage changes.
-    let sourceURL = remote != nil && bookmarks.isStored ? bookmarks.resolve() : nil
-    defer { if let sourceURL { bookmarks.release(sourceURL) } }
     let before = conflicts.count
     // The launch put another database in place: the exchange drops what it remembered of the
     // old one and sends every row of the new one before anything else.
@@ -312,20 +219,18 @@ final class SyncCoordinator {
             "sync.replaced", .db, "the database was replaced; the exchange starts over",
             [LogPair("seeded", .count(rows)), LogPair("snapshot", .count(fromSnapshot ? 1 : 0))])
         }
-        if let remote {
-          try exchange.prepareRemoteFolder(
-            remote, copyingFrom: sourceURL.map { DirectoryJournalFolder(url: $0) })
-        }
+        try exchange.prepareRemoteFolder(folder)
         var outcome = try exchange.exchange(with: folder)
         // The copy of the whole database is a courtesy to a device that joins later: when it
         // can not be written the exchange itself has still gone through.
         do {
           let needsSnapshot =
-            try remote != nil
-            && !folder.snapshots().contains {
+            try !folder.snapshots().contains {
               $0.name == SyncSnapshotName.fileName(deviceId: exchange.deviceId)
             }
           outcome.snapshotWritten = try exchange.snapshotIfDue(to: folder, force: needsSnapshot)
+        } catch let failure as CloudKitFailure {
+          throw failure
         } catch {
           AppLog.warning(
             "sync.snapshotFailed", .db, "the snapshot was not written; nothing was lost",
@@ -358,8 +263,66 @@ final class SyncCoordinator {
       }
       if conflicts.count > before { announceConflicts() }
     case .failure(let error):
+      transportFailed(error)
+    }
+  }
+
+  private func transportFailed(_ error: any Error) {
+    if let failure = error as? CloudKitFailure {
+      cloudKit?.report(failure.reason)
+      status = .cloudKitFailed(failure.reason)
+    } else {
       fail((error as? SyncFailure) ?? .database, error: error)
     }
+  }
+
+  /// A missing key is created only after iCloud proves no other device's encrypted files exist.
+  private func prepareSyncKey(in folder: TransportExchangeFolder) async throws -> Bool {
+    do {
+      if try keyStore.read() != nil { return true }
+    } catch {
+      keyUnavailable(error)
+      return false
+    }
+    let preferenceRevision = cloudKit?.preferenceRevision
+    let empty = try await Task.detached {
+      // A remaining snapshot can still belong to another device's key.
+      try folder.listNames().isEmpty && folder.snapshots().isEmpty
+    }.value
+    guard !isStopped, cloudKit?.isEnabled == true,
+      preferenceRevision == cloudKit?.preferenceRevision, remoteFolder === folder
+    else { return false }
+    guard empty else {
+      recoverySheetKey = nil
+      status = .needsRecoveryKey
+      return false
+    }
+    do {
+      let made = try keyStore.keyCreatingIfNeeded()
+      if made.created { offerRecoverySheet(made.key) }
+      return true
+    } catch {
+      keyUnavailable(error)
+      return false
+    }
+  }
+
+  private func keyUnavailable(_ error: any Error) {
+    status = .keyUnavailable
+    AppLog.warning(
+      "sync.keyUnavailable", .db, "the sync key could not be read or saved",
+      [LogPair("error", .error(error))])
+  }
+
+  private func offerRecoverySheet(_ key: SyncKey) {
+    if !RecoverySheetMark.wasShown(key, in: defaults) { recoverySheetKey = key }
+  }
+
+  func dismissRecoverySheet() { recoverySheetKey = nil }
+
+  func completeRecoverySheet(_ key: SyncKey) {
+    RecoverySheetMark.markShown(key, in: defaults)
+    recoverySheetKey = nil
   }
 
   private func fail(_ failure: SyncFailure, error: (any Error)? = nil) {
@@ -371,13 +334,13 @@ final class SyncCoordinator {
 
   /// «Повторить».
   func retry() async {
-    if case .failed = status { status = .notConfigured }
+    if status.offersRetry || status == .needsRecoveryKey { status = .notConfigured }
     await syncNow()
   }
 
-  // MARK: Joining with the folder's snapshot
+  // MARK: Joining from an iCloud snapshot
 
-  /// Why a device did not take the snapshot of the folder.
+  /// Results let both platforms explain why a snapshot could not be staged.
   enum BootstrapResult: Equatable {
     /// The snapshot is checked and staged; the next launch puts it in place and the exchange
     /// carries on from the journal files.
@@ -391,26 +354,22 @@ final class SyncCoordinator {
     case failed
   }
 
-  /// A device with empty books takes the newest snapshot in the folder as its database. The
-  /// snapshot is fetched, checked as a restore checks a copy, the current state is copied first
-  /// (`BackupRestoreFlow`), and the file is staged for the next launch. Nothing is replaced
-  /// here; the screen that offers it decides when to ask for the restart.
+  /// Empty devices stage a verified iCloud snapshot after saving a backup of their local state.
   func bootstrapFromSnapshot(
     backups: BackupService, schema: any SchemaSource = BundleSchemaSource(),
     target: URL = AppPaths.pendingReplacementURL
   ) async -> BootstrapResult {
-    if !usesDrive, cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
-    guard let exchange, hasFolder else { return .notConfigured }
+    if cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
+    guard let exchange, hasTransport else { return .notConfigured }
+    if cloudKit?.isEnabled == true, !snapshotKeyIsAvailable() { return .failed }
     guard !exchange.holdsOwnerData else {
       AppLog.warning("sync.bootstrapRefused", .db, "the database holds books; no snapshot is taken")
       return .notEmpty
     }
-    guard let access = openFolder() else { return .failed }
-    defer { closeFolder(access) }
+    guard let folder = remoteFolder else { return .failed }
     let fetched = URL(fileURLWithPath: target.path + ".snapshot")
     defer { try? FileManager.default.removeItem(at: fetched) }
     do {
-      let folder = access.folder
       let found: SyncSnapshotInfo? = try await Task.detached {
         try SyncSnapshots.newest(in: folder)
       }
@@ -422,6 +381,10 @@ final class SyncCoordinator {
           found, from: folder, to: fetched, schema: schema, codec: codec)
       }.value
       try await BackupRestoreFlow.stage(copy: fetched, backups: backups, target: target)
+    } catch let failure as CloudKitFailure {
+      cloudKit?.report(failure.reason)
+      status = .cloudKitFailed(failure.reason)
+      return .failed
     } catch let error as SyncSnapshotError {
       AppLog.warning(
         "sync.bootstrapFailed", .db, "the snapshot was not taken",
@@ -434,29 +397,39 @@ final class SyncCoordinator {
       return .failed
     }
     defaults.set(true, forKey: SyncWiring.bootstrapKey)
-    AppLog.info("sync.bootstrapStaged", .db, "the snapshot of the folder is staged")
+    AppLog.info("sync.bootstrapStaged", .db, "the iCloud snapshot is staged")
     return .staged
   }
 
-  /// Looks in the folder for a snapshot this device could take as its books. Offered only while
-  /// the books hold nothing of the owner's and a folder is chosen; otherwise the state is idle.
+  /// A snapshot can be offered only while iCloud is available and the local books are empty.
   func lookForSnapshot() async {
     if case .loading = bootstrap { return }
     if case .staged = bootstrap { return }
-    if !usesDrive, cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
-    guard let exchange, hasFolder, !exchange.holdsOwnerData else {
+    if cloudKit?.isEnabled == true { await refreshCloudKitAccount() }
+    guard let exchange, hasTransport, !exchange.holdsOwnerData else {
       bootstrap = .idle
       return
     }
-    guard let access = openFolder() else {
+    guard let folder = remoteFolder else {
       bootstrap = .idle
       return
     }
-    defer { closeFolder(access) }
-    let folder = access.folder
-    let found: SyncSnapshotInfo? = await Task.detached {
-      try? SyncSnapshots.newest(in: folder)
-    }.value
+    if cloudKit?.isEnabled == true, !snapshotKeyIsAvailable() {
+      bootstrap = .idle
+      return
+    }
+    let found: SyncSnapshotInfo?
+    do {
+      found = try await Task.detached { try SyncSnapshots.newest(in: folder) }.value
+    } catch let failure as CloudKitFailure {
+      cloudKit?.report(failure.reason)
+      status = .cloudKitFailed(failure.reason)
+      bootstrap = .idle
+      return
+    } catch {
+      bootstrap = .result(.failed)
+      return
+    }
     if let found {
       bootstrap = .offered(
         SyncSnapshotOffer(
@@ -466,8 +439,17 @@ final class SyncCoordinator {
     }
   }
 
-  /// «Загрузить данные из папки»: stages the snapshot (`bootstrapFromSnapshot`) and keeps the
-  /// answer for the screen.
+  private func snapshotKeyIsAvailable() -> Bool {
+    do {
+      guard try keyStore.read() != nil else { return false }
+      return true
+    } catch {
+      keyUnavailable(error)
+      return false
+    }
+  }
+
+  /// Both platforms share the staging result so they can prompt for the next launch.
   func loadSnapshot(
     backups: BackupService?, schema: any SchemaSource = BundleSchemaSource(),
     target: URL = AppPaths.pendingReplacementURL
@@ -483,21 +465,6 @@ final class SyncCoordinator {
   }
 
   // MARK: Choices
-
-  private struct FolderAccess {
-    let folder: any JournalFolder & SnapshotFolder
-    let url: URL?
-  }
-
-  private func openFolder() -> FolderAccess? {
-    if let remoteFolder { return FolderAccess(folder: remoteFolder, url: nil) }
-    guard let url = bookmarks.resolve() else { return nil }
-    return FolderAccess(folder: DirectoryJournalFolder(url: url), url: url)
-  }
-
-  private func closeFolder(_ access: FolderAccess) {
-    if let url = access.url { bookmarks.release(url) }
-  }
 
   func keepMine(_ conflict: SyncConflict) async {
     await settle(conflict) { try $0.keepMine(conflict.key) }

@@ -12,11 +12,14 @@ struct OverviewSummaryCards: View {
   let retry: () -> Void
   let isWide: Bool
   @State private var failure: String?
+  @Environment(\.appTheme) private var theme
+  @Environment(\.layoutIdiom) private var idiom
 
   var body: some View {
     let layout = OverviewSummaryLayout(isWide: isWide)
     if isWide {
-      HStack(alignment: .top, spacing: OverviewSummaryLayout.columnGap) {
+      HStack(alignment: .top, spacing: OverviewSummaryLayout.columnGap(LayoutIdiom.resolved(idiom)))
+      {
         column(layout.left)
         column(layout.right)
       }
@@ -90,6 +93,7 @@ struct OverviewSummaryCards: View {
   private var quality: some View {
     AnalyticsCard(
       block: AnalyticsBlock.qualitySummary.rawValue, title: t("analytics.section.quality"),
+      caption: t("analytics.quality.caption"),
       style: .summary, state: state.block { $0.overview?.quality }, retry: retry
     ) { totals in
       OverviewQualityView(totals: totals)
@@ -104,11 +108,11 @@ struct OverviewSummaryCards: View {
       caption: found.map { environment.money.count(Int64($0.count)) }, style: .summary,
       state: state.block { $0.overview?.anomalies }, retry: retry
     ) { found in
-      VStack(alignment: .leading, spacing: SectionMetrics.rowGap) {
+      VStack(alignment: .leading, spacing: 10) {  // Figma 5:37011, 5:6926
         if let failure {
           Text(verbatim: t(failure))
             .appFont(AnalyticsCardType.subtitle)
-            .foregroundStyle(.red)
+            .foregroundStyle(theme.statusNegative)
             .fixedSize(horizontal: false, vertical: true)
         }
         ForEach(found.prefix(OverviewSummaryLayout.anomalyRows), id: \.id) { anomaly in
@@ -134,9 +138,11 @@ struct OverviewSummaryLayout: Equatable {
   enum Card: Hashable { case months, categories, quality, anomalies }
 
   static let columnGap: CGFloat = 16
+  // Figma 5:77475 uses a wider gutter on iPad.
+  static func columnGap(_ idiom: LayoutIdiom) -> CGFloat { idiom == .pad ? 20 : columnGap }
   static let stackGap: CGFloat = 14
   /// The anomalies shown on the card: the first ones of the period; all of them under the tab.
-  static let anomalyRows = 3
+  static let anomalyRows = 2  // Figma 5:37011, 5:6926, 5:77504
 
   var left: [Card]
   var right: [Card]
@@ -353,21 +359,67 @@ private struct OverviewAnomalyRow: View {
   let names: AnalyticsNames
   let hide: () -> Void
 
+  @Environment(\.layoutIdiom) private var idiom
+  @AppStorage(AnalyticsWindow.sectionKey) private var sectionName = AnalyticsSection.overview
+    .rawValue
+
   var body: some View {
     let warm = anomaly.rule == .largeExpense
-    SectionRow(
-      badge: SectionBadge(
-        symbol: warm ? "exclamationmark.triangle" : "doc.text",
-        tint: warm ? theme.statusNegative : theme.accentDefault,
-        fill: warm ? theme.statusNegativeTint : theme.accentTint),
-      title: AnalyticsText.t("analytics.anomaly.\(anomaly.rule.rawValue)", environment),
-      detail:
-        "\(environment.dates.dayAndMonth(anomaly.day)) · \(AnalyticsText.anomalyDetail(anomaly, names: names, environment))"
-    ) {
-      Button(AnalyticsText.t("analytics.anomaly.normal", environment), action: hide)
-        .buttonStyle(.plain)
-        .appFont(.system(size: 13, weight: .semibold))
-        .fixedSizeUnlessLargeText()
+    let platform = LayoutIdiom.resolved(idiom)
+    HStack(spacing: 10) {  // Figma 5:37015, 5:6930
+      badge(warm: warm, platform: platform)
+      VStack(alignment: .leading, spacing: 1) {
+        Text(verbatim: AnalyticsText.t("analytics.anomaly.\(anomaly.rule.rawValue)", environment))
+          .appFont(.system(size: 13, weight: .medium))
+        Text(
+          verbatim:
+            "\(environment.dates.dayAndMonth(anomaly.day)) · \(AnalyticsText.anomalyDetail(anomaly, names: names, environment))"
+        )
+        .appFont(.system(size: 11).monospacedDigit())
+        .secondaryInk()
+        .fixedSize(horizontal: false, vertical: true)
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      Button(
+        AnalyticsText.t(
+          anomaly.rule == .possibleDuplicate
+            ? "analytics.anomaly.check" : "analytics.anomaly.normal",
+          environment)
+      ) {
+        if anomaly.rule == .possibleDuplicate {
+          sectionName = AnalyticsSection.anomalies.rawValue
+        } else {
+          hide()
+        }
+      }
+      .buttonStyle(.plain)
+      .appFont(.system(size: 13, weight: .semibold))
+      .fixedSizeUnlessLargeText()
     }
+    .accessibilityElement(children: .contain)
+  }
+
+  private func badge(warm: Bool, platform: LayoutIdiom) -> some View {
+    let size: CGFloat = platform == .mac ? 32 : 34  // Figma 5:37016, 5:6931, 5:77509
+    let radius: CGFloat = platform == .phone ? 10 : size / 2
+    return ZStack {
+      RoundedRectangle(cornerRadius: radius)
+        .fill(warm ? theme.statusNegativeTint : theme.accentTint)
+      if platform == .phone {
+        RoundedRectangle(cornerRadius: 6)
+          .fill(warm ? theme.statusNegative : theme.accentDefault)
+          .frame(width: 12, height: 12)  // Figma 5:6932
+      } else if platform == .mac {
+        Image(warm ? "AnalyticsWarning" : "AnalyticsDuplicate")
+          .renderingMode(.template)
+          .foregroundStyle(warm ? theme.statusNegative : theme.accentDefault)
+      } else {
+        Image(systemName: "tag")
+          .appFont(.system(size: 17))
+          .foregroundStyle(warm ? theme.statusNegative : theme.accentDefault)
+      }
+    }
+    .frame(width: size, height: size)
+    .accessibilityHidden(true)
   }
 }

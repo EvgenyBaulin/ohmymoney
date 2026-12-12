@@ -470,9 +470,10 @@ final class EntryBarMetricsTests: XCTestCase {
       XCTAssertEqual(
         EntryBarMetrics.columnWidth(windowWidth: window, detailWidth: detail, idiom: idiom),
         expected)
+      // The phone's «Новая запись» is a sheet the width of the screen (Figma 6:90567).
       XCTAssertEqual(
-        EntryBarMetrics.panelWidth(windowWidth: window, detailWidth: detail, idiom: idiom), expected
-      )
+        EntryBarMetrics.panelWidth(windowWidth: window, detailWidth: detail, idiom: idiom),
+        idiom == .phone ? window : expected)
       XCTAssertEqual(
         EntryBarMetrics.chipsWidth(windowWidth: window, detailWidth: detail, idiom: idiom), expected
       )

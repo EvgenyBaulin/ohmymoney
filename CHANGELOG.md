@@ -7,13 +7,58 @@ All notable changes to OhMyMoney are recorded here. The format follows
 The database schema and the transfer-archive format are versioned separately from the app,
 and both move forward only.
 
-## [3.0.1] — 2026-11-30
+## [3.1.0] — 2026-12-11
+
+The screens of Mac, iPhone and iPad follow the new design.
+
+### Changed
+
+- **Mac:** Overview, Operations (table and search), the edit sheet in pairs of fields, Planning
+  (one list of payments and subscriptions, nearest limits, the repayment ladder), Capital, Debts
+  (what I owe, owed to me, instalments), the sidebar's accounts block and the entry line.
+- **iPhone:** a 16-point page margin, Overview with a single Edit, Operations with a search button
+  and spending by day, Capital and Debts as the design, and a new-record sheet with the kind, the
+  amount and the fields in pairs; the entry line and its panel stay usable over the keyboard, and
+  the end of every page stays clear of the floating bar.
+- **iPad:** section headers, Planning in two columns, Capital and Debts as the design.
+- **Calendar, Purchases, Analytics and Reports** on all three, as the design; a week's plans open
+  from the «Planned» card on Mac. Everything these screens did before is still reachable.
+- Overview's to-do list carries the month summary and a difference found when reconciling.
+
+### Fixed
+
+- A database recreated on a device with its earlier id gets its own earlier records back from the
+  iCloud change journal.
+
+## [3.0.1] — 2026-12-02
 
 The first version in the App Store, for Mac, iPhone and iPad, free. Updates come from the App Store
 only; the update feed and releases on GitHub stop.
 
+### Changed
+
+- **iPhone and iPad open on your own, empty books.** The first launch no longer shows six months of
+  made-up spending, and the switch between a demo and the real books is gone from «Ещё»; a phone
+  an earlier build left on the demo opens the real books.
+- The input line reads more: weekdays as past days, SBP payments, phone transfers and reversals,
+  a transfer between own accounts with «для …» in the note; an unnamed «вернули» or «refunded» is
+  recorded and then asks whether it was a return of a purchase or money from a person.
+- Every control on iPhone is at least 44 points to the finger; at the largest text sizes the tab
+  bar labels only the open tab. The Mac sidebar takes the chosen accent. The interface is also in
+  Arabic, Hebrew, Indonesian and Thai.
+
+- **Devices sync through iCloud only.** The exchange folder and the cloud drives as storage are
+  gone. iCloud stays off until you turn it on; turning it on on the first device makes the sync key
+  and shows its 24 recovery words, and another device asks for them. A failure names its reason.
+- Bank texts and statements read better: a declined payment is no longer an operation, «с карты
+  на карту» is not taken for a shop, and a statement is recognised whichever separator it uses.
+- The About panel on the Mac no longer links to a page to support the author.
+
 ### Fixed
 
+- **iCloud could not start on a Mac that had exchanged through a folder before.**
+- **Mac: «Выгрузить копию…» no longer quits the app** when the book has an attached file: the
+  count of the files read the database inside its own read.
 - **iPhone and iPad: the app no longer closes on its first launch.** On a fresh install the evening
   reminder showed its explanation before the system asks for notifications, and building that sheet
   stopped the app. The sheet is now presented as it is, and an answer tapped twice counts once.

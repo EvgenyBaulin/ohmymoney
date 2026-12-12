@@ -9,32 +9,6 @@ import GRDB
   import UIKit
 #endif
 
-/// The folders an exchange folder must never hold or lie in: the live database, the folder of
-/// its copies and the mirror of the copies. The mirror is chosen while the app runs, so the
-/// value is kept behind a lock and read by the coordinator whenever a folder is proposed.
-final class SyncProtectedFolders: @unchecked Sendable {
-  private let lock = NSLock()
-  private var fixed: [URL]
-  private var mirror: URL?
-
-  init(fixed: [URL], mirror: URL? = nil) {
-    self.fixed = fixed
-    self.mirror = mirror
-  }
-
-  func setMirror(_ url: URL?) {
-    lock.lock()
-    defer { lock.unlock() }
-    mirror = url
-  }
-
-  var all: [URL] {
-    lock.lock()
-    defer { lock.unlock() }
-    return fixed + (mirror.map { [$0] } ?? [])
-  }
-}
-
 /// How the exchange is put into the app: who this device is, and which databases exchange at
 /// all. Only the owner's real database does; a generated data set, a demo and a test database
 /// get no coordinator, record nothing and write no journal.
@@ -44,11 +18,11 @@ enum SyncWiring {
   static let deviceIdKey = "sync.deviceId"
 
   /// Set by the launch that put a staged database in place (a restore, an archive import, the
-  /// snapshot of the folder): what the exchange remembers belongs to the database that is gone.
+  /// iCloud snapshot): what the exchange remembers belongs to the database that is gone.
   /// The coordinator clears it once the exchange has dealt with it.
   static let replacedKey = "sync.databaseReplaced"
 
-  /// Set when the staged database is the folder's own snapshot: its rows are in the journal
+  /// Set when the staged database is an iCloud snapshot: its rows are in the journal
   /// files already, so they are not sent again.
   static let bootstrapKey = "sync.bootstrapPending"
 
@@ -77,9 +51,8 @@ enum SyncWiring {
   @MainActor
   static func makeCoordinator(
     writer: any DatabaseWriter, isRealDatabase: Bool, defaults: UserDefaults = .standard,
-    deviceName: String = SyncWiring.deviceName, protected: SyncProtectedFolders,
+    deviceName: String = SyncWiring.deviceName,
     language: AppLanguage?,
-    bookmarks: BookmarkStore = BookmarkStore(key: SyncCoordinator.folderKey),
     notifier: (any SyncNotifying)? = nil,
     keyStore: any SyncKeyStoring = KeychainSyncKeyStore()
   ) -> SyncCoordinator? {
@@ -102,16 +75,10 @@ enum SyncWiring {
       return nil
     }
     let coordinator = SyncCoordinator(
-      exchange: exchange, bookmarks: bookmarks, protectedFolders: { protected.all },
+      exchange: exchange,
       notifier: notifier ?? SystemSyncNotifier(), defaults: defaults,
       snapshotCodec: RecoveryPayloadCodec(store: keyStore, purpose: .snapshot),
-      cloudKit: CloudKitSyncSettings(defaults: defaults))
-    // A drive the owner connected earlier is taken up again; its files are read lazily.
-    if let drive = CloudDriveSelection.selected(in: defaults),
-      let folder = CloudDriveConnection().makeFolder(drive)
-    {
-      coordinator.useDrive(drive, folder: folder, thenSync: false)
-    }
+      cloudKit: CloudKitSyncSettings(defaults: defaults), keyStore: keyStore)
     coordinator.language = language
     return coordinator
   }
@@ -127,23 +94,16 @@ enum SyncWiring {
 }
 
 extension AppEnvironment {
-  /// Puts the exchange on a database that is open. A database that is not the owner's real one
-  /// gets none (`sync` stays `nil`) and records nothing. The folders an exchange folder must
-  /// stay out of are the database's own and the folder of its copies, and the mirror.
+  /// Only the owner's real database records changes for exchanges through iCloud.
   func wireSync(
     writer: any DatabaseWriter, isRealDatabase: Bool, defaults: UserDefaults = .standard,
-    bookmarks: BookmarkStore = BookmarkStore(key: SyncCoordinator.folderKey),
     notifier: (any SyncNotifying)? = nil,
     keyStore: any SyncKeyStoring = KeychainSyncKeyStore()
   ) {
     sync = nil
-    syncFolders = nil
     guard isRealDatabase else { return }
-    let folders = SyncProtectedFolders(
-      fixed: [AppPaths.dataDirectory, AppPaths.backupsDirectory], mirror: mirrorFolder)
-    syncFolders = folders
     sync = SyncWiring.makeCoordinator(
-      writer: writer, isRealDatabase: true, defaults: defaults, protected: folders,
-      language: language, bookmarks: bookmarks, notifier: notifier, keyStore: keyStore)
+      writer: writer, isRealDatabase: true, defaults: defaults,
+      language: language, notifier: notifier, keyStore: keyStore)
   }
 }

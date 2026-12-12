@@ -23,6 +23,35 @@ enum FolderStatus: Equatable {
   }
 }
 
+/// Exact phone geometry keeps the menu aligned with the supplied design.
+enum MoreTabMetrics {
+  static let sideMargin: CGFloat = 16  // Figma 6:116312
+  static let blockGap: CGFloat = 12  // Figma 6:116312
+  static let searchHeight: CGFloat = 36  // Figma 6:116313
+  static let searchRadius: CGFloat = 10  // Figma 6:116313
+  static let searchPadding: CGFloat = 12  // Figma 6:116313
+  static let searchGap: CGFloat = 8  // Figma 6:116313
+  static let iconSize: CGFloat = 18  // Figma 6:116319
+  static let searchIconSize: CGFloat = 18  // Figma 6:116313
+  static let titleSize: CGFloat = 15  // Figma 6:116319
+  static let searchTextSize: CGFloat = 15  // Figma 6:116313
+  static let cardRadius: CGFloat = 22  // Figma 6:116318, 6:116409
+  static let borderWidth: CGFloat = 1  // Figma 6:116318, 6:116409
+  static let rowHeight: CGFloat = 44  // Figma 6:116319
+  static let rowPadding: CGFloat = 12  // Figma 6:116319
+  static let rowGap: CGFloat = 12  // Figma 6:116319
+  static let tileSize: CGFloat = 30  // Figma 6:116319
+  static let tileRadius: CGFloat = 8  // Figma 6:116319
+  static let stateSize: CGFloat = 13  // Figma 6:116319
+  static let badgeHeight: CGFloat = 20  // Figma 6:116405
+  static let badgeMinWidth: CGFloat = 22  // Figma 6:116405
+  static let badgePadding: CGFloat = 7  // Figma 6:116405
+  static let badgeTextSize: CGFloat = 12  // Figma 6:116405
+  static let chevronSize: CGFloat = 16  // Figma 6:116319
+  static let separatorHeight: CGFloat = 1  // Figma 6:116327
+  static let separatorInset: CGFloat = 54  // Figma 6:116327
+}
+
 /// «Ещё»: the sections that did not fit into a tab (Debts, Calendar, Capital), the tools the
 /// Mac keeps in its toolbar (reconciliation, trip, Analytics, Reports), the guide, the set of
 /// data, the folder for copies, privacy, and the settings of the shared screens.
@@ -40,6 +69,7 @@ struct MoreTab: View {
 
   @State private var query = ""
   @State private var editsTabs = false
+  @FocusState private var searchFocused: Bool
 
   private var environment: AppEnvironment { deps.environment }
   private func t(_ key: String) -> String { environment.language(key, table: "Phone") }
@@ -49,35 +79,112 @@ struct MoreTab: View {
     !query.trimmingCharacters(in: .whitespaces).isEmpty
   }
 
+  @Environment(\.appTheme) private var theme
+
+  private var searchField: some View {
+    HStack(spacing: MoreTabMetrics.searchGap) {
+      Image("MoreSearch").renderingMode(.template).resizable()
+        .frame(width: MoreTabMetrics.searchIconSize, height: MoreTabMetrics.searchIconSize)
+        .accessibilityHidden(true)
+      TextField(
+        "", text: $query,
+        prompt: Text(verbatim: n("nav.more.search")).foregroundStyle(theme.contentSecondary)
+      )
+      .appFont(.system(size: MoreTabMetrics.searchTextSize))
+      .foregroundStyle(theme.contentPrimary)
+      .textInputAutocapitalization(.never)
+      .autocorrectionDisabled()
+      .focused($searchFocused)
+      .accessibilityIdentifier("more.search")
+    }
+    .foregroundStyle(theme.contentSecondary)
+    .padding(.horizontal, MoreTabMetrics.searchPadding)
+    .frame(height: MoreTabMetrics.searchHeight)
+    .background(theme.fillNeutral, in: .rect(cornerRadius: MoreTabMetrics.searchRadius))
+    // The visual field stays 36 pt while its control receives a full row hit area.
+    .frame(minHeight: MoreTabMetrics.rowHeight)
+    .contentShape(Rectangle())
+    .onTapGesture { searchFocused = true }
+  }
+
+  private func card(_ rows: [MoreRow]) -> some View {
+    VStack(spacing: 0) {
+      ForEach(rows) { row in
+        rowView(row).buttonStyle(.plain)
+        if row.id != rows.last?.id {
+          theme.borderHairline.frame(height: MoreTabMetrics.separatorHeight)
+            .padding(.leading, MoreTabMetrics.separatorInset)
+        }
+      }
+    }
+    .background(theme.surfaceCard, in: .rect(cornerRadius: MoreTabMetrics.cardRadius))
+    .clipShape(.rect(cornerRadius: MoreTabMetrics.cardRadius))
+    .overlay {
+      RoundedRectangle(cornerRadius: MoreTabMetrics.cardRadius)
+        .strokeBorder(theme.borderHairline, lineWidth: MoreTabMetrics.borderWidth)
+    }
+  }
+
   var body: some View {
     @Bindable var router = router
     NavigationStack(path: $router.morePath) {
-      Form {
-        let rows = visibleRows
-        if rows.sections.isEmpty && rows.app.isEmpty && isSearching {
-          Text(verbatim: n("nav.more.noResults")).secondaryInk()
-        }
-        if !rows.sections.isEmpty {
-          Section { ForEach(rows.sections) { row in rowView(row) } }
-        }
-        if !rows.app.isEmpty {
-          Section { ForEach(rows.app) { row in rowView(row) } }
-        }
-        if !isSearching {
-          MoreExtrasSections(deps: deps, session: session, lock: lock)
-        }
-      }
-      .searchable(text: $query, prompt: Text(verbatim: n("nav.more.search")))
-      .navigationTitle(t("phone.tab.more"))
-      .navigationBarTitleDisplayMode(.inline)
-      .phoneToolbar(deps: deps, router: router)
-      .toolbar {
-        if layout.placement == .bottom {
-          ToolbarItem(placement: .topBarLeading) {
-            Button(n("nav.more.edit")) { editsTabs = true }
+      VStack(spacing: 0) {
+        PhoneScreenHeader(title: t("phone.tab.more")) {
+          HStack(spacing: MoreTabMetrics.blockGap) {
+            PhoneActionsMenu(deps: deps, router: router)
+            if layout.placement == .bottom {
+              PhoneHeaderTextButton(
+                title: n("nav.more.edit"), identifier: "more.edit"
+              ) { editsTabs = true }
+            }
           }
         }
+        List {
+          searchField
+            .listRowInsets(
+              EdgeInsets(
+                top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0,
+                trailing: MoreTabMetrics.sideMargin)
+            )
+            .listRowSeparator(.hidden)
+            .listRowBackground(theme.surfaceBackground)
+          let rows = visibleRows
+          if rows.sections.isEmpty && rows.app.isEmpty && isSearching {
+            Text(verbatim: n("nav.more.noResults")).secondaryInk()
+          }
+          if !rows.sections.isEmpty {
+            card(rows.sections)
+              .listRowInsets(
+                EdgeInsets(
+                  top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0,
+                  trailing: MoreTabMetrics.sideMargin)
+              )
+              .listRowSeparator(.hidden)
+              .listRowBackground(theme.surfaceBackground)
+          }
+          if !rows.app.isEmpty {
+            card(rows.app)
+              .listRowInsets(
+                EdgeInsets(
+                  top: 0, leading: MoreTabMetrics.sideMargin, bottom: 0,
+                  trailing: MoreTabMetrics.sideMargin)
+              )
+              .listRowSeparator(.hidden)
+              .listRowBackground(theme.surfaceBackground)
+          }
+          if !isSearching {
+            MoreExtrasSections(deps: deps, session: session, lock: lock)
+          }
+        }
+        .listStyle(.plain)
+        .listRowSpacing(MoreTabMetrics.blockGap)
+        // The rows draw the design's chevron themselves; the system one would stand beside it.
+        .navigationLinkIndicatorVisibility(.hidden)
+        .scrollContentBackground(.hidden)
+        .background(theme.surfaceBackground)
       }
+      .modifier(PhoneBarRoom())
+      .toolbarVisibility(.hidden, for: .navigationBar)
       .sheet(isPresented: $editsTabs) {
         PhoneTabsEditor(deps: deps, tabs: $phoneTabs)
       }
@@ -119,13 +226,68 @@ struct MoreTab: View {
     }
   }
 
+  private func asset(for row: MoreRow) -> String? {
+    switch row {
+    case .section(.calendar): "MoreCalendar"
+    case .section(.capital): "MoreCapital"
+    case .section(.debts): "MoreDebts"
+    case .section(.analytics): "MoreChart"
+    case .section(.reports): "MoreReport"
+    case .section(.goals): "MoreGoal"
+    case .trip: "MoreTrip"
+    case .whatIf: "MoreWhatIf"
+    case .conflicts: "MoreAlert"
+    case .settings: "MoreGear"
+    case .tour: "MoreGuide"
+    case .whatsNew: "MoreNews"
+    case .problemReport: "MoreFlag"
+    default: nil
+    }
+  }
+
+  private func rowLabel(_ row: MoreRow) -> some View {
+    HStack(spacing: MoreTabMetrics.rowGap) {
+      Group {
+        if let asset = asset(for: row) {
+          Image(asset).renderingMode(.template).resizable()
+            .frame(width: MoreTabMetrics.iconSize, height: MoreTabMetrics.iconSize)
+        } else {
+          Image(systemName: row.symbol).appFont(.system(size: MoreTabMetrics.iconSize))
+        }
+      }
+      .foregroundStyle(theme.accentDefault)
+      .frame(width: MoreTabMetrics.tileSize, height: MoreTabMetrics.tileSize)
+      .background(theme.accentTint, in: .rect(cornerRadius: MoreTabMetrics.tileRadius))
+      .accessibilityHidden(true)
+      Text(verbatim: title(of: row))
+        .appFont(.system(size: MoreTabMetrics.titleSize))
+        .foregroundStyle(theme.contentPrimary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+      if row == .trip {
+        Text(verbatim: n("nav.more.trip.on"))
+          .appFont(.system(size: MoreTabMetrics.stateSize))
+          .foregroundStyle(theme.contentSecondary)
+      }
+      if row == .conflicts, let count = environment.sync?.conflicts.count, count > 0 {
+        Text(verbatim: String(count))
+          .appFont(.system(size: MoreTabMetrics.badgeTextSize, weight: .semibold))
+          .foregroundStyle(theme.contentOnAccent)
+          .padding(.horizontal, MoreTabMetrics.badgePadding)
+          .frame(minWidth: MoreTabMetrics.badgeMinWidth, minHeight: MoreTabMetrics.badgeHeight)
+          .background(theme.statusNegative, in: Capsule())
+      }
+      Image("MoreChevron").renderingMode(.template).resizable()
+        .frame(width: MoreTabMetrics.chevronSize, height: MoreTabMetrics.chevronSize)
+        .foregroundStyle(theme.contentSecondary).accessibilityHidden(true)
+    }
+    .padding(.horizontal, MoreTabMetrics.rowPadding)
+    .frame(height: MoreTabMetrics.rowHeight)
+    .contentShape(Rectangle())
+  }
+
   @ViewBuilder
   private func rowView(_ row: MoreRow) -> some View {
-    let label = Label {
-      Text(verbatim: title(of: row))
-    } icon: {
-      Image(systemName: row.symbol)
-    }
+    let label = rowLabel(row)
     switch row {
     case .section(let item):
       if let destination = item.moreDestination {
@@ -236,7 +398,7 @@ struct MoreDestinationScreen<Entry: View>: View {
       PhoneSettingsList(deps: deps)
     case .conflicts:
       if let sync = environment.sync {
-        ConflictsList(coordinator: sync)
+        ConflictsList(coordinator: sync).modifier(PhoneBarRoom())
       } else {
         EmptyView()
       }
@@ -253,7 +415,7 @@ struct MoreDestinationScreen<Entry: View>: View {
 }
 
 /// The part of «Ещё» that is no list of sections: the receipt by QR, the lessons, the set of
-/// data, the exchange folder and the privacy. The phone shows it in the page; an iPad in the
+/// data, backup copies and privacy. The phone shows it in the page; an iPad in the
 /// sheet of the tools.
 struct MoreExtrasSections: View {
   let deps: AppDependencies
@@ -281,11 +443,10 @@ struct MoreExtrasSections: View {
       }
       placesSection
       LessonsSection(environment: environment)
-      dataSection
-      // A real profile with no records of its own can take the data another device left in
-      // the exchange folder.
-      if session.profile == .real, let sync = environment.sync {
-        SyncBootstrapSection(coordinator: sync)
+      if session.profile == .real, let sync = environment.sync,
+        SyncSettingsView.isVisible(sync)
+      {
+        SyncSettingsView(coordinator: sync)
       }
       folderSection
       privacySection
@@ -314,32 +475,6 @@ struct MoreExtrasSections: View {
           systemImage: "mappin.and.ellipse")
       }
       .accessibilityIdentifier("more.places")
-    }
-  }
-
-  // MARK: Data set
-
-  private var dataSection: some View {
-    Section {
-      Picker(
-        selection: Binding(
-          get: { session.profile },
-          set: { next in
-            // The real books are asked for once: the demo is what the app opens on.
-            Task { await session.switchProfile(to: next) }
-          })
-      ) {
-        Text(verbatim: t("phone.data.demo")).tag(DataProfile.demo)
-        Text(verbatim: t("phone.data.real")).tag(DataProfile.real)
-      } label: {
-        Text(verbatim: t("phone.data.title"))
-      }
-      .segmentedUnlessLargeText()
-      .disabled(session.isSwitching)
-    } header: {
-      Text(verbatim: t("phone.data.title"))
-    } footer: {
-      Text(verbatim: t(session.profile == .demo ? "phone.data.demoNote" : "phone.data.realNote"))
     }
   }
 
@@ -468,6 +603,7 @@ struct PhoneSettingsList: View {
               NavigationLink {
                 content(of: section)
                   .navigationTitle(environment.language(section.titleKey, table: "Settings"))
+                  .modifier(PhoneBarRoom())
                   .appDependencies(deps)
               } label: {
                 HStack {
@@ -491,6 +627,7 @@ struct PhoneSettingsList: View {
     )
     .navigationTitle(environment.language("settings.title", table: "Settings"))
     .navigationBarTitleDisplayMode(.large)
+    .modifier(PhoneBarRoom())
   }
 
   /// What a row says at a glance: how many currencies, accounts and templates there are.

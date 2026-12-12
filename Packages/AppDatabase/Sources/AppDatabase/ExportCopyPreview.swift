@@ -119,7 +119,7 @@ public struct ExportCopyPreviewer: Sendable {
       var attachments = 0
       var bytes: Int64 = 0
       if request.includeAttachments {
-        for file in try AttachmentRepository(writer: writer).all()
+        for file in try AttachmentRepository.all(db)
         where file.ownerKind != .transaction || kept.contains(file.ownerId.uuidString) {
           attachments += 1
           bytes += file.byteSize

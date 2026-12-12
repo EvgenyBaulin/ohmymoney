@@ -48,25 +48,35 @@ struct ReportsWindow: View {
   @State private var saving = false
   /// «Вычеты за год» on a sheet over the reports.
   @State private var deductionsOpen = false
+  @State private var fullMonths = false
 
   private var idiom: LayoutIdiom { LayoutIdiom.resolved(chosenIdiom) }
-  private var metrics: ReportsMetrics { .of(idiom) }
+  private var metrics: ReportsMetrics {
+    idiom == .pad && tab == .byMonth ? .padMonths : .of(idiom)
+  }
 
   var body: some View {
-    ScrollView(.vertical) {
-      VStack(alignment: .leading, spacing: metrics.stackGap) {
-        if metrics.showsTitle { titleRow }
-        ReportsTabsRow(
-          tabs: ReportsTab.tabs(idiom), chosen: tab, metrics: metrics, idiom: idiom,
-          choose: choose)
-        if !metrics.showsTitle { phoneLine }
-        detail
+    VStack(spacing: 0) {
+      if idiom == .phone { phoneHeader }
+      ScrollView(.vertical) {
+        VStack(alignment: .leading, spacing: metrics.stackGap) {
+          if metrics.showsTitle { titleRow }
+          ReportsTabsRow(
+            tabs: ReportsTab.tabs(idiom), chosen: tab, metrics: metrics, idiom: idiom,
+            choose: choose)
+          if !metrics.showsTitle && (tab == .byCategory || state.value == nil) { phoneLine }
+          detail
+          deductionsButton
+        }
+        .padding(.horizontal, metrics.side)
+        .padding(.top, metrics.top)
+        .padding(.bottom, StyleMetrics.pageBottom)
+        .frame(maxWidth: .infinity, alignment: .leading)
       }
-      .padding(.horizontal, metrics.side)
-      .padding(.top, metrics.top)
-      .padding(.bottom, StyleMetrics.pageBottom)
-      .frame(maxWidth: .infinity, alignment: .leading)
     }
+    #if os(iOS)
+      .toolbar(removing: .title)
+    #endif
     #if os(macOS)
       // ⌘P: the table on screen, on paper.
       .focusedSceneValue(\.printableTable, printable)
@@ -216,10 +226,35 @@ struct ReportsWindow: View {
     }
   }
 
-  /// «Вычеты…» stands first, outside the design's group: the period, «Поделиться…» and the
-  /// orange «Выгрузить CSV…» keep the distances the frame draws between them.
+  // Figma 6:111711
+  private var phoneHeader: some View {
+    HStack {
+      Text(verbatim: t("reports.window.title"))
+        .appFont(AppFont.system(size: 34, weight: .bold))
+        .foregroundStyle(theme.contentPrimary)
+      Spacer(minLength: 0)
+      Button {
+        export()
+      } label: {
+        Text(verbatim: t("reports.export.short"))
+          .appFont(AppFont.system(size: 15, weight: .medium))
+          .foregroundStyle(theme.accentContent)
+          // A finger gets 44 points around the short word; the layout keeps the drawn size.
+          .phoneTouchLabel(height: 18, width: 30)
+      }
+      .buttonStyle(.plain)
+      .phoneTouchLayout(height: 18, width: 30)
+      .disabled(state.value == nil)
+      .accessibilityIdentifier("reports.header.export")
+    }
+    .padding(.horizontal, PhoneMetrics.screenMargin)
+    .padding(.top, 12)
+    .padding(.bottom, 8)
+    .frame(height: 61)
+  }
+
+  /// The actions keep the period beside the export at the trailing edge.
   @ViewBuilder private var headerButtons: some View {
-    deductionsButton
     if tab == .byPeriods {
       SummaryPeriodMenu(store: summaries)
       SummaryShareMenu(store: summaries)
@@ -229,13 +264,19 @@ struct ReportsWindow: View {
     exportButton
   }
 
-  /// «Вычеты…»: the yearly report of tax deductions, quiet beside the one orange button.
+  /// The yearly deductions stay available below the report without widening its header.
   private var deductionsButton: some View {
-    Button(DeductionsText.t("deductions.open", environment)) { deductionsOpen = true }
-      .buttonStyle(.quietAction)
-      .fixedSize()
-      .help(DeductionsText.t("deductions.open.help", environment))
-      .accessibilityIdentifier("reports.deductions")
+    let title = DeductionsText.t("deductions.open", environment)
+    return TouchButton(
+      title: title, identifier: "reports.deductions", idiom: idiom, alignment: .center
+    ) {
+      deductionsOpen = true
+    } drawn: { tap in
+      Button(title, action: tap)
+        .buttonStyle(.quietAction)
+        .fixedSize()
+        .help(DeductionsText.t("deductions.open.help", environment))
+    }
   }
 
   /// The phone: the period with its chevron at the left, «Выгрузить CSV…» in the accent at the
@@ -247,7 +288,9 @@ struct ReportsWindow: View {
       } label: {
         HStack(spacing: 4) {
           Text(verbatim: AnalyticsText.title(of: period, environment))
-          Image(systemName: "chevron.down").appFont(AppFont.system(size: 10, weight: .semibold))
+          Image("ReportsPeriodChevron")
+            .renderingMode(.template)
+            .frame(width: 13, height: 13)
         }
         .appFont(AppFont.system(size: 12))
         .foregroundStyle(theme.contentPrimary)
@@ -256,20 +299,10 @@ struct ReportsWindow: View {
       .accessibilityIdentifier("period.choose.compact")
       .popover(isPresented: $choosingPeriod) { periodPopover }
       Spacer(minLength: 8)
-      // A 12 pt word: the finger gets a 44 pt zone laid over it, the look stays.
-      TouchButton(
-        title: DeductionsText.t("deductions.open", environment),
-        identifier: "reports.deductions", idiom: idiom, alignment: .center,
-        action: { deductionsOpen = true }
-      ) { _ in
-        Text(verbatim: DeductionsText.t("deductions.open", environment))
-          .appFont(AppFont.system(size: 12))
-          .foregroundStyle(theme.contentPrimary)
-      }
       Button(t("reports.export")) { export() }
         .buttonStyle(.plain)
         .appFont(AppFont.system(size: 12, weight: .medium))
-        .foregroundStyle(theme.accentDefault)
+        .foregroundStyle(theme.accentContent)
         .disabled(state.value == nil)
         .accessibilityIdentifier("reports.export")
     }
@@ -331,18 +364,32 @@ struct ReportsWindow: View {
       PeriodsBoardView(store: summaries)
     } else if let sheet = state.value {
       let grid = ReportGridBuilder.grid(sheet, idiom, environment)
-      if let board = sheet.eventBoard, idiom != .phone {
+      if idiom == .phone && tab == .total {
+        phoneTotal(sheet, grid: grid)
+      } else if let board = sheet.eventBoard, idiom != .phone {
         eventBoard(board, grid: grid, names: sheet.models.first?.names ?? AnalyticsNames())
       } else {
-        ReportGridView(grid: grid, metrics: metrics, idiom: idiom)
-          .contextMenu {
-            Button(QuestionsText.t("questions.saved.save.report", environment)) { saving = true }
-          }
+        ReportGridView(
+          grid: idiom == .phone && tab == .byMonth && !fullMonths ? grid.recentMonths : grid,
+          metrics: idiom == .phone && tab == .byMonth && !fullMonths ? .phoneMonths : metrics,
+          idiom: idiom
+        )
+        .contextMenu {
+          Button(QuestionsText.t("questions.saved.save.report", environment)) { saving = true }
+        }
       }
-      Text(verbatim: t(tab == .byMonth ? "reports.monthNote" : "reports.csvNote"))
-        .appFont(ReportsType.note)
-        .secondaryInk()
-        .accessibilityIdentifier("reports.note")
+      if idiom != .phone || tab == .byMonth {
+        Text(verbatim: t(tab == .byMonth ? "reports.monthNote" : "reports.csvNote"))
+          .appFont(ReportsType.note)
+          .secondaryInk()
+          .accessibilityIdentifier("reports.note")
+      }
+      if idiom == .phone && tab == .byMonth {
+        Toggle(t("reports.month.fullTable"), isOn: $fullMonths)
+          .appFont(AppFont.system(size: 12))
+          .accessibilityIdentifier("reports.month.fullTable")
+        phoneLine
+      }
     } else {
       ComputedBlock(
         title: nil, state: state, style: .plain, emptyReason: emptyReason, retry: retry
@@ -351,6 +398,84 @@ struct ReportsWindow: View {
       }
       .frame(maxWidth: .infinity, minHeight: 240)
     }
+  }
+
+  // Figma 6:116229
+  private func phoneTotal(_ sheet: ReportsSheet, grid: ReportGrid) -> some View {
+    VStack(alignment: .leading, spacing: 10) {
+      totalCard {
+        Button {
+          choosingPeriod = true
+        } label: {
+          Text(verbatim: AnalyticsText.title(of: period, environment))
+            .appFont(AppFont.system(size: 15, weight: .semibold))
+        }
+        .buttonStyle(.plain)
+        .popover(isPresented: $choosingPeriod) { periodPopover }
+        if let model = sheet.models.first {
+          ForEach(model.lines.filter { !$0.isSummary }) { line in
+            totalLine(
+              ReportsText.name(of: line, in: model, environment),
+              environment.money.rubles(line.values.first.flatMap { $0 } ?? 0), size: 14)
+          }
+          Rectangle().fill(theme.borderHairline).frame(height: 1)
+          totalLine(
+            t("reports.line.difference"),
+            environment.money.signedRubles(model.table.total.amount?.wholeRubles ?? 0),
+            size: 16, weight: .bold)
+        }
+      }
+      totalCard {
+        Text(verbatim: t("reports.total.quality"))
+          .appFont(AppFont.system(size: 15, weight: .semibold))
+        ForEach(Quality.allCases, id: \.self) { quality in
+          let node = sheet.qualities.first { $0.key == .quality(quality) }
+          totalLine(
+            t("reports.total.quality.\(quality.rawValue)"),
+            environment.money.rubles(node?.amount.wholeRubles ?? 0) + " · "
+              + ReportsText.share(node?.share, environment), size: 13)
+        }
+      }
+      Button(t("reports.export")) { export() }
+        .buttonStyle(.plain)
+        .appFont(AppFont.system(size: 15, weight: .medium))
+        .foregroundStyle(theme.contentOnAccent)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(theme.accentDefault, in: .rect(cornerRadius: 12))
+        .accessibilityIdentifier("reports.total.export")
+      DisclosureGroup(t("reports.total.table")) {
+        ReportGridView(grid: grid, metrics: metrics, idiom: idiom)
+          .contextMenu {
+            Button(QuestionsText.t("questions.saved.save.report", environment)) { saving = true }
+          }
+      }
+      .appFont(AppFont.system(size: 12))
+    }
+  }
+
+  // Figma 6:116229
+  private func totalCard<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+    VStack(alignment: .leading, spacing: 6, content: content)
+      .foregroundStyle(theme.contentPrimary)
+      .padding(14)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .background(theme.surfaceCard, in: .rect(cornerRadius: 22))
+      .overlay {
+        RoundedRectangle(cornerRadius: 22).strokeBorder(theme.borderHairline, lineWidth: 1)
+      }
+  }
+
+  private func totalLine(
+    _ title: String, _ amount: String, size: CGFloat, weight: Font.Weight = .medium
+  ) -> some View {
+    HStack {
+      Text(verbatim: title).appFont(AppFont.system(size: size))
+      Spacer(minLength: 0)
+      Text(verbatim: amount).appFont(AppFont.system(size: size, weight: weight)).monospacedDigit()
+    }
+    .accessibilityElement(children: .combine)
   }
 
   /// «По событиям» (62:36343): the three cards, then the table with the categories of the

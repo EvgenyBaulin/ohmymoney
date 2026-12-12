@@ -17,6 +17,8 @@ final class OverviewNewTilesTests: XCTestCase {
   override func setUp() async throws {
     OverviewFiguresStore.shared.reset()
     environment = AppEnvironment()
+    // The book is drawn up to a fixed day: on a real day its dues, months and weeks move the figures.
+    environment.now = { ScreenSnapshots.fixedNow }
     languageBefore = environment.language.choice
   }
 

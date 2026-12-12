@@ -18,6 +18,8 @@ final class IncomeSavingsScreenTests: XCTestCase {
 
   override func setUp() async throws {
     environment = AppEnvironment()
+    // The book is drawn up to a fixed day: on a real day its dues, months and weeks move the figures.
+    environment.now = { ScreenSnapshots.fixedNow }
     languageBefore = environment.language.choice
   }
 
@@ -459,7 +461,7 @@ final class IncomeSavingsScreenTests: XCTestCase {
   func testTheCardsLayOutInBothLanguagesAndBothWidths() async throws {
     let snapshot = snapshot()
     let page = try await page(snapshot)
-    let compute = ComputeStore(calendar: Self.calendar)
+    let compute = ComputeStore(calendar: Self.calendar, clock: FixedClock(ScreenSnapshots.fixedNow))
     compute.applyLight(snapshot)
     let deps = AppDependencies(
       environment: environment, store: TransactionsStore(), compute: compute)

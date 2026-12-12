@@ -35,7 +35,9 @@ final class EntryFormsFigmaTests: SectionFigmaHarness {
     XCTAssertEqual(phone.trailing, 8)
     XCTAssertEqual(phone.gap, 10)
     XCTAssertEqual(phone.text, 15)
-    XCTAssertEqual(phone.height, phone.send + 2 * phone.vertical)
+    XCTAssertEqual(phone.send, 28)
+    XCTAssertEqual(
+      phone.height, EntryLineMetrics.phoneTouchTarget + 2 * phone.vertical)
     let pad = EntryLineMetrics.of(.pad)
     XCTAssertEqual(pad.height, 54)
     XCTAssertEqual(pad.leading, 14)
@@ -213,7 +215,8 @@ final class EntryFormsFigmaTests: SectionFigmaHarness {
       let send = try frame(of: "entry.line.send", in: window)
       XCTAssertEqual(capsule.width, line, accuracy: 1.5, "\(idiom): the capsule's width")
       XCTAssertEqual(capsule.height, metrics.height, accuracy: 1.5, "\(idiom): its height")
-      XCTAssertEqual(send.width, metrics.send, accuracy: 1, "\(idiom): the send circle")
+      let sendTarget = idiom == .phone ? EntryLineMetrics.phoneTouchTarget : metrics.send
+      XCTAssertEqual(send.width, sendTarget, accuracy: 1, "\(idiom): the send target")
       XCTAssertEqual(
         capsule.maxX - send.maxX, metrics.trailing, accuracy: 1.5, "\(idiom): after the send")
       try attachPicture(of: window, named: "entry-line-\(idiom.rawValue)")

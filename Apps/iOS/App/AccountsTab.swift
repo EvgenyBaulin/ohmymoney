@@ -10,6 +10,7 @@ struct AccountsTab<Entry: View>: View {
   let actions: OperationActions
   @ViewBuilder let entry: Entry
 
+  @Environment(\.appTheme) private var theme
   @Environment(\.horizontalSizeClass) private var sizeClass
   @State private var visibility: NavigationSplitViewVisibility = .all
   @State private var model = AccountsSidebarModel()
@@ -85,7 +86,43 @@ struct AccountsTab<Entry: View>: View {
     }
   }
 
+  /// The list of accounts: on a phone under the page header of the design, with the navigation
+  /// bar hidden (a screen pushed over it keeps the system bar and its way back); on a tablet
+  /// under the system bar.
+  @ViewBuilder
   private var sidebar: some View {
+    if sizeClass == .compact {
+      VStack(spacing: 0) {
+        PhoneScreenHeader(
+          title: environment.language("accounts.section.accounts", table: "Accounts"),
+          deps: deps, router: router)
+        Text(verbatim: environment.language("accounts.summary.subtitle", table: "Accounts"))
+          .appFont(.system(size: AccountCardsMetrics.captionSize))
+          .foregroundStyle(theme.contentSecondary)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.horizontal, PhoneMetrics.screenMargin)
+        accountsList
+          .listStyle(.plain)
+          .listRowSpacing(0)
+          // The last cards scroll out from under the round «+», as the pages of the other
+          // tabs do (`PhoneContent`).
+          .contentMargins(.bottom, PhoneEntryButton.scrollClearance, for: .scrollContent)
+      }
+      .toolbarVisibility(.hidden, for: .navigationBar)
+      // The list is what a phone shows until an account is opened: the line the «+» brings up
+      // stands under it then, and under the screen of the account once that is pushed.
+      .safeAreaInset(edge: .bottom, spacing: 0) {
+        if shown == nil { entry }
+      }
+      .modifier(PhoneBarRoom())
+    } else {
+      accountsList
+        .navigationTitle(environment.language("accounts.section.accounts", table: "Accounts"))
+        .phoneToolbar(deps: deps, router: router)
+    }
+  }
+
+  private var accountsList: some View {
     List(
       selection: Binding<SidebarItem?>(
         get: { shown },
@@ -103,15 +140,14 @@ struct AccountsTab<Entry: View>: View {
       }
     }
     .accountsSidebarPresentations(model, selection: $selection)
-    .navigationTitle(environment.language("accounts.section.accounts", table: "Accounts"))
-    .phoneToolbar(deps: deps, router: router)
   }
 
   private var accountContent: some View {
     PhoneContent(deps: deps, actions: actions) {
       detail
     } entry: {
-      entry
+      // A phone's list holds the line until an account is pushed (`sidebar`): one line at a time.
+      if sizeClass == .regular || shown != nil { entry }
     }
   }
 

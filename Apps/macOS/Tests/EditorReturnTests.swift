@@ -85,7 +85,8 @@ final class EditorReturnTests: XCTestCase {
   func testReturnInAFieldOfTheEditorSaves() throws {
     let dinner = try open(style: .sheet)
     let field = try XCTUnwrap(
-      textFields(in: window.contentView!).first { $0.stringValue == "Dinner" }, "the note")
+      textFields(in: window.contentView!).first { $0.stringValue == "Dinner" },
+      "the note")
     XCTAssertTrue(window.makeFirstResponder(field))
     let editor = try XCTUnwrap(window.firstResponder as? NSTextView)
     editor.setSelectedRange(NSRange(location: editor.string.count, length: 0))
@@ -97,7 +98,7 @@ final class EditorReturnTests: XCTestCase {
     XCTAssertEqual(closed, 1)
   }
 
-  /// In the sheet Return saves from the date too — the default button answers.
+  /// In the sheet Return saves from outside a field too — the default button answers.
   func testReturnOnTheDateOfTheSheetSaves() throws {
     let dinner = try open(style: .sheet)
     let field = try XCTUnwrap(
@@ -107,8 +108,9 @@ final class EditorReturnTests: XCTestCase {
     editor.setSelectedRange(NSRange(location: editor.string.count, length: 0))
     editor.insertText(" late", replacementRange: editor.selectedRange())
     settle(0.1)
-    let picker = try XCTUnwrap(views(of: NSDatePicker.self, in: window.contentView!).first)
-    XCTAssertTrue(window.makeFirstResponder(picker))
+    // The date is a plate that opens a popover now: with no field holding the keyboard, the
+    // default button still answers Return.
+    XCTAssertTrue(window.makeFirstResponder(window.contentView))
     settle(0.1)
     XCTAssertTrue(
       window.performKeyEquivalent(with: EntryHost.key("\r", code: 36)), "Return reached «Save»")

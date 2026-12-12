@@ -35,11 +35,15 @@ class SectionFigmaHarness: XCTestCase {
     await environment.start(preparing: {
       try DatabaseStack(inMemory: BundleSchemaSource(bundle: .main))
     })
+    // The window tests lay frames beside the Figma ones over a book drawn up to «today»: on a real
+    // day the dues, the month and the week move what the cards show, so the day is fixed.
+    environment.now = { ScreenSnapshots.fixedNow }
     store = TransactionsStore()
     store.attach(
       try XCTUnwrap(environment.transactions), references: environment.references,
       planning: environment.planning)
-    compute = ComputeStore(calendar: .system, rebuildsInline: true)
+    compute = ComputeStore(
+      calendar: .system, clock: FixedClock(ScreenSnapshots.fixedNow), rebuildsInline: true)
     suiteName = "ohmymoney-section-figma-\(UUID().uuidString)"
     defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
     compute.applyLight(book(today: environment.today))

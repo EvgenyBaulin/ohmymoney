@@ -19,14 +19,14 @@ struct ShoppingPage: View {
   private var doneCount: Int { page.shopping.filter(\.done).count }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+    VStack(alignment: .leading, spacing: PurchasesMetrics.stackGap(LayoutIdiom.resolved(idiom))) {
       VStack(alignment: .leading, spacing: PurchasesMetrics.fieldLabelGap) {
         Text(verbatim: t("purchases.shopping.add"))
           .appFont(PurchasesType.fieldLabel)
           .secondaryInk()
         TextField(text: $draft) { Text(verbatim: t("purchases.shopping.add")) }
           .textFieldStyle(.plain)
-          .appFont(PurchasesType.field)
+          .appFont(.system(size: design == .phone ? 15 : 13))
           .padding(.horizontal, PurchasesMetrics.fieldHorizontal)
           .padding(.vertical, PurchasesMetrics.fieldVertical)
           .background(
@@ -78,9 +78,9 @@ struct ShoppingPage: View {
   /// the name, 13 medium — the ticked one in the grey. «Убрать из списка» is the context menu.
   private func row(_ item: ShoppingItem) -> some View {
     HStack(spacing: PurchasesMetrics.rowGap) {
-      if design != .phone {
+      if design == .mac {
         Image(systemName: "cart")
-          .font(.system(size: 14, weight: .medium))  // font-fixed: the glyph of a fixed badge
+          .appFont(.system(size: 16, weight: .medium))  // Figma 350:121402
           .foregroundStyle(theme.accentDefault)
           .frame(width: PurchasesMetrics.badge, height: PurchasesMetrics.badge)
           .background(theme.accentTint, in: Circle())
@@ -90,7 +90,7 @@ struct ShoppingPage: View {
         if let dependencies { report(PurchaseActions(dependencies).setDone(item.id, !item.done)) }
       } label: {
         Image(systemName: item.done ? "checkmark" : "circle")
-          .font(.system(size: 15, weight: .regular))  // font-fixed: the mark of a fixed 20 box
+          .appFont(.system(size: 15))
           .foregroundStyle(item.done ? theme.statusPositive : theme.contentSecondary)
           .frame(width: PurchasesMetrics.markSize, height: PurchasesMetrics.markSize)
       }

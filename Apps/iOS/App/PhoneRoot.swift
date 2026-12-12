@@ -22,6 +22,9 @@ struct PhoneRoot: View {
   @State private var entryGate = PhoneEntryGate()
   /// The height of the bar of the sections at the bottom, for the «+» above it.
   @State private var barHeight: CGFloat = 0
+  /// The safe area under the bar (the home indicator): the bar's margin is counted from the
+  /// edge of the screen.
+  @State private var safeBottom: CGFloat = 0
   /// The tablet with the form at the right chosen: the form docked beside the content, or
   /// folded into the «+» and open over it.
   @State private var formPresence = EntryFormPresence()
@@ -124,6 +127,11 @@ struct PhoneRoot: View {
     .onChange(of: phoneTabs) { _, tabs in PhoneTabsPreference.save(tabs) }
     .environment(\.windowWidth, width)
     .measuredWidth($width)
+    .onGeometryChange(for: CGFloat.self) {
+      $0.safeAreaInsets.bottom
+    } action: {
+      safeBottom = $0
+    }
     .modifier(PhoneRequests(router: router))
     .modifier(PhoneSheets(deps: deps, router: router))
     // The palette, the question sheet and the saved views, as on the Mac.
@@ -229,10 +237,17 @@ struct PhoneRoot: View {
   private var phoneTabsView: some View {
     TabView(selection: $router.tab) {
       overviewPage
-      page(.operations, titleKey: "section.operations", symbol: "list.bullet.rectangle") {
+      page(
+        .operations, titleKey: "section.operations", symbol: "list.bullet.rectangle",
+        headerTrailing: AnyView(OperationsSearchButton(state: operations))
+      ) {
         OperationsScreen(deps: deps, actions: actions, state: operations)
+          // The design's corner of the title is the search; the round menu of actions stands by
+          // the month instead.
+          .environment(
+            \.operationsActionsMenu, AnyView(PhoneActionsMenu(deps: deps, router: router)))
       }
-      page(.planning, titleKey: "section.planning", symbol: "calendar") {
+      page(.planning, titleKey: "section.planning", symbol: "calendar", ownHeader: true) {
         PlanningView()
       }
       AccountsTab(deps: deps, router: router, actions: actions, entry: { entryBar(.accounts) })
@@ -256,31 +271,60 @@ struct PhoneRoot: View {
       .tag(PhoneTab.more)
     }
     // The system bar is hidden on every tab (it must be said on the tab's own content, not on
-    // the `TabView`): the bar of the app (`PhoneTabBar`) takes its place.
-    .safeAreaInset(edge: .bottom, spacing: 0) {
-      if layout.placement == .bottom {
+    // the `TabView`): the bar of the app (`PhoneTabBar`) takes its place. It floats over the
+    // tabs; the room it takes at the end of a scroll is kept by each page itself
+    // (`PhoneBarRoom`, told the height through the environment, which reaches pushed pages
+    // too): a safe-area inset of the `TabView`, or of a tab's navigation stack, never reached
+    // the pages, so their last rows stayed under the bar. While the entry line is up the bar is
+    // put away: the line stands where the bar was, above the keyboard, and a tap outside the
+    // line brings the bar back.
+    .environment(\.phoneBarRoom, barRoom)
+    .overlay(alignment: .bottom) {
+      if showsBar {
         PhoneTabBar(
           layout: layout, router: router, title: title,
-          moreTitle: environment.language("phone.tab.more", table: "Phone")
+          moreTitle: environment.language("phone.tab.more", table: "Phone"),
+          safeBottom: safeBottom
         )
         .onGeometryChange(for: CGFloat.self) {
           $0.size.height
         } action: {
           barHeight = $0
         }
+        .transition(.move(edge: .bottom).combined(with: .opacity))
       }
     }
   }
 
+  /// The bar of the sections is on screen: at the bottom of a phone, and not while the line is.
+  private var showsBar: Bool { layout.placement == .bottom && !entryGate.isShown }
+
+  /// The room each tab keeps at its bottom for the bar floating over it.
+  private var barRoom: CGFloat { showsBar ? barHeight : 0 }
+
   /// A tab with a stack of its own, the toolbar of the phone and the entry bar at the bottom.
+  ///
+  /// The navigation bar is hidden: the page header of the design (`PhoneScreenHeader`) stands at
+  /// the top instead, with the round menu of actions. A screen that draws its own header
+  /// (`ownHeader`, «Планирование») has no round menu: its own actions stand there instead.
   private func page<Content: View>(
-    _ tag: PhoneTab, titleKey: String, symbol: String, @ViewBuilder content: () -> Content
+    _ tag: PhoneTab, titleKey: String, symbol: String, ownHeader: Bool = false,
+    headerTrailing: AnyView? = nil,
+    @ViewBuilder content: () -> Content
   ) -> some View {
     NavigationStack {
-      PhoneContent(deps: deps, actions: actions, content: content) { entryBar(tag) }
-        .navigationTitle(environment.language(titleKey))
-        .navigationBarTitleDisplayMode(.inline)
-        .phoneToolbar(deps: deps, router: router)
+      VStack(spacing: 0) {
+        if !ownHeader {
+          if let headerTrailing {
+            PhoneScreenHeader(title: environment.language(titleKey)) { headerTrailing }
+          } else {
+            PhoneScreenHeader(
+              title: environment.language(titleKey), deps: deps, router: router)
+          }
+        }
+        PhoneContent(deps: deps, actions: actions, content: content) { entryBar(tag) }
+      }
+      .toolbarVisibility(.hidden, for: .navigationBar)
     }
     .toolbarVisibility(.hidden, for: .tabBar)
     .tabItem { Label(environment.language(titleKey), systemImage: symbol) }
@@ -288,8 +332,7 @@ struct PhoneRoot: View {
   }
 
   /// Overview has the large title of the design with «Изменить» on its row, scrolling with the
-  /// tiles (the navigation bar is hidden); undo, the eye, a new calculation and the rest of what
-  /// the Mac's toolbar holds are one menu.
+  /// tiles; the navigation bar is hidden.
   private var overviewPage: some View {
     NavigationStack {
       PhoneContent(
@@ -303,7 +346,7 @@ struct PhoneRoot: View {
         OverviewTitleRow(
           title: environment.language("section.overview"),
           trailing: AnyView(
-            OverviewTitleActions(deps: deps, router: router, screen: overviewScreen)))
+            OverviewTitleActions(deps: deps, screen: overviewScreen, router: router)))
       )
       // The row starts at the top: the navigation bar is hidden.
       .toolbarVisibility(.hidden, for: .navigationBar)
@@ -334,6 +377,30 @@ struct PhoneRoot: View {
       ) {
         SelectionBar(actions: actions)
       }
+    }
+  }
+}
+
+extension EnvironmentValues {
+  /// The height the bar of the sections takes over the bottom of a phone's page; 0 on a tablet,
+  /// and while the entry line stands in the bar's place.
+  @Entry var phoneBarRoom: CGFloat = 0
+}
+
+/// The room a page of the phone keeps at its bottom for the bar of the sections floating over
+/// it: its lists scroll under the bar, and their ends stop above it. Put on each page (the
+/// content of `PhoneContent`, the lists of «Счета», «Ещё» and the settings), never on two
+/// nested in each other: an inset of the `TabView` or of a navigation stack does not reach the
+/// pages inside them.
+struct PhoneBarRoom: ViewModifier {
+  @Environment(\.phoneBarRoom) private var height
+
+  func body(content: Content) -> some View {
+    content.safeAreaInset(edge: .bottom, spacing: 0) {
+      Color.clear
+        .frame(height: height)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
   }
 }
@@ -513,6 +580,7 @@ struct PhoneContent<Content: View, Entry: View>: View {
           }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { entry }
+        .modifier(PhoneBarRoom())
         .coordinateSpace(.named(OperationActions.coordinateSpace))
         .operationPresentations(actions)
     }
@@ -527,132 +595,41 @@ extension View {
   }
 }
 
-/// The navigation bar of Overview: «Изменить» (while editing «Готово») in words, and one round
-/// menu with the rest — undo, the amounts, a new calculation, reconciliation, a trip, Analytics
-/// and Reports.
+/// The one action of Overview's title row: «Изменить» or «Готово» (Figma 5:8097).
 struct OverviewTitleActions: View {
   let deps: AppDependencies
-  let router: PhoneRouter
   let screen: OverviewScreen
+  let router: PhoneRouter
   @Environment(\.themeSurfaces) private var surfaces
 
   var body: some View {
     let environment = deps.environment
-    HStack(spacing: 12) {
-      // «Изменить» of the frame (5:8097): 15 medium in the primary ink.
-      if screen.isEditing {
-        Button {
-          screen.done()
-        } label: {
-          Text(verbatim: environment.language("overview.edit.done", table: "Overview"))
-            .phoneTouchLabel(height: 18, width: 24)
-        }
-        .buttonStyle(.plain)
-        .phoneTouchLayout(height: 18, width: 24)
-        .appFont(OverviewTitleType.phoneDone)
-        .foregroundStyle(surfaces.primary)
-        .accessibilityIdentifier("overview.edit.done")
-      } else {
-        Button {
-          screen.edit()
-        } label: {
-          Text(verbatim: environment.language("overview.edit", table: "Overview"))
-            .phoneTouchLabel(height: 18, width: 24)
-        }
-        .buttonStyle(.plain)
-        .phoneTouchLayout(height: 18, width: 24)
-        .appFont(OverviewTitleType.phoneAction)
-        .foregroundStyle(surfaces.primary)
-        .accessibilityIdentifier("overview.edit")
+    if screen.isEditing {
+      Button {
+        screen.done()
+      } label: {
+        Text(verbatim: environment.language("overview.edit.done", table: "Overview"))
+          .phoneTouchLabel(height: 18, width: 24)
       }
-      Group {
-        Menu {
-          Button {
-            NotificationCenter.default.post(name: .showQuestionSheet, object: nil)
-          } label: {
-            Label {
-              Text(verbatim: QuestionsText.t("questions.sheet.title", environment))
-            } icon: {
-              Image(systemName: "questionmark.bubble")
-            }
-          }
-          Divider()
-          Button {
-            deps.store.undo()
-          } label: {
-            Label {
-              Text(verbatim: environment.language("action.undo"))
-            } icon: {
-              Image(systemName: "arrow.uturn.backward")
-            }
-          }
-          .disabled(!deps.store.canUndo)
-          Button {
-            environment.amounts.toggle()
-          } label: {
-            Label {
-              Text(verbatim: PrivacyCommands.amountsTitle(environment))
-            } icon: {
-              Image(systemName: environment.amounts.hidesAmounts ? "eye" : "eye.slash")
-            }
-          }
-          Button {
-            deps.compute.run()
-          } label: {
-            Label {
-              Text(verbatim: environment.language("action.recompute"))
-            } icon: {
-              Image(systemName: "arrow.clockwise")
-            }
-          }
-          Divider()
-          Button {
-            environment.showsReconciliation = true
-          } label: {
-            Label {
-              Text(verbatim: environment.language("action.reconcile"))
-            } icon: {
-              Image(systemName: "checkmark.seal")
-            }
-          }
-          Button {
-            environment.showsTrip = true
-          } label: {
-            Label {
-              Text(verbatim: TravelText.t("travel.start.button", environment))
-            } icon: {
-              Image(systemName: "airplane")
-            }
-          }
-          Button {
-            router.open(screen: .analytics)
-          } label: {
-            Label {
-              Text(verbatim: environment.language("window.analytics"))
-            } icon: {
-              Image(systemName: "chart.xyaxis.line")
-            }
-          }
-          Button {
-            router.open(screen: .reports)
-          } label: {
-            Label {
-              Text(verbatim: environment.language("window.reports"))
-            } icon: {
-              Image(systemName: "tablecells")
-            }
-          }
-        } label: {
-          // The round button of the design: the card colour, a hairline, 44 pt to touch.
-          Image(systemName: "ellipsis")
-            .appFont(.body)
-            .foregroundStyle(surfaces.primary)
-            .frame(width: 44, height: 44)
-            .background(surfaces.card, in: .circle)
-            .overlay { Circle().strokeBorder(surfaces.cardBorder, lineWidth: 0.5) }
-            .accessibilityLabel(
-              Text(verbatim: environment.language("phone.tab.more", table: "Phone")))
-        }
+      .buttonStyle(.plain)
+      .phoneTouchLayout(height: 18, width: 24)
+      .appFont(OverviewTitleType.phoneDone)
+      .foregroundStyle(surfaces.primary)
+      .accessibilityIdentifier("overview.edit.done")
+    } else {
+      Button {
+        screen.edit()
+      } label: {
+        Text(verbatim: environment.language("overview.edit", table: "Overview"))
+          .phoneTouchLabel(height: 18, width: 24)
+      }
+      .buttonStyle(.plain)
+      .phoneTouchLayout(height: 18, width: 24)
+      .appFont(OverviewTitleType.phoneAction)
+      .foregroundStyle(surfaces.primary)
+      .accessibilityIdentifier("overview.edit")
+      .contextMenu {
+        PhoneActionsMenu(deps: deps, router: router).items
       }
     }
   }
@@ -660,8 +637,7 @@ struct OverviewTitleActions: View {
 
 /// The buttons of the title row of the tablet's Overview (5:76205), as the Mac's header draws
 /// them: the grey «Изменить» (while editing the orange «Готово») and the one orange «Новая
-/// операция», which does what ⌘N does. What the phone keeps in its round menu is in the
-/// navigation bar above (`phoneToolbar`).
+/// операция», which does what ⌘N does. The phone uses `OverviewTitleActions`.
 struct PadOverviewTitleActions: View {
   let deps: AppDependencies
   let screen: OverviewScreen

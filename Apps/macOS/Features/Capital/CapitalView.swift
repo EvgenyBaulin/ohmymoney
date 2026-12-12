@@ -23,19 +23,32 @@ struct CapitalView: View {
 
   @Environment(\.layoutIdiom) private var idiom
   @State private var width: CGFloat = 0
+  @State private var showingDetails = false
 
   var body: some View {
     let design = LayoutIdiom.resolved(idiom)
     SectionPage {
-      VStack(alignment: .leading, spacing: SectionMetrics.headerToContent) {
-        SectionHeader(
-          title: CapitalText.t("capital.title", environment),
-          subtitle: design == .phone ? CapitalText.t("capital.subtitle", environment) : nil,
-          identifier: "capital.title",
-          primary: (
-            environment.language("operations.new", table: "Transactions"), "capital.newOperation",
-            { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
-          ))
+      VStack(alignment: .leading, spacing: design == .phone ? 96 : SectionMetrics.headerToContent) {
+        if design == .phone {
+          VStack(alignment: .leading, spacing: 14) {
+            Text(verbatim: CapitalText.t("capital.title", environment))
+              .appFont(SectionType.title(.phone))
+              .accessibilityAddTraits(.isHeader)
+              .accessibilityIdentifier("capital.title")
+            Text(verbatim: CapitalText.t("capital.subtitle", environment))
+              .appFont(.system(size: 12))
+              .secondaryInk()
+          }
+        } else {
+          SectionHeader(
+            title: CapitalText.t("capital.title", environment),
+            subtitle: design == .phone ? CapitalText.t("capital.subtitle", environment) : nil,
+            identifier: "capital.title",
+            primary: (
+              environment.language("operations.new", table: "Transactions"), "capital.newOperation",
+              { NotificationCenter.default.post(name: .focusEntryLine, object: nil) }
+            ))
+        }
         if let snapshot = compute.snapshot {
           page(snapshot, design: design)
         } else {
@@ -105,15 +118,41 @@ struct CapitalView: View {
     if CapitalLayout.columns(forContent: width, idiom: design) == 2 {
       let widths = CapitalLayout.columnWidths(forContent: width, idiom: design)
       HStack(alignment: .top, spacing: SectionMetrics.columnGap(design)) {
-        column([hero, shares, assets] + extras)
+        column([hero, shares, assets, AnyView(details(model: model, extras: extras))])
           .frame(width: width > 0 ? widths.0 : nil)
         column([months, cushion])
           .frame(width: width > 0 ? widths.1 : nil)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     } else {
-      column([hero, months, shares, cushion, assets] + extras)
+      if design == .phone {
+        column(
+          [hero, months, shares, cushion, assets]
+            + (model.hasOwedToMe ? [AnyView(CapitalOwedDetails(model: model).sectionCard())] : [])
+            + extras)
+      } else {
+        column([
+          hero, months, shares, cushion, assets, AnyView(details(model: model, extras: extras)),
+        ])
+      }
     }
+  }
+
+  private func details(model: CapitalViewModel, extras: [AnyView]) -> some View {
+    DisclosureGroup(isExpanded: $showingDetails) {
+      VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+        if model.hasOwedToMe {
+          CapitalOwedDetails(model: model)
+            .sectionCard()
+        }
+        column(extras)
+      }
+      .padding(.top, SectionMetrics.cardGap)
+    } label: {
+      Text(verbatim: CapitalText.t("capital.more", environment))
+        .appFont(SectionType.cardTitle)
+    }
+    .accessibilityIdentifier("capital.more")
   }
 
   private func column(_ cards: [AnyView]) -> some View {

@@ -7,6 +7,20 @@ import SwiftUI
 enum PurchasesMetrics {
   /// The Mac's frame sets the header 24 under the top of the window, 2 more than the others.
   static let macTopExtra: CGFloat = 2
+  static func pageSide(_ idiom: LayoutIdiom) -> CGFloat {
+    idiom == .phone ? PhoneMetrics.screenMargin : StyleMetrics.pageSide
+  }  // Figma 61:79497
+  static func pageTop(_ idiom: LayoutIdiom) -> CGFloat {
+    idiom == .phone ? 8 : (idiom == .pad ? 12 : 24)
+  }  // Figma 61:77804
+  static func pageBottom(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 96 : 20 }  // Figma 61:77804
+  static func listRadius(_ idiom: LayoutIdiom) -> CGFloat { idiom == .mac ? 12 : 22 }  // Figma 61:79605
+  static func chipSize(_ idiom: LayoutIdiom) -> CGFloat { idiom == .mac ? 11 : 10 }  // Figma 61:79611
+  static func tabVertical(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 6 : 5 }  // Figma 61:77892
+  static func tabSize(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 13 : 12 }  // Figma 61:77893
+  static func tabRadius(_ idiom: LayoutIdiom) -> CGFloat {
+    idiom == .phone ? 999 : (idiom == .pad ? 7 : 8)
+  }  // Figma 61:79592
   /// Between the header, the tabs, the button of a phone and the list: 14 on the Mac and a
   /// tablet, 12 on a phone.
   static func stackGap(_ idiom: LayoutIdiom) -> CGFloat { idiom == .phone ? 12 : 14 }
@@ -46,7 +60,7 @@ enum PurchasesMetrics {
   /// The mark of a line of the shopping list: 20, 12 after the badge.
   static let markSize: CGFloat = 20
   /// Between the two columns of a card page: 16 on the Mac, as the other screens.
-  static func columnGap(_ idiom: LayoutIdiom) -> CGFloat { SectionMetrics.columnGap(idiom) }
+  static func columnGap(_ idiom: LayoutIdiom) -> CGFloat { 16 }  // Figma 61:80106
 }
 
 /// The type of the list: the Mac's 13 medium name over 11, its figure 13 semibold, the chip 11
@@ -60,6 +74,15 @@ enum PurchasesType {
   }
   static func figure(_ idiom: LayoutIdiom) -> AppFont {
     .system(size: idiom == .phone ? 15 : 13, weight: .semibold).monospacedDigit()
+  }
+  static func cardTitle(_ idiom: LayoutIdiom) -> AppFont {
+    .system(size: idiom == .phone ? 16 : 14, weight: .semibold)  // Figma 61:78385
+  }
+  static func cardFigure(_ idiom: LayoutIdiom) -> AppFont {
+    .system(size: idiom == .phone ? 17 : 15, weight: .semibold).monospacedDigit()  // Figma 61:78387
+  }
+  static func action(_ idiom: LayoutIdiom) -> AppFont {
+    .system(size: idiom == .phone ? 15 : 13, weight: .medium)  // Figma 61:78661
   }
   static let chip = AppFont.system(size: 11, weight: .semibold)
   static let phoneButton = AppFont.system(size: 15, weight: .medium)
@@ -110,11 +133,13 @@ struct PurchasesListCard<Row: View>: View {
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.appTheme) private var theme
   @Environment(\.colorSchemeContrast) private var contrast
+  @Environment(\.layoutIdiom) private var idiom
   let count: Int
   @ViewBuilder let row: (Int) -> Row
 
   var body: some View {
-    let shape = RoundedRectangle(cornerRadius: SectionMetrics.cardRadius)
+    let shape = RoundedRectangle(
+      cornerRadius: PurchasesMetrics.listRadius(LayoutIdiom.resolved(idiom)))
     VStack(spacing: 0) {
       ForEach(0..<count, id: \.self) { index in
         if index > 0 {
@@ -151,9 +176,9 @@ struct PurchasesRow: View {
   var body: some View {
     let design = LayoutIdiom.resolved(idiom)
     HStack(spacing: PurchasesMetrics.rowGap) {
-      if design != .phone, let symbol {
+      if design == .mac, let symbol {
         Image(systemName: symbol)
-          .font(.system(size: 14, weight: .medium))  // font-fixed: the glyph of a fixed badge
+          .appFont(.system(size: 16, weight: .medium))  // Figma 350:121402
           .foregroundStyle(theme.accentDefault)
           .frame(width: PurchasesMetrics.badge, height: PurchasesMetrics.badge)
           .background(theme.accentTint, in: Circle())
@@ -173,7 +198,7 @@ struct PurchasesRow: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       if let chip {
         Text(verbatim: chip.title)
-          .appFont(PurchasesType.chip)
+          .appFont(.system(size: PurchasesMetrics.chipSize(design), weight: .semibold))
           .foregroundStyle(Self.ink(chip.tone, theme))
           .lineLimit(1)
           .padding(.horizontal, PurchasesMetrics.chipHorizontal)
@@ -207,7 +232,7 @@ struct PurchasesRow: View {
   static func fill(_ tone: StatusTone, _ theme: AppThemeColors) -> Color {
     switch tone {
     case .good: theme.statusPositiveTint
-    case .attention: theme.accentTint
+    case .attention: theme.contentWarning.opacity(0.16)  // Figma 61:77918: warning tint at 16 %
     case .bad: theme.statusNegativeTint
     case .neutral: theme.fillNeutral
     }
@@ -217,12 +242,13 @@ struct PurchasesRow: View {
 /// The quiet button of a phone under the tabs («Добавить желание»): the neutral fill, 15 medium,
 /// 16 × 9, radius 8.
 struct PhoneQuietButtonStyle: ButtonStyle {
+  @Environment(\.layoutIdiom) private var idiom
   @Environment(\.appTheme) private var theme
   @Environment(\.isEnabled) private var isEnabled
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .appFont(PurchasesType.phoneButton)
+      .appFont(PurchasesType.action(LayoutIdiom.resolved(idiom)))
       .foregroundStyle(theme.contentPrimary)
       .padding(.horizontal, PurchasesMetrics.phoneButtonHorizontal)
       .padding(.vertical, PurchasesMetrics.phoneButtonVertical)
@@ -241,9 +267,11 @@ struct PurchasesFactCard<Content: View>: View {
   @Environment(\.colorSchemeContrast) private var contrast
   var gap: CGFloat = PurchasesMetrics.cardGap
   @ViewBuilder let content: Content
+  @Environment(\.layoutIdiom) private var idiom
 
   var body: some View {
-    let shape = RoundedRectangle(cornerRadius: SectionMetrics.cardRadius)
+    let shape = RoundedRectangle(
+      cornerRadius: PurchasesMetrics.listRadius(LayoutIdiom.resolved(idiom)))
     VStack(alignment: .leading, spacing: gap) { content }
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.horizontal, PurchasesMetrics.cardHorizontal + SectionMetrics.cardEdge)
@@ -259,6 +287,7 @@ struct PurchasesFactCard<Content: View>: View {
 /// The name of a card at the left and its figure at the right: 14 semibold over an optional
 /// grey 12 line, the figure 15 semibold.
 struct PurchasesCardTitle: View {
+  @Environment(\.layoutIdiom) private var idiom
   let title: String
   var detail: String?
   var figure: String?
@@ -266,14 +295,16 @@ struct PurchasesCardTitle: View {
   var body: some View {
     HStack(spacing: PurchasesMetrics.cardGap) {
       VStack(alignment: .leading, spacing: 2) {
-        Text(verbatim: title).appFont(PurchasesType.cardTitle).lineLimit(2)
+        Text(verbatim: title).appFont(PurchasesType.cardTitle(LayoutIdiom.resolved(idiom)))
+          .lineLimit(2)
         if let detail {
           Text(verbatim: detail).appFont(PurchasesType.cardLine).secondaryInk()
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       if let figure {
-        Text(verbatim: figure).appFont(PurchasesType.cardFigure).lineLimit(1).fixedSize()
+        Text(verbatim: figure).appFont(PurchasesType.cardFigure(LayoutIdiom.resolved(idiom)))
+          .lineLimit(1).fixedSize()
       }
     }
   }
@@ -290,7 +321,7 @@ struct PurchasesDetailLine: View {
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: PurchasesMetrics.detailGap) {
       Image(systemName: symbol)
-        .font(.system(size: PurchasesMetrics.detailGlyph - 2))  // font-fixed: a 14 glyph
+        .appFont(.system(size: PurchasesMetrics.detailGlyph))
         .foregroundStyle(glyphInk ?? ink ?? theme.contentSecondary)
         .frame(width: PurchasesMetrics.detailGlyph)
         .accessibilityHidden(true)
@@ -317,12 +348,13 @@ struct PurchasesActionRow<Content: View>: View {
 /// A button of a card: the neutral fill, 13 medium, 16 × 9, radius 8; «Удалить» in the red of
 /// a loss (its word says it too).
 struct PurchasesActionButtonStyle: ButtonStyle {
+  @Environment(\.layoutIdiom) private var idiom
   @Environment(\.appTheme) private var theme
   @Environment(\.isEnabled) private var isEnabled
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .appFont(PurchasesType.action)
+      .appFont(PurchasesType.action(LayoutIdiom.resolved(idiom)))
       .foregroundStyle(
         configuration.role == .destructive ? theme.statusNegative : theme.contentPrimary
       )
@@ -349,7 +381,7 @@ struct PurchasesColumns<Item: Identifiable, Head: View, Tail: View, Card: View>:
   var body: some View {
     let design = LayoutIdiom.resolved(idiom)
     if design == .phone {
-      VStack(spacing: SectionMetrics.stackGap) {
+      VStack(spacing: PurchasesMetrics.stackGap(design)) {
         head
         ForEach(items) { card($0) }
         tail
@@ -357,12 +389,12 @@ struct PurchasesColumns<Item: Identifiable, Head: View, Tail: View, Card: View>:
     } else {
       let indexed = Array(items.enumerated())
       HStack(alignment: .top, spacing: PurchasesMetrics.columnGap(design)) {
-        VStack(spacing: SectionMetrics.stackGap) {
+        VStack(spacing: PurchasesMetrics.stackGap(design)) {
           head
           ForEach(indexed.filter { $0.offset % 2 == 0 }, id: \.element.id) { card($0.element) }
         }
         .frame(maxWidth: .infinity, alignment: .top)
-        VStack(spacing: SectionMetrics.stackGap) {
+        VStack(spacing: PurchasesMetrics.stackGap(design)) {
           ForEach(indexed.filter { $0.offset % 2 == 1 }, id: \.element.id) { card($0.element) }
           tail
         }
@@ -382,7 +414,7 @@ struct PurchasesTwoColumns<Left: View, Right: View>: View {
   var body: some View {
     let design = LayoutIdiom.resolved(idiom)
     if design == .phone {
-      VStack(alignment: .leading, spacing: SectionMetrics.stackGap) {
+      VStack(alignment: .leading, spacing: PurchasesMetrics.stackGap(design)) {
         left
         right
       }
@@ -400,12 +432,13 @@ struct PurchasesTwoColumns<Left: View, Right: View>: View {
 /// The orange button inside a page («Добавить» of the shopping list): the accent fill, 13 medium,
 /// 16 × 9, radius 8.
 struct PurchasesAccentButtonStyle: ButtonStyle {
+  @Environment(\.layoutIdiom) private var idiom
   @Environment(\.appTheme) private var theme
   @Environment(\.isEnabled) private var isEnabled
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .appFont(PurchasesType.action)
+      .appFont(PurchasesType.action(LayoutIdiom.resolved(idiom)))
       .foregroundStyle(theme.contentOnAccent)
       .padding(.horizontal, PurchasesMetrics.phoneButtonHorizontal)
       .padding(.vertical, PurchasesMetrics.phoneButtonVertical)

@@ -30,6 +30,8 @@ enum EntryBarMetrics {
   static let spacing: CGFloat = 10
   /// Space left between the last row of the content and the top of the bar.
   static let contentGap: CGFloat = 12
+  /// How far above the dock the page's colour begins to fade in under the capsule.
+  static let fadeReach: CGFloat = 24
 
   static func columnWidth(windowWidth: CGFloat, detailWidth: CGFloat) -> CGFloat {
     fitted(lineWidth, windowWidth: windowWidth, detailWidth: detailWidth)
@@ -46,9 +48,16 @@ enum EntryBarMetrics {
   static func panelWidth(
     windowWidth: CGFloat, detailWidth: CGFloat, idiom: LayoutIdiom
   ) -> CGFloat {
-    idiom == .mac
-      ? fitted(detailsWidth, windowWidth: windowWidth, detailWidth: detailWidth)
-      : columnWidth(windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
+    switch idiom {
+    case .mac:
+      fitted(detailsWidth, windowWidth: windowWidth, detailWidth: detailWidth)
+    case .phone:
+      isUsable(windowWidth)
+        ? windowWidth
+        : columnWidth(windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
+    case .pad:
+      columnWidth(windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
+    }
   }
 
   static func chipsWidth(
@@ -85,6 +94,27 @@ enum EntryBarMetrics {
   /// and the caption are not — is now the shape of the view, and `MainWindowLayoutTests`
   /// holds it.
   private static func isUsable(_ width: CGFloat) -> Bool { width.isFinite && width > 0 }
+}
+
+/// The page's own colour rising from nothing to full over the dock of the entry bar, so that what
+/// scrolls under the capsule fades out instead of showing through around it.
+struct EntryBarFade: View {
+  @Environment(\.themeSurfaces) private var surfaces
+  let height: CGFloat
+
+  var body: some View {
+    LinearGradient(
+      stops: [
+        .init(color: surfaces.background.opacity(0), location: 0),
+        .init(color: surfaces.background, location: 0.45),
+        .init(color: surfaces.background, location: 1),
+      ],
+      startPoint: .top, endPoint: .bottom
+    )
+    .frame(height: height)
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
 }
 
 extension EnvironmentValues {
@@ -131,13 +161,21 @@ struct EntryBar<Accessory: View>: View {
   /// Handed to the reimbursement sheet, which SwiftUI lays out in a host of its own.
   @Environment(\.dependencies) private var dependencies
   @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
   @Environment(\.layoutIdiom) private var layoutIdiom
   @FocusState private var focused: Bool
+  @State private var hoversTheLine = false
+  @State private var picksFiles = false
+  /// Which of the quiet symbols beside the line has the keyboard (full keyboard access).
+  enum ExtraSymbol { case attachment, question, details }
+  @FocusState private var extraFocus: ExtraSymbol?
 
   @State private var text = ""
   @State private var dictation = EntryDictation()
   @Environment(\.scenePhase) private var scenePhase
   @State private var showsDetails = false
+  /// The top of the line on the screen, for the height of the phone's panel above it.
+  @State private var lineTop: CGFloat = .infinity
   /// A field of the form has the keyboard: «Save» answers Return then, and only then — the rest
   /// of the time Return belongs to whatever else in the window has the focus.
   @State private var formFocused = false
@@ -752,7 +790,9 @@ struct EntryBar<Accessory: View>: View {
       prompt: Text(
         verbatim: questions.isActive
           ? QuestionsText.t("questions.prompt", environment)
-          : environment.language("entry.placeholder", table: "Entry"))
+          : environment.language(
+            idiom == .phone ? "entry.phone.placeholder" : "entry.placeholder",
+            table: "Entry"))
     ) {
       Text(verbatim: environment.language("entry.amount", table: "Entry"))
     }
@@ -811,69 +851,120 @@ struct EntryBar<Accessory: View>: View {
 
         GlassCapsule(insets: capsuleInsets) {
           HStack(spacing: line.gap) {
-            // The sparkles in the accent, as the design draws the start of the line.
-            Image(systemName: "sparkles")
-              .appFont(AppFont.system(size: line.icon, weight: .medium))
-              .foregroundStyle(surfaces.accent)
-              .frame(width: line.icon + 2, height: line.icon + 2)
-              .accessibilityHidden(true)
-              // The tip hangs on the symbol beside the line, not on the field: the field keeps
-              // its keys — Tab into the panel — to itself.
-              .popoverTip(EntryLineTip(), arrowEdge: .top)
+            if idiom == .phone && !text.isEmpty {
+              // The design's «+» before a typed line writes it, as Return does.
+              Button(action: save) {
+                Text(verbatim: "+")
+                  .appFont(AppFont.system(size: 18, weight: .medium))
+                  .foregroundStyle(surfaces.onAccent)
+                  .frame(width: 32, height: 32)
+                  .background(surfaces.accent, in: Circle())
+                  .frame(width: sendTouchTarget, height: sendTouchTarget)
+                  .contentShape(Rectangle())
+              }
+              .buttonStyle(.plain)
+              .disabled(!EntrySaving.isOffered(line: text, showsDetails: showsDetails))
+              .accessibilityLabel(
+                Text(verbatim: environment.language("entry.save", table: "Entry"))
+              )
+              .accessibilityIdentifier("entry.line.write")
+            } else if idiom == .phone {
+              Text(verbatim: "✦")
+                .appFont(AppFont.system(size: line.text, weight: .semibold))
+                .foregroundStyle(theme.accentContent)
+                .frame(width: line.icon + 2, height: line.icon + 2)
+                .accessibilityHidden(true)
+            } else {
+              // The sparkles in the accent, as the design draws the start of the line.
+              Image(systemName: "sparkles")
+                .appFont(AppFont.system(size: line.icon, weight: .medium))
+                .foregroundStyle(surfaces.accent)
+                .frame(width: line.icon + 2, height: line.icon + 2)
+                .accessibilityHidden(true)
+                // The tip hangs on the symbol beside the line, not on the field: the field keeps
+                // its keys — Tab into the panel — to itself.
+                .popoverTip(EntryLineTip(), arrowEdge: .top)
+            }
             entryTextField
               // The native editor may shrink when another action is added to the capsule.
               // Its intrinsic prompt width must not push the quiet symbols outside the bar.
               .frame(minWidth: 0, maxWidth: .infinity)
 
-            EntryAttachmentButton(environment: environment, iconSize: line.icon)
+            // At rest on the Mac the three stay in the tree and the key loop, folded to nothing:
+            // VoiceOver and Tab reach them, and focus on one shows them all.
+            HStack(spacing: symbolGap) {
+              EntryAttachmentButton(
+                environment: environment, iconSize: line.icon, picking: $picksFiles,
+                touchTarget: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : nil
+              )
+              .focused($extraFocus, equals: .attachment)
+              .frame(
+                width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
+                height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
+              )
+              .modifier(FoldedWhileTyping(folded: idiom == .phone || foldsStartSymbols))
 
-            // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
-            // never the text's. A quiet symbol of the line, as the design draws its symbols.
-            Button(action: toggleQuestionMode) {
-              lineSymbol(questions.isActive ? "questionmark.bubble.fill" : "questionmark.bubble")
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(questions.isActive ? surfaces.accent : surfaces.secondary)
-            .help(QuestionsText.t("questions.mode.help", environment))
-            .accessibilityLabel(
-              Text(verbatim: QuestionsText.t("questions.mode.label", environment))
-            )
-            .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
-            .accessibilityIdentifier("entry.question.toggle")
+              // «Вопрос»: the line asks about the data instead of writing; the mode is this button's,
+              // never the text's. A quiet symbol of the line, as the design draws its symbols.
+              Button(action: toggleQuestionMode) {
+                lineSymbol(questions.isActive ? "questionmark.bubble.fill" : "questionmark.bubble")
+              }
+              .buttonStyle(.plain)
+              .foregroundStyle(questions.isActive ? surfaces.accent : surfaces.secondary)
+              .help(QuestionsText.t("questions.mode.help", environment))
+              .accessibilityLabel(
+                Text(verbatim: QuestionsText.t("questions.mode.label", environment))
+              )
+              .accessibilityAddTraits(questions.isActive ? [.isSelected] : [])
+              .focused($extraFocus, equals: .question)
+              .accessibilityIdentifier("entry.question.toggle")
+              .modifier(FoldedWhileTyping(folded: idiom == .phone || foldsStartSymbols))
 
-            Button(action: toggleDetails) {
-              lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
-                // The closed panel still holds choices the next line will keep: a dot says
-                // so, and the help and VoiceOver say what it means.
-                .overlay(alignment: .topTrailing) {
-                  if carriesChoices {
-                    Circle()
-                      .fill(surfaces.accent)
-                      .frame(width: 6, height: 6)
-                      .offset(x: 3, y: -1)
-                      .accessibilityHidden(true)
-                  }
+              if idiom != .phone {
+                Button(action: toggleDetails) {
+                  lineSymbol(showsDetails ? "chevron.up" : "chevron.down")
+                    // The closed panel still holds choices the next line will keep: a dot says
+                    // so, and the help and VoiceOver say what it means.
+                    .overlay(alignment: .topTrailing) {
+                      if carriesChoices {
+                        Circle()
+                          .fill(surfaces.accent)
+                          .frame(width: 6, height: 6)
+                          .offset(x: 3, y: -1)
+                          .accessibilityHidden(true)
+                      }
+                    }
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(surfaces.secondary)
+                .help(
+                  environment.language(
+                    carriesChoices ? "entry.detailsCarried" : "entry.details", table: "Entry")
+                )
+                .accessibilityLabel(
+                  Text(verbatim: environment.language("entry.details", table: "Entry"))
+                )
+                .accessibilityValue(
+                  Text(
+                    verbatim: carriesChoices
+                      ? environment.language("entry.detailsCarried", table: "Entry") : "")
+                )
+                .disabled(questions.isActive)
+                .focused($extraFocus, equals: .details)
+                .accessibilityIdentifier("entry.details.toggle")
+                .guideTarget("entry.details.toggle")
+              }
+
             }
-            .buttonStyle(.plain)
-            .foregroundStyle(surfaces.secondary)
-            .help(
-              environment.language(
-                carriesChoices ? "entry.detailsCarried" : "entry.details", table: "Entry")
-            )
-            .accessibilityLabel(
-              Text(verbatim: environment.language("entry.details", table: "Entry"))
-            )
-            .accessibilityValue(
-              Text(
-                verbatim: carriesChoices
-                  ? environment.language("entry.detailsCarried", table: "Entry") : "")
-            )
-            .disabled(questions.isActive)
-            .accessibilityIdentifier("entry.details.toggle")
-            .guideTarget("entry.details.toggle")
+            // Folded by width alone: an opacity of 0 would take them out of accessibility.
+            .frame(width: showsExtraSymbols ? nil : 0)
+            .padding(.leading, showsExtraSymbols ? 0 : -line.gap)
+            .clipped()
+            .allowsHitTesting(showsExtraSymbols)
 
             dictationButton
+              .modifier(FoldedWhileTyping(folded: idiom == .phone && !text.isEmpty))
+              .padding(.leading, showsPhoneDictation ? symbolGap - line.gap : 0)
 
             // «Записать» (or «Спросить»): the send arrow at the end of the line, in the accent
             // while there is something to send, quiet while there is not.
@@ -881,14 +972,33 @@ struct EntryBar<Accessory: View>: View {
               questions.isActive
               ? !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
               : EntrySaving.isOffered(line: text, showsDetails: showsDetails)
-            Button(action: save) {
-              Image(systemName: "arrow.up.circle")
-                .resizable()
-                .scaledToFit()
-                .fontWeight(.medium)
-                .frame(width: sendGlyph, height: sendGlyph)
-                .frame(width: line.send, height: line.send)
-                .contentShape(Circle())
+            Button {
+              if chevronOpensDetails { toggleDetails() } else { save() }
+            } label: {
+              if idiom == .phone && !text.isEmpty {
+                Image(systemName: "chevron.down")
+                  .appFont(AppFont.system(size: 13, weight: .medium))
+                  .foregroundStyle(surfaces.secondary)
+                  .frame(width: line.send, height: line.send)
+                  .background(theme.surfaceSegmented, in: Circle())
+                  .frame(width: sendTouchTarget, height: sendTouchTarget)
+                  .contentShape(Rectangle())
+              } else if idiom == .phone {
+                Image(systemName: "arrow.up")
+                  .appFont(AppFont.system(size: 16, weight: .semibold))
+                  .foregroundStyle(surfaces.onAccent)
+                  .frame(width: line.send, height: line.send)
+                  .background(surfaces.accent, in: Circle())
+                  .frame(width: sendTouchTarget, height: sendTouchTarget)
+                  .contentShape(Rectangle())
+              } else {
+                Image(systemName: "arrow.up.circle")
+                  .appFont(AppFont.system(size: sendGlyph, weight: .medium))
+                  .frame(width: sendGlyph, height: sendGlyph)
+                  .frame(width: line.send, height: line.send)
+                  .frame(width: sendTouchTarget, height: sendTouchTarget)
+                  .contentShape(Rectangle())
+              }
             }
             .buttonStyle(.plain)
             .foregroundStyle(sendable ? surfaces.accent : surfaces.secondary)
@@ -901,19 +1011,59 @@ struct EntryBar<Accessory: View>: View {
               Text(
                 verbatim: questions.isActive
                   ? QuestionsText.t("questions.ask", environment)
-                  : environment.language("entry.save", table: "Entry"))
+                  : environment.language(
+                    chevronOpensDetails ? "entry.details" : "entry.save", table: "Entry"))
             )
             // While the panel is open Return saves wherever the focus is — a menu, the date,
             // a checkbox — as Enter in the line does. An open menu takes Return itself.
-            .keyboardShortcut(showsDetails ? .defaultAction : nil)
-            .disabled(!sendable)
-            .accessibilityIdentifier("entry.line.send")
+            .keyboardShortcut(showsDetails && !chevronOpensDetails ? .defaultAction : nil)
+            .disabled(chevronOpensDetails ? false : !sendable)
+            .accessibilityIdentifier(
+              chevronOpensDetails ? "entry.details.toggle" : "entry.line.send"
+            )
+            .padding(.leading, symbolGap - line.gap)
           }
           .frame(minHeight: line.height - 2 * line.vertical)
         }
         .accessibilityElement(children: .contain)
+        // Whatever the capsule folds away at rest stays one VoiceOver action away.
+        .accessibilityAction(
+          named: Text(verbatim: QuestionsText.t("questions.mode.label", environment))
+        ) {
+          toggleQuestionMode()
+        }
+        .accessibilityAction(
+          named: Text(verbatim: environment.language("entry.details", table: "Entry"))
+        ) { if !questions.isActive { toggleDetails() } }
+        .accessibilityAction(
+          named: Text(verbatim: environment.language("import.attachment.add", table: "Import"))
+        ) { if EntryImportReceiving.isAllowed(environment) { picksFiles = true } }
+        .accessibilityAction(
+          named: Text(
+            verbatim: environment.language(
+              dictation.isActive ? "entry.dictation.stop" : "entry.dictation.start",
+              table: "Entry"
+            ))
+        ) { toggleDictation() }
         .accessibilityIdentifier("entry.line.capsule")
         .entryImportDrop(environment)
+        .contextMenu {
+          if idiom == .phone {
+            Button(environment.language("import.attachment.add", table: "Import")) {
+              if EntryImportReceiving.isAllowed(environment) { picksFiles = true }
+            }
+            Button(QuestionsText.t("questions.mode.label", environment)) {
+              toggleQuestionMode()
+            }
+            Button(environment.language("entry.details", table: "Entry")) { toggleDetails() }
+            let dictationKey =
+              dictation.isActive ? "entry.dictation.stop" : "entry.dictation.start"
+            Button(environment.language(dictationKey, table: "Entry")) {
+              toggleDictation()
+            }
+          }
+        }
+        .onHover { hoversTheLine = $0 }
         .glassEffectID("capsule", in: glass)
         // Above the capsule, not under it: the capsule keeps its place at the bottom of the
         // window while the result of a formula or an error comes and goes. It hangs over the
@@ -954,6 +1104,13 @@ struct EntryBar<Accessory: View>: View {
         )
       }
     }
+    // Where the line stands on the screen: the phone's panel takes no more than the room above it.
+    .onGeometryChange(for: CGFloat.self) {
+      $0.frame(in: .global).minY
+    } action: {
+      // geometry: the line's top only caps the panel above it; it never sizes the line itself.
+      lineTop = $0
+    }
     // The capsule sets the dock's width; the wider panel stays centered over it and the
     // narrower templates strip is centered within it, in the same glass container.
     .frame(
@@ -965,18 +1122,23 @@ struct EntryBar<Accessory: View>: View {
     // safe area it asks for.
     .padding(.top, EntryBarMetrics.contentGap)
     .padding(.bottom, EntryBarMetrics.bottomInset(idiom: idiom))
+    // The rows that scroll under the bar fade out into the page instead of running behind the
+    // capsule (the Mac's and the tablet's capsule floats over a scrolling column).
+    .background(alignment: .bottom) {
+      if idiom != .phone {
+        EntryBarFade(
+          height: line.height + EntryBarMetrics.contentGap + EntryBarMetrics.bottomInset
+            + EntryBarMetrics.fadeReach
+        )
+        .frame(width: detailWidth.isFinite && detailWidth > 0 ? detailWidth : windowWidth)
+      }
+    }
   }
 
   private var dictationButton: some View {
     let key = dictation.isActive ? "entry.dictation.stop" : "entry.dictation.start"
     return Button {
-      let lineBinding = $text
-      Task {
-        await dictation.toggle(
-          interfaceCode: environment.language.resolvedCode,
-          readLine: { lineBinding.wrappedValue },
-          writeLine: { lineBinding.wrappedValue = $0 })
-      }
+      toggleDictation()
     } label: {
       lineSymbol(dictation.isActive ? "stop.circle.fill" : "mic")
     }
@@ -986,7 +1148,22 @@ struct EntryBar<Accessory: View>: View {
     .accessibilityLabel(Text(verbatim: environment.language(key, table: "Entry")))
     .accessibilityAddTraits(dictation.isActive ? [.isSelected] : [])
     .accessibilityIdentifier("entry.dictation.toggle")
+    .frame(
+      width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : nil,
+      height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : nil
+    )
+    .contentShape(Rectangle())
     .onDisappear { dictation.stop() }
+  }
+
+  private func toggleDictation() {
+    let lineBinding = $text
+    Task {
+      await dictation.toggle(
+        interfaceCode: environment.language.resolvedCode,
+        readLine: { lineBinding.wrappedValue },
+        writeLine: { lineBinding.wrappedValue = $0 })
+    }
   }
 
   @ViewBuilder
@@ -1004,25 +1181,71 @@ struct EntryBar<Accessory: View>: View {
     }
   }
 
+  /// The Mac's capsule rests as the design draws it (Figma 346:118360): the sparkles, the words,
+  /// the microphone and the send arrow. The attachment, the question mode and the panel's chevron
+  /// come while the line is used — hovered, typed in, or with the panel or the question mode
+  /// open — so nothing they do is lost (the line is focused from the start, so focus alone
+  /// would show them always, and the design's resting capsule would never be seen). The phone and the tablet keep them always.
+  private var showsExtraSymbols: Bool {
+    idiom != .mac || hoversTheLine || extraFocus != nil || !text.isEmpty || showsDetails
+      || questions.isActive || carriesChoices
+  }
+
   /// The design of the device the line is drawn by.
   private var idiom: LayoutIdiom { LayoutIdiom.resolved(layoutIdiom) }
+
+  /// The bottom of the status bar of the screen the line is on: the phone's panel stays under it.
+  private var screenTop: CGFloat {
+    #if os(iOS)
+      UIApplication.shared.connectedScenes
+        .compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.safeAreaInsets.top ?? 0
+    #else
+      0
+    #endif
+  }
+
+  /// The room between the symbols at the end of the line. A phone's are 44 pt to the touch each,
+  /// far wider than they are drawn: put side by side with the design's gap on top, five of them
+  /// left the words of the line 49 pt of a 402 pt screen.
+  private var symbolGap: CGFloat { idiom == .phone ? 0 : line.gap }
+
+  private var showsPhoneDictation: Bool { idiom != .phone || text.isEmpty }
+
+  /// The attachment and the question mode start a line: on a phone they fold away once something
+  /// is typed (not in the question mode), and the words get their room.
+  private var foldsStartSymbols: Bool {
+    idiom == .phone && !text.isEmpty && !questions.isActive
+  }
 
   /// The numbers of the line on this device.
   private var line: EntryLineMetrics { EntryLineMetrics.of(idiom) }
 
-  /// The room inside the capsule: the design's, its edge counted in the height.
-  private var capsuleInsets: EdgeInsets {
-    EdgeInsets(
-      top: line.vertical, leading: line.leading, bottom: line.vertical, trailing: line.trailing)
+  /// On a phone the typed line's chevron opens the sheet of the details; the «+» before the line
+  /// writes it.
+  private var chevronOpensDetails: Bool {
+    idiom == .phone && !text.isEmpty && !questions.isActive
   }
 
-  /// The arrow inside the send circle: the whole circle on the Mac, 18 pt in the tablet's
-  /// 32 and 17 in the phone's 34 (`EntryLineMetrics.send`).
+  private var sendTouchTarget: CGFloat {
+    idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.send
+  }
+
+  /// The room inside the capsule: the design's, its edge counted in the height.
+  private var capsuleInsets: EdgeInsets {
+    let phoneInset = text.isEmpty ? line.leading : EntryLineMetrics.phoneTypingInset
+    return EdgeInsets(
+      top: line.vertical, leading: idiom == .phone ? phoneInset : line.leading,
+      bottom: line.vertical,
+      trailing: idiom == .phone && !text.isEmpty
+        ? EntryLineMetrics.phoneTypingInset : line.trailing)
+  }
+
+  /// The send symbol: 24 on the Mac, 18 in the tablet's 32 and 28 in the phone's 28 circle.
   private var sendGlyph: CGFloat {
     switch idiom {
     case .mac: line.send
     case .pad: 18
-    case .phone: 20
+    case .phone: line.send
     }
   }
 
@@ -1031,6 +1254,10 @@ struct EntryBar<Accessory: View>: View {
     Image(systemName: name)
       .appFont(AppFont.system(size: line.icon - 2, weight: .medium))
       .frame(width: line.icon + 2, height: line.icon + 2)
+      .frame(
+        width: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2,
+        height: idiom == .phone ? EntryLineMetrics.phoneTouchTarget : line.icon + 2
+      )
       .contentShape(Rectangle())
   }
 
@@ -1115,7 +1342,7 @@ struct EntryBar<Accessory: View>: View {
           }
         }
         .padding(10)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+        .background(surfaces.background, in: RoundedRectangle(cornerRadius: 12))
       } else {
         quickSuggestions
       }
@@ -1261,9 +1488,14 @@ struct EntryBar<Accessory: View>: View {
   /// puts its own top guide on the content's top edge, so a top guide redefined to be the
   /// overlay's own bottom edge leaves the overlay standing above.
   private func standing(above view: some View, width: CGFloat? = nil) -> some View {
-    view
+    let barWidth = EntryBarMetrics.columnWidth(
+      windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
+    let horizontalOffset = width.map { idiom == .phone ? (barWidth - $0) / 2 : 0 } ?? 0
+    return
+      view
       .frame(width: width, alignment: .leading)
       .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
+      .offset(x: horizontalOffset)
       // The overlay is proposed the height of what it hangs over; the panel is far taller and
       // must take the height it asks for instead of being squeezed into that proposal.
       .fixedSize(horizontal: false, vertical: true)
@@ -1272,19 +1504,24 @@ struct EntryBar<Accessory: View>: View {
 
   /// The ↓ panel: the same fields the edit sheet shows, on glass of its own above the capsule.
   private func detailsPanel(_ model: EntryDraftModel) -> some View {
-    GlassPanel(padding: EntryPanelMetrics.padding) {
+    GlassPanel(
+      padding: idiom == .phone ? PhoneEntryPanelMetrics.padding : EntryPanelMetrics.padding,
+      cornerRadius: idiom == .phone ? PhoneEntryPanelMetrics.radius : EntryPanelMetrics.radius,
+      fill: idiom == .phone ? surfaces.card : nil
+    ) {
       VStack(alignment: .leading, spacing: 4) {
         ScrollView {
           // Return in a field of the panel saves, as Return in the line does. The close button
           // stands at the end of the row of the kinds, as the design draws it: it belongs to the
           // floating panel, not to `DetailsPanel`, whose edit sheet has buttons of its own.
           DetailsPanel(
-            model: model, submit: save, offersTransfer: true,
+            model: model, phoneSheet: idiom == .phone, newRecordSheet: idiom == .phone,
+            submit: save, offersTransfer: true,
             headerTrailing: AnyView(panelCloseCluster), showsSave: true
           )
-          .padding(.trailing, 4)
+          .padding(.trailing, idiom == .phone ? 0 : 4)
         }
-        .frame(maxHeight: EntryBarMetrics.panelMaxHeight)
+        .frame(maxHeight: panelHeight)
         .accessibilityIdentifier("entry.details.scroll")
       }
       // Esc while a control inside the panel has focus. Esc on the line itself is
@@ -1294,6 +1531,17 @@ struct EntryBar<Accessory: View>: View {
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("entry.details.panel")
     .glassEffectID("details", in: glass)
+  }
+
+  /// The tallest the panel's fields stand before they scroll: the design's, and on a phone never
+  /// more than the room between the line and the top of the screen. Over the keyboard that room
+  /// is some 400 pt, and the 620 of the design hung the panel's top, its kinds and its close
+  /// button, past the top of the screen.
+  private var panelHeight: CGFloat {
+    guard idiom == .phone, lineTop.isFinite, lineTop > 0 else {
+      return EntryBarMetrics.panelMaxHeight
+    }
+    return EntryPanelRoom.height(lineTop: lineTop, screenTop: screenTop)
   }
 
   /// The caption under the line stands in from the capsule's rounded ends; the form has its own
@@ -1338,7 +1586,7 @@ struct EntryBar<Accessory: View>: View {
     if let message, message.isError {
       Text(verbatim: message.text(environment))
         .appFont(.caption)
-        .foregroundStyle(.red)
+        .foregroundStyle(surfaces.negative)
         .padding(.horizontal, captionInset)
         .accessibilityIdentifier("entry.caption")
     } else if let message {
@@ -1446,10 +1694,13 @@ struct EntryBar<Accessory: View>: View {
   /// «Esc» and the close button at the end of the row of the kinds.
   private var panelCloseCluster: some View {
     HStack(spacing: 8) {
-      Text(verbatim: "Esc")
-        .appFont(EntryType.label)
-        .secondaryInk()
-        .accessibilityHidden(true)
+      // A key to press: a phone has none.
+      if idiom != .phone {
+        Text(verbatim: "Esc")
+          .appFont(EntryType.label)
+          .secondaryInk()
+          .accessibilityHidden(true)
+      }
       closeButton
     }
   }
@@ -1457,7 +1708,20 @@ struct EntryBar<Accessory: View>: View {
   /// A plain button: the panel is glass already, and glass is never put on glass.
   private var closeButton: some View {
     Button(action: closeDetails) {
-      Image(systemName: "xmark")
+      if idiom == .phone {
+        Image(systemName: "xmark")
+          .appFont(AppFont.system(size: 12, weight: .medium))
+          .foregroundStyle(theme.contentSecondary)
+          .frame(width: 32, height: 32)
+          .background(theme.surfaceSegmented, in: Circle())
+          .frame(
+            width: PhoneEntryPanelMetrics.touchTarget,
+            height: PhoneEntryPanelMetrics.touchTarget
+          )
+          .contentShape(Rectangle())
+      } else {
+        Image(systemName: "xmark")
+      }
     }
     .buttonStyle(.borderless)
     .help(environment.language("action.close"))
@@ -2401,5 +2665,18 @@ private struct DictationStops: ViewModifier {
       }
       .onChange(of: language) { _, _ in dictation.stop() }
       .onChange(of: style) { _, _ in dictation.stop() }
+  }
+}
+
+/// A symbol of the line folded to nothing: still in the tree for VoiceOver (an opacity of 0
+/// would take it out), but taking no room and no touches.
+private struct FoldedWhileTyping: ViewModifier {
+  let folded: Bool
+
+  func body(content: Content) -> some View {
+    content
+      .frame(width: folded ? 0 : nil)
+      .clipped()
+      .allowsHitTesting(!folded)
   }
 }

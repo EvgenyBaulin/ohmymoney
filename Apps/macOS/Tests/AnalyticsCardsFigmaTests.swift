@@ -15,6 +15,32 @@ import XCTest
 final class AnalyticsCardsFigmaTests: XCTestCase {
   private let today = DateOnly(year: 2026, month: 11, day: 10)
 
+  func testAnalyticsUsesTheRequestedPlatformGeometry() {
+    XCTAssertEqual(AnalyticsMetrics.contentTop(.mac, section: .overview), 40)
+    XCTAssertEqual(AnalyticsMetrics.contentTop(.mac, section: .incomeSavings), 16)
+    XCTAssertEqual(AnalyticsMetrics.contentTop(.phone, section: .overview), 14)
+    XCTAssertEqual(AnalyticsMetrics.phone.top, 6)
+    XCTAssertEqual(AnalyticsMetrics.phonePeriodBottom, 38)
+    XCTAssertEqual(OverviewSummaryLayout.columnGap(.mac), 16)
+    XCTAssertEqual(OverviewSummaryLayout.columnGap(.pad), 20)
+    XCTAssertEqual(AnalyticsCardMetrics.radius(.mac), 12)
+    XCTAssertEqual(AnalyticsCardMetrics.radius(.phone), 22)
+    XCTAssertEqual(AnalyticsCardMetrics.radius(.pad), 22)
+    XCTAssertEqual(OverviewSummaryLayout.anomalyRows, 2)
+    XCTAssertEqual(AnalyticsType.group(.phone), .system(size: 13))
+    XCTAssertEqual(AnalyticsType.chip(.phone), .system(size: 11))
+    XCTAssertEqual(ComparisonMetrics.figureWidth(.pad), 88.448)
+    XCTAssertEqual(ComparisonMetrics.changeWidth(.pad), 120.611)
+  }
+
+  func testAnomalyIconsAreBundledFigmaVectors() throws {
+    for name in ["AnalyticsWarning", "AnalyticsDuplicate"] {
+      let image = try XCTUnwrap(NSImage(named: name))
+      XCTAssertGreaterThan(image.size.width, 0)
+      XCTAssertGreaterThan(image.size.height, 0)
+    }
+  }
+
   // MARK: The card
 
   /// 5:36982: 14 inside an edge of 1, 10 to the body, a title of 14 with its figure 8 to the
@@ -425,8 +451,9 @@ final class AnalyticsCardsFigmaWindowTests: XCTestCase {
     XCTAssertEqual(months.width, column, accuracy: 1.5, "a column: \(months)")
     XCTAssertEqual(categories.width, column, accuracy: 1.5, "a column: \(categories)")
     XCTAssertEqual(categories.minX - months.maxX, 16, accuracy: 1.5, "the columns' gap")
-    // y is up: the first cards 16 under the groups, both at one height.
-    XCTAssertEqual(groups.minY - months.maxY, 16, accuracy: 2, "groups → cards")
+    // y is up: the first cards 40 under the groups (tabs end at 135, cards start at 175),
+    // both at one height.
+    XCTAssertEqual(groups.minY - months.maxY, 40, accuracy: 2, "groups → cards")
     XCTAssertEqual(categories.maxY, months.maxY, accuracy: 1, "both columns start together")
     XCTAssertEqual(months.minY - anomalies.maxY, 14, accuracy: 1.5, "months → anomalies")
     XCTAssertEqual(categories.minY - quality.maxY, 14, accuracy: 1.5, "ring → ratings")

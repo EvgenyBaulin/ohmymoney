@@ -5,7 +5,7 @@ import Foundation
 /// scan (`BankTextParser`), which knows banks nobody wrote a format for.
 public enum SmsBuiltInFormats {
   /// The files, by name.
-  public static let files: [(id: String, text: String)] = [
+  private static let legacyFiles: [(id: String, text: String)] = [
     (
       "sber.purchase",
       #"""
@@ -223,6 +223,9 @@ public enum SmsBuiltInFormats {
       """#
     ),
   ]
+
+  public static let files: [(id: String, text: String)] =
+    legacyFiles + notificationFormats.map { (id: $0.id, text: $0.fileText) }
 
   public static let formats: [SmsFormat] = files.compactMap { file in
     if case .success(let format) = SmsFormat.parse(fileText: file.text, id: file.id) {

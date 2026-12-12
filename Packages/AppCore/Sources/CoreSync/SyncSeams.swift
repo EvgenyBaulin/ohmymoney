@@ -15,9 +15,10 @@ public protocol JournalFolder: Sendable {
   func rename(temporaryName: String, to name: String) throws
 }
 
-/// The database side. Receives the rows whose resolved value changed, other devices' versions
-/// only (a device's own writes are already in its database). It must be an idempotent upsert:
-/// a failed batch is offered again. Soft delete: `isDeleted` rows stay as rows.
+/// The database side receives rows whose resolved value changed, including this device's own
+/// versions because its database may have been replaced; it must preserve newer local changes
+/// and apply batches idempotently because a failed batch is offered again.
+/// Soft delete: `isDeleted` rows stay as rows.
 /// Throwing leaves the exchange state untouched, so nothing is marked applied.
 public protocol RecordApplier: Sendable {
   func apply(_ records: [ResolvedRecord]) throws
@@ -77,7 +78,6 @@ public struct SyncRun: Sendable {
       }
     }
     let changes = touched.sorted().compactMap { state.resolve($0) }
-      .filter { $0.winner.stamp.deviceId != ownDeviceId }
     // The batch first, the memory after: a crash in between only repeats an idempotent upsert.
     try applier.apply(changes)
     try store.save(state)

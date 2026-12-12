@@ -38,6 +38,51 @@ final class PhoneScreensGuardTests: XCTestCase {
     }
   }
 
+  func testMorePhoneGeometryMatchesFigma() {
+    XCTAssertEqual(MoreTabMetrics.sideMargin, 16)
+    XCTAssertEqual(MoreTabMetrics.blockGap, 12)
+    XCTAssertEqual(MoreTabMetrics.searchHeight, 36)
+    XCTAssertEqual(MoreTabMetrics.searchRadius, 10)
+    XCTAssertEqual(MoreTabMetrics.searchPadding, 12)
+    XCTAssertEqual(MoreTabMetrics.searchGap, 8)
+    XCTAssertEqual(MoreTabMetrics.iconSize, 18)
+    XCTAssertEqual(MoreTabMetrics.searchIconSize, 18)
+    XCTAssertEqual(MoreTabMetrics.titleSize, 15)
+    XCTAssertEqual(MoreTabMetrics.searchTextSize, 15)
+    XCTAssertEqual(MoreTabMetrics.cardRadius, 22)
+    XCTAssertEqual(MoreTabMetrics.borderWidth, 1)
+    XCTAssertEqual(MoreTabMetrics.rowHeight, 44)
+    XCTAssertEqual(MoreTabMetrics.rowPadding, 12)
+    XCTAssertEqual(MoreTabMetrics.rowGap, 12)
+    XCTAssertEqual(MoreTabMetrics.tileSize, 30)
+    XCTAssertEqual(MoreTabMetrics.tileRadius, 8)
+    XCTAssertEqual(MoreTabMetrics.stateSize, 13)
+    XCTAssertEqual(MoreTabMetrics.badgeHeight, 20)
+    XCTAssertEqual(MoreTabMetrics.badgeMinWidth, 22)
+    XCTAssertEqual(MoreTabMetrics.badgePadding, 7)
+    XCTAssertEqual(MoreTabMetrics.badgeTextSize, 12)
+    XCTAssertEqual(MoreTabMetrics.chevronSize, 16)
+    XCTAssertEqual(MoreTabMetrics.separatorHeight, 1)
+    XCTAssertEqual(MoreTabMetrics.separatorInset, 54)
+  }
+
+  func testMoreSearchFindsOnlyGoalsByRussianPrefix() {
+    let environment = AppEnvironment()
+    let previous = environment.language.choice
+    defer { environment.language.choice = previous }
+    environment.language.choice = .russian
+    let menu = MoreMenu.make(more: NavItem.allCases, tripIsOn: true, hasConflicts: true)
+    let result = menu.filtered(by: "Цел") { row in
+      if case .section(let item) = row {
+        return environment.language(item.titleKey, table: item.titleTable ?? "Common")
+      }
+      return row.id
+    }
+    XCTAssertEqual(result.sections, [.section(.goals)])
+    XCTAssertEqual(environment.language(NavItem.goals.titleKey, table: "Planning"), "Цели")
+    XCTAssertTrue(result.app.isEmpty)
+  }
+
   func testEverySectionOfTheSettingsStandsInTheListOfThePhoneOnce() {
     let listed = SettingsSection.phoneGroups.flatMap { $0 }
     XCTAssertEqual(Set(listed).count, listed.count, "a section stands in two groups")

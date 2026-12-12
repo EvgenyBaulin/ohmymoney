@@ -8,6 +8,7 @@ import SwiftUI
 struct EntryFormEditor: View {
   @Dependency(\.environment) private var environment
   @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
   @Dependency(\.store) private var store
   @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
@@ -48,7 +49,7 @@ struct EntryFormEditor: View {
               errorKey, table: TransactionEditorModel.table(ofErrorKey: errorKey))
           )
           .appFont(.caption)
-          .foregroundStyle(.red)
+          .foregroundStyle(theme.statusNegative)
           .fixedSize(horizontal: false, vertical: true)
           .frame(maxWidth: .infinity, alignment: .leading)
           .accessibilityIdentifier("entry.form.editError")

@@ -30,10 +30,12 @@ struct EntryLineMetrics: Equatable, Sendable {
     case .mac:
       EntryLineMetrics(
         leading: 16, trailing: 16, vertical: 12, gap: 12, icon: 18, send: 24, height: 50,
-        text: 13, side: EntryBarMetrics.sideMargin, width: nil)
+        // Figma 28:4555: the words are the Mac's body, 11 with a line of 1.25.
+        text: 11, side: EntryBarMetrics.sideMargin, width: nil)
     case .phone:
+      // Figma 615:52897; the 44 pt hit area leaves 2 pt inside the 48 pt capsule.
       EntryLineMetrics(
-        leading: 16, trailing: 8, vertical: 7, gap: 10, icon: 15, send: 34, height: 48,
+        leading: 16, trailing: 8, vertical: 2, gap: 10, icon: 15, send: 28, height: 48,
         text: 15, side: 16, width: nil)
     case .pad:
       EntryLineMetrics(
@@ -41,6 +43,11 @@ struct EntryLineMetrics: Equatable, Sendable {
         text: 16, side: 16, width: 600)
     }
   }
+
+  /// The minimum hit area for a control inside the phone's capsule.
+  static let phoneTouchTarget: CGFloat = 44
+  /// The inner edge around the plus and chevron while the phone line contains text.
+  static let phoneTypingInset: CGFloat = 9  // Figma 6:90352
 }
 
 /// The ↓ panel over the line: 20 inside, 12 between its rows, rounded 22; the kinds in a
@@ -49,6 +56,41 @@ enum EntryPanelMetrics {
   static let padding: CGFloat = 20
   static let gap: CGFloat = 12
   static let radius: CGFloat = 22
+}
+
+/// The phone's new-entry panel (Figma 6:90567).
+enum PhoneEntryPanelMetrics {
+  static let padding: CGFloat = 16  // Figma 6:90638; keeps content clear of the sheet edge.
+  static let gap: CGFloat = 10  // Figma 6:90638; spaces the header and kind track.
+  static let rowGap: CGFloat = 10  // Figma 6:90662; spaces the field rows.
+  static let columnGap: CGFloat = 8  // Figma 6:90662; separates paired fields.
+  static let labelGap: CGFloat = 4  // Figma 6:90663; separates each label from its plate.
+  static let labelText: CGFloat = 11  // Figma 6:90664; matches the field-label type.
+  static let fieldText: CGFloat = 13  // Figma 6:90666; matches the plate-value type.
+  static let fieldHorizontal: CGFloat = 10  // Figma 6:90665; insets the plate contents.
+  static let fieldVertical: CGFloat = 11  // Figma 6:90665; insets the plate contents.
+  static let fieldRadius: CGFloat = 8  // Figma 6:90665; rounds each field plate.
+  static let fieldHitInset: CGFloat = 3  // Figma 6:90665; leaves a 38 pt plate in a 44 pt target.
+  static let kindText: CGFloat = 11  // Figma 6:90647; fits all six kind names.
+  static let handleWidth: CGFloat = 36  // Figma 6:90640; matches the sheet grabber.
+  static let handleHeight: CGFloat = 5  // Figma 6:90640; matches the sheet grabber.
+  static let radius: CGFloat = 28  // Figma 6:90638; rounds the sheet's top corners.
+  static let touchTarget: CGFloat = 44  // Keeps every phone control at least 44 pt to touch.
+}
+
+/// How tall the phone's ↓ panel may stand: the room between the top of the line and the bottom
+/// of the status bar, less the gap over the line, a margin under the status bar and the panel's
+/// own padding — the design's 620 at most, and never so little that a field cannot be seen.
+enum EntryPanelRoom {
+  static let topMargin: CGFloat = 8
+  static let least: CGFloat = 160
+
+  static func height(lineTop: CGFloat, screenTop: CGFloat) -> CGFloat {
+    let room =
+      lineTop - EntryBarMetrics.spacing - screenTop - topMargin
+      - 2 * PhoneEntryPanelMetrics.padding
+    return min(EntryBarMetrics.panelMaxHeight, max(least, room))
+  }
 }
 
 /// The form of a new operation at the right of the window, as the design draws it (360 pt):

@@ -200,7 +200,7 @@ enum ReportsTab: String, CaseIterable, Identifiable, Hashable, Sendable {
   static func tabs(_ idiom: LayoutIdiom) -> [ReportsTab] {
     switch idiom {
     case .mac: allCases
-    case .pad: [.byCategory, .byMonth, .byPerson, .byPlace, .byEvent, .byAccount, .byPeriods]
+    case .pad: allCases
     case .phone: [.byCategory, .byMonth, .total]
     }
   }
@@ -350,6 +350,7 @@ struct ReportsSheet: Sendable {
   /// «По событиям»: the cards over the table and the categories of the largest event beside
   /// it. Not a table of the CSV.
   var eventBoard: ReportsEventBoard?
+  var qualities: [BreakdownNode] = []
 
   var hasData: Bool {
     request.tab == .byMonth
@@ -363,6 +364,10 @@ enum ReportsSheetBuilder {
   static func sheet(_ request: ReportsSheetRequest, ledger: Ledger) -> ReportsSheet {
     let models = request.tables.map { ReportsBuilder.model($0, ledger: ledger) }
     var sheet = ReportsSheet(request: request, models: models)
+    if request.tab == .total {
+      sheet.qualities = ReportBuilder(ledger: ledger, today: request.today)
+        .qualityBreakdown(period: request.period.period)
+    }
     if request.tab == .byEvent {
       let builder = ReportBuilder(ledger: ledger, today: request.today)
       let span = ReportsEventBoard.previousSpan(of: request.period, today: request.today)

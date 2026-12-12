@@ -52,6 +52,45 @@ struct CardOwnBalanceTests {
         accounts: [fixture.debit, occupied]) == .failure(.accountIdInUse))
   }
 
+  @Test func sharingTargetsRequireAnActiveOwnAccountAndOnlyOfferEligibleAccountsAtItsBank() throws {
+    let plan = try CardOwnBalance.plan(
+      separating: fixture.black.id, cards: [fixture.black], accounts: [fixture.debit]
+    ).get()
+    let own = plan.account
+    let sameBank = PaymentMethod(
+      id: CardToCreditCardTests.id(30), name: "Same bank", bankId: fixture.bank)
+    let otherBank = PaymentMethod(id: CardToCreditCardTests.id(31), name: "Other bank")
+    var archived = PaymentMethod(
+      id: CardToCreditCardTests.id(32), name: "Archived", bankId: fixture.bank)
+    archived.archived = true
+    let credit = PaymentMethod(
+      id: CardToCreditCardTests.id(33), name: "Credit", bankId: fixture.bank,
+      credit: CreditCardTerms(limitE4: AmountE4(whole: 10_000)))
+    let borrowed = PaymentMethod(
+      id: CardToCreditCardTests.id(34), name: "Borrowed", bankId: fixture.bank,
+      borrowed: BorrowedCardTerms())
+
+    #expect(
+      CardOwnBalance.sharingTargets(
+        for: plan.card, accounts: [own, sameBank, otherBank, archived, credit, borrowed])
+        == [sameBank])
+    #expect(CardOwnBalance.sharingTargets(for: fixture.black, accounts: [fixture.debit]).isEmpty)
+
+    var inactive = own
+    inactive.archived = true
+    #expect(CardOwnBalance.sharingTargets(for: plan.card, accounts: [inactive, sameBank]).isEmpty)
+    var ownCredit = own
+    ownCredit.credit = CreditCardTerms(limitE4: AmountE4(whole: 10_000))
+    #expect(CardOwnBalance.sharingTargets(for: plan.card, accounts: [ownCredit, sameBank]).isEmpty)
+    var ownBorrowed = own
+    ownBorrowed.borrowed = BorrowedCardTerms()
+    #expect(
+      CardOwnBalance.sharingTargets(for: plan.card, accounts: [ownBorrowed, sameBank]).isEmpty)
+    var noBank = own
+    noBank.bankId = nil
+    #expect(CardOwnBalance.sharingTargets(for: plan.card, accounts: [noBank, sameBank]).isEmpty)
+  }
+
   @Test func theChosenDayUsesTheExistingMovementRules() throws {
     let day = DateOnly(year: 2026, month: 3, day: 1)
     let plan = try CardOwnBalance.plan(

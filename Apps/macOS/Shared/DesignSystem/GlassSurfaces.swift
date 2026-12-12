@@ -32,16 +32,28 @@ public struct GlassCapsule<Content: View>: View {
 public struct GlassPanel<Content: View>: View {
   private let content: Content
   private let padding: CGFloat
+  private let cornerRadius: CGFloat
+  private let fill: Color?
 
   /// `padding`: the room inside the panel — the ↓ panel's is the design's 20.
-  public init(padding: CGFloat = 16, @ViewBuilder content: () -> Content) {
+  public init(
+    padding: CGFloat = 16, cornerRadius: CGFloat = 22, fill: Color? = nil,
+    @ViewBuilder content: () -> Content
+  ) {
     self.padding = padding
+    self.cornerRadius = cornerRadius
+    self.fill = fill
     self.content = content()
   }
 
   public var body: some View {
     content
       .padding(padding)
-      .glassEffect(.regular, in: .rect(cornerRadius: 22))
+      .background {
+        if let fill {
+          RoundedRectangle(cornerRadius: cornerRadius).fill(fill)
+        }
+      }
+      .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
   }
 }

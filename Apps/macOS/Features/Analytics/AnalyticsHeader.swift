@@ -125,11 +125,20 @@ struct AnalyticsMetrics: Equatable, Sendable {
   /// the chips on their own line, 10 × 5, 6 apart, the chosen one on the accent; 14 between the
   /// parts.
   static let phone = AnalyticsMetrics(
-    side: PhoneMetrics.screenMargin, top: 8, subtitleGap: 4, stackGap: 14,
-    groupTrack: 2, groupHorizontal: 10, groupVertical: 6, groupGap: 2, groupRadius: 8,
+    side: PhoneMetrics.screenMargin, top: 6, subtitleGap: 4, stackGap: 14,
+    groupTrack: 2, groupHorizontal: 14, groupVertical: 6, groupGap: 2, groupRadius: 8,
     groupsFillWidth: true, dividerHeight: 18, chipsOnOwnLine: true,
     chipHorizontal: 10, chipVertical: 5, chipGap: 6, chosenChipFilled: true,
     showsTitle: false, showsPeriodChoice: false)
+
+  // Figma 5:36907 leaves 40 points between the tabs and the first card.
+  // Figma 5:6837 places the caption at 114 and the groups at 180.
+  static let phonePeriodBottom: CGFloat = 38
+
+  // Figma 61:60578: a section that opens with its line keeps it 16 under the tabs.
+  static func contentTop(_ idiom: LayoutIdiom, section: AnalyticsSection) -> CGFloat {
+    idiom == .mac && section == .overview ? 40 : of(idiom).stackGap
+  }
 
   static func of(_ idiom: LayoutIdiom) -> AnalyticsMetrics {
     switch idiom {
@@ -144,11 +153,11 @@ struct AnalyticsMetrics: Equatable, Sendable {
 /// under the title 14 medium, 12 on a phone.
 enum AnalyticsType {
   static func group(_ idiom: LayoutIdiom) -> AppFont {
-    idiom == .phone ? AppFont.system(size: 12) : .body
+    AppFont.system(size: 13)  // Figma 192:68429, 199:127820
   }
 
   static func chip(_ idiom: LayoutIdiom) -> AppFont {
-    idiom == .phone ? AppFont.system(size: 12) : AppFont.system(size: 11.5)
+    AppFont.system(size: idiom == .phone ? 11 : 11.5)  // Figma 5:6847, 199:127820
   }
 
   static func subtitle(_ idiom: LayoutIdiom) -> AppFont {
@@ -222,10 +231,27 @@ struct AnalyticsTabsRow: View {
     .accessibilityIdentifier("analytics.groups")
   }
 
+  @ViewBuilder
   private var chips: some View {
-    FlowRow(spacing: metrics.chipGap, lineSpacing: metrics.chipGap) {
-      ForEach(group.sections) { item in chip(item) }
+    if idiom == .phone {
+      ScrollView(.horizontal, showsIndicators: false) {
+        HStack(spacing: metrics.chipGap) {
+          ForEach(phoneSections) { item in chip(item) }
+        }
+      }
+      .fixedSize(horizontal: false, vertical: true)
+    } else {
+      FlowRow(spacing: metrics.chipGap, lineSpacing: metrics.chipGap) {
+        ForEach(group.sections) { item in chip(item) }
+      }
     }
+  }
+
+  private var phoneSections: [AnalyticsSection] {
+    // Figma 5:6843 leads with these four sections; the remaining sections stay in the scroll.
+    group == .spending
+      ? [.overview, .quality, .forWhom, .places, .others, .events, .paymentMethods]
+      : group.sections
   }
 
   /// A section: the chosen one on the accent's tint and in the accent, semibold — on a phone on
@@ -236,7 +262,10 @@ struct AnalyticsTabsRow: View {
       choose(item)
     } label: {
       Text(verbatim: AnalyticsText.t(item.titleKey, environment))
-        .appFont(AnalyticsType.chip(idiom).weight(selected ? .semibold : .regular))
+        .appFont(
+          AnalyticsType.chip(idiom).weight(
+            selected ? .semibold : (idiom == .phone ? .medium : .regular))
+        )
         .foregroundStyle(chipInk(selected))
         .lineLimit(1)
         .padding(.horizontal, metrics.chipHorizontal)

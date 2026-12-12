@@ -209,7 +209,7 @@ fn person_in_pattern() -> String {
 
 /// The profiles the app knows, in the order they are tried.
 pub fn all() -> Vec<StatementProfile> {
-    vec![vtb_csv(), raiffeisen_csv(), tbank_pdf()]
+    vec![vtb_csv(), raiffeisen_csv(), tbank_csv(), tbank_pdf()]
 }
 
 pub fn profile(id: &str) -> Option<StatementProfile> {
@@ -480,6 +480,69 @@ pub fn raiffeisen_csv() -> StatementProfile {
                 &["merchant"],
                 Dir::Income,
                 CardCondition::Present,
+            ),
+        ],
+    }
+}
+
+/// T-Bank card export: the operation's amount and currency apart from what the account settled.
+pub fn tbank_csv() -> StatementProfile {
+    use StatementField::*;
+    StatementProfile {
+        id: "tbank-csv-v1".into(),
+        bank_name: "Т-Банк".into(),
+        file_names_the_bank: true,
+        time_zone_id: "Europe/Moscow".into(),
+        layout: Layout::Delimited {
+            layout: StatementDelimitedLayout::new(DelimitedParts {
+                delimiter: ";",
+                required_headers: &["Дата операции", "Дата платежа", "Сумма платежа", "Валюта платежа", "Описание"],
+                columns: &[
+                    (Moment, "Дата операции"),
+                    (Posted, "Дата платежа"),
+                    (Card, "Номер карты"),
+                    (Status, "Статус"),
+                    (Amount, "Сумма операции"),
+                    (Currency, "Валюта операции"),
+                    (AccountAmount, "Сумма платежа"),
+                    (AccountCurrency, "Валюта платежа"),
+                    (Details, "Описание"),
+                    (BankCategory, "Категория"),
+                    (Mcc, "MCC"),
+                ],
+                amount_style: AmountStyle::Signed,
+                description_fields: &[Details],
+                debit_words: &[],
+                credit_words: &[],
+                pending_markers: &["pending", "в обработке"],
+                declined_markers: &["failed", "declined", "отклонен"],
+            }),
+        },
+        description_rules: vec![
+            rule(
+                "tbc-refund",
+                r#"^Возврат средств по операции оплаты\s+(.+)$"#,
+                StatementOperationKind::PurchaseRefund,
+                &["merchant"],
+                Dir::Income,
+                CardCondition::Any,
+            ),
+            rule(
+                "tbc-cancel",
+                r#"^Отмена операции оплаты\s+(.+)$"#,
+                StatementOperationKind::PurchaseRefund,
+                &["merchant"],
+                Dir::Income,
+                CardCondition::Any,
+            ),
+            rule("tbc-fee", r#"^Комиссия"#, StatementOperationKind::BankFee, &[], Dir::Expense, CardCondition::Any),
+            rule(
+                "tbc-purchase",
+                r#"^Оплата в\s+(.+)$"#,
+                StatementOperationKind::Purchase,
+                &["merchant"],
+                Dir::Expense,
+                CardCondition::Any,
             ),
         ],
     }

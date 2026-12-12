@@ -43,6 +43,14 @@ final class PhoneCalendarTests: XCTestCase {
     XCTAssertEqual(tomorrow.plans, month.day(tomorrow.day)?.plans)
   }
 
+  func testPhoneMonthCellsFitSevenColumnsAtTheFigmaSizes() {
+    XCTAssertEqual(CalendarMetrics.phoneCell, 43)
+    XCTAssertEqual(CalendarMetrics.cellSide(forWidth: 378, idiom: .phone), 43)
+    XCTAssertEqual(CalendarMetrics.cellSide(forWidth: 258, idiom: .phone), 33)
+    XCTAssertEqual(CalendarMetrics.columns, 7)
+    XCTAssertEqual(CalendarType.weekday(.phone).points(at: .regular), 10)
+  }
+
   func testMonthWeekAndBothDayTabsDrawAtSmallAndLargePhoneWidths() throws {
     let snapshot = try snapshot()
     let environment = AppEnvironment()
@@ -92,7 +100,9 @@ final class PhoneCalendarTests: XCTestCase {
   func testThePhoneEntryLineIsTheFramesCapsuleStandingEightPointsAboveTheKeyboard() {
     let line = EntryLineMetrics.of(.phone)
     XCTAssertEqual(line.height, 48)
-    XCTAssertEqual(line.send, 34)
+    XCTAssertEqual(line.send, 28)
+    XCTAssertEqual(EntryLineMetrics.phoneTouchTarget, 44)
+    XCTAssertEqual(line.height, EntryLineMetrics.phoneTouchTarget + 2 * line.vertical)
     XCTAssertEqual(line.side, 16)
     XCTAssertEqual(line.leading, 16)
     XCTAssertEqual(line.trailing, 8)
@@ -108,7 +118,7 @@ final class PhoneCalendarTests: XCTestCase {
     XCTAssertEqual(PhoneEntryButton.sideMargin, PhoneMetrics.screenMargin)
     XCTAssertEqual(PhoneEntryButton.gapAboveBar, 10)
     XCTAssertEqual(
-      PhoneEntryButton.bottomPadding(placement: .bottom, barHeight: 66 + 6), 72 + 10 - 6)
+      PhoneEntryButton.bottomPadding(placement: .bottom, barHeight: 66), 66 + 10)
   }
 
   private func draw(

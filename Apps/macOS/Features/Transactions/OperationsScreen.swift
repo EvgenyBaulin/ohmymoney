@@ -16,6 +16,11 @@ final class OperationsScreenState {
   var switchingTo: TransactionEntry?
   /// The transfer in the column beside the table, in place of an operation's editor.
   var transferEditor: TransferEntry?
+  /// The phone's search field is out: the round button of the header brings it, «Отмена» takes
+  /// it away. Not used on the Mac and the tablet, whose field is always there.
+  var searchShown = false
+  /// Counts the asks for the keyboard in the phone's field, so a press while it is out counts too.
+  var searchFocusRequests = 0
 
   init(editing: TransactionEditorModel? = nil) {
     editor = editing
@@ -61,6 +66,14 @@ struct OperationsScreen: View {
 
   @Environment(\.themeSurfaces) private var surfaces
   @Environment(\.layoutIdiom) private var idiom
+  #if os(iOS)
+    /// The room the round «+» of a phone (above its bar) or a tablet (in the corner) takes over
+    /// the bottom of the page.
+    private var plusClearance: CGFloat {
+      LayoutIdiom.resolved(idiom) == .phone
+        ? PhoneMetrics.plusDiameter + PhoneMetrics.plusGap : EntryPlusMetrics.padScrollClearance
+    }
+  #endif
   @State private var choices = FilterChoices()
   /// What the filters found and the newest months of it the table shows.
   @State private var pages = TransactionPages()
@@ -73,6 +86,9 @@ struct OperationsScreen: View {
   /// screen already gone.
   @State private var isShown = false
   @FocusState private var searchFocused: Bool
+  /// The round menu of the phone's actions, which the app's shell hands this screen to put by the
+  /// month (the title's own corner is the search, as the design draws it).
+  @Environment(\.operationsActionsMenu) private var actionsMenu
   /// The columns of the table (`OperationColumnLayout`): a setting of this Mac.
   @AppStorage(OperationColumnLayout.storageKey) private var columnsText = ""
 
@@ -103,6 +119,9 @@ struct OperationsScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       header
+      #if os(iOS)
+        LastRecordLine()
+      #endif
       HStack(spacing: 0) {
         content
           .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -126,6 +145,10 @@ struct OperationsScreen: View {
             .frame(maxHeight: .infinity)
         }
       }
+      #if os(macOS)
+        // The last record stays reachable below the table without enlarging the Figma filter gap.
+        LastRecordLine()
+      #endif
     }
     .measuredWidth($width)
     .task {
@@ -180,6 +203,14 @@ struct OperationsScreen: View {
       GuideStore.shared.report(GuideEvent.operationsOpened)
     }
     .onReceive(NotificationCenter.default.publisher(for: .revealOperation)) { _ in takeReveal() }
+    // The round button of the phone's title brings the field; it takes the keyboard when it is
+    // there.
+    .onChange(of: state.searchFocusRequests) { _, _ in
+      Task { @MainActor in
+        try? await Task.sleep(for: .milliseconds(100))
+        searchFocused = true
+      }
+    }
     .onDisappear {
       isShown = false
       releaseTheEditing()
@@ -221,6 +252,26 @@ struct OperationsScreen: View {
   /// The filters, the columns and the density are in the menu «Вид» (and the filters in the chip
   /// «Фильтры · N» while some narrow the table): only the screen's own buttons stand on top.
   private var header: some View {
+    Group {
+      if LayoutIdiom.resolved(idiom) == .phone {
+        phoneHeader
+      } else {
+        wideHeader
+      }
+    }
+    .sheet(isPresented: $showsFilters) {
+      OperationFiltersSheet(filters: $state.filters, choices: choices)
+        .appDependencies(deps)
+    }
+    .onReceive(NotificationCenter.default.publisher(for: .showOperationsFilters)) { _ in
+      takeSheetRequests()
+    }
+    .onReceive(NotificationCenter.default.publisher(for: .showOperationsColumns)) { _ in
+      takeSheetRequests()
+    }
+  }
+
+  private var wideHeader: some View {
     let roomy = width == 0 || width >= Self.widthForTitle
     let metrics = OperationsHeaderMetrics.of(LayoutIdiom.resolved(idiom))
     let writes = metrics.showsNewOperation && !environment.shield.isReadOnly
@@ -277,16 +328,79 @@ struct OperationsScreen: View {
       .padding(.bottom, metrics.chipsToList)
     }
     .padding(.horizontal, metrics.side)
-    .sheet(isPresented: $showsFilters) {
-      OperationFiltersSheet(filters: $state.filters, choices: choices)
-        .appDependencies(deps)
+  }
+
+  // MARK: The phone's header
+
+  /// What stands under the large title of the phone (Figma 5:7984): the month, 2 under the title
+  /// and 10 over the days. The search is out only when asked for (the round button of the title,
+  /// ⌘F) and then stands over the month with the quick filters; a filter that narrows the list
+  /// keeps its chips in view, so a narrowed list never hides why.
+  private var phoneHeader: some View {
+    let metrics = OperationsHeaderMetrics.phone
+    let showsSearch = state.searchShown || !state.filters.search.isEmpty
+    let narrowed =
+      OperationsQuickFilter.allCases.contains {
+        $0 != .all && $0.isActive(in: state.filters, today: environment.today)
+      } || OperationsMonth.otherFilters(state.filters) > 0
+    return VStack(alignment: .leading, spacing: OperationsMetrics.phoneStackGap) {
+      if showsSearch {
+        HStack(spacing: OperationsMetrics.headerGap) {
+          searchField.frame(maxWidth: .infinity)
+          Button(environment.language("action.cancel")) {
+            state.filters.search = ""
+            state.searchShown = false
+            searchFocused = false
+          }
+          .buttonStyle(.plain)
+          .appFont(.system(size: PhoneMetrics.headerActionPoints, weight: .medium))
+          .foregroundStyle(surfaces.primary)
+          .accessibilityIdentifier("operations.search.cancel")
+        }
+      }
+      if showsSearch || narrowed { quickChips }
+      HStack(spacing: OperationsMetrics.headerGap) {
+        monthCapsule
+        Spacer(minLength: 0)
+        actionsMenu
+      }
     }
-    .onReceive(NotificationCenter.default.publisher(for: .showOperationsFilters)) { _ in
-      takeSheetRequests()
+    .padding(.horizontal, metrics.side)
+    .padding(.top, metrics.rowTop)
+    .padding(.bottom, metrics.chipsToList)
+  }
+
+  private var monthCapsule: some View {
+    OperationsMonthCapsule(
+      title: OperationsMonth.title(
+        state.filters, today: environment.today, environment: environment),
+      canGoForward: OperationsMonth.canGoForward(state.filters, today: environment.today),
+      backTitle: t("operations.month.back"),
+      forwardTitle: t("operations.month.forward"),
+      back: { OperationsMonth.back(&state.filters, today: environment.today) },
+      forward: { OperationsMonth.forward(&state.filters, today: environment.today) })
+  }
+
+  private var quickChips: some View {
+    ScrollView(.horizontal, showsIndicators: false) {
+      HStack(spacing: OperationsMetrics.chipGap) {
+        QuickFilterChips(
+          chips: OperationsQuickFilter.allCases,
+          isActive: { $0.isActive(in: state.filters, today: environment.today) },
+          title: { t($0.titleKey) },
+          choose: { chip in
+            chip.apply(to: &state.filters, tree: choices.categories, today: environment.today)
+          })
+        let others = OperationsMonth.otherFilters(state.filters)
+        if others > 0 {
+          OperationsChip(title: "\(t("filters.title")) · \(others)", selected: true) {
+            showsFilters = true
+          }
+          .accessibilityIdentifier("operations.filters")
+        }
+      }
     }
-    .onReceive(NotificationCenter.default.publisher(for: .showOperationsColumns)) { _ in
-      takeSheetRequests()
-    }
+    .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
   }
 
   /// The one orange button with words: the same as ⌘N — the line, or the form at the side.
@@ -351,12 +465,16 @@ struct OperationsScreen: View {
         // The phone's day cards are cards already: no second card around them.
         VStack(spacing: 0) {
           table(shown)
+            .environment(\.operationsListLead, phoneLead)
           if shown.operationCount < listing.operationCount {
             earlierMonths(hidden: listing.operationCount - shown.operationCount)
               .background(surfaces.card)
               .clipShape(.rect(cornerRadius: 12))
               .padding(.horizontal, 16)
               .padding(.bottom, 8)
+              // It stands under the list, not in its scroll: clear of the round «+» floating over
+              // the bottom corner, or «Показать ещё» lay under the «+», out of a finger's reach.
+              .padding(.bottom, plusClearance)
           }
         }
       #else
@@ -389,6 +507,13 @@ struct OperationsScreen: View {
     } else {
       ProgressView()
     }
+  }
+
+  /// «Расходы по дням» opens the phone's list (Figma 5:7991); the tablet's has none.
+  private var phoneLead: AnyView? {
+    guard LayoutIdiom.resolved(idiom) == .phone, let snapshot = compute.snapshot else { return nil }
+    return AnyView(
+      DailySpendingCard(series: DailySpending.series(of: snapshot, filters: state.filters)))
   }
 
   private func table(_ shown: TransactionListing) -> some View {
@@ -425,7 +550,8 @@ struct OperationsScreen: View {
   /// The table shows the newest months of what was found; earlier ones come a few months at
   /// a time.
   private func earlierMonths(hidden: Int) -> some View {
-    VStack(spacing: 0) {
+    let isMac = LayoutIdiom.resolved(idiom) == .mac
+    return VStack(spacing: 0) {
       Divider()
       HStack(spacing: 12) {
         Text(
@@ -435,11 +561,19 @@ struct OperationsScreen: View {
         .secondaryInk()
         .lineLimit(1)
         Spacer(minLength: 8)
-        Button(t("transactions.showEarlier")) { showEarlier() }
-          .buttonStyle(.link)
+        if isMac {
+          Button(action: showEarlier) {
+            Text(verbatim: t("transactions.showEarlier"))
+              .secondaryInk()
+          }
+          .buttonStyle(.plain)
+        } else {
+          Button(t("transactions.showEarlier"), action: showEarlier)
+            .buttonStyle(.link)
+        }
       }
-      .appFont(.callout)
-      .padding(.horizontal, 12)
+      .appFont(isMac ? .caption : .callout)
+      .padding(.horizontal, isMac ? OperationsMetrics.rowHorizontal : 12)
       .padding(.vertical, 6)
     }
     .accessibilityElement(children: .contain)
@@ -709,6 +843,7 @@ struct OperationsScreen: View {
   private func takeSearchFocus() {
     guard environment.pendingSearchFocus else { return }
     environment.pendingSearchFocus = false
+    state.searchShown = true
     searchFocused = true
     Task { @MainActor in
       try? await Task.sleep(for: .milliseconds(150))
@@ -833,5 +968,51 @@ extension View {
     #else
       listStyle(.insetGrouped)
     #endif
+  }
+}
+
+extension EnvironmentValues {
+  /// What a phone's list of operations opens with, inside the list, so it scrolls away with the
+  /// days (`DailySpendingCard`).
+  @Entry var operationsListLead: AnyView? = nil
+  /// The round menu of the phone's actions beside the month.
+  @Entry var operationsActionsMenu: AnyView? = nil
+}
+
+/// The round search button at the right of the phone's title (Figma 5:7980): the card colour with
+/// the hairline, a 20-pt magnifier from the design, 10 inside; 44 pt to the finger. It brings the
+/// field of «Операции» out, or takes the keyboard when it is out already.
+struct OperationsSearchButton: View {
+  @Environment(\.themeSurfaces) private var surfaces
+  @Environment(\.appTheme) private var theme
+  @Dependency(\.environment) private var environment
+  @Bindable var state: OperationsScreenState
+
+  /// Figma 5:7980: 20 for the drawing and 10 around it.
+  static let icon: CGFloat = 20
+  static let inset: CGFloat = 10
+
+  var body: some View {
+    let side = Self.icon + 2 * Self.inset
+    Button {
+      state.searchShown = true
+      state.searchFocusRequests += 1
+    } label: {
+      Image("PhoneOperationsSearch")
+        .renderingMode(.template)
+        .resizable()
+        .frame(width: Self.icon, height: Self.icon)
+        .foregroundStyle(surfaces.primary)
+        .frame(width: side, height: side)
+        .background(surfaces.card, in: .circle)
+        .overlay { Circle().strokeBorder(theme.borderHairline, lineWidth: StyleMetrics.cardBorder) }
+        .phoneTouchLabel(height: side, width: side)
+    }
+    .buttonStyle(.plain)
+    .phoneTouchLayout(height: side, width: side)
+    .accessibilityLabel(
+      Text(verbatim: environment.language("transactions.search", table: "Transactions"))
+    )
+    .accessibilityIdentifier("operations.searchButton")
   }
 }

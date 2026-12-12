@@ -25,6 +25,19 @@ final class ReportsAnalyticsTouchTests: XCTestCase {
   /// 1366 less the sidebar of 250.
   static let padSize = CGSize(width: 1_116, height: 1_024)
 
+  func testPhoneReportsUseCompactMonthsAndKeepPadReportsReachable() {
+    XCTAssertEqual(ReportsMetrics.phoneMonths.monthWidth, 62)
+    XCTAssertEqual(ReportsMetrics.phoneMonths.cellGap, 4)
+    XCTAssertEqual(ReportsMetrics.phone.amountWidth, 70)
+    XCTAssertEqual(ReportsMetrics.phone.shareWidth, 62)
+    XCTAssertEqual(ReportsTab.tabs(.pad), ReportsTab.allCases)
+    let environment = AppEnvironment()
+    environment.language.choice = .russian
+    XCTAssertEqual(ReportsText.t("reports.export.short", environment), "CSV")
+    XCTAssertEqual(ReportsText.t("reports.export", environment), "Экспорт в CSV")
+    XCTAssertEqual(ReportsText.share(10_000, environment), "100.00\u{00A0}%")
+  }
+
   override func setUp() async throws {
     dataDirectoryBefore = ProcessInfo.processInfo.environment["OHMYMONEY_DATA_DIR"]
     directory = FileManager.default.temporaryDirectory
@@ -32,6 +45,8 @@ final class ReportsAnalyticsTouchTests: XCTestCase {
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     setenv("OHMYMONEY_DATA_DIR", directory.path, 1)
     environment = AppEnvironment()
+    // The book is drawn up to a fixed day: on a real day its dues, months and weeks move the figures.
+    environment.now = { ScreenSnapshots.fixedNow }
     await environment.start(preparing: {
       try DatabaseStack(inMemory: BundleSchemaSource(bundle: .main))
     })
@@ -39,7 +54,8 @@ final class ReportsAnalyticsTouchTests: XCTestCase {
     store.attach(
       try XCTUnwrap(environment.transactions), references: environment.references,
       planning: environment.planning)
-    compute = ComputeStore(calendar: .system, rebuildsInline: true)
+    compute = ComputeStore(
+      calendar: .system, clock: FixedClock(ScreenSnapshots.fixedNow), rebuildsInline: true)
     languageBefore = environment.language.choice
     environment.language.choice = .russian
     let today = environment.today
@@ -130,6 +146,18 @@ final class ReportsAnalyticsTouchTests: XCTestCase {
   func testTheTabletsReportsAtTheSizeOfItsFrame() throws {
     let window = host(reports(.pad), size: Self.padSize)
     attachPicture(of: window, named: "Reports iPad 1116 × 1024 (Figma 6:155364)")
+  }
+
+  func testAnalyticsTouchGeometryKeepsFigmaValues() {
+    XCTAssertEqual(AnalyticsType.group(.phone), .system(size: 13))
+    XCTAssertEqual(AnalyticsType.chip(.phone), .system(size: 11))
+    XCTAssertEqual(ComparisonMetrics.figureWidth(.phone), 60)
+    XCTAssertEqual(ComparisonMetrics.changeWidth(.phone), 96)
+    XCTAssertEqual(ComparisonMetrics.figureWidth(.pad), 88.448)
+    XCTAssertEqual(ComparisonMetrics.changeWidth(.pad), 120.611)
+    XCTAssertEqual(OverviewSummaryLayout.columnGap(.pad), 20)
+    XCTAssertEqual(AnalyticsCardMetrics.radius(.phone), 22)
+    XCTAssertEqual(AnalyticsCardMetrics.radius(.pad), 22)
   }
 
   // MARK: Analytics

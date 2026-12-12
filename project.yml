@@ -32,8 +32,8 @@ settings:
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
     ENABLE_HARDENED_RUNTIME: NO
-    MARKETING_VERSION: 3.0.1
-    CURRENT_PROJECT_VERSION: 36
+    MARKETING_VERSION: 3.1.0
+    CURRENT_PROJECT_VERSION: 40
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_STRICT_CONCURRENCY: complete
     DEAD_CODE_STRIPPING: YES
@@ -296,6 +296,8 @@ targets:
           - DatabaseRecovery.swift
           - Licenses.swift
       - path: Apps/macOS/Resources/Strings
+      # The vector icons of the phone shell from Figma (tab bar, «+»).
+      - path: Apps/macOS/Resources/Assets.xcassets
       # The owner's Icon Composer icon, the same file as the Mac app: one icon on every device.
       - path: Apps/macOS/Resources/AppIcon.icon
       - path: Apps/macOS/Resources/PrivacyInfo.xcprivacy

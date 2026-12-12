@@ -31,6 +31,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Allocation/AllocationRulesSheet.swift": 1,
     "Apps/macOS/Features/Allocation/AllocationSheet.swift": 3,
     "Apps/macOS/Features/Analytics/AnalyticsWindow.swift": 1,
+    "Apps/macOS/Features/Analytics/Spending/ComparisonSection.swift": 1,
     "Apps/macOS/Features/Analytics/Spending/SpendingSections.swift": 1,
     "Apps/macOS/Features/Attachments/AttachmentsSection.swift": 1,
     "Apps/macOS/Features/Attachments/AttachmentsSettingsView.swift": 4,
@@ -41,8 +42,6 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Capital/CushionSection.swift": 1,
     // The form of a challenge: one sheet over the list.
     "Apps/macOS/Features/Challenges/ChallengesScreen.swift": 2,
-    // The form of a cloud drive of the exchange folder: one sheet.
-    "Apps/macOS/Features/Conflicts/CloudDrivesSection.swift": 1,
     "Apps/macOS/Features/Debts/DebtCardExtras.swift": 1,
     "Apps/macOS/Features/Debts/DebtWizard.swift": 1,
     "Apps/macOS/Features/Debts/DebtsView.swift": 8,
@@ -50,7 +49,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Entry/BeforeTheCountDialog.swift": 1,
     // The split, refund-kind and add-record sheets/forms fit the phone; the refund dialog
     // uses native confirmation controls with a Cancel action.
-    "Apps/macOS/Features/Entry/DetailsPanel.swift": 4,
+    "Apps/macOS/Features/Entry/DetailsPanel.swift": 5,
     "Apps/macOS/Features/Entry/EntryBar.swift": 9,
     "Apps/macOS/Features/Entry/EntryFormEditor.swift": 1,
     "Apps/macOS/Features/Entry/EntryQuestions.swift": 1,
@@ -85,7 +84,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Planning/PlanningView.swift": 9,
     "Apps/macOS/Features/Planning/RemindersPresentation.swift": 1,
     "Apps/macOS/Features/Planning/RemindersSheet.swift": 1,
-    "Apps/macOS/Features/Planning/ScheduledBlock.swift": 4,
+    "Apps/macOS/Features/Planning/ScheduledBlock.swift": 7,
     "Apps/macOS/Features/Privacy/PrivacyJournalView.swift": 1,
     // The sheet of the shared report joins the journal, storage and export sheets.
     "Apps/macOS/Features/Privacy/PrivacySettingsView.swift": 5,
@@ -99,7 +98,7 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Reconciliation/ReconcileSheet.swift": 1,
     "Apps/macOS/Features/Reports/ReportsStore.swift": 1,
     // The yearly sheet of tax deductions.
-    "Apps/macOS/Features/Reports/ReportsWindow.swift": 5,
+    "Apps/macOS/Features/Reports/ReportsWindow.swift": 6,
     "Apps/macOS/Features/Rules/RulesSettingsView.swift": 4,
     "Apps/macOS/Features/Rules/TagsPane.swift": 5,
     "Apps/macOS/Features/SelfEmployment/SelfEmploymentBlockView.swift": 1,
