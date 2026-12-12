@@ -111,6 +111,36 @@ final class EditorFigmaLayoutTests: SectionFigmaHarness {
     XCTAssertFalse(editor.hasChanges)
   }
 
+  /// Question 78 Г: the parts of a saved operation are edited in the block «Split» — in the sheet
+  /// and in the inspector —, and while there are two or more, no category or rating of the whole
+  /// stands above it: they belong to the parts.
+  func testThePartsAreEditedInTheirBlockWithoutACategoryOfTheWhole() throws {
+    let cast = try seed()
+    let saved = try entry(
+      cast, note: "Shop and a gift",
+      parts: [(cast.groceries, 1_800), (cast.cafe, 900), (cast.gifts, 700)])
+    let plain = try entry(cast, note: "Shop", parts: [(cast.groceries, 1_800)])
+    for language in languages {
+      environment.language.choice = language
+      for (style, width) in [(TransactionEditor.Style.sheet, 1_440.0), (.inspector, 360.0)] {
+        let editor = model(for: saved, cast)
+        let window = tallWindow(editor, style: style, width: width)
+        let place = "\(language.rawValue) \(style)"
+        XCTAssertTrue(exists("entry.split.block", window), place)
+        XCTAssertFalse(exists("entry.quality", window), place)
+        // The block names itself for everything inside it, so a category found by its own name
+        // is one of the whole, above the block.
+        XCTAssertFalse(exists("entry.category", window), "no category of the whole: \(place)")
+        window.contentView = nil
+        // One part: the category of the whole is there, and no block.
+        let single = tallWindow(model(for: plain, cast), style: style, width: width)
+        XCTAssertTrue(exists("entry.category", single), "one part: \(place)")
+        XCTAssertFalse(exists("entry.split.block", single), "one part: \(place)")
+        single.contentView = nil
+      }
+    }
+  }
+
   // MARK: Order and columns
 
   /// The design puts the date and the currency before the comment, which stands last; an order
