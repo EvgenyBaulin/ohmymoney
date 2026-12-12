@@ -47,7 +47,7 @@ struct PrepaySheet: View {
           t(debt.prepayAnyDay ? "prepay.anyDay" : "prepay.paymentDayOnly"),
         ])
       if failed {
-        Text(verbatim: environment.language("form.notSaved", table: "Planning"))
+        Text(verbatim: WriteRefusalWords.failureText(reason: "", environment))
           .appFont(.caption).foregroundStyle(.red)
       }
       Button {
@@ -140,7 +140,7 @@ struct InstalmentEditSheet: View {
       }
       .formStyle(.grouped)
       if failed {
-        Text(verbatim: environment.language("form.notSaved", table: "Planning"))
+        Text(verbatim: WriteRefusalWords.failureText(reason: "", environment))
           .appFont(.caption).foregroundStyle(.red)
       }
       HStack {
@@ -232,7 +232,7 @@ struct PledgeWriteOffSheet: View {
       }
       .formStyle(.grouped)
       if failed {
-        Text(verbatim: environment.language("form.notSaved", table: "Planning"))
+        Text(verbatim: WriteRefusalWords.failureText(reason: "", environment))
           .appFont(.caption).foregroundStyle(.red)
       }
       HStack {

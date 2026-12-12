@@ -451,6 +451,7 @@ struct DebtsBoardCard: View {
     .contextMenu {
       if let id = card.debtId {
         Button(t("debts.delete"), role: .destructive) { delete(id) }
+          .requiresWritableBook()
       }
     }
     .accessibilityIdentifier(Self.identifier(of: card.selection))

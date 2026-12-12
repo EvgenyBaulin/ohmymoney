@@ -135,5 +135,5 @@ struct EventsBlock: View {
     ).filter { tied.contains($0.paymentId) }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }

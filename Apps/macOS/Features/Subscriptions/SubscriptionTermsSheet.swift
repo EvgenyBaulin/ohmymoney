@@ -152,7 +152,7 @@ struct SubscriptionTermsSheet: View {
           .keyboardShortcut(.cancelAction)
         Button(t("subs.terms.save")) { save() }
           .keyboardShortcut(.defaultAction)
-          .disablesOnUnreadableAmount()
+          .disablesOnUnreadableAmount().requiresWritableBook()
           .accessibilityIdentifier("subs.terms.save")
       }
     }
@@ -239,7 +239,7 @@ struct SubscriptionCancelSheet: View {
           .keyboardShortcut(.cancelAction)
         Button(t("subs.cancel.confirm")) { confirm() }
           .keyboardShortcut(.defaultAction)
-          .disablesOnUnreadableAmount()
+          .disablesOnUnreadableAmount().requiresWritableBook()
           .accessibilityIdentifier("subs.cancel.confirm")
       }
     }

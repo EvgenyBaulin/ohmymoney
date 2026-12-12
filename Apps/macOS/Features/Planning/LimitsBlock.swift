@@ -129,7 +129,7 @@ struct LimitsBlock: View {
     return LimitWrites.changeAmount(of: budget, typed: text, deps: dependencies).map(t)
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// A limit of the tablet's card (Figma 5:76539): the name, at its right the spent and the limit

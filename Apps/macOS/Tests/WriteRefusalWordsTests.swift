@@ -62,12 +62,16 @@ final class WriteRefusalWordsTests: XCTestCase {
     XCTAssertEqual(store.refusal, "write.refused.readOnly")
   }
 
-  func testOnlyAHiddenSourceNeedsTheProofToMerge() {
-    var hidden = PaymentMethod(name: "Vault")
-    hidden.hidden = true
-    let shown = PaymentMethod(name: "Open")
-    XCTAssertTrue(AccountMergeSheet.needsProof(source: hidden, revealed: false))
-    XCTAssertFalse(AccountMergeSheet.needsProof(source: hidden, revealed: true))
-    XCTAssertFalse(AccountMergeSheet.needsProof(source: shown, revealed: false))
+  func testTheNotSavedLineOfAPlanningFormSaysTheModeWhileReadOnly() {
+    let environment = AppEnvironment()
+    environment.language.choice = .english
+    let usual = environment.planningWords("form.notSaved")
+    XCTAssertNotEqual(usual, environment.language("write.refused.readOnly"))
+    environment.shield.turnReadOnlyOn()
+    XCTAssertEqual(
+      environment.planningWords("form.notSaved"), environment.language("write.refused.readOnly"))
+    XCTAssertEqual(
+      WriteRefusalWords.failureText(reason: "", environment),
+      environment.language("write.refused.readOnly"))
   }
 }

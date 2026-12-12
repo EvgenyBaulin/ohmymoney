@@ -495,7 +495,7 @@ struct ScheduledPaymentForm: View {
       set: { value.wrappedValue = environment.calendar.day(of: $0) })
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 // MARK: - Mark as paid
@@ -687,7 +687,7 @@ struct MarkAsPaidForm: View {
       currency.code)
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// What «Списано со счёта» of a form is worked out from: a change of any of them works it out
