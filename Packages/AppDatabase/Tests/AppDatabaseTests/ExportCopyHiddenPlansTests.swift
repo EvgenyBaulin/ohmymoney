@@ -99,7 +99,8 @@ struct ExportCopyHiddenPlansTests {
     defer { try? FileManager.default.removeItem(at: directory) }
     try stack.writer.write { db in
       try db.execute(
-        sql: "UPDATE payment_methods SET interest_account_id = ? WHERE id = ?",
+        sql:
+          "UPDATE payment_methods SET interest_account_id = ?, interest_rate = '0.05', interest_period = 'monthly' WHERE id = ?",
         arguments: [Self.uid(0, "H"), Self.uid(0, "V")])
     }
     let previewer = ExportCopyPreviewer(writer: stack.writer)
