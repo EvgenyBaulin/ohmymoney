@@ -17,6 +17,9 @@
       }
       .formStyle(.columns)
       .scrollContentBackground(.hidden)
+      // A container: without it the form's identifier lands on every control inside and hides
+      // their own, so the tiles could not be found or moved by VoiceOver actions.
+      .accessibilityElement(children: .contain)
       .accessibilityIdentifier("settings.appearance")
       // A sheet is a host of its own: the dependencies are handed over.
       .sheet(item: $previewing) { id in
