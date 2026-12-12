@@ -7848,31 +7848,31 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يُسدّد كشف الحساب المستحق في %@: يُعد الآن كامل رصيد البطاقة دينًا"
+            "value": "لم يُدفع الحد الأدنى للكشف قبل %@ — متأخرة: صار كامل دين البطاقة دينًا الآن"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tarixli çıxarış üzrə ödəniş gecikib: kartın bütün qalığı artıq borc sayılır"
+            "value": "Hesabat üzrə minimum ödəniş %@-dək edilməyib — gecikmə: kartın bütün borcu indi borc sayılır"
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плацёж па выпісцы да %@ прапушчаны: цяпер уся запазычанасць па картцы лічыцца доўгам"
+            "value": "Мінімум па выпісцы не ўнесены да %@ — прастрочка: уся запазычанасць па картцы цяпер доўг"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Výpis splatný %@ nebyl uhrazen: celý zůstatek karty je nyní dluhem"
+            "value": "Minimum z výpisu nebylo zaplaceno do %@ — po splatnosti: celý dluh na kartě je nyní dluh"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Abrechnung vom %@ wurde versäumt: Die ganze Schuld der Karte ist jetzt eine Schuld"
+            "value": "Der Mindestbetrag der Abrechnung wurde bis %@ nicht gezahlt — überfällig: die gesamte Kartenschuld gilt jetzt als Schuld"
           }
         },
         "en": {
@@ -7884,97 +7884,97 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pagó el extracto con vencimiento el %@: toda la deuda de la tarjeta es ya una deuda"
+            "value": "El mínimo del extracto no se pagó antes del %@ — vencido: toda la deuda de la tarjeta ya es deuda"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le relevé du %@ n'a pas été réglé : toute la dette de la carte est désormais exigible"
+            "value": "Le minimum du relevé n’a pas été réglé avant le %@ — en retard : la totalité de la dette de la carte est désormais une dette"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התשלום שמועדו היה %@ לא שולם בזמן: כל חוב הכרטיס נחשב כעת לחוב"
+            "value": "המינימום של דף החשבון לא שולם עד %@ — באיחור: כל החוב בכרטיס הופך כעת לחוב"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ को देय स्टेटमेंट का भुगतान नहीं हुआ: अब कार्ड का पूरा बकाया कर्ज़ है"
+            "value": "स्टेटमेंट का न्यूनतम भुगतान %@ तक नहीं हुआ — अतिदेय: कार्ड का पूरा बकाया अब कर्ज़ है"
           }
         },
         "hy": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ մարման ժամկետով քաղվածքը չի վճարվել․ քարտի ամբողջ գումարն այժմ պարտք է"
+            "value": "Հաշվետվության նվազագույն վճարը մինչև %@-ը չի կատարվել — ժամկետանց․ քարտի ամբողջ պարտքն այժմ պարտք է"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tagihan yang jatuh tempo %@ terlewat: seluruh saldo terutang kartu kini menjadi utang"
+            "value": "Minimum tagihan tidak dibayar sampai %@ — jatuh tempo: seluruh utang kartu kini menjadi utang"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il pagamento dell’estratto conto con scadenza %@ non è stato effettuato: ora l’intero importo della carta è un debito"
+            "value": "Il minimo dell’estratto non è stato pagato entro il %@ — scaduto: tutto il debito della carta è ora un debito"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@が支払期限の請求が未払いです。カードの利用残高全額が借入になりました"
+            "value": "%@までに利用明細の最低支払額が支払われませんでした。延滞：カードの残高全体が借入として扱われます"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@-ის ამონაწერის გადახდის ვადა გასულია: ბარათის მთელი თანხა ახლა ვალია"
+            "value": "ამონაწერის მინიმალური თანხა %@-მდე არ გადახდილა — ვადაგადაცილება: ბარათის მთელი დავალიანება ახლა ვალია"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ күнгі үзінді төленбей қалды: картаның бүкіл берешегі енді қарыз"
+            "value": "Көрсетілімнің минималды төлемі %@ дейін төленбеді — мерзімі өтті: картаның бүкіл берешегі енді қарыз болып саналады"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 결제일을 놓쳐 카드 미상환액 전체가 빚으로 처리됩니다"
+            "value": "명세서의 최소 결제액을 %@까지 납부하지 않았습니다 — 연체: 카드의 전체 잔액이 이제 부채입니다"
           }
         },
         "ky": {
           "stringUnit": {
             "state": "translated",
-            "value": "Төлөө мөөнөтү %@ болгон көчүрмө төлөнгөн жок: эми картанын бүт калдыгы карыз болуп эсептелет"
+            "value": "Выписканын минимум төлөмү %@ге чейин төлөнгөн эмес — мөөнөтү өттү: картанын бардык карызы азыр карыз болуп эсептелет"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Het afschrift met betaaldatum %@ is niet betaald: de volledige creditcardschuld is nu opeisbaar"
+            "value": "Het minimumbedrag van het overzicht is niet betaald vóór %@ — achterstallig: de hele schuld op de kaart is nu schuld"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie spłacono wyciągu z terminem %@: całe zadłużenie karty jest teraz długiem"
+            "value": "Minimalna płatność z wyciągu nie została wpłacona do %@ — zaległość: cały dług na karcie jest teraz długiem"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A fatura com vencimento em %@ não foi paga: agora, todo o saldo do cartão é uma dívida"
+            "value": "O pagamento mínimo da fatura não foi feito até %@ — em atraso: toda a dívida do cartão agora é dívida"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O extrato com vencimento em %@ não foi pago: todo o saldo do cartão está agora em dívida"
+            "value": "O pagamento mínimo da fatura não foi feito até %@ — em atraso: toda a dívida do cartão passa agora a ser dívida"
           }
         },
         "ru": {
@@ -7986,49 +7986,49 @@
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Муҳлати пардохти иқтибос то %@ гузашт: ҳоло тамоми маблағи корт қарз аст"
+            "value": "Ҳадди ақали хисоботи ҳисоб то %@ пардохта нашуд — мӯҳлат гузашт: тамоми қарзи корт ҳоло қарз аст"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เลยกำหนดชำระยอดในใบแจ้งหนี้วันที่ %@ แล้ว: ยอดค้างบัตรทั้งหมดถือเป็นหนี้"
+            "value": "ยังไม่ได้ชำระยอดขั้นต่ำตามใบแจ้งยอดภายในวันที่ %@ — เกินกำหนด: ยอดหนี้ทั้งหมดของบัตรกลายเป็นหนี้แล้ว"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Son ödeme tarihi %@ olan ekstre ödenmedi. Kartın tüm bakiyesi artık borçtur."
+            "value": "Ekstrenin asgari ödemesi %@ tarihine kadar yapılmadı — gecikmiş: kartın tüm borcu artık borç olarak sayılır"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Виписку від %@ пропущено: весь борг по картці тепер є боргом"
+            "value": "Мінімум за випискою не внесено до %@ — прострочення: вся заборгованість за карткою тепер борг"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ sanasidagi hisobot to‘lovi o‘tkazib yuborildi: endi kartadagi butun summa qarz hisoblanadi"
+            "value": "Hisobotning minimal to‘lovi %@ gacha to‘lanmadi — muddati o‘tdi: kartaning butun qarzi endi qarz hisoblanadi"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã quá hạn thanh toán sao kê ngày %@: toàn bộ dư nợ thẻ hiện là khoản nợ"
+            "value": "Chưa thanh toán mức tối thiểu của sao kê trước %@ — quá hạn: toàn bộ dư nợ thẻ giờ trở thành nợ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未按 %@ 到期的账单还款，信用卡全部欠款现已计为债务"
+            "value": "账单最低还款额未于 %@ 前还清 — 已逾期：该卡的全部欠款现已成为负债"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "未在 %@ 繳清帳單：信用卡全部欠款現已列為債務"
+            "value": "帳單最低還款額未於 %@ 前還清 — 已逾期：該卡的全部欠款現已成為負債"
           }
         }
       }
@@ -8230,31 +8230,31 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يُسدّد كشف الحساب: يُعد الآن كامل رصيد البطاقة دينًا"
+            "value": "لم يُدفع الحد الأدنى للكشف — متأخرة: صار كامل دين البطاقة دينًا الآن"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çıxarış üzrə ödəniş gecikib: kartın bütün qalığı artıq borc sayılır"
+            "value": "Hesabat üzrə minimum ödəniş edilməyib — gecikmə: kartın bütün borcu indi borc sayılır"
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плацёж па выпісцы прапушчаны: цяпер уся запазычанасць па картцы лічыцца доўгам"
+            "value": "Мінімум па выпісцы не ўнесены — прастрочка: уся запазычанасць па картцы цяпер доўг"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Výpis nebyl uhrazen: celý zůstatek karty je nyní dluhem"
+            "value": "Minimum z výpisu nebylo zaplaceno — po splatnosti: celý dluh na kartě je nyní dluh"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine Abrechnung wurde versäumt: Die ganze Schuld der Karte ist jetzt eine Schuld"
+            "value": "Der Mindestbetrag der Abrechnung wurde nicht gezahlt — überfällig: die gesamte Kartenschuld gilt jetzt als Schuld"
           }
         },
         "en": {
@@ -8266,97 +8266,97 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se ha perdido un extracto: toda la deuda de la tarjeta es ya una deuda"
+            "value": "No se pagó el mínimo del extracto — vencido: toda la deuda de la tarjeta ya es deuda"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un relevé n'a pas été réglé : toute la dette de la carte est désormais exigible"
+            "value": "Le minimum du relevé n’a pas été réglé — en retard : la totalité de la dette de la carte est désormais une dette"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "תשלום לא שולם בזמן: כל חוב הכרטיס נחשב כעת לחוב"
+            "value": "המינימום של דף החשבון לא שולם — באיחור: כל החוב בכרטיס הופך כעת לחוב"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "स्टेटमेंट का भुगतान नहीं हुआ: अब कार्ड का पूरा बकाया कर्ज़ है"
+            "value": "स्टेटमेंट का न्यूनतम भुगतान नहीं हुआ — अतिदेय: कार्ड का पूरा बकाया अब कर्ज़ है"
           }
         },
         "hy": {
           "stringUnit": {
             "state": "translated",
-            "value": "Քաղվածքը չի վճարվել․ քարտի ամբողջ գումարն այժմ պարտք է"
+            "value": "Հաշվետվության նվազագույն վճարը չի կատարվել — ժամկետանց․ քարտի ամբողջ պարտքն այժմ պարտք է"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tagihan terlewat: seluruh saldo terutang kartu kini menjadi utang"
+            "value": "Minimum tagihan tidak dibayar — jatuh tempo: seluruh utang kartu kini menjadi utang"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un estratto conto non è stato pagato: ora l’intero importo della carta è un debito"
+            "value": "Il minimo dell’estratto non è stato pagato — scaduto: tutto il debito della carta è ora un debito"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "請求が未払いです。カードの利用残高全額が借入になりました"
+            "value": "利用明細の最低支払額が支払われませんでした。延滞：カードの残高全体が借入として扱われます"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ამონაწერის გადახდის ვადა გასულია: ბარათის მთელი თანხა ახლა ვალია"
+            "value": "ამონაწერის მინიმალური თანხა არ გადახდილა — ვადაგადაცილება: ბარათის მთელი დავალიანება ახლა ვალია"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Үзінді төленбей қалды: картаның бүкіл берешегі енді қарыз"
+            "value": "Көрсетілімнің минималды төлемі төленбеді — мерзімі өтті: картаның бүкіл берешегі енді қарыз болып саналады"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "결제일을 놓쳐 카드 미상환액 전체가 빚으로 처리됩니다"
+            "value": "명세서의 최소 결제액을 납부하지 않았습니다 — 연체: 카드의 전체 잔액이 이제 부채입니다"
           }
         },
         "ky": {
           "stringUnit": {
             "state": "translated",
-            "value": "Көчүрмө өз убагында төлөнгөн жок: эми картанын бүт калдыгы карыз болуп эсептелет"
+            "value": "Выписканын минимум төлөмү төлөнгөн эмес — мөөнөтү өттү: картанын бардык карызы азыр карыз болуп эсептелет"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Een afschrift is niet betaald: de volledige creditcardschuld is nu opeisbaar"
+            "value": "Het minimumbedrag van het overzicht is niet betaald — achterstallig: de hele schuld op de kaart is nu schuld"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie spłacono wyciągu: całe zadłużenie karty jest teraz długiem"
+            "value": "Minimalna płatność z wyciągu nie została wpłacona — zaległość: cały dług na karcie jest teraz długiem"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma fatura não foi paga: agora, todo o saldo do cartão é uma dívida"
+            "value": "O pagamento mínimo da fatura não foi feito — em atraso: toda a dívida do cartão agora é dívida"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um extrato não foi pago: todo o saldo do cartão está agora em dívida"
+            "value": "O pagamento mínimo da fatura não foi feito — em atraso: toda a dívida do cartão passa agora a ser dívida"
           }
         },
         "ru": {
@@ -8368,49 +8368,49 @@
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Муҳлати пардохти иқтибос гузашт: ҳоло тамоми маблағи корт қарз аст"
+            "value": "Ҳадди ақали хисоботи ҳисоб пардохта нашуд — мӯҳлат гузашт: тамоми қарзи корт ҳоло қарз аст"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เลยกำหนดชำระใบแจ้งหนี้แล้ว: ยอดค้างบัตรทั้งหมดถือเป็นหนี้"
+            "value": "ยังไม่ได้ชำระยอดขั้นต่ำตามใบแจ้งยอด — เกินกำหนด: ยอดหนี้ทั้งหมดของบัตรกลายเป็นหนี้แล้ว"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir ekstre ödenmedi. Kartın tüm bakiyesi artık borçtur."
+            "value": "Ekstrenin asgari ödemesi yapılmadı — gecikmiş: kartın tüm borcu artık borç olarak sayılır"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Виписку пропущено: весь борг по картці тепер є боргом"
+            "value": "Мінімум за випискою не внесено — прострочення: вся заборгованість за карткою тепер борг"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hisobot to‘lovi o‘tkazib yuborildi: endi kartadagi butun summa qarz hisoblanadi"
+            "value": "Hisobotning minimal to‘lovi to‘lanmadi — muddati o‘tdi: kartaning butun qarzi endi qarz hisoblanadi"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã quá hạn thanh toán sao kê: toàn bộ dư nợ thẻ hiện là khoản nợ"
+            "value": "Chưa thanh toán mức tối thiểu của sao kê — quá hạn: toàn bộ dư nợ thẻ giờ trở thành nợ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "账单未按时还款，信用卡全部欠款现已计为债务"
+            "value": "账单最低还款额未还 — 已逾期：该卡的全部欠款现已成为负债"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "帳單未按時繳清：信用卡全部欠款現已列為債務"
+            "value": "帳單最低還款額未還 — 已逾期：該卡的全部欠款現已成為負債"
           }
         }
       }
