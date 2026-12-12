@@ -169,6 +169,7 @@
       case .nameMismatch?: "nameMismatch"
       case .fileChanged(let name)?: "fileChanged:\(name)"
       case .codec?: "codec"
+      case .plainAfterSealed?: "plainAfterSealed"
       case nil: "other"
       }
     }
@@ -1042,6 +1043,67 @@
       }
       try VectorFile.check("CoreSync/sealed", cases: cases)
     }
+
+    /// The second envelope (`OMMSEAL2`, the file's name in the tag) beside the first, which
+    /// `sealed` keeps unchanged: the bytes, and what opening them under their own name, under
+    /// another, without a name, changed or cut gives; a first-envelope file under any name.
+    @Test func sealedNamed() throws {
+      var cases: [[String: Any]] = []
+      let key = Data((0..<32).map { UInt8($0) })
+      let journal = JournalFile(
+        deviceId: "mac", deviceName: "Mac", sequence: 3,
+        entries: [
+          SyncEntry(
+            table: "transactions", uuid: "u1", op: .created,
+            fields: ["description": .string("coffee"), "amount_e4": .int(2_500_000)],
+            updatedAt: SyncInstant("2026-11-01T10:00:00Z")!)
+        ], opensEnvelope: 2)
+      let own = journal.name
+      let names: [(String, String?)] = [
+        ("own name", own), ("other sequence", "journal-mac-0000000004.json"),
+        ("other device", "journal-phone-0000000003.json"), ("empty name", ""),
+        ("no name", nil),
+      ]
+      func opened(_ data: Data, _ name: String?) -> String {
+        let reader = SealedPayloadCodec(cipher: VectorFakeCipher(), key: key, acceptsPlain: true)
+        do {
+          return text(encode(try JournalCoder.decode(data, codec: reader, name: name)))
+        } catch {
+          return "error:" + errorText(error)
+        }
+      }
+      for nonce: UInt8 in [0, 7, 255] {
+        let codec = SealedPayloadCodec(
+          cipher: VectorFakeCipher(), key: key, makeNonce: { [UInt8](repeating: nonce, count: 12) })
+        let named = try JournalCoder.encode(journal, codec: codec, bindingName: true)
+        let first = try JournalCoder.encode(journal, codec: codec)
+        cases.append([
+          "input": ["kind": "seal", "nonce": Int(nonce), "name": own],
+          "expected": named.base64EncodedString(),
+        ])
+        var trials: [(String, Data)] = [("named", named), ("first envelope", first)]
+        for index in [0, 7, 8, 20, named.count - 1] {
+          var changed = named
+          changed[index] ^= 0x01
+          trials.append(("named byte \(index)", changed))
+        }
+        for length in [8, 19, 20, 35, 36] {
+          trials.append(("named cut \(length)", named.prefix(length)))
+        }
+        for (label, data) in trials {
+          for (nameLabel, name) in names {
+            cases.append([
+              "input": [
+                "kind": "open", "label": label + " · " + nameLabel,
+                "bytes": data.base64EncodedString(), "name": name.map { $0 as Any } ?? NSNull(),
+              ],
+              "expected": opened(data, name),
+            ])
+          }
+        }
+      }
+      try VectorFile.check("CoreSync/sealed-named", cases: cases)
+    }
   }
 
   /// The stand-in cipher of the sealed-codec tests: a keystream from FNV-1a over key, nonce and
@@ -1073,24 +1135,35 @@
       return Array(out.prefix(count))
     }
 
-    private func tag(key: Data, nonce: Data, cipher: [UInt8]) -> [UInt8] {
-      let a = mix(Array(key) + Array(nonce) + cipher)
-      let b = mix(cipher + Array(nonce) + Array(key))
+    /// Associated data goes after the nonce and after the key: without any, the tag of before.
+    private func tag(key: Data, nonce: Data, aad: Data, cipher: [UInt8]) -> [UInt8] {
+      let a = mix(Array(key) + Array(nonce) + Array(aad) + cipher)
+      let b = mix(cipher + Array(nonce) + Array(key) + Array(aad))
       return withUnsafeBytes(of: a.littleEndian) { Array($0) }
         + withUnsafeBytes(of: b.littleEndian) { Array($0) }
     }
 
     func seal(plaintext: Data, key: Data, nonce: Data) throws -> Data {
-      let s = stream(plaintext.count, key: key, nonce: nonce)
-      let c = zip(Array(plaintext), s).map { $0 ^ $1 }
-      return Data(c + tag(key: key, nonce: nonce, cipher: c))
+      try seal(plaintext: plaintext, key: key, nonce: nonce, authenticating: Data())
     }
 
     func open(sealed: Data, key: Data, nonce: Data) throws -> Data {
+      try open(sealed: sealed, key: key, nonce: nonce, authenticating: Data())
+    }
+
+    func seal(plaintext: Data, key: Data, nonce: Data, authenticating aad: Data) throws -> Data {
+      let s = stream(plaintext.count, key: key, nonce: nonce)
+      let c = zip(Array(plaintext), s).map { $0 ^ $1 }
+      return Data(c + tag(key: key, nonce: nonce, aad: aad, cipher: c))
+    }
+
+    func open(sealed: Data, key: Data, nonce: Data, authenticating aad: Data) throws -> Data {
       let all = Array(sealed)
       guard all.count >= 16 else { throw Refused() }
       let c = Array(all.dropLast(16))
-      guard Array(all.suffix(16)) == tag(key: key, nonce: nonce, cipher: c) else { throw Refused() }
+      guard Array(all.suffix(16)) == tag(key: key, nonce: nonce, aad: aad, cipher: c) else {
+        throw Refused()
+      }
       let s = stream(c.count, key: key, nonce: nonce)
       return Data(zip(c, s).map { $0 ^ $1 })
     }

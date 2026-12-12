@@ -20,7 +20,8 @@ extension ResolvedRecord {
   ///
   /// A delete against an edit is no choice of the owner: the later of the two stands. A delete
   /// that is the winner was made after every edit made apart from it, so the row stays deleted
-  /// and those edits are only history; an edit that is the winner was made after the deletes
+  /// and those edits go to the trash with it (`keptEdits`); an edit that is the winner was made
+  /// after the deletes
   /// made apart from it, so it brings the row back. Two edits made apart still wait (0518).
   public var contested: [RecordVersion] {
     guard winner.op != .deleted else { return [] }
@@ -29,6 +30,32 @@ extension ResolvedRecord {
 
   /// The versions nothing builds on that still count: the winner and the contested ones.
   public var heads: [RecordVersion] { [winner] + contested }
+
+  /// Edits made apart that a winning delete overruled, latest first. They are not lost: the
+  /// row goes to the trash with the latest of them (`storedFields`), and every device keeps
+  /// them as versions of the row (answer to question 138, В).
+  public var keptEdits: [RecordVersion] {
+    guard winner.op == .deleted else { return [] }
+    return conflicts.filter { $0.op != .deleted }
+  }
+
+  /// The row as a device keeps it: the winner's fields, except that a row deleted against an
+  /// edit made apart keeps that edit under the delete's deletion mark — in the trash, deleted,
+  /// and brought back whole. A row deleted for good (no fields) stays gone: its edit lives on
+  /// as a version only. Every device works this out the same from the same versions.
+  public var storedFields: [String: SyncValue] {
+    guard let kept = keptEdits.first, !winner.fields.isEmpty, !kept.fields.isEmpty else {
+      return winner.fields
+    }
+    var fields = kept.fields
+    for name in Self.deletionMarks where winner.fields[name] != nil {
+      fields[name] = winner.fields[name]
+    }
+    return fields
+  }
+
+  /// The columns that say a row is deleted (soft delete); a delete keeps them over the edit.
+  static let deletionMarks = ["deleted_at"]
 
   public func disposition(ownDeviceId: String) -> SyncDisposition {
     let heads = self.heads

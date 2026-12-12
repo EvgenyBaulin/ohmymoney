@@ -3,7 +3,7 @@
 //! `aes-gcm`), checked against the published GCM vectors, and keeps the seam so a test can put a
 //! stand-in in its place.
 
-use aes_gcm::aead::{Aead, KeyInit};
+use aes_gcm::aead::{Aead, KeyInit, Payload};
 use aes_gcm::{Aes256Gcm, Key, Nonce};
 use core_kit::{ArchiveProblem, CoreError};
 
@@ -26,6 +26,28 @@ pub enum CipherError {
 pub trait ArchiveCipher {
     fn seal(&self, plaintext: &[u8], key: &[u8], nonce: &[u8]) -> Result<Vec<u8>, CipherError>;
     fn open(&self, sealed: &[u8], key: &[u8], nonce: &[u8]) -> Result<Vec<u8>, CipherError>;
+
+    /// The same with associated data: bytes the tag covers without being in the ciphertext (the
+    /// name of a journal file). A cipher written before associated data refuses any.
+    fn seal_authenticating(
+        &self,
+        plaintext: &[u8],
+        key: &[u8],
+        nonce: &[u8],
+        aad: &[u8],
+    ) -> Result<Vec<u8>, CipherError> {
+        if !aad.is_empty() {
+            return Err(CipherError::Other("associated data unsupported".into()));
+        }
+        self.seal(plaintext, key, nonce)
+    }
+
+    fn open_authenticating(&self, sealed: &[u8], key: &[u8], nonce: &[u8], aad: &[u8]) -> Result<Vec<u8>, CipherError> {
+        if !aad.is_empty() {
+            return Err(CipherError::Other("associated data unsupported".into()));
+        }
+        self.open(sealed, key, nonce)
+    }
 }
 
 /// AES-256-GCM with a 96-bit nonce and a 128-bit tag, no associated data: the cipher of the
@@ -54,6 +76,29 @@ impl ArchiveCipher for Aes256GcmCipher {
         }
         let cipher = Self::cipher(key, nonce)?;
         cipher.decrypt(Nonce::from_slice(nonce), sealed).map_err(|_| CipherError::AuthenticationFailed)
+    }
+
+    fn seal_authenticating(
+        &self,
+        plaintext: &[u8],
+        key: &[u8],
+        nonce: &[u8],
+        aad: &[u8],
+    ) -> Result<Vec<u8>, CipherError> {
+        let cipher = Self::cipher(key, nonce)?;
+        cipher
+            .encrypt(Nonce::from_slice(nonce), Payload { msg: plaintext, aad })
+            .map_err(|_| CipherError::BadParameters)
+    }
+
+    fn open_authenticating(&self, sealed: &[u8], key: &[u8], nonce: &[u8], aad: &[u8]) -> Result<Vec<u8>, CipherError> {
+        if sealed.len() < TAG_BYTE_COUNT {
+            return Err(CipherError::SealedTooShort);
+        }
+        let cipher = Self::cipher(key, nonce)?;
+        cipher
+            .decrypt(Nonce::from_slice(nonce), Payload { msg: sealed, aad })
+            .map_err(|_| CipherError::AuthenticationFailed)
     }
 }
 

@@ -153,27 +153,48 @@ impl FakeCipher {
         out
     }
 
-    fn tag(key: &[u8], nonce: &[u8], cipher: &[u8]) -> Vec<u8> {
-        let a = Self::mix(&[key, nonce, cipher].concat());
-        let b = Self::mix(&[cipher, nonce, key].concat());
+    /// Associated data goes after the nonce and after the key: without any, the tag of before.
+    fn tag(key: &[u8], nonce: &[u8], aad: &[u8], cipher: &[u8]) -> Vec<u8> {
+        let a = Self::mix(&[key, nonce, aad, cipher].concat());
+        let b = Self::mix(&[cipher, nonce, key, aad].concat());
         [a.to_le_bytes(), b.to_le_bytes()].concat()
     }
 }
 
 impl core_archive::ArchiveCipher for FakeCipher {
     fn seal(&self, plaintext: &[u8], key: &[u8], nonce: &[u8]) -> Result<Vec<u8>, core_archive::CipherError> {
-        let s = Self::stream(plaintext.len(), key, nonce);
-        let c: Vec<u8> = plaintext.iter().zip(s).map(|(p, k)| p ^ k).collect();
-        let tag = Self::tag(key, nonce, &c);
-        Ok([c, tag].concat())
+        self.seal_authenticating(plaintext, key, nonce, &[])
     }
 
     fn open(&self, sealed: &[u8], key: &[u8], nonce: &[u8]) -> Result<Vec<u8>, core_archive::CipherError> {
+        self.open_authenticating(sealed, key, nonce, &[])
+    }
+
+    fn seal_authenticating(
+        &self,
+        plaintext: &[u8],
+        key: &[u8],
+        nonce: &[u8],
+        aad: &[u8],
+    ) -> Result<Vec<u8>, core_archive::CipherError> {
+        let s = Self::stream(plaintext.len(), key, nonce);
+        let c: Vec<u8> = plaintext.iter().zip(s).map(|(p, k)| p ^ k).collect();
+        let tag = Self::tag(key, nonce, aad, &c);
+        Ok([c, tag].concat())
+    }
+
+    fn open_authenticating(
+        &self,
+        sealed: &[u8],
+        key: &[u8],
+        nonce: &[u8],
+        aad: &[u8],
+    ) -> Result<Vec<u8>, core_archive::CipherError> {
         if sealed.len() < 16 {
             return Err(core_archive::CipherError::SealedTooShort);
         }
         let (c, tag) = sealed.split_at(sealed.len() - 16);
-        if tag != Self::tag(key, nonce, c).as_slice() {
+        if tag != Self::tag(key, nonce, aad, c).as_slice() {
             return Err(core_archive::CipherError::AuthenticationFailed);
         }
         let s = Self::stream(c.len(), key, nonce);
