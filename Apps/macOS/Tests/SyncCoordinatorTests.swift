@@ -111,17 +111,10 @@ final class SyncCoordinatorTests: XCTestCase {
     await receiver.syncNow()
     XCTAssertTrue(sender.keptEdits.isEmpty && KeptEditRow.rows(sender.keptEdits).isEmpty)
 
-    // The phone edits offline at 10:05; the Mac deletes at 10:09 and sends first.
+    // The phone edits offline; the Mac deletes later (the exchange keeps seconds) and sends first.
     try setNote("synthetic edited", id: saved.id, stack: phone)
-    try phone.writer.write {
-      try $0.execute(sql: "UPDATE sync_outbox SET at = '2026-11-01T10:05:00Z'")
-    }
-    try mac.writer.write {
-      try $0.execute(
-        sql: "UPDATE transactions SET deleted_at = '2026-11-01 10:09:00.000' WHERE id = ?",
-        arguments: [saved.id.uuidString])
-      try $0.execute(sql: "UPDATE sync_outbox SET at = '2026-11-01T10:09:00Z'")
-    }
+    try await Task.sleep(for: .milliseconds(2_100))
+    _ = try TransactionRepository(writer: mac.writer).softDelete(id: saved.id)
     await sender.syncNow()
     await receiver.syncNow()
     await sender.syncNow()
