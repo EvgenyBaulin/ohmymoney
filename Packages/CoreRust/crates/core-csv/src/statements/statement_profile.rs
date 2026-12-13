@@ -209,7 +209,7 @@ fn person_in_pattern() -> String {
 
 /// The profiles the app knows, in the order they are tried.
 pub fn all() -> Vec<StatementProfile> {
-    vec![vtb_csv(), raiffeisen_csv(), tbank_csv(), tbank_pdf(), alfa_table()]
+    vec![vtb_csv(), raiffeisen_csv(), tbank_csv(), tbank_pdf(), alfa_table(), raiffeisen_pdf()]
 }
 
 /// Alfa-Bank account statement as a table (`.xlsx` or CSV). Written from the public column names
@@ -646,4 +646,25 @@ pub fn tbank_pdf() -> StatementProfile {
             rule("tb-card-credit", r#"^([^А-Яа-яЁё]+)$"#, StatementOperationKind::CardCredit, &["merchant"], Dir::Income, CardCondition::Present),
         ],
     }
+}
+
+/// The same wording rules as the CSV, with amount anchors instead of delimited rows.
+pub fn raiffeisen_pdf() -> StatementProfile {
+    let mut profile = raiffeisen_csv();
+    profile.id = "raiffeisen-pdf-v1".into();
+    profile.layout = Layout::PdfText {
+        layout: StatementPdfTextLayout {
+            signature_fragments: vec![r#"СПРАВКА ОБ ОПЕРАЦИЯХ ПО СЧЕТУ"#.into(), r#"ДАТА ОПЕРАЦИИ"#.into(), r#"НОМЕР"#.into(), r#"СУММА В ВАЛЮТЕ"#.into(), r#"ДЕТАЛИ ОПЕРАЦИИ"#.into(), r#"ВЫПОЛНЕНА БАНКОМ"#.into(), r#"ДОКУМЕНТА"#.into(), r#"ОПЕРАЦИИ"#.into(), r#"СЧЕТА"#.into(), r#"КАРТЫ"#.into()],
+            skip_patterns: vec![r#"^Справка об операциях по счету"#.into(), r#"^Дата выдачи:"#.into(), r#"^Период:"#.into(), r#"^Дата операции\s+Номер"#.into(), r#"^Выполнена банком\s+документа"#.into(), r#"^Продолжение на следующей странице"#.into(), r#"^Стр\.\s*\d+\s+из\s+\d+"#.into()],
+            row_pattern: r#"^(.*?)\s*([+\-−–]\s*\d[\d\s  ]*,\d{2})\s*₽(?:\s+([+\-−–]\s*\d[\d\s  ]*,\d{2})\s*₽)?(?:\s+(?!\*\d{4}\s*$)(.*?))?(?:\s+\*(\d{4}))?\s*$"#.into(),
+            time_pattern: r#"^(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2})(?:\s+(.*))?$"#.into(),
+            contract_pattern: r#"(?!)"#.into(),
+            account_pattern: r#"Номер счета:\s*([\d ]*\d)"#.into(),
+            opened_pattern: r#"(?!)"#.into(),
+            period_pattern: r#"Период:\s*с\s+(\d{2}\.\d{2}\.\d{4})\s+по\s+(\d{2}\.\d{2}\.\d{4})"#.into(),
+            footer_income_pattern: r#"^Всего поступлений\s+([+\-−–]?\s*\d[\d\s  ]*,\d{2})"#.into(),
+            footer_expense_pattern: r#"^Всего расходов\s+([+\-−–]?\s*\d[\d\s  ]*,\d{2})"#.into(),
+        },
+    };
+    profile
 }

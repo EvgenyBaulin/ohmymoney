@@ -360,6 +360,9 @@ enum StatementPDFTextParser {
   static func parse(
     lines: [String], profile: StatementProfile, layout: StatementPDFTextLayout
   ) -> StatementParseResult {
+    if profile.id == StatementProfiles.raiffeisenPDF.id {
+      return StatementRaiffeisenPDFParser.parse(lines: lines, profile: profile, layout: layout)
+    }
     func regex(_ pattern: String) -> NSRegularExpression? {
       try? NSRegularExpression(pattern: pattern, options: [])
     }
@@ -523,6 +526,13 @@ enum StatementPDFTextParser {
       result.operations.append(operation)
     }
 
+    appendChecks(to: &result)
+    return result
+  }
+
+  /// Shared by both PDF layouts, including the blocking check consumed by the import UI.
+  static func appendChecks(to result: inout StatementParseResult) {
+    let header = result.header
     // The foot of the statement is the check of the text itself: what the lines add up to
     // must be what the bank printed, to the cent. A foot that is missing counts as failed.
     if let footerIncome = header.footerIncome, let footerExpense = header.footerExpense {
@@ -544,6 +554,5 @@ enum StatementPDFTextParser {
         StatementCheck(
           kind: .datesInPeriod, passed: outside == 0, blocking: false, violations: outside))
     }
-    return result
   }
 }

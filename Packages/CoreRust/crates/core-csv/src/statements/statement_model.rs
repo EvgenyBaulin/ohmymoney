@@ -319,9 +319,14 @@ pub struct StatementParseResult {
 }
 
 impl StatementParseResult {
-    /// A blocking check that failed stops the import, except footer totals kept for later review.
+    /// Raiffeisen PDF totals must reconcile before import. Existing formats allow a totals
+    /// discrepancy for review.
     pub fn is_importable(&self) -> bool {
-        !self.checks.iter().any(|c| c.blocking && !c.passed && c.kind != StatementCheckKind::FooterTotals)
+        !self.checks.iter().any(|c| {
+            c.blocking
+                && !c.passed
+                && (c.kind != StatementCheckKind::FooterTotals || self.profile_id == "raiffeisen-pdf-v1")
+        })
     }
 
     pub fn unparsed_sum(&self) -> AmountE4 {

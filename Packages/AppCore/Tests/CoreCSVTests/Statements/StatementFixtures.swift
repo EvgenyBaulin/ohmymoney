@@ -256,4 +256,111 @@ enum StatementFixtures {
     lines += tbankPageBreak
     return lines
   }
+  /// Entirely invented Raiffeisen PDF text, including the phone and account references.
+  static func raiffeisenPDFLines(pageBreak: Bool = false) -> [String] {
+    var lines = """
+      Справка об операциях по счету
+      Дата выдачи: 07.05.2026 года в 10:15 МСК
+      Период: с 01.05.2026 по 07.05.2026
+      Клиент: Синтетический Клиент
+      Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер
+      Выполнена банком    документа    операции    счета    карты
+          Телефон получателя 79990002233 Сообщение
+      06.05.2026 17:42    Идентификатор операции СБП
+          ZP1111111AAA0042    - 1 204,50 ₽    - 1 204,50 ₽
+      06.05.2026    B111222333444555A0B11111111111142 Банк
+          получателя Банк Спутник
+      06.05.2026 11:24
+          ZR1111111BBB0043    - 715,25 ₽    - 715,25 ₽    SAMPLE ORBIT CAFE    *4242
+      В обработке 1
+      06.05.2026 11:20
+          + 3 500,00 ₽    + 3 500,00 ₽    Лунов Тестович Ф На счет: *5550042
+      06.05.2026
+          Сервис Звезда Оплата услуг Сервис Звезда
+      05.05.2026 08:30    Оплата услуг Со счета: *5550042
+          ZP1111111CCC0044    - 800,00 ₽    - 800,00 ₽
+      05.05.2026
+      Продолжение на следующей странице    Стр. 1 из 2
+      Дата выдачи: 07.05.2026 года в 10:15 МСК Номер счета:    40817 810 0 0000 0000042
+          Всего поступлений    + 3 500,00 ₽
+          Всего расходов    - 2 719,75 ₽
+      """.components(separatedBy: "\n")
+    if pageBreak {
+      let position = lines.firstIndex { $0.contains("получателя Банк Спутник") }!
+      lines.insert(
+        contentsOf: [
+          "Продолжение на следующей странице    Стр. 1 из 2",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК Номер счета: 40817 810 0 0000 0000042",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+        ], at: position)
+    }
+    return lines
+  }
+
+  /// The bank's own file, read from the page geometry: rows parted by blank lines, the executed
+  /// date (or «В обработке N») in front of the amounts, the moment one or two lines above,
+  /// a description wrapped around both. All values are made up.
+  static func raiffeisenPDFRowsAtGaps() -> [String] {
+    [
+      "Справка об операциях по счету",
+      "Период: с 01.03.2026 по 05.03.2026",
+      "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+      "Выполнена банком    документа    операции    счета    карты",
+      "",
+      "Телефон получателя 79990001122 Сообщение",
+      "04.03.2026 18:23    Идентификатор операции СБП",
+      "05.03.2026    ZP0000000AAA0001    - 2 301,00 ₽    - 2 301,00 ₽    B000111222333444A0B00000000000001 Банк",
+      "получателя Банк Лун",
+      "",
+      "04.03.2026 13:04",
+      "В обработке 1    ZR0000000BBB0002    - 640,00 ₽    - 640,00 ₽    COFFEE MOON    *1234",
+      "",
+      "Иван Петрович С Перевод денежных",
+      "04.03.2026 13:00",
+      "средств На счет:",
+      "05.03.2026    + 2 000,00 ₽    + 2 000,00 ₽    *5550001",
+      "",
+      "03.03.2026 09:10    Оплата штрафа по постановлению",
+      "04.03.2026    ZP0000000CCC0003    - 1 000,00 ₽    - 1 000,00 ₽    от",
+      "01.02.2026 Со счета: *5550001",
+      "Продолжение на следующей странице    Стр. 1 из 2",
+      "Дата выдачи: 05.03.2026 года в 10:15 МСК Номер счета:    40817 810 0 0000 0000001",
+      "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+      "Выполнена банком    документа    операции    счета    карты",
+      "",
+      "02.03.2026 10:00    рублевый перевод,номер счета отправителя-",
+      "03.03.2026    ZR0000000DDD0004    + 500,00 ₽    + 500,00 ₽    40702810000000000001 На счет: *5550001",
+      "",
+      "    Всего поступлений    + 2 500,00 ₽",
+      "    Всего расходов    - 3 941,00 ₽",
+    ]
+  }
+
+  static func raiffeisenPDFCentredCardLines() -> [String] {
+    var lines = raiffeisenPDFLines()
+    let anchor = lines.firstIndex { $0.contains("ZR1111111BBB0043") }!
+    lines[anchor] = lines[anchor].replacingOccurrences(of: "    SAMPLE ORBIT CAFE", with: "")
+    let datetime = lines.firstIndex { $0 == "06.05.2026 11:24" }!
+    lines.insert("    SAMPLE ORBIT CAFE", at: datetime)
+    return lines
+  }
+
+  /// The free-standing description is equidistant from the two anchors and above the
+  /// next datetime. The continuation rule must run before the ordinary tie-break.
+  static func raiffeisenPDFDescriptionLines(
+    firstPart: String, continuation: String, secondPart: String = "SAMPLE SECOND"
+  ) -> [String] {
+    Array(raiffeisenPDFLines().prefix(6)) + [
+      "06.05.2026 10:00",
+      "DOC-FIRST - 10,00 ₽ - 10,00 ₽ \(firstPart) *4242",
+      "06.05.2026",
+      continuation,
+      "06.05.2026 09:00",
+      "DOC-SECOND - 20,00 ₽ - 20,00 ₽ \(secondPart) *4343",
+      "06.05.2026",
+      "Всего поступлений + 0,00 ₽", "Всего расходов - 30,00 ₽",
+    ]
+  }
+
 }
