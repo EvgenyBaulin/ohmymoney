@@ -127,6 +127,57 @@ struct SyncTrashTests {
     #expect(try mac.books() == phone.books())
   }
 
+  /// A valuation the owner deleted on its own, in the same second as the asset after it, did
+  /// not go with the asset's delete: bringing the asset back (its edit was kept) brings back
+  /// the valuation the delete took along, and not that one.
+  @Test func aValuationDeletedOnItsOwnStaysGoneWhenTheAssetComesBack() throws {
+    let mac = try TestDevice("mac")
+    let phone = try TestDevice("phone")
+    let folder = InMemoryFolder()
+    try mac.sql(
+      """
+      INSERT INTO assets (id, name, kind) VALUES ('flat', 'Synthetic flat', 'realty');
+      INSERT INTO asset_valuations (id, asset_id, day, value_e4)
+      VALUES ('v1', 'flat', '2026-10-01', 100000000), ('v2', 'flat', '2026-09-01', 90000000);
+      """)
+    try mac.stamp("2026-11-01T10:00:00Z")
+    _ = try mac.exchange.exchange(with: folder)
+    _ = try phone.exchange.exchange(with: folder)
+
+    try phone.sql("UPDATE assets SET name = 'Synthetic flat, renamed' WHERE id = 'flat'")
+    try phone.stamp("2026-11-01T10:05:00Z")
+    // One second on the Mac: the valuation on its own, then the asset (taking the other).
+    try mac.sql("DELETE FROM asset_valuations WHERE id = 'v2'")
+    try mac.sql("DELETE FROM assets WHERE id = 'flat'")
+    try mac.stamp("2026-11-01T10:09:00Z")
+    _ = try mac.exchange.exchange(with: folder)
+    _ = try phone.exchange.exchange(with: folder)
+    _ = try mac.exchange.exchange(with: folder)
+
+    let flat = RecordKey(table: "assets", uuid: "flat")
+    for device in [mac, phone] {
+      #expect(try device.count("assets") == 0)
+      #expect(try device.count("asset_valuations") == 0)
+      #expect(try device.exchange.keptEdits().map(\.key) == [flat])
+      // What the delete took along is noted only until it is in a file.
+      let notes = try device.stack.writer.read {
+        try Int.fetchOne($0, sql: "SELECT COUNT(*) FROM sync_meta WHERE key LIKE 'cascade:%'")
+      }
+      #expect(notes == 0)
+    }
+
+    try phone.exchange.restoreKept(flat)
+    _ = try phone.exchange.exchange(with: folder)
+    _ = try mac.exchange.exchange(with: folder)
+    for device in [mac, phone] {
+      #expect(try device.count("assets") == 1)
+      #expect(try value(device, "v1") == 100_000_000, "the delete took it along")
+      #expect(try value(device, "v2") == nil, "deleted on its own, it stays deleted")
+      #expect(try device.exchange.keptEdits().isEmpty)
+    }
+    #expect(try mac.books() == phone.books())
+  }
+
   /// Random edits on one device and deletes on the other, exchanged in a random order: the two
   /// devices always end with the same books, and every edit a delete overruled is kept.
   @Test(arguments: [3, 17, 138, 2026])

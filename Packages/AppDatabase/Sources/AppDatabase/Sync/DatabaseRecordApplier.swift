@@ -123,6 +123,8 @@ final class DatabaseRecordApplier: RecordApplier, @unchecked Sendable {
         }
       }
       try db.execute(sql: "DELETE FROM sync_outbox WHERE seq > ?", arguments: [marker])
+      // What this batch's deletes took along is no change of this device.
+      try SyncCascadeMarks.forgetSettled(db)
       return batch
     }
     lock.withLock {
