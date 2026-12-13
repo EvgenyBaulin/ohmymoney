@@ -3330,6 +3330,1696 @@
         ],
         "name" : "blank_lines"
       }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : "40817810000000000042",
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "27197500",
+          "footer_income" : "35000000",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-12045000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-12045000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : "Банк Спутник",
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : "79990002233"
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Телефон получателя 79990002233 Сообщение Идентификатор операции СБП B111222333444555A0B11111111111142 Банк получателя Банк Спутник",
+            "document" : "ZP1111111AAA0042",
+            "fee_amount" : null,
+            "kind" : "sbpTransferOut",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 1062,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-7152500",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-7152500",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE ORBIT CAFE",
+            "document" : "ZR1111111BBB0043",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE ORBIT CAFE",
+            "message" : null,
+            "minute" : 684,
+            "posted_on" : null,
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "pending"
+          },
+          {
+            "account_amount" : "35000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "35000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : "Лунов Тестович Ф",
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Лунов Тестович Ф На счет: *5550042",
+            "document" : null,
+            "fee_amount" : null,
+            "kind" : "personTransferIn",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 680,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 2,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-8000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-8000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-05",
+            "description" : "Сервис Звезда Оплата услуг Сервис Звезда Оплата услуг Со счета: *5550042",
+            "document" : "ZP1111111CCC0044",
+            "fee_amount" : null,
+            "kind" : "servicePayment",
+            "mcc" : null,
+            "merchant" : "Сервис Звезда Оплата услуг",
+            "message" : null,
+            "minute" : 510,
+            "posted_on" : "2026-05-05",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 3,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "    Телефон получателя 79990002233 Сообщение",
+          "06.05.2026 17:42    Идентификатор операции СБП",
+          "    ZP1111111AAA0042    - 1 204,50 ₽    - 1 204,50 ₽",
+          "06.05.2026    B111222333444555A0B11111111111142 Банк",
+          "    получателя Банк Спутник",
+          "06.05.2026 11:24",
+          "    ZR1111111BBB0043    - 715,25 ₽    - 715,25 ₽    SAMPLE ORBIT CAFE    *4242",
+          "В обработке 1",
+          "06.05.2026 11:20",
+          "    + 3 500,00 ₽    + 3 500,00 ₽    Лунов Тестович Ф На счет: *5550042",
+          "06.05.2026",
+          "    Сервис Звезда Оплата услуг Сервис Звезда",
+          "05.05.2026 08:30    Оплата услуг Со счета: *5550042",
+          "    ZP1111111CCC0044    - 800,00 ₽    - 800,00 ₽",
+          "05.05.2026",
+          "Продолжение на следующей странице    Стр. 1 из 2",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК Номер счета:    40817 810 0 0000 0000042",
+          "    Всего поступлений    + 3 500,00 ₽",
+          "    Всего расходов    - 2 719,75 ₽"
+        ],
+        "name" : "raiffeisen_pdf"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : "40817810000000000042",
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "27197500",
+          "footer_income" : "35000000",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-12045000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-12045000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : "Банк Спутник",
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : "79990002233"
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Телефон получателя 79990002233 Сообщение Идентификатор операции СБП B111222333444555A0B11111111111142 Банк получателя Банк Спутник",
+            "document" : "ZP1111111AAA0042",
+            "fee_amount" : null,
+            "kind" : "sbpTransferOut",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 1062,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-7152500",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-7152500",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE ORBIT CAFE",
+            "document" : "ZR1111111BBB0043",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE ORBIT CAFE",
+            "message" : null,
+            "minute" : 684,
+            "posted_on" : null,
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "pending"
+          },
+          {
+            "account_amount" : "35000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "35000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : "Лунов Тестович Ф",
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Лунов Тестович Ф На счет: *5550042",
+            "document" : null,
+            "fee_amount" : null,
+            "kind" : "personTransferIn",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 680,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 2,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-8000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-8000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-05",
+            "description" : "Сервис Звезда Оплата услуг Сервис Звезда Оплата услуг Со счета: *5550042",
+            "document" : "ZP1111111CCC0044",
+            "fee_amount" : null,
+            "kind" : "servicePayment",
+            "mcc" : null,
+            "merchant" : "Сервис Звезда Оплата услуг",
+            "message" : null,
+            "minute" : 510,
+            "posted_on" : "2026-05-05",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 3,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "    Телефон получателя 79990002233 Сообщение",
+          "06.05.2026 17:42    Идентификатор операции СБП",
+          "    ZP1111111AAA0042    - 1 204,50 ₽    - 1 204,50 ₽",
+          "06.05.2026    B111222333444555A0B11111111111142 Банк",
+          "Продолжение на следующей странице    Стр. 1 из 2",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК Номер счета: 40817 810 0 0000 0000042",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "    получателя Банк Спутник",
+          "06.05.2026 11:24",
+          "    ZR1111111BBB0043    - 715,25 ₽    - 715,25 ₽    SAMPLE ORBIT CAFE    *4242",
+          "В обработке 1",
+          "06.05.2026 11:20",
+          "    + 3 500,00 ₽    + 3 500,00 ₽    Лунов Тестович Ф На счет: *5550042",
+          "06.05.2026",
+          "    Сервис Звезда Оплата услуг Сервис Звезда",
+          "05.05.2026 08:30    Оплата услуг Со счета: *5550042",
+          "    ZP1111111CCC0044    - 800,00 ₽    - 800,00 ₽",
+          "05.05.2026",
+          "Продолжение на следующей странице    Стр. 1 из 2",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК Номер счета:    40817 810 0 0000 0000042",
+          "    Всего поступлений    + 3 500,00 ₽",
+          "    Всего расходов    - 2 719,75 ₽"
+        ],
+        "name" : "raiffeisen_pdf_page_break"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "7152500",
+            "missing_income" : "0",
+            "passed" : false,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : "40817810000000000042",
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "27197500",
+          "footer_income" : "35000000",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : false,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-12045000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-12045000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : "Банк Спутник",
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : "79990002233"
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Телефон получателя 79990002233 Сообщение Идентификатор операции СБП B111222333444555A0B11111111111142 Банк получателя Банк Спутник",
+            "document" : "ZP1111111AAA0042",
+            "fee_amount" : null,
+            "kind" : "sbpTransferOut",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 1062,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "35000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "35000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : "Лунов Тестович Ф",
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Лунов Тестович Ф На счет: *5550042",
+            "document" : null,
+            "fee_amount" : null,
+            "kind" : "personTransferIn",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 680,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-8000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-8000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-05",
+            "description" : "Сервис Звезда Оплата услуг Сервис Звезда Оплата услуг Со счета: *5550042",
+            "document" : "ZP1111111CCC0044",
+            "fee_amount" : null,
+            "kind" : "servicePayment",
+            "mcc" : null,
+            "merchant" : "Сервис Звезда Оплата услуг",
+            "message" : null,
+            "minute" : 510,
+            "posted_on" : "2026-05-05",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 2,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "    Телефон получателя 79990002233 Сообщение",
+          "06.05.2026 17:42    Идентификатор операции СБП",
+          "    ZP1111111AAA0042    - 1 204,50 ₽    - 1 204,50 ₽",
+          "06.05.2026    B111222333444555A0B11111111111142 Банк",
+          "    получателя Банк Спутник",
+          "06.05.2026 11:24",
+          "В обработке 1",
+          "06.05.2026 11:20",
+          "    + 3 500,00 ₽    + 3 500,00 ₽    Лунов Тестович Ф На счет: *5550042",
+          "06.05.2026",
+          "    Сервис Звезда Оплата услуг Сервис Звезда",
+          "05.05.2026 08:30    Оплата услуг Со счета: *5550042",
+          "    ZP1111111CCC0044    - 800,00 ₽    - 800,00 ₽",
+          "05.05.2026",
+          "Продолжение на следующей странице    Стр. 1 из 2",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК Номер счета:    40817 810 0 0000 0000042",
+          "    Всего поступлений    + 3 500,00 ₽",
+          "    Всего расходов    - 2 719,75 ₽"
+        ],
+        "name" : "raiffeisen_pdf_missing_anchor"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : null,
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "300000",
+          "footer_income" : "0",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-100000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-100000",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE FIRST",
+            "document" : "DOC-FIRST",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE FIRST",
+            "message" : null,
+            "minute" : 600,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-200000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-200000",
+            "bank_category" : null,
+            "card_tail" : "4343",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE CENTRED CARD",
+            "document" : "DOC-SECOND",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE CENTRED CARD",
+            "message" : null,
+            "minute" : 540,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "06.05.2026 10:00",
+          "DOC-FIRST - 10,00 ₽ - 10,00 ₽ SAMPLE FIRST *4242",
+          "06.05.2026",
+          "SAMPLE CENTRED CARD",
+          "06.05.2026 09:00",
+          "DOC-SECOND - 20,00 ₽ - 20,00 ₽  *4343",
+          "06.05.2026",
+          "Всего поступлений + 0,00 ₽",
+          "Всего расходов - 30,00 ₽"
+        ],
+        "name" : "raiffeisen_pdf_centred_card"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : null,
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "300000",
+          "footer_income" : "0",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-100000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-100000",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE FIRST continued text",
+            "document" : "DOC-FIRST",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE FIRST continued text",
+            "message" : null,
+            "minute" : 600,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-200000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-200000",
+            "bank_category" : null,
+            "card_tail" : "4343",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE SECOND",
+            "document" : "DOC-SECOND",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE SECOND",
+            "message" : null,
+            "minute" : 540,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "06.05.2026 10:00",
+          "DOC-FIRST - 10,00 ₽ - 10,00 ₽ SAMPLE FIRST *4242",
+          "06.05.2026",
+          "continued text",
+          "06.05.2026 09:00",
+          "DOC-SECOND - 20,00 ₽ - 20,00 ₽ SAMPLE SECOND *4343",
+          "06.05.2026",
+          "Всего поступлений + 0,00 ₽",
+          "Всего расходов - 30,00 ₽"
+        ],
+        "name" : "raiffeisen_pdf_continuation_lowercase"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : null,
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "300000",
+          "footer_income" : "0",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-100000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-100000",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE Банк SYNTHETIC BANK",
+            "document" : "DOC-FIRST",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE Банк SYNTHETIC BANK",
+            "message" : null,
+            "minute" : 600,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-200000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-200000",
+            "bank_category" : null,
+            "card_tail" : "4343",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE SECOND",
+            "document" : "DOC-SECOND",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE SECOND",
+            "message" : null,
+            "minute" : 540,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "06.05.2026 10:00",
+          "DOC-FIRST - 10,00 ₽ - 10,00 ₽ SAMPLE Банк *4242",
+          "06.05.2026",
+          "SYNTHETIC BANK",
+          "06.05.2026 09:00",
+          "DOC-SECOND - 20,00 ₽ - 20,00 ₽ SAMPLE SECOND *4343",
+          "06.05.2026",
+          "Всего поступлений + 0,00 ₽",
+          "Всего расходов - 30,00 ₽"
+        ],
+        "name" : "raiffeisen_pdf_continuation_unfinished_word"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : null,
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "300000",
+          "footer_income" : "0",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-100000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-100000",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE FIRST - SYNTHETIC SUFFIX",
+            "document" : "DOC-FIRST",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE FIRST - SYNTHETIC SUFFIX",
+            "message" : null,
+            "minute" : 600,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-200000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-200000",
+            "bank_category" : null,
+            "card_tail" : "4343",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE SECOND",
+            "document" : "DOC-SECOND",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE SECOND",
+            "message" : null,
+            "minute" : 540,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "06.05.2026 10:00",
+          "DOC-FIRST - 10,00 ₽ - 10,00 ₽ SAMPLE FIRST - *4242",
+          "06.05.2026",
+          "SYNTHETIC SUFFIX",
+          "06.05.2026 09:00",
+          "DOC-SECOND - 20,00 ₽ - 20,00 ₽ SAMPLE SECOND *4343",
+          "06.05.2026",
+          "Всего поступлений + 0,00 ₽",
+          "Всего расходов - 30,00 ₽"
+        ],
+        "name" : "raiffeisen_pdf_continuation_hyphen"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : null,
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "300000",
+          "footer_income" : "0",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-100000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-100000",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE FIRST, SYNTHETIC SUFFIX",
+            "document" : "DOC-FIRST",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE FIRST, SYNTHETIC SUFFIX",
+            "message" : null,
+            "minute" : 600,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-200000",
+            "account_currency" : "RUB",
+            "account_ref" : "",
+            "amount" : "-200000",
+            "bank_category" : null,
+            "card_tail" : "4343",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE SECOND",
+            "document" : "DOC-SECOND",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE SECOND",
+            "message" : null,
+            "minute" : 540,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "06.05.2026 10:00",
+          "DOC-FIRST - 10,00 ₽ - 10,00 ₽ SAMPLE FIRST, *4242",
+          "06.05.2026",
+          "SYNTHETIC SUFFIX",
+          "06.05.2026 09:00",
+          "DOC-SECOND - 20,00 ₽ - 20,00 ₽ SAMPLE SECOND *4343",
+          "06.05.2026",
+          "Всего поступлений + 0,00 ₽",
+          "Всего расходов - 30,00 ₽"
+        ],
+        "name" : "raiffeisen_pdf_continuation_comma"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : "40817810000000000042",
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "27197500",
+          "footer_income" : "35000000",
+          "opened_on" : null,
+          "period_from" : "2026-05-01",
+          "period_to" : "2026-05-07",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-12045000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-12045000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : "Банк Спутник",
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : "79990002233"
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Телефон получателя 79990002233 Сообщение Идентификатор операции СБП B111222333444555A0B11111111111142 Банк получателя Банк Спутник",
+            "document" : "ZP1111111AAA0042",
+            "fee_amount" : null,
+            "kind" : "sbpTransferOut",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 1062,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-7152500",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-7152500",
+            "bank_category" : null,
+            "card_tail" : "4242",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "SAMPLE ORBIT CAFE",
+            "document" : "ZR1111111BBB0043",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "SAMPLE ORBIT CAFE",
+            "message" : null,
+            "minute" : 684,
+            "posted_on" : null,
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "pending"
+          },
+          {
+            "account_amount" : "35000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "35000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : "Лунов Тестович Ф",
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-06",
+            "description" : "Лунов Тестович Ф На счет: *5550042",
+            "document" : null,
+            "fee_amount" : null,
+            "kind" : "personTransferIn",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 680,
+            "posted_on" : "2026-05-06",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 2,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-8000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000042",
+            "amount" : "-8000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-05-05",
+            "description" : "Сервис Звезда Оплата услуг Сервис Звезда Оплата услуг Со счета: *5550042",
+            "document" : "ZP1111111CCC0044",
+            "fee_amount" : null,
+            "kind" : "servicePayment",
+            "mcc" : null,
+            "merchant" : "Сервис Звезда Оплата услуг",
+            "message" : null,
+            "minute" : 510,
+            "posted_on" : "2026-05-05",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 3,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК",
+          "Период: с 01.05.2026 по 07.05.2026",
+          "Клиент: Синтетический Клиент",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "    Телефон получателя 79990002233 Сообщение",
+          "06.05.2026 17:42    Идентификатор операции СБП",
+          "    ZP1111111AAA0042    - 1 204,50 ₽    - 1 204,50 ₽",
+          "06.05.2026    B111222333444555A0B11111111111142 Банк",
+          "    получателя Банк Спутник",
+          "    SAMPLE ORBIT CAFE",
+          "06.05.2026 11:24",
+          "    ZR1111111BBB0043    - 715,25 ₽    - 715,25 ₽    *4242",
+          "В обработке 1",
+          "06.05.2026 11:20",
+          "    + 3 500,00 ₽    + 3 500,00 ₽    Лунов Тестович Ф На счет: *5550042",
+          "06.05.2026",
+          "    Сервис Звезда Оплата услуг Сервис Звезда",
+          "05.05.2026 08:30    Оплата услуг Со счета: *5550042",
+          "    ZP1111111CCC0044    - 800,00 ₽    - 800,00 ₽",
+          "05.05.2026",
+          "Продолжение на следующей странице    Стр. 1 из 2",
+          "Дата выдачи: 07.05.2026 года в 10:15 МСК Номер счета:    40817 810 0 0000 0000042",
+          "    Всего поступлений    + 3 500,00 ₽",
+          "    Всего расходов    - 2 719,75 ₽"
+        ],
+        "name" : "raiffeisen_pdf_sbp_and_centred_card"
+      }
+    },
+    {
+      "expected" : {
+        "checks" : [
+          {
+            "blocking" : true,
+            "kind" : "footerTotals",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          },
+          {
+            "blocking" : false,
+            "kind" : "datesInPeriod",
+            "missing_expense" : "0",
+            "missing_income" : "0",
+            "passed" : true,
+            "violations" : 0
+          }
+        ],
+        "declined" : [
+
+        ],
+        "header" : {
+          "account_number" : "40817810000000000001",
+          "balance_currency" : null,
+          "closing_balance" : null,
+          "contract_number" : null,
+          "footer_expense" : "39410000",
+          "footer_income" : "25000000",
+          "opened_on" : null,
+          "period_from" : "2026-03-01",
+          "period_to" : "2026-03-05",
+          "product_name" : null
+        },
+        "importable" : true,
+        "legacy_encoding" : false,
+        "operations" : [
+          {
+            "account_amount" : "-23010000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000001",
+            "amount" : "-23010000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : "Банк Лун",
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : "79990001122"
+            },
+            "currency" : "RUB",
+            "day" : "2026-03-04",
+            "description" : "Телефон получателя 79990001122 Сообщение Идентификатор операции СБП B000111222333444A0B00000000000001 Банк получателя Банк Лун",
+            "document" : "ZP0000000AAA0001",
+            "fee_amount" : null,
+            "kind" : "sbpTransferOut",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 1103,
+            "posted_on" : "2026-03-05",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 0,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-6400000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000001",
+            "amount" : "-6400000",
+            "bank_category" : null,
+            "card_tail" : "1234",
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-03-04",
+            "description" : "COFFEE MOON",
+            "document" : "ZR0000000BBB0002",
+            "fee_amount" : null,
+            "kind" : "purchase",
+            "mcc" : null,
+            "merchant" : "COFFEE MOON",
+            "message" : null,
+            "minute" : 784,
+            "posted_on" : null,
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 1,
+            "status" : "pending"
+          },
+          {
+            "account_amount" : "20000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000001",
+            "amount" : "20000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : "Иван Петрович С",
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-03-04",
+            "description" : "Иван Петрович С Перевод денежных средств На счет: *5550001",
+            "document" : null,
+            "fee_amount" : null,
+            "kind" : "personTransferIn",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : "Перевод денежных средств",
+            "minute" : 780,
+            "posted_on" : "2026-03-05",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 2,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "-10000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000001",
+            "amount" : "-10000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-03-03",
+            "description" : "Оплата штрафа по постановлению от 01.02.2026 Со счета: *5550001",
+            "document" : "ZP0000000CCC0003",
+            "fee_amount" : null,
+            "kind" : "servicePayment",
+            "mcc" : null,
+            "merchant" : "Оплата штрафа по постановлению от 01.02.2026",
+            "message" : null,
+            "minute" : 550,
+            "posted_on" : "2026-03-04",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 3,
+            "status" : "posted"
+          },
+          {
+            "account_amount" : "5000000",
+            "account_currency" : "RUB",
+            "account_ref" : "40817810000000000001",
+            "amount" : "5000000",
+            "bank_category" : null,
+            "card_tail" : null,
+            "cashback_accrued" : null,
+            "cashback_month" : null,
+            "comment" : null,
+            "counterparty" : {
+              "bank_name" : null,
+              "card_mask" : null,
+              "contract_ref" : null,
+              "name" : null,
+              "phone" : null
+            },
+            "currency" : "RUB",
+            "day" : "2026-03-02",
+            "description" : "рублевый перевод,номер счета отправителя-40702810000000000001 На счет: *5550001",
+            "document" : "ZR0000000DDD0004",
+            "fee_amount" : null,
+            "kind" : "unknown",
+            "mcc" : null,
+            "merchant" : null,
+            "message" : null,
+            "minute" : 600,
+            "posted_on" : "2026-03-03",
+            "profile" : "raiffeisen-pdf-v1",
+            "source_index" : 4,
+            "status" : "posted"
+          }
+        ],
+        "outcome" : "parsed",
+        "profile" : "raiffeisen-pdf-v1",
+        "unparsed" : [
+
+        ]
+      },
+      "input" : {
+        "format" : "pdf",
+        "lines" : [
+          "Справка об операциях по счету",
+          "Период: с 01.03.2026 по 05.03.2026",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "",
+          "Телефон получателя 79990001122 Сообщение",
+          "04.03.2026 18:23    Идентификатор операции СБП",
+          "05.03.2026    ZP0000000AAA0001    - 2 301,00 ₽    - 2 301,00 ₽    B000111222333444A0B00000000000001 Банк",
+          "получателя Банк Лун",
+          "",
+          "04.03.2026 13:04",
+          "В обработке 1    ZR0000000BBB0002    - 640,00 ₽    - 640,00 ₽    COFFEE MOON    *1234",
+          "",
+          "Иван Петрович С Перевод денежных",
+          "04.03.2026 13:00",
+          "средств На счет:",
+          "05.03.2026    + 2 000,00 ₽    + 2 000,00 ₽    *5550001",
+          "",
+          "03.03.2026 09:10    Оплата штрафа по постановлению",
+          "04.03.2026    ZP0000000CCC0003    - 1 000,00 ₽    - 1 000,00 ₽    от",
+          "01.02.2026 Со счета: *5550001",
+          "Продолжение на следующей странице    Стр. 1 из 2",
+          "Дата выдачи: 05.03.2026 года в 10:15 МСК Номер счета:    40817 810 0 0000 0000001",
+          "Дата операции    Номер    Сумма в валюте    Сумма в валюте    Детали операции    Номер",
+          "Выполнена банком    документа    операции    счета    карты",
+          "",
+          "02.03.2026 10:00    рублевый перевод,номер счета отправителя-",
+          "03.03.2026    ZR0000000DDD0004    + 500,00 ₽    + 500,00 ₽    40702810000000000001 На счет: *5550001",
+          "",
+          "    Всего поступлений    + 2 500,00 ₽",
+          "    Всего расходов    - 3 941,00 ₽"
+        ],
+        "name" : "raiffeisen_pdf_rows_at_gaps"
+      }
     }
   ],
   "schemaVersion" : 1

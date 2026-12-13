@@ -432,6 +432,9 @@ pub fn parse_pdf_lines(
     profile: &StatementProfile,
     layout: &StatementPdfTextLayout,
 ) -> StatementParseResult {
+    if profile.id == "raiffeisen-pdf-v1" {
+        return super::statement_raiffeisen_pdf_parser::parse(lines, profile, layout);
+    }
     let regex = |pattern: &str| Regex::new(pattern, false).ok();
     let row_regex = regex(&layout.row_pattern);
     let time_regex = regex(&layout.time_pattern);
@@ -600,6 +603,12 @@ pub fn parse_pdf_lines(
         result.operations.push(operation);
     }
 
+    append_pdf_checks(&mut result);
+    result
+}
+
+pub(super) fn append_pdf_checks(result: &mut StatementParseResult) {
+    let header = &result.header;
     // The foot of the statement is the check of the text itself: what the lines add up to must be
     // what the bank printed, to the cent. A foot that is missing counts as failed.
     if let (Some(footer_income), Some(footer_expense)) = (header.footer_income, header.footer_expense) {
@@ -625,5 +634,4 @@ pub fn parse_pdf_lines(
         check.violations = outside;
         result.checks.push(check);
     }
-    result
 }

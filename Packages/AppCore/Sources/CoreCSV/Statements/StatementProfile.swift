@@ -2,8 +2,8 @@ import CoreKit
 import Foundation
 
 /// How one bank's statement is recognised and read, as plain data. A new bank, or a new
-/// version of a bank's format, is a new profile next to the old ones; the readers never
-/// change. Patterns are regular expressions kept as text with numbered groups so a profile
+/// version of a bank's format, is a new profile next to the old ones. Patterns are regular
+/// expressions kept as text with numbered groups so a profile
 /// can be stored, shipped as a file and compared.
 public struct StatementProfile: Sendable, Codable, Hashable, Identifiable {
   public enum Layout: Sendable, Codable, Hashable {
@@ -91,15 +91,16 @@ public struct StatementDelimitedLayout: Sendable, Codable, Hashable {
   func header(of field: StatementField) -> String? { columns[field.rawValue] }
 }
 
-/// A statement whose text layer has been extracted: the row is two lines (dates and amounts,
-/// then times), followed by continuation lines of the description.
+/// A statement whose text layer has been extracted. T-Bank uses two-line rows;
+/// Raiffeisen uses amount anchors with dates and descriptions on surrounding lines.
 public struct StatementPDFTextLayout: Sendable, Codable, Hashable {
   /// Upper-case fragments that must all occur on the first page.
   public var signatureFragments: [String]
-  /// Groups: 1 operation date, 2 posting date, 3 amount, 4 mark of 3 (may be empty),
+  /// T-Bank groups: 1 operation date, 2 posting date, 3 amount, 4 mark of 3 (may be empty),
   /// 5 amount in the account currency, 6 mark of 5, 7 description, 8 card (4 digits or `—`).
   public var rowPattern: String
-  /// Groups: 1 operation time, 2 posting time, 3 start of the description (optional).
+  /// T-Bank groups: 1 operation time, 2 posting time, 3 start of the description (optional).
+  /// Raiffeisen's group conventions are documented beside its profile.
   public var timePattern: String
   /// Lines that never belong to a description: repeated table heads, page footers.
   public var skipPatterns: [String]
@@ -163,11 +164,11 @@ public struct StatementDescriptionRule: Sendable, Codable, Hashable {
   }
 }
 
-/// The bank formats known so far. The list is data: adding a bank means adding a profile and
-/// a fixture, never touching the readers.
+/// The bank formats known so far. Each profile carries its signatures, patterns and wording;
+/// a different page structure may also need its own reader.
 public enum StatementProfiles {
   public static let all: [StatementProfile] = [
-    vtbCSV, raiffeisenCSV, tbankCSV, tbankPDF, alfaTable,
+    vtbCSV, raiffeisenCSV, tbankCSV, tbankPDF, alfaTable, raiffeisenPDF,
   ]
 
   public static func profile(id: String) -> StatementProfile? { all.first { $0.id == id } }
@@ -233,54 +234,56 @@ public enum StatementProfiles {
         ],
         amountStyle: .splitIncomeExpense, descriptionFields: [.details],
         pendingMarkers: ["в обработке"])),
-    descriptionRules: [
-      rule(
-        "raif-sbp-out",
-        #"^Телефон получателя\s+(\+?\d{10,15})(?:\s+Сообщение(?:\s+(?!Идентификатор операции)(.*?))?)?(?:\s+Идентификатор операции СБП\s+\S+)?\s+Банк получателя\s+(.+)$"#,
-        .sbpTransferOut, ["phone", "message", "bank"]),
-      rule(
-        "raif-person-out", #"^Перевели:\s*(.+?)\s+Перевод средств"#, .personTransferOut, ["name"]),
-      rule(
-        "raif-cashback",
-        #"^(?:Кэшбэк|Кешбэк)\s+(?:за\s+(\p{L}+)|от\s+(.+?)(?:\s+На счет:.*)?$)"#,
-        .cashbackPayout, ["month", "merchant"], direction: .income),
-      rule(
-        "raif-incoming-named", #"^Пришел перевод:\s*(.+?)\s*$"#, .personTransferIn, ["name"],
-        direction: .income),
-      rule(
-        "raif-own-out", #"^Рублевый перевод между счетами"#, .ownContractTransferOut,
-        direction: .expense),
-      rule(
-        "raif-own-in", #"^Рублевый перевод между счетами"#, .ownContractTransferIn,
-        direction: .income),
-      rule("raif-refund", #"^Возврат от\s+(.+)$"#, .purchaseRefund, ["merchant"]),
-      rule(
-        "raif-gph", #"Вознагр\.?\s*по\s+дог\.?\s*ГПХ"#, .contractIncome),
-      rule(
-        "raif-deposit-interest", #"^(?:Выплата процентов|Проценты по вкладу|Проценты на остаток)"#,
-        .depositInterest, direction: .income),
-      rule("raif-mobile", #"^Провайдер услуг"#, .mobileTopUp, direction: .expense),
-      rule(
-        "raif-service", #"^(.+?)\s+Со счета:"#, .servicePayment, ["merchant"], direction: .expense),
-      rule(
-        "raif-person-in",
-        // Case-sensitive on purpose: a name is told from a message by its capital letters.
-        // «Имя Отчество Ф», «Имя Отчество Фамилия» or «Имя Ф».
-        "^((?-i:\(person)\\s+\(person)\\s+\\p{Lu}\\p{Ll}*|\(person)\\s+\\p{Lu})\\.?)(?:\\s+(.*?))?\\s+На счет:",
-        .personTransferIn, ["name", "message"], direction: .income),
-      rule(
-        "raif-unnamed-in", #"^(Т-Банк|Сбербанк|Альфа-Банк|ВТБ|Перевели по номеру карты)$"#,
-        .unnamedTransferIn, ["bank"], direction: .income, card: .present),
-      rule(
-        "raif-raw-card",
-        #"^CARD\s+\*+\d+\s+\d{1,2}[A-Z]{3}\s+[A-Z]{3}\s+[\d.,]+\s+(.+)$"#, .rawCardLine,
-        ["merchant"]),
-      rule(
-        "raif-purchase", #"^(.+)$"#, .purchase, ["merchant"], direction: .expense, card: .present),
-      rule(
-        "raif-card-credit", #"^(.+)$"#, .cardCredit, ["merchant"], direction: .income,
-        card: .present),
-    ])
+    descriptionRules: raiffeisenDescriptionRules)
+
+  private static let raiffeisenDescriptionRules: [StatementDescriptionRule] = [
+    rule(
+      "raif-sbp-out",
+      #"^Телефон получателя\s+(\+?\d{10,15})(?:\s+Сообщение(?:\s+(?!Идентификатор операции)(.*?))?)?(?:\s+Идентификатор операции СБП\s+\S+)?\s+Банк получателя\s+(.+)$"#,
+      .sbpTransferOut, ["phone", "message", "bank"]),
+    rule(
+      "raif-person-out", #"^Перевели:\s*(.+?)\s+Перевод средств"#, .personTransferOut, ["name"]),
+    rule(
+      "raif-cashback",
+      #"^(?:Кэшбэк|Кешбэк)\s+(?:за\s+(\p{L}+)|от\s+(.+?)(?:\s+На счет:.*)?$)"#,
+      .cashbackPayout, ["month", "merchant"], direction: .income),
+    rule(
+      "raif-incoming-named", #"^Пришел перевод:\s*(.+?)\s*$"#, .personTransferIn, ["name"],
+      direction: .income),
+    rule(
+      "raif-own-out", #"^Рублевый перевод между счетами"#, .ownContractTransferOut,
+      direction: .expense),
+    rule(
+      "raif-own-in", #"^Рублевый перевод между счетами"#, .ownContractTransferIn,
+      direction: .income),
+    rule("raif-refund", #"^Возврат от\s+(.+)$"#, .purchaseRefund, ["merchant"]),
+    rule(
+      "raif-gph", #"Вознагр\.?\s*по\s+дог\.?\s*ГПХ"#, .contractIncome),
+    rule(
+      "raif-deposit-interest", #"^(?:Выплата процентов|Проценты по вкладу|Проценты на остаток)"#,
+      .depositInterest, direction: .income),
+    rule("raif-mobile", #"^Провайдер услуг"#, .mobileTopUp, direction: .expense),
+    rule(
+      "raif-service", #"^(.+?)\s+Со счета:"#, .servicePayment, ["merchant"], direction: .expense),
+    rule(
+      "raif-person-in",
+      // Case-sensitive on purpose: a name is told from a message by its capital letters.
+      // «Имя Отчество Ф», «Имя Отчество Фамилия» or «Имя Ф».
+      "^((?-i:\(person)\\s+\(person)\\s+\\p{Lu}\\p{Ll}*|\(person)\\s+\\p{Lu})\\.?)(?:\\s+(.*?))?\\s+На счет:",
+      .personTransferIn, ["name", "message"], direction: .income),
+    rule(
+      "raif-unnamed-in", #"^(Т-Банк|Сбербанк|Альфа-Банк|ВТБ|Перевели по номеру карты)$"#,
+      .unnamedTransferIn, ["bank"], direction: .income, card: .present),
+    rule(
+      "raif-raw-card",
+      #"^CARD\s+\*+\d+\s+\d{1,2}[A-Z]{3}\s+[A-Z]{3}\s+[\d.,]+\s+(.+)$"#, .rawCardLine,
+      ["merchant"]),
+    rule(
+      "raif-purchase", #"^(.+)$"#, .purchase, ["merchant"], direction: .expense, card: .present),
+    rule(
+      "raif-card-credit", #"^(.+)$"#, .cardCredit, ["merchant"], direction: .income,
+      card: .present),
+  ]
 
   /// Operation currency and settled account currency are separate in card exports.
   public static let tbankCSV = StatementProfile(
@@ -401,6 +404,32 @@ public enum StatementProfiles {
         "tb-card-credit", #"^([^А-Яа-яЁё]+)$"#, .cardCredit, ["merchant"], direction: .income,
         card: .present),
     ])
+
+  /// Raiffeisen's vertically centred description column needs nearest-anchor assignment.
+  /// Row groups: prefix (optional moment/document), operation amount, account amount,
+  /// description, card. Time groups: operation moment, description continuation.
+  public static let raiffeisenPDF = StatementProfile(
+    id: "raiffeisen-pdf-v1", bankName: "Райффайзен", fileNamesTheBank: false,
+    layout: .pdfText(
+      StatementPDFTextLayout(
+        signatureFragments: [
+          "СПРАВКА ОБ ОПЕРАЦИЯХ ПО СЧЕТУ", "ДАТА ОПЕРАЦИИ", "НОМЕР", "СУММА В ВАЛЮТЕ",
+          "ДЕТАЛИ ОПЕРАЦИИ", "ВЫПОЛНЕНА БАНКОМ", "ДОКУМЕНТА", "ОПЕРАЦИИ", "СЧЕТА", "КАРТЫ",
+        ],
+        rowPattern:
+          #"^(.*?)\s*([+\-−–]\s*\d[\d\s  ]*,\d{2})\s*₽(?:\s+([+\-−–]\s*\d[\d\s  ]*,\d{2})\s*₽)?(?:\s+(?!\*\d{4}\s*$)(.*?))?(?:\s+\*(\d{4}))?\s*$"#,
+        timePattern: #"^(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2})(?:\s+(.*))?$"#,
+        skipPatterns: [
+          #"^Справка об операциях по счету"#, #"^Дата выдачи:"#, #"^Период:"#,
+          #"^Дата операции\s+Номер"#, #"^Выполнена банком\s+документа"#,
+          #"^Продолжение на следующей странице"#, #"^Стр\.\s*\d+\s+из\s+\d+"#,
+        ],
+        contractPattern: #"(?!)"#, accountPattern: #"Номер счета:\s*([\d ]*\d)"#,
+        openedPattern: #"(?!)"#,
+        periodPattern: #"Период:\s*с\s+(\d{2}\.\d{2}\.\d{4})\s+по\s+(\d{2}\.\d{2}\.\d{4})"#,
+        footerIncomePattern: #"^Всего поступлений\s+([+\-−–]?\s*\d[\d\s  ]*,\d{2})"#,
+        footerExpensePattern: #"^Всего расходов\s+([+\-−–]?\s*\d[\d\s  ]*,\d{2})"#)),
+    descriptionRules: raiffeisenDescriptionRules)
 
   private static func rule(
     _ id: String, _ pattern: String, _ kind: StatementOperationKind, _ groups: [String] = [],

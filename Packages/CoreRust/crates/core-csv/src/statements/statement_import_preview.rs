@@ -79,7 +79,10 @@ impl StatementPreview {
     }
 
     pub fn is_importable(&self) -> bool {
-        !self.blocking_failures().iter().any(|c| c.kind != StatementCheckKind::FooterTotals)
+        !self
+            .blocking_failures()
+            .iter()
+            .any(|c| c.kind != StatementCheckKind::FooterTotals || self.profile_id == "raiffeisen-pdf-v1")
     }
 
     pub fn new_count(&self) -> usize {

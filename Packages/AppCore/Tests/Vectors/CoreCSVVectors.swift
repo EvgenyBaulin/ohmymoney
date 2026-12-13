@@ -180,7 +180,8 @@
 
     static var profilePatterns: [(pattern: String, insensitive: Bool)] {
       var patterns: [(String, Bool)] = []
-      for profile in StatementProfiles.all {
+      // Preserve the historical regex corpus; the new PDF's rows have dedicated cases below.
+      for profile in StatementProfiles.all where profile.id != StatementProfiles.raiffeisenPDF.id {
         patterns += profile.descriptionRules.map { ($0.pattern, true) }
         if case .pdfText(let layout) = profile.layout {
           patterns += [
@@ -260,6 +261,18 @@
       }
       for probe in Self.probes {
         cases.append(Self.regexCase(probe.pattern, probe.text, probe.insensitive))
+      }
+      if case .pdfText(let layout) = StatementProfiles.raiffeisenPDF.layout {
+        for pattern in [layout.rowPattern, layout.timePattern] {
+          for line in StatementFixtures.raiffeisenPDFLines() {
+            cases.append(Self.regexCase(pattern, StatementText.collapse(line), false))
+          }
+        }
+      }
+      if case .pdfText(let layout) = StatementProfiles.raiffeisenPDF.layout {
+        cases.append(
+          Self.regexCase(
+            layout.rowPattern, "DOC-CARD - 12,00 ₽ - 12,00 ₽ *4242", false))
       }
       try VectorFile.check("CoreCSV/regex", cases: cases)
     }
@@ -396,6 +409,38 @@
         ("tbank_closing", StatementFixtures.tbankLines() + ["Исходящий остаток: 12 345,67 ₽"]))
       pdf.append(("foreign", ["Some other bank", "Statement of account"]))
       pdf.append(("blank_lines", ["", "   ", "\t"]))
+      pdf.append(("raiffeisen_pdf", StatementFixtures.raiffeisenPDFLines()))
+      pdf.append(
+        ("raiffeisen_pdf_page_break", StatementFixtures.raiffeisenPDFLines(pageBreak: true)))
+      pdf.append(
+        (
+          "raiffeisen_pdf_missing_anchor",
+          StatementFixtures.raiffeisenPDFLines().filter {
+            !$0.contains("ZR1111111BBB0043")
+          }
+        ))
+      pdf.append(
+        (
+          "raiffeisen_pdf_centred_card",
+          StatementFixtures.raiffeisenPDFDescriptionLines(
+            firstPart: "SAMPLE FIRST", continuation: "SAMPLE CENTRED CARD", secondPart: "")
+        ))
+      for (name, firstPart, continuation) in [
+        ("lowercase", "SAMPLE FIRST", "continued text"),
+        ("unfinished_word", "SAMPLE Банк", "SYNTHETIC BANK"),
+        ("hyphen", "SAMPLE FIRST -", "SYNTHETIC SUFFIX"),
+        ("comma", "SAMPLE FIRST,", "SYNTHETIC SUFFIX"),
+      ] {
+        pdf.append(
+          (
+            "raiffeisen_pdf_continuation_" + name,
+            StatementFixtures.raiffeisenPDFDescriptionLines(
+              firstPart: firstPart, continuation: continuation)
+          ))
+      }
+      pdf.append(
+        ("raiffeisen_pdf_sbp_and_centred_card", StatementFixtures.raiffeisenPDFCentredCardLines()))
+      pdf.append(("raiffeisen_pdf_rows_at_gaps", StatementFixtures.raiffeisenPDFRowsAtGaps()))
       cases += pdf.map { name, lines in
         [
           "input": ["format": "pdf", "lines": lines, "name": name],
