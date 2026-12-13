@@ -155,20 +155,24 @@ struct RefinanceSheet: View {
       }
       if let comparison {
         LabeledContent(t("refinance.compare.currentMonthly")) {
-          Text(verbatim: environment.money.rounded(
-            comparison.current.paymentE4, currency: debt.currency))
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.current.paymentE4, currency: debt.currency))
         }
         LabeledContent(t("refinance.compare.newMonthly")) {
-          Text(verbatim: environment.money.rounded(
-            comparison.new.paymentE4, currency: debt.currency))
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.new.paymentE4, currency: debt.currency))
         }
         LabeledContent(t("refinance.compare.currentTotal")) {
-          Text(verbatim: environment.money.rounded(
-            comparison.current.totalE4, currency: debt.currency))
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.current.totalE4, currency: debt.currency))
         }
         LabeledContent(t("refinance.compare.newTotal")) {
-          Text(verbatim: environment.money.rounded(
-            comparison.new.totalE4, currency: debt.currency))
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.new.totalE4, currency: debt.currency))
         }
         comparisonMessage(comparison)
       }

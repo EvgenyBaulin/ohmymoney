@@ -741,97 +741,97 @@ struct AccuracyCorpusInputTests {
     // Clear inputs the current parser is expected to miss.
     .init(
       line: "coffee two hundred",
-      amount: "200"), // expected to fail today: amount words are missed.
+      amount: "200"),  // expected to fail today: amount words are missed.
     .init(
       line: "tea three hundred fifty",
-      amount: "350"), // expected to fail today: amount words are missed.
+      amount: "350"),  // expected to fail today: amount words are missed.
     .init(
       line: "lunch four hundred twenty five",
-      amount: "425"), // expected to fail today: amount words are missed.
+      amount: "425"),  // expected to fail today: amount words are missed.
     .init(
       line: "coffee one thousand two hundred",
-      amount: "1200"), // expected to fail today: amount words are missed.
+      amount: "1200"),  // expected to fail today: amount words are missed.
     .init(
       line: "salary two thousand",
-      amount: "2000", kind: "income"), // expected to fail today: amount words are missed.
+      amount: "2000", kind: "income"),  // expected to fail today: amount words are missed.
     .init(
       line: "чай двести",
-      amount: "200"), // expected to fail today: amount words are missed.
+      amount: "200"),  // expected to fail today: amount words are missed.
     .init(
       line: "обед триста пятьдесят",
-      amount: "350"), // expected to fail today: amount words are missed.
+      amount: "350"),  // expected to fail today: amount words are missed.
     .init(
       line: "кофе четыреста двадцать пять",
-      amount: "425"), // expected to fail today: amount words are missed.
+      amount: "425"),  // expected to fail today: amount words are missed.
     .init(
       line: "чай одна тысяча двести",
-      amount: "1200"), // expected to fail today: amount words are missed.
+      amount: "1200"),  // expected to fail today: amount words are missed.
     .init(
       line: "зарплата две тысячи",
-      amount: "2000", kind: "income"), // expected to fail today: amount words are missed.
+      amount: "2000", kind: "income"),  // expected to fail today: amount words are missed.
     .init(
       line: "coffee 2 thousand",
-      amount: "2000"), // expected to fail today: scale words are unsupported.
+      amount: "2000"),  // expected to fail today: scale words are unsupported.
     .init(
       line: "tea 2 тыс",
-      amount: "2000"), // expected to fail today: scale words are unsupported.
+      amount: "2000"),  // expected to fail today: scale words are unsupported.
     .init(
       line: "кофе 2 тысячи",
-      amount: "2000"), // expected to fail today: scale words are unsupported.
+      amount: "2000"),  // expected to fail today: scale words are unsupported.
     .init(
       line: "snack 1.5 thousand",
-      amount: "1500"), // expected to fail today: scale words are unsupported.
+      amount: "1500"),  // expected to fail today: scale words are unsupported.
     .init(
       line: "чай 1.5 тыс",
-      amount: "1500"), // expected to fail today: scale words are unsupported.
+      amount: "1500"),  // expected to fail today: scale words are unsupported.
     .init(
       line: "2 билета, кофе 450",
-      amount: "450"), // expected to fail today: leading count wins.
+      amount: "450"),  // expected to fail today: leading count wins.
     .init(
       line: "3 чашки, кофе 451",
-      amount: "451"), // expected to fail today: leading count wins.
+      amount: "451"),  // expected to fail today: leading count wins.
     .init(
       line: "4 порции и чай 452",
-      amount: "452"), // expected to fail today: leading count wins.
+      amount: "452"),  // expected to fail today: leading count wins.
     .init(
       line: "стол 5, обед 453",
-      amount: "453"), // expected to fail today: leading table number wins.
+      amount: "453"),  // expected to fail today: leading table number wins.
     .init(
       line: "маршрут 12, поездка 454",
-      amount: "454"), // expected to fail today: route number wins.
+      amount: "454"),  // expected to fail today: route number wins.
     .init(
       line: "Masha вернёт 455",
       amount: "455", kind: "reimbursement", forWhom: "Masha"
-    ), // expected to fail today: future return verb is missed.
+    ),  // expected to fail today: future return verb is missed.
     .init(
       line: "Маша вернёт 456",
       amount: "456", kind: "reimbursement", forWhom: "Masha"
-    ), // expected to fail today: future return verb is missed.
+    ),  // expected to fail today: future return verb is missed.
     .init(
       line: "Маша вернёт 457 за кофе",
       amount: "457", kind: "reimbursement", forWhom: "Masha"
-    ), // expected to fail today: future return verb is missed.
+    ),  // expected to fail today: future return verb is missed.
     .init(
       line: "вернёт Маша 458 за чай",
       amount: "458", kind: "reimbursement", forWhom: "Masha"
-    ), // expected to fail today: future return verb is missed.
+    ),  // expected to fail today: future return verb is missed.
     .init(
       line: "заказ 55123, кофе 459",
-      amount: "459"), // expected to fail today: leading order ID wins.
+      amount: "459"),  // expected to fail today: leading order ID wins.
     .init(
       line: "номер 55124, кофе 460",
-      amount: "460"), // expected to fail today: leading ID wins.
+      amount: "460"),  // expected to fail today: leading ID wins.
     .init(
       line: "phone 5550182, coffee 461",
-      amount: "461"), // expected to fail today: leading phone wins.
+      amount: "461"),  // expected to fail today: leading phone wins.
     .init(
       line: "карта *1234, чай 462",
-      amount: "462"), // expected to fail today: leading card digits win.
+      amount: "462"),  // expected to fail today: leading card digits win.
     .init(
       line: "кэшбэк 5%, кофе 463",
-      amount: "463"), // expected to fail today: leading percent distracts parsing.
+      amount: "463"),  // expected to fail today: leading percent distracts parsing.
     .init(
       line: "ref 9942, tea 464",
-      amount: "464"), // expected to fail today: leading reference number wins.
+      amount: "464"),  // expected to fail today: leading reference number wins.
   ]
 }

@@ -294,11 +294,19 @@ struct DebtActions {
       }
       return PlanningChange(created: [entry] + written.surplus, upsert: rows)
     }
-    guard amount.raw > 0,
-      let change = Self.paymentChange(
-        debt, by: entry, on: date, environment: planning.environment, snapshot: snapshot,
-        rows: rows, closesTerm: closesTerm, prepay: prepay)
+    guard
+      let outcome = try? DebtRules.payment(
+        on: debt, amountE4: amount, date: date, transactionId: entry.id, closesTerm: closesTerm)
     else { return nil }
+    rows.debtEntries = [outcome.entry]
+    // On a loan that accrues interest the payment pays the interest accrued first: that part is
+    // an operation of its own in «Кредиты» (`DebtInterestPayment`), and only the rest lowers the
+    // principal.
+    let change = DebtPrepayment.marking(
+      DebtInterestPayment.parting(
+        PlanningChange(created: [entry], upsert: rows), paying: debt,
+        environment: planning.environment, snapshot: snapshot),
+      debt: debt, choice: prepay)
     let interest = AmountE4.sum(
       change.created.dropFirst()
         .filter { DebtInterestPayment.payment(ofKey: $0.transaction.externalId) != nil }
@@ -308,7 +316,7 @@ struct DebtActions {
       Self.paysOff(amount, balance: owed)
     {
       let closed = DebtRules.closing(
-        debt, balance: left - amount.magnitude + interest, writeOffRemainder: true,
+        debt, balance: left + outcome.entry.amountE4 + interest, writeOffRemainder: true,
         date: date)
       rows.debts = [closed.debt]
       if let writeOff = closed.entry { rows.debtEntries.append(writeOff) }
