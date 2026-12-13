@@ -166,7 +166,9 @@ public struct StatementDescriptionRule: Sendable, Codable, Hashable {
 /// The bank formats known so far. The list is data: adding a bank means adding a profile and
 /// a fixture, never touching the readers.
 public enum StatementProfiles {
-  public static let all: [StatementProfile] = [vtbCSV, raiffeisenCSV, tbankCSV, tbankPDF, alfaTable]
+  public static let all: [StatementProfile] = [
+    vtbCSV, raiffeisenCSV, tbankCSV, tbankPDF, alfaTable,
+  ]
 
   public static func profile(id: String) -> StatementProfile? { all.first { $0.id == id } }
 

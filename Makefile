@@ -139,9 +139,12 @@ all: run
 # fails after every build. The workspace gets its own file first, seeded from
 # the package's, so the GRDB pin the tests ran against is the one the app starts from.
 XCODE_PINS := $(PROJECT)/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+XCODEGEN_CACHE_ID := $(shell printf %s "$(CURDIR)" | shasum | cut -c1-12)
 
 # The project is written again only when the spec or the list of files changed (`--use-cache`,
-# the cache outside the repository). XcodeGen itself rewrites OhMyMoney.xcodeproj on every run, even
+# the cache outside the repository, one per checkout: a cache shared by the worktrees let one
+# copy's generation stand for another's, and a file new to both was missing from the second
+# project). XcodeGen itself rewrites OhMyMoney.xcodeproj on every run, even
 # when nothing in it differs, and an Xcode open on the project reloads it whenever the file
 # changes. It was chosen on 19.09 for a reason that has gone since: the repository lay in iCloud
 # Drive, every new copy of the project set the file provider scanning it, and xcodebuild waited
@@ -153,7 +156,7 @@ generate: build-dir
 	    have="$$(xcodegen --version 2> /dev/null | sed -n 's/^Version: *//p')"; \
 	    [ "$$have" = "$$pin" ] || \
 	    echo "generate: xcodegen $${have:-?} here, CI generates with $$pin (scripts/install-xcodegen.sh)"
-	xcodegen generate --spec project.yml --quiet --use-cache --cache-path "$(BUILD_ROOT)/xcodegen.cache"
+	xcodegen generate --spec project.yml --quiet --use-cache --cache-path "$(BUILD_ROOT)/xcodegen-$(XCODEGEN_CACHE_ID).cache"
 	@if [ ! -f "$(XCODE_PINS)" ]; then mkdir -p "$(dir $(XCODE_PINS))"; \
 	    cp Packages/AppDatabase/Package.resolved "$(XCODE_PINS)"; fi
 

@@ -165,7 +165,8 @@ struct ExportCopyView: View {
         if model.staysWithoutAccount > 0 {
           Text(
             verbatim: environment.format(
-              "privacy.copy.keptWithoutAccount", table: Self.table, counts: model.staysWithoutAccount)
+              "privacy.copy.keptWithoutAccount", table: Self.table,
+              counts: model.staysWithoutAccount)
           )
           .appFont(.callout).secondaryInk()
           .monospacedDigit()

@@ -12,7 +12,9 @@ struct StatementSpreadsheetTests {
     "Описание операции", "Приход", "Расход",
   ]
 
-  private static func row(_ day: String, _ text: String, _ income: String, _ expense: String)
+  private static func row(
+    _ day: String, _ text: String, _ income: String, _ expense: String
+  )
     -> [String]
   {
     ["Текущий", "40817000000000000001", "RUR", day, "REF", text, income, expense]
