@@ -125,6 +125,8 @@ struct LoanComparisonTests {
     #expect(result.overpayDifferenceE4 == result.current.overpayE4 - result.new.overpayE4)
     #expect(result.overpayDifferenceE4 > .zero)
     #expect(result.new.costsE4 == money("5000"))
+    #expect(result.current.totalE4 - result.new.totalE4 == result.overpayDifferenceE4)
+    #expect(result.outcome == .benefit(result.overpayDifferenceE4))
     #expect(result.paymentDifferenceE4 < .zero)
     #expect(result.monthsDifference == 0)
     #expect(result.new.paysOff && result.current.paysOff)
@@ -137,7 +139,17 @@ struct LoanComparisonTests {
     let result = refinance(current(), offer(percent: 18, fees: "10000"))
     #expect(result.notWorthIt)
     #expect(result.overpayDifferenceE4 < .zero)
+    #expect(result.new.totalE4 - result.current.totalE4 == -result.overpayDifferenceE4)
+    #expect(result.outcome == .loss(-result.overpayDifferenceE4))
     #expect(result.new.overpayE4 - result.current.overpayE4 == money("10000"))
+  }
+
+  @Test func equalOffersHaveNoDifference() {
+    let result = refinance(current(), offer(percent: 18))
+    #expect(result.current.totalE4 == result.new.totalE4)
+    #expect(result.overpayDifferenceE4 == .zero)
+    #expect(result.outcome == .equal)
+    #expect(result.notWorthIt)
   }
 
   @Test func feesAndInsuranceEatTheGainOfALowerRate() {

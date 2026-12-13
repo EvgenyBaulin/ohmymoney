@@ -58,6 +58,12 @@ public struct LoanComparison: Hashable, Sendable {
 /// The loan I have now against an offer to replace it: what each costs to the end, after every
 /// fee and insurance.
 public struct RefinanceComparison: Hashable, Sendable {
+  public enum Outcome: Hashable, Sendable {
+    case benefit(AmountE4)
+    case loss(AmountE4)
+    case equal
+  }
+
   /// The loan as it stands.
   public struct Current: Hashable, Sendable {
     public var balanceE4: AmountE4
@@ -110,6 +116,8 @@ public struct RefinanceComparison: Hashable, Sendable {
     public var paymentsE4: AmountE4
     /// Fees and insurance, all together.
     public var costsE4: AmountE4
+    /// All payments and costs.
+    public var totalE4: AmountE4 { paymentsE4 + costsE4 }
     /// All payments and costs less the money borrowed.
     public var overpayE4: AmountE4
     /// The yearly rate that makes the money received and everything paid equal.
@@ -127,6 +135,12 @@ public struct RefinanceComparison: Hashable, Sendable {
   public var monthsDifference: Int
   /// The switch saves nothing once everything is counted.
   public var notWorthIt: Bool
+
+  public var outcome: Outcome {
+    if overpayDifferenceE4.raw > 0 { return .benefit(overpayDifferenceE4) }
+    if overpayDifferenceE4.raw < 0 { return .loss(overpayDifferenceE4.magnitude) }
+    return .equal
+  }
 
   /// Both loans from `start`: the dues fall on `paymentDay` from the next month. `nil` for a
   /// balance, an amount or a term that is not there, or a current loan with neither payment nor
