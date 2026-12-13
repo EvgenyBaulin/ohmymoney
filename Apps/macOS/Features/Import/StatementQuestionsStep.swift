@@ -184,6 +184,7 @@ struct QuestionCard: View {
         Text(verbatim: group.messages.prefix(3).joined(separator: " · "))
           .appFont(.caption).secondaryInk().lineLimit(2)
       }
+      personSuggestion
       HStack {
         Picker(selection: answer) {
           Text(verbatim: t("import.answer.later")).tag(Choice.later)
@@ -208,6 +209,59 @@ struct QuestionCard: View {
     }
     .contentCard()
     .accessibilityIdentifier("import.question")
+  }
+
+  /// «Похоже на перевод <Имя>»: only a suggestion, shown for a group whose recipient is a person
+  /// of the directory. The picker starts on «Обычный перевод»; the answer is the owner's.
+  @ViewBuilder
+  private var personSuggestion: some View {
+    if let offer = model.personOffer(for: question) {
+      VStack(alignment: .leading, spacing: 6) {
+        Label(
+          ImportText.format("import.person.looksLike", environment, offer.person.name),
+          systemImage: "person.crop.circle.badge.questionmark"
+        )
+        .appFont(.callout).secondaryInk()
+        Picker(selection: personAnswer) {
+          Text(verbatim: t("import.person.ordinary")).tag(PersonChoice.ordinary)
+          Text(verbatim: ImportText.format("import.person.forThem", environment, offer.person.name))
+            .tag(PersonChoice.forThem)
+          if let debt = offer.debt {
+            Text(
+              verbatim: ImportText.format("import.person.repay", environment, offer.person.name)
+            )
+            .tag(PersonChoice.repay(debt.id))
+          }
+        } label: {
+          Text(verbatim: t("import.person.label"))
+        }
+        .accessibilityIdentifier("import.answer.person")
+      }
+    }
+  }
+
+  private enum PersonChoice: Hashable {
+    case ordinary
+    case forThem
+    case repay(UUID)
+  }
+
+  private var personAnswer: Binding<PersonChoice> {
+    Binding(
+      get: {
+        switch model.personAnswers[question.id] {
+        case .forThem?: .forThem
+        case .repayDebt(let id)?: .repay(id)
+        case nil: .ordinary
+        }
+      },
+      set: { choice in
+        switch choice {
+        case .ordinary: model.answerPerson(nil, for: question)
+        case .forThem: model.answerPerson(.forThem, for: question)
+        case .repay(let id): model.answerPerson(.repayDebt(id), for: question)
+        }
+      })
   }
 
   private enum Choice: Hashable {
