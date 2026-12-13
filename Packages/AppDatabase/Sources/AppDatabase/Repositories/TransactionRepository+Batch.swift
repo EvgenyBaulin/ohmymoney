@@ -340,8 +340,9 @@ extension TransactionRepository {
   /// Undoing an import puts back the status and the posting day of every operation it changed
   /// (`import_status_changes`, schema 36) — only where the operation still has what the import
   /// set: a status the owner or a later statement changed since stays. The row of the change
-  /// keeps the moment in `undone_at`, which is the operation's new `updated_at`, so putting a
-  /// status back is no edit of the owner either. Undoing the undoing sets the statuses again,
+  /// keeps the moment in `undone_at`, which becomes an untouched operation's `updated_at`;
+  /// an earlier owner edit keeps its stamp. Putting a status back is no edit of the owner.
+  /// Undoing the undoing sets the statuses again,
   /// where they are still the ones put back. Returns how many operations changed.
   @discardableResult
   static func statusChanges(
@@ -367,10 +368,12 @@ extension TransactionRepository {
         """,
       arguments: [id])
     for row in rows {
+      let operationStamp = try StatementImportRepository.statusStamp(
+        for: row["transaction_id"], proposed: stamp, db: db)
       try db.execute(
         sql: "UPDATE transactions SET bank_status = ?, posted_on = ?, updated_at = ? WHERE id = ?",
         arguments: [
-          row["status"] as String?, row["posted_on"] as String?, stamp,
+          row["status"] as String?, row["posted_on"] as String?, operationStamp,
           row["transaction_id"] as String?,
         ])
       try db.execute(

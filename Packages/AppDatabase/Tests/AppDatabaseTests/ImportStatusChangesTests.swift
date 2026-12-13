@@ -86,6 +86,49 @@ struct ImportStatusChangesTests {
     #expect(try imports.operations(ofImport: Self.first).first?.touched == true)
   }
 
+  @Test func anOwnersEditBeforeTheBanksUpgradeSurvivesUndoingTheFirstImport() throws {
+    let stack = try Self.stack()
+    let imports = StatementImportRepository(writer: stack.writer)
+    try stack.writer.write { db in
+      try db.execute(
+        sql: "UPDATE transactions SET note = 'my comment', updated_at = '2026-10-02 12:00:00.000'")
+    }
+    _ = try Self.upgrade(stack)
+    #expect(try imports.operations(ofImport: Self.first).first?.touched == true)
+    let untouched = try imports.operations(ofImport: Self.first).filter { !$0.touched }
+    _ = try TransactionRepository(writer: stack.writer).softDelete(
+      ids: untouched.map(\.operationId), undoingImport: Self.first)
+    let row = try #require(
+      try stack.writer.read { db in
+        try Row.fetchOne(
+          db, sql: "SELECT note, deleted_at FROM transactions WHERE id = ?",
+          arguments: [Self.line.uuidString])
+      })
+    #expect((row["note"] as String?) == "my comment")
+    #expect((row["deleted_at"] as String?) == nil)
+    _ = try TransactionRepository(writer: stack.writer).softDelete(
+      ids: [], undoingImport: Self.second)
+    #expect(try imports.operations(ofImport: Self.first).first?.touched == true)
+    _ = try TransactionRepository(writer: stack.writer).restore(
+      ids: [], restoringImport: Self.second)
+    #expect(try imports.operations(ofImport: Self.first).first?.touched == true)
+  }
+
+  @Test func anOwnersEditBeforeTheBanksUpgradeSurvivesItsUndoAndRedo() throws {
+    let stack = try Self.stack()
+    let imports = StatementImportRepository(writer: stack.writer)
+    try stack.writer.write { db in
+      try db.execute(
+        sql: "UPDATE transactions SET note = 'my comment', updated_at = '2026-10-02 12:00:00.000'")
+    }
+    let before = try Self.upgrade(stack)
+    let again = try imports.apply(before)
+    #expect(try imports.operations(ofImport: Self.first).first?.touched == true)
+    _ = try imports.apply(again)
+    #expect(try imports.operations(ofImport: Self.first).first?.touched == true)
+    #expect(try Self.status(stack) == ("posted", "2026-10-03"))
+  }
+
   @Test func undoingTheSecondStatementPutsTheStatusBackAndItsUndoBringsItAgain() throws {
     let stack = try Self.stack()
     let imports = StatementImportRepository(writer: stack.writer)

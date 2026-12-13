@@ -389,6 +389,12 @@ struct StatementQuestionTests {
     #expect(groups[1].topic == .merchant && groups[1].rememberByDefault)
   }
 
+  @Test func aSurnameInitialDoesNotMatchThePatronymic() {
+    let person = Person(name: "Иван Петрович Сидоров")
+    #expect(StatementPersonMatch.suggest(name: "Иван Сергеевич П.", among: [person]) == nil)
+    #expect(StatementPersonMatch.suggest(name: "Иван Петрович С.", among: [person]) == person.id)
+  }
+
   @Test func aRecipientInTheDirectoryIsSuggestedNotSet() {
     let ivan = Person(name: "Иван Петров")
     let anna = Person(name: "Анна Титова", aliases: ["Аня"])

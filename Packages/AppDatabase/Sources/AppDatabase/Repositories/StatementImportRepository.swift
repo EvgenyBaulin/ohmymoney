@@ -48,7 +48,8 @@ public struct StatementStatusWrite: Sendable, Hashable {
   /// back).
   public var importBatchId: String?
   /// `updated_at` to write, as the database keeps it; `nil` — the moment of the write. ⌘Z puts
-  /// back the one the row had, so a status put back is no edit either.
+  /// back the one the row had, so a status put back is no edit either. A bank-only write
+  /// preserves an earlier owner edit's stamp.
   public var stamp: String?
 
   public init(
@@ -158,8 +159,9 @@ public struct StatementImportRepository: Sendable {
     }
   }
 
-  /// The operations an import added, in the order they were made. The last write of an operation
-  /// that was a later statement changing its status (or undoing that change) leaves it untouched.
+  /// The operations an import added, in the order they were made. A later statement changing
+  /// a status (or undoing that change) leaves an untouched operation untouched and preserves
+  /// the stamp of an earlier owner edit.
   public func operations(ofImport id: String) throws -> [ImportedRow] {
     try writer.read { db in
       try Row.fetchAll(
@@ -187,6 +189,27 @@ public struct StatementImportRepository: Sendable {
           deleted: !deleted.isNull, updatedAt: RowMapping.readableInstant(row, "updated_at"))
       }
     }
+  }
+
+  /// A bank-only write must not hide an earlier owner edit. Untouched rows still receive the
+  /// bank's stamp; edited rows keep theirs, which remains outside the bank-change history.
+  static func statusStamp(
+    for id: String, proposed: DatabaseValue, db: Database
+  ) throws -> DatabaseValue {
+    guard
+      let row = try Row.fetchOne(
+        db,
+        sql: """
+          SELECT t.created_at, t.updated_at,
+            EXISTS (SELECT 1 FROM import_status_changes c WHERE c.transaction_id = t.id
+              AND (c.changed_at = t.updated_at OR c.undone_at = t.updated_at)) AS by_bank
+          FROM transactions t WHERE t.id = ?
+          """, arguments: [id])
+    else { return proposed }
+    let created: String? = row["created_at"]
+    let updated: String? = row["updated_at"]
+    let byBank: Bool = row["by_bank"] ?? false
+    return created != updated && !byBank ? row["updated_at"] : proposed
   }
 
   private static func stored(_ row: Row) throws -> StoredImport {
@@ -300,28 +323,31 @@ public struct StatementImportRepository: Sendable {
         else { continue }
         let stampBefore: String? = row["updated_at"]
         // The import whose change made the row what it is, so writing it back is that change.
-        let madeBy = try String.fetchOne(
+        let madeBy = try Row.fetchOne(
           db,
           sql: """
-            SELECT import_batch_id FROM import_status_changes
-            WHERE transaction_id = ? AND changed_at = ? AND undone_at IS NULL
+            SELECT id, import_batch_id FROM import_status_changes
+            WHERE transaction_id = ? AND undone_at IS NULL
+              AND status_after IS ? AND posted_on_after IS ?
             ORDER BY rowid DESC LIMIT 1
             """,
-          arguments: [id, stampBefore])
+          arguments: [id, row["bank_status"] as String?, row["posted_on"] as String?])
         before.append(
           StatementStatusWrite(
             operationId: write.operationId,
             status: (row["bank_status"] as String?).flatMap(StatementStatus.init(rawValue:))
               ?? .posted,
-            postedOn: RowMapping.day(row, "posted_on"), importBatchId: madeBy,
+            postedOn: RowMapping.day(row, "posted_on"), importBatchId: madeBy?["import_batch_id"],
             stamp: stampBefore))
-        let stamp: DatabaseValue = write.stamp.map { $0.databaseValue } ?? now
+        let bankStamp = write.stamp.map { $0.databaseValue } ?? now
+        let ownerStamp = try Self.statusStamp(for: id, proposed: .null, db: db)
+        let stamp = ownerStamp.isNull ? bankStamp : ownerStamp
         // ⌘Z of a change (a write no import names): the row the change was remembered by goes
         // with it. A change an import makes keeps the earlier ones, for undoing those imports.
         if write.importBatchId == nil {
           try db.execute(
-            sql: "DELETE FROM import_status_changes WHERE transaction_id = ? AND changed_at = ?",
-            arguments: [id, stampBefore])
+            sql: "DELETE FROM import_status_changes WHERE id = ?",
+            arguments: [madeBy?["id"] as String?])
         }
         try db.execute(
           sql:
@@ -337,8 +363,8 @@ public struct StatementImportRepository: Sendable {
               """,
             arguments: [
               UUID().uuidString, batch, id, row["bank_status"] as String?,
-              row["posted_on"] as String?, write.status.rawValue, write.postedOn?.iso, stamp,
-              batch,
+              row["posted_on"] as String?, write.status.rawValue, write.postedOn?.iso,
+              ownerStamp.isNull ? bankStamp : now, batch,
             ])
         }
       }

@@ -27,6 +27,8 @@ public enum StatementPersonMatch {
     let initialMatches = live.filter { person in
       let parts = StatementIdentity.nameKey(person.name).split(separator: " ").map(String.init)
       guard parts.contains(first) else { return false }
+      // In «Имя Отчество Фамилия» the patronymic is not a surname candidate.
+      if parts.count == 3 { return parts[2].hasPrefix(initial) }
       return parts.contains { $0 != first && $0.hasPrefix(initial) }
     }
     return initialMatches.count == 1 ? initialMatches[0].id : nil

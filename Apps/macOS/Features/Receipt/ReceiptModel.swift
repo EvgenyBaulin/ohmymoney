@@ -92,7 +92,16 @@ final class ReceiptModel {
   /// The new operations the queue wrote by itself, for «Отменить созданные» at its end.
   private(set) var createdByQueue: [UUID] = []
   /// «Отменить созданные» was done: the operations are deleted, ⌘Z brings them back.
-  private(set) var createdUndone = false
+  var createdUndone: Bool {
+    // Observe writes and ⌘Z even while the calculation pipeline is still catching up.
+    _ = store.writeRevision
+    guard !createdByQueue.isEmpty,
+      let entries = try? environment.transactions?.entries(ids: createdByQueue)
+    else { return false }
+    return entries.allSatisfy { $0.transaction.isDeleted }
+  }
+  /// A prepaid order keeps the day its money left the account when its receipt arrives later.
+  private var prepaidId: UUID?
   /// The operation the last write made, `nil` when it supplemented one.
   private var lastCreated: UUID?
 
@@ -250,12 +259,13 @@ final class ReceiptModel {
     pending = []
     awaitingOwner = false
     createdByQueue = []
-    createdUndone = false
+    prepaidId = nil
     lastCreated = nil
   }
 
   private func accept(_ receipt: ReceiptQR, photo: ReceiptPhoto?, printed: PrintedReceipt? = nil) {
     self.receipt = receipt
+    prepaidId = nil
     self.photo = photo
     printedKind = printed?.kind
     printedMerchant = printed?.merchant
@@ -470,13 +480,19 @@ final class ReceiptModel {
     await runQueue()
   }
 
-  /// The owner picked a similar operation: the time goes to it like to an exact match.
+  /// The owner picked a similar operation. A prepaid order keeps its payment date; other
+  /// matches take the receipt's time like an exact match.
   func useSimilar(_ id: UUID) {
     guard let receipt, let found = (similar + sameDay).first(where: { $0.id == id }) else {
       return
     }
+    prepaidId =
+      ReceiptMatch.prepaid(
+        to: receipt, among: [found], calendar: environment.calendar
+      ).first?.candidate.id
     let zone = CalendarContext(timeZone: environment.calendar.zone(recordedIn: found.timeZoneId))
-    proposal = .supplement(found, moment: receipt.moment(in: zone), others: [])
+    proposal = .supplement(
+      found, moment: prepaidId == id ? found.occurredAt : receipt.moment(in: zone), others: [])
     wantsNew = false
     chosenId = id
   }
@@ -697,7 +713,6 @@ final class ReceiptModel {
   func undoCreated() -> Bool {
     guard !createdUndone, !createdByQueue.isEmpty else { return false }
     guard store.delete(ids: createdByQueue) else { return false }
-    createdUndone = true
     return true
   }
 
@@ -733,7 +748,7 @@ final class ReceiptModel {
     let zone = CalendarContext(
       timeZone: environment.calendar.zone(recordedIn: entry.transaction.timeZoneId))
     let moment = receipt.moment(in: zone)
-    entry.transaction.occurredAt = moment
+    if prepaidId != id { entry.transaction.occurredAt = moment }
     // The numbers of the receipt go with its time: the same receipt read again finds this one.
     entry.transaction.receipt = receipt.numbers
     entry.transaction.updatedAt = environment.now()

@@ -66,6 +66,18 @@ struct ReceiptDayChoiceTests {
     #expect(try #require(draft(candidates)).ofTheDay.count == ReceiptMatch.ofTheDayLimit)
   }
 
+  @Test func overflowingCoverHasAnUnknownSum() {
+    var first = Self.candidate("01", day: 29, rubles: 1)
+    var second = Self.candidate("02", day: 29, rubles: 1)
+    first.amountE4 = AmountE4(raw: 5_000_000_000_000_000_000)
+    second.amountE4 = first.amountE4
+    let covered = ReceiptMatch.cover(Self.receipt, by: [first, second])
+    #expect(covered.count == 2)
+    #expect(covered.totalE4 == nil)
+    #expect(covered.differenceE4 == nil)
+    #expect(!covered.isExact)
+  }
+
   @Test func whatTheTickedOperationsCoverIsSaidAgainstTheReceipt() {
     let cash = Self.candidate("01", day: 29, rubles: 600)
     let card = Self.candidate("02", day: 29, rubles: 400)
