@@ -254,6 +254,8 @@ public final class SyncExchange: Sendable {
           table: key.table, uuid: key.uuid, op: op, fields: fields ?? [:], updatedAt: at,
           base: head, resolves: settles))
     }
+    // A delete and the rows it took along share a stamp of their own (`SyncCascadeMarks`).
+    entries = try SyncCascadeMarks.stampTogether(db, entries, deviceId: deviceId)
     return Plan(entries: entries, consumedUpTo: consumed)
   }
 
@@ -270,6 +272,7 @@ public final class SyncExchange: Sendable {
       }
       try db.execute(
         sql: "DELETE FROM sync_outbox WHERE seq <= ?", arguments: [planned.consumedUpTo])
+      try SyncCascadeMarks.forgetSettled(db)
     }
   }
 

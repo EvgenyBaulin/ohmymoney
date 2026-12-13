@@ -81,9 +81,13 @@ public struct SyncRun: Sendable {
         }
         let file = try JournalCoder.decode(bytes, codec: codec, name: name)
         touched.formUnion(try state.ingest(file, name: name, bytes: bytes))
-        // Only a file that opened with the key proves the device seals: a planted file that
-        // merely starts with the magic shuts nothing out.
-        if sealed { state.noteSealed(deviceId: file.deviceId, sequence: file.sequence) }
+        // Only a file that opened with the key proves the device seals, and only such a file
+        // says what it opens: a planted file that merely starts with the magic shuts nothing
+        // out, and a plain one switches nobody to a newer envelope.
+        if sealed {
+          state.noteSealed(
+            deviceId: file.deviceId, sequence: file.sequence, opensEnvelope: file.opensEnvelope)
+        }
         if wasApplied { report.filesAlreadyApplied += 1 } else { report.filesApplied += 1 }
       } catch let error as SyncError {
         // A torn, newer or changed file: not applied, not remembered; the next run tries again.

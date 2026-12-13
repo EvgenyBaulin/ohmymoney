@@ -112,11 +112,19 @@ impl SyncState {
     }
 
     /// A sealed file of `device_id` opened with the key: from now on its plain files after
-    /// `sequence` are refused.
-    pub fn note_sealed(&mut self, device_id: &str, sequence: i64) {
+    /// `sequence` are refused. `opens_envelope` is what the file says the device opens; it is
+    /// heard only here, never from a plain file — anyone with access to the folder can plant one,
+    /// and believing it would switch this device to an envelope an older build can not open.
+    pub fn note_sealed(&mut self, device_id: &str, sequence: i64, opens_envelope: Option<i64>) {
         let known = self.sealed_since.get_or_insert_with(BTreeMap::new);
         let entry = known.entry(Text::from(device_id)).or_insert(sequence);
         *entry = (*entry).min(sequence);
+        if let Some(opens) = opens_envelope {
+            // The highest a device ever said: a build is not taken back.
+            let seen = self.envelopes.get_or_insert_with(BTreeMap::new);
+            let entry = seen.entry(Text::from(device_id)).or_insert(opens);
+            *entry = (*entry).max(opens);
+        }
     }
 
     /// Whether a plain file of `device_id` numbered `sequence` can only have been planted: the
@@ -206,12 +214,8 @@ impl SyncState {
             );
         }
         self.devices = Some(known);
-        if let Some(opens) = file.opens_envelope {
-            // The highest a device ever said: a build is not taken back.
-            let seen = self.envelopes.get_or_insert_with(BTreeMap::new);
-            let entry = seen.entry(Text::from(file.device_id.as_str())).or_insert(opens);
-            *entry = (*entry).max(opens);
-        }
+        // `file.opens_envelope` is not heard here: only a file that opened with the key may say
+        // it (`note_sealed`).
         Ok(touched.into_iter().filter(|key| self.resolve(key) != before.get(key).cloned().flatten()).collect())
     }
 

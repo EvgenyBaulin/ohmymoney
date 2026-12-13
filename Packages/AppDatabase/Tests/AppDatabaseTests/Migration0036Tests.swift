@@ -199,6 +199,36 @@ struct Migration0036Tests {
     }
   }
 
+  /// The list the app showed could hold one id twice (a damaged or hand-edited text): both were
+  /// on the screen, so both become rows. The first keeps the id; the next takes one made from it
+  /// and its place — the same on every device that moves the same text — and the setting goes
+  /// only once every element is a row.
+  @Test func anIdMetTwiceLosesNoChallenge() throws {
+    let url = Self.temporaryURL()
+    defer { Self.remove(url) }
+    var twin = Self.book.items[1]
+    twin.id = Self.book.items[0].id
+    let twice = ChallengeBook(items: Self.book.items + [twin])
+    _ = try Self.oldDatabase(challenges: twice.storedText, at: url)
+    let stack = try DatabaseStack(url: url, schema: TestSupport.schemaSource)
+    defer { try? stack.close() }
+    let moved = try ChallengeRepository(stack: stack).book().items
+    #expect(moved.map(\.title) == twice.items.map(\.title))
+    try #require(moved.count == 3)
+    #expect(moved.prefix(2).map(\.id) == Self.book.items.map(\.id))
+    #expect(Set(moved.map(\.id)).count == 3)
+    #expect(moved[2].id.uuidString == "36363636-0000-4000-8000-000000000002")
+    #expect(
+      Array(moved[2...]).map {
+        var c = $0; c.id = twin.id; return c
+      } == [twin])
+    try stack.writer.read { (db: Database) throws in
+      #expect(
+        try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM settings WHERE key = 'challenges.items'")
+          == 0, "every element is a row")
+    }
+  }
+
   @Test func aDatabaseWithoutChallengesIsUnchanged() throws {
     let url = Self.temporaryURL()
     defer { Self.remove(url) }

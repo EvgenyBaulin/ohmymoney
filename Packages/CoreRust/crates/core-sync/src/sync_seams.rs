@@ -104,9 +104,10 @@ impl SyncRun {
             } else {
                 JournalCoder::decode_named(bytes, codec, &name).and_then(|file| {
                     touched.extend(state.ingest(&file, &name, bytes)?);
-                    // Only a file that opened with the key proves the device seals.
+                    // Only a file that opened with the key proves the device seals, and only such
+                    // a file says what it opens: a plain one switches nobody to a newer envelope.
                     if sealed {
-                        state.note_sealed(&file.device_id, file.sequence);
+                        state.note_sealed(&file.device_id, file.sequence, file.opens_envelope);
                     }
                     Ok(was_applied)
                 })

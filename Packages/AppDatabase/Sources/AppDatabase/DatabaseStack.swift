@@ -130,6 +130,8 @@ public final class DatabaseStack: Sendable {
     }
     self.writer = pool
     self.applied = try Self.migrate(pool, schema: schema, context: context)
+    // The pool writes through one connection, which notes what a delete takes along.
+    try pool.writeWithoutTransaction { try SyncCascadeMarks.install($0) }
   }
 
   /// In-memory stack for tests.
@@ -140,6 +142,7 @@ public final class DatabaseStack: Sendable {
     let queue = try DatabaseQueue(configuration: configuration)
     self.writer = queue
     self.applied = try Self.migrate(queue, schema: schema, context: context)
+    try queue.writeWithoutTransaction { try SyncCascadeMarks.install($0) }
   }
 
   /// Closes every connection. Reads and the write in flight finish first — GRDB waits for

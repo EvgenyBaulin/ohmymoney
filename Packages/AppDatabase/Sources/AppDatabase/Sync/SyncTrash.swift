@@ -72,6 +72,118 @@ struct SyncCascades {
   }
 }
 
+/// Which rows a delete took along (ON DELETE CASCADE), as opposed to rows deleted on their own.
+///
+/// SQLite runs the cascade after it removed the parent row, so a dependent whose parent is
+/// already gone when it is deleted went with that parent; one deleted while its parent is there
+/// went on its own. A trigger of the writing connection notes the first kind in `sync_meta`
+/// (`cascade:<table>:<id>` → `<parent table>:<parent id>`) while the device records changes.
+///
+/// The note does not travel: the journal file says it by the stamp (`stampTogether`). A delete
+/// and what it took along share one stamp that no other delete of the device has, so another
+/// device bringing the row back (`restoreKept`) brings back exactly the rows that went with it
+/// — not a dependent the owner deleted on its own in the same second.
+enum SyncCascadeMarks {
+  static let prefix = "cascade:"
+
+  static func key(_ key: RecordKey) -> String { prefix + key.table + ":" + key.uuid }
+
+  /// Installs the noting triggers on this connection (TEMP: they are not part of the schema and
+  /// go with the connection). A database without the exchange tables gets none.
+  static func install(_ db: Database) throws {
+    guard try db.tableExists("sync_meta") else { return }
+    var cascades = SyncCascades()
+    for link in try cascades.all(db) where link.cascades {
+      guard let childPk = SyncTables.followed[link.child],
+        let parentPk = SyncTables.followed[link.parent],
+        link.parentColumn == nil || link.parentColumn == parentPk
+      else { continue }
+      let name = "sync_cascade_\(link.child)_\(link.column)"
+      try db.execute(
+        sql: """
+          CREATE TEMP TRIGGER IF NOT EXISTS "\(name)" AFTER DELETE ON main."\(link.child)"
+          WHEN (SELECT value FROM main.sync_meta WHERE key = 'recording') = '1'
+            AND OLD."\(link.column)" IS NOT NULL
+            AND NOT EXISTS (
+              SELECT 1 FROM main."\(link.parent)" WHERE "\(parentPk)" = OLD."\(link.column)")
+          BEGIN
+            INSERT OR REPLACE INTO main.sync_meta (key, value)
+            VALUES ('\(prefix)\(link.child):' || OLD."\(childPk)",
+                    '\(link.parent):' || OLD."\(link.column)");
+          END
+          """)
+    }
+  }
+
+  /// The parent each of `keys` went with, as noted.
+  static func parents(_ db: Database, of keys: [RecordKey]) throws -> [RecordKey: RecordKey] {
+    var found: [RecordKey: RecordKey] = [:]
+    for key in keys {
+      guard
+        let value = try String.fetchOne(
+          db, sql: "SELECT value FROM sync_meta WHERE key = ?", arguments: [Self.key(key)]),
+        let colon = value.firstIndex(of: ":")
+      else { continue }
+      found[key] = RecordKey(
+        table: String(value[..<colon]), uuid: String(value[value.index(after: colon)...]))
+    }
+    return found
+  }
+
+  /// Gives every delete in `entries` that a delete among them took along the stamp of the
+  /// delete it went with (the first one, however deep), and makes that stamp one no other entry
+  /// and no other row this device last wrote has, moving it on a second at a time.
+  static func stampTogether(
+    _ db: Database, _ entries: [SyncEntry], deviceId: String
+  ) throws -> [SyncEntry] {
+    let deletedForGood = entries.filter { $0.op == .deleted && $0.fields.isEmpty }.map(\.key)
+    let gone = Set(deletedForGood)
+    let parents = try parents(db, of: deletedForGood).filter { gone.contains($0.value) }
+    guard !parents.isEmpty else { return entries }
+    func root(_ key: RecordKey) -> RecordKey {
+      var current = key
+      var seen: Set<RecordKey> = [key]
+      while let next = parents[current], seen.insert(next).inserted { current = next }
+      return current
+    }
+    var groups: [RecordKey: Set<RecordKey>] = [:]
+    for key in parents.keys { groups[root(key), default: [root(key)]].insert(key) }
+    var result = entries
+    for (_, members) in groups.sorted(by: { $0.key < $1.key }) {
+      let indices = result.indices.filter { members.contains(result[$0].key) }
+      guard var at = indices.map({ result[$0].updatedAt }).max() else { continue }
+      func taken(_ moment: SyncInstant) throws -> Bool {
+        if result.indices.contains(where: {
+          !members.contains(result[$0].key) && result[$0].updatedAt == moment
+        }) {
+          return true
+        }
+        let owners = try Row.fetchAll(
+          db,
+          sql: "SELECT table_name, row_key FROM sync_heads WHERE updated_at = ? AND device_id = ?",
+          arguments: [moment.text, deviceId])
+        return owners.contains {
+          !members.contains(RecordKey(table: $0["table_name"], uuid: $0["row_key"]))
+        }
+      }
+      while try taken(at) { at = at.adding(seconds: 1) }
+      for index in indices { result[index].updatedAt = at }
+    }
+    return result
+  }
+
+  /// Forgets the notes no change waits for: those of rows now in a file, and those a batch from
+  /// another device made (its lines never stay in the outbox).
+  static func forgetSettled(_ db: Database) throws {
+    try db.execute(
+      sql: """
+        DELETE FROM sync_meta WHERE key LIKE '\(prefix)%' AND NOT EXISTS (
+          SELECT 1 FROM sync_outbox
+          WHERE sync_meta.key = '\(prefix)' || sync_outbox.table_name || ':' || sync_outbox.row_key)
+        """)
+  }
+}
+
 /// A row another device deleted while an edit of it, made apart, was on its way: the edit is
 /// kept with the deleted row and can be brought back (answer to question 138, В).
 public struct SyncKeptEdit: Sendable, Hashable {
