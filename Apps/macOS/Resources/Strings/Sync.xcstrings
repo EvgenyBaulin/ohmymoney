@@ -9849,10 +9849,136 @@
     "sync.kept.caption": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · حُذف على جهاز آخر"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · başqa cihazda silinib"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · видалена на іншой прыладзе"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · smazáno na jiném zařízení"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · auf einem anderen Gerät gelöscht"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · deleted on another device"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · eliminado en otro dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · supprimé sur un autre appareil"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · נמחק במכשיר אחר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · दूसरे डिवाइस पर हटाया गया"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · ջնջվել է մեկ այլ սարքում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · dihapus di perangkat lain"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · eliminato su un altro dispositivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 別のデバイスで削除済み"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · სხვა მოწყობილობაზე წაიშალა"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · басқа құрылғыда жойылған"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 다른 기기에서 삭제됨"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · өчүрүлгөн башка түзмөктө"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · op een ander apparaat verwijderd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · удалено на другом устройстве"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · excluído em outro dispositivo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · eliminado noutro dispositivo"
           }
         },
         "ru": {
@@ -9860,16 +9986,190 @@
             "state": "translated",
             "value": "%@ · удалено на другом устройстве"
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · видалено на іншому пристрої"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · ถูกลบบนอุปกรณ์อื่นแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · başka bir cihazda silindi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · видалено на іншому пристрої"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · boshqa qurilmada oʻchirilgan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · đã bị xóa trên thiết bị khác"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 已在其他设备上删除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 已在另一台裝置刪除"
+          }
         }
       }
     },
     "sync.kept.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذفت أجهزة أخرى هذه العناصر بينما كان تعديل أُجري هنا ينتظر الإرسال. التعديل محفوظ: استعد العنصر به، أو اتركه محذوفًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda göndərilməyi gözləyən redaktə olarkən başqa cihaz bunları silib. Redaktə saxlanılıb: elementi onunla bərpa edin və ya silinmiş qoyun."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гэтыя элементы выдалілі на іншай прыладзе, пакуль змена, зробленая тут, яшчэ чакала адпраўкі. Змена захавана: вярніце элемент разам з ёй або пакіньце выдаленым."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jiné zařízení tyto položky smazalo, zatímco úprava provedená zde ještě čekala na odeslání. Úprava je zachována: obnovte položku s ní, nebo ji nechte smazanou."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein anderes Gerät hat diese Einträge gelöscht, während hier vorgenommene Änderungen noch auf die Übertragung warteten. Die Änderung bleibt erhalten: Stelle den Eintrag mit ihr wieder her oder lass ihn gelöscht."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Another device deleted these while an edit made here was still waiting to be sent. The edit is kept: restore the item with it, or leave it deleted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro dispositivo eliminó estos elementos mientras una edición hecha aquí seguía pendiente de enviarse. La edición se conserva: restaura el elemento con ella o déjalo eliminado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un autre appareil a supprimé ces éléments alors qu'une modification faite ici attendait encore d'être envoyée. La modification est conservée : restaurez l'élément avec elle, ou laissez-le supprimé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מכשיר אחר מחק פריטים אלה בזמן שעריכה שבוצעה כאן עוד המתינה לשליחה. העריכה נשמרה: שחזר את הפריט עם העריכה, או השאר אותו מחוק."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यहाँ किए गए एक संपादन के भेजे जाने की प्रतीक्षा के दौरान दूसरे डिवाइस ने इन्हें हटा दिया। संपादन सुरक्षित है: आइटम को उसके साथ वापस लाएँ, या हटा हुआ रहने दें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Մեկ այլ սարքը ջնջել է սրանք, մինչ այստեղ կատարված խմբագրումը դեռ սպասում էր ուղարկման։ Խմբագրումը պահպանված է․ վերականգնեք տարրը դրանով կամ թողեք ջնջված։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat lain menghapus item ini saat suntingan dari perangkat ini masih menunggu untuk dikirim. Suntingan disimpan: pulihkan item bersama suntingan tersebut, atau biarkan tetap terhapus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un altro dispositivo ha eliminato questi elementi mentre una modifica fatta qui era ancora in attesa di invio. La modifica viene conservata: ripristina l'elemento con la modifica oppure lascialo eliminato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスで行った編集の送信が保留中に、別のデバイスがこれらを削除しました。編集内容は保持されています。項目を編集内容とともに復元するか、削除されたままにしてください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "სხვა მოწყობილობამ ეს ელემენტები წაშალა, სანამ აქ გაკეთებული რედაქტირება გაგზავნას ელოდებოდა. რედაქტირება შენახულია: აღადგინეთ ელემენტი მასთან ერთად ან დატოვეთ წაშლილი."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Басқа құрылғы осы жерде жасалған өңдеу жіберілуді күткен кезде мұларды жойды. Өңдеу сақталды: элементті онымен бірге қалпына келтіріңіз немесе жойылған күйде қалдырыңыз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에서 한 수정 사항이 전송 대기 중인 동안 다른 기기에서 이 항목들을 삭제했습니다. 수정 사항은 유지됩니다. 수정 내용과 함께 항목을 복원하거나 삭제된 상태로 두세요."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Башка түзмөктөр бул нерселерди өчүрдү, ал эми бул жерде жасалган өзгөртүү дагы жөнөтүлүүнү күтүп турган. Өзгөртүү сакталат: нерсени аны менен калыбына келтириңиз же өчүрүлгөн бойдон калтырыңыз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een ander apparaat heeft deze verwijderd terwijl een hier gemaakte wijziging nog wachtte om verzonden te worden. De wijziging blijft bewaard: herstel het item met de wijziging, of laat het verwijderd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другое устройство удалило эти записи, пока изменение, сделанное здесь, ожидало отправки. Изменение сохранено: восстановите запись вместе с ним или оставьте её удалённой."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro dispositivo excluiu estes itens enquanto uma edição feita aqui ainda aguardava envio. A edição foi mantida: restaure o item com ela ou deixe-o excluído."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro dispositivo eliminou estes itens enquanto uma edição feita aqui ainda aguardava envio. A edição é mantida: restaure o item com ela ou deixe-o eliminado."
           }
         },
         "ru": {
@@ -9877,16 +10177,190 @@
             "state": "translated",
             "value": "Другое устройство удалило эти записи, пока здесь лежала неотправленная правка. Правка сохранена: верните запись вместе с ней или оставьте удалённой."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інший пристрій видалив ці елементи, поки зміна, внесена тут, ще очікувала на надсилання. Зміну збережено: відновіть елемент разом із нею або залиште видаленим."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อุปกรณ์อื่นลบรายการเหล่านี้ขณะที่การแก้ไขที่ทำไว้ที่นี่ยังรอส่งอยู่ เก็บการแก้ไขไว้แล้ว: กู้คืนรายการพร้อมการแก้ไข หรือคงการลบไว้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada yapılan bir düzenleme gönderilmeyi beklerken başka bir cihaz bunları sildi. Düzenleme korunuyor: öğeyi bununla geri yükleyin veya silinmiş olarak bırakın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інший пристрій видалив ці елементи, поки зміна, внесена тут, ще очікувала на надсилання. Зміну збережено: відновіть елемент разом із нею або залиште видаленим."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boshqa qurilmalar bu elementlarni, siz bu yerda qilgan tahrir hali yuborilishini kutayotgan paytda oʻchirgan. Tahrir saqlanadi: elementni u bilan tiklang yoki oʻchirilgan holda qoldiring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị khác đã xóa các mục này trong khi một chỉnh sửa thực hiện ở đây vẫn đang chờ gửi. Chỉnh sửa được giữ lại: khôi phục mục cùng với chỉnh sửa, hoặc giữ nguyên trạng thái đã xóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在其他设备上，这些项目在此处的编辑等待发送期间被删除。编辑已保留：可以连同编辑一起恢复该项目，也可以保持删除状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一台裝置在此處的編輯仍等待傳送時刪除了這些項目。編輯已保留：可連同編輯一併還原項目，或保持刪除狀態。"
+          }
         }
       }
     },
     "sync.kept.restore": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bərpa et"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аднавіць"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Restore"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שחזר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वापस लाएँ"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Վերականգնել"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "აღდგენა"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қалпына келтіру"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복원"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Калыбына келтирүү"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herstellen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановить"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
           }
         },
         "ru": {
@@ -9894,22 +10368,244 @@
             "state": "translated",
             "value": "Вернуть"
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відновити"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กู้คืน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri Yükle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відновити"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiklash"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還原"
+          }
         }
       }
     },
     "sync.kept.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التعديلات المحفوظة"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saxlanılmış redaktələr"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Захаваныя змены"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložené úpravy"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte Änderungen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Saved edits"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ediciones guardadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifications enregistrées"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכות שמורות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजे गए संपादन"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Պահված խմբագրումներ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suntingan tersimpan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifiche salvate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存された編集"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შენახული რედაქტირებები"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сақталған өңдеулер"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 수정 사항"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сакталган өзгөртүүлөр"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen wijzigingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённые изменения"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edições salvas"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edições guardadas"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Сохранённые правки"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережені зміни"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแก้ไขที่บันทึกไว้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen düzenlemeler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережені зміни"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saqlangan tahrirlar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉnh sửa đã lưu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的编辑"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存的編輯"
           }
         }
       }

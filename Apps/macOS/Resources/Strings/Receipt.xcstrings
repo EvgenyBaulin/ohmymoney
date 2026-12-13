@@ -3460,16 +3460,190 @@
     "receipt.done.attached": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذهب الإيصال إلى %1$ld عملية، في الوقت %2$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çek %1$ld əməliyyata əlavə edildi, vaxt %2$@"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чэк далучаны да %1$ld аперацый, час %2$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек прикреплён к операциям %1$ld, время %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Beleg wurde %1$ld Vorgängen zugeordnet, Uhrzeit %2$@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The receipt went to %1$ld operations, time %2$@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recibo asignado a %1$ld operaciones, hora %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le ticket a été rattaché à %1$ld opérations, à %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבלה שויכה ל-%1$ld פעולות, שעה %2$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रसीद %1$ld लेनदेन से जुड़ी, समय %2$@"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чеке վերագրվել է %1$ld գործողության, ժամը՝ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек прикреплён к операциям %1$ld, время %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scontrino è stato allegato a %1$ld operazioni, ore %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを操作%1$ld件に添付しました。時刻 %2$@"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ჩეკი მიება %1$ld ოპერაციას, დრო %2$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек %1$ld операцияға тіркелді, уақыты %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영수증이 %1$ld개 거래에 첨부됨, 시간 %2$@"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек %1$ld операциясына тиркелди, убакыт: %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het bonnetje is toegevoegd aan %1$ld transacties, tijd %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paragon trafił do operacji: %1$ld, czas %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O recibo foi anexado a %1$ld operações, %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O recibo foi associado a %1$ld operações, hora %2$@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Чек приложен к операциям: %1$ld, время — %2$@"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек ба %1$ld амалиёт рафт, вақт %2$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใบเสร็จถูกแนบกับ %1$ld รายการ เวลา %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек прикреплён к операциям %1$ld, время %2$@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек додано до операцій: %1$ld, час %2$@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chek %1$ld ta amaliyotga biriktirildi, vaqti %2$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chứng từ đã được gắn vào %1$ld thao tác, lúc %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收据已添加到 %1$ld 笔操作，时间 %2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收據已加入 %1$ld 筆操作，時間 %2$@"
           }
         }
       }
@@ -6546,16 +6720,190 @@
     "receipt.near.day.earlier": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبل %ld يوم، ربما كان ذلك طلبًا مدفوعًا مسبقًا"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld gün əvvəl, ehtimal ki, əvvəlcədən ödənişli sifariş"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld дн. раней, магчыма, папярэдне аплачаны заказ"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На %ld дн. раньше, возможно, предоплаченный заказ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld Tage früher, vielleicht eine Vorauszahlung"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%ld days earlier, maybe a prepaid order"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace %ld días, quizá un pedido prepagado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld jours plus tôt, peut-être une commande prépayée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפני %ld ימים, אולי הזמנה מראש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld दिन पहले, शायद पहले से भुगतान किया गया ऑर्डर"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld օր առաջ, գուցե կանխավճարով պատվեր"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На %ld дн. раньше, возможно, предоплаченный заказ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld giorni prima, forse un ordine prepagato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld日前。前払い注文の可能性があります"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld დღით ადრე, შესაძლოა წინასწარ გადახდილი შეკვეთა"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld күн бұрын, мүмкін алдын ала төленген тапсырыс"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld일 전, 선결제 주문일 수 있음"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld күн мурун, балки алдын ала төлөнгөн заказ"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld dagen eerder, misschien een vooruitbetaalde bestelling"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld dni wcześniej, być może zamówienie opłacone z góry"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld dias antes, talvez um pedido pré-pago"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld dias antes, talvez uma encomenda paga antecipadamente"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "раньше на %ld дн., возможно предоплата"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld рӯз пеш, шояд фармоиши пешпардохт"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ก่อนหน้า %ld วัน อาจเป็นคำสั่งซื้อที่ชำระล่วงหน้า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld дн. назад, возможно, предоплаченный заказ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld дн. тому, можливо, передоплата"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld kun oldin, ehtimol oldindan to‘langan buyurtma"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld ngày trước, có thể là đơn đã thanh toán trước"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "早 %ld 天，可能是预付订单"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "早 %ld 天，可能是預付訂單"
           }
         }
       }
@@ -9053,10 +9401,136 @@
     "receipt.ofTheDay.confirm": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسجَّلة بالفعل"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artıq qeyd edilib"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ужо занесена"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits erfasst"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Already recorded"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya registrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà enregistré"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר נרשם"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले से दर्ज है"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Արդեն գրանցված է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già registrato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録済み"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "უკვე ჩაწერილია"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бұрын жазылған"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 기록됨"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Буга чейин жазылган"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al geregistreerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Już zapisano"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já registrado"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já registado"
           }
         },
         "ru": {
@@ -9064,16 +9538,190 @@
             "state": "translated",
             "value": "Это уже записано"
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аллакай сабт шудааст"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกไว้แล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allaqachon yozilgan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ghi nhận"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已記錄"
+          }
         }
       }
     },
     "receipt.ofTheDay.count": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمليات المحددة: %ld"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qeyd olunmuş əməliyyatlar: %ld"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адзначаныя аперацыі: %ld"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено операций: %ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgehakte Vorgänge: %ld"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Operations ticked: %ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operaciones marcadas: %ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opérations cochées : %ld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות שסומנו: %ld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चिह्नित लेनदेन: %ld"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Նշված գործողությունները՝ %ld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено операций: %ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operazioni spuntate: %ld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェックした操作: %ld件"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "მონიშნული ოპერაციები: %ld"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белгіленген операциялар: %ld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체크된 거래: %ld개"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белгиленген операциялар: %ld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangevinkte transacties: %ld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaznaczone operacje: %ld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operações marcadas: %ld"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operações marcadas: %ld"
           }
         },
         "ru": {
@@ -9081,16 +9729,190 @@
             "state": "translated",
             "value": "Отмечено операций: %ld"
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Амалиётҳои қайдшуда: %ld"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกรายการแล้ว: %ld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено операций: %ld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відмічено операцій: %ld"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgilangan amaliyotlar: %ld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác đã đánh dấu: %ld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾选操作：%ld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾選操作：%ld"
+          }
         }
       }
     },
     "receipt.ofTheDay.differs": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحدد: %1$@، والإيصال يذكر %2$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qeyd olunub: %1$@, çekdə isə %2$@"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адзначана: %1$@, у чэку: %2$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено: %1$@, в чеке: %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgehakt: %1$@, der Beleg sagt %2$@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Ticked: %1$@, the receipt says %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %1$@, el recibo dice %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cochée : %1$@, le ticket indique %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סומן: %1$@, בקבלה כתוב %2$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चिह्नित: %1$@, रसीद में %2$@ है"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Նշված՝ %1$@, չեկում՝ %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено: %1$@, в чеке: %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spuntato: %1$@, lo scontrino riporta %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェック済み: %1$@、レシートは %2$@"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "მონიშნულია: %1$@, ჩეკზეა %2$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белгіленген: %1$@, чекте %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체크됨: %1$@, 영수증: %2$@"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белгиленди: %1$@, чекте — %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangevinkt: %1$@, op het bonnetje staat %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaznaczone: %1$@, paragon: %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %1$@; no recibo: %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %1$@, o recibo indica %2$@"
           }
         },
         "ru": {
@@ -9098,16 +9920,190 @@
             "state": "translated",
             "value": "Отмечено на %1$@, в чеке %2$@"
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қайд шуд: %1$@, чек мегӯяд: %2$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกไว้: %1$@ ใบเสร็จระบุ: %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено: %1$@, в чеке: %2$@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відмічено: %1$@, у чеку: %2$@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgilangan: %1$@, chekda: %2$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đánh dấu: %1$@, chứng từ ghi %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾选：%1$@，收据显示 %2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾選：%1$@，收據顯示 %2$@"
+          }
         }
       }
     },
     "receipt.ofTheDay.equal": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحدد: %@، كما في الإيصال"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qeyd olunub: %@, çekdəki kimi"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адзначана: %@, як у чэку"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено: %@, как в чеке"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgehakt: %@, wie auf dem Beleg"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Ticked: %@, as on the receipt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %@, como en el recibo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cochée : %@, comme sur le ticket"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סומן: %@, כמו בקבלה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चिह्नित: %@, रसीद के अनुसार"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Նշված՝ %@, ինչպես չեկում"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено: %@, как в чеке"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spuntato: %@, come sullo scontrino"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェック済み: %@（レシートと同じ）"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "მონიშნულია: %@, ჩეკის მიხედვით"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белгіленген: %@, чектегідей"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체크됨: %@, 영수증과 동일"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белгиленди: %@, чекте көрсөтүлгөндөй"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangevinkt: %@, zoals op het bonnetje"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaznaczone: %@, zgodnie z paragonem"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %@, igual ao recibo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %@, como no recibo"
           }
         },
         "ru": {
@@ -9115,16 +10111,190 @@
             "state": "translated",
             "value": "Отмечено на %@, как в чеке"
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қайд шуд: %@, мисли чек"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกไว้: %@ ตรงกับใบเสร็จ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмечено: %@, как в чеке"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відмічено: %@, як у чеку"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgilangan: %@, chekdagidek"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đánh dấu: %@, khớp với chứng từ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾选：%@，与收据一致"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾選：%@，與收據相同"
+          }
         }
       }
     },
     "receipt.ofTheDay.hint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُضاف الإيصال إلى العمليات المحددة بدلًا من إنشاء عملية جديدة، فيُحتسب الشراء المدفوع بطريقتين مرة واحدة."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çek yeni əməliyyat əvəzinə qeyd olunmuş əməliyyatlara aid edilir, beləliklə iki üsulla ödənilmiş alış bir dəfə sayılır."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чэк ідзе на адзначаныя аперацыі замест новай, таму пакупка, аплачаная двума спосабамі, улічваецца адзін раз."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек привязывается к отмеченным операциям вместо создания новой, поэтому покупка, оплаченная двумя способами, учитывается один раз."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Beleg wird den abgehakten Vorgängen zugeordnet statt einem neuen Vorgang, damit ein auf zwei Arten bezahlter Einkauf nur einmal gezählt wird."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The receipt goes to the ticked ones instead of a new operation, so a purchase paid in two ways is counted once."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El recibo se asigna a las marcadas en lugar de crear una operación nueva, así que una compra pagada de dos formas se cuenta una vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le ticket est rattaché aux opérations cochées au lieu d’en créer une nouvelle, ainsi un achat payé de deux façons n’est compté qu’une fois."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבלה משויכת לפעולות שסומנו במקום לפעולה חדשה, כך שרכישה ששולמה בשתי דרכים נספרת פעם אחת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रसीद नए लेनदेन के बजाय चिह्नित लेनदेन पर लागू होती है, इसलिल दो तरीकों से चुकाई गई खरीद एक बार गिनी जाती है।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Չեկը վերագրվում է նշված գործողություններին՝ նոր գործողություն ստեղծելու փոխարեն, այնպես որ երկու եղանակով վճարված գնումը հաշվվում է մեկ անգամ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек привязывается к отмеченным операциям вместо новой, поэтому покупка, оплаченная двумя способами, учитывается один раз."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scontrino va alle operazioni spuntate invece che a una nuova operazione, così un acquisto pagato in due modi viene contato una sola volta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい操作ではなく、チェックした操作にレシートを紐付けます。2つの方法で支払った購入は1回だけ数えられます。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ჩეკი მიებმება მონიშნულ ოპერაციებს და არა ახალ ოპერაციას, ასე რომ, ორი გზით გადახდილი ნაყიდი ერთხელ აღირიცხება."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек жаңа операцияның орнына белгіленген операцияларға жатқызылады, сондықтан екі тәсілмен төленген сатып алу бір рет есептеледі."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영수증은 새 거래가 아니라 체크된 거래에 연결되므로, 두 가지 방법으로 결제한 구매는 한 번만 계산됩니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек жаңы операцияга эмес, белгиленген операцияларга тиркелет, ошондуктан эки жол менен төлөнгөн сатып алуу бир эсе эсептелет."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het bonnetje gaat naar de aangevinkte transacties in plaats van naar een nieuwe transactie, zodat een aankoop die op twee manieren is betaald één keer wordt geteld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paragon trafi do zaznaczonych operacji zamiast tworzyć nową, więc zakup opłacony dwoma sposobami zostanie policzony raz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O recibo vai para as operações marcadas em vez de criar uma nova, assim uma compra paga de duas formas é contada uma vez."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O recibo é associado às operações marcadas em vez de criar uma nova operação, pelo que uma compra paga de duas formas é contada uma só vez."
           }
         },
         "ru": {
@@ -9132,22 +10302,244 @@
             "state": "translated",
             "value": "Чек ляжет на отмеченные вместо новой операции, и покупка, оплаченная двумя способами, посчитается один раз."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек ба амалиётҳои қайдшуда меравад, на ба амалиёти нав, аз ин рӯ хариде, ки бо ду роҳ пардохта шудааст, як бор ҳисоб мешавад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใบเสร็จจะถูกนำไปใช้กับรายการที่เลือกไว้แทนการสร้างรายการใหม่ จึงนับการซื้อที่ชำระด้วยหลายวิธีเพียงครั้งเดียว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек привязывается к отмеченным операциям вместо создания новой, поэтому покупка, оплаченная двумя способами, учитывается один раз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чек прив’язується до відмічених операцій замість нової операції, тож покупка, оплачена двома способами, враховується один раз."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chek yangi amaliyot o‘rniga belgilangan amaliyotlarga biriktiriladi, shuning uchun ikki usulda to‘langan xarid bir marta hisoblanadi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chứng từ sẽ gắn vào các thao tác đã đánh dấu thay vì tạo thao tác mới, nên khoản mua thanh toán bằng hai cách chỉ được tính một lần."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收据将关联到已勾选的操作，而不是新建操作，因此以两种方式支付的消费只计算一次。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收據會對應到已勾選的操作，而不是建立新操作，因此以兩種方式付款的消費只會計算一次。"
+          }
         }
       }
     },
     "receipt.ofTheDay.title": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسجَّلة بالفعل؟ حدِّد عمليات هذا اليوم"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artıq qeyd edilib? Bu günün əməliyyatlarını qeyd edin"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ужо занесена? Адзначце аперацыі гэтага дня"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано? Отметьте операции этого дня"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits erfasst? Vorgänge dieses Tages abhaken"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Already recorded? Tick the operations of this day"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Ya registrado? Marca las operaciones de este día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà enregistré ? Cochez les opérations de ce jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר נרשם? סמנו את הפעולות של היום הזה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले से दर्ज है? इस दिन के लेनदेन चिह्नित करें"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Արդեն գրանցված է՞։ Նշեք այս օրվա գործողությունները"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано? Отметьте операции этого дня"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già registrato? Spunta le operazioni di questo giorno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでに記録済みですか？この日の操作にチェックを入れてください"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "უკვე ჩაწერილია? მონიშნეთ ამ დღის ოპერაციები"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бұрын жазылған ба? Осы күннің операцияларын белгілеңіз"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 기록했나요? 이날의 거래를 체크하세요"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Буга чейин жазылганбы? Ушул күндүн операцияларын белгилеңиз"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al geregistreerd? Vink de transacties van deze dag aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Już zapisane? Zaznacz operacje z tego dnia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já registrado? Marque as operações deste dia"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já registadas? Marque as operações deste dia"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Уже записано? Отметьте операции этого дня"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аллакай сабт шудаанд? Амалиётҳои ин рӯзро қайд кунед"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกไว้แล้วหรือยัง เลือกรายการของวันนี้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано? Отметьте операции за этот день"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже записано? Відмітьте операції цього дня"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allaqachon yozilganmi? Shu kundagi amaliyotlarni belgilang"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ghi nhận rồi? Hãy đánh dấu các thao tác trong ngày này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录过？请勾选当天的操作"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已經記錄過？勾選當天的操作"
           }
         }
       }
@@ -9731,10 +11123,136 @@
     "receipt.queue.created": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُنشئت %ld عملية جديدة. لم يكن في سجلاتك ما يقارب هذه الإيصالات، فأُضيفت إلى “لا أتذكر”."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaradılmış yeni əməliyyatlar: %ld. Qeydlərinizdəki heç nə bu çeklərə yaxın deyildi, ona görə “Xatırlamıram” bölməsinə göndərildi."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створана новых аперацый: %ld. Ні ў адным запісе не было побач з гэтымі чэкамі, таму яны пайшлі ў “Не памятаю”."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создано новых операций: %ld. Ничего в ваших записях не было рядом с этими чеками, поэтому они попали в «Не помню»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Vorgänge angelegt: %ld. Nichts in deinen Einträgen lag in der Nähe dieser Belege, daher wurden sie nach „Weiß nicht mehr“ verschoben."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "New operations created: %ld. Nothing in your records was near these receipts, so they went to “Don't remember”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operaciones nuevas creadas: %ld. Ninguna de tus operaciones estaba cerca de estos recibos, así que pasaron a “No lo recuerdo”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opérations créées : %ld. Rien dans vos données ne correspondait à ces tickets, ils ont donc été placés dans « Je ne sais plus »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוצרו פעולות חדשות: %ld. שום דבר ברשומות שלך לא היה קרוב לקבלות האלה, לכן הן הועברו ל“לא זוכר”."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नए लेनदेन बनाए गए: %ld। आपके रिकॉर्ड में इन रसीदों के आसपास कुछ नहीं था, इसलिए ये “याद नहीं” में चले गए।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ստեղծվել է նոր գործողություն՝ %ld։ Ձեր գրանցումներից ոչ մեկը չի եղել այս չեկերին մոտ, ուստի դրանք տեղափոխվել են «Չեմ հիշում»։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создано новых операций: %ld. Ничего в ваших записях не совпало с этими чеками, поэтому они отправлены в «Не помню»."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuove operazioni create: %ld. Nessuna voce nei tuoi registri era vicina a questi scontrini, quindi sono finite in “Non ricordo”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい操作を%ld件作成しました。記録に近いものがなかったため、これらのレシートは“覚えていない”に入れました。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შეიქმნა ახალი ოპერაციები: %ld. თქვენს ჩანაწერებში ამ ჩეკებთან ახლოს არაფერი იყო, ამიტომ ისინი გადავიდა „არ მახსოვს“-ში."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жасалған жаңа операциялар: %ld. Жазбаларыңыздың ешқайсысы бұл чектерге жақын болмағандықтан, олар «Есімде жоқ» санатына өтті."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 거래 %ld개 생성됨. 기록 중 이 영수증과 가까운 항목이 없어 “기억나지 않음”으로 이동했습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жаңы операциялар түзүлдү: %ld. Жазууларыңыздагы эч бир операция бул чekteрге жакын эмес, ошондуктан алар “Эсимде жок”ко өттү."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe transacties aangemaakt: %ld. Niets in je administratie lag in de buurt van deze bonnetjes, dus ze zijn naar „Weet ik niet meer” gegaan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utworzono nowe operacje: %ld. Nic w twoich zapisach nie było blisko tych paragonów, więc trafiły do „Nie pamiętam”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operações criadas: %ld. Nada nos seus registros estava próximo destes recibos, então foram para “Não lembro”."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operações novas criadas: %ld. Nenhuma das suas operações estava próxima destes recibos, por isso foram para “Não me lembro”."
           }
         },
         "ru": {
@@ -9742,16 +11260,190 @@
             "state": "translated",
             "value": "Создано новых операций: %ld. Рядом с этими чеками в учёте ничего не нашлось, и они записаны в «Не помню»."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Амалиётҳои нав эҷод шуданд: %ld. Ягон сабт дар сабтҳои шумо ба ин чекҳо наздик набуд, аз ин рӯ онҳо ба “Намедонам” фиристода шуданд."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้างรายการใหม่แล้ว: %ld ไม่มีรายการในบันทึกของคุณที่ใกล้เคียงกับใบเสร็จเหล่านี้ จึงย้ายไปที่ “ไม่จำได้”"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создано новых операций: %ld. Ничего в ваших записях не совпало с этими чеками, поэтому они отправлены в «Не помню»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створено нових операцій: %ld. Поруч із цими чеками у ваших записах нічого не було, тому їх додано до «Не пам’ятаю»."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yangi amaliyotlar yaratildi: %ld. Yozuvlaringizdagi hech narsa bu cheklarga yaqin emas, shuning uchun ular “Eslolmayman” bo‘limiga tushdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tạo %ld thao tác mới. Không có mục nào trong sổ gần với các chứng từ này nên chúng được chuyển sang “Không nhớ”."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已新建操作：%ld 笔。您的记录中没有与这些收据接近的项目，因此它们已归入“不记得了”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已建立新操作：%ld 筆。你的紀錄中沒有與這些收據相近的項目，因此已歸入「不記得」。"
+          }
         }
       }
     },
     "receipt.queue.createdUndone": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحذف العمليات المُنشأة. ⌘Z تُعيدها."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaradılmış əməliyyatlar silinir. ⌘Z onları geri qaytarır."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створаныя аперацыі выдаляюцца. ⌘Z вяртае іх назад."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удалены. ⌘Z вернёт их."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die angelegten Vorgänge werden gelöscht. ⌘Z stellt sie wieder her."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The created operations are deleted. ⌘Z brings them back."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las operaciones creadas se eliminan. ⌘Z las devuelve."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les opérations créées sont supprimées. ⌘Z les rétablit."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולות שנוצרו יימחקו. ⌘Z יחזיר אותן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बनाए गए लेनदेन हटा दिए गए हैं। ⌘Z उन्हें वापस लाता है।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ստեղծված գործողությունները ջնջվում են։ ⌘Z-ն վերադարձնում է դրանք։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удаляются. ⌘Z вернёт их."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le operazioni create vengono eliminate. ⌘Z le ripristina."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作成された操作は削除されます。⌘Zで元に戻せます。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შექმნილი ოპერაციები წაიშლება. ⌘Z მათ დააბრუნებს."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жасалған операциялар жойылады. ⌘Z оларды қайтарады."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생성된 거래가 삭제됩니다. ⌘Z로 되돌릴 수 있습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Түзүлгөн операциялар өчүрүлөт. ⌘Z аларды кайтарат."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De aangemaakte transacties worden verwijderd. ⌘Z brengt ze terug."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utworzone operacje zostaną usunięte. ⌘Z je przywróci."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As operações criadas foram excluídas. ⌘Z as restaura."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As operações criadas são eliminadas. ⌘Z repõe-nas."
           }
         },
         "ru": {
@@ -9759,22 +11451,244 @@
             "state": "translated",
             "value": "Созданные операции удалены. ⌘Z вернёт их."
           }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Амалиётҳои эҷодшуда нест карда мешаванд. ⌘Z онҳоро бармегардонад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการที่สร้างไว้จะถูกลบ กด ⌘Z เพื่อคืนค่า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удаляются. ⌘Z возвращает их."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створені операції буде видалено. ⌘Z поверне їх назад."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaratilgan amaliyotlar o‘chiriladi. ⌘Z ularni qaytaradi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các thao tác vừa tạo sẽ bị xóa. ⌘Z để khôi phục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已创建的操作将被删除。⌘Z 可将其恢复。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已建立的操作將被刪除。⌘Z 可將其還原。"
+          }
         }
       }
     },
     "receipt.queue.createdUndone.touch": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحذف العمليات المُنشأة. تُعيدها “تراجع”."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaradılmış əməliyyatlar silinir. “Geri al” onları geri qaytarır."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створаныя аперацыі выдаляюцца. “Адмяніць” вяртае іх назад."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удалены. «Отменить» вернёт их."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die angelegten Vorgänge werden gelöscht. „Rückgängig“ stellt sie wieder her."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The created operations are deleted. “Undo” brings them back."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las operaciones creadas se eliminan. “Deshacer” las devuelve."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les opérations créées sont supprimées. « Annuler » les rétablit."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולות שנוצרו יימחקו. “בטל” יחזיר אותן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बनाए गए लेनदेन हटा दिए गए हैं। “वापस करें” उन्हें वापस लाता है।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ստեղծված գործողությունները ջնջվում են։ «Չեղարկել»-ը վերադարձնում է դրանք։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удаляются. «Отменить» вернёт их."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le operazioni create vengono eliminate. “Annulla” le ripristina."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作成された操作は削除されます。“取り消す”で元に戻せます。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შექმნილი ოპერაციები წაიშლება. „უკან დაბრუნება“ მათ დააბრუნებს."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жасалған операциялар жойылады. «Болдырмау» оларды қайтарады."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생성된 거래가 삭제됩니다. “실행 취소”로 되돌릴 수 있습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Түзүлгөн операциялар өчүрүлөт. “Кайтаруу” аларды калыбына келтирет."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De aangemaakte transacties worden verwijderd. „Ongedaan maken” brengt ze terug."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utworzone operacje zostaną usunięte. „Cofnij” je przywróci."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As operações criadas foram excluídas. “Desfazer” as restaura."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As operações criadas são eliminadas. “Anular” repõe-nas."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Созданные операции удалены. «Отменить» вернёт их."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Амалиётҳои эҷодшуда нест карда мешаванд. “Бекор кардан” онҳоро бармегардонад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการที่สร้างไว้จะถูกลบ แตะ “เลิกทำ” เพื่อคืนค่า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созданные операции удаляются. «Отменить» возвращает их."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створені операції буде видалено. «Скасувати» поверне їх назад."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaratilgan amaliyotlar o‘chiriladi. “Bekor qilish” ularni qaytaradi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các thao tác vừa tạo sẽ bị xóa. “Hoàn tác” để khôi phục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已创建的操作将被删除。点按“撤销”可将其恢复。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已建立的操作將被刪除。「撤銷」可將其還原。"
           }
         }
       }
@@ -10737,16 +12651,190 @@
     "receipt.queue.undoCreated": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تراجع عن المُنشأة"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaradılmışları geri al"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адмяніць створаныя"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить созданные"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angelegte rückgängig machen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Undo the created ones"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer las creadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler les opérations créées"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בטלו את הפעולות שנוצרו"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बनाए गए लेनदेन वापस करें"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Չեղարկել ստեղծվածները"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить созданные"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla quelle create"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作成した操作を取り消す"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შექმნილების გაუქმება"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жасалғандарды болдырмау"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생성된 거래 실행 취소"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Түзүлгөндөрдү кайтаруу"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak de aangemaakte ongedaan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofnij utworzone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer as criadas"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anular as criadas"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Отменить созданные"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эҷодшудаҳоро бекор кунед"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลิกทำรายการที่สร้างไว้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить созданные"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скасувати створені"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaratilganlarini bekor qilish"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoàn tác các thao tác đã tạo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销已创建的操作"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤銷已建立的操作"
           }
         }
       }
