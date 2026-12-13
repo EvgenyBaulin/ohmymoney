@@ -184,3 +184,39 @@ fn aPlainFileAfterTheDeviceBeganSealingIsRefused() {
     assert!(state.encoded().contains("\"sealedSince\":{\"mac\":1}"));
     assert_eq!(SyncState::decoded(state.encoded().as_bytes()), Some(state));
 }
+
+/// What a device says it opens counts only from a file that opened with the key: a planted
+/// plain file saying `opensEnvelope: 2` must not switch this device to the second envelope.
+#[test]
+fn onlyASealedFileAnnouncesTheSecondEnvelope() {
+    let announcing = |sequence: i64, uuid: &str| {
+        let mut file = JournalFile::new(
+            "phone",
+            "phone",
+            sequence,
+            vec![SyncEntry::new(
+                "transactions",
+                uuid,
+                SyncOp::Created,
+                fields([("amount_e4", SyncValue::Int(10_000))]),
+                SyncInstant::new(&format!("2026-11-01T10:00:{sequence:02}Z")).unwrap(),
+            )],
+        );
+        file.opens_envelope = Some(2);
+        file
+    };
+    let folder = InMemoryFolder::new();
+    let store = InMemoryStateStore::new();
+    let planted = announcing(0, "planted");
+    folder.plant(&planted.name(), &JournalCoder::encode(&planted, &IdentityCodec).unwrap());
+    let first = SyncRun::with_codec("mac", Box::new(codec())).run(&folder, &InMemoryApplier::new(), &store).unwrap();
+    // The plain file is history the device may have written before sealing: it is taken, but
+    // says nothing about what the device opens.
+    assert_eq!(first.files_applied, 1);
+    assert!(!store.load().unwrap().every_peer_opens(2, "mac"));
+    assert!(store.load().unwrap().every_peer_opens(1, "mac"));
+    let sealed = announcing(1, "sealed");
+    folder.plant(&sealed.name(), &JournalCoder::encode(&sealed, &codec()).unwrap());
+    SyncRun::with_codec("mac", Box::new(codec())).run(&folder, &InMemoryApplier::new(), &store).unwrap();
+    assert!(store.load().unwrap().every_peer_opens(2, "mac"));
+}

@@ -263,19 +263,26 @@ struct NamedSealTests {
         ], opensEnvelope: opens)
     }
     var state = SyncState()
+    // As `SyncRun` takes a file that opened with the key: the announcement is heard only from
+    // such a file (`onlyASealedFileAnnouncesTheSecondEnvelope`).
+    func takeSealed(_ file: JournalFile) throws {
+      try state.ingest(file, name: file.name, bytes: try JournalCoder.encode(file))
+      state.noteSealed(
+        deviceId: file.deviceId, sequence: file.sequence, opensEnvelope: file.opensEnvelope)
+    }
     #expect(!state.everyPeerOpens(envelope: 2, ownDeviceId: "mac"))
     let own = try announcing("mac", 0, 2)
-    try state.ingest(own, name: own.name, bytes: try JournalCoder.encode(own))
+    try takeSealed(own)
     #expect(!state.everyPeerOpens(envelope: 2, ownDeviceId: "mac"))
     let oldPhone = try announcing("phone", 0, nil)
-    try state.ingest(oldPhone, name: oldPhone.name, bytes: try JournalCoder.encode(oldPhone))
+    try takeSealed(oldPhone)
     #expect(!state.everyPeerOpens(envelope: 2, ownDeviceId: "mac"))
     #expect(state.everyPeerOpens(envelope: 1, ownDeviceId: "mac"))
     let newPhone = try announcing("phone", 1, 2)
-    try state.ingest(newPhone, name: newPhone.name, bytes: try JournalCoder.encode(newPhone))
+    try takeSealed(newPhone)
     #expect(state.everyPeerOpens(envelope: 2, ownDeviceId: "mac"))
     let oldPad = try announcing("ipad", 0, 1)
-    try state.ingest(oldPad, name: oldPad.name, bytes: try JournalCoder.encode(oldPad))
+    try takeSealed(oldPad)
     #expect(!state.everyPeerOpens(envelope: 2, ownDeviceId: "mac"))
     #expect(!state.everyPeerOpens(envelope: 2, ownDeviceId: "phone"))
     // The announcement travels inside the file; a file without it reads as it always did.
@@ -403,6 +410,36 @@ struct PlainAfterSealedTests {
       .run(folder: folder, applier: InMemoryApplier(), store: InMemoryStateStore())
     #expect(report.filesApplied == 1)
     #expect(report.filesRefused["journal-mac-0000000000.json"] == .codec)
+  }
+
+  /// What a device says it opens counts only from a file that opened with the key: a plain file
+  /// (anyone can plant one before the device's first sealed file) saying `opensEnvelope: 2`
+  /// must not switch this device to the second envelope, which an older build can not open.
+  @Test func onlyASealedFileAnnouncesTheSecondEnvelope() throws {
+    func announcing(_ sequence: Int, _ uuid: String, sealed: Bool) throws -> (String, Data) {
+      let file = JournalFile(
+        deviceId: "phone", deviceName: "phone", sequence: sequence,
+        entries: [entry(uuid, sequence)], opensEnvelope: 2)
+      let data =
+        sealed ? try JournalCoder.encode(file, codec: codec()) : try JournalCoder.encode(file)
+      return (file.name, data)
+    }
+    let folder = InMemoryFolder()
+    let store = InMemoryStateStore()
+    let (plainName, plainData) = try announcing(0, "planted", sealed: false)
+    folder.plant(name: plainName, data: plainData)
+    let first = try SyncRun(ownDeviceId: "mac", codec: codec())
+      .run(folder: folder, applier: InMemoryApplier(), store: store)
+    // The plain file is history the device may have written before sealing: it is taken…
+    #expect(first.filesApplied == 1)
+    // …but says nothing about what the device opens.
+    #expect(!(try store.load()).everyPeerOpens(envelope: 2, ownDeviceId: "mac"))
+    #expect(try store.load().everyPeerOpens(envelope: 1, ownDeviceId: "mac"))
+    let (sealedName, sealedData) = try announcing(1, "sealed", sealed: true)
+    folder.plant(name: sealedName, data: sealedData)
+    _ = try SyncRun(ownDeviceId: "mac", codec: codec())
+      .run(folder: folder, applier: InMemoryApplier(), store: store)
+    #expect(try store.load().everyPeerOpens(envelope: 2, ownDeviceId: "mac"))
   }
 }
 

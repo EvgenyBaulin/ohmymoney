@@ -73,11 +73,19 @@ public struct SyncState: Hashable, Sendable, Codable {
   public init() {}
 
   /// A sealed file of `deviceId` opened with the key: from now on its plain files after
-  /// `sequence` are refused.
-  public mutating func noteSealed(deviceId: String, sequence: Int) {
+  /// `sequence` are refused. `opensEnvelope` is what the file says the device opens; it is
+  /// heard only here, never from a plain file — anyone with access to the folder can plant one,
+  /// and believing it would switch this device to an envelope an older build can not open.
+  public mutating func noteSealed(deviceId: String, sequence: Int, opensEnvelope: Int? = nil) {
     var known = sealedSince ?? [:]
     known[deviceId] = min(known[deviceId] ?? sequence, sequence)
     sealedSince = known
+    if let opens = opensEnvelope {
+      // The highest a device ever said: a build is not taken back.
+      var seen = envelopes ?? [:]
+      seen[deviceId] = max(seen[deviceId] ?? opens, opens)
+      envelopes = seen
+    }
   }
 
   /// Whether a plain file of `deviceId` numbered `sequence` can only have been planted: the
@@ -140,12 +148,8 @@ public struct SyncState: Hashable, Sendable, Codable {
       known[file.deviceId] = KnownDevice(name: file.deviceName, sequence: file.sequence)
     }
     devices = known
-    if let opens = file.opensEnvelope {
-      // The highest a device ever said: a build is not taken back.
-      var seen = envelopes ?? [:]
-      seen[file.deviceId] = max(seen[file.deviceId] ?? opens, opens)
-      envelopes = seen
-    }
+    // `file.opensEnvelope` is not heard here: only a file that opened with the key may say it
+    // (`noteSealed`).
     return Set(touched.filter { resolve($0) != before[$0]! })
   }
 
