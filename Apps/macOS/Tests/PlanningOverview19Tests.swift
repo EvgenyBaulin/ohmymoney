@@ -597,9 +597,11 @@ final class PlanningOverview19Tests: XCTestCase {
           start: today.adding(days: -20), nextIncomeDay: today.adding(days: -2),
           nextIncomeId: UUID(), late: true)),
       .allocate(incomeId: UUID(), leftE4: rub(70_000), currency: .rub),
-      .monthRest(MonthRestOffer(month: today.monthKey.previous, amountE4: rub(9_000), target: nil)),
+      .monthRest(
+        MonthRestOffer(month: today.monthKey.previous, amountE4: rub(9_000), target: nil)),
       .npdLimit(
-        NPDYear(year: today.year, incomeRub: rub(2_200_000), leftRub: rub(200_000), shareBp: 9_166)),
+        NPDYear(
+          year: today.year, incomeRub: rub(2_200_000), leftRub: rub(200_000), shareBp: 9_166)),
       .npdLimit(
         NPDYear(
           year: today.year, incomeRub: rub(2_500_000), leftRub: .zero, shareBp: 10_416,
@@ -657,10 +659,21 @@ final class PlanningOverview19Tests: XCTestCase {
       for key in WorthALookNoteText.keys {
         XCTAssertNotEqual(environment.language(key, table: "Overview"), key, "\(choice) \(key)")
       }
+      let creditHistory = WorthALookNote.debt(
+        .creditHistory(half: HalfYear(containing: today)))
+      let creditHistoryText = WorthALookNoteText.text(
+        creditHistory, debts: [:], accounts: [:], environment)
+      XCTAssertTrue(
+        creditHistoryText.contains(
+          choice == .russian
+            ? "Бесплатно — не более двух раз в календарный год"
+            : "Free — no more than twice per calendar year."),
+        creditHistoryText)
     }
+    XCTAssertEqual(WorthALookNoteText.creditHistoryURL?.absoluteString, "https://www.cbr.ru/ckki/")
     XCTAssertEqual(
       WorthALookNoteText.actions(.debt(.creditHistory(half: HalfYear(year: 2026, second: false)))),
-      [.done, .stopCreditHistory])
+      [.done, .stopCreditHistory, .requestCreditHistory])
   }
 
   /// With a line of 1.9 on the card, «ничего необычного» is not said; without one, it is.
