@@ -141,6 +141,14 @@ struct LogValueTests {
     #expect(LogValue.token("Coffee and a bun").text == "<not-a-token>")
     #expect(LogValue.token(String(repeating: "a", count: 25)).text == "<not-a-token>")
     #expect(LogValue.token("").text == "<not-a-token>")
+    // Digits and dots alone look like an amount, whatever the writer meant.
+    #expect(LogValue.token("12345.67").text == "<not-a-token>")
+    #expect(LogValue.token("0.5").text == "<not-a-token>")
+    // Words of ours that carry digits, and plain codes such as an HTTP status, stay.
+    #expect(LogValue.token("sync.v2").text == "sync.v2")
+    #expect(LogValue.token("2026-12-13").text == "2026-12-13")
+    #expect(LogValue.token("404").text == "404")
+    #expect(LogValue.version("1.0.0").text == "1.0.0")
     #expect(LogValue.version("Продукты").text == "<not-a-version>")
     #expect(LogPair("Категория", .count(1)).text == "<not-a-key>=1")
     #expect(LogValue.typeName("Кофе").text == "<not-a-type>")

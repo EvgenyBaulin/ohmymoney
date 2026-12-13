@@ -41,6 +41,11 @@ public enum LogValue: Hashable, Sendable {
 
   static func isToken(_ text: String) -> Bool {
     guard !text.isEmpty, text.count <= tokenLimit else { return false }
+    // Digits with a dot and nothing else read as an amount («12345.67»); a version goes
+    // through `.version`. A bare integer such as an HTTP status stays a token.
+    let looksLikeAmount =
+      text.contains(".") && text.allSatisfy { $0.isASCII && ($0.isNumber || $0 == ".") }
+    guard !looksLikeAmount else { return false }
     return text.allSatisfy { character in
       character.isASCII
         && (character.isLetter || character.isNumber || character == "." || character == "-"
