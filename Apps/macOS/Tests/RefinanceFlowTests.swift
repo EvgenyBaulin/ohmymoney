@@ -159,6 +159,11 @@ final class RefinanceFlowTests: XCTestCase {
         "refinance.paymentDay", "refinance.accrues", "refinance.accrues.choose",
         "refinance.accrues.interestFirst", "refinance.accrues.allToDebt", "refinance.day",
         "refinance.account", "refinance.fee", "refinance.feeName", "refinance.record",
+        "refinance.compare", "refinance.compare.explain", "refinance.compare.currentMonthly",
+        "refinance.compare.newMonthly", "refinance.compare.currentTotal",
+        "refinance.compare.newTotal", "refinance.compare.benefit", "refinance.compare.loss",
+        "refinance.compare.equal", "refinance.offerRate", "refinance.offerMonths",
+        "refinance.offerFee", "refinance.offerInsurance",
       ] {
         XCTAssertNotEqual(language(key, table: "Debts"), key, "\(key) in \(choice)")
       }

@@ -8,6 +8,7 @@ import SwiftUI
 /// symbol, never in colour alone, with the one action that settles it.
 enum WorthALookNoteText {
   static let table = "Overview"
+  static let creditHistoryURL = URL(string: "https://www.cbr.ru/ckki/")
 
   /// The words of a line. `debts` and `accounts` give the names of what a reminder is about.
   @MainActor
@@ -141,6 +142,8 @@ enum WorthALookNoteText {
     case done
     /// «Не напоминать» of the credit history.
     case stopCreditHistory
+    /// Opens the official Bank of Russia page for requesting a credit history.
+    case requestCreditHistory
     case openDebts
     case openAccount
     case pay
@@ -215,7 +218,7 @@ enum WorthALookNoteText {
     switch note {
     case .debt(let reminder):
       switch reminder {
-      case .creditHistory: [.done, .stopCreditHistory]
+      case .creditHistory: [.done, .stopCreditHistory, .requestCreditHistory]
       case .prepayNotice, .pledgeDue, .insuranceCooling: [.openDebts, .done]
       case .cardPayBy, .cardGraceMissed, .cardMinimumOverdue: [.openAccount, .done]
       // Not put away: it stays until the excess is paid in.
@@ -466,6 +469,7 @@ struct WorthALookNoteRow: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
+  @Environment(\.openURL) private var openURL
   #if os(macOS)
     @Environment(\.openSettings) private var openSettings
   #endif
@@ -571,6 +575,8 @@ struct WorthALookNoteRow: View {
     case .stopCreditHistory:
       UserDefaults.standard.set(false, forKey: DebtReminderMarks.creditHistoryEnabledKey)
       settle()
+    case .requestCreditHistory:
+      if let url = WorthALookNoteText.creditHistoryURL { openURL(url) }
     case .openDebts:
       NotificationCenter.default.post(
         name: .selectSection, object: MainWindow.Section.debts.shortcutIndex)
