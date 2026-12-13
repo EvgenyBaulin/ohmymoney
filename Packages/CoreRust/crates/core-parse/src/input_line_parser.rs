@@ -1772,7 +1772,23 @@ impl<'a> ParseSession<'a> {
                 phone_end += 1;
             }
             let phone_prefix = ["+7", "+1"].contains(&body.as_str()) && (10..=11).contains(&phone_digits);
-            if labels.contains(&word.normalized.as_str())
+            // «телефон 30000» is a phone bought for 30 000: a phone label hides only a number
+            // long enough to be a phone number.
+            let mut labelled = labels.contains(&word.normalized.as_str());
+            if labelled && ["phone", "tel", "телефон", "звонок"].contains(&word.normalized.as_str()) {
+                let mut number = 0;
+                let mut after = index + 1;
+                while after < self.words.len()
+                    && !self.words[after].claimed
+                    && self.words[after].amount_text.chars().all(|c| c.is_numeric() || "+-()".contains(c))
+                    && self.words[after].amount_text.chars().any(|c| c.is_numeric())
+                {
+                    number += self.words[after].amount_text.chars().filter(|c| c.is_numeric()).count();
+                    after += 1;
+                }
+                labelled = number >= 7;
+            }
+            if labelled
                 || phone_prefix
                 || ((charges.contains(&word.normalized.as_str())
                     || (word.normalized == "back" && index > 0 && self.words[index - 1].normalized == "cash"))

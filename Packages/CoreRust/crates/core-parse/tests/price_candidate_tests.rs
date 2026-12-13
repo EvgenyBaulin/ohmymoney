@@ -48,3 +48,15 @@ fn multiplication_is_not_a_card_tail() {
         assert_eq!(parse(line).amount, Some(dec("200")));
     }
 }
+
+#[test]
+fn a_phone_bought_is_a_purchase_not_a_phone_number() {
+    for (line, amount) in [
+        ("телефон 30000", "30000"),
+        ("phone 899", "899"),
+        ("телефон 60000 black", "60000"),
+        ("такси 450 телефон 9161234567", "450"),
+    ] {
+        assert_eq!(parse(line).amount, Some(dec(amount)), "{line}");
+    }
+}

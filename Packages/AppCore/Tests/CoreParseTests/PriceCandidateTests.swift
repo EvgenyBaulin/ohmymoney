@@ -32,6 +32,17 @@ struct PriceCandidateTests {
     #expect(written.amount == Decimal(200))
   }
 
+  @Test func aPhoneBoughtIsAPurchaseNotAPhoneNumber() {
+    let parser = InputLineParser(vocabulary: .empty, calendar: .utc)
+    let today = DateOnly(year: 2026, month: 11, day: 29)
+    for (line, amount) in [
+      ("телефон 30000", 30_000), ("phone 899", 899), ("телефон 60000 black", 60_000),
+      ("такси 450 телефон 9161234567", 450),
+    ] {
+      #expect(parser.parse(line, today: today).amount == Decimal(amount), "\(line)")
+    }
+  }
+
   @Test func multiplicationIsNotACardTail() {
     let parser = InputLineParser(vocabulary: .empty, calendar: .utc)
     for line in ["coffee 100 * 2", "coffee 100 *2"] {

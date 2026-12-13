@@ -1668,7 +1668,22 @@ private struct ParseSession {
         phoneEnd += 1
       }
       let phonePrefix = ["+7", "+1"].contains(body) && (10...11).contains(phoneDigits)
-      if labels.contains(words[index].normalized) || phonePrefix
+      // «телефон 30000» is a phone bought for 30 000: a phone label hides only a number long
+      // enough to be a phone number.
+      var labelled = labels.contains(words[index].normalized)
+      if labelled, Self.phoneLabels.contains(words[index].normalized) {
+        var number = 0
+        var after = index + 1
+        while after < words.count, !words[after].claimed,
+          words[after].amountText.allSatisfy({ $0.isNumber || "+-()".contains($0) }),
+          words[after].amountText.contains(where: \.isNumber)
+        {
+          number += words[after].amountText.filter(\.isNumber).count
+          after += 1
+        }
+        labelled = number >= 7
+      }
+      if labelled || phonePrefix
         || ((charges.contains(words[index].normalized)
           || (words[index].normalized == "back" && index > 0
             && words[index - 1].normalized == "cash"))
@@ -1694,6 +1709,8 @@ private struct ParseSession {
     }
     return excluded
   }
+
+  private static let phoneLabels: Set<String> = ["phone", "tel", "телефон", "звонок"]
 
   private static let numberWords: [String: Int] = [
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
