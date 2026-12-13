@@ -120,6 +120,13 @@ fn somebodysWordsAreNotATokenAndAreNotWritten() {
     assert_eq!(LogValue::Token("Coffee and a bun".into()).text(), "<not-a-token>");
     assert_eq!(LogValue::Token("a".repeat(25)).text(), "<not-a-token>");
     assert_eq!(LogValue::Token(String::new()).text(), "<not-a-token>");
+    // Digits and dots alone look like an amount; words with digits and plain codes stay.
+    assert_eq!(LogValue::Token("12345.67".into()).text(), "<not-a-token>");
+    assert_eq!(LogValue::Token("0.5".into()).text(), "<not-a-token>");
+    assert_eq!(LogValue::Token("sync.v2".into()).text(), "sync.v2");
+    assert_eq!(LogValue::Token("2026-12-13".into()).text(), "2026-12-13");
+    assert_eq!(LogValue::Token("404".into()).text(), "404");
+    assert_eq!(LogValue::Version("1.0.0".into()).text(), "1.0.0");
     assert_eq!(LogValue::Version("Продукты".into()).text(), "<not-a-version>");
     assert_eq!(LogPair::new("Категория", LogValue::Count(1)).text(), "<not-a-key>=1");
     assert_eq!(LogValue::TypeName("Кофе".into()).text(), "<not-a-type>");

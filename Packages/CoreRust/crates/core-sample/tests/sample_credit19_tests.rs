@@ -312,3 +312,30 @@ fn aShortHistoryGetsOnlyTheMarks() {
     assert!(set.debt_costs.is_empty() && set.payment_methods.iter().all(|m| m.main_card_id.is_none()));
     assert!(set.debts.iter().all(|d| d.terms_reviewed));
 }
+
+/// Made in the first hours of the last day, every moment of that day is clamped to `now`; the cash
+/// taken from the card and the payment that clears it must come one after the other.
+#[test]
+fn theCashAndTheCardPaidOffKeepTheirOrderWhenNowClampsThem() {
+    // The 6th is the day after the statement of the 5th: the cash is taken on the last day itself.
+    let last_day = DateOnly::new(2026, 9, 6);
+    let calendar = moscow();
+    let history = SampleDataGenerator::new(FEATURE_SEED).generate(6, last_day, None, &calendar, "en", 1);
+    for hours in [1, 5, 13] {
+        let now = calendar.start_of_day(last_day).adding_seconds(hours * 3_600);
+        let set = history
+            .with_accounts(FEATURE_SEED, &calendar, "en", None)
+            .with_layers_through_the_capital(FEATURE_SEED, &calendar, "en", Some(now), false)
+            .with_credit_layer(FEATURE_SEED, &calendar, "en", Some(now));
+        let card = set.payment_methods.iter().find(|a| a.is_credit_card()).expect("the credit card");
+        let cash = set.transfers.iter().find(|t| t.from_account_id == card.id).expect("cash");
+        let pay_off = set
+            .transfers
+            .iter()
+            .rev()
+            .find(|t| t.to_account_id == card.id && t.from_account_id != card.id)
+            .expect("the payoff");
+        assert!(cash.occurred_at < pay_off.occurred_at, "{hours}h");
+        assert!(pay_off.occurred_at <= now, "{hours}h");
+    }
+}
