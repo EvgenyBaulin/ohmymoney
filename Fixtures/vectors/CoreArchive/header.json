@@ -150,14 +150,14 @@
     {
       "expected" : {
         "header" : {
-          "iterations" : 50000000,
+          "iterations" : 10000000,
           "nonce" : "AeTZh4+pIP82ZybV",
           "salt" : "6tjVbbEBXG8SpcIRJ+eNiw==",
           "version" : 1
         }
       },
       "input" : {
-        "data" : "T0hNWUFSQzEBAAEAAQAAAIDw+gLq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "data" : "T0hNWUFSQzEBAAEAAQAAAICWmADq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
         "kind" : "decode",
         "name" : "iterations_bound"
       }
@@ -170,9 +170,22 @@
         }
       },
       "input" : {
-        "data" : "T0hNWUFSQzEBAAEAAQAAAIHw+gLq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "data" : "T0hNWUFSQzEBAAEAAQAAAIGWmADq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
         "kind" : "decode",
         "name" : "iterations_past_bound"
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "data" : "T0hNWUFSQzEBAAEAAQAAAIDw+gLq2NVtsQFcbxKlwhEn542LAeTZh4+pIP82ZybV",
+        "kind" : "decode",
+        "name" : "iterations_foreign_50m"
       }
     },
     {
@@ -203,10 +216,10 @@
     },
     {
       "expected" : {
-        "encoded" : "T0hNWUFSQzEBAAEAAQAAAIDw+gKoAuGX+ViXdcR4uDy9z/1NDYHp31wV826kBrY7"
+        "encoded" : "T0hNWUFSQzEBAAEAAQAAAICWmACoAuGX+ViXdcR4uDy9z/1NDYHp31wV826kBrY7"
       },
       "input" : {
-        "iterations" : 50000000,
+        "iterations" : 10000000,
         "kind" : "encode",
         "nonce_count" : 12,
         "salt_count" : 16
@@ -234,7 +247,21 @@
         }
       },
       "input" : {
-        "iterations" : 50000001,
+        "iterations" : 10000001,
+        "kind" : "encode",
+        "nonce_count" : 12,
+        "salt_count" : 16
+      }
+    },
+    {
+      "expected" : {
+        "error" : {
+          "name" : "invalid_archive",
+          "reason" : "unsupportedFormatVersion"
+        }
+      },
+      "input" : {
+        "iterations" : 50000000,
         "kind" : "encode",
         "nonce_count" : 12,
         "salt_count" : 16

@@ -598,11 +598,15 @@
         ),
         (
           "iterations_bound",
-          Array(good.prefix(16)) + [0x80, 0xF0, 0xFA, 0x02] + Array(good.suffix(28))
+          Array(good.prefix(16)) + [0x80, 0x96, 0x98, 0x00] + Array(good.suffix(28))
         ),
         (
           "iterations_past_bound",
-          Array(good.prefix(16)) + [0x81, 0xF0, 0xFA, 0x02] + Array(good.suffix(28))
+          Array(good.prefix(16)) + [0x81, 0x96, 0x98, 0x00] + Array(good.suffix(28))
+        ),
+        (
+          "iterations_foreign_50m",
+          Array(good.prefix(16)) + [0x80, 0xF0, 0xFA, 0x02] + Array(good.suffix(28))
         ),
         ("with_tail", good + [1, 2, 3]),
       ]
@@ -624,7 +628,8 @@
         ])
       }
       for (iterations, saltCount, nonceCount) in [
-        (1, 16, 12), (50_000_000, 16, 12), (0, 16, 12), (50_000_001, 16, 12), (600_000, 15, 12),
+        (1, 16, 12), (10_000_000, 16, 12), (0, 16, 12), (10_000_001, 16, 12),
+        (50_000_000, 16, 12), (600_000, 15, 12),
         (600_000, 16, 13),
       ] {
         let expected: [String: Any]
