@@ -28,7 +28,10 @@ final class SettingsSectionsFigmaTests: XCTestCase {
   }
 
   #if os(macOS)
-    func testAppearanceInitiallyExposesSixThemeButtonsAndTheFullCatalogAction() {
+    func testAppearanceInitiallyExposesSixThemeButtonsAndTheFullCatalogAction() throws {
+      // The buttons are found in the accessibility tree, which SwiftUI builds only for an
+      // assistive client: the test asks for it itself rather than count on a test before it.
+      try TestEnvironment.requireSwiftUIAccessibility()
       let environment = AppEnvironment()
       let deps = AppDependencies.forTests(environment)
       let view = MacThemeTiles(
