@@ -609,5 +609,225 @@ struct AccuracyCorpusInputTests {
     .init(
       line: "dinner 642 split", amount: "642",
       ambiguous: "No people or split ratio specified."),
+
+    // Everyday Russian and English variants: amounts and dates.
+    .init(line: "кофе 2*150", amount: "300"),
+    .init(line: "tea 1 250,50", amount: "1250.5"),
+    .init(line: "snack 1,250.50", amount: "1250.5"),
+    .init(line: "oat latte 1.5к", amount: "1500"),
+    .init(line: "кофе 351 вчера", amount: "351", day: "2026-11-28"),
+    .init(line: "чай 352 позавчера", amount: "352", day: "2026-11-27"),
+    .init(line: "булочка 353 в пятницу", amount: "353", day: "2026-11-27"),
+    .init(line: "lunch 354 3 дек", amount: "354", day: "2026-12-03"),
+    .init(line: "coffee 355 12.11", amount: "355", day: "2026-11-12"),
+    .init(line: "tea 356 on Monday", amount: "356", day: "2026-11-23"),
+
+    // Everyday Russian and English variants: aliases and people.
+    .init(line: "кофе 360 сберик", amount: "360", account: "sber"),
+    .init(line: "чай 361 со счёта Сбер", amount: "361", account: "sber"),
+    .init(line: "snack 362 тинёк", amount: "362", account: "tbank"),
+    .init(line: "lunch 363 tbank", amount: "363", account: "tbank"),
+    .init(line: "coffee 364 blue", amount: "364", account: "sber", card: "blue"),
+    .init(line: "чай 365 за Машу", amount: "365", payingFor: "forSomebody:Masha"),
+    .init(line: "snack 366 paid for Masha", amount: "366", payingFor: "forSomebody:Masha"),
+    .init(line: "кофе 367 пополам с Машей", amount: "367", payingFor: "half:Masha"),
+    .init(line: "tea 368 split with Masha", amount: "368", payingFor: "half:Masha"),
+    .init(
+      line: "Маша вернула 369 за чай", amount: "369", kind: "reimbursement",
+      beneficiary: "Masha", forWhom: "Masha"),
+
+    // Everyday Russian and English variants: places and currencies.
+    .init(line: "coffee 370 в Лунобулке", amount: "370", merchant: "Moonbun"),
+    .init(line: "tea 371 at Moonbun", amount: "371", merchant: "Moonbun"),
+    .init(line: "coffee $12", amount: "12", currency: "USD"),
+    .init(line: "tea 13 USD", amount: "13", currency: "USD"),
+    .init(line: "snack 14 EUR", amount: "14", currency: "EUR"),
+    .init(line: "lunch €15", amount: "15", currency: "EUR"),
+    .init(line: "обед 372 евро", amount: "372", currency: "EUR"),
+    .init(line: "coffee 373 RUB", amount: "373"),
+    .init(line: "tea 374 ₽", amount: "374"),
+    .init(line: "snack 375 руб", amount: "375"),
+
+    // Everyday Russian and English variants: income, returns and transfers.
+    .init(line: "salary 376 weekend shift", amount: "376", kind: "income"),
+    .init(line: "зарплата 377 за смену", amount: "377", kind: "income"),
+    .init(
+      line: "transfer from sber to tbank 378", amount: "378", kind: "transfer",
+      account: "sber", destination: "tbank"),
+    .init(
+      line: "перевёл со сбера на тинёк 5000", amount: "5000", kind: "transfer",
+      account: "sber", destination: "tbank"),
+    .init(
+      line: "transfer 380 from tbank to sber", amount: "380", kind: "transfer",
+      account: "tbank", destination: "sber"),
+    .init(
+      line: "перевёл с тинька на сберик 381", amount: "381", kind: "transfer",
+      account: "tbank", destination: "sber"),
+    .init(line: "вернули 382 за кофе", amount: "382", kind: "refund", unclearReturn: true),
+    .init(line: "refunded 383 for tea", amount: "383", kind: "refund", unclearReturn: true),
+    .init(
+      line: "Маша вернула 384 за кофе", amount: "384", kind: "reimbursement",
+      beneficiary: "Masha", forWhom: "Masha"),
+    .init(
+      line: "вернула Маша 385 за чай", amount: "385", kind: "reimbursement",
+      beneficiary: "Masha", forWhom: "Masha"),
+
+    // Everyday Russian and English variants: more dates and field combinations.
+    .init(line: "coffee 386 yesterday", amount: "386", day: "2026-11-28"),
+    .init(line: "tea 387 day before yesterday", amount: "387", day: "2026-11-27"),
+    .init(line: "snack 388 on Friday", amount: "388", day: "2026-11-27"),
+    .init(line: "lunch 389 on Monday", amount: "389", day: "2026-11-23"),
+    .init(line: "coffee 390 сегодня", amount: "390"),
+    .init(line: "чай 391 2026-11-12", amount: "391", day: "2026-11-12"),
+    .init(line: "чай 392 3 дек", amount: "392", day: "2026-12-03"),
+    .init(line: "coffee 393 сберик вчера", amount: "393", day: "2026-11-28", account: "sber"),
+    .init(
+      line: "tea 394 в пятницу за Машу", amount: "394", day: "2026-11-27",
+      payingFor: "forSomebody:Masha"),
+    .init(
+      line: "snack 395 on Monday paid for Masha", amount: "395", day: "2026-11-23",
+      payingFor: "forSomebody:Masha"),
+
+    // Everyday Russian and English variants: amounts with familiar context.
+    .init(line: "coffee 396 2*150", amount: "300"),
+    .init(line: "tea 397 350+120", amount: "470"),
+    .init(line: "lunch 398 (523+71)/2", amount: "297"),
+    .init(line: "какао 399 1 250,50", amount: "1250.5"),
+    .init(line: "coffee 400 1.5к", amount: "1500"),
+    .init(line: "tea 401 1,250.50 USD", amount: "1250.5", currency: "USD"),
+    .init(line: "coffee $1,250.50", amount: "1250.5", currency: "USD"),
+    .init(line: "salary 403 USD", amount: "403", currency: "USD", kind: "income"),
+    .init(
+      line: "tea 404 blue 12.11", amount: "404", day: "2026-11-12",
+      account: "sber", card: "blue"),
+    .init(line: "coffee 405 account sber", amount: "405", account: "sber"),
+
+    // Hostile hint cases: distractor numbers must not replace the parsed amount.
+    .init(line: "coffee 410 phone 5550182", amount: "410"),
+    .init(line: "tea 411 звонок +7 900 123 4567", amount: "411"),
+    .init(line: "lunch 412 phone 555-0182", amount: "412"),
+    .init(line: "coffee 413 *1234", amount: "413"),
+    .init(line: "tea 414 карта *5678", amount: "414"),
+    .init(line: "snack 415 card *9876", amount: "415"),
+    .init(line: "coffee 416 заказ 55123", amount: "416"),
+    .init(line: "tea 417 номер заказа 55124", amount: "417"),
+    .init(line: "lunch 418 shipment 55125", amount: "418"),
+    .init(line: "snack 419 ticket 55126", amount: "419"),
+    .init(line: "coffee 420 at 14:30", amount: "420"),
+    .init(line: "lunch 421 в 14:30", amount: "421"),
+    .init(line: "tea 422 at 9:05", amount: "422"),
+    .init(line: "coffee 423 cashback 5%", amount: "423"),
+    .init(line: "tea 424 кэшбэк 5%", amount: "424"),
+    .init(line: "snack 425 bonus 2.5%", amount: "425"),
+    .init(line: "mashable 426", amount: "426"),
+    .init(line: "машинка 427", amount: "427"),
+    .init(line: "Foodie 428", amount: "428"),
+    .init(line: "foodish 429", amount: "429"),
+    .init(line: "coffee 430 fee 12", amount: "430"),
+    .init(line: "tea 431 tip 20", amount: "431"),
+    .init(line: "lunch 432 discount 32", amount: "432"),
+    .init(line: "purchase 433 delivery 40", amount: "433"),
+    .init(line: "snack 434 tax 18", amount: "434"),
+    .init(line: "cafe 435 coupon 50", amount: "435"),
+    .init(line: "coffee 436 cashback 5.00", amount: "436"),
+    .init(line: "tea 437 paid 100 of 400", amount: "437"),
+    .init(line: "lunch 438 total 500 before tip 30", amount: "438"),
+    .init(line: "snack 439 2 items at 15 each", amount: "439"),
+
+    // Clear inputs the current parser is expected to miss.
+    .init(
+      line: "coffee two hundred",
+      amount: "200"), // expected to fail today: amount words are missed.
+    .init(
+      line: "tea three hundred fifty",
+      amount: "350"), // expected to fail today: amount words are missed.
+    .init(
+      line: "lunch four hundred twenty five",
+      amount: "425"), // expected to fail today: amount words are missed.
+    .init(
+      line: "coffee one thousand two hundred",
+      amount: "1200"), // expected to fail today: amount words are missed.
+    .init(
+      line: "salary two thousand",
+      amount: "2000", kind: "income"), // expected to fail today: amount words are missed.
+    .init(
+      line: "чай двести",
+      amount: "200"), // expected to fail today: amount words are missed.
+    .init(
+      line: "обед триста пятьдесят",
+      amount: "350"), // expected to fail today: amount words are missed.
+    .init(
+      line: "кофе четыреста двадцать пять",
+      amount: "425"), // expected to fail today: amount words are missed.
+    .init(
+      line: "чай одна тысяча двести",
+      amount: "1200"), // expected to fail today: amount words are missed.
+    .init(
+      line: "зарплата две тысячи",
+      amount: "2000", kind: "income"), // expected to fail today: amount words are missed.
+    .init(
+      line: "coffee 2 thousand",
+      amount: "2000"), // expected to fail today: scale words are unsupported.
+    .init(
+      line: "tea 2 тыс",
+      amount: "2000"), // expected to fail today: scale words are unsupported.
+    .init(
+      line: "кофе 2 тысячи",
+      amount: "2000"), // expected to fail today: scale words are unsupported.
+    .init(
+      line: "snack 1.5 thousand",
+      amount: "1500"), // expected to fail today: scale words are unsupported.
+    .init(
+      line: "чай 1.5 тыс",
+      amount: "1500"), // expected to fail today: scale words are unsupported.
+    .init(
+      line: "2 билета, кофе 450",
+      amount: "450"), // expected to fail today: leading count wins.
+    .init(
+      line: "3 чашки, кофе 451",
+      amount: "451"), // expected to fail today: leading count wins.
+    .init(
+      line: "4 порции и чай 452",
+      amount: "452"), // expected to fail today: leading count wins.
+    .init(
+      line: "стол 5, обед 453",
+      amount: "453"), // expected to fail today: leading table number wins.
+    .init(
+      line: "маршрут 12, поездка 454",
+      amount: "454"), // expected to fail today: route number wins.
+    .init(
+      line: "Masha вернёт 455",
+      amount: "455", kind: "reimbursement", forWhom: "Masha"
+    ), // expected to fail today: future return verb is missed.
+    .init(
+      line: "Маша вернёт 456",
+      amount: "456", kind: "reimbursement", forWhom: "Masha"
+    ), // expected to fail today: future return verb is missed.
+    .init(
+      line: "Маша вернёт 457 за кофе",
+      amount: "457", kind: "reimbursement", forWhom: "Masha"
+    ), // expected to fail today: future return verb is missed.
+    .init(
+      line: "вернёт Маша 458 за чай",
+      amount: "458", kind: "reimbursement", forWhom: "Masha"
+    ), // expected to fail today: future return verb is missed.
+    .init(
+      line: "заказ 55123, кофе 459",
+      amount: "459"), // expected to fail today: leading order ID wins.
+    .init(
+      line: "номер 55124, кофе 460",
+      amount: "460"), // expected to fail today: leading ID wins.
+    .init(
+      line: "phone 5550182, coffee 461",
+      amount: "461"), // expected to fail today: leading phone wins.
+    .init(
+      line: "карта *1234, чай 462",
+      amount: "462"), // expected to fail today: leading card digits win.
+    .init(
+      line: "кэшбэк 5%, кофе 463",
+      amount: "463"), // expected to fail today: leading percent distracts parsing.
+    .init(
+      line: "ref 9942, tea 464",
+      amount: "464"), // expected to fail today: leading reference number wins.
   ]
 }
