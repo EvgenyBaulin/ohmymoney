@@ -829,6 +829,7 @@ final class StatementImportModel {
     var usesUnsorted = false
     let personPicks = personChoices()
     var debtLines: [DebtEntry] = []
+    var repayments: [UUID: UUID] = [:]
     var keysSeen: [UUID: [StatementDedupKey: Int]] = [:]
     let storedMemory = BankTextLearning.memory(environment)
     var memory = sessionMemory
@@ -899,7 +900,8 @@ final class StatementImportModel {
           }
           let kind = StatementEntryBuilder.kind(of: operation)
           var categoryID = category(of: ref, kind: kind)
-          if categoryID == nil {
+          let repaying = if case .repayDebt? = personPicks[ref]?.0 { true } else { false }
+          if categoryID == nil && !repaying {
             categoryID = kind == .income ? unsorted.income : unsorted.expense
             usesUnsorted = true
             made.unsorted += 1
@@ -929,11 +931,11 @@ final class StatementImportModel {
             for: operation, accountID: accountID, accountKey: accountKey, importID: importID,
             zoneID: file.zoneID, rubles: money, choice: choice, now: stamp)
           if let (pick, person) = personPicks[ref] {
-            if let line = Self.apply(
-              pick, person: person, to: &entry, day: operation.moment.day,
-              debts: dataset.debts)
-            {
-              debtLines.append(line)
+            switch pick {
+            case .forThem:
+              Self.paidForPerson(person, entry: &entry)
+            case .repayDebt(let id):
+              repayments[entry.id] = id
             }
           }
           if learned != nil {
@@ -989,6 +991,45 @@ final class StatementImportModel {
       transfer.externalId = transferIDs[pair.outgoing] ?? transfer.externalId
       newTransfers.append(transfer)
     }
+    // Repayments are prepared in date order against earlier payments of this same import,
+    // before anything is written. They reuse the regular form's category and interest path.
+    var repaymentRows = PlanningRows.empty
+    if !repayments.isEmpty {
+      let snapshot = DataSnapshot.build(
+        dataset: dataset, calendar: environment.calendar, today: environment.today,
+        context: SnapshotContext(), version: DataVersion(load: 0), now: stamp)
+      var debts = dataset.debtsById
+      let indices = created.indices.filter { repayments[created[$0].id] != nil }.sorted {
+        let left = created[$0].transaction.occurredAt
+        let right = created[$1].transaction.occurredAt
+        return left == right ? $0 < $1 : left < right
+      }
+      for index in indices {
+        let payment = created[index]
+        guard let id = repayments[payment.id], let debt = debts[id] else { return false }
+        let journal =
+          (try? environment.references?.debtEntries(debtId: id))
+          ?? dataset.planning.debtEntries.filter { $0.debtId == id }
+        guard
+          let change = DebtActions.paymentChange(
+            debt, by: payment,
+            on: environment.calendar.day(
+              of: payment.transaction.occurredAt, recordedIn: payment.transaction.timeZoneId),
+            environment: environment, snapshot: snapshot,
+            journal: journal + debtLines),
+          let prepared = change.created.first
+        else { return false }
+        created[index] = prepared
+        created.append(contentsOf: change.created.dropFirst())
+        debtLines += change.upsert.debtEntries
+        repaymentRows.categories += change.upsert.categories
+        for changed in change.upsert.debts {
+          debts[changed.id] = changed
+          repaymentRows.debts.removeAll { $0.id == changed.id }
+          repaymentRows.debts.append(changed)
+        }
+      }
+    }
     made.duplicates += knownTransferLegs.count / 2
     made.transfers = newTransfers.count
     made.created = created.count
@@ -997,14 +1038,16 @@ final class StatementImportModel {
     let rules = rulesToRemember(dataset: dataset)
     made.remembered = rules.count
 
+    repaymentRows.debtEntries = debtLines
+    repaymentRows.transfers = newTransfers
     var change = PlanningChange(
       created: created,
-      upsert: PlanningRows(debtEntries: debtLines, transfers: newTransfers),
+      upsert: repaymentRows,
       rewritten: rewritten,
       softDeleted: softDeleted, at: stamp)
     var settings: [String: String?] = [:]
     if usesUnsorted {
-      change.upsert.categories = unsorted.made
+      change.upsert.categories += unsorted.made
       settings.merge(unsorted.settings) { _, new in new }
     }
     // What the merges taught and the lines it filled go with the operations: one ⌘Z takes both.
@@ -1040,34 +1083,15 @@ final class StatementImportModel {
     return true
   }
 
-  /// Lays the person's answer on a line's new operation. «За них»: the one part is paid for them
-  /// and expected back (`reimbursable`, their debtor, «для кого» them), the way the panel's «Paid
-  /// for someone» writes it. A repayment: the operation names the debt and gets the journal line
-  /// a payment from the entry line gets (`DebtRules.payment`), which is returned.
-  static func apply(
-    _ answer: StatementPersonAnswer, person: UUID, to entry: inout TransactionEntry,
-    day: DateOnly, debts: [Debt]
-  ) -> DebtEntry? {
-    switch answer {
-    case .forThem:
-      guard entry.transaction.kind == .expense else { return nil }
-      for index in entry.parts.indices {
-        entry.parts[index].reimbursable = true
-        entry.parts[index].debtorPersonId = person
-        entry.parts[index].reimbursementStatus = .expected
-        entry.parts[index].forWhom = .other
-        entry.parts[index].forPersonId = person
-      }
-      return nil
-    case .repayDebt(let id):
-      guard entry.transaction.kind == .expense,
-        let debt = debts.first(where: { $0.id == id }), debt.currency == entry.transaction.currency,
-        let outcome = try? DebtRules.payment(
-          on: debt, amountE4: entry.transaction.amountE4, date: day, transactionId: entry.id,
-          description: entry.transaction.note)
-      else { return nil }
-      entry.transaction.debtId = debt.id
-      return outcome.entry
+  /// «За них»: expected reimbursement stays out of my spending until written off.
+  static func paidForPerson(_ person: UUID, entry: inout TransactionEntry) {
+    guard entry.transaction.kind == .expense else { return }
+    for index in entry.parts.indices {
+      entry.parts[index].reimbursable = true
+      entry.parts[index].debtorPersonId = person
+      entry.parts[index].reimbursementStatus = .expected
+      entry.parts[index].forWhom = .other
+      entry.parts[index].forPersonId = person
     }
   }
 

@@ -28,8 +28,10 @@ public enum CashbackTax {
 
   /// An accrual in the cashback category is promotional when its comment or its place says so.
   static func isPromo(_ text: String) -> Bool {
-    let folded = text.lowercased()
-    return promoWords.contains { folded.contains($0) }
+    let words = text.lowercased().split { !$0.isLetter && !$0.isNumber }
+    // Stems allow inflections («акции», «prizes»), but must start a word: «транзакции» is no
+    // promotion.
+    return words.contains { word in promoWords.contains { word.hasPrefix($0) } }
   }
 
   /// The promotional accruals of `today`'s year in rubles, shown once the year's sum passes the

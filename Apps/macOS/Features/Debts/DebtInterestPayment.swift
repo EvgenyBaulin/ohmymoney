@@ -219,13 +219,13 @@ extension DebtInterestPayment {
   /// writes a payment of a debt through here.
   static func parting(
     _ change: PlanningChange, paying debt: Debt?, environment: AppEnvironment,
-    snapshot: DataSnapshot? = nil
+    snapshot: DataSnapshot? = nil, journal stagedJournal: [DebtEntry]? = nil
   ) -> PlanningChange {
     guard let debt, applies(to: debt) || DebtMarkupPayment.applies(to: debt) else {
       return change
     }
     let journal =
-      (try? environment.references?.debtEntries(debtId: debt.id))
+      stagedJournal ?? (try? environment.references?.debtEntries(debtId: debt.id))
       ?? snapshot?.dataset.planning.debtEntries.filter { $0.debtId == debt.id } ?? []
     let category = categoryId(of: debt, environment: environment, snapshot: snapshot)
     if DebtMarkupPayment.applies(to: debt) {

@@ -750,6 +750,47 @@ final class ReceiptModelTests: XCTestCase {
 
   // MARK: «Отменить созданные»
 
+  func testChoosingAPrepaidOperationKeepsItsDateAndBalanceAfterReconciliation() async throws {
+    let account = PaymentMethod(name: "Card", currency: .rub, isDefault: true)
+    try XCTUnwrap(environment.references).save(account)
+    var paid = try purchase("Prepaid delivery", rubles: 1_250, day: 25)
+    paid.transaction.paymentMethodId = account.id
+    XCTAssertTrue(store.saveEdit(paid, calendar: .moscow) == .saved)
+    let calendar = CalendarContext.moscow
+    let countedAt = calendar.moment(DateOnly(year: 2026, month: 10, day: 27), hour: 12, minute: 0)
+    let count = Reconciliation(
+      date: calendar.day(of: countedAt), reconciledAt: countedAt,
+      actualTotalRubE4: AmountE4(whole: 10_000), kind: .accounts)
+    XCTAssertTrue(
+      store.apply(
+        PlanningChange(
+          upsert: PlanningRows(
+            reconciliations: [count],
+            reconciledBalances: [
+              ReconciledBalance(
+                reconciliationId: count.id, accountId: account.id, currency: .rub,
+                actualE4: AmountE4(whole: 10_000))
+            ]))))
+    let model = try await model()
+    model.read(payload: "t=20261029T183245&s=1250.00&fn=9999000000000001&i=7&fp=1&n=1")
+    model.useSimilar(paid.id)
+    XCTAssertTrue(model.confirm())
+    let written = try XCTUnwrap(environment.transactions?.entry(id: paid.id))
+    XCTAssertEqual(written.transaction.occurredAt, paid.transaction.occurredAt)
+    XCTAssertNotNil(written.transaction.receipt)
+    try await reload()
+    let books = try XCTUnwrap(dataset)
+    let now = calendar.moment(DateOnly(year: 2026, month: 10, day: 30), hour: 12, minute: 0)
+    let balances = AccountBalances.build(
+      entries: books.entries, transfers: books.transfers, debtEntries: books.planning.debtEntries,
+      debts: [:], reconciliations: books.planning.reconciliations,
+      balances: books.planning.reconciledBalances, accounts: books.paymentMethods,
+      tree: CategoryTree(books.categories), now: now, calendar: calendar)
+    XCTAssertEqual(
+      balances.balance(BalanceKey(accountId: account.id, currency: .rub), at: now),
+      AmountE4(whole: 10_000))
+  }
+
   /// Three receipts: two nothing is near, one with its operation. The end says two new ones were
   /// made; «Отменить созданные» deletes just those in one step, and ⌘Z brings them back.
   func testTheNewOperationsOfAQueueAreTakenBackTogether() async throws {
@@ -776,6 +817,11 @@ final class ReceiptModelTests: XCTestCase {
 
     store.undo()
     XCTAssertEqual(try live().count, 3, "one ⌘Z brings both back")
+    XCTAssertFalse(model.createdUndone, "the sheet shows the created count and its button again")
+    guard case .queueDone(let restored) = model.stage else { return XCTFail("the queue ended") }
+    XCTAssertEqual(restored.created, 2)
+    XCTAssertTrue(model.undoCreated(), "the restored operations can be taken back again")
+    XCTAssertEqual(try live().map(\.id), [coffee.id])
   }
 
   /// A new operation the owner confirmed himself is his: it is not offered to be taken back.

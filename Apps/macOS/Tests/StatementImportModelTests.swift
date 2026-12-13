@@ -766,7 +766,7 @@ final class StatementImportModelTests: XCTestCase {
   }
 
   private func personModel(
-    debt: Debt? = nil
+    debt: Debt? = nil, statement: URL? = nil
   ) async throws
     -> (model: StatementImportModel, ivan: Person)
   {
@@ -778,7 +778,8 @@ final class StatementImportModelTests: XCTestCase {
       try XCTUnwrap(environment.references).save(debt)
     }
     let model = try await model()
-    await model.add(urls: [try personTransfers()])
+    let source = try statement ?? personTransfers()
+    await model.add(urls: [source])
     model.setAccount(account.id, for: model.files[0].id)
     return (model, ivan)
   }
@@ -856,6 +857,98 @@ final class StatementImportModelTests: XCTestCase {
     store.undo()
     XCTAssertTrue(try liveOperations().isEmpty)
     XCTAssertTrue(try XCTUnwrap(environment.references).debtEntries(debtId: debt.id).isEmpty)
+  }
+
+  func testImportedRepaymentWritesInterestAndCashOnceAndUndoesBothOperationsTogether() async throws
+  {
+    let references = try XCTUnwrap(environment.references)
+    let account = try makeAccount("Card")
+    let person = Person(name: "Иван Петров")
+    try references.save(person)
+    let debt = Debt(
+      direction: .iOwe, type: .personal, name: "Loan", personId: person.id,
+      interestRate: Decimal(string: "3.65"), paymentsAreExpenses: false, accruesInterest: true)
+    try references.save(debt)
+    let opening = try DebtRules.opening(
+      of: debt, balance: AmountE4(whole: 100_000),
+      date: DateOnly(year: 2026, month: 9, day: 1))
+    try references.save(opening)
+    let model = try await model()
+    await model.add(urls: [
+      try file(
+        "repayment.csv",
+        csv([
+          transfer("01.10.2026", "10:00", "1000,0", out: true, name: "Иван Петрович П")
+        ]))
+    ])
+    model.setAccount(account.id, for: model.files[0].id)
+    let question = try XCTUnwrap(model.questions.first)
+    model.answerPerson(.repayDebt(debt.id), for: question)
+    store.forgetUndoHistory()
+    XCTAssertTrue(model.apply())
+    let written = try liveOperations()
+    XCTAssertEqual(written.count, 2)
+    let payment = try XCTUnwrap(written.first { $0.transaction.debtId == debt.id })
+    let interest = try XCTUnwrap(
+      written.first {
+        DebtInterestPayment.payment(ofKey: $0.transaction.externalId) == payment.id
+      })
+    XCTAssertEqual(interest.transaction.amountE4, AmountE4(whole: 300))
+    XCTAssertEqual(payment.transaction.source, "statement")
+    let batch = try XCTUnwrap(payment.transaction.importBatchId)
+    XCTAssertEqual(interest.transaction.importBatchId, batch)
+    let imported = try XCTUnwrap(environment.statementImports).operations(
+      ofImport: batch.uuidString)
+    XCTAssertEqual(Set(imported.map(\.operationId)), Set(written.map(\.id)))
+    try await reload()
+    let books = try XCTUnwrap(dataset)
+    XCTAssertEqual(
+      MyExpensesRule.total(entries: written, debts: books.debtsById),
+      AmountE4(whole: 300))
+    let now = environment.calendar.moment(
+      DateOnly(year: 2026, month: 10, day: 2), hour: 12, minute: 0)
+    let balances = AccountBalances.build(
+      entries: books.entries, transfers: books.transfers, debtEntries: books.planning.debtEntries,
+      debts: books.debtsById, reconciliations: [], balances: [], accounts: books.paymentMethods,
+      tree: CategoryTree(books.categories), now: now, calendar: environment.calendar)
+    let key = BalanceKey(accountId: account.id, currency: .rub)
+    XCTAssertEqual(
+      AmountE4.sum(balances.movements(key, after: .distantPast, through: now).map(\.amountE4)),
+      AmountE4(whole: -1_000))
+    store.undo()
+    XCTAssertTrue(try liveOperations().isEmpty)
+    XCTAssertEqual(try references.debtEntries(debtId: debt.id), [opening])
+    XCTAssertFalse(store.canUndo, "payment and interest share one ⌘Z")
+  }
+
+  func testImportedRepaymentUsesTheDebtsSubcategoryForAllItsExpenses() async throws {
+    let references = try XCTUnwrap(environment.references)
+    let loans =
+      try references.category(systemRole: .loans, kind: .expense)
+      ?? CoreKit.Category(kind: .expense, name: "Loans", systemRole: .loans)
+    try references.save(loans)
+    let category = CoreKit.Category(parentId: loans.id, kind: .expense, name: "Иван")
+    try references.save(category)
+    let debt = Debt(
+      direction: .iOwe, type: .personal, name: "Иван",
+      paymentsAreExpenses: true, loansSubcategoryId: category.id)
+    let statement = try file(
+      "repayment.csv",
+      csv([
+        transfer("01.10.2026", "10:00", "500,0", out: true, name: "Иван Петрович П")
+      ]))
+    let (model, _) = try await personModel(debt: debt, statement: statement)
+    let question = try XCTUnwrap(model.questions.first)
+    model.answerPerson(.repayDebt(debt.id), for: question)
+    XCTAssertTrue(model.apply())
+    let written = try liveOperations()
+    XCTAssertEqual(written.count, 1)
+    XCTAssertTrue(written.flatMap(\.parts).allSatisfy { $0.categoryId == category.id })
+    try await reload()
+    let ledger = Ledger(dataset: try XCTUnwrap(dataset), calendar: environment.calendar)
+    XCTAssertEqual(
+      AmountE4.sum(ledger.rows.filter { $0.categoryId == category.id }.map(\.contribution)),
+      AmountE4(whole: 500))
   }
 
   func testADebtOwedToMeOffersNoRepayment() async throws {

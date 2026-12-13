@@ -782,7 +782,10 @@ struct BankRuExtrasTests {
     var big = BankBooks.expense(1, "2026-03-01", "500000")
     big.transaction.cashback = Money(amount: BankBooks.money("120000"), currency: .rub)
     let received = ledger(
-      [("2026-04-01", "150000", "Monthly cashback", Self.cashbackCategory)], extra: [big])
+      [
+        ("2026-04-01", "150000", "Monthly cashback", Self.cashbackCategory),
+        ("2026-04-02", "5000", "Кэшбэк за транзакции", Self.cashbackCategory),
+      ], extra: [big])
     #expect(CashbackTax.note(ledger: received, today: BankBooks.today) == nil)
   }
 

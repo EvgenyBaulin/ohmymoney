@@ -85,7 +85,7 @@ public struct ReceiptCover: Hashable, Sendable {
   /// How many operations are ticked.
   public var count: Int
   /// Their sum when all are in the receipt's currency; `nil` when one is not (sums of two
-  /// currencies are not added) or none is ticked.
+  /// currencies are not added), the sum overflows, or none is ticked.
   public var totalE4: AmountE4?
   /// `totalE4` minus the receipt's sum; `nil` with it.
   public var differenceE4: Int64?
@@ -307,10 +307,17 @@ public enum ReceiptMatch {
     guard !chosen.isEmpty, chosen.allSatisfy({ $0.currency == receipt.currency }) else {
       return ReceiptCover(count: chosen.count, totalE4: nil, differenceE4: nil)
     }
-    let total = chosen.reduce(Int64(0)) { $0 + $1.amountE4.raw }
+    var total = AmountE4.zero
+    for candidate in chosen {
+      guard let next = total.adding(candidate.amountE4) else {
+        return ReceiptCover(count: chosen.count, totalE4: nil, differenceE4: nil)
+      }
+      total = next
+    }
+    let (difference, overflow) = total.raw.subtractingReportingOverflow(receipt.amountE4.raw)
     return ReceiptCover(
-      count: chosen.count, totalE4: AmountE4(raw: total),
-      differenceE4: total - receipt.amountE4.raw)
+      count: chosen.count, totalE4: total,
+      differenceE4: overflow ? nil : difference)
   }
 
   /// The fewest of `parts` (two to four) whose sums add up to `total` exactly, in the order they
