@@ -254,6 +254,34 @@ struct SampleCredit19Tests {
     #expect(set.accountExpectations[BalanceKey(accountId: card.id, currency: .rub)] == .zero)
   }
 
+  /// Made in the first hours of the last day, every moment of that day is clamped to `now`; the
+  /// cash taken from the card and the payment that clears it must still come one after the
+  /// other, not share an instant that only the order of their ids would break.
+  @Test func theCashAndTheCardPaidOffKeepTheirOrderWhenNowClampsThem() throws {
+    // The 6th is the day after the statement of the 5th: the cash is taken on the last day itself.
+    let lastDay = DateOnly(year: 2026, month: 9, day: 6)
+    let history = SampleDataGenerator(seed: Self.seed).generate(
+      months: 6, endingOn: lastDay, calendar: .moscow, language: "en")
+    for hours in [1, 5, 13] {
+      let now = CalendarContext.moscow.startOfDay(lastDay).addingTimeInterval(
+        TimeInterval(hours * 3_600))
+      let set =
+        history
+        .withAccounts(seed: Self.seed, calendar: .moscow, language: "en")
+        .withLayersThroughTheCapital(
+          seed: Self.seed, calendar: .moscow, language: "en", now: now, demo: false
+        )
+        .withCreditLayer(seed: Self.seed, calendar: .moscow, language: "en", now: now)
+      let card = try #require(set.paymentMethods.first { $0.isCreditCard })
+      let cash = try #require(set.transfers.first { $0.fromAccountId == card.id })
+      let payOff = try #require(
+        set.transfers.last { $0.toAccountId == card.id && $0.fromAccountId != card.id })
+      #expect(cash.occurredAt < payOff.occurredAt, "\(hours)h")
+      #expect(payOff.occurredAt <= now, "\(hours)h")
+      #expect(payOff.createdAt <= now, "\(hours)h")
+    }
+  }
+
   /// «Пылесос»: 12,000 in four parts every two weeks from the day of the purchase, the first paid
   /// that day; the next due is after the last day, so nothing is overdue.
   @Test func theInstalmentPlanHasItsFirstPartPaid() throws {
