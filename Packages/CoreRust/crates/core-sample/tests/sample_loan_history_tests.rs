@@ -126,3 +126,35 @@ fn theIdsAreMadeNotDrawn() {
     let theirs: BTreeSet<Uuid> = early(&another).into_iter().collect();
     assert!(early(&one).iter().all(|id| !theirs.contains(id)));
 }
+
+/// A long history pays the loan off and stops: the journal never goes below zero, the last
+/// payment is what was left, and each payment of the history matches its operation.
+#[test]
+fn aLongHistoryNeverPaysMoreThanIsOwed() {
+    for months in [24, 30, 40] {
+        let set = SampleDataGenerator::new(20_260_920).generate(
+            months,
+            endings()[0],
+            None,
+            &CalendarContext::moscow(),
+            "en",
+            1,
+        );
+        let loan = loan(&set);
+        let mut payments: Vec<&DebtEntry> = loan.journal.iter().filter(|e| e.kind == DebtEntryKind::Payment).collect();
+        payments.sort_by_key(|e| e.date);
+        let mut owed = loan.journal.iter().find(|e| e.kind == DebtEntryKind::Borrowed).unwrap().amount_e4;
+        for line in payments {
+            assert!(line.amount_e4.raw < 0);
+            owed += line.amount_e4;
+            assert!(owed.raw >= 0, "{months} months, after {:?}", line.date);
+            if let Some(id) = line.transaction_id {
+                let operation = set.entries.iter().find(|e| e.transaction.id == id).expect("its operation");
+                assert_eq!(operation.transaction.amount_e4, -line.amount_e4);
+            }
+        }
+        if months >= 40 {
+            assert_eq!(owed.raw, 0, "paid off, and nothing paid after");
+        }
+    }
+}

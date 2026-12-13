@@ -40,8 +40,9 @@ pub const TAG_BYTE_COUNT: usize = 16;
 /// The count travels inside the header, so raising it later keeps old archives readable.
 pub const RECOMMENDED_ITERATIONS: i64 = 600_000;
 /// Guard rail for a header that arrives from outside: below one PBKDF2 is undefined, and an
-/// absurdly large count would only be a way to make the application hang.
-pub const ITERATION_BOUNDS: std::ops::RangeInclusive<i64> = 1..=50_000_000;
+/// absurdly large count would only be a way to make the application hang (50 million take a
+/// minute or more). Our format always writes 600 000.
+pub const ITERATION_BOUNDS: std::ops::RangeInclusive<i64> = 1..=10_000_000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KeyDerivation {

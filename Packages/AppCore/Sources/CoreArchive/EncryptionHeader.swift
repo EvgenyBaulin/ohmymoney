@@ -39,8 +39,10 @@ public struct EncryptionHeader: Equatable, Sendable {
   /// The count travels inside the header, so raising it later keeps old archives readable.
   public static let recommendedIterations = 600_000
   /// Guard rail for a header that arrives from outside: below one PBKDF2 is undefined, and
-  /// an absurdly large count would only be a way to make the application hang.
-  public static let iterationBounds = 1...50_000_000
+  /// an absurdly large count would only be a way to make the application hang: 50 million
+  /// iterations take a minute or more. Our format always writes 600 000, so 10 million leaves
+  /// room to raise it later while keeping a foreign header from freezing the open.
+  public static let iterationBounds = 1...10_000_000
 
   public enum KeyDerivation: UInt16, Equatable, Sendable {
     case pbkdf2HMACSHA256 = 1

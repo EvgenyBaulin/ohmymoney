@@ -185,7 +185,12 @@ extension SampleDataSet {
     // Cash from the credit card, after the cash's later count, with the bank's fee.
     let takenOn = max(calendar.adding(days: 1, to: statement), layer.daysBeforeEnd(2) ?? lastDay)
     var cashStream = layer.stream("t-bank cash", on: takenOn)
-    let takenAt = layer.moment(takenOn, hour: 12, minute: 30)
+    // The evening payoff below is clamped to `now` as well; on a set made in the first hours of
+    // the day the two would share one instant and only their ids would order them. The cash
+    // goes a second before the payoff, as the allocation layer keeps its own order.
+    let paidOffAt = layer.moment(takenOn, hour: 19, minute: 0)
+    let takenAt = min(
+      layer.moment(takenOn, hour: 12, minute: 30), paidOffAt.addingTimeInterval(-1))
     let transfer = Transfer(
       id: cashStream.nextUUID(), occurredAt: takenAt, fromAccountId: card.id, fromCurrency: .rub,
       fromAmountE4: Self.cashTaken, toAccountId: cash.id, toCurrency: .rub,
@@ -209,7 +214,6 @@ extension SampleDataSet {
     let left = .zero - (accountExpectations[key] ?? .zero)
     guard left.raw > 0 else { return }
     var payOffStream = layer.stream("t-bank paid off", on: takenOn)
-    let paidOffAt = max(layer.moment(takenOn, hour: 19, minute: 0), takenAt)
     addTransfer(
       Transfer(
         id: payOffStream.nextUUID(), occurredAt: paidOffAt, fromAccountId: main.id,

@@ -243,7 +243,10 @@ impl SampleDataSet {
         // Cash from the credit card, after the cash's later count, with the bank's fee.
         let taken_on = calendar.adding_days(1, statement).max(layer.days_before_end(2).unwrap_or(self.last_day));
         let mut cash_stream = layer.stream("t-bank cash", Some(taken_on));
-        let taken_at = layer.moment(taken_on, 12, 30);
+        // The evening payoff below is clamped to `now` as well; on a set made in the first hours of
+        // the day the two would share one instant. The cash goes a second before the payoff.
+        let paid_off_at = layer.moment(taken_on, 19, 0);
+        let taken_at = layer.moment(taken_on, 12, 30).min(paid_off_at.adding_seconds(-1));
         let taken = transfer(
             cash_stream.next_uuid(),
             taken_at,
@@ -274,7 +277,6 @@ impl SampleDataSet {
             return;
         }
         let mut pay_off_stream = layer.stream("t-bank paid off", Some(taken_on));
-        let paid_off_at = layer.moment(taken_on, 19, 0).max(taken_at);
         self.add_transfer(transfer(
             pay_off_stream.next_uuid(),
             paid_off_at,

@@ -285,14 +285,14 @@ struct EncryptionTests {
     }
   }
 
-  /// The archive format lets a reader accept any count from 1 to 50 000 000.
+  /// The archive format lets a reader accept any count from 1 to 10 000 000; a foreign header asking for 50 million would hang the open for a minute.
   @Test func theIterationCountIsAcceptedOnlyInsideTheDocumentedRange() throws {
-    #expect(EncryptionHeader.iterationBounds == 1...50_000_000)
-    for count in [1, 600_000, 50_000_000] {
+    #expect(EncryptionHeader.iterationBounds == 1...10_000_000)
+    for count in [1, 600_000, 10_000_000] {
       let header = try EncryptionHeader(iterations: count, salt: salt, nonce: nonce)
       #expect(try EncryptionHeader.decode(header.encoded()).iterations == count)
     }
-    for count in [0, 50_000_001, Int(UInt32.max)] {
+    for count in [0, 10_000_001, 50_000_000, Int(UInt32.max)] {
       var encoded = try EncryptionHeader(salt: salt, nonce: nonce).encoded()
       let value = UInt32(count)
       for offset in 0..<4 {
