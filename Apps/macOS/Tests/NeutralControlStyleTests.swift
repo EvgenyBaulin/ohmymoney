@@ -52,6 +52,7 @@ final class NeutralControlStyleTests: XCTestCase {
   ) throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let theme = AppThemeColors.fallback
+    // dependencies: none needed, plain controls styled by the theme alone.
     let host = NSHostingView(rootView: content.padding(20).themed(theme, accent: .theme))
     let window = NSWindow(
       contentRect: NSRect(x: 0, y: 0, width: 520, height: 120),
@@ -105,6 +106,7 @@ final class NeutralControlStyleTests: XCTestCase {
   func testAutomaticAndExplicitButtonsUseNeutralPlateInInactiveWindow() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let theme = AppThemeColors.fallback
+    // dependencies: none needed, plain controls styled by the theme alone.
     let host = NSHostingView(
       rootView:
         HStack(spacing: 20) {

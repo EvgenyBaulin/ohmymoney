@@ -131,11 +131,8 @@ fn theFormatSealsWithTheRealCipherToo() {
 fn aNamedSealOpensUnderItsOwnNameOnly() {
     let file = journal();
     for real in [false, true] {
-        let codec = if real {
-            SealedPayloadCodec::new(Box::new(core_archive::Aes256GcmCipher), &key(), true)
-        } else {
-            codec()
-        };
+        let codec =
+            if real { SealedPayloadCodec::new(Box::new(core_archive::Aes256GcmCipher), &key(), true) } else { codec() };
         let sealed = JournalCoder::encode_named(&file, &codec).unwrap();
         assert_eq!(&sealed[..8], b"OMMSEAL2");
         assert_eq!(SealedPayloadCodec::envelope(&sealed), Some(2));

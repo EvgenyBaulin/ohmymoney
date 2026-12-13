@@ -661,7 +661,7 @@ impl JournalCoder {
     }
 
     fn decode_plain(plain: &[u8]) -> Result<JournalFile, SyncError> {
-        let document = json::parse(&plain).ok_or(SyncError::Malformed)?;
+        let document = json::parse(plain).ok_or(SyncError::Malformed)?;
         let version =
             member(&document, "formatVersion").and_then(decode_int).map_err(|Undecodable| SyncError::Malformed)?;
         // A newer file may be shaped differently: refuse by version before reading the rest.

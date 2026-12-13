@@ -4,11 +4,11 @@
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Mutex;
 
+use crate::sealed_payload_codec::SealedPayloadCodec;
 use crate::sync_format::{
     IdentityCodec, JournalCoder, JournalFile, PayloadCodec, RecordKey, SeamError, SyncDevice, SyncEntry, SyncError,
     SyncFormat,
 };
-use crate::sealed_payload_codec::SealedPayloadCodec;
 use crate::sync_state::{ResolvedRecord, SyncState};
 
 /// The shared folder, as the exchange needs it. `put` + `rename` is the two-step write that keeps

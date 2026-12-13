@@ -362,6 +362,7 @@ final class RuleScreensTests: XCTestCase {
             window.close()
             window.contentView = nil
           }
+          // dependencies: each view above was handed them with .appDependencies(deps).
           window.contentView = NSHostingView(rootView: view)
           window.orderFront(nil)
           window.contentView?.layoutSubtreeIfNeeded()

@@ -182,6 +182,7 @@ final class AccountsFigmaGeometryTests: XCTestCase {
     } stacked: {
       tile("Stacked card")
     }
+    // dependencies: none needed, a layout of plain tiles.
     let host = NSHostingView(rootView: root.frame(width: 1152, height: 600, alignment: .top))
     let window = NSWindow(
       contentRect: NSRect(x: 0, y: 0, width: 1152, height: 600),
@@ -209,6 +210,7 @@ final class AccountsFigmaGeometryTests: XCTestCase {
       tile("Bank accounts"); tile("Bank conditions")
     }
     .frame(width: 1152, height: 600, alignment: .top)
+    // dependencies: none needed, a layout of plain tiles.
     let host = NSHostingView(rootView: root)
     let window = NSWindow(
       contentRect: NSRect(x: 0, y: 0, width: 1152, height: 600),
@@ -310,6 +312,7 @@ final class AccountsFigmaGeometryTests: XCTestCase {
     ])
     .environment(\.appFontSize, .regular)
     .frame(width: 1152, height: 100, alignment: .topTrailing)
+    // dependencies: none needed, the row is plain buttons with the actions handed to it.
     let host = NSHostingView(rootView: root)
     let window = NSWindow(
       contentRect: NSRect(x: 0, y: 0, width: 1152, height: 100),

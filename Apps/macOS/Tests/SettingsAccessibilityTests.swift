@@ -84,6 +84,7 @@ final class SettingsAccessibilityTests: XCTestCase {
       contentRect: NSRect(x: 0, y: 0, width: 704, height: 900),
       styleMask: [.titled, .closable], backing: .buffered, defer: false)
     window.isReleasedWhenClosed = false
+    // dependencies: every caller hands the view its own with .appDependencies(deps).
     window.contentView = NSHostingView(rootView: view)
     window.orderFront(nil)
     windows.append(window)
