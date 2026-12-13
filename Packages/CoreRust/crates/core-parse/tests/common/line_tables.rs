@@ -75,13 +75,17 @@ pub fn russian() -> Vec<LineCase> {
             .event(birthday())
             .place(pyaterochka())
             .note("торт"),
-        // День недели, месяц и время за «в» — не место: они остаются в описании.
-        LineCase::new("обед 500 в среду").amount("500").note("обед в среду"),
+        // День недели — дата; месяц и время за «в» остаются в описании.
+        LineCase::new("обед 500 в среду").amount("500").date("2026-09-16").note("обед"),
         LineCase::new("отпуск 50000 в январе").amount("50000").note("отпуск в январе"),
         LineCase::new("обед 500 в 12:30").amount("500").note("обед в 12:30"),
         LineCase::new("кофе 250 в обед").amount("250").note("кофе в обед"),
-        LineCase::new("такси 900 в эту пятницу").amount("900").note("такси в эту пятницу"),
-        LineCase::new("обед 800 во вторник в Пятёрочке").amount("800").place(pyaterochka()).note("обед во вторник"),
+        LineCase::new("такси 900 в эту пятницу").amount("900").date("2026-09-18").note("такси"),
+        LineCase::new("обед 800 во вторник в Пятёрочке")
+            .amount("800")
+            .date("2026-09-15")
+            .place(pyaterochka())
+            .note("обед"),
         // Всё вместе.
         LineCase::new("торт 2 500 вчера в Пятёрочке для Ани День рождения тинек")
             .amount("2500")
@@ -160,7 +164,11 @@ pub fn english() -> Vec<LineCase> {
         LineCase::new("coffee 250 in the morning").amount("250").note("coffee in the morning"),
         LineCase::new("rent 45000 in January").amount("45000").note("rent in January"),
         LineCase::new("sandwich 300 for lunch").amount("300").note("sandwich for lunch"),
-        LineCase::new("dinner 900 on Friday at Starbucks").amount("900").place(starbucks()).note("dinner on Friday"),
+        LineCase::new("dinner 900 on Friday at Starbucks")
+            .amount("900")
+            .date("2026-09-18")
+            .place(starbucks())
+            .note("dinner"),
         // Всё вместе.
         LineCase::new("cake 2 500 yesterday at Starbucks for Anya birthday cash")
             .amount("2500")

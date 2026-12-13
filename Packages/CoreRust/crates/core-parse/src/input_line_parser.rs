@@ -18,9 +18,9 @@
 //!  6. **date** — keywords, ISO, `12.09.2026` and `12.09`, in a year no more than twenty years
 //!     ahead of today and less than eighty back; a day the calendar does not have is taken as
 //!     the date all the same and reported (`date_problem`);
-//!  7. **amount** — the longest run of neighbouring unclaimed words that evaluates as an
-//!     expression; runs are tried left to right, so the first number of the line wins — unless
-//!     it is a count or a day and another number is there;
+//!  7. **amount** — the price, including formulas and spelled-out cardinals. Skip identifiers,
+//!     phones, card tails, times, percentages, counts and ancillary charges. Currency-marked
+//!     candidates win; otherwise the first remaining number wins;
 //!  8. **note** — everything left, joined by single spaces.
 //!
 //! Between 4's marked place and its known names stands the **transfer** between accounts, and
@@ -218,7 +218,9 @@ impl<'a> ParseSession<'a> {
         self.read_kind();
         self.read_self_employed();
         self.read_goal_and_debt();
+        self.read_future_return();
         self.read_people();
+        self.read_weekday();
         self.read_marked_place();
         self.read_transfer();
         self.read_without_card();
@@ -319,6 +321,7 @@ impl<'a> ParseSession<'a> {
     fn read_kind(&mut self) {
         if let Some(first) = self.words.first().cloned()
             && first_character(&first.amount_text) == Some("+")
+            && !self.non_price_numbers().contains(&0)
         {
             self.result.kind = TransactionKind::Income;
             if first.amount_text == "+" {
@@ -355,6 +358,75 @@ impl<'a> ParseSession<'a> {
                 self.claim(index..index + phrase.words.len(), Some(ParsedRole::Kind), None);
                 return;
             }
+        }
+    }
+
+    fn read_future_return(&mut self) {
+        for index in 0..self.words.len() {
+            if self.words[index].claimed
+                || !["вернет", "вернут"].contains(&self.words[index].normalized.as_str())
+                || self.is_inside_a_longer_name(index..index + 1)
+            {
+                continue;
+            }
+            let sender = (0..index)
+                .find_map(|start| {
+                    self.best_match(&self.vocabulary.people, start, true).filter(|(_, range)| range.end == index)
+                })
+                .or_else(|| self.best_match(&self.vocabulary.people, index + 1, true));
+            if let Some((person, range)) = sender {
+                self.result.person_id = Some(person.id);
+                self.result.for_whom = Some(core_kit::model::ForWhom::Other);
+                self.result.kind = TransactionKind::Reimbursement;
+                self.claim(range, Some(ParsedRole::Person), None);
+                self.claim_one(index, Some(ParsedRole::Kind), None);
+                for marker in index + 1..self.words.len() {
+                    if !self.words[marker].claimed && ["за", "for"].contains(&self.words[marker].normalized.as_str())
+                    {
+                        self.claim_one(marker, None, None);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    fn read_weekday(&mut self) {
+        let russian = ["понедельник", "вторник", "среду", "четверг", "пятницу", "субботу", "воскресенье"];
+        let english = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+        for index in 0..self.words.len() {
+            if self.words[index].claimed || self.is_inside_a_longer_name(index..index + 1) {
+                continue;
+            }
+            let word = &self.words[index].normalized;
+            let ru = russian.iter().position(|w| *w == word);
+            let Some(day) = ru.or_else(|| english.iter().position(|w| *w == word)) else {
+                continue;
+            };
+            let mut start = index;
+            let mut last = false;
+            if start > 0 && !self.words[start - 1].claimed {
+                let before = self.words[start - 1].normalized.as_str();
+                if ["прошлую", "прошлый", "прошлое", "last"].contains(&before) {
+                    last = true;
+                    start -= 1;
+                } else if ["эту", "этот", "это"].contains(&before) {
+                    start -= 1;
+                }
+            }
+            if start > 0
+                && !self.words[start - 1].claimed
+                && ["в", "во", "on"].contains(&self.words[start - 1].normalized.as_str())
+            {
+                start -= 1;
+            }
+            if ru.is_some() && !["в", "во"].contains(&self.words[start].normalized.as_str()) {
+                continue;
+            }
+            let back = (self.calendar.weekday_index(self.today) - (day as i64 + 1) + 7) % 7;
+            self.result.date = Some(self.calendar.adding_days(-back - if last { 7 } else { 0 }, self.today));
+            self.claim(start..index + 1, Some(ParsedRole::Date), None);
+            return;
         }
     }
 
@@ -1496,9 +1568,35 @@ impl<'a> ParseSession<'a> {
                 }
             }
         }
+        let months = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+        for index in 0..self.words.len().saturating_sub(1) {
+            if self.words[index].claimed || self.words[index + 1].claimed {
+                continue;
+            }
+            let Ok(day) = self.words[index].normalized.parse::<i64>() else {
+                continue;
+            };
+            let Some(month) = months.iter().position(|m| *m == self.words[index + 1].normalized) else {
+                continue;
+            };
+            let shown = self.marked(index..index + 2);
+            if let Some(reading) = self.reading(self.today.year, month as i64 + 1, day, &shown) {
+                match reading {
+                    DateReading::Day(day) => self.result.date = Some(day),
+                    DateReading::Problem(problem) => self.result.date_problem = Some(problem),
+                }
+                self.claim(index..index + 2, Some(ParsedRole::Date), None);
+                return;
+            }
+        }
         // A count or a day of the month is no amount while another number is there, so it
         // leaves none behind a day-shaped number: «круассаны 2 шт 3.10» costs 3.10.
-        let amounts: Vec<usize> = self.amount_candidates().into_iter().filter(|i| !self.is_count_or_day(*i)).collect();
+        let non_prices = self.non_price_numbers();
+        let amounts: Vec<usize> = self
+            .amount_candidates()
+            .into_iter()
+            .filter(|i| !self.is_count_or_day(*i) && !non_prices.contains(i))
+            .collect();
         for index in 0..self.words.len() {
             if self.words[index].claimed {
                 continue;
@@ -1520,7 +1618,12 @@ impl<'a> ParseSession<'a> {
         if self.result.amount.is_some() {
             return;
         }
-        let aside = self.counts_and_days();
+        self.read_written_amount();
+        if self.result.amount.is_some() {
+            return;
+        }
+        let mut aside = self.counts_and_days();
+        aside.extend(self.non_price_numbers());
         // A word multiplied with a glued `x` — «250x2» — is the amount only when no other number
         // is left to be it: «доска 20x30 1500» is a board of 20 by 30 that costs 1 500.
         let plain_number_left = (0..self.words.len()).any(|i| {
@@ -1538,6 +1641,7 @@ impl<'a> ParseSession<'a> {
                 && !aside.contains(&i)
                 && !(plain_number_left && ExpressionLexer::has_glued_times(&word.amount_text))
         };
+        let mut runs = Vec::new();
         let mut index = 0;
         while index < self.words.len() {
             if !readable(self, index) {
@@ -1545,13 +1649,252 @@ impl<'a> ParseSession<'a> {
                 continue;
             }
             let mut end = index;
-            while end + 1 < self.words.len() && readable(self, end + 1) {
+            while end + 1 < self.words.len()
+                && readable(self, end + 1)
+                && !self.currency_boundary(end, false)
+                && !self.currency_boundary(end + 1, true)
+            {
                 end += 1;
             }
-            if self.read_amount_in(index, end) {
+            runs.push((index, end));
+            index = end + 1;
+        }
+        runs.sort_by_key(|&(low, high)| !self.currency_marked(low, high));
+        for (low, high) in runs {
+            if self.read_amount_in(low, high) {
                 return;
             }
-            index = end + 1;
+        }
+    }
+
+    fn is_thousand_word(&self, word: &str) -> bool {
+        self.lexicon.is_thousand(word) || ["thousand", "тыс", "тысяча", "тысячи", "тысяч"].contains(&word)
+    }
+
+    /// Currency affixes delimit a price, but keep "$1 250" and "1 250₽" whole.
+    fn currency_boundary(&self, index: usize, prefix: bool) -> bool {
+        let raw = TextNormalizer::amount_text(&self.words[index].original);
+        self.claims.iter().any(|claim| {
+            claim.role == ParsedRole::Currency
+                && claim.start == self.words[index].start
+                && if prefix { raw.starts_with(&claim.text) } else { raw.ends_with(&claim.text) }
+        })
+    }
+
+    fn currency_marked(&self, low: usize, high: usize) -> bool {
+        self.claims.iter().any(|claim| {
+            claim.role == ParsedRole::Currency
+                && ((low..=high).any(|i| self.words[i].start == claim.start)
+                    || (high + 1 < self.words.len()
+                        && self.words[high + 1].claimed
+                        && self.words[high + 1].start == claim.start)
+                    || (low > 0 && self.words[low - 1].claimed && self.words[low - 1].start == claim.start))
+        })
+    }
+
+    /// Identifiers and ancillary charges stay in the note, never in the price.
+    fn non_price_numbers(&self) -> BTreeSet<usize> {
+        let labels = [
+            "phone",
+            "tel",
+            "телефон",
+            "звонок",
+            "заказ",
+            "заказа",
+            "order",
+            "ref",
+            "reference",
+            "номер",
+            "shipment",
+            "ticket",
+            "№",
+            "#",
+            "стол",
+            "table",
+            "маршрут",
+            "route",
+        ];
+        let charges = [
+            "fee",
+            "tip",
+            "discount",
+            "delivery",
+            "tax",
+            "coupon",
+            "cashback",
+            "кэшбэк",
+            "кешбэк",
+            "кэшбек",
+            "кешбек",
+            "paid",
+            "of",
+            "total",
+            "each",
+        ];
+        let units = ["билет", "билета", "билетов", "чашки", "чашек", "порции", "порций", "item", "items"];
+        let candidates = self.amount_candidates();
+        let mut excluded = BTreeSet::new();
+        for index in 0..self.words.len() {
+            if self.words[index].claimed {
+                continue;
+            }
+            let word = &self.words[index];
+            let body = &word.amount_text;
+            let digits = body.chars().filter(|c| c.is_numeric()).count();
+            let card_tail = body.starts_with('*') && digits == 4 && body.chars().all(|c| c.is_numeric() || c == '*');
+            if card_tail
+                || body.starts_with(['№', '#'])
+                || body.contains('%')
+                || is_clock_time(&word.normalized)
+                || ((10..=11).contains(&digits) && body.chars().all(|c| c.is_numeric() || "+-()".contains(c)))
+            {
+                excluded.insert(index);
+            }
+            if index + 1 < self.words.len()
+                && ["%", "percent", "процентов"].contains(&self.words[index + 1].normalized.as_str())
+            {
+                excluded.insert(index);
+            }
+            if index + 1 < self.words.len()
+                && units.contains(&self.words[index + 1].normalized.as_str())
+                && candidates.len() > 1
+            {
+                excluded.insert(index);
+            }
+            let mut phone_digits = digits;
+            let mut phone_end = index + 1;
+            while ["+7", "+1"].contains(&body.as_str())
+                && phone_end < self.words.len()
+                && !self.words[phone_end].claimed
+                && self.words[phone_end].amount_text.chars().all(|c| c.is_numeric() || "-()".contains(c))
+            {
+                phone_digits += self.words[phone_end].amount_text.chars().filter(|c| c.is_numeric()).count();
+                phone_end += 1;
+            }
+            let phone_prefix = ["+7", "+1"].contains(&body.as_str()) && (10..=11).contains(&phone_digits);
+            if labels.contains(&word.normalized.as_str())
+                || phone_prefix
+                || ((charges.contains(&word.normalized.as_str())
+                    || (word.normalized == "back" && index > 0 && self.words[index - 1].normalized == "cash"))
+                    && candidates.iter().any(|i| *i < index && !excluded.contains(i)))
+            {
+                let mut next = index + 1;
+                while next < self.words.len()
+                    && !self.words[next].claimed
+                    && has_digit(&self.words[next].amount_text)
+                    && self.words[next].amount_text.chars().all(|c| c.is_numeric() || "+-().,".contains(c))
+                {
+                    excluded.insert(next);
+                    next += 1;
+                }
+                if phone_prefix && next > index + 1 {
+                    excluded.insert(index);
+                }
+            }
+            if index > 0 && ["x", "х"].contains(&self.words[index - 1].normalized.as_str()) {
+                excluded.insert(index);
+            }
+            if index > 0
+                && self.words[index - 1].normalized == "at"
+                && index + 1 < self.words.len()
+                && self.words[index + 1].normalized == "each"
+            {
+                excluded.insert(index);
+            }
+        }
+        excluded
+    }
+
+    fn number_word(word: &str) -> Option<i64> {
+        match word {
+            "zero" | "ноль" => Some(0),
+            "one" | "один" | "одна" | "одно" => Some(1),
+            "two" | "два" | "две" => Some(2),
+            "three" | "три" => Some(3),
+            "four" | "четыре" => Some(4),
+            "five" | "пять" => Some(5),
+            "six" | "шесть" => Some(6),
+            "seven" | "семь" => Some(7),
+            "eight" | "восемь" => Some(8),
+            "nine" | "девять" => Some(9),
+            "ten" | "десять" => Some(10),
+            "eleven" | "одиннадцать" => Some(11),
+            "twelve" | "двенадцать" => Some(12),
+            "thirteen" | "тринадцать" => Some(13),
+            "fourteen" | "четырнадцать" => Some(14),
+            "fifteen" | "пятнадцать" => Some(15),
+            "sixteen" | "шестнадцать" => Some(16),
+            "seventeen" | "семнадцать" => Some(17),
+            "eighteen" | "восемнадцать" => Some(18),
+            "nineteen" | "девятнадцать" => Some(19),
+            "twenty" | "двадцать" => Some(20),
+            "thirty" | "тридцать" => Some(30),
+            "forty" | "сорок" => Some(40),
+            "fifty" | "пятьдесят" => Some(50),
+            "sixty" | "шестьдесят" => Some(60),
+            "seventy" | "семьдесят" => Some(70),
+            "eighty" | "восемьдесят" => Some(80),
+            "ninety" | "девяносто" => Some(90),
+            "сто" | "hundred" => Some(100),
+            "двести" => Some(200),
+            "триста" => Some(300),
+            "четыреста" => Some(400),
+            "пятьсот" => Some(500),
+            "шестьсот" => Some(600),
+            "семьсот" => Some(700),
+            "восемьсот" => Some(800),
+            "девятьсот" => Some(900),
+            _ => None,
+        }
+    }
+
+    fn read_written_amount(&mut self) {
+        if !self.amount_candidates().is_subset(&self.non_price_numbers()) {
+            return;
+        }
+        for start in 0..self.words.len() {
+            if self.words[start].claimed {
+                continue;
+            }
+            let mut end = start;
+            let mut total = 0;
+            let mut group = 0;
+            let mut previous = 1000;
+            while end < self.words.len() && !self.words[end].claimed {
+                let word = &self.words[end].normalized;
+                if self.is_thousand_word(word) && group > 0 && total == 0 {
+                    total = group * 1000;
+                    group = 0;
+                    previous = 1000;
+                } else if let Some(value) = Self::number_word(word) {
+                    if word == "hundred" && (1..=9).contains(&group) && previous < 10 {
+                        group *= 100;
+                        previous = 100;
+                    } else {
+                        if value >= previous || (value == 100 && group != 0) {
+                            break;
+                        }
+                        group += value;
+                        previous = if value >= 100 {
+                            100
+                        } else if value >= 20 {
+                            10
+                        } else {
+                            0
+                        };
+                    }
+                } else {
+                    break;
+                }
+                end += 1;
+            }
+            if end == start {
+                continue;
+            }
+            self.result.amount = Some(Decimal::from(total + group));
+            self.result.amount_canonical_text = Some((total + group).to_string());
+            self.claim(start..end, Some(ParsedRole::Amount), None);
+            return;
         }
     }
 
@@ -1578,8 +1921,8 @@ impl<'a> ParseSession<'a> {
 
     fn amount_candidate(&self, range: Range<usize>) -> String {
         let mut candidate = String::new();
-        for index in range {
-            if self.lexicon.is_thousand(&self.words[index].normalized) {
+        for index in range.clone() {
+            if self.is_thousand_word(&self.words[index].normalized) {
                 candidate.push('k');
             } else {
                 if !candidate.is_empty() {
@@ -1600,48 +1943,55 @@ impl<'a> ParseSession<'a> {
         const AMOUNT_WINDOW: usize = 12;
         let count = high - low + 1;
         let mut refused: Vec<Range<usize>> = Vec::new();
+        let mut candidates = Vec::new();
         for length in (1..=count.min(AMOUNT_WINDOW)).rev() {
             for start in low..=(high + 1 - length) {
-                let head = &self.words[start].amount_text;
-                if !text::characters(head).iter().any(|c| ExpressionLexer::is_digit(c) || *c == "(") {
-                    continue;
-                }
-                let range = start..start + length;
-                if refused.iter().any(|r| r.start <= range.start && range.end <= r.end) {
-                    continue;
-                }
-                let candidate = self.amount_candidate(range.clone());
-                let value = match ExpressionEvaluator::evaluate(&candidate) {
-                    Ok(value) => value,
-                    Err(error) => {
-                        match problem_of(&error) {
-                            Some(problem) => {
-                                self.remember(problem);
-                                refused.push(range);
-                            }
-                            None => self.remember(AmountProblem::Malformed),
-                        }
-                        continue;
-                    }
-                };
-                if value < Decimal::ZERO {
-                    self.remember(AmountProblem::Negative);
-                    refused.push(range);
-                    continue;
-                }
-                self.result.amount = Some(value);
-                self.result.amount_problem = None;
-                self.result.amount_canonical_text = ExpressionEvaluator::canonical(&candidate);
-                if ExpressionEvaluator::is_formula(&candidate) {
-                    self.result.amount_expression = Some(candidate.clone());
-                }
-                if candidate.starts_with('+') {
-                    self.read_sign_of_the_amount();
-                }
-                let shown = if self.lexicon.localized.is_none() { candidate } else { self.marked(range.clone()) };
-                self.claim(range, Some(ParsedRole::Amount), Some(shown));
-                return true;
+                candidates.push(start..start + length);
             }
+        }
+        candidates.sort_by_key(|range| !self.currency_marked(range.start, range.end - 1));
+        for range in candidates {
+            let start = range.start;
+            let head = &self.words[start].amount_text;
+            if !text::characters(head).iter().any(|c| ExpressionLexer::is_digit(c) || *c == "(") {
+                continue;
+            }
+            if refused.iter().any(|r| r.start <= range.start && range.end <= r.end) {
+                continue;
+            }
+            let candidate = self.amount_candidate(range.clone());
+            let value = match ExpressionEvaluator::evaluate(&candidate) {
+                Ok(value) => value,
+                Err(error) => {
+                    match problem_of(&error) {
+                        Some(problem) => {
+                            self.remember(problem);
+                            refused.push(range);
+                        }
+                        None => self.remember(AmountProblem::Malformed),
+                    }
+                    continue;
+                }
+            };
+            if value < Decimal::ZERO {
+                self.remember(AmountProblem::Negative);
+                refused.push(range);
+                continue;
+            }
+            self.result.amount = Some(value);
+            self.result.amount_problem = None;
+            self.result.amount_canonical_text = ExpressionEvaluator::canonical(&candidate);
+            if ExpressionEvaluator::is_formula(&candidate) {
+                self.result.amount_expression = Some(candidate.clone());
+            }
+            if candidate.starts_with('+')
+                && !self.words[..start].iter().any(|w| !w.claimed && self.is_amountish(w) && has_digit(&w.amount_text))
+            {
+                self.read_sign_of_the_amount();
+            }
+            let shown = if self.lexicon.localized.is_none() { candidate } else { self.marked(range.clone()) };
+            self.claim(range, Some(ParsedRole::Amount), Some(shown));
+            return true;
         }
         false
     }
@@ -1695,6 +2045,9 @@ impl<'a> ParseSession<'a> {
     // Helpers
 
     fn is_amountish(&self, word: &InputWord) -> bool {
+        if self.is_thousand_word(&word.normalized) {
+            return true;
+        }
         let characters = text::characters(&word.amount_text);
         if characters.is_empty() {
             return false;
