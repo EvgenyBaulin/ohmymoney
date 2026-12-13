@@ -114,13 +114,23 @@ END;
 -- nothing: one object it could not read made it show no challenges. So the move is all or
 -- nothing too: the rows are made only when every element is such an object, and only then does the
 -- key go. A text that does not read stays in `settings` as it was — nothing the owner saw is lost,
--- and nothing he did not see appears. An id met twice keeps its first object, as the list showed
--- both but one row can hold one.
+-- and nothing he did not see appears. An id met twice (a damaged or hand-edited text) was two
+-- challenges on the screen, so it makes two rows: the first object keeps the id, a later one takes
+-- the id with its last twelve digits replaced by its place in the array, in hex — the same on
+-- every device that moves the same text. The key goes only when every element became a row.
 INSERT OR IGNORE INTO challenges (
   id, title, kind, start_on, end_on, category_ids, keywords, limit_e4, baseline_e4,
   known_subscription_ids, stopped_on, created_on, sort)
 SELECT
-  json_extract(item.value, '$.id'), json_extract(item.value, '$.title'),
+  CASE
+    WHEN EXISTS (
+      SELECT 1 FROM json_each(setting.value) AS earlier
+      WHERE earlier.key < item.key
+        AND json_extract(earlier.value, '$.id') = json_extract(item.value, '$.id'))
+    THEN substr(json_extract(item.value, '$.id'), 1, 24) || printf('%012X', item.key)
+    ELSE json_extract(item.value, '$.id')
+  END,
+  json_extract(item.value, '$.title'),
   json_extract(item.value, '$.kindText'), json_extract(item.value, '$.start'),
   json_extract(item.value, '$.end'), json_extract(item.value, '$.categoryIds'),
   json_extract(item.value, '$.keywords'), json_extract(item.value, '$.limit'),
@@ -149,6 +159,8 @@ ORDER BY item.key;
 DELETE FROM settings
 WHERE key = 'challenges.items'
   AND json_valid(value) AND json_type(value) = 'array'
+  -- The table was empty before the step: as many rows as elements, or the text stays.
+  AND (SELECT COUNT(*) FROM challenges) = json_array_length(value)
   AND NOT EXISTS (
     SELECT 1 FROM json_each(settings.value) AS other
     WHERE other.type IS NOT 'object'
