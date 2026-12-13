@@ -20,6 +20,23 @@ enum StatementAnswer: Equatable {
   case later
 }
 
+/// What the person said about a transfer to a person of the directory the group's recipient looks
+/// like (`StatementQuestionGroup.suggestedPersonID`). No answer is the ordinary transfer: the
+/// suggestion sets nothing by itself (0560).
+enum StatementPersonAnswer: Equatable {
+  /// Paid for them and expected back: «за другого», not my spending until written off.
+  case forThem
+  /// The money repays my open debt to them (the debt's id): a payment of that debt.
+  case repayDebt(UUID)
+}
+
+/// The suggestion for a group: who the recipient looks like, and the one open debt I owe them
+/// that a repayment would go to, when there is exactly one in the currency of the lines.
+struct StatementPersonOffer: Equatable {
+  var person: Person
+  var debt: Debt?
+}
+
 /// A question about a group of lines: who or what is this, and where does it go.
 struct StatementQuestion: Identifiable, Equatable {
   var group: StatementQuestionGroup
@@ -106,6 +123,9 @@ final class StatementImportModel {
   private var transferIDs: [StatementRowRef: String] = [:]
   private(set) var questions: [StatementQuestion] = []
   var answers: [String: StatementAnswer] = [:]
+  /// «За <имя>» or «Возврат долга <имя>» chosen for a group; a group absent here is written as
+  /// an ordinary transfer.
+  private(set) var personAnswers: [String: StatementPersonAnswer] = [:]
   var remember: [String: Bool] = [:]
   /// Soft pairs the person confirmed.
   var confirmedSoft: Set<StatementRowRef> = []
@@ -590,10 +610,59 @@ final class StatementImportModel {
     }
     let ids = Set(questions.map(\.id))
     answers = answers.filter { ids.contains($0.key) }
+    // A choice stays only while its offer does (the lines or the debt may have changed).
+    personAnswers = personAnswers.filter { id, choice in
+      guard let question = questions.first(where: { $0.id == id }),
+        let offer = personOffer(for: question)
+      else { return false }
+      if case .repayDebt(let debt) = choice { return offer.debt?.id == debt }
+      return true
+    }
   }
 
   func answer(_ answer: StatementAnswer?, for question: StatementQuestion) {
     if let answer { answers[question.id] = answer } else { answers[question.id] = nil }
+  }
+
+  /// «Похоже на перевод <Имя>»: the person a group's recipient looks like, when the group is
+  /// money going out to a live person of the directory. The debt is offered only when exactly
+  /// one open debt I owe that person is in the currency of every line of the group.
+  func personOffer(for question: StatementQuestion) -> StatementPersonOffer? {
+    guard question.isSpending, let id = question.group.suggestedPersonID,
+      let dataset = dataset(), let person = dataset.people.first(where: { $0.id == id }),
+      !person.archived
+    else { return nil }
+    let currencies = Set(question.lines.compactMap { row($0)?.operation.currency })
+    let debts = dataset.debts.filter {
+      $0.personId == id && $0.direction == .iOwe && !$0.closed && $0.deletedAt == nil
+        && currencies == [$0.currency]
+    }
+    return StatementPersonOffer(person: person, debt: debts.count == 1 ? debts[0] : nil)
+  }
+
+  /// Chooses «За <имя>» or «Возврат долга» for a group, or `nil` for the ordinary transfer. A
+  /// choice the group does not offer is ignored.
+  func answerPerson(_ answer: StatementPersonAnswer?, for question: StatementQuestion) {
+    guard let answer, let offer = personOffer(for: question) else {
+      personAnswers[question.id] = nil
+      return
+    }
+    if case .repayDebt(let debt) = answer, offer.debt?.id != debt {
+      personAnswers[question.id] = nil
+      return
+    }
+    personAnswers[question.id] = answer
+  }
+
+  /// The person's choice for each line of the groups that have one.
+  private func personChoices() -> [StatementRowRef: (StatementPersonAnswer, UUID)] {
+    var result: [StatementRowRef: (StatementPersonAnswer, UUID)] = [:]
+    for question in questions {
+      guard let choice = personAnswers[question.id], let person = question.group.suggestedPersonID
+      else { continue }
+      for line in question.lines { result[line] = (choice, person) }
+    }
+    return result
   }
 
   func shouldRemember(_ question: StatementQuestion) -> Bool {
@@ -758,6 +827,8 @@ final class StatementImportModel {
     var softDeleted: [UUID] = []
     var records: [(StatementImportRecord, String?)] = []
     var usesUnsorted = false
+    let personPicks = personChoices()
+    var debtLines: [DebtEntry] = []
     var keysSeen: [UUID: [StatementDedupKey: Int]] = [:]
     let storedMemory = BankTextLearning.memory(environment)
     var memory = sessionMemory
@@ -854,9 +925,17 @@ final class StatementImportModel {
               over: choice, ruleSetCategory: ruleCategories[ref] != nil || answered,
               ruleSetPlace: verdictPlace != nil, fill: learned)
           }
-          let entry = StatementEntryBuilder.entry(
+          var entry = StatementEntryBuilder.entry(
             for: operation, accountID: accountID, accountKey: accountKey, importID: importID,
             zoneID: file.zoneID, rubles: money, choice: choice, now: stamp)
+          if let (pick, person) = personPicks[ref] {
+            if let line = Self.apply(
+              pick, person: person, to: &entry, day: operation.moment.day,
+              debts: dataset.debts)
+            {
+              debtLines.append(line)
+            }
+          }
           if learned != nil {
             made.learned += 1
             // The owner's later edit of this operation teaches its text anew.
@@ -919,7 +998,9 @@ final class StatementImportModel {
     made.remembered = rules.count
 
     var change = PlanningChange(
-      created: created, upsert: PlanningRows(transfers: newTransfers), rewritten: rewritten,
+      created: created,
+      upsert: PlanningRows(debtEntries: debtLines, transfers: newTransfers),
+      rewritten: rewritten,
       softDeleted: softDeleted, at: stamp)
     var settings: [String: String?] = [:]
     if usesUnsorted {
@@ -957,6 +1038,37 @@ final class StatementImportModel {
         LogPair("transfers", .count(made.transfers)), LogPair("learned", .count(made.learned)),
       ])
     return true
+  }
+
+  /// Lays the person's answer on a line's new operation. «За них»: the one part is paid for them
+  /// and expected back (`reimbursable`, their debtor, «для кого» them), the way the panel's «Paid
+  /// for someone» writes it. A repayment: the operation names the debt and gets the journal line
+  /// a payment from the entry line gets (`DebtRules.payment`), which is returned.
+  static func apply(
+    _ answer: StatementPersonAnswer, person: UUID, to entry: inout TransactionEntry,
+    day: DateOnly, debts: [Debt]
+  ) -> DebtEntry? {
+    switch answer {
+    case .forThem:
+      guard entry.transaction.kind == .expense else { return nil }
+      for index in entry.parts.indices {
+        entry.parts[index].reimbursable = true
+        entry.parts[index].debtorPersonId = person
+        entry.parts[index].reimbursementStatus = .expected
+        entry.parts[index].forWhom = .other
+        entry.parts[index].forPersonId = person
+      }
+      return nil
+    case .repayDebt(let id):
+      guard entry.transaction.kind == .expense,
+        let debt = debts.first(where: { $0.id == id }), debt.currency == entry.transaction.currency,
+        let outcome = try? DebtRules.payment(
+          on: debt, amountE4: entry.transaction.amountE4, date: day, transactionId: entry.id,
+          description: entry.transaction.note)
+      else { return nil }
+      entry.transaction.debtId = debt.id
+      return outcome.entry
+    }
   }
 
   private func merge(

@@ -753,6 +753,125 @@ final class StatementImportModelTests: XCTestCase {
     XCTAssertEqual(model.outcome?.remembered, 0)
   }
 
+  // MARK: A transfer to a person of the directory
+
+  /// Two transfers out to the same recipient, as a bank prints the name («Имя Отчество Ф»).
+  private func personTransfers() throws -> URL {
+    try file(
+      "p.csv",
+      csv([
+        transfer("14.09.2026", "10:00", "300,0", out: true, name: "Иван Петрович П"),
+        transfer("15.09.2026", "10:00", "200,0", out: true, name: "Иван Петрович П"),
+      ]))
+  }
+
+  private func personModel(
+    debt: Debt? = nil
+  ) async throws
+    -> (model: StatementImportModel, ivan: Person)
+  {
+    let account = try makeAccount("Основной")
+    let ivan = Person(name: "Иван Петров")
+    try XCTUnwrap(environment.references).save(ivan)
+    if var debt {
+      debt.personId = ivan.id
+      try XCTUnwrap(environment.references).save(debt)
+    }
+    let model = try await model()
+    await model.add(urls: [try personTransfers()])
+    model.setAccount(account.id, for: model.files[0].id)
+    return (model, ivan)
+  }
+
+  func testATransferToAPersonOfTheDirectoryIsOnlySuggestedAndNothingIsChosen() async throws {
+    let (model, ivan) = try await personModel()
+    let question = try XCTUnwrap(model.questions.first)
+    XCTAssertEqual(question.group.suggestedPersonID, ivan.id)
+    let offer = try XCTUnwrap(model.personOffer(for: question))
+    XCTAssertEqual(offer.person.id, ivan.id)
+    XCTAssertNil(offer.debt, "no open debt to him: no repayment is offered")
+    XCTAssertTrue(model.personAnswers.isEmpty, "the suggestion sets nothing by itself")
+    XCTAssertTrue(model.apply())
+    for entry in try liveOperations() {
+      XCTAssertFalse(entry.parts[0].reimbursable, "unanswered is the ordinary transfer")
+      XCTAssertNil(entry.parts[0].debtorPersonId)
+    }
+  }
+
+  func testAPlaceGroupAndAnUnknownRecipientOfferNothing() async throws {
+    let account = try makeAccount("Основной")
+    let model = try await model()
+    await model.add(urls: [
+      try file(
+        "a.csv",
+        csv([
+          purchase("14.09.2026", "100,0", "SAMPLE MARKET"),
+          transfer("15.09.2026", "10:00", "200,0", out: true, name: "Иван Петрович П"),
+        ]))
+    ])
+    model.setAccount(account.id, for: model.files[0].id)
+    for question in model.questions {
+      XCTAssertNil(model.personOffer(for: question), "nobody in the directory matches")
+    }
+  }
+
+  func testPaidForThemIsAppliedToEveryLineOfTheGroupAndIsOneUndoStep() async throws {
+    let (model, ivan) = try await personModel()
+    let question = try XCTUnwrap(model.questions.first)
+    XCTAssertEqual(question.lines.count, 2)
+    store.forgetUndoHistory()
+    model.answerPerson(.forThem, for: question)
+    XCTAssertTrue(model.apply())
+    let written = try liveOperations()
+    XCTAssertEqual(written.count, 2)
+    for entry in written {
+      let part = entry.parts[0]
+      XCTAssertTrue(part.reimbursable, "paid for another is not my spending until written off")
+      XCTAssertEqual(part.debtorPersonId, ivan.id)
+      XCTAssertEqual(part.forPersonId, ivan.id)
+      XCTAssertEqual(part.reimbursementStatus, .expected)
+    }
+    store.undo()
+    XCTAssertTrue(try liveOperations().isEmpty, "the import and the answer are one ⌘Z")
+    XCTAssertFalse(store.canUndo)
+  }
+
+  func testRepaymentIsOfferedOnlyWithExactlyOneOpenDebtIOweAndWritesAPayment() async throws {
+    let debt = Debt(direction: .iOwe, type: .personal, name: "Иван", paymentsAreExpenses: false)
+    let (model, ivan) = try await personModel(debt: debt)
+    let question = try XCTUnwrap(model.questions.first)
+    let offer = try XCTUnwrap(model.personOffer(for: question))
+    XCTAssertEqual(offer.debt?.id, debt.id)
+    model.answerPerson(.repayDebt(UUID()), for: question)
+    XCTAssertTrue(model.personAnswers.isEmpty, "a debt the group does not offer is ignored")
+    model.answerPerson(.repayDebt(debt.id), for: question)
+    XCTAssertTrue(model.apply())
+    let written = try liveOperations()
+    XCTAssertTrue(written.allSatisfy { $0.transaction.debtId == debt.id })
+    XCTAssertTrue(written.allSatisfy { !$0.parts[0].reimbursable })
+    let journal = try XCTUnwrap(environment.references).debtEntries(debtId: debt.id)
+    XCTAssertEqual(journal.filter { $0.kind == .payment }.count, 2)
+    XCTAssertEqual(Set(journal.compactMap(\.transactionId)), Set(written.map(\.id)))
+    _ = ivan
+    store.undo()
+    XCTAssertTrue(try liveOperations().isEmpty)
+    XCTAssertTrue(try XCTUnwrap(environment.references).debtEntries(debtId: debt.id).isEmpty)
+  }
+
+  func testADebtOwedToMeOffersNoRepayment() async throws {
+    let debt = Debt(direction: .owedToMe, type: .personal, name: "Иван")
+    let (model, _) = try await personModel(debt: debt)
+    let question = try XCTUnwrap(model.questions.first)
+    XCTAssertNil(try XCTUnwrap(model.personOffer(for: question)).debt)
+  }
+
+  func testAClosedDebtOffersNoRepayment() async throws {
+    let debt = Debt(direction: .iOwe, type: .personal, name: "Иван", closed: true)
+    let (model, _) = try await personModel(debt: debt)
+    let question = try XCTUnwrap(model.questions.first)
+    XCTAssertNil(try XCTUnwrap(model.personOffer(for: question)).debt)
+  }
+
   // MARK: Who the owner is, and transfers between files
 
   func testIdentityIsOneStepAndAnOwnTransferPairsAcrossTwoFiles() async throws {
