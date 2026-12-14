@@ -201,12 +201,16 @@ struct EntryBar<Accessory: View>: View {
   @State private var repeatQuestion: RepeatQuestion?
   /// «Запись или план?» for an operation dated after today, waiting for the owner's answer.
   @State private var aheadQuestion: AheadQuestion?
+  @State private var recordedReview: RecordedInputReview?
+  @State private var awaitsRecordedReview = false
   /// What the owner's rules and the tags typed say about the line, under it (`EntryLineRules`).
   @State private var ruleHint: String?
   /// The chips under the line.
   @State private var templates = TemplatesModel()
   /// The quick line of the form: whether «Будет записано» is up.
   @State private var quick = QuickEntryFlow()
+  @State private var inputHints = InputHintRun()
+  @State private var keepsHintsWhenClearingLine = false
   /// The form at the side: the kind of the next operation has been chosen, and its fields are
   /// shown. After a save the form starts again from the kinds.
   @State private var kindChosen = false
@@ -240,7 +244,8 @@ struct EntryBar<Accessory: View>: View {
         catalog: environment.currencyCatalog))
   }
 
-  var body: some View {
+  /// The first half of `body`, apart so that the iOS compiler checks the chain in time.
+  private var observedBody: some View {
     Group {
       switch style {
       case .line:
@@ -278,6 +283,7 @@ struct EntryBar<Accessory: View>: View {
     // The line going away takes the keyboard and the open panel with it.
     .onChange(of: phone?.isShown) { _, shown in
       guard shown == false else { return }
+      inputHints.cancel()
       dictation.stop()
       focused = false
       showsDetails = false
@@ -299,6 +305,12 @@ struct EntryBar<Accessory: View>: View {
     // The open panel shows what the line says as it is typed, not only after Enter. The notice
     // that an operation became a plan has said what it had to: the next line starts clean.
     .onChange(of: text) { old, new in
+      inputHints.cancel()
+      if keepsHintsWhenClearingLine && new.isEmpty {
+        keepsHintsWhenClearingLine = false
+      } else {
+        model?.clearAppleHints(retract: true)
+      }
       dictation.lineChanged(to: new)
       if message?.isNotice == true { message = nil }
       // A question is not read as an operation: no bank text, no panel, no rules.
@@ -314,6 +326,7 @@ struct EntryBar<Accessory: View>: View {
         return
       }
       readTheLineIntoThePanel()
+      scheduleInputHints()
       refreshRuleHint()
     }
     .modifier(
@@ -325,184 +338,208 @@ struct EntryBar<Accessory: View>: View {
       followTheSelection(selection ?? [])
     }
     .onAppear { offerTheFormForEditing() }
-    .onDisappear {
-      dictation.stop()
-      if style == .form { operations?.opensEditor = nil }
-    }
-    .modifier(
-      DictationStops(
-        dictation: dictation, scenePhase: scenePhase,
-        language: environment.language.resolvedCode, style: style)
-    )
-    .onChange(of: compute.generation) { _, _ in
-      followTheEditedOperation()
-      if showsDetails { model?.reload() }
-      // The chips too: a restore or an archive brought in replaces them.
-      templates.reload()
-      fast.drafts.reload()
-      questions.askWaiting(compute: compute)
-    }
-    .returnQuestion(
-      $returnQuestion,
-      onDismiss: {
-        if let saved = pendingReturn {
-          pendingReturn = nil
-          clarifiedReturn = saved
-          var draft = TransactionDraft(entry: saved)
-          draft.kind = .reimbursement
-          draft.parts = [PartDraft(amount: draft.amount)]
-          moneyBack = MoneyBackPrefill(draft: draft, savedRefund: saved)
+  }
+
+  var body: some View {
+    observedBody
+      .onChange(of: environment.entryAppleHintsEnabled) { _, enabled in
+        inputHints.cancel()
+        model?.clearAppleHints(retract: true)
+        if enabled {
+          readTheLineIntoThePanel()
+          scheduleInputHints()
         }
-      },
-      fromPerson: { pendingReturn = $0 }
-    )
-    // Cancelled, the confirmation leaves the line as it was; recorded, it clears it like a
-    // save. A person who owes nothing, or owes on a debt, sends the money back to the line as
-    // income or as that debt's repayment.
-    .sheet(
-      item: $moneyBack,
-      onDismiss: {
-        // One sheet at a time: the payment form of the debt opens once the confirmation is gone.
-        repayment = pendingRepayment
-        pendingRepayment = nil
-        clarifiedReturn = nil
       }
-    ) { prefill in
-      MoneyBackConfirmSheet(
-        prefill: prefill,
-        recordAsIncome: { recordMoneyBack(.income, from: $0) },
-        recordAsDebtRepayment: { recordMoneyBack(.debtRepayment($0), from: $1) },
-        recorded: {
-          if prefill.savedRefund == nil, let model { finishSaving(model) }
-        }
+      .onDisappear {
+        inputHints.cancel()
+        dictation.stop()
+        if style == .form { operations?.opensEditor = nil }
+      }
+      .modifier(
+        DictationStops(
+          dictation: dictation, scenePhase: scenePhase,
+          language: environment.language.resolvedCode, style: style)
       )
-      .handingOver(dependencies)
-    }
-    // Written there, the repayment clears the line like a save; cancelled, the line stays.
-    .sheet(item: $repayment) { form in
-      DebtSheetView(sheet: form, onDone: { if let model { finishSaving(model) } })
-        .handingOver(dependencies)
-    }
-    // A thing bought in instalments, returned: written there, split as the owner says, the line
-    // clears like a save; cancelled, the line stays.
-    .sheet(item: $instalmentReturn) { request in
-      InstalmentReturnSheet(refund: request.refund, debt: request.debt) { written in
-        if written, let model { finishSaving(model) }
+      .onChange(of: compute.generation) { _, _ in
+        inputHints.cancel()
+        model?.clearAppleHints(retract: true)
+        followTheEditedOperation()
+        if showsDetails || environment.entryAppleHintsEnabled { model?.reload() }
+        readTheLineIntoThePanel()
+        scheduleInputHints()
+        // The chips too: a restore or an archive brought in replaces them.
+        templates.reload()
+        fast.drafts.reload()
+        questions.askWaiting(compute: compute)
       }
-      .handingOver(dependencies)
-    }
-    .sheet(item: $allocation) { request in
-      AllocationSheetView(request: request)
+      .returnQuestion(
+        $returnQuestion,
+        onDismiss: {
+          if let saved = pendingReturn {
+            pendingReturn = nil
+            clarifiedReturn = saved
+            var draft = TransactionDraft(entry: saved)
+            draft.kind = .reimbursement
+            draft.parts = [PartDraft(amount: draft.amount)]
+            moneyBack = MoneyBackPrefill(draft: draft, savedRefund: saved)
+          }
+        },
+        fromPerson: { pendingReturn = $0 }
+      )
+      // Cancelled, the confirmation leaves the line as it was; recorded, it clears it like a
+      // save. A person who owes nothing, or owes on a debt, sends the money back to the line as
+      // income or as that debt's repayment.
+      .sheet(
+        item: $moneyBack,
+        onDismiss: {
+          // One sheet at a time: the payment form of the debt opens once the confirmation is gone.
+          repayment = pendingRepayment
+          pendingRepayment = nil
+          clarifiedReturn = nil
+        }
+      ) { prefill in
+        MoneyBackConfirmSheet(
+          prefill: prefill,
+          recordAsIncome: { recordMoneyBack(.income, from: $0) },
+          recordAsDebtRepayment: { recordMoneyBack(.debtRepayment($0), from: $1) },
+          recorded: {
+            if prefill.savedRefund == nil, let model { finishSaving(model) }
+          }
+        )
         .handingOver(dependencies)
-    }
-    .sheet(isPresented: $settingUpSelfEmployment) {
-      SelfEmploymentSetupSheet()
-        .handingOver(dependencies)
-    }
-    .quickEntrySheets(fast, text: $text)
-    // The ↓ panel asks for the picker through the model: read here, in the body, so the ask
-    // is seen, and handed to the sheet.
-    .onChange(of: model?.refundPicking) { _, request in
-      guard let request else { return }
-      model?.refundPicking = nil
-      refundRequest = request
-    }
-    // A refund picks the purchase it takes money back from; asked by Enter, the save goes on
-    // once one is picked — or «Без покупки».
-    .sheet(item: $refundRequest) { request in
-      if let model {
-        RefundPicker(entry: model) {
-          guard request.savesAfterChoice else { return }
-          Task { @MainActor in commit(model) }
+      }
+      // Written there, the repayment clears the line like a save; cancelled, the line stays.
+      .sheet(item: $repayment) { form in
+        DebtSheetView(sheet: form, onDone: { if let model { finishSaving(model) } })
+          .handingOver(dependencies)
+      }
+      // A thing bought in instalments, returned: written there, split as the owner says, the line
+      // clears like a save; cancelled, the line stays.
+      .sheet(item: $instalmentReturn) { request in
+        InstalmentReturnSheet(refund: request.refund, debt: request.debt) { written in
+          if written, let model { finishSaving(model) }
         }
         .handingOver(dependencies)
       }
-    }
-    // The answers date the operation before or after each count of its day, and the save
-    // goes on at the moment they give.
-    .beforeTheCountQuestions($countQuestion) { moment in
-      guard let model else { return }
-      model.stampCount(moment)
-      commit(model)
-    }
-    // A transfer is written from the panel, as an operation is: its questions — the counts of
-    // its day, money left on an archived account — are asked over the bar, open panel or not.
-    .transferQuestions(model?.transfer)
-    // A transfer the line wrote at once and was refused: the panel opens on the reason.
-    .onChange(of: model?.transfer?.refusal) { _, refusal in
-      guard refusal != nil, style == .line, !showsDetails else { return }
-      withAnimation(.snappy) { showsDetails = true }
-    }
-    // Two questions before a new operation is written, each on a view of its own: a record or a
-    // plan, for a date after today; and «такая же уже записана», for a repeat of the last minutes.
-    .background {
-      Color.clear.confirmationDialog(
-        aheadQuestion.map { $0.title(environment) } ?? "",
-        isPresented: Binding(
-          get: { aheadQuestion != nil }, set: { if !$0 { aheadQuestion = nil } }),
-        titleVisibility: .visible, presenting: aheadQuestion
-      ) { question in
-        if question.isFar(environment) {
-          Button(environment.language("entry.dateConfirm.record", table: "Entry")) {
-            recordAhead()
+      .sheet(item: $allocation) { request in
+        AllocationSheetView(request: request)
+          .handingOver(dependencies)
+      }
+      .sheet(isPresented: $settingUpSelfEmployment) {
+        SelfEmploymentSetupSheet()
+          .handingOver(dependencies)
+      }
+      .quickEntrySheets(fast, text: $text)
+      // The ↓ panel asks for the picker through the model: read here, in the body, so the ask
+      // is seen, and handed to the sheet.
+      .onChange(of: model?.refundPicking) { _, request in
+        guard let request else { return }
+        model?.refundPicking = nil
+        refundRequest = request
+      }
+      // A refund picks the purchase it takes money back from; asked by Enter, the save goes on
+      // once one is picked — or «Без покупки».
+      .sheet(item: $refundRequest) { request in
+        if let model {
+          RefundPicker(entry: model) {
+            guard request.savesAfterChoice else { return }
+            Task { @MainActor in commit(model) }
           }
-          Button(environment.language("entry.ahead.today", table: "Entry")) {
-            guard let model else { return }
-            model.useToday(now: environment.now(), today: environment.today)
-            recordAhead()
-          }
-          if question.canPlan {
+          .handingOver(dependencies)
+        }
+      }
+      // The answers date the operation before or after each count of its day, and the save
+      // goes on at the moment they give.
+      .beforeTheCountQuestions($countQuestion) { moment in
+        guard let model else { return }
+        model.stampCount(moment)
+        commit(model)
+      }
+      // A transfer is written from the panel, as an operation is: its questions — the counts of
+      // its day, money left on an archived account — are asked over the bar, open panel or not.
+      .transferQuestions(model?.transfer)
+      // A transfer the line wrote at once and was refused: the panel opens on the reason.
+      .onChange(of: model?.transfer?.refusal) { _, refusal in
+        guard refusal != nil, style == .line, !showsDetails else { return }
+        withAnimation(.snappy) { showsDetails = true }
+      }
+      // Two questions before a new operation is written, each on a view of its own: a record or a
+      // plan, for a date after today; and «такая же уже записана», for a repeat of the last minutes.
+      .background {
+        Color.clear.confirmationDialog(
+          aheadQuestion.map { $0.title(environment) } ?? "",
+          isPresented: Binding(
+            get: { aheadQuestion != nil },
+            set: { if !$0 { aheadQuestion = nil; finishRecordedReviewAfterDismissal() } }),
+          titleVisibility: .visible, presenting: aheadQuestion
+        ) { question in
+          if question.isFar(environment) {
+            Button(
+              environment.language(question.recordKey(environment), table: "Entry"), role: .cancel
+            ) {
+              recordAhead()
+            }
+            Button(environment.language("entry.ahead.today", table: "Entry")) {
+              moveRecordedEntryToToday()
+            }
+            if question.canPlan {
+              Button(environment.language(question.planKey, table: "Entry")) {
+                makeAPlan(of: question)
+              }
+            }
+          } else {
+            Button(environment.language("entry.ahead.record", table: "Entry"), role: .cancel) {
+              recordAhead()
+            }
             Button(environment.language(question.planKey, table: "Entry")) {
               makeAPlan(of: question)
             }
           }
-        } else {
-          Button(environment.language("entry.ahead.record", table: "Entry")) { recordAhead() }
-          Button(environment.language(question.planKey, table: "Entry")) {
-            makeAPlan(of: question)
-          }
+        } message: { _ in
+          Text(
+            verbatim: environment.language(
+              "entry.ahead.recorded",
+              table: "Entry"))
         }
-        Button(environment.language("action.cancel"), role: .cancel) {}
-      } message: { question in
-        Text(
-          verbatim: environment.language(
-            question.isFar(environment) ? "entry.dateConfirm.message" : "entry.ahead.message",
-            table: "Entry"))
       }
-    }
-    .background {
-      Color.clear.confirmationDialog(
-        environment.language("entry.repeat.title", table: "Entry"),
-        isPresented: Binding(
-          get: { repeatQuestion != nil }, set: { if !$0 { repeatQuestion = nil } }),
-        titleVisibility: .visible, presenting: repeatQuestion
-      ) { _ in
-        Button(environment.language("entry.repeat.add", table: "Entry")) { addTheRepeat() }
-        Button(environment.language("entry.repeat.skip", table: "Entry"), role: .cancel) {}
-      } message: { question in
-        Text(verbatim: question.message(environment))
-      }
-    }
-    .background {
-      Color.clear
-        .pauseDialog($pauseQuestion) { recordAfterPause() }
-        .mileageAlert($mileageQuestion) { asked, km in answerMileage(asked, km: km) }
-      Color.clear.confirmationDialog(
-        prepayQuestion.map { $0.title(environment) } ?? "",
-        isPresented: Binding(
-          get: { prepayQuestion != nil }, set: { if !$0 { prepayQuestion = nil } }),
-        titleVisibility: .visible, presenting: prepayQuestion
-      ) { question in
-        ForEach(question.choices, id: \.self) { choice in
-          Button(environment.language(PrepayQuestion.key(of: choice), table: "Entry")) {
-            answerPrepay(choice)
+      .background {
+        Color.clear.confirmationDialog(
+          environment.language("entry.repeat.title", table: "Entry"),
+          isPresented: Binding(
+            get: { repeatQuestion != nil },
+            set: { if !$0 { repeatQuestion = nil; finishRecordedReviewAfterDismissal() } }),
+          titleVisibility: .visible, presenting: repeatQuestion
+        ) { _ in
+          Button(environment.language("entry.repeat.keep", table: "Entry"), role: .cancel) {
+            addTheRepeat()
           }
+          Button(environment.language("entry.repeat.remove", table: "Entry"), role: .destructive) {
+            removeTheRecordedRepeat()
+          }
+        } message: { question in
+          Text(verbatim: question.message(environment))
         }
-        Button(environment.language("action.cancel"), role: .cancel) {}
-      } message: { _ in
-        Text(verbatim: environment.language("entry.prepay.message", table: "Entry"))
       }
-    }
+      .background {
+        Color.clear
+          .pauseDialog($pauseQuestion) { recordAfterPause() }
+          .mileageAlert($mileageQuestion) { asked, km in answerMileage(asked, km: km) }
+        Color.clear.confirmationDialog(
+          prepayQuestion.map { $0.title(environment) } ?? "",
+          isPresented: Binding(
+            get: { prepayQuestion != nil }, set: { if !$0 { prepayQuestion = nil } }),
+          titleVisibility: .visible, presenting: prepayQuestion
+        ) { question in
+          ForEach(question.choices, id: \.self) { choice in
+            Button(environment.language(PrepayQuestion.key(of: choice), table: "Entry")) {
+              answerPrepay(choice)
+            }
+          }
+          Button(environment.language("action.cancel"), role: .cancel) {}
+        } message: { _ in
+          Text(verbatim: environment.language("entry.prepay.message", table: "Entry"))
+        }
+      }
   }
 
   /// «Записать» of «Подождать?»: the purchase is written; the question is not asked again.
@@ -530,6 +567,7 @@ struct EntryBar<Accessory: View>: View {
 
   /// «Очистить» of the form: what was typed is dropped and the defaults are laid again.
   private func clearTheForm() {
+    inputHints.cancel()
     dictation.stop()
     guard let model else { return }
     model.reset()
@@ -609,9 +647,10 @@ struct EntryBar<Accessory: View>: View {
   /// (`TransferForm.fromTheLine`) — written at once when nothing is left to choose, else the
   /// panel opens on them, nothing written.
   private func startTransfer(fromTheLine reading: TransferReading, model: EntryDraftModel) {
-    let form = TransferForm(
+    var form = TransferForm(
       fromTheLine: reading, draft: model.draft, accounts: model.paymentMethods,
       calendar: environment.calendar)
+    model.takeBankFee(into: &form)
     let atOnce = form.savesAtOnce(reading)
     AppLog.info(
       "entry.transferFromLine", .ui, "the line named a transfer",
@@ -680,47 +719,73 @@ struct EntryBar<Accessory: View>: View {
     saveTheTransfer(transfer, model)
   }
 
-  /// «Записать как есть»: the operation dated ahead is written on its date; the question is not
-  /// asked again for it.
   private func recordAhead() {
-    guard let model else { return }
-    AppLog.info("entry.aheadRecorded", .ui, "an operation dated ahead was recorded as it is")
-    model.aheadAnswered = true
-    continueSaving(model)
+    aheadQuestion = nil
+    recordedReview = nil
+    finishRecordedReviewAfterDismissal()
   }
 
-  /// The plan the question offered, written instead of the operation — one step of ⌘Z — and the
-  /// line cleared; a plan that was not written leaves the line as it was.
-  private func makeAPlan(of question: AheadQuestion) {
-    guard let model, let dependencies else { return }
-    let actions = PlanningActions(dependencies)
-    let saved: Bool
-    switch question.plan {
-    case .payment:
-      let name =
-        model.planName ?? environment.language("entry.ahead.payment", table: "Entry")
-      saved = actions.save(model.plannedPayment(named: name), previous: nil)
-    case .income:
-      let name =
-        model.planName ?? environment.language("entry.ahead.income", table: "Entry")
-      saved = actions.save(model.plannedIncome(named: name))
+  private func moveRecordedEntryToToday() {
+    guard let review = recordedReview else { return }
+    do {
+      let change = try review.todayChange(environment: environment)
+      guard store.apply(change) else {
+        message = .error("entry.error.notSaved")
+        return
+      }
+      aheadQuestion = nil
+      recordedReview = nil
+      finishRecordedReviewAfterDismissal()
+    } catch {
+      message = .error(EntryCommit.errorKey(of: error))
     }
-    guard saved else {
+  }
+
+  private func makeAPlan(of question: AheadQuestion) {
+    guard let review = recordedReview else { return }
+    guard store.apply(review.planChange(question, environment: environment)) else {
       message = .error("entry.error.notSaved")
       return
     }
-    AppLog.info(
-      "entry.aheadPlanned", .ui, "an operation dated ahead became a plan",
-      [LogPair("plan", .token("\(question.plan)"))])
-    finishSaving(model, then: .planned(question.plan, question.day))
+    aheadQuestion = nil
+    recordedReview = nil
+    finishRecordedReviewAfterDismissal()
+    message = .planned(question.plan, question.day)
   }
 
-  /// «Добавить»: the repeat is written; the question is not asked again for it.
   private func addTheRepeat() {
-    guard let model else { return }
-    AppLog.info("entry.repeatAdded", .ui, "a repeat of an operation just written was added")
-    model.repeatConfirmed = true
-    continueSaving(model)
+    repeatQuestion = nil
+    recordedReview = nil
+    finishRecordedReviewAfterDismissal()
+  }
+
+  private func removeTheRecordedRepeat() {
+    guard let review = recordedReview else { return }
+    guard store.delete(id: review.entry.id) else {
+      message = .error("entry.error.notSaved")
+      return
+    }
+    repeatQuestion = nil
+    recordedReview = nil
+    finishRecordedReviewAfterDismissal()
+  }
+
+  private func finishRecordedReviewAfterDismissal() {
+    Task { @MainActor in
+      await Task.yield()
+      guard awaitsRecordedReview, aheadQuestion == nil, repeatQuestion == nil else { return }
+      awaitsRecordedReview = false
+      recordedReview = nil
+      if let next = fast.nextPart() {
+        text = next
+        saveTheLine()
+      } else {
+        if style == .form {
+          NotificationCenter.default.post(name: .entryFormSaved, object: nil)
+        }
+        phone?.gate.send(.saved)
+      }
+    }
   }
 
   /// The save goes on after the dialog that asked has gone: the next question it may ask — the
@@ -809,6 +874,12 @@ struct EntryBar<Accessory: View>: View {
               windowWidth: windowWidth, detailWidth: detailWidth, idiom: idiom)
           )
           .accessibilityIdentifier("entry.templates")
+        }
+
+        if let model {
+          AppleInputHintPreview(model: model, environment: environment) {
+            showsDetails = true
+          }
         }
 
         accessory()
@@ -1280,6 +1351,10 @@ struct EntryBar<Accessory: View>: View {
         dictationButton
       }
       dictationHint
+      AppleInputHintPreview(model: model, environment: environment) {
+        quick.dismiss()
+        model.focusRequest = .first
+      }
       if quick.confirming {
         VStack(alignment: .leading, spacing: 8) {
           Text(verbatim: environment.language("entry.quick.willWrite", table: "Entry"))
@@ -1291,6 +1366,7 @@ struct EntryBar<Accessory: View>: View {
           HStack {
             Button(environment.language("entry.quick.change", table: "Entry")) {
               quick.dismiss()
+              keepsHintsWhenClearingLine = true
               text = ""
               model.focusRequest = .first
             }
@@ -1467,7 +1543,8 @@ struct EntryBar<Accessory: View>: View {
     GlassPanel(
       padding: idiom == .phone ? PhoneEntryPanelMetrics.padding : EntryPanelMetrics.padding,
       cornerRadius: idiom == .phone ? PhoneEntryPanelMetrics.radius : EntryPanelMetrics.radius,
-      fill: idiom == .phone ? surfaces.card : nil
+      // Opaque on every device, as the design draws it: the fields on it must stay readable.
+      fill: surfaces.card
     ) {
       VStack(alignment: .leading, spacing: 4) {
         ScrollView {
@@ -1865,7 +1942,9 @@ struct EntryBar<Accessory: View>: View {
   /// unfinished formula, a day the calendar does not have — leaves the panel as it is: Enter says
   /// what is wrong with it.
   private func readTheLineIntoThePanel() {
-    guard showsDetails, let model else { return }
+    guard let model,
+      showsDetails || (environment.entryAppleHintsEnabled && inputHints.isAvailable(for: text))
+    else { return }
     let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return }
     let reading = interpreter.read(trimmed, today: environment.today, kind: model.draft.kind)
@@ -1892,6 +1971,40 @@ struct EntryBar<Accessory: View>: View {
     model.applyRules(
       compute.snapshot?.dataset.rules ?? [], lineTags: TagText.extract(from: trimmed).tags,
       calendar: environment.calendar)
+  }
+
+  private func scheduleInputHints() {
+    guard !questions.isActive, editing == nil, editingTransfer == nil,
+      let model, !model.editsSavedOperation
+    else { return }
+    let line = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    let parsed = interpreter.interpret(line, today: environment.today, kind: model.draft.kind)
+    let vocabulary = InputHintVocabulary(
+      parser: environment.vocabulary,
+      categories: model.categories.filter { $0.kind == model.draft.kind.categoryKind }
+        .map { .init(id: $0.id, name: $0.name) })
+    let requested = model.draft
+    inputHints.schedule(
+      line: line, parsed: parsed, vocabulary: vocabulary,
+      enabled: environment.entryAppleHintsEnabled
+    ) { merge in
+      guard environment.entryAppleHintsEnabled, !questions.isActive,
+        text.trimmingCharacters(in: .whitespacesAndNewlines) == line,
+        self.model === model
+      else { return }
+      let current = InputHintVocabulary(
+        parser: environment.vocabulary,
+        categories: model.categories.filter { $0.kind == model.draft.kind.categoryKind }
+          .map { .init(id: $0.id, name: $0.name) })
+      let hints = InputHints(
+        accountId: merge.parsed.paymentMethodId, paymentMethodId: merge.parsed.cardId,
+        categoryId: merge.parsed.categoryId,
+        merchant: vocabulary.parser.places.first { $0.id == merge.parsed.placeId }?.name,
+        forWhomPersonId: merge.parsed.personId)
+      model.applyAppleHints(
+        InputHintMerge(parsed, line: line, hints: hints, vocabulary: current),
+        requestedDraft: requested)
+    }
   }
 
   private func prepareModel() {
@@ -1930,6 +2043,8 @@ struct EntryBar<Accessory: View>: View {
 
   /// The button of the question mode. Switched on, the ↓ panel closes and the next Enter asks.
   private func toggleQuestionMode() {
+    inputHints.cancel()
+    model?.clearAppleHints(retract: true)
     questions.toggle()
     if questions.isActive {
       withAnimation(.snappy) { showsDetails = false }
@@ -1964,6 +2079,7 @@ struct EntryBar<Accessory: View>: View {
   /// The save of the line, past the gate of the keystroke: Return, a click, and the next part of
   /// a line with «;», which is no keystroke at all.
   private func saveTheLine() {
+    inputHints.cancel()
     var trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
     prepareModel()
     guard let model else { return }
@@ -2068,6 +2184,7 @@ struct EntryBar<Accessory: View>: View {
   /// left open — stops once and opens the panel on that field (`gapToAsk`); false where the
   /// owner has just confirmed a form.
   private func commit(_ model: EntryDraftModel, askingForGaps: Bool = true) {
+    inputHints.cancel()
     // A date nobody chose is now, not when the draft was made; first, so the
     // rate is the one of the day the operation lands on.
     model.takeTheMomentOfSaving()
@@ -2100,25 +2217,14 @@ struct EntryBar<Accessory: View>: View {
         [LogPair("field", .token(gap.rawValue))])
       return
     }
-    // The questions every new operation answers before it is written, in one place for the line
-    // and for the form (`EntrySaveQuestions`): a date after today (a record or a plan of
-    // Planning's), a repeat of the last minutes, a pause, the mileage. A card past its limit and
-    // an account below the balance its bank asks to keep are not asked about: the line says it
-    // once the operation is written (`SpendNotes`).
+    // Date and duplicate reviews follow the write so dismissing them never loses an operation.
     if askingForGaps,
       let question = EntrySaveQuestions.next(
-        for: model, environment: environment, money: .init(compute.snapshot), now: Date())
+        for: model, environment: environment, money: .init(compute.snapshot), now: Date(),
+        includeRecordReviews: false)
     {
       switch question {
-      case .ahead(let ahead):
-        aheadQuestion = ahead
-        AppLog.info(
-          "entry.aheadAsked", .ui, "an operation dated ahead was asked about",
-          [LogPair("plan", .token("\(ahead.plan)"))])
-      case .repeated(let same):
-        repeatQuestion = same
-        AppLog.info(
-          "entry.repeatAsked", .ui, "a repeat of an operation just written was asked about")
+      case .ahead, .repeated: break
       case .pause(let pause):
         pauseQuestion = pause
         AppLog.info("entry.pauseAsked", .ui, "a pause before a big purchase was asked about")
@@ -2177,6 +2283,8 @@ struct EntryBar<Accessory: View>: View {
       return
     }
     let spendNotes = SpendNotes.of(model, money: .init(compute.snapshot))
+    let reviewQuestion = EntrySaveQuestions.next(
+      for: model, environment: environment, money: .init(compute.snapshot), now: Date())
     do {
       guard let written = try EntrySave.write(model, environment: environment, store: store)
       else {
@@ -2201,7 +2309,20 @@ struct EntryBar<Accessory: View>: View {
       }
       let question = ReturnQuestion.afterSaving(
         written.entry, unclearReturn: model.lineHasUnclearReturn)
-      finishSaving(model, then: spendNotes.isEmpty ? notice : .spendNotes(spendNotes))
+      let review = RecordedInputReview(
+        entry: written.entry, draft: TransactionDraft(entry: written.entry),
+        tree: model.categoryTree,
+        name: model.planName)
+      let awaitsReview = reviewQuestion?.kind == .ahead || reviewQuestion?.kind == .repeated
+      finishSaving(
+        model, then: spendNotes.isEmpty ? notice : .spendNotes(spendNotes),
+        awaitsReview: awaitsReview)
+      recordedReview = awaitsReview ? review : nil
+      switch reviewQuestion {
+      case .ahead(let ahead): aheadQuestion = ahead
+      case .repeated(let repeated): repeatQuestion = repeated
+      default: break
+      }
       returnQuestion = question
     } catch {
       message = .error(EntryCommit.errorKey(of: error))
@@ -2235,7 +2356,10 @@ struct EntryBar<Accessory: View>: View {
 
   /// The operation went in — here, or in the reimbursement sheet: the line, the panel and the
   /// draft start over.
-  private func finishSaving(_ model: EntryDraftModel, then notice: EntryLineMessage? = nil) {
+  private func finishSaving(
+    _ model: EntryDraftModel, then notice: EntryLineMessage? = nil, awaitsReview: Bool = false
+  ) {
+    awaitsRecordedReview = awaitsReview
     // A date picker of the form that kept the keyboard gives it up before the draft starts over:
     // still editing, it would hand the last operation's moment back to the fresh draft as it
     // lets go.
@@ -2275,7 +2399,9 @@ struct EntryBar<Accessory: View>: View {
       quick.dismiss()
       model.focusRequest = .control(.quick)
       // A form opened over the content from the «+» of a narrow window folds back into it.
-      NotificationCenter.default.post(name: .entryFormSaved, object: nil)
+      if !awaitsReview {
+        NotificationCenter.default.post(name: .entryFormSaved, object: nil)
+      }
     } else {
       withAnimation(.snappy) { showsDetails = false }
     }
@@ -2284,10 +2410,10 @@ struct EntryBar<Accessory: View>: View {
     // responder and the next line was typed into nothing. `closeDetails` does the same.
     // On the phone the written line goes away (but for the next part of a «;» line).
     focused = phone == nil || fast.hasNextPart
-    if let phone, !fast.hasNextPart { phone.gate.send(.saved) }
+    if let phone, !fast.hasNextPart, !awaitsReview { phone.gate.send(.saved) }
     // The next part of a line with «;» goes on where this one ended, once the bar has settled
     // (a run-loop timer, which a window under test serves like the app does).
-    if let next = fast.nextPart() {
+    if !awaitsReview, let next = fast.nextPart() {
       text = next
       Timer.scheduledTimer(withTimeInterval: 0.1, repeats: false) { _ in
         MainActor.assumeIsolated { saveTheLine() }
@@ -2342,6 +2468,16 @@ enum EntrySave {
   ) throws -> Written? {
     // A refund of a purchase keeps the purchase's rate: `applyRate` leaves it alone.
     environment.applyRate(to: &model.draft)
+    if let recording = model.otherPaidRecording {
+      let entry = try recording.draft.materialize(
+        rublesConverter: environment.rublesConverter(for: recording.draft))
+      let change = try EntryCommit.change(
+        entry: entry, openedCredit: recording.debt, paidDebt: nil, expectedIncomeId: nil,
+        day: environment.calendar.day(of: entry.transaction.occurredAt),
+        openingLine: recording.opening(for: entry, calendar: environment.calendar))
+      guard let change, store.apply(change) else { return nil }
+      return Written(entry: entry, openedCredit: (recording.debt, true))
+    }
     // «Списано со счёта» follows the rate the save has just laid.
     model.refreshCharge()
     // The conversion is tried before anything is written, so a missing rate cannot leave

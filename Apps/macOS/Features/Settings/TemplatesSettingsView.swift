@@ -39,7 +39,7 @@ struct TemplatesSettingsView: View {
         Toggle(isOn: $showsArchive) {
           Text(verbatim: t("templates.showArchive"))
         }
-        .toggleStyle(.checkbox)
+        .neutralCheckbox()
       }
       List {
         Section {

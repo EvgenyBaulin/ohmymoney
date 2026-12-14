@@ -861,6 +861,296 @@
       "input" : {
         "position" : 3
       }
+    },
+    {
+      "expected" : {
+        "bank_name" : "Альфа-Банк",
+        "file_names_the_bank" : true,
+        "id" : "alfa-table-v1",
+        "layout" : {
+          "amount_style" : "splitIncomeExpense",
+          "columns" : [
+            [
+              "account",
+              "Номер счета"
+            ],
+            [
+              "currency",
+              "Валюта"
+            ],
+            [
+              "details",
+              "Описание операции"
+            ],
+            [
+              "documentID",
+              "Референс проводки"
+            ],
+            [
+              "expenseAmount",
+              "Расход"
+            ],
+            [
+              "incomeAmount",
+              "Приход"
+            ],
+            [
+              "moment",
+              "Дата операции"
+            ]
+          ],
+          "credit_words" : [
+
+          ],
+          "debit_words" : [
+
+          ],
+          "declined_markers" : [
+
+          ],
+          "delimiter" : ";",
+          "description_fields" : [
+            "details"
+          ],
+          "kind" : "delimited",
+          "pending_markers" : [
+
+          ],
+          "required_headers" : [
+            "Номер счета",
+            "Дата операции",
+            "Референс проводки",
+            "Описание операции",
+            "Приход",
+            "Расход"
+          ]
+        },
+        "rules" : [
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+
+            ],
+            "id" : "alfa-fee",
+            "kind" : "bankFee",
+            "pattern" : "^Комиссия"
+          }
+        ],
+        "time_zone" : "Europe/Moscow"
+      },
+      "input" : {
+        "position" : 4
+      }
+    },
+    {
+      "expected" : {
+        "bank_name" : "Райффайзен",
+        "file_names_the_bank" : false,
+        "id" : "raiffeisen-pdf-v1",
+        "layout" : {
+          "account_pattern" : "Номер счета:\\s*([\\d ]*\\d)",
+          "contract_pattern" : "(?!)",
+          "footer_expense_pattern" : "^Всего расходов\\s+([+\\-−–]?\\s*\\d[\\d\\s  ]*,\\d{2})",
+          "footer_income_pattern" : "^Всего поступлений\\s+([+\\-−–]?\\s*\\d[\\d\\s  ]*,\\d{2})",
+          "kind" : "pdf_text",
+          "opened_pattern" : "(?!)",
+          "period_pattern" : "Период:\\s*с\\s+(\\d{2}\\.\\d{2}\\.\\d{4})\\s+по\\s+(\\d{2}\\.\\d{2}\\.\\d{4})",
+          "row_pattern" : "^(.*?)\\s*([+\\-−–]\\s*\\d[\\d\\s  ]*,\\d{2})\\s*₽(?:\\s+([+\\-−–]\\s*\\d[\\d\\s  ]*,\\d{2})\\s*₽)?(?:\\s+(?!\\*\\d{4}\\s*$)(.*?))?(?:\\s+\\*(\\d{4}))?\\s*$",
+          "signature_fragments" : [
+            "СПРАВКА ОБ ОПЕРАЦИЯХ ПО СЧЕТУ",
+            "ДАТА ОПЕРАЦИИ",
+            "НОМЕР",
+            "СУММА В ВАЛЮТЕ",
+            "ДЕТАЛИ ОПЕРАЦИИ",
+            "ВЫПОЛНЕНА БАНКОМ",
+            "ДОКУМЕНТА",
+            "ОПЕРАЦИИ",
+            "СЧЕТА",
+            "КАРТЫ"
+          ],
+          "skip_patterns" : [
+            "^Справка об операциях по счету",
+            "^Дата выдачи:",
+            "^Период:",
+            "^Дата операции\\s+Номер",
+            "^Выполнена банком\\s+документа",
+            "^Продолжение на следующей странице",
+            "^Стр\\.\\s*\\d+\\s+из\\s+\\d+"
+          ],
+          "time_pattern" : "^(\\d{2}\\.\\d{2}\\.\\d{4}\\s+\\d{2}:\\d{2})(?:\\s+(.*))?$"
+        },
+        "rules" : [
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "phone",
+              "message",
+              "bank"
+            ],
+            "id" : "raif-sbp-out",
+            "kind" : "sbpTransferOut",
+            "pattern" : "^Телефон получателя\\s+(\\+?\\d{10,15})(?:\\s+Сообщение(?:\\s+(?!Идентификатор операции)(.*?))?)?(?:\\s+Идентификатор операции СБП\\s+\\S+)?\\s+Банк получателя\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "name"
+            ],
+            "id" : "raif-person-out",
+            "kind" : "personTransferOut",
+            "pattern" : "^Перевели:\\s*(.+?)\\s+Перевод средств"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "month",
+              "merchant"
+            ],
+            "id" : "raif-cashback",
+            "kind" : "cashbackPayout",
+            "pattern" : "^(?:Кэшбэк|Кешбэк)\\s+(?:за\\s+(\\p{L}+)|от\\s+(.+?)(?:\\s+На счет:.*)?$)"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "name"
+            ],
+            "id" : "raif-incoming-named",
+            "kind" : "personTransferIn",
+            "pattern" : "^Пришел перевод:\\s*(.+?)\\s*$"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+
+            ],
+            "id" : "raif-own-out",
+            "kind" : "ownContractTransferOut",
+            "pattern" : "^Рублевый перевод между счетами"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "raif-own-in",
+            "kind" : "ownContractTransferIn",
+            "pattern" : "^Рублевый перевод между счетами"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-refund",
+            "kind" : "purchaseRefund",
+            "pattern" : "^Возврат от\\s+(.+)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+
+            ],
+            "id" : "raif-gph",
+            "kind" : "contractIncome",
+            "pattern" : "Вознагр\\.?\\s*по\\s+дог\\.?\\s*ГПХ"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+
+            ],
+            "id" : "raif-deposit-interest",
+            "kind" : "depositInterest",
+            "pattern" : "^(?:Выплата процентов|Проценты по вкладу|Проценты на остаток)"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+
+            ],
+            "id" : "raif-mobile",
+            "kind" : "mobileTopUp",
+            "pattern" : "^Провайдер услуг"
+          },
+          {
+            "card" : "any",
+            "direction" : "expense",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-service",
+            "kind" : "servicePayment",
+            "pattern" : "^(.+?)\\s+Со счета:"
+          },
+          {
+            "card" : "any",
+            "direction" : "income",
+            "groups" : [
+              "name",
+              "message"
+            ],
+            "id" : "raif-person-in",
+            "kind" : "personTransferIn",
+            "pattern" : "^((?-i:\\p{Lu}\\p{Ll}+(?:-\\p{Lu}\\p{Ll}+)?\\s+\\p{Lu}\\p{Ll}+(?:-\\p{Lu}\\p{Ll}+)?\\s+\\p{Lu}\\p{Ll}*|\\p{Lu}\\p{Ll}+(?:-\\p{Lu}\\p{Ll}+)?\\s+\\p{Lu})\\.?)(?:\\s+(.*?))?\\s+На счет:"
+          },
+          {
+            "card" : "present",
+            "direction" : "income",
+            "groups" : [
+              "bank"
+            ],
+            "id" : "raif-unnamed-in",
+            "kind" : "unnamedTransferIn",
+            "pattern" : "^(Т-Банк|Сбербанк|Альфа-Банк|ВТБ|Перевели по номеру карты)$"
+          },
+          {
+            "card" : "any",
+            "direction" : "any",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-raw-card",
+            "kind" : "rawCardLine",
+            "pattern" : "^CARD\\s+\\*+\\d+\\s+\\d{1,2}[A-Z]{3}\\s+[A-Z]{3}\\s+[\\d.,]+\\s+(.+)$"
+          },
+          {
+            "card" : "present",
+            "direction" : "expense",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-purchase",
+            "kind" : "purchase",
+            "pattern" : "^(.+)$"
+          },
+          {
+            "card" : "present",
+            "direction" : "income",
+            "groups" : [
+              "merchant"
+            ],
+            "id" : "raif-card-credit",
+            "kind" : "cardCredit",
+            "pattern" : "^(.+)$"
+          }
+        ],
+        "time_zone" : "Europe/Moscow"
+      },
+      "input" : {
+        "position" : 5
+      }
     }
   ],
   "schemaVersion" : 1

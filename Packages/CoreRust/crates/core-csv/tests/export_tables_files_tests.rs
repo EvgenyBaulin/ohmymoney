@@ -56,7 +56,8 @@ fn theRowsComeBackAsTheyWent() {
 /// recurrence puts the due on and the day it was moved to — empty when it is skipped.
 #[test]
 fn theFileComesLastAndASkippedDueHasNoDay() {
-    assert_eq!(*ALL.last().unwrap(), export_tables::EXPECTED_INCOME_DUES);
+    // The last file of schema 34; the challenges of schema 36 came after it.
+    assert_eq!(ALL[ALL.len() - 2], export_tables::EXPECTED_INCOME_DUES);
     assert_eq!(export_tables::EXPECTED_INCOME_DUES.columns, ["id", "expected_income_id", "due_on", "moved_to"]);
     let income = Uuid::parse("0D0D0D0D-0000-4000-8000-000000000001").unwrap();
     let skipped = ExpectedIncomeDue::new(income, DateOnly::new(2026, 9, 5), None);
@@ -72,12 +73,61 @@ fn theFileComesLastAndASkippedDueHasNoDay() {
     assert_eq!(column("moved_to"), ["", "2026-10-12"]);
 }
 
+/// The challenges of schema 36 go last, one file, with the row the Swift core writes: the lists
+/// are JSON arrays without escaped slashes, a limit and a baseline decimal strings, empty for none.
+#[test]
+fn theChallengesComeLastWithTheShapeOfTheirHeader() {
+    assert_eq!(*ALL.last().unwrap(), export_tables::CHALLENGES);
+    let cafes = Uuid::parse("0E0E0E0E-0000-4000-8000-000000000001").unwrap();
+    let music = Uuid::parse("0E0E0E0E-0000-4000-8000-000000000002").unwrap();
+    let cap = Challenge {
+        id: Uuid::parse("0E0E0E0E-0000-4000-8000-0000000000C1").unwrap(),
+        title: "Кафе, \"не больше\"".into(),
+        kind_text: "cap".into(),
+        start: DateOnly::new(2026, 11, 1),
+        end: DateOnly::new(2026, 11, 30),
+        category_ids: vec![cafes],
+        keywords: vec!["кофе/чай".into()],
+        limit: Some(AmountE4::whole(5_000)),
+        baseline: Some(AmountE4::new(82_005_000)),
+        known_subscription_ids: vec![music],
+        stopped_on: Some(DateOnly::new(2026, 11, 20)),
+        created_on: DateOnly::new(2026, 10, 31),
+    };
+    let row = export_tables::challenge_row(&cap, 0);
+    assert_eq!(row.len(), export_tables::CHALLENGES.columns.len());
+    assert_eq!(
+        row,
+        [
+            "0E0E0E0E-0000-4000-8000-0000000000C1".to_string(),
+            "Кафе, \"не больше\"".into(),
+            "cap".into(),
+            "2026-11-01".into(),
+            "2026-11-30".into(),
+            format!("[\"{}\"]", cafes.uuid_string()),
+            "[\"кофе/чай\"]".into(),
+            "5000".into(),
+            "8200.5".into(),
+            format!("[\"{}\"]", music.uuid_string()),
+            "2026-11-20".into(),
+            "2026-10-31".into(),
+            "0".into(),
+        ]
+    );
+    let bare = Challenge { kind_text: "aNewerKind".into(), ..Challenge::default() };
+    let row = export_tables::challenge_row(&bare, 3);
+    assert_eq!(&row[5..9], ["[]", "[]", "", ""]);
+    assert_eq!(row[2], "aNewerKind");
+    assert_eq!(row[10], "");
+    assert_eq!(row[12], "3");
+}
+
 /// The utilities go last, as four files, and their rows have the shape of their headers: a meter
 /// of a kind this build does not know keeps its word.
 #[test]
 fn theFourFilesComeLastAndRowsMatchTheirHeaders() {
     assert_eq!(
-        ALL[ALL.len() - 5..ALL.len() - 1],
+        ALL[ALL.len() - 6..ALL.len() - 2],
         [
             export_tables::UTILITY_METERS,
             export_tables::UTILITY_READINGS,

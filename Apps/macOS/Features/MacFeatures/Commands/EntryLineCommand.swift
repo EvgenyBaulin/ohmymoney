@@ -31,7 +31,7 @@ struct EntryLineCommand {
   private func entryText(_ key: String) -> String { environment.language(key, table: "Entry") }
 
   func save(
-    _ line: String, confirmed: Bool, bankFields: BankStoredFields? = nil
+    _ line: String, confirmed: Bool, bankFields: BankStoredFields? = nil, merchant: String? = nil
   ) async -> CommandOutcome {
     let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return .refused(entryText("entry.error.amountMissing")) }
@@ -63,11 +63,13 @@ struct EntryLineCommand {
       return await saveTransfer(transfer, model: model)
     }
     if let refusal = model.saveRefusalKey { return .refused(entryText(refusal)) }
-    return commit(model, confirmed: confirmed)
+    return commit(model, confirmed: confirmed, merchant: merchant)
   }
 
   /// `EntryBar.commit`, without a window: what it would open for a choice is said instead.
-  private func commit(_ model: EntryDraftModel, confirmed: Bool) -> CommandOutcome {
+  private func commit(
+    _ model: EntryDraftModel, confirmed: Bool, merchant: String? = nil
+  ) -> CommandOutcome {
     model.takeTheMomentOfSaving(now: commands.now())
     if let refusal = model.saveRefusalKey { return .refused(entryText(refusal)) }
     if model.needsRefundPurchase { return .refused(commands.t("mac.command.refundPurchase")) }
@@ -120,6 +122,13 @@ struct EntryLineCommand {
           parts: written.entry.parts.map(\.id), names: state.typedTags, ruleTagIds: ruleTags)
       }
       if written.openedCredit?.isNew == true { environment.refreshVocabulary() }
+      // What `EntryBar.commit` and `finishSaving` do after the write: the chip of the line is
+      // remembered, and the shop of a bank text is offered under the owner's place from now on.
+      Templates.remember(
+        model.draft, categories: model.categories + model.archivedCategories,
+        in: environment.references)
+      AutoEntryLearning.written(
+        merchant: merchant, placeId: model.draft.placeId, environment: environment)
       AppLog.info("commands.added", .db, "a command added an operation")
       let summary = QuickEntrySummary.text(of: model, environment: environment)
       model.reset()

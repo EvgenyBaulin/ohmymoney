@@ -43,7 +43,8 @@ enum WorthALookCover {
     switch note {
     case .debt(let reminder):
       switch reminder {
-      case .cardPayBy(let id, _, _, _), .cardGraceMissed(let id, _, _), .cardOverLimit(let id, _):
+      case .cardPayBy(let id, _, _, _), .cardGraceMissed(let id, _, _),
+        .cardMinimumOverdue(let id, _, _), .cardOverLimit(let id, _):
         return account(id)
       case .prepayNotice, .pledgeDue, .insuranceCooling, .creditHistory:
         return false

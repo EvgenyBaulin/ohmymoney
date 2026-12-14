@@ -26,7 +26,7 @@ enum WarrantyText {
     "warranty.preset.years", "warranty.preset.days", "warranty.line.until",
     "warranty.line.return", "warranty.row.until", "warranty.row.return", "warranty.row.place",
     "warranty.left", "warranty.today", "warranty.over", "warranty.untitled", "warranty.open",
-    "warranty.button",
+    "warranty.button", "warranty.returned.partly",
   ]
 
   /// The keys of the lines of «Стоит посмотреть» about warranties (table `Overview`).

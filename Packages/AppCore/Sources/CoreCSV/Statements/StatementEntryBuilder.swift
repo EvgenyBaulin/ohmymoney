@@ -121,8 +121,13 @@ public enum StatementEntryBuilder {
       accountCurrency = currency
       accountAmount = amount.magnitude
     }
-    let note =
+    var note =
       choice.note ?? operation.merchant ?? operation.counterparty.name ?? operation.description
+    // A purchase through a phone wallet or a QR keeps the bank's word for it as a tag; the money
+    // is the card's as before.
+    if kind == .expense, let wallet = PayWallet.detect(in: operation.description) {
+      note = wallet.tagged(note)
+    }
     var cashback: Money?
     if kind == .expense, let accrued = operation.cashbackAccrued, !accrued.isZero {
       cashback = Money(

@@ -124,6 +124,23 @@ struct ExportPandasTests {
           expectedIncomeId: salary, due: DateOnly(year: 2026, month: 10, day: 5),
           movedTo: DateOnly(year: 2026, month: 10, day: 12))),
     ]
+    // A challenge with a limit and its lists, and one of a kind without either.
+    rows[ExportTables.challenges] = [
+      ExportTables.row(
+        Challenge(
+          id: UUID(uuidString: "0B0B0B0B-0000-4000-8000-00000000000A")!,
+          title: "Кафе, \"не больше\"", kind: .cap,
+          start: DateOnly(year: 2026, month: 9, day: 1),
+          end: DateOnly(year: 2026, month: 9, day: 30), categoryIds: [salary],
+          keywords: ["кофе", "чай"], limit: AmountE4(whole: 5_000),
+          knownSubscriptionIds: [salary]), sort: 0),
+      ExportTables.row(
+        Challenge(
+          id: UUID(uuidString: "0B0B0B0B-0000-4000-8000-00000000000B")!,
+          title: "Без доставки", kind: .avoid, start: DateOnly(year: 2026, month: 10, day: 1),
+          end: DateOnly(year: 2026, month: 10, day: 7),
+          stoppedOn: DateOnly(year: 2026, month: 10, day: 3)), sort: 1),
+    ]
     rows[ExportTables.depositOffers] = [
       ExportTables.row(
         DepositOffer(
@@ -205,7 +222,7 @@ struct ExportPandasTests {
       months: 6, endingOn: Synthetic.endingOn, calendar: Synthetic.calendar, language: "ru"
     ).withAccounts(seed: 20_260_918, calendar: Synthetic.calendar, language: "ru")
     let rows = Self.rows(of: set)
-    #expect(ExportTables.all.count == 60)
+    #expect(ExportTables.all.count == 61)
     #expect(Set(rows.keys) == Set(ExportTables.all), "a file of Export has no rows here")
     for table in [
       ExportTables.accountGroups, ExportTables.transfers, ExportTables.reconciliationBalances,

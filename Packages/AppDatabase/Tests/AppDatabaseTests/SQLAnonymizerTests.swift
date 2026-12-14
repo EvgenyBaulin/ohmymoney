@@ -394,6 +394,8 @@ struct SQLAnonymizerTests {
     "import_mappings": ["source_category", "source_subcategory"],
     "attachments": ["file_name", "note"], "scenarios": ["name"],
     "settings": ["value"],
+    "categories": ["name", "name_en", "name_en_source"],
+    "bank_cashback_categories": ["label"], "cashback_offers": ["label"],
   ]
 
   /// Everything the anonymizer must leave alone, table by table, as one text per table.
@@ -807,5 +809,118 @@ struct SQLAnonymizerTests {
         arguments: [SQLAnonymizer.legacyStatementReviewKey])
     }
     #expect(left == nil)
+  }
+
+  /// Question 66 (Б + В): the app's own categories keep their names, the owner's are numbered —
+  /// children after parents keep their place in the tree —, and the labels of the bank's
+  /// cashback become «Условие N», one word for one label.
+  @Test func ownCategoriesAndCashbackLabelsAreNumberedBuiltInOnesStay() throws {
+    let stack = try TestSupport.makeStack()
+    let parent = UUID().uuidString
+    let child = UUID().uuidString
+    let builtIn = UUID().uuidString
+    let builtInKid = UUID().uuidString
+    let goals = UUID().uuidString
+    let bank = UUID().uuidString
+    let account = UUID().uuidString
+    try stack.writer.writeWithoutTransaction { db in
+      try db.execute(sql: "PRAGMA foreign_keys = OFF")
+      try db.inTransaction {
+        try Self.put(
+          db, "categories",
+          [
+            ("id", builtIn), ("kind", "expense"), ("name", "Продукты"), ("sort", 1),
+            ("name_en", "Groceries"), ("name_en_source", "Продукты"),
+          ])
+        try Self.put(
+          db, "categories",
+          [
+            ("id", parent), ("kind", "expense"), ("name", "Сестра Аня — лечение"), ("sort", 2),
+            ("name_en", "Sister Anya treatment"), ("name_en_source", "Сестра Аня — лечение"),
+            ("icon", "heart"), ("color", "red"),
+          ])
+        try Self.put(
+          db, "categories",
+          [
+            ("id", child), ("parent_id", parent), ("kind", "expense"),
+            ("name", "Аптека Анина"), ("sort", 1),
+          ])
+        // A built-in name in another language of the app is still the app's.
+        try Self.put(
+          db, "categories",
+          [
+            ("id", builtInKid), ("parent_id", builtIn), ("kind", "expense"),
+            ("name", "Food out"), ("sort", 1),
+          ])
+        try Self.put(
+          db, "categories",
+          [
+            ("id", goals), ("kind", "expense"), ("name", "Мои цели"), ("sort", 3),
+            ("system_role", "goals"),
+          ])
+        try Self.put(db, "banks", [("id", bank), ("name", "Sber")])
+        for (label, category) in [
+          ("Аптеки Горздрав", parent), ("Аптеки Горздрав", child), ("Рестораны Маши", builtIn),
+        ] {
+          try Self.put(
+            db, "bank_cashback_categories",
+            [
+              ("id", UUID().uuidString), ("bank_id", bank), ("label", label),
+              ("category_id", category),
+            ])
+        }
+        try Self.put(
+          db, "cashback_offers",
+          [
+            ("id", UUID().uuidString), ("payment_method_id", account), ("month", "2026-05"),
+            ("label", "Аптеки Горздрав"), ("percent_e4", 50_000),
+          ])
+        return .commit
+      }
+      try db.execute(sql: "PRAGMA foreign_keys = ON")
+    }
+    let before = try stack.writer.read { db in
+      try Row.fetchAll(
+        db,
+        sql:
+          "SELECT id, parent_id, kind, sort, quality, system_role, icon, color FROM categories ORDER BY rowid"
+      ).map { "\($0)" }
+    }
+
+    try SQLAnonymizer().anonymize(copy: ExportCopyDatabase(writer: stack.writer))
+
+    try stack.writer.read { db in
+      let names = try Row.fetchAll(
+        db, sql: "SELECT id, name, name_en, name_en_source FROM categories ORDER BY rowid")
+      let words = names.map { (row: Row) -> String in row["name"] }
+      #expect(words == ["Продукты", "Категория 1", "Категория 2", "Food out", "Мои цели"])
+      // The English name and its source were made from the owner's words: they go with them.
+      #expect(names[1]["name_en"] as String? == nil && names[1]["name_en_source"] as String? == nil)
+      #expect(names[0]["name_en"] as String? == "Groceries")
+      let after = try Row.fetchAll(
+        db,
+        sql:
+          "SELECT id, parent_id, kind, sort, quality, system_role, icon, color FROM categories ORDER BY rowid"
+      ).map { "\($0)" }
+      #expect(after == before, "the tree, kinds, symbols and colours stay")
+      let labels = try String.fetchAll(
+        db, sql: "SELECT label FROM bank_cashback_categories ORDER BY rowid")
+      #expect(labels == ["Условие 1", "Условие 1", "Условие 2"])
+      let offer = try String.fetchOne(db, sql: "SELECT label FROM cashback_offers")
+      #expect(offer == "Условие 1", "the same words are the same condition in the offers")
+      #expect(try Int.fetchOne(db, sql: "SELECT percent_e4 FROM cashback_offers") == 50_000)
+    }
+  }
+
+  @Test func theEnglishCopyNumbersCategoriesInEnglish() throws {
+    let stack = try TestSupport.makeStack()
+    try stack.writer.write { db in
+      try Self.put(
+        db, "categories",
+        [("id", UUID().uuidString), ("kind", "expense"), ("name", "Anya's pharmacy"), ("sort", 1)])
+    }
+    try SQLAnonymizer(english: true).anonymize(copy: ExportCopyDatabase(writer: stack.writer))
+    let name = try stack.writer.read { try String.fetchOne($0, sql: "SELECT name FROM categories") }
+    #expect(name == "Category 1")
   }
 }

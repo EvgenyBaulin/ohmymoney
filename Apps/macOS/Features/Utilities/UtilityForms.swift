@@ -147,17 +147,19 @@ struct UtilityReadingForm: View {
   @State private var failed: String?
   @Environment(\.dismiss) private var dismiss
   @Environment(\.hasUnreadableAmount) private var hasUnreadableAmount
+  @Environment(\.themeSurfaces) private var surfaces
+  @FocusState private var valueFocused: Bool
 
   private func t(_ key: String) -> String { UtilitiesText.t(key, environment) }
 
   private var readings: [UtilityReading] { compute.snapshot?.dataset.utilities.readings ?? [] }
 
   private var last: UtilityReading? {
-    UtilityUsage.ordered(compute.snapshot?.dataset.utilities.readings ?? [], of: meter).last
+    UtilityUsage.baseline(readings: readings, of: meter, on: environment.calendar.day(of: day))
   }
 
   private func attemptSave() {
-    if UtilityUsage.isBelowLast(value, restart: restart, readings: readings, of: meter) {
+    if goesDown {
       asking = true
     } else {
       write(restart: restart)
@@ -180,10 +182,10 @@ struct UtilityReadingForm: View {
     }
   }
 
-  /// A value below the last one is a typo unless the meter was replaced.
   private var goesDown: Bool {
-    guard let last, !restart else { return false }
-    return value < last.valueE4
+    UtilityUsage.isBelowLast(
+      value, restart: restart, readings: readings, of: meter,
+      on: environment.calendar.day(of: day))
   }
 
   var body: some View {
@@ -197,6 +199,13 @@ struct UtilityReadingForm: View {
             UtilitiesText.unit(meter.unit, environment))
         ) {
           AmountField(amount: $value, locale: environment.language.locale)
+            .focused($valueFocused)
+            .accessibilityLabel(
+              environment.format(
+                "utilities.reading.value", table: UtilitiesText.table,
+                UtilitiesText.unit(meter.unit, environment))
+            )
+            .monospacedDigit()
         }
         if let last {
           Text(
@@ -218,7 +227,7 @@ struct UtilityReadingForm: View {
           } icon: {
             Image(systemName: "exclamationmark.triangle")
           }
-          .foregroundStyle(.orange)
+          .foregroundStyle(surfaces.warning)
           .appFont(.callout)
         }
       }
@@ -226,12 +235,12 @@ struct UtilityReadingForm: View {
       if hasUnreadableAmount {
         Text(verbatim: environment.language("amount.unreadable.form"))
           .appFont(.caption)
-          .foregroundStyle(.red)
+          .foregroundStyle(surfaces.negative)
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityIdentifier("form.amountUnreadable")
       }
       if let failed {
-        Text(verbatim: failed).appFont(.caption).foregroundStyle(.red)
+        Text(verbatim: failed).appFont(.caption).foregroundStyle(surfaces.negative)
       }
       HStack {
         Spacer()
@@ -247,12 +256,13 @@ struct UtilityReadingForm: View {
           .accessibilityIdentifier("utilities.reading.save")
       }
     }
-    // A lower value is asked about once and never refused: either answer saves the reading.
+    // Saving unchanged stays available because a warning must never block recording a reading.
     .confirmationDialog(
       t("utilities.reading.ask.title"), isPresented: $asking, titleVisibility: .visible
     ) {
       Button(t("utilities.reading.ask.replaced")) { write(restart: true) }
-      Button(t("utilities.reading.ask.fix")) { write(restart: restart) }
+      Button(t("utilities.reading.ask.fix")) { valueFocused = true }
+      Button(t("utilities.reading.ask.keep")) { write(restart: false) }
       Button(environment.language("action.cancel"), role: .cancel) {}
     } message: {
       Text(verbatim: t("utilities.reading.ask.message"))

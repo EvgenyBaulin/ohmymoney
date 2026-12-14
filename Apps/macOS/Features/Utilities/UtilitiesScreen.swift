@@ -43,6 +43,7 @@ struct UtilitiesScreen: View {
   @Environment(\.dependencies) private var dependencies
   @Environment(\.dismiss) private var dismiss
   @Environment(\.layoutIdiom) private var idiom
+  @Environment(\.themeSurfaces) private var surfaces
   @State private var editingMeter: UtilityMeter?
   @State private var addsMeter = false
   @State private var readingFor: UtilityMeter?
@@ -194,7 +195,7 @@ struct UtilitiesScreen: View {
         })
       {
         Label(t("utilities.cost.cannotCompute"), systemImage: "exclamationmark.triangle")
-          .appFont(.callout).foregroundStyle(.orange)
+          .appFont(.callout).foregroundStyle(surfaces.warning)
       }
       ForEach(UtilityUsage.flaggedReadings(of: meter, readings: readings)) { reading in
         Label {
@@ -207,7 +208,7 @@ struct UtilitiesScreen: View {
         } icon: {
           Image(systemName: "exclamationmark.triangle")
         }
-        .appFont(.callout).foregroundStyle(.orange)
+        .appFont(.callout).foregroundStyle(surfaces.warning)
         .accessibilityIdentifier("utilities.reading.check.\(reading.id.uuidString)")
       }
     }

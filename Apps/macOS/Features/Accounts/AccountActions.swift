@@ -1410,15 +1410,35 @@ struct AccountMergeSheet: View {
 
   /// A hidden account joining a visible one shows its money: that takes the same proof as
   /// «Показать скрытые» (Touch ID or the password of the Mac), unless the hidden accounts are
-  /// already shown.
+  /// already shown. The other way round only warns (the line under the preview).
   private func merge() {
-    guard source.hidden, !environment.shield.isRevealed else {
-      performMerge()
-      return
-    }
+    let targetAccount = targets.first(where: { $0.id == target })
+    let proof = Self.needsProof(
+      source: source, target: targetAccount, revealed: environment.shield.isRevealed)
     Task {
-      if await environment.revealHiddenAccounts() { performMerge() }
+      await Self.proceed(
+        needsProof: proof,
+        prove: { await environment.revealHiddenAccounts() },
+        perform: { performMerge() })
     }
+  }
+
+  /// Only a hidden source joining a visible target asks for the proof, and not while the hidden
+  /// accounts are shown; hidden into hidden shows nothing new.
+  static func needsProof(source: PaymentMethod, target: PaymentMethod?, revealed: Bool) -> Bool {
+    guard !revealed, let target else { return false }
+    return AccountMerge.visibilityEffect(source: source, target: target) == .sourceBecomesVisible
+  }
+
+  /// Runs `perform` at once, or after `prove` said yes; a refused proof merges nothing.
+  /// Returns whether the merge ran.
+  @discardableResult
+  static func proceed(
+    needsProof: Bool, prove: () async -> Bool, perform: () -> Void
+  ) async -> Bool {
+    if needsProof, !(await prove()) { return false }
+    perform()
+    return true
   }
 
   private func performMerge() {

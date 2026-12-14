@@ -95,6 +95,24 @@ public struct CreditStatement: Hashable, Sendable {
     minimumE4.raw > 0 && paidByDueE4 >= minimumE4
   }
 
+  /// How the statement ended, in the three words the owner is told: paid in full; the minimum paid
+  /// by the due day (the grace period is lost and interest runs); the minimum not paid (overdue).
+  public enum Outcome: String, Hashable, Sendable {
+    /// The due day has not passed and the statement is not paid in full.
+    case waiting
+    case paidInFull
+    case minimumPaid
+    case overdue
+  }
+
+  public var outcome: Outcome {
+    switch state {
+    case .waiting: .waiting
+    case .paidInFull: .paidInFull
+    case .missed: minimumMetByDue ? .minimumPaid : .overdue
+    }
+  }
+
   public var minimumRemainingE4: AmountE4 {
     max(.zero, minimumE4 - (paidSinceCloseE4 ?? paidByDueE4))
   }
@@ -118,6 +136,10 @@ public struct CreditCardNow: Hashable, Sendable {
   public var nextStatement: DateOnly?
   /// The grace period still holds.
   public var graceKept: Bool
+  /// The due day of the latest statement whose minimum was not paid by then (overdue), and what
+  /// of the minimum is still to pay; `nil` while nothing is overdue.
+  public var minimumOverdueDue: DateOnly? = nil
+  public var minimumOverdueE4: AmountE4 = .zero
   /// The interest the card will likely charge: an estimate, never money.
   public var estimate: CreditInterestEstimate?
 
@@ -310,6 +332,10 @@ public enum CreditStatements {
       } else if !card.graceKept, debt.raw > 0 {
         card.toPayNoInterestE4 = debt
         card.minimumE4 = minimum(debt: debt, terms: terms)
+      }
+      if let last = statements.last, last.outcome == .overdue, last.minimumRemainingE4.raw > 0 {
+        card.minimumOverdueDue = last.due
+        card.minimumOverdueE4 = last.minimumRemainingE4
       }
       card.estimate = estimates.first { $0.statementDay == card.nextStatement }
     case .fromPurchase(let days):

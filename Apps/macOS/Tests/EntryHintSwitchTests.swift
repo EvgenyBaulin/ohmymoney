@@ -7,7 +7,10 @@ import XCTest
 /// kept in the defaults, carried by the transfer archive.
 @MainActor
 final class EntryHintSwitchTests: XCTestCase {
-  private let keys = [AppEnvironment.entryChipsKey, AppEnvironment.entryHistoryHintsKey]
+  private let keys = [
+    AppEnvironment.entryChipsKey, AppEnvironment.entryHistoryHintsKey,
+    AppEnvironment.entryAppleHintsKey,
+  ]
 
   override func setUp() {
     for key in keys { UserDefaults.standard.removeObject(forKey: key) }
@@ -21,11 +24,14 @@ final class EntryHintSwitchTests: XCTestCase {
     let environment = AppEnvironment()
     XCTAssertTrue(environment.entryChipsShown)
     XCTAssertTrue(environment.entryHistoryHintsShown)
+    XCTAssertTrue(environment.entryAppleHintsEnabled)
     environment.entryChipsShown = false
     environment.entryHistoryHintsShown = false
+    environment.entryAppleHintsEnabled = false
     let again = AppEnvironment()
     XCTAssertFalse(again.entryChipsShown)
     XCTAssertFalse(again.entryHistoryHintsShown)
+    XCTAssertFalse(again.entryAppleHintsEnabled)
   }
 
   func testTheArchiveCarriesBothSwitches() {
@@ -34,11 +40,13 @@ final class EntryHintSwitchTests: XCTestCase {
     let values = environment.portableSettings()
     XCTAssertEqual(values[AppEnvironment.entryChipsKey], "0")
     XCTAssertEqual(values[AppEnvironment.entryHistoryHintsKey], "1")
+    XCTAssertEqual(values[AppEnvironment.entryAppleHintsKey], "1")
   }
 
   func testEveryEntrySettingIsFoundBySearch() {
     let titles = SettingsSection.entry.index.map(\.key)
     XCTAssertTrue(titles.contains("settings.entry.chips"))
     XCTAssertTrue(titles.contains("settings.entry.historyHints"))
+    XCTAssertTrue(titles.contains("settings.entry.appleHints"))
   }
 }

@@ -173,3 +173,24 @@ public final class ModelQualityCache: Sendable {
     return made
   }
 }
+
+/// Relative month positions keep the chart scale independent of the calendar year.
+public struct ModelAccuracyTimeline: Sendable {
+  private let origin: Int
+  public let domain: ClosedRange<Int>
+
+  public init(months: [PrequentialEvaluation.Month]) {
+    let positions = months.map { Self.ordinal($0.month) }
+    let first = positions.min() ?? 0
+    origin = first
+    domain = 0...max(1, (positions.max() ?? first) - first)
+  }
+
+  public func position(_ month: MonthKey) -> Int {
+    Self.ordinal(month) - origin
+  }
+
+  private static func ordinal(_ month: MonthKey) -> Int {
+    month.year * 12 + month.month - 1
+  }
+}

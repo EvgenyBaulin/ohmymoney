@@ -61,6 +61,43 @@ final class EntryPayingForTests: XCTestCase {
     XCTAssertEqual(memory.answer(for: masha.id), true)
   }
 
+  /// No segment «За кого» (74 Б, 147 Б): a person chosen in «На кого» is paid for, owed back as
+  /// answered before for the person; a group of mine makes the expense mine again.
+  func testTheRecipientMenuSetsWhoReturnsTheMoneyAndCanMakeItAGift() throws {
+    let memory = PaysBackMemory(
+      defaults: try XCTUnwrap(UserDefaults(suiteName: "paysBack.\(UUID())")))
+    memory.remember(false, for: petya.id)
+    let model = makeModel()
+    model.paysBackMemory = memory
+    model.draft.amount = AmountE4(whole: 1_000)
+    model.setRecipient(group: .other, person: masha.id, part: 0)
+    XCTAssertEqual(model.payingForPeople, [masha.id])
+    XCTAssertEqual(model.draft.parts[0].debtorPersonId, masha.id)
+    XCTAssertTrue(model.draft.parts[0].reimbursable, "asked first time: «Да, вернёт»")
+    model.setPaysBack(false)
+    XCTAssertEqual(model.draft.parts[0].forPersonId, masha.id)
+    XCTAssertFalse(model.draft.parts[0].reimbursable)
+    model.setRecipient(group: .other, person: petya.id, part: 0)
+    XCTAssertEqual(model.payingFor, .somebody(petya.id, paysBack: false), "Петя was a gift")
+    model.setRecipient(group: .family, person: nil, part: 0)
+    XCTAssertEqual(model.draft.parts[0].forWhom, .family)
+    XCTAssertNil(model.draft.parts[0].forPersonId)
+    XCTAssertNil(model.draft.parts[0].debtorPersonId)
+    XCTAssertEqual(model.payingFor, .me)
+    XCTAssertEqual(model.payingForPeople, [])
+  }
+
+  /// The parts of a split keep their own recipients: «На кого» of a part is not «За кого».
+  func testAPartOfASplitKeepsItsOwnRecipient() throws {
+    let model = makeModel()
+    model.draft.amount = AmountE4(whole: 1_000)
+    model.addPart()
+    model.setRecipient(group: .other, person: masha.id, part: 1)
+    XCTAssertEqual(model.draft.parts[1].forPersonId, masha.id)
+    XCTAssertFalse(model.draft.parts[1].reimbursable)
+    XCTAssertEqual(model.payingFor, .me)
+  }
+
   private func makeModel() -> EntryDraftModel {
     let model = EntryDraftModel(references: references, transactions: transactions, calendar: .utc)
     model.reload()

@@ -8,6 +8,7 @@ import SwiftUI
 /// symbol, never in colour alone, with the one action that settles it.
 enum WorthALookNoteText {
   static let table = "Overview"
+  static let creditHistoryURL = URL(string: "https://www.cbr.ru/ckki/")
 
   /// The words of a line. `debts` and `accounts` give the names of what a reminder is about.
   @MainActor
@@ -43,6 +44,9 @@ enum WorthALookNoteText {
       case .cardGraceMissed(let accountId, let statementDay, let estimate):
         return f(
           "look.cardGrace", accounts[accountId] ?? "—", day(statementDay), money.rounded(estimate))
+      case .cardMinimumOverdue(let accountId, let due, let minimum):
+        return f(
+          "look.cardMinimumOverdue", accounts[accountId] ?? "—", money.rounded(minimum), day(due))
       case .cardOverLimit(let accountId, let over):
         return f(
           "look.cardOverLimit", accounts[accountId] ?? "—",
@@ -102,6 +106,7 @@ enum WorthALookNoteText {
       case .creditHistory: "person.text.rectangle"
       case .cardPayBy: "creditcard"
       case .cardGraceMissed: "exclamationmark.triangle"
+      case .cardMinimumOverdue: "exclamationmark.circle"
       case .cardOverLimit: "exclamationmark.octagon"
       }
     case .npdDue(let month): month.state == .overdue ? "exclamationmark.circle" : "doc.text"
@@ -137,6 +142,8 @@ enum WorthALookNoteText {
     case done
     /// «Не напоминать» of the credit history.
     case stopCreditHistory
+    /// Opens the official Bank of Russia page for requesting a credit history.
+    case requestCreditHistory
     case openDebts
     case openAccount
     case pay
@@ -211,9 +218,9 @@ enum WorthALookNoteText {
     switch note {
     case .debt(let reminder):
       switch reminder {
-      case .creditHistory: [.done, .stopCreditHistory]
+      case .creditHistory: [.done, .stopCreditHistory, .requestCreditHistory]
       case .prepayNotice, .pledgeDue, .insuranceCooling: [.openDebts, .done]
-      case .cardPayBy, .cardGraceMissed: [.openAccount, .done]
+      case .cardPayBy, .cardGraceMissed, .cardMinimumOverdue: [.openAccount, .done]
       // Not put away: it stays until the excess is paid in.
       case .cardOverLimit: [.openAccount]
       }
@@ -250,6 +257,7 @@ enum WorthALookNoteText {
     [
       "look.prepay", "look.pledgeDue", "look.pledgeOverdue", "look.insurance",
       "look.creditHistory", "look.cardPayBy", "look.cardPayBy.minimum", "look.cardGrace",
+      "look.cardMinimumOverdue",
       "look.cardOverLimit",
       "look.npdDue", "look.npdOverdue", "look.salaryLate", "look.allocate", "look.monthRest",
       "look.npdLimit", "look.npdLimitExceeded", "look.burnout", "look.lowCopySpace",
@@ -461,6 +469,7 @@ struct WorthALookNoteRow: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
+  @Environment(\.openURL) private var openURL
   #if os(macOS)
     @Environment(\.openSettings) private var openSettings
   #endif
@@ -566,6 +575,8 @@ struct WorthALookNoteRow: View {
     case .stopCreditHistory:
       UserDefaults.standard.set(false, forKey: DebtReminderMarks.creditHistoryEnabledKey)
       settle()
+    case .requestCreditHistory:
+      if let url = WorthALookNoteText.creditHistoryURL { openURL(url) }
     case .openDebts:
       NotificationCenter.default.post(
         name: .selectSection, object: MainWindow.Section.debts.shortcutIndex)
@@ -583,7 +594,7 @@ struct WorthALookNoteRow: View {
       guard case .debt(let reminder) = note else { return }
       switch reminder {
       case .cardPayBy(let accountId, _, _, _), .cardGraceMissed(let accountId, _, _),
-        .cardOverLimit(let accountId, _):
+        .cardMinimumOverdue(let accountId, _, _), .cardOverLimit(let accountId, _):
         NotificationCenter.default.post(
           name: .openSidebarItem, object: SidebarItem.account(accountId))
       default: break

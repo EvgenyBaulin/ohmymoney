@@ -96,7 +96,7 @@ struct OverviewTilesSection: View {
       ) {
         Text(verbatim: name)
       }
-      .toggleStyle(.checkbox)
+      .neutralCheckbox()
       .disabled(!OverviewTilesActions.canSwitch(environment, tile))
       .accessibilityIdentifier("settings.tiles.\(tile.rawValue)")
       .accessibilityActions {

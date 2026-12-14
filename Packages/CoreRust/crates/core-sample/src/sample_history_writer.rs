@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use core_accounting::OperationLink;
+use core_accounting::debt_rules::DebtRules;
 use core_kit::kit::decimal_math;
 use core_kit::model::{
     Category, CategoryKind, CategorySource, Debt, DebtDirection, DebtEntry, DebtEntryKind, DebtOrigin, DebtType, Event,
@@ -524,12 +525,17 @@ impl SampleHistoryWriter {
             month = month.next();
         }
         while payday(month) < self.first_day {
+            // Never more than is owed, though the loan is old enough that nothing is left.
+            let amount = LOAN_PAYMENT.min(DebtRules::balance_of(self.bank_loan.id, &self.debt_entries));
+            if amount.raw <= 0 {
+                break;
+            }
             self.debt_entries.push(DebtEntry {
                 id: stream.next_uuid(),
                 debt_id: self.bank_loan.id,
                 date: Some(payday(month)),
                 description: Some(note.clone()),
-                amount_e4: -LOAN_PAYMENT,
+                amount_e4: -amount,
                 kind: DebtEntryKind::Payment,
                 ..Default::default()
             });
@@ -856,7 +862,13 @@ impl SampleHistoryWriter {
     /// the debt's journal. The category is the application's choice, so its source is `system`.
     fn pay_loan(&mut self, day: DateOnly) {
         let note = self.word("Bank loan payment", "Платёж по кредиту");
-        let mut part = PartSpec::of(&self.named.loan.clone(), LOAN_PAYMENT);
+        // A long history outlives the loan: the last payment is what is left, and a loan that is
+        // paid off is paid no more — the journal never goes below zero.
+        let amount = LOAN_PAYMENT.min(DebtRules::balance_of(self.bank_loan.id, &self.debt_entries));
+        if amount.raw <= 0 {
+            return;
+        }
+        let mut part = PartSpec::of(&self.named.loan.clone(), amount);
         part.category_source = CategorySource::System;
         let main = self.main_card.clone();
         let entry = self.emit(
@@ -876,7 +888,7 @@ impl SampleHistoryWriter {
             debt_id: self.bank_loan.id,
             date: Some(day),
             description: Some(note),
-            amount_e4: -LOAN_PAYMENT,
+            amount_e4: -amount,
             kind: DebtEntryKind::Payment,
             transaction_id: Some(entry.transaction.id),
             ..Default::default()

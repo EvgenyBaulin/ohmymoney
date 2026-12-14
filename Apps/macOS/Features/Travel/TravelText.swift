@@ -38,6 +38,16 @@ enum TravelText {
   /// «Сегодня потрачено 5 000 ₽ · осталось на день 5 000 ₽»; over the day's share and with the
   /// budget gone it says so in words as well as in the sign.
   static func dayLine(_ allowance: TripAllowance, _ environment: AppEnvironment) -> String {
+    let line = dayFigures(allowance, environment)
+    guard allowance.beforeStart else { return line }
+    return line + " · " + t("travel.day.notStarted", environment)
+  }
+
+  private static func dayFigures(
+    _ allowance: TripAllowance, _ environment: AppEnvironment
+  )
+    -> String
+  {
     let money = environment.money
     if allowance.exhausted {
       return format(

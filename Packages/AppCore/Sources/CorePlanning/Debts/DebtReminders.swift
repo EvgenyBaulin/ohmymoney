@@ -46,6 +46,8 @@ public enum DebtReminder: Hashable, Sendable, Identifiable {
   case creditHistory(half: HalfYear)
   case cardPayBy(accountId: UUID, due: DateOnly, fullE4: AmountE4, minimumE4: AmountE4?)
   case cardGraceMissed(accountId: UUID, statementDay: DateOnly, estimateE4: AmountE4)
+  /// The minimum of the statement was not paid by `due`: overdue, `minimumE4` is still to pay.
+  case cardMinimumOverdue(accountId: UUID, due: DateOnly, minimumE4: AmountE4)
   /// The card is over its limit by `overE4` until enough is paid in. Not put away by «Готово».
   case cardOverLimit(accountId: UUID, overE4: AmountE4)
 
@@ -60,6 +62,8 @@ public enum DebtReminder: Hashable, Sendable, Identifiable {
     case .cardPayBy(let accountId, let due, _, _): "cardPayBy:\(accountId.uuidString):\(due.iso)"
     case .cardGraceMissed(let accountId, let statementDay, _):
       "cardGrace:\(accountId.uuidString):\(statementDay.iso)"
+    case .cardMinimumOverdue(let accountId, let due, _):
+      "cardMinimumOverdue:\(accountId.uuidString):\(due.iso)"
     case .cardOverLimit(let accountId, _): "cardOverLimit:\(accountId.uuidString)"
     }
   }
@@ -75,6 +79,7 @@ public enum DebtReminder: Hashable, Sendable, Identifiable {
 /// * the credit history, from 1 February through June and from 1 August through December,
 ///   until the owner says it is done for the half, unless they turned the reminder off;
 /// * a credit card to pay by its day, from five days before it, while something is to pay;
+/// * a credit card whose minimum was not paid by the due day: «внесите минимум»;
 /// * a credit card whose grace period was lost, with the interest it likely charges;
 /// * a credit card over its limit, until the excess is paid in — it cannot be put away.
 ///
@@ -135,6 +140,10 @@ public enum DebtReminders {
           .cardPayBy(
             accountId: accountId, due: payBy, fullE4: card.toPayNoInterestE4,
             minimumE4: card.minimumE4))
+      }
+      if let due = card.minimumOverdueDue, card.minimumOverdueE4.raw > 0 {
+        result.append(
+          .cardMinimumOverdue(accountId: accountId, due: due, minimumE4: card.minimumOverdueE4))
       }
       if !card.graceKept, let estimate = card.estimate, estimate.shownE4.raw > 0 {
         result.append(

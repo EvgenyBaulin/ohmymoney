@@ -20,6 +20,23 @@ enum StatementAnswer: Equatable {
   case later
 }
 
+/// What the person said about a transfer to a person of the directory the group's recipient looks
+/// like (`StatementQuestionGroup.suggestedPersonID`). No answer is the ordinary transfer: the
+/// suggestion sets nothing by itself (0560).
+enum StatementPersonAnswer: Equatable {
+  /// Paid for them and expected back: «за другого», not my spending until written off.
+  case forThem
+  /// The money repays my open debt to them (the debt's id): a payment of that debt.
+  case repayDebt(UUID)
+}
+
+/// The suggestion for a group: who the recipient looks like, and the one open debt I owe them
+/// that a repayment would go to, when there is exactly one in the currency of the lines.
+struct StatementPersonOffer: Equatable {
+  var person: Person
+  var debt: Debt?
+}
+
 /// A question about a group of lines: who or what is this, and where does it go.
 struct StatementQuestion: Identifiable, Equatable {
   var group: StatementQuestionGroup
@@ -74,7 +91,11 @@ final class StatementImportModel {
     var fileHash: String?
     var reading: Reading
     var accountID: UUID?
-    var preview: StatementPreview?
+    var matchedPreview: StatementPreview?
+    var declinedMerges: Set<Int> = []
+    var preview: StatementPreview? {
+      matchedPreview?.decliningManualMerges(at: declinedMerges)
+    }
     /// The lines (positions in the file) that will be written.
     var ticks: Set<Int> = []
     /// For a line with several or farther hand-typed candidates: the one the person picked.
@@ -102,6 +123,9 @@ final class StatementImportModel {
   private var transferIDs: [StatementRowRef: String] = [:]
   private(set) var questions: [StatementQuestion] = []
   var answers: [String: StatementAnswer] = [:]
+  /// «За <имя>» or «Возврат долга <имя>» chosen for a group; a group absent here is written as
+  /// an ordinary transfer.
+  private(set) var personAnswers: [String: StatementPersonAnswer] = [:]
   var remember: [String: Bool] = [:]
   /// Soft pairs the person confirmed.
   var confirmedSoft: Set<StatementRowRef> = []
@@ -200,7 +224,7 @@ final class StatementImportModel {
     SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
   }
 
-  /// The reading itself, off the main actor: CSV by its header, PDF by its text layer.
+  /// The reading itself, off the main actor: CSV and Excel by their header, PDF by its text layer.
   nonisolated static func read(
     _ data: Data, fileExtension: String, owned: [StatementProfile]
   ) async -> Reading {
@@ -214,6 +238,8 @@ final class StatementImportModel {
           return .scan
         }
         result = StatementImporter.parsePDFText(lines, profiles: profiles)
+      } else if let sheet = StatementImporter.parseSpreadsheet(data, profiles: profiles) {
+        result = sheet
       } else {
         result = StatementImporter.parseCSV(data, profiles: profiles)
       }
@@ -274,7 +300,8 @@ final class StatementImportModel {
     guard let index = files.firstIndex(where: { $0.id == id }), let parsed = files[index].parsed
     else { return }
     guard let accountID = files[index].accountID else {
-      files[index].preview = nil
+      files[index].matchedPreview = nil
+      files[index].declinedMerges = []
       files[index].ticks = []
       return
     }
@@ -291,7 +318,8 @@ final class StatementImportModel {
     let preview = StatementPreviewBuilder.build(
       parse: parsed, accountKey: accountID.uuidString, existing: existing, manual: manual,
       identity: identity, today: environment.today)
-    files[index].preview = preview
+    files[index].matchedPreview = preview
+    files[index].declinedMerges = []
     files[index].ticks = Set(preview.rows.filter(\.startsTicked).map(\.index))
     files[index].manualPicks = [:]
   }
@@ -313,6 +341,27 @@ final class StatementImportModel {
   }
 
   // MARK: Ticks
+
+  func canDeclineMerge(row: Int, file: LoadedFile) -> Bool {
+    guard let matched = file.matchedPreview?.rows.first(where: { $0.index == row })
+    else { return false }
+    if case .manualMerge = matched.disposition { return true }
+    return false
+  }
+
+  func setMergeDeclined(_ declined: Bool, row: Int, file: Int) {
+    guard let index = files.firstIndex(where: { $0.id == file }),
+      canDeclineMerge(row: row, file: files[index])
+    else { return }
+    if declined {
+      files[index].declinedMerges.insert(row)
+    } else {
+      files[index].declinedMerges.remove(row)
+    }
+    refreshRuleCategories()
+    refreshLearned()
+    refreshQuestions()
+  }
 
   func setTicked(_ on: Bool, row: Int, file: Int) {
     guard let index = files.firstIndex(where: { $0.id == file }) else { return }
@@ -550,7 +599,8 @@ final class StatementImportModel {
     }
     let selfEmployed = dataset()?.selfEmployment.enabled ?? false
     let groups = StatementQuestions.group(
-      operations: operations, selfEmploymentEnabled: selfEmployed)
+      operations: operations, selfEmploymentEnabled: selfEmployed,
+      people: dataset()?.people ?? [])
     questions = groups.map { group in
       let lines = group.indices.map { refs[$0] }
       let first = operations[group.indices[0]]
@@ -560,10 +610,59 @@ final class StatementImportModel {
     }
     let ids = Set(questions.map(\.id))
     answers = answers.filter { ids.contains($0.key) }
+    // A choice stays only while its offer does (the lines or the debt may have changed).
+    personAnswers = personAnswers.filter { id, choice in
+      guard let question = questions.first(where: { $0.id == id }),
+        let offer = personOffer(for: question)
+      else { return false }
+      if case .repayDebt(let debt) = choice { return offer.debt?.id == debt }
+      return true
+    }
   }
 
   func answer(_ answer: StatementAnswer?, for question: StatementQuestion) {
     if let answer { answers[question.id] = answer } else { answers[question.id] = nil }
+  }
+
+  /// «Похоже на перевод <Имя>»: the person a group's recipient looks like, when the group is
+  /// money going out to a live person of the directory. The debt is offered only when exactly
+  /// one open debt I owe that person is in the currency of every line of the group.
+  func personOffer(for question: StatementQuestion) -> StatementPersonOffer? {
+    guard question.isSpending, let id = question.group.suggestedPersonID,
+      let dataset = dataset(), let person = dataset.people.first(where: { $0.id == id }),
+      !person.archived
+    else { return nil }
+    let currencies = Set(question.lines.compactMap { row($0)?.operation.currency })
+    let debts = dataset.debts.filter {
+      $0.personId == id && $0.direction == .iOwe && !$0.closed && $0.deletedAt == nil
+        && currencies == [$0.currency]
+    }
+    return StatementPersonOffer(person: person, debt: debts.count == 1 ? debts[0] : nil)
+  }
+
+  /// Chooses «За <имя>» or «Возврат долга» for a group, or `nil` for the ordinary transfer. A
+  /// choice the group does not offer is ignored.
+  func answerPerson(_ answer: StatementPersonAnswer?, for question: StatementQuestion) {
+    guard let answer, let offer = personOffer(for: question) else {
+      personAnswers[question.id] = nil
+      return
+    }
+    if case .repayDebt(let debt) = answer, offer.debt?.id != debt {
+      personAnswers[question.id] = nil
+      return
+    }
+    personAnswers[question.id] = answer
+  }
+
+  /// The person's choice for each line of the groups that have one.
+  private func personChoices() -> [StatementRowRef: (StatementPersonAnswer, UUID)] {
+    var result: [StatementRowRef: (StatementPersonAnswer, UUID)] = [:]
+    for question in questions {
+      guard let choice = personAnswers[question.id], let person = question.group.suggestedPersonID
+      else { continue }
+      for line in question.lines { result[line] = (choice, person) }
+    }
+    return result
   }
 
   func shouldRemember(_ question: StatementQuestion) -> Bool {
@@ -728,6 +827,9 @@ final class StatementImportModel {
     var softDeleted: [UUID] = []
     var records: [(StatementImportRecord, String?)] = []
     var usesUnsorted = false
+    let personPicks = personChoices()
+    var debtLines: [DebtEntry] = []
+    var repayments: [UUID: UUID] = [:]
     var keysSeen: [UUID: [StatementDedupKey: Int]] = [:]
     let storedMemory = BankTextLearning.memory(environment)
     var memory = sessionMemory
@@ -765,7 +867,8 @@ final class StatementImportModel {
           if let id = UUID(uuidString: existingID) {
             upgrades.append(
               StatementStatusWrite(
-                operationId: id, status: operation.status, postedOn: operation.postedOn))
+                operationId: id, status: operation.status, postedOn: operation.postedOn,
+                importBatchId: importID.uuidString))
             made.upgraded += 1
             fileChanged += 1
           }
@@ -797,7 +900,8 @@ final class StatementImportModel {
           }
           let kind = StatementEntryBuilder.kind(of: operation)
           var categoryID = category(of: ref, kind: kind)
-          if categoryID == nil {
+          let repaying = if case .repayDebt? = personPicks[ref]?.0 { true } else { false }
+          if categoryID == nil && !repaying {
             categoryID = kind == .income ? unsorted.income : unsorted.expense
             usesUnsorted = true
             made.unsorted += 1
@@ -823,9 +927,17 @@ final class StatementImportModel {
               over: choice, ruleSetCategory: ruleCategories[ref] != nil || answered,
               ruleSetPlace: verdictPlace != nil, fill: learned)
           }
-          let entry = StatementEntryBuilder.entry(
+          var entry = StatementEntryBuilder.entry(
             for: operation, accountID: accountID, accountKey: accountKey, importID: importID,
             zoneID: file.zoneID, rubles: money, choice: choice, now: stamp)
+          if let (pick, person) = personPicks[ref] {
+            switch pick {
+            case .forThem:
+              Self.paidForPerson(person, entry: &entry)
+            case .repayDebt(let id):
+              repayments[entry.id] = id
+            }
+          }
           if learned != nil {
             made.learned += 1
             // The owner's later edit of this operation teaches its text anew.
@@ -879,6 +991,45 @@ final class StatementImportModel {
       transfer.externalId = transferIDs[pair.outgoing] ?? transfer.externalId
       newTransfers.append(transfer)
     }
+    // Repayments are prepared in date order against earlier payments of this same import,
+    // before anything is written. They reuse the regular form's category and interest path.
+    var repaymentRows = PlanningRows.empty
+    if !repayments.isEmpty {
+      let snapshot = DataSnapshot.build(
+        dataset: dataset, calendar: environment.calendar, today: environment.today,
+        context: SnapshotContext(), version: DataVersion(load: 0), now: stamp)
+      var debts = dataset.debtsById
+      let indices = created.indices.filter { repayments[created[$0].id] != nil }.sorted {
+        let left = created[$0].transaction.occurredAt
+        let right = created[$1].transaction.occurredAt
+        return left == right ? $0 < $1 : left < right
+      }
+      for index in indices {
+        let payment = created[index]
+        guard let id = repayments[payment.id], let debt = debts[id] else { return false }
+        let journal =
+          (try? environment.references?.debtEntries(debtId: id))
+          ?? dataset.planning.debtEntries.filter { $0.debtId == id }
+        guard
+          let change = DebtActions.paymentChange(
+            debt, by: payment,
+            on: environment.calendar.day(
+              of: payment.transaction.occurredAt, recordedIn: payment.transaction.timeZoneId),
+            environment: environment, snapshot: snapshot,
+            journal: journal + debtLines),
+          let prepared = change.created.first
+        else { return false }
+        created[index] = prepared
+        created.append(contentsOf: change.created.dropFirst())
+        debtLines += change.upsert.debtEntries
+        repaymentRows.categories += change.upsert.categories
+        for changed in change.upsert.debts {
+          debts[changed.id] = changed
+          repaymentRows.debts.removeAll { $0.id == changed.id }
+          repaymentRows.debts.append(changed)
+        }
+      }
+    }
     made.duplicates += knownTransferLegs.count / 2
     made.transfers = newTransfers.count
     made.created = created.count
@@ -887,12 +1038,16 @@ final class StatementImportModel {
     let rules = rulesToRemember(dataset: dataset)
     made.remembered = rules.count
 
+    repaymentRows.debtEntries = debtLines
+    repaymentRows.transfers = newTransfers
     var change = PlanningChange(
-      created: created, upsert: PlanningRows(transfers: newTransfers), rewritten: rewritten,
+      created: created,
+      upsert: repaymentRows,
+      rewritten: rewritten,
       softDeleted: softDeleted, at: stamp)
     var settings: [String: String?] = [:]
     if usesUnsorted {
-      change.upsert.categories = unsorted.made
+      change.upsert.categories += unsorted.made
       settings.merge(unsorted.settings) { _, new in new }
     }
     // What the merges taught and the lines it filled go with the operations: one ⌘Z takes both.
@@ -926,6 +1081,18 @@ final class StatementImportModel {
         LogPair("transfers", .count(made.transfers)), LogPair("learned", .count(made.learned)),
       ])
     return true
+  }
+
+  /// «За них»: expected reimbursement stays out of my spending until written off.
+  static func paidForPerson(_ person: UUID, entry: inout TransactionEntry) {
+    guard entry.transaction.kind == .expense else { return }
+    for index in entry.parts.indices {
+      entry.parts[index].reimbursable = true
+      entry.parts[index].debtorPersonId = person
+      entry.parts[index].reimbursementStatus = .expected
+      entry.parts[index].forWhom = .other
+      entry.parts[index].forPersonId = person
+    }
   }
 
   private func merge(

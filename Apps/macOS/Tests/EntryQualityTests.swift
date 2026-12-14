@@ -6,9 +6,10 @@ import XCTest
 
 @testable import OhMyMoney
 
-/// «Плохая» chosen while an expense is being created: the quality is a menu like every
-/// other field of the ↓ panel — symbol and name for every value, chosen by a click or from the
-/// keyboard — and what is chosen there is what the operation is saved with.
+/// «Плохая» chosen while an expense is being created: in the ↓ panel the quality is three
+/// segments, a mark and a name for every value (Figma 6:86504), chosen by a click or from the
+/// keyboard — and what is chosen there is what the operation is saved with. The «Изменить»
+/// sheet keeps it a menu on its plate (Figma 6:141413).
 @MainActor
 final class EntryQualityTests: XCTestCase {
   private var windows: [NSWindow] = []
@@ -31,6 +32,24 @@ final class EntryQualityTests: XCTestCase {
   private func attribute(_ object: NSObject, _ name: String) -> Any? {
     guard object.responds(to: NSSelectorFromString(name)) else { return nil }
     return object.value(forKey: name)
+  }
+
+  /// The menus of the window: a menu on the plate of the design is a menu button, a system
+  /// pop-up a pop-up button — VoiceOver presses either.
+  private func menus(in window: NSWindow) -> [NSObject] {
+    elements(in: window, role: "AXPopUpButton") + elements(in: window, role: "AXMenuButton")
+  }
+
+  /// What VoiceOver says for a control: its label, or the attributed title SwiftUI gives a menu
+  /// on a plate of its own (`menuStyle(.button)`).
+  private func name(of object: NSObject) -> String? {
+    for key in ["accessibilityLabel", "accessibilityTitle"] {
+      let value = attribute(object, key)
+      if let text = value as? String ?? (value as? NSAttributedString)?.string, !text.isEmpty {
+        return text
+      }
+    }
+    return nil
   }
 
   /// Every element of `role` in the window, in the order VoiceOver reads them.
@@ -60,7 +79,9 @@ final class EntryQualityTests: XCTestCase {
     ) { note in
       guard let open = note.object as? NSMenu else { return }
       tracked.menu = open
-      tracked.items = open.items
+      // Not the separators SwiftUI puts around a picker's section at the menu's edges: AppKit
+      // draws none there.
+      tracked.items = Array(menuItemsDrawn(open.items))
       let index = title.flatMap { title in open.items.firstIndex { $0.title == title } }
       RunLoop.main.perform(inModes: [.common]) {
         MainActor.assumeIsolated {
@@ -89,9 +110,9 @@ final class EntryQualityTests: XCTestCase {
     return window
   }
 
-  /// The quality of a new expense is a menu that shows the rating chosen and offers the three,
-  /// each with its symbol and its name; the kinds are tabs in a track of their own.
-  func testTheQualityIsAMenuWithASymbolForEveryValue() throws {
+  /// The quality of a new expense is three segments, each with its mark and its name, the one
+  /// chosen told by the selected trait and not by colour alone; the kinds are tabs of their own.
+  func testTheQualityIsThreeSegmentsWithANameForEveryValue() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let environment = AppEnvironment()
     let deps = AppDependencies(
@@ -102,40 +123,64 @@ final class EntryQualityTests: XCTestCase {
     model.draft.parts[0].qualitySource = .category
     let window = show(DetailsPanel(model: model), with: deps)
 
+    for quality in Quality.allCases {
+      let segment = try XCTUnwrap(
+        WindowAccessibility.element(identified: "entry.quality.\(quality.rawValue)", in: window),
+        "no segment for \(quality.rawValue)")
+      XCTAssertEqual(name(of: segment), environment.language(Palette.qualityKey(quality)))
+      XCTAssertEqual(
+        attribute(segment, "isAccessibilitySelected") as? Bool ?? false, quality == .neutral,
+        "\(quality.rawValue): the chosen one is told by its trait")
+    }
+    XCTAssertFalse(
+      menus(in: window).contains {
+        attribute($0, "accessibilityValue") as? String
+          == environment.language(Palette.qualityKey(.neutral))
+      }, "the panel rates by segments, not by a menu")
+    // No system segmented control and no «За кого» (74 Б): the kinds are tabs.
     let names = Quality.allCases.map { environment.language(Palette.qualityKey($0)) }
-    let neutral = environment.language(Palette.qualityKey(.neutral))
-    let menu = try XCTUnwrap(
-      elements(in: window, role: "AXPopUpButton").first {
-        attribute($0, "accessibilityValue") as? String == neutral
-      }, "no menu shows the quality")
-    let items = open(menu)
-    XCTAssertEqual(items.map(\.title), names)
-    XCTAssertTrue(items.allSatisfy { $0.image != nil }, "a symbol for every value")
-    // Only «За кого» of an expense is chosen by segments; the kinds are tabs, the quality is a
-    // menu.
     let typeNames = TransactionKind.allCases.map { environment.language("kind.\($0.rawValue)") }
-    let groups = elements(in: window, role: "AXRadioGroup")
-    XCTAssertEqual(groups.count, 1, "«За кого» is the one segmented control")
+    XCTAssertEqual(elements(in: window, role: "AXRadioGroup").count, 0, "no segmented control")
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
     for kind in TransactionKind.allCases {
       XCTAssertNotNil(
         WindowAccessibility.element(identified: "entry.kind.\(kind.rawValue)", in: window),
         "a tab for \(kind.rawValue)")
     }
-    XCTAssertEqual(
-      groups.filter { attribute($0, "accessibilityIdentifier") as? String == "entry.payingFor" }
-        .count, 1, "one of them is «За кого»")
-    let payingForNames = EntryDraftModel.PayingForWay.allCases.map {
-      environment.language("entry.payingFor.\($0.rawValue)", table: "Entry")
-    }
     for name in names {
       XCTAssertFalse(typeNames.contains(name))
-      XCTAssertFalse(payingForNames.contains(name))
     }
   }
 
-  /// «За кого» names the people when an expense is paid for somebody, so «На кого» is not asked
-  /// a second time; the answer of «Вернёт?» stays in the block under it.
-  func testTheRecipientMenuGivesWayToPayingForWhenSomebodyElseIsChosen() throws {
+  /// The «Изменить» sheet of a saved expense rates on its plate: a menu that shows the rating
+  /// chosen and offers the three, each with its symbol and its name.
+  func testTheEditSheetKeepsTheQualityAMenuWithASymbolForEveryValue() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let environment = AppEnvironment()
+    let deps = AppDependencies(
+      environment: environment, store: TransactionsStore(),
+      compute: ComputeStore(calendar: .system))
+    let model = EntryDraftModel(
+      references: nil, transactions: nil, calendar: .utc, editsSavedOperation: true)
+    model.draft.parts[0].quality = .neutral
+    model.draft.parts[0].qualitySource = .category
+    let window = show(DetailsPanel(model: model, macSheet: true), with: deps)
+
+    let names = Quality.allCases.map { environment.language(Palette.qualityKey($0)) }
+    let neutral = environment.language(Palette.qualityKey(.neutral))
+    let menu = try XCTUnwrap(
+      menus(in: window).first {
+        attribute($0, "accessibilityValue") as? String == neutral
+      }, "no menu shows the quality")
+    let items = open(menu)
+    XCTAssertEqual(items.map(\.title), names)
+    XCTAssertTrue(items.allSatisfy { $0.image != nil }, "a symbol for every value")
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.quality.bad", in: window))
+  }
+
+  /// No segment «За кого» (74 Б, 75 А, 147 Б): «На кого» stays where it is when somebody else is
+  /// paid for, and «Вернёт ли человек деньги?» is the block under it.
+  func testTheRecipientMenuStaysWhenSomebodyElseIsPaidFor() throws {
     try TestEnvironment.requireSwiftUIAccessibility()
     let environment = AppEnvironment()
     let deps = AppDependencies(
@@ -145,8 +190,8 @@ final class EntryQualityTests: XCTestCase {
     model.draft.amount = AmountE4(whole: 1_000)
     model.choosePayingFor(.somebody(UUID(), paysBack: true))
     let window = show(DetailsPanel(model: model), with: deps)
-    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
-    XCTAssertNil(WindowAccessibility.element(identified: "entry.forWhom", in: window))
+    XCTAssertNil(WindowAccessibility.element(identified: "entry.payingFor", in: window))
+    XCTAssertNotNil(WindowAccessibility.element(identified: "entry.forWhom", in: window))
     XCTAssertNotNil(
       WindowAccessibility.element(identified: "entry.payingFor.paysBackBlock", in: window))
   }
@@ -166,9 +211,8 @@ final class EntryQualityTests: XCTestCase {
     XCTAssertEqual(
       // The block of the parts names itself for everything inside it, so the menus are told by
       // their label.
-      elements(in: window, role: "AXPopUpButton").filter {
-        attribute($0, "accessibilityLabel") as? String
-          == environment.language("entry.category", table: "Entry")
+      menus(in: window).filter {
+        name(of: $0) == environment.language("entry.category", table: "Entry")
       }.count, 2, "Only the two parts offer a category")
   }
 
@@ -221,7 +265,7 @@ final class EntryQualityTests: XCTestCase {
     XCTAssertFalse(model.isSplit, "Opening the choices leaves the draft unchanged")
   }
 
-  /// «Bad» picked in the menu of the open panel, a line typed and Return: the operation is
+  /// «Bad» picked in the segments of the open panel, a line typed and Return: the operation is
   /// saved bad, the rating the owner's.
   func testAQualityChosenInThePanelIsSavedWithTheOperation() async throws {
     try TestEnvironment.requireSwiftUIAccessibility()
@@ -252,13 +296,11 @@ final class EntryQualityTests: XCTestCase {
       EntryBar(windowWidth: 900, detailWidth: 900, opensDetails: true) { EmptyView() },
       with: deps, width: 900)
 
-    let neutral = environment.language(Palette.qualityKey(.neutral))
-    let bad = environment.language(Palette.qualityKey(.bad))
-    let menu = try XCTUnwrap(
-      elements(in: window, role: "AXPopUpButton").first {
-        attribute($0, "accessibilityValue") as? String == neutral
-      }, "no menu shows the quality")
-    open(menu, choosing: bad)
+    let bad = try XCTUnwrap(
+      WindowAccessibility.element(identified: "entry.quality.bad", in: window),
+      "no segment «Плохая»")
+    WindowAccessibility.press(bad)
+    settle(0.1)
 
     let prompt = environment.language("entry.placeholder", table: "Entry")
     let line = try XCTUnwrap(

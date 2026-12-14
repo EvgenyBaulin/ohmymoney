@@ -308,7 +308,7 @@ struct PeriodsDonutCard: View {
           })
         VStack(alignment: .leading, spacing: PeriodsBoardMetrics.legendGap) {
           ForEach(Array(board.slices.enumerated()), id: \.offset) { index, slice in
-            if slice.isUncategorized {
+            if slice.operationsFilter(in: board.range) != nil {
               Button {
                 open(slice)
               } label: {
@@ -316,7 +316,7 @@ struct PeriodsDonutCard: View {
               }
               .buttonStyle(.plain)
               .frame(minHeight: 44)
-              .accessibilityIdentifier("summaries.donut.uncategorized")
+              .accessibilityIdentifier("summaries.donut.\(slice.id)")
             } else {
               legend(slice, at: index)
             }

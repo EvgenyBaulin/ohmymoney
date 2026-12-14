@@ -12,6 +12,11 @@ import Observation
 public final class EntryDraftModel {
   public var draft = TransactionDraft() {
     didSet {
+      if draft.kind != .expense {
+        billPayerId = nil
+        billParticipants = []
+      }
+      appleHintedFields = appleHintedFields.filter { Self.sameHintField($0, draft, oldValue) }
       // The editor opened another saved operation: what it is is read once, and the cashback
       // kept with it is written into the field, so a save of any other change keeps it. A part
       // the draft already had becoming its first — the first part removed — opens nothing.
@@ -315,7 +320,7 @@ public final class EntryDraftModel {
   private func layTheCashRate() {
     guard !editsSavedOperation else { return }
     var average: Decimal?
-    if draft.kind == .expense, !isOnCredit, !isGoalOnly, draft.currency != .rub,
+    if draft.kind == .expense, !isOnCredit, billPayerId == nil, !isGoalOnly, draft.currency != .rub,
       let account = selectedAccount, account.kind == .cash,
       AccountRules.legCurrency(for: draft.currency, account: account) == nil
     {
@@ -565,6 +570,8 @@ public final class EntryDraftModel {
   /// A choice of the account picker: a card brings its account, an account names no card. Either
   /// is the owner's, as an account picked is. A kind that names no card takes the account alone.
   public func setAccountOrCard(_ id: UUID?) {
+    appleHintedFields.subtract([.account, .card])
+    appleHintBlockedFields.formUnion([.account, .card])
     let resolved = CardRules.resolve(selection: id, cards: cards)
     setPaymentMethod(resolved.accountId)
     draft.cardId = has(.card) ? resolved.cardId : nil
@@ -652,6 +659,16 @@ public final class EntryDraftModel {
       calendar: calendar)
   }
 
+  /// Whether the rules of the card or account expect cashback for the operation — «≈ 12 ₽» —
+  /// with nothing typed: the panel then shows «Кэшбэк» at once, not folded into «Дополнительно»
+  /// (question 149 Г).
+  public var expectsCashbackByRules: Bool {
+    guard showsCashback, draft.cashback == nil, let expectation = cashbackExpectation,
+      case .rules(let rules) = expectation.source, !rules.isEmpty
+    else { return false }
+    return !expectation.money.amount.isZero
+  }
+
   /// «Запомнить»: the typed percent becomes a rule — of the account, or of the card where the
   /// card differs from its account —, written by `write` as a step of ⌘Z of its own; once it
   /// is, the field is emptied — the rule says it now.
@@ -709,6 +726,133 @@ public final class EntryDraftModel {
     let allCategories = (try? references.categories(includeArchived: true)) ?? []
     categories = allCategories.filter { !$0.archived }
     archivedCategories = allCategories.filter(\.archived)
+  }
+
+  /// Provenance belongs to the preview, never to the saved transaction.
+  private(set) var appleHintedFields: Set<InputHintField> = []
+  private var appleHintBase: TransactionDraft?
+  private var appleHintBlockedFields: Set<InputHintField> = []
+  private struct AppleHintDefaults {
+    var account: UUID?
+    var card: UUID?
+    var displacedCard: UUID?
+    var accountFromScreen: Bool
+    var forWhom: ForWhomChoice?
+  }
+  private var appleHintBaseDefaults: AppleHintDefaults?
+
+  static func sameHintField(
+    _ field: InputHintField, _ lhs: TransactionDraft, _ rhs: TransactionDraft
+  ) -> Bool {
+    switch field {
+    case .account: lhs.paymentMethodId == rhs.paymentMethodId
+    case .card: lhs.cardId == rhs.cardId && lhs.paymentMethodId == rhs.paymentMethodId
+    case .category: lhs.parts.first?.categoryId == rhs.parts.first?.categoryId
+    case .merchant: lhs.placeId == rhs.placeId
+    case .forWhom:
+      lhs.parts.first?.forWhom == rhs.parts.first?.forWhom
+        && lhs.parts.first?.forPersonId == rhs.parts.first?.forPersonId
+    }
+  }
+
+  func appleHintWasEdited(_ field: InputHintField) {
+    appleHintedFields.remove(field)
+    appleHintBlockedFields.insert(field)
+  }
+
+  /// A new line retracts only suggestions the owner has not edited.
+  func clearAppleHints(retract: Bool) {
+    let fields = appleHintedFields
+    appleHintedFields = []
+    defer {
+      appleHintBase = nil
+      appleHintBaseDefaults = nil
+    }
+    guard retract, let base = appleHintBase else { return }
+    if let defaults = appleHintBaseDefaults {
+      if fields.contains(.account) {
+        paymentMethodFromDefaults = defaults.account
+        accountFromTheScreen = defaults.accountFromScreen
+      }
+      if fields.contains(.card) || fields.contains(.account) { cardFromDefaults = defaults.card }
+      if fields.contains(.forWhom) { forWhomFromDefaults = defaults.forWhom }
+    }
+    var next = draft
+    for field in fields {
+      switch field {
+      case .account:
+        next.paymentMethodId = base.paymentMethodId
+        if let defaults = appleHintBaseDefaults, next.cardId == nil,
+          !appleHintBlockedFields.contains(.card)
+        {
+          next.cardId = defaults.displacedCard
+        }
+      case .card: next.cardId = base.cardId
+      case .category:
+        if !next.parts.isEmpty, let part = base.parts.first {
+          next.parts[0].categoryId = part.categoryId
+          next.parts[0].categorySource = part.categorySource
+        }
+      case .merchant: next.placeId = base.placeId
+      case .forWhom:
+        if !next.parts.isEmpty, let part = base.parts.first {
+          next.parts[0].forWhom = part.forWhom
+          next.parts[0].forPersonId = part.forPersonId
+        }
+      }
+    }
+    draft = next
+  }
+
+  /// Do not overwrite a field edited while inference was running. Only hintable fields move;
+  /// no defaults are recomputed here, so an account hint cannot change currency or amount.
+  func applyAppleHints(_ merge: InputHintMerge, requestedDraft: TransactionDraft) {
+    guard !editsSavedOperation, transfer == nil, draft.parts.count == 1 else { return }
+    let parsed = merge.parsed
+    let defaults = AppleHintDefaults(
+      account: paymentMethodFromDefaults, card: cardFromDefaults, displacedCard: draft.cardId,
+      accountFromScreen: accountFromTheScreen, forWhom: forWhomFromDefaults)
+    var next = draft
+    var fields: Set<InputHintField> = []
+    for field in InputHintField.allCases
+    where merge.hintedFields.contains(field) && !appleHintBlockedFields.contains(field)
+      && Self.sameHintField(field, draft, requestedDraft)
+    {
+      switch field {
+      case .account:
+        guard has(.account), parsed.paymentMethodId != nil else { continue }
+        next.paymentMethodId = parsed.paymentMethodId
+        // A card of the previous default account cannot follow an account suggestion.
+        if let card = next.cardId,
+          !cards.contains(where: { $0.id == card && $0.accountId == next.paymentMethodId })
+        {
+          next.cardId = nil
+        }
+        paymentMethodFromDefaults = nil
+        accountFromTheScreen = false
+      case .card:
+        guard has(.card), parsed.paymentMethodId == next.paymentMethodId else { continue }
+        next.cardId = parsed.cardId
+        cardFromDefaults = nil
+      case .category:
+        guard has(.category), next.parts[0].categoryId == nil else { continue }
+        next.parts[0].categoryId = parsed.categoryId
+        next.parts[0].categorySource = .model
+      case .merchant:
+        guard has(.place) else { continue }
+        next.placeId = parsed.placeId
+      case .forWhom:
+        guard has(.forWhom), has(.forPerson) else { continue }
+        next.parts[0].forWhom = parsed.forWhom ?? next.parts[0].forWhom
+        next.parts[0].forPersonId = parsed.personId
+        forWhomFromDefaults = nil
+      }
+      fields.insert(field)
+    }
+    appleHintBase = draft
+    appleHintBaseDefaults = defaults
+    draft = next
+    appleHintedFields = fields
   }
 
   // MARK: Parsed line
@@ -792,6 +936,10 @@ public final class EntryDraftModel {
       lastLineText = text
     }
     lineHasUnclearReturn = parsed.unclearReturn
+    if lastLine?.billPayerId != nil, parsed.billPayerId == nil {
+      billPayerId = nil
+      billParticipants = []
+    }
     takeBackWhatTheTypedLineNoLongerSays(parsed)
     let before = TypedState(of: self)
     // A kind chosen in the panel is not overwritten by a line that says nothing about it:
@@ -869,10 +1017,18 @@ public final class EntryDraftModel {
       let missing = leftOut.filter { !note.contains($0) }
       if !missing.isEmpty { draft.note = ([note] + missing).joined(separator: " ") }
     }
-    applyDefaults(today: today)
+    // A suggested place/account must not silently change other preview fields through
+    // history defaults on the second Return. The own parser still applies every fact above.
+    if appleHintedFields.isEmpty { applyDefaults(today: today) }
     // «за машу», «пополам с машей», «угостил машу»: the parts laid out for it. A name the
     // dictionary does not know waits for «Добавить человека…».
-    if let paying = parsed.payingFor, let person = paying.personId, offersPayingFor {
+    if let payer = parsed.billPayerId {
+      let participants =
+        parsed.payingFor.map { reading in
+          reading.way == .evenly ? reading.people : reading.personId.map { [$0] } ?? []
+        } ?? []
+      chooseBillPayer(payer, participants: participants)
+    } else if let paying = parsed.payingFor, let person = paying.personId, offersPayingFor {
       switch paying.way {
       case .forSomebody: choosePayingFor(.somebody(person, paysBack: true))
       case .gift: choosePayingFor(.somebody(person, paysBack: false))
@@ -920,12 +1076,35 @@ public final class EntryDraftModel {
 
   /// The parts laid out for `choice`: one step, and the qualities of new parts resolved.
   public func choosePayingFor(_ choice: PayingFor) {
+    billPayerId = nil
+    billParticipants = []
     payingFor = choice
     payingForWay = nil
     draft = PayingForRules.laying(choice, on: draft)
     for index in draft.parts.indices where draft.parts[index].quality == nil {
       resolveQuality(ofPartAt: index, in: categoryTree)
     }
+    refreshCharge()
+  }
+
+  public private(set) var billPayerId: UUID?
+  public private(set) var billParticipants: [UUID] = []
+
+  public var otherPaidRecording: OtherPaidBill.Recording? {
+    guard let payer = people.first(where: { $0.id == billPayerId && !$0.archived }) else {
+      return nil
+    }
+    return try? OtherPaidBill.prepare(draftForSaving, payer: payer, participants: billParticipants)
+  }
+
+  public func chooseBillPayer(_ payer: UUID, participants: [UUID]) {
+    guard !editsSavedOperation, draft.kind == .expense, !isOnCredit,
+      people.contains(where: { $0.id == payer && !$0.archived })
+    else { return }
+    if PayingForRules.reading(of: draft) != nil { choosePayingFor(.me) }
+    billPayerId = payer
+    billParticipants = OtherPaidBill.company(payer: payer, participants: participants)
+    refreshCharge()
   }
 
   /// The amount changed: the shares follow it.
@@ -1003,6 +1182,27 @@ public final class EntryDraftModel {
       } else {
         choosePayingFor(.evenly(people))
       }
+    }
+  }
+
+  /// «На кого» is the one place that names the person of a whole expense (no segment «За кого»,
+  /// questions 74 Б, 147 Б): a person chosen there is paid for — owed back as answered for the
+  /// person before, else «Да» —, a group of my own lays the expense out as mine. The parts of a
+  /// split keep their own recipients.
+  public func setRecipient(group: ForWhom, person: UUID?, part index: Int) {
+    guard draft.parts.indices.contains(index) else { return }
+    if !isSplit && draft.kind == .expense && canMarkPaidForSomeone && !isGoalOnly {
+      if let person {
+        let paysBack = paysBackMemory.answer(for: person) ?? true
+        choosePayingFor(.somebody(person, paysBack: paysBack))
+      } else {
+        if payingFor != .me || PayingForRules.reading(of: draft) != .me { choosePayingFor(.me) }
+        draft.parts[0].forWhom = group
+        draft.parts[0].forPersonId = nil
+      }
+    } else {
+      draft.parts[index].forWhom = group
+      draft.parts[index].forPersonId = person
     }
   }
 
@@ -1092,7 +1292,18 @@ public final class EntryDraftModel {
     if let bank = bankFields {
       // What a pasted text of a bank said beyond the line; a field the owner set stays his.
       if written.mcc == nil { written.mcc = bank.mcc }
-      if written.feeE4 == nil { written.feeE4 = bank.commission(in: written.currency) }
+      if let wallet = bank.wallet, written.kind == .expense {
+        written.note = wallet.tagged(written.note)
+      }
+      if written.feeE4 == nil, let fee = bank.commission(in: written.currency) {
+        // A spending takes the commission as a part of its own, under «Комиссии», so the balance
+        // is what the bank shows (question 100); without such a category it stays a note.
+        if let split = BankFeePart.applying(fee: fee, to: written, categories: categories) {
+          written = split
+        } else {
+          written.feeE4 = fee
+        }
+      }
     }
     return KindFields.stripped(written, tree: categoryTree).draft
   }
@@ -1346,6 +1557,10 @@ public final class EntryDraftModel {
   public func setCategory(
     _ id: UUID?, forPartAt index: Int, source: CategorySource = .manual
   ) {
+    if source == .manual {
+      appleHintedFields.remove(.category)
+      appleHintBlockedFields.insert(.category)
+    }
     guard draft.parts.indices.contains(index) else { return }
     guard categoryOfPart(draft.parts[index]) != id else { return }
     draft.parts[index].categoryId = id
@@ -1691,7 +1906,7 @@ public final class EntryDraftModel {
   public func prepareForPanel(today: DateOnly, now: Date = Date()) {
     reload()
     takeTheMomentOfSaving(now: now)
-    applyDefaults(today: today)
+    if appleHintedFields.isEmpty { applyDefaults(today: today) }
   }
 
   /// Dates the new operation by the moment it is saved, unless somebody chose the date: the
@@ -1713,6 +1928,8 @@ public final class EntryDraftModel {
   /// A place chosen in the panel brings what a place named in the line brings: its category
   /// while none is chosen, and its last payment method unless one was chosen by hand.
   public func setPlace(_ id: UUID?, today: DateOnly) {
+    appleHintedFields.remove(.merchant)
+    appleHintBlockedFields.insert(.merchant)
     guard draft.placeId != id else { return }
     draft.placeId = id
     if !assisted { fileByThePlace() }
@@ -1742,6 +1959,8 @@ public final class EntryDraftModel {
   /// An account chosen by hand stays whatever place is chosen after it, and its main currency
   /// becomes the operation's unless a currency was named.
   public func setPaymentMethod(_ id: UUID?) {
+    appleHintWasEdited(.account)
+    appleHintWasEdited(.card)
     noteTheOpenedDraft()
     draft.paymentMethodId = id
     // A card stays only with its own account.
@@ -1825,7 +2044,9 @@ public final class EntryDraftModel {
   /// an operation that moves money on it. A purchase on credit moves the debt, not the account,
   /// and a contribution to a goal leaves its money where it is.
   public var needsCharge: Bool {
-    guard let account = selectedAccount, !isOnCredit, !isGoalOnly else { return false }
+    guard let account = selectedAccount, !isOnCredit, billPayerId == nil, !isGoalOnly else {
+      return false
+    }
     return AccountRules.legCurrency(for: draft.currency, account: account) != nil
   }
 
@@ -2627,10 +2848,22 @@ public final class EntryDraftModel {
   /// its currency, the account, the day and the note (`TransferForm(fromThePanel:)`).
   func chooseTransfer(calendar: CalendarContext) {
     guard transfer == nil else { return }
-    transfer = TransferEntry(
-      form: TransferForm(
-        fromThePanel: draft, account: selectedAccount, accounts: paymentMethods,
-        calendar: calendar))
+    var form = TransferForm(
+      fromThePanel: draft, account: selectedAccount, accounts: paymentMethods,
+      calendar: calendar)
+    takeBankFee(into: &form)
+    transfer = TransferEntry(form: form)
+  }
+
+  /// The commission a bank's text named goes to the fee of a transfer between accounts, which
+  /// writes it as an operation of its own (`TransferRules.feeDraft`, question 100 Д). A fee the
+  /// owner already typed stays; a commission in another currency than the one the money leaves
+  /// in is not taken.
+  func takeBankFee(into form: inout TransferForm) {
+    guard form.fee == .zero, let currency = form.fromCurrency,
+      let fee = bankFields?.commission(in: currency)
+    else { return }
+    form.fee = fee
   }
 
   /// The field Enter asks for before a new operation is saved (`EntryCompleteness`): the
@@ -2745,8 +2978,8 @@ public final class EntryDraftModel {
     guard !editsSavedOperation, !repeatConfirmed, let transactions else { return nil }
     let since = now.addingTimeInterval(-RecentDuplicate.window)
     let recent = (try? transactions.entries(recordedSince: since)) ?? []
-    // No calendar: a repeat is judged by when it was written, whatever date it carries.
-    return RecentDuplicate.match(of: draftForSaving, among: recent, now: now)
+    let candidate = otherPaidRecording?.draft ?? draftForSaving
+    return RecentDuplicate.match(of: candidate, among: recent, now: now, calendar: calendar)
   }
 
   /// The operation a saved-operation editor opened, as it was saved: what an edit is compared
@@ -2799,7 +3032,7 @@ public final class EntryDraftModel {
   public func creditLimitWarning(
     cards: [UUID: CreditCardNow]
   ) -> (account: String, over: AmountE4, currency: CurrencyCode)? {
-    guard draft.kind == .expense, !isOnCredit,
+    guard draft.kind == .expense, !isOnCredit, billPayerId == nil,
       !isReconcileDifference, !isGoalOnly,
       let account = selectedAccount, account.credit != nil, !account.archived,
       account.mainCurrency == draft.currency, let now = cards[account.id],
@@ -2819,7 +3052,7 @@ public final class EntryDraftModel {
   public func minBalanceWarning(
     accounts: AccountsSnapshot, bank: BankData
   ) -> MinBalanceWarning? {
-    guard draft.kind == .expense, !isOnCredit,
+    guard draft.kind == .expense, !isOnCredit, billPayerId == nil,
       !isReconcileDifference, !isGoalOnly,
       let account = selectedAccount, !account.archived,
       let conditions = bank.conditions(account: account.id),
@@ -2843,6 +3076,7 @@ public final class EntryDraftModel {
   }
 
   public func planAhead(today: DateOnly) -> OperationAhead.Plan? {
+    guard billPayerId == nil else { return nil }
     guard !editsSavedOperation, !aheadAnswered, !isOnCredit, !isReconcileDifference else {
       return nil
     }
@@ -2888,6 +3122,9 @@ public final class EntryDraftModel {
   /// uncategorised.
   public var saveRefusalKey: String? {
     guard !hasUnreadableAmount else { return "entry.error.amountUnreadable" }
+    guard billPayerId == nil || otherPaidRecording != nil else {
+      return "entry.error.billPayer"
+    }
     guard !draft.amount.isZero else {
       return zeroWasTyped ? "entry.error.amountNotPositive" : "entry.error.amountMissing"
     }
@@ -2931,7 +3168,7 @@ public final class EntryDraftModel {
     switch saveRefusalKey {
     case "entry.error.amountNotPositive", "entry.error.debtorMissing", "entry.error.goalMissing",
       "entry.error.goalCategoryMismatch", "entry.error.creditNotPurchase",
-      "entry.error.chargeMissing", "entry.error.refundOneAmount":
+      "entry.error.chargeMissing", "entry.error.refundOneAmount", "entry.error.billPayer":
       saveRefusalKey
     default: nil
     }
@@ -2948,6 +3185,7 @@ public final class EntryDraftModel {
     let first = draft.parts.first ?? PartDraft()
     let byTheDraft =
       draft.kind != .expense || isSplit || draft.placeId != nil || draft.debtId != nil
+      || billPayerId != nil
       || draft.currency != (currencyFromDefaults ?? defaultCurrency) || chargeTyped
       || (draft.periodMonth != nil && draft.periodMonth != periodMonthFromDefaults)
       || (draft.paymentMethodId != nil && draft.paymentMethodId != paymentMethodFromDefaults)
@@ -3052,7 +3290,9 @@ public final class EntryDraftModel {
 
   /// Only a purchase is bought on credit: an income or a refund on credit opened an instalment
   /// debt that nothing bought. The switch is offered for a purchase in the entry line.
-  public var offersCredit: Bool { canChangeCredit && draft.kind.canBeBoughtOnCredit }
+  public var offersCredit: Bool {
+    canChangeCredit && billPayerId == nil && draft.kind.canBeBoughtOnCredit
+  }
 
   /// An income or a refund saved on credit before only a purchase could be — such rows exist —
   /// is edited as it is: its note or category changes, and the debt stays as it was saved.
@@ -3185,6 +3425,11 @@ public final class EntryDraftModel {
   }
 
   public func reset() {
+    billPayerId = nil
+    billParticipants = []
+    hasUnreadableAmount = false
+    clearAppleHints(retract: false)
+    appleHintBlockedFields = []
     // A transfer written or thrown away: the next entry is an operation again.
     transfer = nil
     lineHasUnclearReturn = false

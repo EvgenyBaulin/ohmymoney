@@ -18,9 +18,11 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Accounts/AccountInterestBlock.swift": 1,
     "Apps/macOS/Features/Accounts/AccountPaymentsBlock.swift": 1,
     "Apps/macOS/Features/Accounts/AccountSavingsPointsBlocks.swift": 1,
-    "Apps/macOS/Features/Accounts/AccountScreen.swift": 3,
+    // The new payment of an account opens the planning form the payments block opens.
+    "Apps/macOS/Features/Accounts/AccountScreen.swift": 4,
     "Apps/macOS/Features/Accounts/AccountsSidebarSection.swift": 4,
-    "Apps/macOS/Features/Accounts/BankScreen.swift": 2,
+    // «Add account» of a bank opens the account editor the accounts list opens.
+    "Apps/macOS/Features/Accounts/BankScreen.swift": 3,
     "Apps/macOS/Features/Accounts/BankSheets.swift": 1,
     "Apps/macOS/Features/Accounts/GroupPlanBlock.swift": 1,
     "Apps/macOS/Features/Accounts/GroupScreen.swift": 1,
@@ -95,6 +97,8 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Purchases/WishesPage.swift": 1,
     "Apps/macOS/Features/Questions/QuestionsHost.swift": 5,
     "Apps/macOS/Features/Receipt/ReceiptSheet.swift": 4,
+    // The phone asks with a system alert before it creates a likely duplicate from a screenshot.
+    "Apps/macOS/Features/Receipt/ScreenshotOperationSheet.swift": 1,
     "Apps/macOS/Features/Reconciliation/ReconcileSheet.swift": 1,
     "Apps/macOS/Features/Reports/ReportsStore.swift": 1,
     // The yearly sheet of tax deductions.

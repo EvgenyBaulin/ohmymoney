@@ -5,7 +5,7 @@ import SwiftUI
 /// «Записать рефинансирование…»: a new loan paid this one off. The owner says what the new loan
 /// is and the account the money came to and went from; «Записать» writes the new loan and the
 /// full payment of this one in one write, one step of ⌘Z (`DebtActions.refinance`). A record of
-/// something that happened — it compares nothing and proposes nothing.
+/// something that happened. The comparison is advice only and does not change the record.
 struct RefinanceSheet: View {
   @Dependency(\.environment) private var environment
   @Dependency(\.compute) private var compute
@@ -19,6 +19,11 @@ struct RefinanceSheet: View {
   @State private var monthly: AmountE4 = .zero
   @State private var paymentDay = 1
   @State private var accrues: Bool?
+  @State private var offerRate = ""
+  @State private var offerMonths = ""
+  @State private var offerFee: AmountE4 = .zero
+  @State private var insurancePerYear: AmountE4 = .zero
+  @State private var currentBalance: AmountE4 = .zero
   @State private var day = Date()
   @State private var account: UUID?
   @State private var fee: AmountE4 = .zero
@@ -43,6 +48,23 @@ struct RefinanceSheet: View {
       paymentDay: monthly.raw > 0 ? paymentDay : nil, accruesInterest: accrues ?? false,
       amount: amount, day: environment.calendar.day(of: day), account: account,
       fee: fee.raw > 0 ? fee : nil)
+  }
+
+  private var comparison: RefinanceComparison? {
+    let parsedRate = Self.rate(offerRate)
+    let monthsText = offerMonths.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard parsedRate.valid, let rate = parsedRate.value, let months = Int(monthsText),
+      months > 0, offerFee.raw >= 0, insurancePerYear.raw >= 0, currentBalance.raw > 0
+    else { return nil }
+    return RefinanceComparison.compare(
+      current: RefinanceComparison.Current(
+        balanceE4: currentBalance,
+        percent: debt.accruesInterest ? debt.interestRate ?? 0 : 0,
+        paymentE4: debt.monthlyPaymentE4 ?? .zero, monthsLeft: debt.repayMonths ?? 0),
+      new: RefinanceComparison.Offer(
+        amountE4: currentBalance, percent: rate, months: months, feesE4: offerFee,
+        insuranceE4: insurancePerYear, insuranceEvery: .yearly),
+      start: environment.today, paymentDay: debt.paymentDay ?? paymentDay)
   }
 
   /// The rate typed: empty is no rate; a number of at least 0 is one; anything else is unread.
@@ -88,8 +110,9 @@ struct RefinanceSheet: View {
         LabeledContent(t("refinance.fee")) { AmountField(amount: $fee) }
       }
       .formStyle(.grouped)
+      comparisonBlock
       if failed {
-        Text(verbatim: environment.language("form.notSaved", table: "Planning"))
+        Text(verbatim: WriteRefusalWords.failureText(reason: "", environment))
           .appFont(.caption).foregroundStyle(.red)
       }
       HStack {
@@ -109,6 +132,76 @@ struct RefinanceSheet: View {
     .onAppear(perform: load)
   }
 
+  @ViewBuilder
+  private var comparisonBlock: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(verbatim: t("refinance.compare"))
+        .appFont(.headline)
+      Text(verbatim: t("refinance.compare.explain"))
+        .appFont(.caption).secondaryInk().fixedSize(horizontal: false, vertical: true)
+      TextField(t("refinance.offerRate"), text: $offerRate).monospacedDigit()
+      TextField(t("refinance.offerMonths"), text: $offerMonths).monospacedDigit()
+      LabeledContent(t("refinance.offerFee")) {
+        HStack {
+          AmountField(amount: $offerFee)
+          Text(verbatim: debt.currency.code).secondaryInk()
+        }
+      }
+      LabeledContent(t("refinance.offerInsurance")) {
+        HStack {
+          AmountField(amount: $insurancePerYear)
+          Text(verbatim: debt.currency.code).secondaryInk()
+        }
+      }
+      if let comparison {
+        LabeledContent(t("refinance.compare.currentMonthly")) {
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.current.paymentE4, currency: debt.currency))
+        }
+        LabeledContent(t("refinance.compare.newMonthly")) {
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.new.paymentE4, currency: debt.currency))
+        }
+        LabeledContent(t("refinance.compare.currentTotal")) {
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.current.totalE4, currency: debt.currency))
+        }
+        LabeledContent(t("refinance.compare.newTotal")) {
+          Text(
+            verbatim: environment.money.rounded(
+              comparison.new.totalE4, currency: debt.currency))
+        }
+        comparisonMessage(comparison)
+      }
+    }
+    .appFont(.callout)
+  }
+
+  private func comparisonMessage(_ comparison: RefinanceComparison) -> some View {
+    let text: String
+    let symbol: String
+    switch comparison.outcome {
+    case .benefit(let amount):
+      text = environment.format(
+        "refinance.compare.benefit", table: "Debts",
+        environment.money.rounded(amount, currency: debt.currency))
+      symbol = "arrow.down.circle"
+    case .loss(let amount):
+      text = environment.format(
+        "refinance.compare.loss", table: "Debts",
+        environment.money.rounded(amount, currency: debt.currency))
+      symbol = "exclamationmark.triangle"
+    case .equal:
+      text = t("refinance.compare.equal")
+      symbol = "equal.circle"
+    }
+    return Label(text, systemImage: symbol)
+      .fixedSize(horizontal: false, vertical: true)
+  }
+
   private func load() {
     guard !loaded else { return }
     loaded = true
@@ -116,6 +209,7 @@ struct RefinanceSheet: View {
     account = accounts.first { $0.isDefault }?.id ?? accounts.first?.id
     if let dependencies, let owed = DebtActions(dependencies).payoff(of: debt), owed.raw > 0 {
       amount = owed
+      currentBalance = owed
     }
     paymentDay = min(max(debt.paymentDay ?? environment.calendar.day(of: Date()).day, 1), 28)
   }

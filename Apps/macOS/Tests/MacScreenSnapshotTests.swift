@@ -136,6 +136,8 @@ final class MacScreenSnapshotTests: SectionFigmaHarness {
     let model = EntryDraftModel(environment: environment)
     model.reload()
     model.draft.amount = AmountE4(whole: 3_400)
+    // The fixed moment of the book, not the clock: the date field is in the picture.
+    model.draft.occurredAt = environment.now()
     model.draft.paymentMethodId = card.id
     model.draft.parts = [part(groceries, 1_800), part(cafe, 1_600)]
     let panel = screenWindow(

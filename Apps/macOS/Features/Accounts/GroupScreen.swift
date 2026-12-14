@@ -60,37 +60,84 @@ struct GroupScreen: View {
   }
 
   private var header: some View {
-    VStack(alignment: .leading, spacing: 12) {
+    VStack(alignment: .leading, spacing: 14) {
       HStack(alignment: .firstTextBaseline, spacing: 8) {
         if let section {
-          Image(
-            systemName: section.group == nil ? "sum" : section.inSummary ? "folder" : "eye.slash"
-          )
-          .secondaryInk()
-          .accessibilityHidden(true)
-          Text(verbatim: section.group?.name ?? t("sidebar.total"))
-            .appFont(.title.bold())
+          Text(verbatim: section.group?.name ?? t("accounts.screen.total"))
+            .appFont(.system(size: 22, weight: .bold))
             .accessibilityAddTraits(.isHeader)
         }
         Spacer()
+        if scope == .summary {
+          Button(environment.language("operations.new", table: "Transactions")) {
+            NotificationCenter.default.post(name: .focusEntryLine, object: nil)
+          }
+          .buttonStyle(.primaryAction)
+          .accessibilityIdentifier("accounts.newOperation")
+        } else {
+          actionRow
+        }
       }
-      LastRecordCaption(history: history)
       if let section {
-        AccountColumns {
-          summary(section)
-          GroupPlanBlock(accountIds: section.accountIds)
-        } trailing: {
-          actionRow
-          accounts(section)
-        } stacked: {
-          summary(section)
-          actionRow
-          accounts(section)
-          GroupPlanBlock(accountIds: section.accountIds)
+        if scope == .summary {
+          AccountColumns {
+            summary(section)
+            ForEach(Array(groupCards.enumerated()).filter { $0.offset % 2 == 1 }, id: \.offset) {
+              _, group in
+              accounts(group)
+            }
+          } trailing: {
+            ForEach(Array(groupCards.enumerated()).filter { $0.offset % 2 == 0 }, id: \.offset) {
+              _, group in
+              accounts(group)
+            }
+          } stacked: {
+            summary(section)
+            ForEach(Array(groupCards.enumerated()), id: \.offset) { _, group in accounts(group) }
+          }
+          AccountsSummaryProjection(accountIds: section.accountIds)
+          DisclosureGroup(t("accounts.screen.details")) {
+            actionRow
+            GroupPlanBlock(accountIds: section.accountIds)
+            LastRecordCaption(history: history)
+          }
+        } else {
+          AccountColumns {
+            summary(section)
+            recentOperation
+          } trailing: {
+            accounts(section)
+            GroupPlanBlock(accountIds: section.accountIds)
+          } stacked: {
+            summary(section)
+            recentOperation
+            accounts(section)
+            GroupPlanBlock(accountIds: section.accountIds)
+          }
         }
       }
     }
     .padding(.vertical, 8)
+  }
+
+  private var recentOperation: some View {
+    AccountRecentOperations(
+      history: history, accountIds: accountIds, actions: actions, single: true
+    ) { transfer, fee in
+      sheet = .transfer(
+        TransferForm(
+          editing: transfer, fee: fee?.transaction.amountE4,
+          calendar: environment.calendar))
+    }
+  }
+
+  private var groupCards: [GroupContent] {
+    (compute.snapshot?.planning.accounts.ordered(locale: environment.language.locale).sections ?? [])
+      .map {
+        GroupContent(
+          group: $0.group, accounts: $0.accounts, inSummary: $0.inSummary,
+          totalRub: $0.totalRub, withoutRate: $0.withoutRate)
+      }
   }
 
   private var actionRow: some View {
@@ -108,10 +155,10 @@ struct GroupScreen: View {
     if let group = section?.group {
       buttons.append(
         .init(
-          id: "group.edit", title: t("accounts.edit"), symbol: "pencil",
+          id: "group.edit", title: t("accounts.screen.editGroup"), symbol: "pencil",
           run: { sheet = .edit(group) }))
     }
-    return AccountActionRow(actions: buttons).disabled(section == nil)
+    return AccountActionRow(actions: Array(buttons.reversed())).disabled(section == nil)
   }
 
   /// The total on the hero and, for a group left out of the summary, what that means — in
@@ -129,19 +176,23 @@ struct GroupScreen: View {
     if scope.isPartHidden(compute.snapshot?.coveredAccounts) {
       lines.append(environment.language("privacy.partHidden", table: "PrivacyScreens"))
     }
-    return ScreenHero(
-      caption: t("sidebar.total"),
+    return AccountBalanceHero(
+      caption: section.group.map {
+        environment.format("accounts.screen.group", table: AccountText.table, $0.name)
+      } ?? t("accounts.screen.balance"),
       figure: section.totalRub.map { environment.money.rounded($0) } ?? "\u{2014}",
       lines: lines, figureIdentifier: "group.screen.hero.figure")
   }
 
   /// The accounts of the group with their balances; a click opens the account.
   private func accounts(_ section: GroupContent) -> some View {
-    VStack(alignment: .leading, spacing: 6) {
-      Text(verbatim: t("account.group.accounts"))
-        .appFont(.caption)
-        .secondaryInk()
-        .accessibilityAddTraits(.isHeader)
+    VStack(alignment: .leading, spacing: 10) {
+      Text(
+        verbatim: scope == .summary
+          ? (section.group?.name ?? t("account.group.accounts")) : t("account.group.accounts")
+      )
+      .appFont(.system(size: 14, weight: .semibold))
+      .accessibilityAddTraits(.isHeader)
       ForEach(section.accounts, id: \.account.id) { line in
         let figure = SidebarFigure.of(
           line, money: environment.money, words: t,
@@ -151,15 +202,19 @@ struct GroupScreen: View {
         Button {
           openAccount(line.account.id)
         } label: {
-          HStack(alignment: .firstTextBaseline) {
-            Label {
+          HStack(spacing: 10) {
+            Image(systemName: AccountText.kindSymbol(line.account.kind))
+              .frame(width: 32, height: 32)
+            VStack(alignment: .leading, spacing: 1) {
               Text(verbatim: line.account.name)
-            } icon: {
-              Image(systemName: AccountText.kindSymbol(line.account.kind))
+                .appFont(.system(size: 13, weight: .medium))
+              Text(verbatim: t("account.kind.\(line.account.kind.rawValue)"))
+                .appFont(.system(size: 11)).secondaryInk()
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 0) {
               Text(verbatim: figure.main)
+                .appFont(.system(size: 13, weight: .semibold))
                 .monospacedDigit()
               if let caption = figure.caption {
                 Text(verbatim: caption)

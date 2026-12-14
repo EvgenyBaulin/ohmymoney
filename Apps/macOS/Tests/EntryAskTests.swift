@@ -171,9 +171,11 @@ final class EntryAskTests: XCTestCase {
     }
   }
 
-  /// A line that repeats what was written a moment ago asks before it writes again: «Не
-  /// добавлять» leaves the line as it was, «Добавить» writes.
-  func testARepeatIsAskedAboutBeforeItIsWrittenAgain() async throws {
+  /// A line that repeats what was written a moment ago is written at once and asked about after
+  /// (0560: a question at the write tells, it never holds the record back — the far date and the
+  /// repeat of 3.2 follow it): «Удалить новую запись» takes the new one back, «Оставить обе
+  /// записи» keeps it.
+  func testARepeatIsAskedAboutAfterItIsWritten() async throws {
     let host = try await EntryHost { environment in
       let cafe = try EntryHost.history("coffee", in: environment)
       try self.write(250, ago: 20, in: environment.transactions!, category: cafe.id)
@@ -183,20 +185,20 @@ final class EntryAskTests: XCTestCase {
     editor.insertNewline(nil)
     host.settle(0.3)
     let asked = try XCTUnwrap(sheet(of: host), "the question was not asked")
-    XCTAssertEqual(try host.transactions.count(), 2, "nothing is written before the answer")
+    XCTAssertEqual(try host.transactions.count(), 3, "the repeat is written before the answer")
     try await click(
-      host.environment.language("entry.repeat.skip", table: "Entry"), in: asked, host: host)
-    XCTAssertEqual(try host.transactions.count(), 2, "«Не добавлять» writes nothing")
-    XCTAssertEqual(try host.line().stringValue, "coffee 250", "the line is as it was")
+      host.environment.language("entry.repeat.remove", table: "Entry"), in: asked, host: host,
+      until: { try host.transactions.count() == 2 })
+    XCTAssertEqual(try host.transactions.count(), 2, "«Удалить новую запись» takes it back")
 
-    XCTAssertTrue(host.window.makeFirstResponder(try host.line()))
-    try XCTUnwrap(host.window.firstResponder as? NSTextView).insertNewline(nil)
+    let line = try host.type("coffee 250", into: try host.line())
+    line.insertNewline(nil)
     host.settle(0.3)
     let again = try XCTUnwrap(sheet(of: host), "the question is asked again")
+    XCTAssertEqual(try host.transactions.count(), 3)
     try await click(
-      host.environment.language("entry.repeat.add", table: "Entry"), in: again, host: host,
-      until: { try host.transactions.count() == 3 })
-    XCTAssertEqual(try host.transactions.count(), 3, "«Добавить» writes the repeat")
+      host.environment.language("entry.repeat.keep", table: "Entry"), in: again, host: host)
+    XCTAssertEqual(try host.transactions.count(), 3, "«Оставить обе записи» keeps the repeat")
   }
 
   /// Another amount is no repeat: written at once, nothing asked.
@@ -213,8 +215,9 @@ final class EntryAskTests: XCTestCase {
     XCTAssertEqual(try host.transactions.count(), 3)
   }
 
-  /// A line with a date after today asks whether it is a record or a plan; «Записать как есть»
-  /// writes the operation on that date, and does not ask again after the repeat question.
+  /// A line with a date after today is written on that date at once and asked about after
+  /// (0560, plan 3.2 step 1.3: the question does not hold the record back); «Записать как есть»
+  /// keeps it as it is, with no plan.
   func testARecordDatedAheadIsWrittenAsItIs() async throws {
     let host = try await EntryHost { environment in
       try EntryHost.history("sofa", in: environment)
@@ -226,10 +229,9 @@ final class EntryAskTests: XCTestCase {
     editor.insertNewline(nil)
     host.settle(0.3)
     let asked = try XCTUnwrap(sheet(of: host), "the question was not asked")
-    XCTAssertEqual(try host.transactions.count(), 1, "nothing is written before the answer")
+    XCTAssertEqual(try host.transactions.count(), 2, "written before the answer")
     try await click(
-      host.environment.language("entry.ahead.record", table: "Entry"), in: asked, host: host,
-      until: { try host.transactions.count() == 2 })
+      host.environment.language("entry.ahead.record", table: "Entry"), in: asked, host: host)
     let saved = try host.transactions.recentEntries(limit: 5)
     XCTAssertEqual(saved.count, 2)
     XCTAssertEqual(saved.first?.transaction.amountE4, AmountE4(whole: 250))

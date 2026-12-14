@@ -24,6 +24,27 @@ struct RuleBackfillTests {
       [.textContains("пятёрочка")], [.setCategory(book.groceries.id)], name: "Пятёрочка")
   }
 
+  @Test func timeRulesOverHistoryKeepNoonFromStatementsAndReceiptsAndNeverMoveMoments() {
+    let noon = book.calendar.moment(DateOnly(year: 2026, month: 9, day: 18), hour: 12, minute: 0)
+    let entries = [nil, "statement", "receipt"].map { source -> TransactionEntry in
+      var entry = book.expense()
+      entry.transaction.occurredAt = noon
+      entry.transaction.source = source
+      return entry
+    }
+    let rule = book.rule(
+      [.timeBetween(fromMinute: 660, toMinute: 840)], [.setCategory(book.cafe.id)])
+    let preview = plan([rule], entries)
+    #expect(preview.scanned == 3)
+    #expect(preview.matched == 2)
+    #expect(Set(preview.items.map(\.id)) == Set(entries.dropFirst().map(\.id)))
+    for item in preview.items {
+      #expect(item.before.transaction.occurredAt == noon)
+      #expect(item.after.transaction.occurredAt == noon)
+    }
+    #expect(preview.commit().writes.allSatisfy { $0.transaction.occurredAt == noon })
+  }
+
   @Test func theCommitWritesExactlyWhatThePreviewShowed() {
     let entries = (0..<5).map {
       book.expense(rub: 100 + Int64($0), place: book.fiveShop, category: book.cafe, day: $0)

@@ -89,3 +89,63 @@ struct ReceiptNearbyTests {
     #expect(nearby([taken]).isEmpty)
   }
 }
+
+@Suite("Чек: предоплата, операция раньше чека")
+struct ReceiptPrepaidTests {
+  static let calendar = ReceiptMatchTests.calendar
+  // 1 250.50 on 29 October 18:32
+  static let receipt = ReceiptMatchTests.receipt
+
+  private func draft(_ candidates: [ReceiptCandidate]) -> ReceiptDraft? {
+    guard
+      case .new(let draft) = ReceiptMatch.propose(
+        Self.receipt, among: candidates, calendar: Self.calendar)
+    else { return nil }
+    return draft
+  }
+
+  @Test func theSameSumThreeDaysEarlierIsOfferedWithItsDays() throws {
+    let order = ReceiptMatchTests.candidate("01", day: 26)
+    let draft = try #require(draft([order]))
+    #expect(draft.similar.map(\.id) == [order.id])
+    #expect(draft.nearby.first?.dayOffset == -3)
+    #expect(draft.nearby.first?.sumDifferenceE4 == 0)
+  }
+
+  @Test func theEdgeIsFourteenDays() throws {
+    let edge = ReceiptMatchTests.candidate("01", day: 15)  // 14 days before 29 October
+    let past = ReceiptMatchTests.candidate("02", day: 14)
+    let draft = try #require(draft([edge, past]))
+    #expect(draft.similar.map(\.id) == [edge.id], "15 days is out")
+  }
+
+  @Test func theSumHasToBeTheSameAndTheKindToo() throws {
+    let other = ReceiptMatchTests.candidate("01", day: 26, amount: 12_500_000)
+    let refund = ReceiptMatchTests.candidate("02", day: 26, kind: .income)
+    let dollars = ReceiptMatchTests.candidate("03", day: 26, currency: .usd)
+    let draft = try #require(draft([other, refund, dollars]))
+    #expect(draft.nearby.isEmpty)
+  }
+
+  @Test func theNearestDayComesFirstAndNothingIsTiedByItself() throws {
+    let far = ReceiptMatchTests.candidate("01", day: 20)
+    let near = ReceiptMatchTests.candidate("02", day: 27)
+    let draft = try #require(draft([far, near]))
+    #expect(draft.nearby.map(\.dayOffset) == [-2, -9])
+    // Offered, never chosen: the receipt is still a new operation.
+    #expect(draft.similar.count == 2)
+  }
+
+  @Test func anExactPairWithinADayStillWinsOverAPrepaidOne() {
+    let early = ReceiptMatchTests.candidate("01", day: 26)
+    let exact = ReceiptMatchTests.candidate("02", day: 29)
+    guard
+      case .supplement(let first, _, _) = ReceiptMatch.propose(
+        Self.receipt, among: [early, exact], calendar: Self.calendar)
+    else {
+      Issue.record("a supplement was expected")
+      return
+    }
+    #expect(first.id == exact.id)
+  }
+}

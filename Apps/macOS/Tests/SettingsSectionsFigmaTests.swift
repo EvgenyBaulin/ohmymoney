@@ -27,6 +27,59 @@ final class SettingsSectionsFigmaTests: XCTestCase {
     #endif
   }
 
+  #if os(macOS)
+    func testAppearanceInitiallyExposesSixThemeButtonsAndTheFullCatalogAction() throws {
+      // The buttons are found in the accessibility tree, which SwiftUI builds only for an
+      // assistive client: the test asks for it itself rather than count on a test before it.
+      try TestEnvironment.requireSwiftUIAccessibility()
+      let environment = AppEnvironment()
+      let deps = AppDependencies.forTests(environment)
+      let view = MacThemeTiles(
+        chosen: .theme01, scheme: .light,
+        name: { environment.language($0.nameKey, table: "Themes") },
+        chosenLabel: "Chosen", open: { _ in }
+      )
+      .appDependencies(deps)
+      let host = NSHostingView(rootView: view)
+      let window = NSWindow(
+        contentRect: NSRect(x: 0, y: 0, width: 704, height: 200),
+        styleMask: [.titled], backing: .buffered, defer: false)
+      window.isReleasedWhenClosed = false
+      defer { window.close() }
+      window.contentView = host
+      window.orderFront(nil)
+      host.layoutSubtreeIfNeeded()
+      RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+      var buttons: [String] = []
+      func walk(_ item: Any, depth: Int) {
+        guard depth < 40, let object = item as? NSObject else { return }
+        func attribute(_ name: String) -> Any? {
+          let selector = NSSelectorFromString(name)
+          guard object.responds(to: selector) else { return nil }
+          return object.perform(selector)?.takeUnretainedValue()
+        }
+        if attribute("accessibilityRole") as? String == "AXButton",
+          let label = attribute("accessibilityLabel") as? String
+        {
+          buttons.append(label)
+        }
+        for child in attribute("accessibilityChildren") as? [Any] ?? [] {
+          walk(child, depth: depth + 1)
+        }
+      }
+      walk(host, depth: 0)
+      let expected = MacThemeTiles.featuredThemes.map {
+        environment.language($0.id.nameKey, table: "Themes")
+      }
+      XCTAssertEqual(expected.count, 6)
+      for label in expected { XCTAssertTrue(buttons.contains(label), label) }
+      XCTAssertTrue(
+        buttons.contains(environment.language("appearance.themes.all", table: "Appearance")))
+      XCTAssertEqual(buttons.filter { expected.contains($0) }.count, 6)
+      XCTAssertEqual(ThemeCatalog.all.count, 30)
+    }
+  #endif
+
   func testTheOrderOfTheSchemeIsLightDarkAuto() {
     XCTAssertEqual(AppearanceSettingsView.schemeOrder, [.light, .dark, .system])
   }

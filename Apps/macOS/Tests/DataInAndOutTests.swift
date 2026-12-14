@@ -180,13 +180,13 @@ final class DataInAndOutTests: XCTestCase {
     language.choice = .russian
     XCTAssertEqual(
       language.format("export.replace.title", table: "Settings", replaced.count),
-      "Заменить 60 файлов в этой папке?")
+      "Заменить 61 файл в этой папке?")
     XCTAssertEqual(
-      language.format("export.done", table: "Settings", replaced.count), "Записано 60 файлов CSV")
+      language.format("export.done", table: "Settings", replaced.count), "Записан 61 файл CSV")
     language.choice = .english
     XCTAssertEqual(
       language.format("export.replace.title", table: "Settings", replaced.count),
-      "Replace 60 files in this folder?")
+      "Replace 61 files in this folder?")
   }
 
   /// A second export over the first replaces the files with the same bytes, leaves nothing of

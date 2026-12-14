@@ -21,8 +21,24 @@ enum AttachmentsText {
     t("att.kind.\(kind.rawValue)", environment)
   }
 
-  static func size(_ bytes: Int64) -> String {
-    ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+  /// A size in the app's language, never in bytes and never spelled out: nothing is «0 KB», a
+  /// few bytes «1 KB», in the kilobyte the language writes («0 кБ», «0 kB»). The byte-count style
+  /// writes sizes under a kilobyte in bytes whatever units it is allowed, so those are drawn as
+  /// one kilobyte, the number swapped for a zero when there is nothing.
+  static func size(_ bytes: Int64, locale: Locale = .current) -> String {
+    let style = ByteCountFormatStyle(
+      style: .file, allowedUnits: [.kb, .mb, .gb, .tb], spellsOutZero: false,
+      includesActualByteCount: false, locale: locale)
+    guard bytes <= 0 else { return max(bytes, 1_000).formatted(style) }
+    var text = style.attributed.format(1_000)
+    let value = text.runs.first {
+      if case .value? = $0.byteCount { return true }
+      return false
+    }
+    if let value {
+      text.replaceSubrange(value.range, with: AttributedString(0.formatted(.number.locale(locale))))
+    }
+    return String(text.characters)
   }
 }
 
@@ -268,7 +284,8 @@ struct AttachmentsSection: View {
   // MARK: Rows
 
   private func row(_ file: AttachedFile) -> some View {
-    let availability = service?.availability(of: file) ?? .present
+    let availability =
+      service?.availability(of: file, ownDeviceId: environment.sync?.exchange?.deviceId) ?? .present
     return HStack(spacing: 10) {
       Button {
         open(file)
@@ -349,10 +366,14 @@ struct AttachmentsSection: View {
   ) -> String {
     switch availability {
     case .removedByRule: return t("att.removedByRule")
+    case .notTransferred: return t("att.notTransferred")
     case .missing: return t("att.missing")
     case .present:
-      return [AttachmentsText.kind(file.kind, environment), AttachmentsText.size(file.byteSize)]
-        .joined(separator: " · ")
+      return [
+        AttachmentsText.kind(file.kind, environment),
+        AttachmentsText.size(file.byteSize, locale: environment.language.locale),
+      ]
+      .joined(separator: " · ")
     }
   }
 

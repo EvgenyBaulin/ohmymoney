@@ -37,7 +37,7 @@ struct CanSaveCard: View {
     }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// The words of the card «Можно отложить»: the figure or the sentence in its place, the shortage
@@ -222,7 +222,7 @@ struct ExpectedIncomeCard: View {
     }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// The event going on — spent against its budget — or else the next one with what it cost
@@ -262,7 +262,7 @@ struct EventCard: View {
     }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 // MARK: - Pieces

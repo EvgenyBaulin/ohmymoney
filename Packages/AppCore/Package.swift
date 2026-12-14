@@ -26,6 +26,7 @@ let package = Package(
     // measures.
     .executable(name: "ohmymoney-eval-model", targets: ["ohmymoney-eval-model"]),
     .executable(name: "ohmymoney-eval-forecast", targets: ["ohmymoney-eval-forecast"]),
+    .executable(name: "ohmymoney-eval-statement", targets: ["ohmymoney-eval-statement"]),
     // The storage layer needs the shared value types only, so it does not have to wait
     // for the other core targets to compile.
     .library(name: "CoreKit", targets: ["CoreKit"]),
@@ -117,6 +118,9 @@ let package = Package(
       name: "CoreSyncTests", dependencies: ["CoreSync"], swiftSettings: [.swiftLanguageMode(.v6)]),
     .testTarget(
       name: "CoreLogTests", dependencies: ["CoreLog"], swiftSettings: [.swiftLanguageMode(.v6)]),
+    .executableTarget(
+      name: "ohmymoney-eval-statement", dependencies: ["CoreCSV", "CoreKit"],
+      swiftSettings: [.swiftLanguageMode(.v6)]),
     .executableTarget(
       name: "ohmymoney-eval-model", dependencies: ["CoreModel", "CoreCSV", "CoreKit"],
       swiftSettings: [.swiftLanguageMode(.v6)]),

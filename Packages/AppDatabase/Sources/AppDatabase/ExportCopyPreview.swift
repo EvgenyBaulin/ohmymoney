@@ -16,6 +16,11 @@ public struct ExportCopyCounts: Equatable, Sendable {
   /// Planned payments, expected incomes, debt entries and goals tied to a hidden account that
   /// the copy leaves out with it.
   public var plansLeftOut: Int
+  /// The same rows by kind, for the line «Убрано: …» before the copy is saved.
+  public var hiddenPlans: HiddenPlansLeftOut
+  /// Accounts that stay in the copy but lose a link to a hidden one (the account of points or of
+  /// interest): «Останутся без счёта».
+  public var staysWithoutAccount: Int
   /// Rows of attached files whose operations stay in the copy.
   public var attachments: Int
   public var attachmentBytes: Int64
@@ -23,9 +28,12 @@ public struct ExportCopyCounts: Equatable, Sendable {
   public init(
     operations: Int = 0, transfers: Int = 0, accounts: Int = 0, operationsLeftOut: Int = 0,
     transfersLeftOut: Int = 0, hiddenAccounts: Int = 0, attachments: Int = 0,
-    attachmentBytes: Int64 = 0, plansLeftOut: Int = 0
+    attachmentBytes: Int64 = 0, plansLeftOut: Int = 0, hiddenPlans: HiddenPlansLeftOut = .init(),
+    staysWithoutAccount: Int = 0
   ) {
     self.plansLeftOut = plansLeftOut
+    self.hiddenPlans = hiddenPlans
+    self.staysWithoutAccount = staysWithoutAccount
     self.operations = operations
     self.transfers = transfers
     self.accounts = accounts
@@ -35,6 +43,25 @@ public struct ExportCopyCounts: Equatable, Sendable {
     self.attachments = attachments
     self.attachmentBytes = attachmentBytes
   }
+}
+
+/// What goes with a hidden account besides its operations, by kind.
+public struct HiddenPlansLeftOut: Equatable, Sendable {
+  public var scheduledPayments = 0
+  public var expectedIncomes = 0
+  public var debtEntries = 0
+  public var goals = 0
+
+  public init(
+    scheduledPayments: Int = 0, expectedIncomes: Int = 0, debtEntries: Int = 0, goals: Int = 0
+  ) {
+    self.scheduledPayments = scheduledPayments
+    self.expectedIncomes = expectedIncomes
+    self.debtEntries = debtEntries
+    self.goals = goals
+  }
+
+  public var total: Int { scheduledPayments + expectedIncomes + debtEntries + goals }
 }
 
 /// Counts what `ExportCopyMaker` would keep, with the same two cuts: the span of days (the day an
@@ -100,21 +127,33 @@ public struct ExportCopyPreviewer: Sendable {
       let accountsAll = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM payment_methods") ?? 0
       let accounts = skipHidden ? accountsAll - hidden.count : accountsAll
 
-      var plans = 0
+      var byKind = HiddenPlansLeftOut()
+      var withoutAccount = 0
       if skipHidden {
         let marks = databaseQuestionMarks(count: hidden.count)
         let arguments = StatementArguments(Array(hidden))
-        for table in ["scheduled_payments", "expected_income", "debt_entries"] {
-          plans +=
-            try Int.fetchOne(
-              db, sql: "SELECT COUNT(*) FROM \(table) WHERE payment_method_id IN (\(marks))",
-              arguments: arguments) ?? 0
-        }
-        plans +=
+        func count(_ table: String, _ column: String) throws -> Int {
           try Int.fetchOne(
-            db, sql: "SELECT COUNT(*) FROM goals WHERE account_id IN (\(marks))",
+            db, sql: "SELECT COUNT(*) FROM \(table) WHERE \(column) IN (\(marks))",
             arguments: arguments) ?? 0
+        }
+        byKind = HiddenPlansLeftOut(
+          scheduledPayments: try count("scheduled_payments", "payment_method_id"),
+          expectedIncomes: try count("expected_income", "payment_method_id"),
+          debtEntries: try count("debt_entries", "payment_method_id"),
+          goals: try count("goals", "account_id"))
+        // The accounts that stay and pointed at a hidden one for points or interest.
+        withoutAccount =
+          try Int.fetchOne(
+            db,
+            sql: """
+              SELECT COUNT(*) FROM payment_methods
+              WHERE id NOT IN (\(marks))
+                AND (cashback_points_account_id IN (\(marks)) OR interest_account_id IN (\(marks)))
+              """, arguments: StatementArguments(Array(hidden) + Array(hidden) + Array(hidden)))
+          ?? 0
       }
+      let plans = byKind.total
 
       var attachments = 0
       var bytes: Int64 = 0
@@ -129,7 +168,7 @@ public struct ExportCopyPreviewer: Sendable {
         operations: operations, transfers: transfers, accounts: accounts,
         operationsLeftOut: operationsAll - operations, transfersLeftOut: transfersAll - transfers,
         hiddenAccounts: hidden.count, attachments: attachments, attachmentBytes: bytes,
-        plansLeftOut: plans)
+        plansLeftOut: plans, hiddenPlans: byKind, staysWithoutAccount: withoutAccount)
     }
   }
 }

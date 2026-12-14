@@ -99,11 +99,59 @@ pub struct SyncState {
     /// The names the devices gave themselves, by device id, for the history of a row. Absent in
     /// a state saved before names were kept: it fills from the next file of each device.
     pub(crate) devices: Option<BTreeMap<Text, KnownDevice>>,
+    /// By device id: the lowest sequence of a sealed file of that device that opened with the
+    /// key. A plain file of the device numbered after it is refused (`refuses_plain`).
+    pub(crate) sealed_since: Option<BTreeMap<Text, i64>>,
+    /// By device id: the newest sealed envelope the device said it opens.
+    pub(crate) envelopes: Option<BTreeMap<Text, i64>>,
 }
 
 impl SyncState {
     pub fn new() -> SyncState {
         SyncState::default()
+    }
+
+    /// A sealed file of `device_id` opened with the key: from now on its plain files after
+    /// `sequence` are refused. `opens_envelope` is what the file says the device opens; it is
+    /// heard only here, never from a plain file — anyone with access to the folder can plant one,
+    /// and believing it would switch this device to an envelope an older build can not open.
+    pub fn note_sealed(&mut self, device_id: &str, sequence: i64, opens_envelope: Option<i64>) {
+        let known = self.sealed_since.get_or_insert_with(BTreeMap::new);
+        let entry = known.entry(Text::from(device_id)).or_insert(sequence);
+        *entry = (*entry).min(sequence);
+        if let Some(opens) = opens_envelope {
+            // The highest a device ever said: a build is not taken back.
+            let seen = self.envelopes.get_or_insert_with(BTreeMap::new);
+            let entry = seen.entry(Text::from(device_id)).or_insert(opens);
+            *entry = (*entry).max(opens);
+        }
+    }
+
+    /// Whether a plain file of `device_id` numbered `sequence` can only have been planted: the
+    /// device wrote a sealed file before it.
+    pub fn refuses_plain(&self, device_id: &str, sequence: i64) -> bool {
+        self.sealed_since
+            .as_ref()
+            .and_then(|known| known.get(&Text::from(device_id)))
+            .is_some_and(|first| sequence > *first)
+    }
+
+    /// Whether every other device this one has heard from opens `envelope`: only then may this
+    /// device write it. With nobody heard from yet, no.
+    pub fn every_peer_opens(&self, envelope: i64, own_device_id: &str) -> bool {
+        let peers: BTreeSet<String> = self
+            .files
+            .keys()
+            .filter_map(|name| SyncFormat::parse_file_name(&name.0).map(|(device, _)| device))
+            .filter(|device| !crate::swift_text::equal(device, own_device_id))
+            .collect();
+        if peers.is_empty() {
+            return false;
+        }
+        peers.iter().all(|device| {
+            self.envelopes.as_ref().and_then(|known| known.get(&Text::from(device.as_str()))).copied().unwrap_or(1)
+                >= envelope
+        })
     }
 
     pub fn applied_file_names(&self) -> BTreeSet<String> {
@@ -166,6 +214,8 @@ impl SyncState {
             );
         }
         self.devices = Some(known);
+        // `file.opens_envelope` is not heard here: only a file that opened with the key may say
+        // it (`note_sealed`).
         Ok(touched.into_iter().filter(|key| self.resolve(key) != before.get(key).cloned().flatten()).collect())
     }
 
@@ -319,6 +369,15 @@ impl SyncState {
                 ),
             ));
         }
+        let counts = |map: &BTreeMap<Text, i64>| {
+            JsonValue::Object(map.iter().map(|(id, value)| (id.0.clone(), JsonValue::int(*value))).collect())
+        };
+        if let Some(sealed) = &self.sealed_since {
+            members.push(("sealedSince", counts(sealed)));
+        }
+        if let Some(envelopes) = &self.envelopes {
+            members.push(("envelopes", counts(envelopes)));
+        }
         // Outside strings JSON has no slash, so escaping every one escapes exactly the ones in
         // strings, as `JSONEncoder` does without `.withoutEscapingSlashes`.
         json::compact(&JsonValue::object(members)).replace('/', "\\/")
@@ -412,5 +471,7 @@ fn decode_state(value: &JsonValue) -> Decoded<SyncState> {
             })
         })
         .transpose()?;
-    Ok(SyncState { files, versions, devices })
+    let sealed_since = optional_member(value, "sealedSince")?.map(|map| decode_map(map, decode_int)).transpose()?;
+    let envelopes = optional_member(value, "envelopes")?.map(|map| decode_map(map, decode_int)).transpose()?;
+    Ok(SyncState { files, versions, devices, sealed_since, envelopes })
 }

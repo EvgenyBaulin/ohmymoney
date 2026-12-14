@@ -416,14 +416,21 @@ struct DebtsBoardCard: View {
             .appFont(DebtsType.cardName).foregroundStyle(theme.contentPrimary)
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
-          if DebtPaymentMark.isShown, let stripe = card.stripe {
+          // On the phone the mark stands beside the figure: beside the name it cut the name short.
+          if !phone, DebtPaymentMark.isShown, let stripe = card.stripe {
             DebtStripeSymbol(mark: stripe, key: stripe.debtKey)
           }
           StatusLabel(tone: .neutral, text: t(card.labelKey))
         }
-        Text(verbatim: environment.money.rounded(card.amount, currency: card.currency))
-          .appFont(DebtsType.figure).foregroundStyle(theme.contentPrimary)
-          .lineLimit(1).shrinksToFit(0.5)
+        HStack(spacing: DebtsMetrics.cardIconGap) {
+          Text(verbatim: environment.money.rounded(card.amount, currency: card.currency))
+            .appFont(DebtsType.figure).foregroundStyle(theme.contentPrimary)
+            .lineLimit(1).shrinksToFit(0.5)
+          if phone, DebtPaymentMark.isShown, let stripe = card.stripe {
+            Spacer(minLength: 0)
+            DebtStripeSymbol(mark: stripe, key: stripe.debtKey)
+          }
+        }
         if let percent = card.percent, let paid = card.paid, let total = card.total {
           progress(percent: percent, paid: paid, total: total)
         }
@@ -438,18 +445,13 @@ struct DebtsBoardCard: View {
       .padding(phone ? DebtsMetrics.phoneCardPadding : DebtsMetrics.cardPadding)
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       .debtsCardSurface()
-      .overlay(alignment: .leading) {
-        if DebtPaymentMark.isShown, let stripe = card.stripe {
-          DebtStripeEdge(
-            mark: stripe, padding: phone ? DebtsMetrics.phoneCardPadding : DebtsMetrics.cardPadding)
-        }
-      }
       .contentShape(.rect(cornerRadius: ContentCard.cornerRadius))
     }
     .buttonStyle(.plain)
     .contextMenu {
       if let id = card.debtId {
         Button(t("debts.delete"), role: .destructive) { delete(id) }
+          .requiresWritableBook()
       }
     }
     .accessibilityIdentifier(Self.identifier(of: card.selection))
@@ -554,6 +556,7 @@ private struct PaidShareLayout: Layout {
 /// when the last one goes and the interest the money above saves, and «Открыть лестницу…». On
 /// the phone the whole card opens the ladder and says only the date.
 struct DebtsLadderCardView: View {
+  @Environment(\.layoutIdiom) private var idiom
   @Dependency(\.environment) private var environment
   @Environment(\.appTheme) private var theme
   let ladder: DebtsLadderCard
@@ -587,6 +590,7 @@ struct DebtsLadderCardView: View {
       }
       ForEach(Array(ladder.steps.enumerated()), id: \.element.id) { index, step in
         stepView(index + 1, step)
+          .accessibilityIdentifier("debts.ladder.step.\(index + 1)")
       }
       VStack(alignment: .leading, spacing: DebtsMetrics.resultGap) {
         result(t("ladder.free.label"), freeText)
@@ -631,7 +635,7 @@ struct DebtsLadderCardView: View {
 
   @ViewBuilder
   private func stepView(_ number: Int, _ step: DebtsLadderCard.Step) -> some View {
-    if !phone {
+    if !phone && LayoutIdiom.resolved(idiom) != .pad {
       HStack(spacing: 2) {
         Text(verbatim: String(number))
           .appFont(DebtsType.stepNumber).foregroundStyle(theme.contentPrimary)
@@ -666,7 +670,7 @@ struct DebtsLadderCardView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
       }
       .padding(.horizontal, DebtsMetrics.stepHorizontal)
-      .padding(.vertical, phone ? DebtsMetrics.stepVertical : 8)
+      .padding(.vertical, phone ? DebtsMetrics.stepVertical : DebtsMetrics.padStepVertical)
       .background(theme.fillNeutral, in: .rect(cornerRadius: DebtsMetrics.stepRadius))
       .accessibilityElement(children: .combine)
     }

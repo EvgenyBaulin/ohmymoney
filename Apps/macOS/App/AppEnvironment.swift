@@ -67,7 +67,7 @@ public final class AppEnvironment {
   /// The badges, the days without spending and the settings of the habits
   /// (`Schema/0020_habits.sql`).
   public private(set) var habits: HabitRepository?
-  /// The challenges the owner took on (one setting of the database).
+  /// The challenges the owner took on (the table `challenges`, schema 36).
   public private(set) var challenges: ChallengeRepository?
   /// The settings of the privacy features (`privacy.*` keys of `settings`) and the hidden-account
   /// switch of an account (`Schema/0019_privacy.sql`).
@@ -245,6 +245,15 @@ public final class AppEnvironment {
     }
   }
 
+  /// On-device suggestions for fields the own parser did not find. On by default.
+  public var entryAppleHintsEnabled = AppEnvironment.storedFlag(AppEnvironment.entryAppleHintsKey) {
+    didSet {
+      guard entryAppleHintsEnabled != oldValue else { return }
+      UserDefaults.standard.set(entryAppleHintsEnabled, forKey: Self.entryAppleHintsKey)
+    }
+  }
+
+  nonisolated static let entryAppleHintsKey = "entry.appleIntelligenceHints"
   nonisolated static let entryChipsKey = "entry.chips"
   nonisolated static let entryHistoryHintsKey = "entry.historyHints"
   nonisolated static let entryFirstPurchaseKey = "entry.firstPurchase"
@@ -824,6 +833,7 @@ public final class AppEnvironment {
       Self.entryStyleKey: entryStyle.rawValue,
       Self.entryChipsKey: entryChipsShown ? "1" : "0",
       Self.entryHistoryHintsKey: entryHistoryHintsShown ? "1" : "0",
+      Self.entryAppleHintsKey: entryAppleHintsEnabled ? "1" : "0",
       Self.entryFirstPurchaseKey: entryFirstPurchase.rawValue,
       Self.overviewTilesKey: OverviewTiles.encode(overviewTiles),
       Self.overviewLayoutKey: overviewLayout.encode(),

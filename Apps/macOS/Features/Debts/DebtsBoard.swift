@@ -65,6 +65,7 @@ enum DebtsMetrics {
   /// circle 10 from the words.
   static let stepHorizontal: CGFloat = 10
   static let stepVertical: CGFloat = 5
+  static let padStepVertical: CGFloat = 8  // Figma 303:87583
   static let stepRadius: CGFloat = 8
   static let stepNumber: CGFloat = 22
   static let stepGap: CGFloat = 10

@@ -9,17 +9,25 @@ import Testing
 // Synthetic data only.
 
 /// AES-256-GCM as the app's cipher does it, so the files in these tests are the real sealed
-/// files.
+/// files — with the file's name as associated data too, since devices of this build bind their
+/// journal files to their names once each has heard the other.
 private struct TestCipher: ArchiveCipher {
   func seal(plaintext: Data, key: Data, nonce: Data) throws -> Data {
-    let box = try AES.GCM.seal(
-      plaintext, using: SymmetricKey(data: key), nonce: AES.GCM.Nonce(data: nonce))
-    return box.ciphertext + box.tag
+    try seal(plaintext: plaintext, key: key, nonce: nonce, authenticating: Data())
   }
   func open(sealed: Data, key: Data, nonce: Data) throws -> Data {
+    try open(sealed: sealed, key: key, nonce: nonce, authenticating: Data())
+  }
+  func seal(plaintext: Data, key: Data, nonce: Data, authenticating aad: Data) throws -> Data {
+    let box = try AES.GCM.seal(
+      plaintext, using: SymmetricKey(data: key), nonce: AES.GCM.Nonce(data: nonce),
+      authenticating: aad)
+    return box.ciphertext + box.tag
+  }
+  func open(sealed: Data, key: Data, nonce: Data, authenticating aad: Data) throws -> Data {
     let box = try AES.GCM.SealedBox(
       nonce: AES.GCM.Nonce(data: nonce), ciphertext: sealed.dropLast(16), tag: sealed.suffix(16))
-    return try AES.GCM.open(box, using: SymmetricKey(data: key))
+    return try AES.GCM.open(box, using: SymmetricKey(data: key), authenticating: aad)
   }
 }
 

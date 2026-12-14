@@ -690,6 +690,7 @@ struct PendingMigrationsTests {
           "0033_transfer_and_reconciliation_time_zone",
           "0034_expected_income_dues",
           "0035_points_scope",
+          "0036_challenges_and_import_status_changes",
         ])
     // Asking leaves the folder as it was: no log is left for the next file of that name.
     #expect(try FileManager.default.contentsOfDirectory(atPath: folder).sorted() == files)
@@ -857,6 +858,7 @@ struct MigrationDryRunTests {
           "0033_transfer_and_reconciliation_time_zone",
           "0034_expected_income_dues",
           "0035_points_scope",
+          "0036_challenges_and_import_status_changes",
         ])
   }
 

@@ -55792,6 +55792,579 @@
         }
       }
     },
+    "form.template.propertyTax": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قالب: ضريبة الممتلكات حتى 1 ديسمبر"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şablon: əmlak vergisi 1 dekabra qədər"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаблон: падатак на маёмасць да 1 снежня"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šablona: daň z nemovitosti do 1. prosince"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorlage: Grundsteuer bis 1. Dezember"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template: property tax by 1 December"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plantilla: impuesto sobre bienes inmuebles antes del 1 de diciembre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle : taxe foncière au plus tard le 1er décembre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תבנית: מס רכוש עד 1 בדצמבר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टेम्पलेट: संपत्ति कर 1 दिसंबर तक"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ձևանմուշ՝ գույքահարկ մինչև դեկտեմբերի 1-ը"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Templat: pajak properti sebelum 1 Desember"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modello: imposta sulla proprietà entro il 1° dicembre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テンプレート：固定資産税（12月1日まで）"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შაბლონი: ქონების გადასახადი 1 დეკემბრამდე"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Үлгі: мүлік салығы 1 желтоқсанға дейін"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "템플릿: 재산세 (12월 1일까지)"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Үлгү: мүлк салыгы 1-декабрга чейин"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sjabloon: onroerendezaakbelasting vóór 1 december"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szablon: podatek od nieruchomości do 1 grudnia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelo: IPTU até 1º de dezembro"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelo: IMI até 1 de dezembro"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаблон: налог на имущество к 1 декабря"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаблон: андоз аз амвол то 1 декабр"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เทมเพลต: ภาษีทรัพย์สินภายในวันที่ 1 ธันวาคม"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şablon: emlak vergisi, 1 Aralık’a kadar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаблон: податок на майно до 1 грудня"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shablon: mulk solig‘i 1 dekabrgacha"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mẫu: thuế bất động sản trước ngày 1 tháng 12"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模板：房产税（每年 12 月 1 日前）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範本：房產稅（每年 12 月 1 日前）"
+          }
+        }
+      }
+    },
+    "form.template.propertyTax.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستحق كل عام حتى 1 ديسمبر. أدخل المبلغ من الإشعار — الضريبة لا تُحسب هنا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hər il 1 dekabra qədər ödənilir. Bildirişdəki məbləği daxil edin — vergi burada hesablanmır."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шчогод да 1 снежня. Увядзіце суму з паведамлення — падатак тут не разлічваецца."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Každoročně do 1. prosince. Zadejte částku z oznámení — daň se zde nepočítá."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jährlich fällig bis 1. Dezember. Tragen Sie den Betrag aus dem Bescheid ein — die Steuer wird hier nicht berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due every year by 1 December. Enter the amount from your notice — the tax is not calculated here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se paga cada año antes del 1 de diciembre. Introduzca el importe de la notificación; el impuesto no se calcula aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À payer chaque année avant le 1er décembre. Saisissez le montant de l’avis ; l’impôt n’est pas calculé ici."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משולם מדי שנה עד 1 בדצמבר. הזינו את הסכום מההודעה — המס אינו מחושב כאן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर साल 1 दिसंबर तक देय। नोटिस की रकम दर्ज करें — कर यहाँ नहीं गिना जाता।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Տարին մեկ՝ մինչև դեկտեմբերի 1-ը։ Մուտքագրեք ծանուցագրի գումարը․ հարկը այստեղ չի հաշվարկվում։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibayar setiap tahun sebelum 1 Desember. Masukkan jumlah dari surat pemberitahuan — pajak tidak dihitung di sini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dovuta ogni anno entro il 1° dicembre. Inserisci l’importo dell’avviso: l’imposta non viene calcolata qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎年12月1日までに支払い。納税通知書の金額を入力してください。税額はここでは計算されません。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ყოველწლიურად 1 დეკემბრამდე. შეიყვანეთ შეტყობინებაში მითითებული თანხა — გადასახადი აქ არ გამოითვლება."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жыл сайын 1 желтоқсанға дейін төленеді. Хабарламадағы соманы енгізіңіз — салық мұнда есептелмейді."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매년 12월 1일까지 납부합니다. 고지서의 금액을 입력하세요. 세금은 여기서 계산되지 않습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ар жылы 1-декабрга чейин төлөнөт. Билдирүүдөгү суммаңызды киргизиңиз — салык бул жерде эсептелбейт."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elk jaar vóór 1 december verschuldigd. Vul het bedrag van de aanslag in — de belasting wordt hier niet berekend."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Płatny co roku do 1 grudnia. Wpisz kwotę z zawiadomienia — podatek nie jest tu obliczany."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence todo ano até 1º de dezembro. Informe o valor do carnê — o imposto não é calculado aqui."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence todos os anos até 1 de dezembro. Introduza o valor da notificação — o imposto não é calculado aqui."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ежегодно к 1 декабря. Введите сумму из уведомления — налог здесь не рассчитывается."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ҳар сол то 1 декабр пардохта мешавад. Маблағро аз огоҳинома ворид кунед — андоз дар ин ҷо ҳисоб намешавад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ครบกำหนดทุกปีภายในวันที่ 1 ธันวาคม กรอกจำนวนเงินจากใบแจ้ง — ระบบไม่คำนวณภาษีในที่นี้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yıl 1 Aralık’a kadar ödenir. Tebligattaki tutarı girin; vergi burada hesaplanmaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щороку до 1 грудня. Введіть суму з повідомлення — податок тут не обчислюється."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har yili 1 dekabrgacha to‘lanadi. Xabarnomadagi summani kiriting — soliq bu yerda hisoblanmaydi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phải nộp hằng năm trước ngày 1 tháng 12. Nhập số tiền trong thông báo — thuế không được tính ở đây."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每年 12 月 1 日前到期。请输入通知书上的金额 — 此处不计算税额。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每年 12 月 1 日前到期。請輸入通知書上的金額 — 此處不計算稅額。"
+          }
+        }
+      }
+    },
+    "form.template.propertyTax.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضريبة الممتلكات"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Əmlak vergisi"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Падатак на маёмасць"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daň z nemovitosti"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundsteuer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Property tax"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impuesto sobre bienes inmuebles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taxe foncière"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מס רכוש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संपत्ति कर"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Գույքահարկ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pajak properti"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imposta sulla proprietà"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定資産税"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ქონების გადასახადი"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мүлік салығы"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재산세"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мүлк салыгы"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onroerendezaakbelasting"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podatek od nieruchomości"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPTU"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IMI"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налог на имущество"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Андоз аз амвол"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษีทรัพย์สิน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emlak vergisi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Податок на майно"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulk solig‘i"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thuế bất động sản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房产税"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房產稅"
+          }
+        }
+      }
+    },
     "form.toAccount": {
       "comment": "Translation not verified by a native speaker.",
       "extractionState": "manual",

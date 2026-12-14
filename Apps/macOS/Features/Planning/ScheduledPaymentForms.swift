@@ -27,6 +27,14 @@ struct ScheduledPaymentForm: View {
   @State private var loaded = false
   /// The owner picked the currency: an account chosen after it does not change it.
   @State private var currencyChosen = false
+  @State private var usingPropertyTaxTemplate = false
+  /// «Сумма «около N»» of a bill — a utility bill that is never the same twice: the terms the
+  /// payment had when the form opened, and what the form would make of them. The terms are kept
+  /// apart from the payment (`subscription_terms`), as for a subscription, whose own sheet edits
+  /// them; a charge outside the band is a line of «Стоит посмотреть» (`FloatingAmount.notices`).
+  @State private var storedTerms: SubscriptionTerms?
+  @State private var floating = FloatingChoice()
+  @Dependency(\.store) private var store
 
   var body: some View {
     let choices = PlanningChoices(compute, environment)
@@ -34,6 +42,20 @@ struct ScheduledPaymentForm: View {
       Text(verbatim: t(original == nil ? "form.payment.new" : "form.payment.edit"))
         .appFont(.headline)
       Form {
+        if original == nil, draft.payment.kind == .bill {
+          Button(t("form.template.propertyTax")) {
+            draft = ScheduledPaymentDraft(
+              opening: ScheduledPaymentTemplates.propertyTax(
+                name: t("form.template.propertyTax.name"), today: environment.today,
+                prefilling: draft.payment))
+            currencyChosen = true
+            usingPropertyTaxTemplate = true
+          }
+          if usingPropertyTaxTemplate {
+            Text(verbatim: t("form.template.propertyTax.hint"))
+              .appFont(.caption).secondaryInk()
+          }
+        }
         TextField(t("form.name"), text: $draft.payment.name)
         PlanningNamesakeNotice(
           kind: .scheduledPayment, id: draft.payment.id,
@@ -178,6 +200,23 @@ struct ScheduledPaymentForm: View {
             }
           }
         }
+        if draft.payment.kind == .bill {
+          Section {
+            Toggle(subscriptions("subs.terms.floating"), isOn: $floating.isOn)
+              .accessibilityIdentifier("form.floating")
+            if floating.isOn {
+              Toggle(subscriptions("subs.terms.toleranceAuto"), isOn: $floating.fromHistory)
+              if !floating.fromHistory {
+                Stepper(value: $floating.percent, in: 1...100, step: 1) {
+                  Text(
+                    verbatim: SubscriptionsText.f(
+                      "subs.terms.tolerance", environment,
+                      SubscriptionsText.wholePercent(floating.percent, environment)))
+                }
+              }
+            }
+          }
+        }
         if draft.payment.kind == .subscription {
           Section {
             Toggle(
@@ -214,8 +253,14 @@ struct ScheduledPaymentForm: View {
       .formStyle(.grouped)
       FormButtons(title: environment.language("action.save"), enabled: issue(choices) == nil) {
         guard let dependencies else { return false }
-        return PlanningActions(dependencies).save(
-          draft.saved(original: original, today: environment.today), previous: original)
+        let saved = draft.saved(original: original, today: environment.today)
+        guard PlanningActions(dependencies).save(saved, previous: original) else { return false }
+        // The band of a bill is its terms, a write of its own (a second step of ⌘Z), only when
+        // it changed.
+        if let terms = floating.terms(for: saved, stored: storedTerms) {
+          _ = store.saveSubscriptionTerms(terms)
+        }
+        return true
       }
     }
     .padding(20)
@@ -231,8 +276,12 @@ struct ScheduledPaymentForm: View {
       // A payment saved, or one a candidate filled in, has its currency already; one started
       // from an account's screen has the account's, which another account picked moves.
       currencyChosen = start != nil && startCurrencyChosen
+      storedTerms = compute.wholeSnapshot?.dataset.subscriptions.terms(of: opened.id)
+      floating = FloatingChoice(storedTerms)
     }
   }
+
+  private func subscriptions(_ key: String) -> String { SubscriptionsText.t(key, environment) }
 
   /// Today's rates of the pipeline, rubles for one unit.
   private var rubPerUnit: [CurrencyCode: Decimal] { compute.snapshot?.context.rubPerUnit ?? [:] }
@@ -480,7 +529,40 @@ struct ScheduledPaymentForm: View {
       set: { value.wrappedValue = environment.calendar.day(of: $0) })
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
+}
+
+// MARK: - «Около N» of a bill
+
+/// «Сумма «около N»» in the form of a bill: on or off, the tolerance from the history of charges or
+/// the owner's own ±N %. What it makes of the terms the payment had is all `terms(for:stored:)`
+/// decides, so a test reads it without the sheet.
+struct FloatingChoice: Equatable {
+  var isOn = false
+  var fromHistory = true
+  var percent = FloatingAmount.defaultTolerancePercent
+
+  init() {}
+
+  init(_ stored: SubscriptionTerms?) {
+    isOn = stored?.floating ?? false
+    fromHistory = stored?.tolerancePercent == nil
+    percent = stored?.tolerancePercent ?? FloatingAmount.defaultTolerancePercent
+  }
+
+  /// The terms to write for `payment` once it is saved, or `nil` when nothing is to be written:
+  /// the payment is not a bill (a subscription's terms are its own sheet's), or the choice is what
+  /// is stored. Every other field of stored terms stays as it was.
+  func terms(for payment: ScheduledPayment, stored: SubscriptionTerms?) -> SubscriptionTerms? {
+    guard payment.kind == .bill else { return nil }
+    var terms = stored ?? SubscriptionTerms(paymentId: payment.id)
+    terms.floating = isOn
+    terms.tolerancePercent = isOn && !fromHistory ? min(100, max(1, percent)) : nil
+    if let stored {
+      return terms == stored ? nil : terms
+    }
+    return isOn ? terms : nil
+  }
 }
 
 // MARK: - Mark as paid
@@ -672,7 +754,7 @@ struct MarkAsPaidForm: View {
       currency.code)
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// What «Списано со счёта» of a form is worked out from: a change of any of them works it out
@@ -909,16 +991,16 @@ enum FormAccounts {
     }
     AppEnvironment.applyRate(to: &draft, from: table, calendar: calendar)
     let day = calendar.day(of: moment)
-    let figure = AccountRules.prefillLeg(
+    let estimate = AccountChargeEstimate.make(
       amount: amount, currency: currency, rate: draft.rate, day: day, account: account,
-      rates: dayRates(table))
+      rates: dayRates(table), ownRateIsProvisional: draft.rateProvisional,
+      targetRateIsProvisional: table.resolve(leg, on: day)?.isProvisional)
+    let figure = estimate?.amount
     // Either rate the figure goes through may be a guess the bank will refine: the operation's
     // own, or the one of the account's currency.
-    let ownIsProvisional = currency != .rub && draft.rateProvisional
-    let legIsProvisional = leg != .rub && (table.resolve(leg, on: day)?.isProvisional ?? true)
     return Charge(
       currency: leg, amount: figure,
-      provisional: figure != nil && (ownIsProvisional || legIsProvisional),
+      provisional: estimate?.isApproximate ?? false,
       basis: Basis(amount: amount, currency: currency, day: day, account: account.id))
   }
 
@@ -1124,7 +1206,7 @@ struct ChargeRow: View {
         }
       }
       if charge.provisional {
-        note("entry.accountCharge.provisional", symbol: "hourglass")
+        note("entry.rate.approximate", symbol: "approximately.equal")
           .help(t("entry.accountCharge.provisionalHelp"))
       }
       if charge.needsCheck {

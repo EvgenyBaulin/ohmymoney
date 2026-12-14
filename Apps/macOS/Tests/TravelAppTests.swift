@@ -147,7 +147,8 @@ final class TravelAppTests: XCTestCase {
   func testEveryKeyOfTheTableIsThereInBothLanguages() throws {
     let keys = [
       "travel.mode.title", "travel.mode.currency", "travel.mode.budget", "travel.mode.off",
-      "travel.day.left", "travel.day.over", "travel.day.exhausted", "travel.welcome.title",
+      "travel.day.left", "travel.day.over", "travel.day.exhausted", "travel.day.notStarted",
+      "travel.welcome.title",
       "travel.welcome.body", "travel.welcome.summary", "travel.welcome.extend",
       "travel.welcome.close", "travel.extend.title", "travel.extend.until",
       "travel.extend.confirm", "travel.summary.title", "travel.summary.missing",

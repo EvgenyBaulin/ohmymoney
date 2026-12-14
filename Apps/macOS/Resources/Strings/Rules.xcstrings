@@ -30217,6 +30217,197 @@
         }
       }
     },
+    "rules.problem.impossibleAmount": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد مبلغ صالح يحقق شرط المبلغ في هذه القاعدة."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu qaydanın məbləğ şərtini heç bir düzgün məbləğ ödəyə bilmir."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ніводная дапушчальная сума не адпавядае ўмове сумы ў гэтым правіле."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádná platná částka nemůže splnit podmínku částky tohoto pravidla."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein gültiger Betrag kann die Betragsbedingung dieser Regel erfüllen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No valid amount can satisfy this rule’s amount condition."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún importe válido puede cumplir la condición de importe de esta regla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun montant valide ne peut satisfaire la condition de montant de cette règle."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אף סכום תקין אינו יכול לעמוד בתנאי הסכום של הכלל הזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई भी वैध रकम इस नियम की रकम-शर्त पूरी नहीं कर सकती।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ոչ մի վավեր գումար չի կարող բավարարել այս կանոնի գումարի պայմանը։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada jumlah yang valid yang dapat memenuhi syarat jumlah aturan ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun importo valido può soddisfare la condizione sull’importo di questa regola."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このルールの金額条件を満たす有効な金額はありません。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ვერც ერთი სწორი თანხა ვერ აკმაყოფილებს ამ წესის თანხის პირობას."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бұл ереженің сома шартын ешбір жарамды сома қанағаттандыра алмайды."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 규칙의 금액 조건을 만족하는 유효한 금액이 없습니다."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бул эреженин суммасынын шартын эч бир туура сумма канааттандыра албайт."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen geldig bedrag kan aan de bedragvoorwaarde van deze regel voldoen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żadna prawidłowa kwota nie spełni warunku kwoty tej reguły."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum valor válido pode atender à condição de valor desta regra."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum valor válido pode satisfazer a condição de montante desta regra."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ни одна допустимая сумма не удовлетворяет условию правила."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ҳеҷ маблағи дуруст шарти маблағи ин қоидаро иҷро карда наметавонад."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีจำนวนเงินที่ถูกต้องใดที่ตรงกับเงื่อนไขจำนวนเงินของกฎนี้ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kuralın tutar koşulunu hiçbir geçerli tutar karşılayamaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жодна припустима сума не відповідає умові суми цього правила."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu qoidaning summa shartiga hech qanday to‘g‘ri summa mos kelmaydi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có số tiền hợp lệ nào thỏa điều kiện số tiền của quy tắc này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有任何有效金额能满足此规则的金额条件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有任何有效金額能符合此規則的金額條件。"
+          }
+        }
+      }
+    },
     "rules.problem.mixedKinds": {
       "extractionState": "manual",
       "localizations": {
@@ -31172,6 +31363,197 @@
         }
       }
     },
+    "rules.problem.retiredAccount": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب “%@” مؤرشف أو محذوف. اختر حسابًا نشطًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” hesabı arxivləşdirilib və ya silinib. Aktiv hesab seçin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рахунак “%@” у архіве або выдалены. Выберыце дзеючы рахунак."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Účet „%@“ je archivovaný nebo smazaný. Vyberte aktivní účet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Konto „%@“ ist archiviert oder gelöscht. Wählen Sie ein aktives Konto."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account “%@” is archived or deleted. Choose an active account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cuenta “%@” está archivada o eliminada. Elija una cuenta activa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le compte « %@ » est archivé ou supprimé. Choisissez un compte actif."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החשבון „%@“ הועבר לארכיון או נמחק. בחרו חשבון פעיל."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता “%@” संग्रहीत या हटाया गया है। कोई सक्रिय खाता चुनें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» հաշիվը արխիվացված է կամ ջնջված։ Ընտրեք ակտիվ հաշիվ։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun “%@” diarsipkan atau dihapus. Pilih akun yang aktif."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il conto “%@” è archiviato o eliminato. Scegli un conto attivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "口座「%@」はアーカイブされているか削除されています。有効な口座を選んでください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ანგარიში “%@” დაარქივებულია ან წაშლილია. აირჩიეთ აქტიური ანგარიში."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” шоты мұрағатталған немесе жойылған. Белсенді шотты таңдаңыз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” 계좌가 보관되었거나 삭제되었습니다. 사용 중인 계좌를 고르세요."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” эсеби архивделген же өчүрүлгөн. Иштеп жаткан эсепти тандаңыз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekening “%@” is gearchiveerd of verwijderd. Kies een actieve rekening."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto „%@” jest zarchiwizowane lub usunięte. Wybierz aktywne konto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A conta “%@” está arquivada ou excluída. Escolha uma conta ativa."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A conta “%@” está arquivada ou eliminada. Escolha uma conta ativa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Счёт «%@» в архиве или удалён. Выберите действующий счёт."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ҳисоби “%@” бойгонӣ шуда ё нест карда шудааст. Ҳисоби фаъолро интихоб кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชี “%@” ถูกเก็บถาวรหรือลบแล้ว เลือกบัญชีที่ใช้งานอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” hesabı arşivlenmiş veya silinmiş. Etkin bir hesap seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рахунок “%@” в архіві або видалений. Оберіть чинний рахунок."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” hisobi arxivlangan yoki o‘chirilgan. Faol hisobni tanlang."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản “%@” đã được lưu trữ hoặc xóa. Hãy chọn một tài khoản đang dùng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账户“%@”已归档或已删除。请选择有效账户。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帳戶「%@」已封存或已刪除。請選擇有效帳戶。"
+          }
+        }
+      }
+    },
     "rules.problem.retiredCategory": {
       "extractionState": "manual",
       "localizations": {
@@ -31359,6 +31741,197 @@
           "stringUnit": {
             "state": "translated",
             "value": "類別 «%@» 已封存，無法歸入任何交易。"
+          }
+        }
+      }
+    },
+    "rules.problem.retiredPlace": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان “%@” مؤرشف أو محذوف. اختر مكانًا نشطًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” yeri arxivləşdirilib və ya silinib. Aktiv yer seçin."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Месца “%@” у архіве або выдалена. Выберыце дзейнае месца."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Místo „%@“ je archivované nebo smazané. Vyberte aktivní místo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ort „%@“ ist archiviert oder gelöscht. Wählen Sie einen aktiven Ort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place “%@” is archived or deleted. Choose an active place."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El lugar “%@” está archivado o eliminado. Elija un lugar activo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le lieu « %@ » est archivé ou supprimé. Choisissez un lieu actif."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקום „%@“ הועבר לארכיון או נמחק. בחרו מקום פעיל."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्थान “%@” संग्रहीत या हटाया गया है। कोई सक्रिय स्थान चुनें।"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» վայրը արխիվացված է կամ ջնջված։ Ընտրեք ակտիվ վայր։"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempat “%@” diarsipkan atau dihapus. Pilih tempat yang aktif."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il luogo “%@” è archiviato o eliminato. Scegli un luogo attivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所「%@」はアーカイブされているか削除されています。有効な場所を選んでください。"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ადგილი “%@” დაარქივებულია ან წაშლილია. აირჩიეთ აქტიური ადგილი."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” орны мұрағатталған немесе жойылған. Белсенді орынды таңдаңыз."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” 장소가 보관되었거나 삭제되었습니다. 사용 중인 장소를 고르세요."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” жери архивделген же өчүрүлгөн. Иштеп жаткан жерди тандаңыз."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaats “%@” is gearchiveerd of verwijderd. Kies een actieve plaats."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce „%@” jest zarchiwizowane lub usunięte. Wybierz aktywne miejsce."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O local “%@” está arquivado ou excluído. Escolha um local ativo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O local “%@” está arquivado ou eliminado. Escolha um local ativo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Место «%@» в архиве или удалено. Выберите действующее место."
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ҷои “%@” бойгонӣ шуда ё нест карда шудааст. Ҷойи фаъолро интихоб кунед."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สถานที่ “%@” ถูกเก็บถาวรหรือลบแล้ว เลือกสถานที่ที่ใช้งานอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” yeri arşivlenmiş veya silinmiş. Etkin bir yer seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Місце “%@” в архіві або видалене. Оберіть чинне місце."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” joyi arxivlangan yoki o‘chirilgan. Faol joyni tanlang."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Địa điểm “%@” đã được lưu trữ hoặc xóa. Hãy chọn một địa điểm đang dùng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地点“%@”已归档或已删除。请选择有效地点。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地點「%@」已封存或已刪除。請選擇有效地點。"
           }
         }
       }

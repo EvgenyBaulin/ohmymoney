@@ -36,10 +36,9 @@ import Foundation
 ///     the amount, otherwise "кофе 12.09" would have no amount at all. A day the calendar does not have — «31.09»,
 ///     29 February of a common year — is taken as the date all the same and reported
 ///     (`dateProblem`): the line is refused with the reason instead of saving it as a number;
-///  7. **amount** — the longest run of neighbouring unclaimed words that evaluates as an
-///     expression; runs are tried left to right, so the first number of the line wins —
-///     unless it is a count or a day ("2 шт", "3 ночи", "к 8 марта") and another number is
-///     there. A "+" in front of it ("кэшбэк +250") is the sign of income when nothing else
+///  7. **amount** — a price, including a formula or a spelled-out cardinal. Identifiers,
+///     phones, card tails, times, percentages, counts and ancillary charges stay in the note.
+///     Currency-marked candidates win; otherwise the first remaining number wins. A "+" in front of it ("кэшбэк +250") is the sign of income when nothing else
 ///     named the kind. A word that multiplies with a glued `x` («250x2») is the amount only
 ///     when no other number is left: «доска 20x30 1500» costs 1 500;
 ///  8. **note** — everything left, joined by single spaces.
@@ -212,6 +211,7 @@ private struct ParseSession {
     readReturnSender()
     readSelfEmployed()
     readGoalAndDebt()
+    readBillPayer()
     readPeople()
     readWeekday()
     readMarkedPlace()
@@ -284,7 +284,7 @@ private struct ParseSession {
   // MARK: - Passes
 
   mutating func readKind() {
-    if let first = words.first, first.amountText.first == "+" {
+    if let first = words.first, first.amountText.first == "+", !nonPriceNumbers().contains(0) {
       result.kind = .income
       if first.amountText == "+" {
         claim(0, as: .kind, text: first.original)
@@ -319,7 +319,7 @@ private struct ParseSession {
   /// A refund is the safer temporary record: it reduces this month's spending rather than
   /// inventing income or leaving the returned money counted as another purchase.
   mutating func readReturnSender() {
-    let verbs = ["вернул", "вернула", "вернули", "вернуло", "refunded"]
+    let verbs = ["вернул", "вернула", "вернули", "вернуло", "вернет", "вернут", "refunded"]
     for index in words.indices where !words[index].claimed {
       let count: Int
       var separatedBack: Int?
@@ -1030,8 +1030,30 @@ private struct ParseSession {
     return people.isEmpty ? nil : (people, at)
   }
 
-  /// «за машу», «угостил машу», «пополам с машей», «поровну с машей и петей» (see the type's
-  /// comment).
+  // Claiming the payer first keeps the guest list from changing who paid.
+  mutating func readBillPayer() {
+    guard result.kind == .expense, panelKind == nil || panelKind == .expense,
+      result.goalId == nil, result.debtId == nil
+    else { return }
+    for index in words.indices where !words[index].claimed {
+      var nameAt = index + 1
+      switch words[index].normalized {
+      case "платил", "платила", "оплатил", "оплатила": break
+      case "paid":
+        guard nameAt < words.count, words[nameAt].normalized == "by" else { continue }
+        nameAt += 1
+      default: continue
+      }
+      guard nameAt < words.count, !words[nameAt].claimed,
+        let person = personMatch(at: nameAt)
+      else { continue }
+      result.billPayerId = person.id
+      let phrase = index..<person.range.upperBound
+      claim(phrase, as: .person, text: marked(phrase))
+      return
+    }
+  }
+
   mutating func readPayingFor() {
     guard result.transfer == nil, result.kind == .expense,
       panelKind == nil || panelKind == .expense, result.goalId == nil, result.debtId == nil
@@ -1491,10 +1513,32 @@ private struct ParseSession {
         return
       }
     }
+    // A named abbreviated month is unambiguous, including a date later this year.
+    let months = [
+      "янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек",
+    ]
+    for index in words.indices where index + 1 < words.count {
+      guard !words[index].claimed, !words[index + 1].claimed,
+        let day = Int(words[index].normalized), (1...31).contains(day),
+        let month = months.firstIndex(of: words[index + 1].normalized)
+      else { continue }
+      if let reading = reading(
+        year: today.year, month: month + 1, day: day,
+        written: marked(index..<(index + 2)))
+      {
+        switch reading {
+        case .day(let day): result.date = day
+        case .problem(let problem): result.dateProblem = problem
+        }
+        claim(index..<(index + 2), as: .date)
+        return
+      }
+    }
     // Gathered once: asking per word would walk the whole line for every word of it. A count
     // or a day of the month («2 шт», «к 8 марта») is no amount while another number is there,
     // so it leaves none behind a day-shaped number: «круассаны 2 шт 3.10» costs 3.10.
-    let amounts = amountCandidates().filter { !isCountOrDay($0) }
+    let nonPrices = nonPriceNumbers()
+    let amounts = amountCandidates().filter { !isCountOrDay($0) && !nonPrices.contains($0) }
     for index in words.indices where !words[index].claimed {
       let allowDayMonth = amounts.contains { $0 != index }
       guard
@@ -1513,7 +1557,9 @@ private struct ParseSession {
 
   mutating func readAmount() {
     guard result.amount == nil else { return }
-    let aside = countsAndDays()
+    readWrittenAmount()
+    if result.amount != nil { return }
+    let aside = countsAndDays().union(nonPriceNumbers())
     // A word multiplied with a glued `x` — «250x2» — is the amount only when no other number
     // is left to be it: «доска 20x30 1500» is a board of 20 by 30 that costs 1 500.
     let plainNumberLeft = words.indices.contains { index in
@@ -1525,6 +1571,7 @@ private struct ParseSession {
       !words[index].claimed && isAmountish(words[index]) && !aside.contains(index)
         && !(plainNumberLeft && ExpressionLexer.hasGluedTimes(words[index].amountText))
     }
+    var runs: [ClosedRange<Int>] = []
     var index = 0
     while index < words.count {
       guard readable(index) else {
@@ -1532,11 +1579,189 @@ private struct ParseSession {
         continue
       }
       var end = index
-      while end + 1 < words.count, readable(end + 1) {
+      while end + 1 < words.count, readable(end + 1),
+        !currencyBoundary(at: end, prefix: false), !currencyBoundary(at: end + 1, prefix: true)
+      {
         end += 1
       }
-      if readAmount(in: index...end) { return }
+      runs.append(index...end)
       index = end + 1
+    }
+    runs.sort { currencyMarked($0) && !currencyMarked($1) }
+    for run in runs {
+      if readAmount(in: run) { return }
+    }
+  }
+
+  private func isThousandWord(_ word: String) -> Bool {
+    lexicon.isThousand(word) || ["thousand", "тыс", "тысяча", "тысячи", "тысяч"].contains(word)
+  }
+
+  /// A glued currency closes ("275₽ 450") or opens ("125 $275") a price, while
+  /// grouped digits inside it ("$1 250" / "1 250₽") remain one amount.
+  private func currencyBoundary(at index: Int, prefix: Bool) -> Bool {
+    let raw = TextNormalizer.amountText(words[index].original)
+    return claims.contains { claim in
+      claim.role == .currency && claim.start == words[index].start
+        && (prefix ? raw.hasPrefix(claim.text) : raw.hasSuffix(claim.text))
+    }
+  }
+
+  /// Currency claims retain their source offset even when the currency was glued to a number.
+  private func currencyMarked(_ range: ClosedRange<Int>) -> Bool {
+    claims.contains { claim in
+      guard claim.role == .currency else { return false }
+      return range.contains { words[$0].start == claim.start }
+        || (range.upperBound + 1 < words.count
+          && words[range.upperBound + 1].claimed
+          && words[range.upperBound + 1].start == claim.start)
+        || (range.lowerBound > 0 && words[range.lowerBound - 1].claimed
+          && words[range.lowerBound - 1].start == claim.start)
+    }
+  }
+
+  /// Identifiers and ancillary charges describe the purchase; their digits are not its price.
+  /// Leave them unclaimed so the note still preserves what was typed.
+  private func nonPriceNumbers() -> Set<Int> {
+    let labels: Set<String> = [
+      "phone", "tel", "телефон", "звонок", "заказ", "заказа", "order", "ref", "reference", "номер",
+      "shipment", "ticket", "№", "#", "стол", "table", "маршрут", "route",
+    ]
+    let charges: Set<String> = [
+      "fee", "tip", "discount", "delivery", "tax", "coupon", "cashback", "кэшбэк", "кешбэк",
+      "кэшбек", "кешбек", "paid", "of", "total", "each",
+    ]
+    let candidates = amountCandidates()
+    let countUnits: Set<String> = [
+      "билет", "билета", "билетов", "чашки", "чашек", "порции", "порций", "item", "items",
+    ]
+    var excluded: Set<Int> = []
+    for index in words.indices where !words[index].claimed {
+      let body = words[index].amountText
+      let digits = body.filter(\.isNumber)
+      let cardTail =
+        body.hasPrefix("*") && digits.count == 4
+        && body.allSatisfy { $0.isNumber || $0 == "*" }
+      if cardTail || body.hasPrefix("№") || body.hasPrefix("#")
+        || body.contains("%") || isClockTime(words[index].normalized)
+        || (digits.count >= 10 && digits.count <= 11
+          && body.allSatisfy({ $0.isNumber || "+-()".contains($0) }))
+      {
+        excluded.insert(index)
+      }
+      if index + 1 < words.count,
+        ["%", "percent", "процентов"].contains(words[index + 1].normalized)
+      {
+        excluded.insert(index)
+      }
+      if index + 1 < words.count, countUnits.contains(words[index + 1].normalized),
+        candidates.count > 1
+      {
+        excluded.insert(index)
+      }
+      var phoneDigits = digits.count
+      var phoneEnd = index + 1
+      while ["+7", "+1"].contains(body), phoneEnd < words.count, !words[phoneEnd].claimed,
+        words[phoneEnd].amountText.allSatisfy({ $0.isNumber || "-()".contains($0) })
+      {
+        phoneDigits += words[phoneEnd].amountText.filter(\.isNumber).count
+        phoneEnd += 1
+      }
+      let phonePrefix = ["+7", "+1"].contains(body) && (10...11).contains(phoneDigits)
+      // «телефон 30000» is a phone bought for 30 000: a phone label hides only a number long
+      // enough to be a phone number.
+      var labelled = labels.contains(words[index].normalized)
+      if labelled, Self.phoneLabels.contains(words[index].normalized) {
+        var number = 0
+        var after = index + 1
+        while after < words.count, !words[after].claimed,
+          words[after].amountText.allSatisfy({ $0.isNumber || "+-()".contains($0) }),
+          words[after].amountText.contains(where: \.isNumber)
+        {
+          number += words[after].amountText.filter(\.isNumber).count
+          after += 1
+        }
+        labelled = number >= 7
+      }
+      if labelled || phonePrefix
+        || ((charges.contains(words[index].normalized)
+          || (words[index].normalized == "back" && index > 0
+            && words[index - 1].normalized == "cash"))
+          && candidates.contains { $0 < index && !excluded.contains($0) })
+      {
+        var next = index + 1
+        while next < words.count, !words[next].claimed,
+          words[next].amountText.contains(where: ExpressionLexer.isDigit),
+          words[next].amountText.allSatisfy({ $0.isNumber || "+-().,".contains($0) })
+        {
+          excluded.insert(next)
+          next += 1
+        }
+        if phonePrefix, next > index + 1 { excluded.insert(index) }
+      }
+      // Unit prices behind a count: "2 items at 15 each".
+      if index > 0, ["x", "х"].contains(words[index - 1].normalized) { excluded.insert(index) }
+      if index > 0, words[index - 1].normalized == "at", index + 1 < words.count,
+        words[index + 1].normalized == "each"
+      {
+        excluded.insert(index)
+      }
+    }
+    return excluded
+  }
+
+  private static let phoneLabels: Set<String> = ["phone", "tel", "телефон", "звонок"]
+
+  private static let numberWords: [String: Int] = [
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
+    "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+    "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+    "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+    "seventy": 70, "eighty": 80, "ninety": 90, "ноль": 0, "один": 1,
+    "два": 2, "три": 3, "четыре": 4, "пять": 5, "шесть": 6,
+    "семь": 7, "восемь": 8, "девять": 9, "десять": 10, "одиннадцать": 11,
+    "двенадцать": 12, "тринадцать": 13, "четырнадцать": 14, "пятнадцать": 15, "шестнадцать": 16,
+    "семнадцать": 17, "восемнадцать": 18, "девятнадцать": 19, "двадцать": 20, "тридцать": 30,
+    "сорок": 40, "пятьдесят": 50, "шестьдесят": 60, "семьдесят": 70, "восемьдесят": 80,
+    "девяносто": 90, "сто": 100, "двести": 200, "триста": 300, "четыреста": 400,
+    "пятьсот": 500, "шестьсот": 600, "семьсот": 700, "восемьсот": 800, "девятьсот": 900,
+    "hundred": 100, "одна": 1, "одно": 1, "две": 2,
+  ]
+
+  /// Small cardinal grammar, with descending hundreds/tens/units and thousand groups.
+  private mutating func readWrittenAmount() {
+    guard amountCandidates().subtracting(nonPriceNumbers()).isEmpty else { return }
+    for start in words.indices where !words[start].claimed {
+      var end = start
+      var total = 0
+      var group = 0
+      var previous = 1000
+      while end < words.count, !words[end].claimed {
+        let word = words[end].normalized
+        if isThousandWord(word), group > 0, total == 0 {
+          total = group * 1000
+          group = 0
+          previous = 1000
+        } else if let value = Self.numberWords[word] {
+          if word == "hundred", (1...9).contains(group), previous < 10 {
+            group *= 100
+            previous = 100
+          } else {
+            guard value < previous, value != 100 || group == 0 else { break }
+            group += value
+            previous = value >= 100 ? 100 : (value >= 20 ? 10 : 0)
+          }
+        } else {
+          break
+        }
+        end += 1
+      }
+      guard end > start else { continue }
+      result.amount = Decimal(total + group)
+      result.amountCanonicalText = String(total + group)
+      claim(start..<end, as: .amount)
+      return
     }
   }
 
@@ -1580,7 +1805,7 @@ private struct ParseSession {
   private func amountCandidate(in range: Range<Int>) -> String {
     var candidate = ""
     for index in range {
-      if lexicon.isThousand(words[index].normalized) {
+      if isThousandWord(words[index].normalized) {
         candidate += "k"
       } else {
         if !candidate.isEmpty { candidate += " " }
@@ -1592,44 +1817,58 @@ private struct ParseSession {
 
   private mutating func readAmount(in run: ClosedRange<Int>) -> Bool {
     var refused: [Range<Int>] = []
+    var candidates: [Range<Int>] = []
     for length in stride(from: min(run.count, Self.amountWindow), through: 1, by: -1) {
       for start in run.lowerBound...(run.upperBound - length + 1) {
-        let head = words[start].amountText
-        guard head.contains(where: { ExpressionLexer.isDigit($0) || $0 == "(" }) else { continue }
-        let range = start..<(start + length)
-        guard
-          !refused.contains(where: {
-            $0.lowerBound <= range.lowerBound && range.upperBound <= $0.upperBound
-          })
-        else { continue }
-        let candidate = amountCandidate(in: range)
-        let value: Decimal
-        do {
-          value = try ExpressionEvaluator.evaluate(candidate)
-        } catch {
-          guard let problem = Self.problem(of: error) else {
-            remember(.malformed)
-            continue
-          }
-          remember(problem)
-          refused.append(range)
-          continue
-        }
-        guard value >= 0 else {
-          remember(.negative)
-          refused.append(range)
-          continue
-        }
-        result.amount = value
-        result.amountProblem = nil
-        result.amountCanonicalText = ExpressionEvaluator.canonical(candidate)
-        if ExpressionEvaluator.isFormula(candidate) {
-          result.amountExpression = candidate
-        }
-        if candidate.first == "+" { readSignOfTheAmount() }
-        claim(range, as: .amount, text: lexicon.localized == nil ? candidate : marked(range))
-        return true
+        candidates.append(start..<(start + length))
       }
+    }
+    candidates.sort {
+      currencyMarked($0.lowerBound...($0.upperBound - 1))
+        && !currencyMarked($1.lowerBound...($1.upperBound - 1))
+    }
+    for range in candidates {
+      let start = range.lowerBound
+      let head = words[start].amountText
+      guard head.contains(where: { ExpressionLexer.isDigit($0) || $0 == "(" }) else { continue }
+      guard
+        !refused.contains(where: {
+          $0.lowerBound <= range.lowerBound && range.upperBound <= $0.upperBound
+        })
+      else { continue }
+      let candidate = amountCandidate(in: range)
+      let value: Decimal
+      do {
+        value = try ExpressionEvaluator.evaluate(candidate)
+      } catch {
+        guard let problem = Self.problem(of: error) else {
+          remember(.malformed)
+          continue
+        }
+        remember(problem)
+        refused.append(range)
+        continue
+      }
+      guard value >= 0 else {
+        remember(.negative)
+        refused.append(range)
+        continue
+      }
+      result.amount = value
+      result.amountProblem = nil
+      result.amountCanonicalText = ExpressionEvaluator.canonical(candidate)
+      if ExpressionEvaluator.isFormula(candidate) {
+        result.amountExpression = candidate
+      }
+      if candidate.first == "+",
+        !words[..<start].contains(where: {
+          !$0.claimed && isAmountish($0) && $0.amountText.contains(where: ExpressionLexer.isDigit)
+        })
+      {
+        readSignOfTheAmount()
+      }
+      claim(range, as: .amount, text: lexicon.localized == nil ? candidate : marked(range))
+      return true
     }
     return false
   }
@@ -1687,6 +1926,7 @@ private struct ParseSession {
   private func isAmountish(_ word: InputWord) -> Bool {
     let text = word.amountText
     guard !text.isEmpty else { return false }
+    if isThousandWord(word.normalized) { return true }
     let characters = Array(text)
     return characters.indices.allSatisfy { index in
       let character = characters[index]

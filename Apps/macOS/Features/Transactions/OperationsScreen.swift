@@ -119,9 +119,6 @@ struct OperationsScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       header
-      #if os(iOS)
-        LastRecordLine()
-      #endif
       HStack(spacing: 0) {
         content
           .frame(maxWidth: .infinity, maxHeight: .infinity)

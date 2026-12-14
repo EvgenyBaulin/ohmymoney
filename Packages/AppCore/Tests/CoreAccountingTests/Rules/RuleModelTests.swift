@@ -125,6 +125,58 @@ struct RuleModelTests {
     #expect(problems(book.rule([.kind(.expense), .kind(.expense)], [.setCategory(cafe)])).isEmpty)
   }
 
+  @Test func amountBoundsNeedAtLeastOneRepresentableNonnegativeAmount() {
+    func check(_ conditions: [RuleCondition]) -> [RuleProblem] {
+      problems(book.rule(conditions, [.setQuality(.bad)]))
+    }
+    #expect(check([.amountAbove(AmountE4(raw: .max))]) == [.impossibleAmount])
+    #expect(check([.amountBelow(.zero)]) == [.impossibleAmount])
+    #expect(
+      check([.amountAbove(AmountE4(raw: 10)), .amountBelow(AmountE4(raw: 11))])
+        == [.contradictoryAmounts])
+    #expect(
+      check([
+        .amountAbove(.zero), .amountAbove(AmountE4(raw: 11)),
+        .amountBelow(AmountE4(raw: 12)), .amountBelow(AmountE4(raw: 100)),
+      ])
+        == [.contradictoryAmounts])
+    #expect(check([.amountAbove(AmountE4(raw: 10)), .amountBelow(AmountE4(raw: 12))]).isEmpty)
+    #expect(check([.amountAbove(AmountE4(raw: Int64.max - 1))]).isEmpty)
+    #expect(check([.amountBelow(AmountE4(raw: 1))]).isEmpty)
+  }
+
+  @Test func invalidAmountBoundsDoNotAlsoReportImpossibleAmounts() {
+    let negative = AmountE4(whole: -5)
+    let conditions: [[RuleCondition]] = [
+      [.amountBelow(negative)],
+      [.amountAbove(negative)],
+      [.amountAbove(.zero), .amountBelow(negative)],
+      [.amountAbove(AmountE4(raw: .max)), .amountAbove(negative)],
+    ]
+    for bounds in conditions {
+      #expect(problems(book.rule(bounds, [.setQuality(.bad)])) == [.negativeAmount])
+    }
+  }
+
+  @Test func archivedPlacesAndAccountsAreSaveProblemsWhenLiveReferencesAreKnown() {
+    let place = UUID()
+    let account = UUID()
+    let rule = book.rule([.place(place), .account(account)], [.setPlace(place)])
+    #expect(
+      RuleValidator.problems(of: rule, tree: book.tree, live: RuleLiveReferences())
+        == [.retiredPlace(place), .retiredAccount(account)])
+    #expect(
+      RuleValidator.problems(
+        of: rule, tree: book.tree,
+        live: RuleLiveReferences(places: [place], accounts: [account])
+      ).isEmpty)
+    #expect(RuleValidator.problems(of: rule, tree: book.tree).isEmpty)
+    #expect(
+      RuleValidator.problems(
+        of: book.rule([.kind(.expense)], [.setPlace(place)]), tree: book.tree,
+        live: RuleLiveReferences()) == [.retiredPlace(place)])
+  }
+
   @Test func kindsOfCategoriesMustAgree() {
     let mixed = book.rule([.category(book.cafe.id)], [.setCategory(book.salary.id)])
     #expect(problems(mixed) == [.mixedCategoryKinds])

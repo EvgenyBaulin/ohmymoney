@@ -2,7 +2,7 @@ import AppCore
 import SwiftUI
 
 /// «Счета»: the list of banks, accounts and groups of the Mac sidebar, and the screen of what
-/// is chosen. A phone pushes the screen; a regular-width window shows two columns.
+/// is chosen. A phone pushes the screen; a regular-width window shows the cards of the design.
 struct AccountsTab<Entry: View>: View {
   let deps: AppDependencies
   /// Where a request for an account or a group, from any screen, lands.
@@ -12,12 +12,24 @@ struct AccountsTab<Entry: View>: View {
 
   @Environment(\.appTheme) private var theme
   @Environment(\.horizontalSizeClass) private var sizeClass
-  @State private var visibility: NavigationSplitViewVisibility = .all
   @State private var model = AccountsSidebarModel()
   @State private var selection: SidebarItem = .allAccounts
   @State private var shown: SidebarItem?
 
   private var environment: AppEnvironment { deps.environment }
+
+  /// A tap on a card opens that screen, also when it is the one chosen before.
+  private var openingSelection: Binding<SidebarItem> {
+    Binding(
+      get: { selection },
+      set: {
+        selection = $0; shown = $0
+      })
+  }
+
+  private var showsDetail: Binding<Bool> {
+    Binding(get: { shown != nil }, set: { if !$0 { shown = nil } })
+  }
 
   init(
     deps: AppDependencies, router: PhoneRouter, actions: OperationActions,
@@ -32,40 +44,26 @@ struct AccountsTab<Entry: View>: View {
   var body: some View {
     Group {
       if sizeClass == .regular {
-        // Two columns of our own: the system split view's toggle hung past the left edge. A
-        // navigation stack extends under the safe area at the side, so the columns are held to
-        // what the reader sees: the part of the window inside the safe area.
+        // The tablet shows the cards of the design (two columns in a wide window, one in a narrow
+        // one); a card opens the screen of its account or group, pushed over them. A navigation
+        // stack extends under the safe area at the side, so it is held to what the reader sees:
+        // the part of the window inside the safe area.
         GeometryReader { proxy in
-          HStack(spacing: 0) {
-            if visibility != .detailOnly {
-              NavigationStack { sidebar }
-                .frame(width: CGFloat(PadLayout.sidebarWidth))
-              Divider()
+          NavigationStack {
+            PhoneContent(deps: deps, actions: actions) {
+              if environment.state == .ready {
+                AccountCardsSection(model: model, selection: openingSelection, pad: true)
+                  .accountsSidebarPresentations(model, selection: openingSelection)
+              }
+            } entry: {
+              entry
             }
-            NavigationStack {
-              accountContent
-                .toolbar {
-                  ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                      visibility = visibility == .detailOnly ? .all : .detailOnly
-                    } label: {
-                      Image(systemName: "sidebar.left")
-                        .frame(width: 44, height: 44)
-                    }
-                    .accessibilityLabel(
-                      Text(
-                        verbatim: environment.language(
-                          "accounts.section.accounts", table: "Accounts")
-                      )
-                    )
-                    .accessibilityIdentifier("accounts.toggleSidebar")
-                  }
-                }
-            }
-            // A navigation stack draws under the safe area at its edge and its list lays rows
-            // across it: the stack stops where the reader's room does.
-            .padding(.trailing, proxy.safeAreaInsets.trailing)
+            .navigationTitle(environment.language("accounts.section.accounts", table: "Accounts"))
+            .navigationBarTitleDisplayMode(.inline)
+            .phoneToolbar(deps: deps, router: router)
+            .navigationDestination(isPresented: showsDetail) { accountContent }
           }
+          .padding(.trailing, proxy.safeAreaInsets.trailing)
           .frame(width: proxy.size.width, height: proxy.size.height)
         }
       } else {

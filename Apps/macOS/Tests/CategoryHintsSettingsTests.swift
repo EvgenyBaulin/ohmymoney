@@ -49,6 +49,40 @@ final class CategoryHintsSettingsTests: XCTestCase {
     }
   }
 
+  func testTheTimelineStartsAtZeroAcrossYearsAndKeepsMissingMonths() {
+    let months = [
+      PrequentialEvaluation.Month(
+        month: MonthKey(year: 2027, month: 3), asked: 10, accuracyBp: 9000, historyBp: 7000),
+      PrequentialEvaluation.Month(
+        month: MonthKey(year: 2026, month: 12), asked: 10, accuracyBp: 8000, historyBp: 6000),
+    ]
+    let timeline = ModelAccuracyTimeline(months: months)
+    XCTAssertEqual(timeline.domain, 0...3)
+    XCTAssertEqual(months.map { timeline.position($0.month) }, [3, 0])
+    let series = ModelAccuracyChart.series(months, AppEnvironment())
+    XCTAssertEqual(series[0].points.map(\.x), [3, 0])
+    XCTAssertTrue(series.flatMap(\.points).allSatisfy { timeline.domain.contains($0.x) })
+    XCTAssertEqual(ModelAccuracyTimeline(months: []).domain, 0...1)
+    XCTAssertEqual(ModelAccuracyTimeline(months: [months[0]]).domain, 0...1)
+  }
+
+  /// Nothing is «0 KB» in the language of the app, as a kilobyte is written there — neither
+  /// «Zero KB» nor «0 bytes» — and a few bytes are a kilobyte, not bytes.
+  func testAttachmentByteSizesFollowTheAppLanguageAndNeverSpellOutZero() {
+    func plain(_ text: String) -> String {
+      text.replacingOccurrences(of: "\u{00A0}", with: " ")
+        .replacingOccurrences(of: "\u{202F}", with: " ")
+    }
+    for (code, unit, bytesWord) in [("ru", "кБ", "байт"), ("en", "kB", "byte")] {
+      let locale = Locale(identifier: code)
+      XCTAssertEqual(plain(AttachmentsText.size(0, locale: locale)), "0 \(unit)")
+      XCTAssertEqual(plain(AttachmentsText.size(400, locale: locale)), "1 \(unit)")
+      XCTAssertEqual(plain(AttachmentsText.size(1000, locale: locale)), "1 \(unit)")
+      XCTAssertFalse(AttachmentsText.size(999, locale: locale).contains(bytesWord))
+      XCTAssertTrue(AttachmentsText.size(2_000_000, locale: locale).hasPrefix("2"))
+    }
+  }
+
   func testTheGraphHasTwoNamedDistinguishableIntegerSeriesAndKeepsMonthGaps() {
     let months = [
       PrequentialEvaluation.Month(

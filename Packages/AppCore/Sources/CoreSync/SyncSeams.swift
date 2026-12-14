@@ -38,6 +38,12 @@ public struct SyncReport: Hashable, Sendable {
   public var recordsChanged = 0
   public var conflictsOpen = 0
 
+  /// Plain files refused because their device already writes sealed ones (`SyncOutcome` logs
+  /// them as `plain`).
+  public var plainRefused: Int {
+    filesRefused.values.filter { $0 == .plainAfterSealed }.count
+  }
+
   /// `key=value` pairs for the log, nothing else.
   public var logPairs: [(String, Int)] {
     [
@@ -64,19 +70,44 @@ public struct SyncRun: Sendable {
     var state = try store.load()
     var report = SyncReport()
     var touched = Set<RecordKey>()
-    for name in try folder.listNames().sorted() {
-      guard SyncFormat.parse(fileName: name) != nil else { continue }
-      let bytes = try folder.read(name: name)
+    func take(_ name: String, _ bytes: Data, sealed: Bool) throws {
       do {
-        let file = try JournalCoder.decode(bytes, codec: codec)
         let wasApplied = state.isApplied(name: name)
+        if !sealed, !wasApplied,
+          let parsed = SyncFormat.parse(fileName: name),
+          state.refusesPlain(deviceId: parsed.deviceId, sequence: parsed.sequence)
+        {
+          throw SyncError.plainAfterSealed
+        }
+        let file = try JournalCoder.decode(bytes, codec: codec, name: name)
         touched.formUnion(try state.ingest(file, name: name, bytes: bytes))
+        // Only a file that opened with the key proves the device seals, and only such a file
+        // says what it opens: a planted file that merely starts with the magic shuts nothing
+        // out, and a plain one switches nobody to a newer envelope.
+        if sealed {
+          state.noteSealed(
+            deviceId: file.deviceId, sequence: file.sequence, opensEnvelope: file.opensEnvelope)
+        }
         if wasApplied { report.filesAlreadyApplied += 1 } else { report.filesApplied += 1 }
       } catch let error as SyncError {
         // A torn, newer or changed file: not applied, not remembered; the next run tries again.
         report.filesRefused[name] = error
       }
     }
+    // Sealed files as they come, plain ones after (they are rare: only builds before sealing
+    // wrote them), so a plain file is judged against every sealed file of its device in the
+    // folder, whatever the order of the listing, and a large folder is never held whole.
+    var plain: [(String, Data)] = []
+    for name in try folder.listNames().sorted() {
+      guard SyncFormat.parse(fileName: name) != nil else { continue }
+      let bytes = try folder.read(name: name)
+      if SealedPayloadCodec.isSealed(bytes) {
+        try take(name, bytes, sealed: true)
+      } else {
+        plain.append((name, bytes))
+      }
+    }
+    for (name, bytes) in plain { try take(name, bytes, sealed: false) }
     let changes = touched.sorted().compactMap { state.resolve($0) }
     // The batch first, the memory after: a crash in between only repeats an idempotent upsert.
     try applier.apply(changes)
@@ -92,11 +123,21 @@ public struct JournalWriter: Sendable {
   public let deviceId: String
   public let deviceName: String
   public let codec: any PayloadCodec
+  /// Seal every file to its own name (the second envelope): only once every other device opens
+  /// it (`SyncState.everyPeerOpens`).
+  public let bindsName: Bool
+  /// What the files say this build opens (`JournalFile.opensEnvelope`); `nil` writes nothing.
+  public let opensEnvelope: Int?
 
-  public init(deviceId: String, deviceName: String, codec: any PayloadCodec = IdentityCodec()) {
+  public init(
+    deviceId: String, deviceName: String, codec: any PayloadCodec = IdentityCodec(),
+    bindsName: Bool = false, opensEnvelope: Int? = nil
+  ) {
     self.deviceId = deviceId
     self.deviceName = deviceName
     self.codec = codec
+    self.bindsName = bindsName
+    self.opensEnvelope = opensEnvelope
   }
 
   /// One file for `entries`, numbered after this device's last file in the folder. `nil` when
@@ -112,8 +153,9 @@ public struct JournalWriter: Sendable {
       .filter { $0.deviceId == deviceId }
       .map(\.sequence).max()
     let file = JournalFile(
-      deviceId: deviceId, deviceName: deviceName, sequence: (last ?? -1) + 1, entries: entries)
-    let data = try JournalCoder.encode(file, codec: codec)
+      deviceId: deviceId, deviceName: deviceName, sequence: (last ?? -1) + 1, entries: entries,
+      opensEnvelope: opensEnvelope)
+    let data = try JournalCoder.encode(file, codec: codec, bindingName: bindsName)
     let temporary = SyncFormat.temporaryPrefix + file.name
     try folder.put(temporaryName: temporary, data: data)
     try folder.rename(temporaryName: temporary, to: file.name)

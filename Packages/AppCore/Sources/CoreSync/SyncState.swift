@@ -62,8 +62,49 @@ public struct SyncState: Hashable, Sendable, Codable {
   /// The names the devices gave themselves, by device id, for the history of a row. Absent in
   /// a state saved before names were kept: it fills from the next file of each device.
   var devices: [String: KnownDevice]? = nil
+  /// By device id: the lowest sequence of a sealed file of that device that opened with the
+  /// key. A plain file of the device numbered after it is refused (`refusesPlain`). Absent in a
+  /// state saved before the rule, and for every device never seen sealing.
+  var sealedSince: [String: Int]? = nil
+  /// By device id: the newest sealed envelope the device said it opens (`JournalFile
+  /// .opensEnvelope`). A device absent here opens only the first.
+  var envelopes: [String: Int]? = nil
 
   public init() {}
+
+  /// A sealed file of `deviceId` opened with the key: from now on its plain files after
+  /// `sequence` are refused. `opensEnvelope` is what the file says the device opens; it is
+  /// heard only here, never from a plain file — anyone with access to the folder can plant one,
+  /// and believing it would switch this device to an envelope an older build can not open.
+  public mutating func noteSealed(deviceId: String, sequence: Int, opensEnvelope: Int? = nil) {
+    var known = sealedSince ?? [:]
+    known[deviceId] = min(known[deviceId] ?? sequence, sequence)
+    sealedSince = known
+    if let opens = opensEnvelope {
+      // The highest a device ever said: a build is not taken back.
+      var seen = envelopes ?? [:]
+      seen[deviceId] = max(seen[deviceId] ?? opens, opens)
+      envelopes = seen
+    }
+  }
+
+  /// Whether a plain file of `deviceId` numbered `sequence` can only have been planted: the
+  /// device wrote a sealed file before it. Plain files written before the device began sealing
+  /// are its history and are taken (0618, answer to question 128).
+  public func refusesPlain(deviceId: String, sequence: Int) -> Bool {
+    guard let first = sealedSince?[deviceId] else { return false }
+    return sequence > first
+  }
+
+  /// Whether every other device this one has heard from opens `envelope`: only then may this
+  /// device write it. With nobody heard from yet, no: a device whose files are not read yet may
+  /// be a build that can not open it, and it would stop exchanging altogether.
+  public func everyPeerOpens(envelope: Int, ownDeviceId: String) -> Bool {
+    let peers = Set(files.keys.compactMap { SyncFormat.parse(fileName: $0)?.deviceId })
+      .subtracting([ownDeviceId])
+    guard !peers.isEmpty else { return false }
+    return peers.allSatisfy { (envelopes?[$0] ?? 1) >= envelope }
+  }
 
   public var appliedFileNames: Set<String> { Set(files.keys) }
 
@@ -107,6 +148,8 @@ public struct SyncState: Hashable, Sendable, Codable {
       known[file.deviceId] = KnownDevice(name: file.deviceName, sequence: file.sequence)
     }
     devices = known
+    // `file.opensEnvelope` is not heard here: only a file that opened with the key may say it
+    // (`noteSealed`).
     return Set(touched.filter { resolve($0) != before[$0]! })
   }
 

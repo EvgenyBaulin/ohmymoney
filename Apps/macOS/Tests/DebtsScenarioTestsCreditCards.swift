@@ -67,7 +67,9 @@ final class DebtsScenarioTestsCreditCards: DebtsScenarioCase {
   private func reminders(_ account: PaymentMethod) throws -> [DebtReminder] {
     try snapshot.planning.debtReminders.filter {
       switch $0 {
-      case .cardPayBy(let id, _, _, _), .cardGraceMissed(let id, _, _): id == account.id
+      case .cardPayBy(let id, _, _, _), .cardGraceMissed(let id, _, _),
+        .cardMinimumOverdue(let id, _, _):
+        id == account.id
       default: false
       }
     }
@@ -179,6 +181,35 @@ final class DebtsScenarioTestsCreditCards: DebtsScenarioCase {
     XCTAssertTrue(
       try reminders(account).contains {
         if case .cardGraceMissed = $0 { true } else { false }
+      })
+  }
+
+  /// Nothing paid by the due day: overdue, and the screen says to pay the minimum.
+  func testAnUnpaidMinimumIsOverdueAndAsksForTheMinimum() async throws {
+    let account = try await creditCard()
+    try spend(10_000, on: DateOnly(year: 2026, month: 9, day: 10), account: account)
+    try await move(to: DateOnly(year: 2026, month: 11, day: 1))
+    let now = try now(account)
+    XCTAssertEqual(now.minimumOverdueDue, payBy)
+    XCTAssertEqual(now.minimumOverdueE4, money(800))
+    XCTAssertTrue(
+      try reminders(account).contains {
+        if case .cardMinimumOverdue = $0 { true } else { false }
+      })
+  }
+
+  /// The minimum paid by the due day: the grace period is lost, but nothing is overdue.
+  func testAPaidMinimumIsNotOverdue() async throws {
+    let account = try await creditCard()
+    try spend(10_000, on: DateOnly(year: 2026, month: 9, day: 10), account: account)
+    try repay(account, 800, on: DateOnly(year: 2026, month: 10, day: 20))
+    try await move(to: DateOnly(year: 2026, month: 11, day: 1))
+    let now = try now(account)
+    XCTAssertFalse(now.graceKept)
+    XCTAssertNil(now.minimumOverdueDue)
+    XCTAssertFalse(
+      try reminders(account).contains {
+        if case .cardMinimumOverdue = $0 { true } else { false }
       })
   }
 

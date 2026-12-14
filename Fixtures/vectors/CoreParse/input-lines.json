@@ -1546,6 +1546,894 @@
 
         }
       }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee phone 5550182",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee phone 5550182"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 phone 5550182",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "телефон +7 900 123 4567 кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "телефон +7 900 123 4567 кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "телефон +7 900 123 4567 кофе 275",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee 79001234567",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee 79001234567"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 79001234567",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee *1234",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee *1234"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 *1234",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "заказ 9942 кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "заказ 9942 кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "заказ 9942 кофе 275",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee order 9942",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee order 9942"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 order 9942",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "ref 9942 coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "ref 9942 coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "ref 9942 coffee 275",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee # 9942",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee # 9942"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 # 9942",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе №9942",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе №9942"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе 275 №9942",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee at 14:30",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee at 14:30"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 at 14:30",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "cashback 5% coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "cashback 5% coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "cashback 5% coffee 275",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee cashback 5 %",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee cashback 5 %"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 cashback 5 %",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee fee 12",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee fee 12"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 fee 12",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "125",
+        "amountCanonicalText" : "125",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee later 275",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee later 275"
+          },
+          {
+            "role" : "amount",
+            "text" : "125"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 125 later 275",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "470",
+        "amountCanonicalText" : "350+120",
+        "amountExpression" : "350+120",
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "350+120"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 350+120",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "200",
+        "amountCanonicalText" : "200",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "two hundred"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee two hundred",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "425",
+        "amountCanonicalText" : "425",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "четыреста двадцать пять"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе четыреста двадцать пять",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1200",
+        "amountCanonicalText" : "1200",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "one thousand two hundred"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee one thousand two hundred",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "2000",
+        "amountCanonicalText" : "2000",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "две тысячи"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе две тысячи",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "1500",
+        "amountCanonicalText" : "1.5k",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "1.5k"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 1.5 thousand",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "2000",
+        "amountCanonicalText" : "2k",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "2k"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе 2 тыс",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-12-03",
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          },
+          {
+            "role" : "date",
+            "text" : "3 дек"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе 275 3 дек",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-13",
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "кофе",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "кофе"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          },
+          {
+            "role" : "date",
+            "text" : "в пятницу"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "ru",
+        "text" : "кофе 275 в пятницу",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : null,
+        "date" : "2026-11-16",
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          },
+          {
+            "role" : "date",
+            "text" : "on Monday"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 on Monday",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : "USD",
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee later 450",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee later 450"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          },
+          {
+            "role" : "currency",
+            "text" : "USD"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 275 USD later 450",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : "USD",
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee later 450",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee later 450"
+          },
+          {
+            "role" : "currency",
+            "text" : "$"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee $275 later 450",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
+    },
+    {
+      "expected" : {
+        "amount" : "275",
+        "amountCanonicalText" : "275",
+        "amountExpression" : null,
+        "amountProblem" : null,
+        "currency" : "USD",
+        "date" : null,
+        "dateProblem" : null,
+        "kind" : "expense",
+        "note" : "coffee 125 later",
+        "tokens" : [
+          {
+            "role" : "note",
+            "text" : "coffee 125 later"
+          },
+          {
+            "role" : "amount",
+            "text" : "275"
+          },
+          {
+            "role" : "currency",
+            "text" : "USD"
+          }
+        ]
+      },
+      "input" : {
+        "language" : "en",
+        "text" : "coffee 125 later 275 USD",
+        "timeZone" : "UTC",
+        "today" : "2026-11-19",
+        "vocabulary" : {
+
+        }
+      }
     }
   ],
   "schemaVersion" : 1

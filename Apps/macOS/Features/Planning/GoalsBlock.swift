@@ -396,7 +396,7 @@ struct GoalsBlock: View {
     )?.creditOut
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
   /// The words of the archive, shared with Settings.
   private func s(_ key: String) -> String { environment.language(key, table: "Settings") }
 }

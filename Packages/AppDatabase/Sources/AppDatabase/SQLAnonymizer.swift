@@ -4,8 +4,8 @@ import Foundation
 import GRDB
 
 /// Replaces every name and free text in a copy of the database with a neutral word and a number
-/// («Человек 1», «Место 2»), and keeps every number, date, currency, kind, grade, category and
-/// link. It works only on the copy `ExportCopyMaker` hands it, never on the live database.
+/// («Человек 1», «Место 2»), and keeps every number, date, currency, kind, grade, the tree of
+/// categories and every link. It works only on the copy `ExportCopyMaker` hands it, never on the live database.
 ///
 /// It follows the rules of `Anonymizer` (which does the same to the in-memory dataset), so the
 /// two never disagree about what is a secret: the same fields are replaced, the same records are
@@ -14,9 +14,14 @@ import GRDB
 /// the identity items, the names of attached files and scenarios, and the learned statement
 /// layouts.
 ///
-/// What it deliberately leaves: the names of categories (the tree is the app's) with the English
-/// names made of them and their symbol and colour (short lists of the app's own), and of the
-/// owner's own currencies, public deposit offers, and JSON that holds only numbers and ids
+/// The categories: the app's own (the starter tree in any language, the system ones) keep their
+/// names; the owner's are «Категория N» in the order they were written, and the English name made
+/// from them goes with them (question 66). The labels of a bank's cashback — in its table of
+/// categories and in the offers — are «Условие N», one word for one label. The tree, symbols and
+/// colours stay.
+///
+/// What it deliberately leaves: the symbol and colour of categories (short lists of the app's
+/// own), and of the owner's own currencies, public deposit offers, and JSON that holds only numbers and ids
 /// (scenario specs, the breakdown of a reconciliation).
 public struct SQLAnonymizer: ExportCopyAnonymizing {
   private let labels: AnonymizerLabels
@@ -32,6 +37,8 @@ public struct SQLAnonymizer: ExportCopyAnonymizing {
     public var scenario: String
     public var meter: String = "Счётчик"
     public var provider: String = "Поставщик"
+    public var category: String = "Категория"
+    public var cashbackCondition: String = "Условие"
 
     public static let russian = ExtraLabels(
       template: "Шаблон ввода", identityItem: "Данные", importFile: "Файл",
@@ -39,7 +46,7 @@ public struct SQLAnonymizer: ExportCopyAnonymizing {
     public static let english = ExtraLabels(
       template: "Entry template", identityItem: "Data", importFile: "File",
       importSource: "Statement category", attachment: "Attachment", scenario: "Scenario",
-      meter: "Meter", provider: "Provider")
+      meter: "Meter", provider: "Provider", category: "Category", cashbackCondition: "Condition")
   }
 
   public init(labels: AnonymizerLabels = .russian, extra: ExtraLabels = .russian) {
@@ -67,6 +74,7 @@ public struct SQLAnonymizer: ExportCopyAnonymizing {
       try referenceBooks(db)
       try debts(db)
       try holdings(db)
+      try categoriesAndCashback(db)
       try rulesAndNotes(db)
       try planning(db)
       try transfersAndMemory(db)
@@ -196,6 +204,56 @@ public struct SQLAnonymizer: ExportCopyAnonymizing {
     }
   }
 
+  // MARK: - Categories and the labels of a bank's cashback
+
+  /// The names of the app's own categories in every language it speaks, lowercased.
+  private static let builtInCategoryNames: Set<String> = {
+    let seeds =
+      SampleCatalog.categorySeeds + StarterSets.starterSeeds
+      + Lifestyle.allCases.flatMap { StarterSets.categories(of: $0) }
+    return Set(seeds.flatMap(\.names).map(foldedName))
+  }()
+
+  private static func foldedName(_ name: String) -> String {
+    name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+  }
+
+  private func categoriesAndCashback(_ db: Database) throws {
+    var number = 0
+    for row in try Row.fetchAll(
+      db, sql: "SELECT id, name, system_role FROM categories ORDER BY rowid")
+    {
+      let id: String = row["id"]
+      let name: String = row["name"]
+      let role: String? = row["system_role"]
+      if role != nil || Self.builtInCategoryNames.contains(Self.foldedName(name)) { continue }
+      // `name_en` and its source are the owner's words in English and as written.
+      try db.execute(
+        sql: "UPDATE categories SET name = ?, name_en = NULL, name_en_source = NULL WHERE id = ?",
+        arguments: [Self.name(extra.category, number), id])
+      number += 1
+    }
+
+    var conditions: [String: String] = [:]
+    func word(_ label: String) -> String {
+      if let known = conditions[label] { return known }
+      let made = Self.name(extra.cashbackCondition, conditions.count)
+      conditions[label] = made
+      return made
+    }
+    for table in ["bank_cashback_categories", "cashback_offers"] {
+      let rows = try Row.fetchAll(db, sql: "SELECT id, label FROM \(table) ORDER BY rowid")
+      // The label is part of a unique key: no row may meet another's new word half-way.
+      try db.execute(sql: "UPDATE \(table) SET label = '~' || id")
+      for row in rows {
+        let id: String = row["id"]
+        let label: String = row["label"]
+        try db.execute(
+          sql: "UPDATE \(table) SET label = ? WHERE id = ?", arguments: [word(label), id])
+      }
+    }
+  }
+
   // MARK: - Rules, notes
 
   private func rulesAndNotes(_ db: Database) throws {
@@ -236,6 +294,18 @@ public struct SQLAnonymizer: ExportCopyAnonymizing {
         MigrationSettings.categoryMapKey, MigrationSettings.mappingsKey,
         OwnSmsFormats.settingsKey, SmsFormatChoices.settingsKey,
       ])
+    try challenges(db)
+  }
+
+  /// The challenges (`Schema/0036_challenges_and_import_status_changes.sql`): the title is
+  /// numbered in the order of the list, as `Anonymizer` numbers the book; the words looked for in
+  /// descriptions go, as the descriptions do. Kinds, days, limits and categories stay. A text an
+  /// older build left under the old key of `settings` is the same list, and goes.
+  private func challenges(_ db: Database) throws {
+    try db.execute(sql: "DELETE FROM settings WHERE key = ?", arguments: [ChallengeBook.storageKey])
+    guard try db.tableExists("challenges") else { return }
+    try renameColumn(db, table: "challenges", column: "title", labels.challenge, order: "sort, id")
+    try db.execute(sql: "UPDATE challenges SET keywords = '[]'")
   }
 
   /// A setting an earlier build kept statement file names in; nothing reads it now, a copy drops it.

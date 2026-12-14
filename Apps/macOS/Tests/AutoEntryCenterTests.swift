@@ -109,10 +109,15 @@ final class AutoEntryCenterTests: XCTestCase {
     XCTAssertEqual(AutoEntryLearning.fields(ofDraft: id, defaults: center.defaults), fields)
     let written = await center.recordDraft(id, commands: book.commands)
     XCTAssertTrue(written)
+    // The commission of a spending is a part of its own under «Комиссии» (question 100 Д): the
+    // operation is what the bank took, 450 + 1.25, and no fee stays aside.
     let entry = try XCTUnwrap(
-      try book.entries().first { $0.transaction.amountE4 == AmountE4(whole: 450) })
+      try book.entries().first {
+        $0.transaction.amountE4 == AmountE4(whole: 450) + AmountE4(raw: 12_500)
+      })
     XCTAssertEqual(entry.transaction.mcc, "0742")
-    XCTAssertEqual(entry.transaction.feeE4, AmountE4(raw: 12_500))
+    XCTAssertNil(entry.transaction.feeE4)
+    XCTAssertEqual(entry.parts.map(\.amountE4).last, AmountE4(raw: 12_500))
     XCTAssertNil(AutoEntryLearning.fields(ofDraft: id, defaults: center.defaults))
   }
 

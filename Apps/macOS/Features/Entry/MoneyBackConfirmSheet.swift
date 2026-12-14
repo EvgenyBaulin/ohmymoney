@@ -214,17 +214,17 @@ struct MoneyBackConfirmation {
     else { return nil }
     var rated = draft
     AppEnvironment.applyRate(to: &rated, from: rates, calendar: calendar)
+    let day = calendar.day(of: draft.occurredAt)
     var series: [CurrencyCode: [DayRate]] = [:]
     for rate in rates.rates {
       series[rate.currency, default: []].append(DayRate(day: rate.date, perUnit: rate.perUnit))
     }
-    guard
-      let amount = AccountRules.prefillLeg(
-        amount: draft.amount, currency: draft.currency, rate: rated.rate,
-        day: calendar.day(of: draft.occurredAt), account: account,
-        rates: DayRates(series: series))
-    else { return MoneyLeg(currency: leg, amount: .zero) }
-    return MoneyLeg(currency: leg, amount: amount)
+    let estimate = AccountChargeEstimate.make(
+      amount: draft.amount, currency: draft.currency, rate: rated.rate, day: day,
+      account: account, rates: DayRates(series: series),
+      ownRateIsProvisional: rated.rateProvisional,
+      targetRateIsProvisional: rates.resolve(leg, on: day)?.isProvisional)
+    return MoneyLeg(currency: leg, amount: estimate?.amount ?? .zero)
   }
 }
 
@@ -387,6 +387,11 @@ struct MoneyBackConfirmSheet: View {
             .accessibilityLabel(Text(verbatim: t("moneyBack.received")))
             Text(verbatim: leg.currency.code)
               .secondaryInk()
+            if typedLeg == nil, legIsApproximate {
+              Text(verbatim: t("entry.rate.approximate"))
+                .appFont(.caption)
+                .secondaryInk()
+            }
           }
         }
       }
@@ -817,6 +822,13 @@ struct MoneyBackConfirmSheet: View {
     }
     return MoneyBackConfirmation.prefilledLeg(
       for: bare, account: account, rates: rates, calendar: environment.calendar)
+  }
+
+  private var legIsApproximate: Bool {
+    FormAccounts.charge(
+      amount: amount, currency: currency, at: prefill.draft.occurredAt,
+      rate: manualRate, account: account, table: rates, calendar: environment.calendar
+    )?.provisional == true
   }
 
   private var confirmation: Result<MoneyBackConfirmation, MoneyBackConfirmation.Problem> {

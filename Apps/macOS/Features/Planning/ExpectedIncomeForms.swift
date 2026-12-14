@@ -250,7 +250,7 @@ struct ExpectedIncomeForm: View {
 
   private func followTheLastDay() { income.followTheLastDay(&lastDay, today: environment.today) }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// «На счёт» of an expected income: where its money is to come to. The first choice leaves it
@@ -459,7 +459,7 @@ struct LinkIncomeForm: View {
     }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// How a menu names the expected incomes it offers. Names may repeat: an income whose name

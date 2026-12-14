@@ -5,6 +5,9 @@ import Foundation
 public enum ReceiptQueueOutcome: Hashable, Sendable {
   /// An operation was written or supplemented.
   case recorded
+  /// A new operation the queue wrote by itself: nothing in the books was near the receipt.
+  /// It is recorded, and counted apart so that the end can offer to take these back.
+  case created
   /// The receipt was already on an operation.
   case repeated
   /// Nothing readable: no code, not a receipt, a link with no sum.
@@ -19,12 +22,17 @@ public struct ReceiptQueueTally: Hashable, Sendable {
   public var repeated = 0
   public var unread = 0
   public var left = 0
+  /// Of `recorded`, the new operations the queue wrote by itself, without the owner's word.
+  public var created = 0
 
-  public init(recorded: Int = 0, repeated: Int = 0, unread: Int = 0, left: Int = 0) {
+  public init(
+    recorded: Int = 0, repeated: Int = 0, unread: Int = 0, left: Int = 0, created: Int = 0
+  ) {
     self.recorded = recorded
     self.repeated = repeated
     self.unread = unread
     self.left = left
+    self.created = created
   }
 
   public var total: Int { recorded + repeated + unread + left }
@@ -46,6 +54,9 @@ public struct ReceiptQueue: Hashable, Sendable {
     guard !isFinished else { return }
     switch outcome {
     case .recorded: tally.recorded += 1
+    case .created:
+      tally.recorded += 1
+      tally.created += 1
     case .repeated: tally.repeated += 1
     case .unread: tally.unread += 1
     case .left: tally.left += 1

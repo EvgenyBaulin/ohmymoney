@@ -146,7 +146,9 @@ struct ReceiptSheet: View {
     #endif
     .accessibilityIdentifier("receipt.sheet")
     .sheet(isPresented: $searchesScreenshot) {
-      ScreenshotOperationSheet(data: model?.photo?.data) { id in
+      ScreenshotOperationSheet(
+        data: model?.photo?.data, fileName: model?.photo?.filename ?? "screenshot.png"
+      ) { id in
         searchesScreenshot = false
         dismiss()
         OperationReveal.ask(id)
@@ -228,6 +230,19 @@ struct ReceiptSheet: View {
       if tally.left > 0 {
         Text(verbatim: ReceiptText.format("receipt.queue.left", environment, tally.left))
           .secondaryInk()
+      }
+      if tally.created > 0 {
+        if model.createdUndone {
+          Text(verbatim: t("receipt.queue.createdUndone")).secondaryInk()
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("receipt.queue.createdUndone")
+        } else {
+          Text(verbatim: ReceiptText.format("receipt.queue.created", environment, tally.created))
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("receipt.queue.created")
+          Button(t("receipt.queue.undoCreated")) { model.undoCreated() }
+            .accessibilityIdentifier("receipt.queue.undoCreated")
+        }
       }
       if tally.recorded > 0 {
         Text(verbatim: t("receipt.done.undo")).secondaryInk()
@@ -383,18 +398,7 @@ struct ReceiptSheet: View {
         .foregroundStyle(.orange)
         .accessibilityIdentifier("receipt.split")
       }
-      if !model.sameDay.isEmpty {
-        Text(verbatim: t("receipt.sameDay.title")).appFont(.headline)
-        ForEach(model.sameDay.prefix(5), id: \.id) { choice in
-          Button(
-            "\(model.title(of: choice.id)) · "
-              + environment.money.exact(choice.amountE4, currency: choice.currency)
-          ) {
-            model.useSimilar(choice.id)
-          }
-          .accessibilityIdentifier("receipt.sameDay")
-        }
-      }
+      if !model.ofTheDay.isEmpty { ofTheDay(model) }
       if !model.similar.isEmpty {
         Text(verbatim: t("receipt.similar.title")).appFont(.headline)
         ForEach(model.nearby.prefix(3), id: \.candidate.id) { near in
@@ -435,13 +439,56 @@ struct ReceiptSheet: View {
         if !model.isQueueRunning {
           Button(t("receipt.anotherReceipt")) { model.reset() }
         }
-        Button(t(model.canKeepPhoto ? "receipt.createPhoto" : "receipt.create")) {
-          Task { await model.confirmAndContinue() }
+        if model.canMarkRecorded {
+          // The receipt goes to the ticked operations: nothing new is written.
+          Button(t("receipt.ofTheDay.confirm")) {
+            Task { await model.markRecordedAndContinue() }
+          }
+          .keyboardShortcut(.defaultAction)
+          .accessibilityIdentifier("receipt.markRecorded")
+        } else {
+          Button(t(model.canKeepPhoto ? "receipt.createPhoto" : "receipt.create")) {
+            Task { await model.confirmAndContinue() }
+          }
+          .keyboardShortcut(.defaultAction)
+          .disabled(!model.canCreate)
+          .accessibilityIdentifier("receipt.confirm")
         }
-        .keyboardShortcut(.defaultAction)
-        .disabled(!model.canCreate)
-        .accessibilityIdentifier("receipt.confirm")
       }
+    }
+  }
+
+  /// «Уже записано?»: every operation of the receipt's day, to tick those that are this
+  /// purchase; what the ticked ones add up to against the receipt below.
+  @ViewBuilder
+  private func ofTheDay(_ model: ReceiptModel) -> some View {
+    Text(verbatim: t("receipt.ofTheDay.title")).appFont(.headline)
+    Text(verbatim: t("receipt.ofTheDay.hint")).appFont(.caption).secondaryInk()
+      .fixedSize(horizontal: false, vertical: true)
+    ScrollView {
+      VStack(alignment: .leading, spacing: 6) {
+        ForEach(model.ofTheDay, id: \.id) { choice in
+          Toggle(
+            isOn: Binding(
+              get: { model.ticked.contains(choice.id) },
+              set: { _ in model.toggleTicked(choice.id) })
+          ) {
+            Text(
+              verbatim: "\(model.title(of: choice.id)) · "
+                + environment.money.exact(choice.amountE4, currency: choice.currency)
+            )
+            .monospacedDigit()
+          }
+          .accessibilityIdentifier("receipt.ofTheDay")
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    // A short list scrolls instead of pushing the buttons out of the sheet.
+    .frame(maxHeight: 160)
+    if !model.tickedText.isEmpty {
+      Text(verbatim: model.tickedText).monospacedDigit().secondaryInk()
+        .accessibilityIdentifier("receipt.ofTheDay.sum")
     }
   }
 
@@ -454,6 +501,10 @@ struct ReceiptSheet: View {
           systemImage: "checkmark.circle")
       case .created:
         Label(t("receipt.done.created"), systemImage: "checkmark.circle")
+      case .attached(let count, let time):
+        Label(
+          ReceiptText.format("receipt.done.attached", environment, count, time),
+          systemImage: "checkmark.circle")
       }
       Text(verbatim: t("receipt.done.undo")).secondaryInk()
       Spacer(minLength: 0)

@@ -5,8 +5,9 @@ import Testing
 
 @testable import AppDatabase
 
-/// The challenges in the database: kept as one setting, read back with the dataset, changed one
-/// at a time, and nothing written when nothing changed.
+/// The challenges in the database: a row each (schema 36), read back with the dataset, changed
+/// one at a time, and nothing written when nothing changed. The move out of the old setting is
+/// `Migration0036Tests`.
 @Suite("The challenges in the database")
 struct ChallengeRepositoryTests {
   private func sample(_ title: String = "No delivery") -> Challenge {
@@ -50,7 +51,9 @@ struct ChallengeRepositoryTests {
     #expect(dataset.challenges.items == [one])
   }
 
-  @Test func aDamagedTextReadsAsNoneAndSavingFixesIt() throws {
+  /// A text under the old key of `settings`, written after the move (a hand edit, an older
+  /// archive's settings), is not read: the challenges are the rows.
+  @Test func aTextUnderTheOldKeyIsNotRead() throws {
     let stack = try TestSupport.makeStack()
     try stack.writer.write { db in
       try db.execute(

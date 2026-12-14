@@ -274,12 +274,24 @@ struct ForgottenDaysSetting: View {
     VStack(alignment: .leading, spacing: 4) {
       Text(verbatim: BankText.t("bank.settings.forgottenDays", environment))
         .fixedSize(horizontal: false, vertical: true)
-      Picker(
-        selection: Binding(get: { current }, set: { set($0) })
-      ) {
-        ForEach(options, id: \.self) { Text(verbatim: String($0)).tag($0) }
-      } label: {
-        Text(verbatim: BankText.t("bank.settings.forgottenDays", environment))
+      Group {
+        #if os(macOS)
+          FieldMenu(
+            selection: Binding(get: { current }, set: { set($0) }),
+            title: String(current), label: BankText.t("bank.settings.forgottenDays", environment),
+            plated: true
+          ) {
+            ForEach(options, id: \.self) { Text(verbatim: String($0)).tag($0) }
+          }
+        #else
+          Picker(
+            selection: Binding(get: { current }, set: { set($0) })
+          ) {
+            ForEach(options, id: \.self) { Text(verbatim: String($0)).tag($0) }
+          } label: {
+            Text(verbatim: BankText.t("bank.settings.forgottenDays", environment))
+          }
+        #endif
       }
       .labelsHidden()
       .fixedSize()

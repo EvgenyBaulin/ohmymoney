@@ -8,7 +8,10 @@ import Foundation
 /// file is invalid JSON and a torn file can never pass for a whole one):
 ///
 ///     { "deviceId": "…", "deviceName": "…", "entries": [ … ], "formatVersion": 1,
-///       "sequence": 7 }
+///       "opensEnvelope": 2, "sequence": 7 }
+///
+/// `opensEnvelope` (since 3.5, optional, skipped by older readers) says which sealed envelope
+/// the writer opens (`SealedPayloadCodec`).
 ///
 /// An entry carries the *whole row* (`fields`), never a diff: money as integer `*_e4`
 /// (`SyncValue.int`), instants as UTC text `YYYY-MM-DDTHH:MM:SSZ` (`SyncInstant`), UUIDs as
@@ -208,16 +211,21 @@ public struct JournalFile: Hashable, Sendable, Codable {
   public var deviceName: String
   public var sequence: Int
   public var entries: [SyncEntry]
+  /// The newest sealed envelope the writer opens (`SealedPayloadCodec.newestEnvelope`). Absent
+  /// in every file of a build that only opens the first: its readers see nothing new (an
+  /// unknown key is skipped), and the others learn they must keep writing the first envelope.
+  public var opensEnvelope: Int?
 
   public init(
     deviceId: String, deviceName: String, sequence: Int, entries: [SyncEntry],
-    formatVersion: Int = SyncFormat.currentVersion
+    formatVersion: Int = SyncFormat.currentVersion, opensEnvelope: Int? = nil
   ) {
     self.formatVersion = formatVersion
     self.deviceId = deviceId
     self.deviceName = deviceName
     self.sequence = sequence
     self.entries = entries
+    self.opensEnvelope = opensEnvelope
   }
 
   public var name: String { SyncFormat.fileName(deviceId: deviceId, sequence: sequence) }
@@ -234,6 +242,9 @@ public enum SyncError: Error, Hashable, Sendable {
   /// A file already applied is now different bytes.
   case fileChanged(name: String)
   case codec
+  /// A plain (unsealed) file of a device already seen writing sealed ones: only a stranger with
+  /// write access to the storage could have put it there. Never applied.
+  case plainAfterSealed
 }
 
 /// Extension point for encryption: the bytes in the file are `codec.encode(json)`. The app
@@ -241,6 +252,15 @@ public enum SyncError: Error, Hashable, Sendable {
 public protocol PayloadCodec: Sendable {
   func encode(_ plain: Data) throws -> Data
   func decode(_ stored: Data) throws -> Data
+  /// The same bound to the name of the file (`SealedPayloadCodec`'s second envelope). A codec
+  /// that has nothing to bind it to ignores the name.
+  func encode(_ plain: Data, boundTo name: String) throws -> Data
+  func decode(_ stored: Data, boundTo name: String) throws -> Data
+}
+
+extension PayloadCodec {
+  public func encode(_ plain: Data, boundTo name: String) throws -> Data { try encode(plain) }
+  public func decode(_ stored: Data, boundTo name: String) throws -> Data { try decode(stored) }
 }
 
 public struct IdentityCodec: PayloadCodec {
@@ -250,25 +270,31 @@ public struct IdentityCodec: PayloadCodec {
 }
 
 public enum JournalCoder {
+  /// `bindingName`: seal the file to its own name (`JournalFile.name`), so that it opens under
+  /// no other.
   public static func encode(
-    _ file: JournalFile, codec: any PayloadCodec = IdentityCodec()
+    _ file: JournalFile, codec: any PayloadCodec = IdentityCodec(), bindingName: Bool = false
   ) throws
     -> Data
   {
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-    return try codec.encode(try encoder.encode(file))
+    let json = try encoder.encode(file)
+    return bindingName ? try codec.encode(json, boundTo: file.name) : try codec.encode(json)
   }
 
   private struct Header: Decodable { var formatVersion: Int }
 
+  /// `name`: the name the file was found under, which a file bound to its name must carry.
   public static func decode(
-    _ data: Data, codec: any PayloadCodec = IdentityCodec()
+    _ data: Data, codec: any PayloadCodec = IdentityCodec(), name: String? = nil
   ) throws
     -> JournalFile
   {
     let plain: Data
-    do { plain = try codec.decode(data) } catch { throw SyncError.codec }
+    do {
+      plain = try name.map { try codec.decode(data, boundTo: $0) } ?? codec.decode(data)
+    } catch { throw SyncError.codec }
     let decoder = JSONDecoder()
     guard let header = try? decoder.decode(Header.self, from: plain) else {
       throw SyncError.malformed

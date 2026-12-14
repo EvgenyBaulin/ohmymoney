@@ -234,8 +234,10 @@ struct SubscriptionsScreen: View {
           .appFont(.callout)
           HStack(spacing: 8) {
             Button(t("subs.advice.needed")) { setNeeded(item.paymentId, in: page) }
+              .requiresWritableBook()
             if let row = page.row(item.paymentId) {
               Button(t("subs.advice.cancel")) { cancelling = row.line.payment }
+                .requiresWritableBook()
             }
           }
           .buttonStyle(.bordered)
@@ -259,6 +261,7 @@ struct SubscriptionsScreen: View {
           }
           .buttonStyle(.bordered)
           .controlSize(.small)
+          .requiresWritableBook()
           .accessibilityIdentifier("subs.advice.keepBoth")
         }
         .accessibilityElement(children: .contain)

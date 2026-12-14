@@ -10,3 +10,5 @@ pub mod statement_parsers;
 pub mod statement_profile;
 pub mod statement_text;
 pub mod statement_transfers;
+
+mod statement_raiffeisen_pdf_parser;

@@ -26,6 +26,19 @@ public struct AttachmentRepository: Sendable {
     try rows(db, sql: "SELECT * FROM attachments ORDER BY added_at, id")
   }
 
+  /// The device that wrote the version of this row the exchange holds; `nil` when the row never
+  /// went through the exchange (the exchange was never on, or it is this device's own write
+  /// recorded before the exchange began).
+  public func lastWriter(of id: UUID) throws -> String? {
+    try writer.read { db in
+      try String.fetchOne(
+        db,
+        sql:
+          "SELECT device_id FROM sync_heads WHERE table_name = 'attachments' AND lower(row_key) = lower(?)",
+        arguments: [id.uuidString])
+    }
+  }
+
   /// Purchase dates needed by the core's retention rule. The database only joins the owners;
   /// the core decides which dates still protect a receipt.
   public func receiptTransactions() throws -> [CoreKit.Transaction] {

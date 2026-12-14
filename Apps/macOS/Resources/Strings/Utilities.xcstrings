@@ -17068,193 +17068,384 @@
         }
       }
     },
+    "utilities.reading.ask.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ كما هو"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daxil edildiyi kimi saxla"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Захаваць як ёсць"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit tak, jak je zadáno"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So wie eingegeben speichern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as entered"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar tal como está"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer tel quel"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה כפי שהוזנה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जैसा दर्ज है वैसा सहेजें"
+          }
+        },
+        "hy": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Պահել այնպես, ինչպես մուտքագրված է"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan seperti yang dimasukkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva così com’è"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力どおりに保存"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შენახვა ისე, როგორც შევიდა"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Енгізілгендей сақтау"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "입력한 대로 저장"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Киргизилгендей сактоо"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opslaan zoals ingevoerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz tak, jak wpisano"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar como digitado"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar como introduzido"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить как есть"
+          }
+        },
+        "tg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тавре ки ворид шудааст, нигоҳ доштан"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกตามที่กรอก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girildiği gibi kaydet"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти як є"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiritilganidek saqlash"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu như đã nhập"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按输入值保存"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依輸入值儲存"
+          }
+        }
+      }
+    },
     "utilities.reading.ask.message": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هل تم استبدال العداد أم هناك خطأ في الإدخال؟ تم حفظ القراءة على أي حال."
+            "value": "عند استبدال العداد تبدأ المحاسبة من هذه القراءة. يمكنك تصحيح خطأ مطبعي أو حفظ القراءة كما هي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sayğac dəyişdirilib, yoxsa yazı səhvidir? Hər iki halda göstərici saxlanılır."
+            "value": "Sayğacın dəyişdirilməsi bu göstəricidən başlayır. Yazı səhvini düzəldə və ya göstəricini daxil edildiyi kimi saxlaya bilərsiniz."
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "Лічыльнік замянілі ці гэта памылка? Паказанне захавана ў любым выпадку."
+            "value": "Пры замене лічыльніка расход пачынаецца з гэтага паказання. Можна выправіць памылку ў набіранні або захаваць паказанне як ёсць."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bylo měřidlo vyměněno, nebo jde o překlep? Odečet se v obou případech uloží."
+            "value": "Výměna měřiče začne spotřebu od tohoto stavu. Můžete opravit překlep nebo odečet uložit tak, jak je zadán."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wurde der Zähler ausgetauscht oder liegt ein Tippfehler vor? Der Zählerstand wird in jedem Fall gesichert."
+            "value": "Bei einem Austausch beginnt der Verbrauch mit diesem Stand. Sie können einen Tippfehler korrigieren oder den Stand wie eingegeben speichern."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Was the meter replaced, or is it a typo? Either way the reading is saved."
+            "value": "A replacement starts usage from this reading. You can correct a typo or save the reading as entered."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Se ha sustituido el contador o hay un error? La lectura se guardará en cualquier caso."
+            "value": "Un cambio de contador empieza a contar el consumo desde esta lectura. Puede corregir una errata o guardar la lectura tal como está."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le compteur a-t-il été remplacé ou s’agit-il d’une erreur de saisie ? Le relevé est enregistré dans les deux cas."
+            "value": "Un remplacement fait démarrer la consommation à partir de ce relevé. Vous pouvez corriger une faute de frappe ou enregistrer le relevé tel quel."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "האם המונה הוחלף או שזו טעות הקלדה? הקריאה נשמרה בכל מקרה."
+            "value": "החלפת מונה מתחילה את הצריכה מהקריאה הזו. אפשר לתקן טעות הקלדה או לשמור את הקריאה כפי שהוזנה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "क्या मीटर बदला गया था या लिखने में गलती हुई? रीडिंग सेव हो गई है।"
+            "value": "मीटर बदलने पर खपत इसी रीडिंग से शुरू होती है। टाइपो सुधारें या रीडिंग जैसी दर्ज है वैसी ही सहेजें।"
           }
         },
         "hy": {
           "stringUnit": {
             "state": "translated",
-            "value": "Հաշվիչը փոխվե՞լ է, թե՞ վրիպակ է։ Ամեն դեպքում ցուցմունքը կպահվի։"
+            "value": "Փոխարինումից հետո սպառումը սկսվում է այս ցուցմունքից։ Կարող եք ուղղել տպագրական սխալը կամ պահել ցուցմունքն այնպես, ինչպես մուտքագրված է։"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apakah meter diganti, atau ada salah ketik? Catatan tetap disimpan."
+            "value": "Penggantian meteran memulai pemakaian dari pembacaan ini. Anda dapat memperbaiki salah ketik atau menyimpan pembacaan seperti yang dimasukkan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il contatore è stato sostituito o c’è un errore di digitazione? In ogni caso, la lettura viene salvata."
+            "value": "Una sostituzione fa partire i consumi da questa lettura. Puoi correggere un refuso o salvare la lettura così com’è."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メーターを交換しましたか？それとも入力ミスですか？いずれの場合も検針値は保存されます。"
+            "value": "メーターを交換した場合、この指示数から使用量が始まります。入力ミスを直すか、入力どおりの指示数を保存できます。"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "მრიცხველი შეიცვალა თუ შეცდომით შეიყვანეთ? ჩვენება ორივე შემთხვევაში შეინახება."
+            "value": "მრიცხველის შეცვლის შემთხვევაში მოხმარება ამ ჩვენებიდან იწყება. შეგიძლიათ შეცდომა გაასწოროთ ან ჩვენება ისე შეინახოთ, როგორც შეიყვანეთ."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Есептегіш ауыстырылды ма, әлде қате енгізілді ме? Қалай болғанда да, көрсеткіш сақталады."
+            "value": "Есептегішті ауыстырған кезде шығын осы көрсеткіштен басталады. Теріс басуды түзетуге немесе көрсеткішті енгізілгендей сақтауға болады."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "계량기를 교체했나요, 아니면 입력 오류인가요? 어느 경우든 측정값은 저장됩니다."
+            "value": "계량기를 교체하면 이 계량값부터 사용량이 시작됩니다. 오타를 고치거나 입력한 값 그대로 저장할 수 있습니다."
           }
         },
         "ky": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эсептегич алмаштырылдыбы же ката кеттиби? Кандай болбосун, көрсөткүч сакталды."
+            "value": "Счетчикти алмаштырганда эсеп ушул көрсөткүчтөн башталат. Басма катаны оңдоого же көрсөткүчтү киргизилгендей сактоого болот."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Is de meter vervangen of is het een typfout? De meterstand wordt in beide gevallen bewaard."
+            "value": "Bij een vervanging begint het verbruik vanaf deze stand. Je kunt een typfout verbeteren of de stand opslaan zoals ingevoerd."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czy licznik został wymieniony, czy to literówka? Odczyt zostanie zachowany w obu przypadkach."
+            "value": "Wymiana licznika zaczyna zużycie od tego odczytu. Możesz poprawić literówkę albo zapisać odczyt tak, jak wpisano."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O medidor foi trocado ou houve um erro de digitação? A leitura foi salva."
+            "value": "A troca do medidor começa o consumo a partir desta leitura. Você pode corrigir um erro de digitação ou salvar a leitura como digitada."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O contador foi substituído ou é um erro de escrita? A leitura é guardada em qualquer caso."
+            "value": "A substituição do contador começa o consumo a partir desta leitura. Pode corrigir um erro de escrita ou guardar a leitura como introduzida."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Счётчик заменили или это опечатка? В обоих случаях показание сохранится."
+            "value": "При замене расход начнётся с этого показания. Опечатку можно исправить или сохранить показание как есть."
           }
         },
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ҳисобкунак иваз шудааст ё хато навиштед? Дар ҳар сурат, нишондод нигоҳ дошта мешавад."
+            "value": "Бо иваз кардани ченак истифода аз ин нишондод оғоз мешавад. Хатоҳои чопиро ислоҳ кунед ё нишондодро тавре ки ворид шудааст, нигоҳ доред."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปลี่ยนมิเตอร์หรือพิมพ์ผิด ระบบบันทึกเลขมิเตอร์แล้ว"
+            "value": "หากเปลี่ยนมิเตอร์ การใช้งานจะเริ่มนับจากค่านี้ คุณสามารถแก้ไขการพิมพ์ผิดหรือบันทึกค่าตามที่กรอกได้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sayaç değiştirildi mi, yoksa yazım hatası mı var? Her iki durumda da değer kaydedilir."
+            "value": "Sayaç değişimi tüketimi bu okumadan başlatır. Yazım hatasını düzeltebilir ya da okumayı girildiği gibi kaydedebilirsiniz."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Лічильник замінили чи це помилка? Показання збережено в будь-якому разі."
+            "value": "Заміна лічильника починає витрату з цього показання. Можна виправити описку або зберегти показання як є."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hisoblagich almashtirildimi yoki xato kiritildimi? Har ikkala holatda ham ko‘rsatkich saqlanadi."
+            "value": "Hisoblagich almashtirilsa, sarf shu ko‘rsatkichdan boshlanadi. Xatoni tuzatishingiz yoki ko‘rsatkichni kiritilganidek saqlashingiz mumkin."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đồng hồ đã được thay mới hay nhập nhầm? Dù thế nào, chỉ số vẫn được lưu."
+            "value": "Thay đồng hồ đo thì mức dùng sẽ bắt đầu tính từ chỉ số này. Bạn có thể sửa lỗi gõ hoặc lưu chỉ số như đã nhập."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "计量表是否已更换，还是输入有误？无论如何，该读数都会被保存。"
+            "value": "更换电表后，用量从该读数开始计算。您可以更正笔误，也可以按输入的读数保存。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "儀表是否已更換，或只是輸入錯誤？無論如何，讀數都會儲存。"
+            "value": "更換電表後，用量從該讀數開始計算。您可以更正筆誤，或依輸入的讀數儲存。"
           }
         }
       }
@@ -17456,187 +17647,187 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "القراءة أقل من السابقة"
+            "value": "استبدال العداد أم خطأ مطبعي؟"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Göstərici əvvəlkindən azdır"
+            "value": "Sayğac dəyişdirilib, yoxsa yazı səhvidir?"
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "Паказанне меншае за папярэдняе"
+            "value": "Замена лічыльніка ці памылка набору?"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odečet je nižší než předchozí"
+            "value": "Výměna měřiče, nebo překlep?"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Zählerstand ist niedriger als der letzte"
+            "value": "Zählerwechsel oder Tippfehler?"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The reading is lower than the last one"
+            "value": "Meter replacement or a typo?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La lectura es inferior a la anterior"
+            "value": "¿Cambio de contador o errata?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le relevé est inférieur au précédent"
+            "value": "Remplacement de compteur ou faute de frappe ?"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הקריאה נמוכה מהקודמת"
+            "value": "החלפת מונה או טעות הקלדה?"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "रीडिंग पिछली रीडिंग से कम है"
+            "value": "मीटर बदला गया है या टाइपो है?"
           }
         },
         "hy": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ցուցմունքը նախորդից փոքր է"
+            "value": "Հաշվիչի փոխարինո՞ւմ, թե՞ տպագրական սխալ"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Angka meter lebih rendah dari sebelumnya"
+            "value": "Penggantian meteran atau salah ketik?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La lettura è inferiore alla precedente"
+            "value": "Sostituzione del contatore o refuso?"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "前回の検針値を下回っています"
+            "value": "メーターの交換ですか、それとも入力ミスですか？"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ჩვენება წინაზე ნაკლებია"
+            "value": "მრიცხველის შეცვლა თუ შეცდომა?"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Көрсеткіш алдыңғысынан төмен"
+            "value": "Есептегішті ауыстыру ма, әлде теріс басу ма?"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이전 측정값보다 낮습니다"
+            "value": "계량기 교체인가요, 오타인가요?"
           }
         },
         "ky": {
           "stringUnit": {
             "state": "translated",
-            "value": "Көрсөткүч мурункусунан төмөн"
+            "value": "Счетчикти алмаштырдыңызбы же басма катасыбы?"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De stand is lager dan de vorige"
+            "value": "Meterwissel of typefout?"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odczyt jest niższy od poprzedniego"
+            "value": "Wymiana licznika czy literówka?"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A leitura é menor que a anterior"
+            "value": "Troca de medidor ou erro de digitação?"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A leitura é inferior à anterior"
+            "value": "Substituição do contador ou erro de escrita?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показание меньше прошлого"
+            "value": "Замена счётчика или опечатка?"
           }
         },
         "tg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нишондод аз нишондоди пешина камтар аст"
+            "value": "Иваз кардани ченак ё хатои чоп?"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เลขมิเตอร์น้อยกว่าครั้งก่อน"
+            "value": "เปลี่ยนมิเตอร์ หรือพิมพ์ผิด?"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Endeks önceki değerden düşük"
+            "value": "Sayaç değişimi mi, yazım hatası mı?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показник менший за попередній"
+            "value": "Заміна лічильника чи описка?"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ko‘rsatkich avvalgisidan kichik"
+            "value": "Hisoblagich almashtirildimi yoki xatomi?"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chỉ số thấp hơn lần trước"
+            "value": "Thay đồng hồ đo hay lỗi gõ?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该读数低于上一次读数"
+            "value": "是更换电表还是输入错误？"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "讀數低於上次讀數"
+            "value": "是更換電表還是輸入錯誤？"
           }
         }
       }

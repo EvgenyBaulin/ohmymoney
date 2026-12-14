@@ -127,6 +127,9 @@ struct IntegritySettingsSection: View {
       ) {
         Task { await service.check() }
       }
+      #if os(macOS)
+        .buttonStyle(SettingsBackupButtonStyle())
+      #endif
       .disabled(service.isRunning || service.isRepairing)
       if let report = service.record?.report, report.hasRepairs {
         Button(environment.language("integrity.repair", table: "Settings")) { asking = true }

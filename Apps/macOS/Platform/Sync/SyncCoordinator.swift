@@ -9,6 +9,8 @@ import Observation
 final class SyncCoordinator {
   private(set) var status: SyncStatus
   private(set) var conflicts: [SyncConflict] = []
+  /// Edits kept with a row another device deleted: «Сохранённые правки», each can be brought back.
+  private(set) var keptEdits: [SyncKeptEdit] = []
   /// The last completed exchange supplies the status details.
   private(set) var lastOutcome: SyncOutcome?
   /// Snapshot loading is tracked separately from ordinary exchanges.
@@ -165,6 +167,7 @@ final class SyncCoordinator {
   func refresh() {
     guard let exchange else { return }
     conflicts = (try? exchange.conflicts()) ?? conflicts
+    keptEdits = (try? exchange.keptEdits()) ?? keptEdits
     guard hasTransport else {
       status = cloudKit?.unavailableReason.map(SyncStatus.cloudKitFailed) ?? .notConfigured
       return
@@ -254,8 +257,16 @@ final class SyncCoordinator {
           "conflicts that differed only in bookkeeping were settled without asking",
           [LogPair("count", .count(outcome.settledAsSame))])
       }
+      if outcome.filesPlainRefused > 0 {
+        // Counts only: which device's name a planted file carried is no business of the log.
+        AppLog.warning(
+          "sync.plainRefused", .db,
+          "plain journal files of devices that already seal theirs were refused",
+          [LogPair("count", .count(outcome.filesPlainRefused))])
+      }
       lastOutcome = outcome
       conflicts = (try? exchange.conflicts()) ?? conflicts
+      keptEdits = (try? exchange.keptEdits()) ?? keptEdits
       if outcome.filesDamaged > 0 || outcome.filesFromNewerVersion > 0 {
         fail(.filesNotReadable)
       } else {
@@ -472,6 +483,22 @@ final class SyncCoordinator {
 
   func takeTheirs(_ conflict: SyncConflict) async {
     await settle(conflict) { try $0.takeTheirs(conflict.key) }
+  }
+
+  /// «Вернуть» of a kept edit: the deleted row comes back as the edit left it, and the other
+  /// devices take it back at the next exchange.
+  func restoreKept(_ edit: SyncKeptEdit) async {
+    guard let exchange else { return }
+    do {
+      try exchange.restoreKept(edit.key)
+      AppLog.info("sync.keptRestored", .db, "a kept edit was brought back")
+    } catch {
+      AppLog.warning(
+        "sync.keptRestoreFailed", .db, "a kept edit was not brought back",
+        [LogPair("error", .error(error))])
+    }
+    keptEdits = (try? exchange.keptEdits()) ?? []
+    await syncNow()
   }
 
   private func settle(

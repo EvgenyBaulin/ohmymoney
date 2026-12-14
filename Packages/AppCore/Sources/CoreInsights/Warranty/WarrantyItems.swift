@@ -15,6 +15,9 @@ public struct WarrantyItem: Hashable, Sendable, Identifiable {
   public var warrantyWhere: String?
   public var returnUntil: DateOnly?
   public var isReturned: Bool = false
+  /// Part of the purchase was returned, not all of it: the warranty stays, the term of return
+  /// does not (question 58).
+  public var isPartlyReturned: Bool = false
 
   public init(
     id: UUID, title: String?, occurredAt: Date, warrantyUntil: DateOnly? = nil,
@@ -71,6 +74,7 @@ public enum WarrantyList {
         warrantyWhere: place?.isEmpty == false ? place : nil,
         returnUntil: hasRefund ? nil : transaction.returnUntil)
       item.isReturned = hasRefund && returned
+      item.isPartlyReturned = hasRefund && !returned
       return item
     }
   }

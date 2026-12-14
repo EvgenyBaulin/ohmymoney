@@ -52,6 +52,12 @@ public struct ScreenshotProposal: Hashable, Sendable {
 }
 
 public enum ScreenshotMatch {
+  /// Decimal comparison keeps the inclusive five-percent boundary exact in E4 units.
+  public static func isWithinFivePercent(_ candidate: AmountE4, of amount: AmountE4) -> Bool {
+    guard amount.raw > 0, candidate.raw > 0 else { return false }
+    return abs(Decimal(candidate.raw) - Decimal(amount.raw)) * 20 <= Decimal(amount.raw)
+  }
+
   public static func candidates(
     entries: [TransactionEntry], transfers: [Transfer]
   )
@@ -148,8 +154,8 @@ public enum ScreenshotMatch {
     // A date alone cannot establish a 24-hour distance. The screen asks for the clock
     // before offering approximate matches, rather than inventing a moment for the screenshot.
     guard time != nil else { return ScreenshotProposal(matches: [], isSimilar: false) }
-    func difference(_ candidate: ScreenshotCandidate) -> Int64 {
-      abs((candidate.amount(in: currency)?.raw ?? 0) - amount.raw)
+    func difference(_ candidate: ScreenshotCandidate) -> Decimal {
+      abs(Decimal(candidate.amount(in: currency)?.raw ?? 0) - Decimal(amount.raw))
     }
     // An operation with no time of its own may have been made at any hour of its day: within
     // 24 hours means the day of the screenshot or a neighbouring one.
@@ -162,7 +168,7 @@ public enum ScreenshotMatch {
       return distance(candidate) <= ReceiptMatch.window
     }
     let similar = eligible.filter {
-      difference($0) <= ReceiptMatch.tolerance(of: amount) && near($0)
+      $0.amount(in: currency).map { isWithinFivePercent($0, of: amount) } == true && near($0)
     }.sorted {
       if difference($0) != difference($1) { return difference($0) < difference($1) }
       return ordered($0, $1)

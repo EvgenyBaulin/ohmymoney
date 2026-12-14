@@ -89,6 +89,27 @@ struct CapitalEventsTests {
     #expect(NetWorthChartModel(points, events: events).points == NetWorthChartModel(points).points)
   }
 
+  /// «Стоимость по месяцам» (0643): the axis is of days — each month's end and «сегодня» stand
+  /// on their own dates, so a February is shorter than a March and the last stretch, from the
+  /// end of last month to today, is only as long as the days since; a leap day counts.
+  @Test func theChartStandsEachPointOnItsOwnDay() {
+    let points = [
+      CapitalPoint(day: Fx.day("2028-01-31"), isNow: false, accountsRub: Fx.rub("100")),
+      CapitalPoint(day: Fx.day("2028-02-29"), isNow: false, accountsRub: Fx.rub("110")),
+      CapitalPoint(day: Fx.day("2028-03-31"), isNow: false, accountsRub: Fx.rub("120")),
+      CapitalPoint(day: Fx.day("2028-04-03"), isNow: true, accountsRub: Fx.rub("125")),
+    ]
+    let model = NetWorthChartModel(points)
+    #expect(model.points.map(\.position) == points.map { NetWorthChartModel.position(of: $0.day) })
+    let gaps = zip(model.points.dropFirst(), model.points).map { $0.position - $1.position }
+    #expect(gaps == [29, 31, 3])
+    #expect(model.points.map(\.isNow) == [false, false, false, true])
+    #expect(model.points.map(\.net) == [100, 110, 120, 125])
+    #expect(
+      NetWorthChartModel.position(of: Fx.day("1970-01-02"))
+        - NetWorthChartModel.position(of: Fx.day("1970-01-01")) == 1)
+  }
+
   @Test func hiddenAccountsAndEventsOutsideTheDrawnDaysAreExcluded() {
     let hidden = Fx.id(9)
     let points = [

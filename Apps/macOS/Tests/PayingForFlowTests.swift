@@ -98,6 +98,14 @@ final class PayingForFlowTests: XCTestCase {
     XCTAssertEqual(
       Self.russian("entry.payingFor.paysBack.no", table: "Entry"), "Нет — подарок, угощаю")
     XCTAssertEqual(Self.russian("entry.add", table: "Entry"), "Добавить…")
+    // The sheet «Делёжка» of the design (question 76 Б).
+    XCTAssertEqual(Self.russian("entry.split.sharing.title", table: "SplitEditor"), "Делёжка")
+    XCTAssertEqual(
+      String(
+        format: Self.russian("entry.split.sharing.evenlyOn", table: "SplitEditor"), 3),
+      "Делим на 3 поровну")
+    XCTAssertEqual(
+      Self.russian("entry.split.sharing.whoOwes", table: "SplitEditor"), "Кто сколько должен")
   }
 
   // MARK: The four ways

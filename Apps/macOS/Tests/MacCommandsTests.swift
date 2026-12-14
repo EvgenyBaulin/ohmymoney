@@ -149,6 +149,17 @@ final class MacCommandsTests: XCTestCase {
   }
 
   /// No category in the line: nothing is written, and the command says what to add.
+  /// Return in the entry line remembers the line as a chip; a command writing the same line does
+  /// the same, so the strip does not depend on which way the operation came in.
+  func testACommandRemembersTheChipAsTheLineDoes() async throws {
+    try await book.history("обед", 250, on: book.sber)
+    done(await book.commands.add(line: "обед 300"))
+    let chips = try XCTUnwrap(book.environment.references).templates()
+    XCTAssertTrue(
+      chips.contains { $0.text.caseInsensitiveCompare("обед") == .orderedSame },
+      "the line's words are a chip after a command, as after Return")
+  }
+
   func testALineWithoutACategoryWritesNothing() async throws {
     let outcome = await book.commands.add(line: "жмыхабр 300")
     guard case .refused(let text) = outcome else { return XCTFail("\(outcome)") }

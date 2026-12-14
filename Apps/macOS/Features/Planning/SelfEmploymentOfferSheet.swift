@@ -46,7 +46,7 @@ struct SelfEmploymentOfferSheet: View {
     }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 
   /// Every key of the sheet, so a test finds each in both languages.
   static let keys = [

@@ -6,6 +6,8 @@ import SwiftUI
 struct CardCountCard: View {
   @Dependency(\.environment) private var environment
   let status: CardCountStatus
+  /// The count holds a card of a covered hidden account.
+  var partHidden = false
 
   var body: some View {
     ComputedBlock(
@@ -19,6 +21,7 @@ struct CardCountCard: View {
         } icon: {
           Image(systemName: status.isNear ? "exclamationmark.triangle" : "creditcard.and.123")
         }
+        if partHidden { PartHiddenNote() }
         ForEach(Array(lines.dropFirst().enumerated()), id: \.offset) { _, line in
           Text(verbatim: line).appFont(.caption).secondaryInk()
             .fixedSize(horizontal: false, vertical: true)
@@ -36,6 +39,8 @@ struct CardCountCard: View {
 struct InterestTaxCard: View {
   @Dependency(\.environment) private var environment
   let year: InterestTax.Year
+  /// The tax counts the interest of a covered hidden account.
+  var partHidden = false
 
   var body: some View {
     ComputedBlock(
@@ -47,6 +52,7 @@ struct InterestTaxCard: View {
           _, line in
           Text(verbatim: line).monospacedDigit().fixedSize(horizontal: false, vertical: true)
         }
+        if partHidden { PartHiddenNote() }
         Text(verbatim: BanksRuText.t("banksRu.interest.hint", environment))
           .appFont(.caption).foregroundStyle(.tertiary)
           .fixedSize(horizontal: false, vertical: true)

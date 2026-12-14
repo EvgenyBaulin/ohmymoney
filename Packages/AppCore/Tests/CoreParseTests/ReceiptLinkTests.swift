@@ -47,6 +47,23 @@ struct ReceiptLinkTests {
     #expect(receipt(link)?.second == 15)
   }
 
+  /// No operator's domain is assumed: any address whose last `?` is followed by the parameters of
+  /// the paper code is read, in whatever order they come.
+  @Test func anyDomainAndAnyParameterOrderIsRead() {
+    let link =
+      "https://ofd.other.example/c/9?redirect=1?n=1&fp=123456789&i=42&fn=9999078900001111&s=150.00&t=20260115T1030"
+    let read = receipt(link)
+    #expect(read?.amountE4 == AmountE4(raw: 1_500_000))
+    #expect(read?.numbers?.fiscalDrive == "9999078900001111")
+  }
+
+  /// The text after the last `?` is all that is read: a question mark earlier in the address is
+  /// not the start of the parameters.
+  @Test func onlyTheTextAfterTheLastQuestionMarkIsTheQuery() {
+    let link = "https://x.example/a?b=1?fn=9999078900001111&i=7&fp=5"
+    #expect(keyOnly(link)?.documentNumber == "7")
+  }
+
   @Test func aFragmentStuckToTheLastValueIsDropped() {
     let link = Self.full + "#top"
     #expect(receipt(link)?.operation == .sale)

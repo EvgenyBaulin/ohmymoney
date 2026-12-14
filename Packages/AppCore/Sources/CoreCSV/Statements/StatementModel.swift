@@ -291,9 +291,13 @@ public struct StatementParseResult: Sendable, Hashable, Codable {
   /// The bytes were not UTF-8 and were read as windows-1251; the preview says so.
   public var usedLegacyEncoding: Bool
 
-  /// A totals discrepancy is kept for review after writing the readable operations.
+  /// Raiffeisen PDF totals must reconcile before import. Existing formats retain their
+  /// policy of allowing a totals discrepancy for review.
   public var isImportable: Bool {
-    !checks.contains { $0.blocking && !$0.passed && $0.kind != .footerTotals }
+    !checks.contains {
+      $0.blocking && !$0.passed
+        && ($0.kind != .footerTotals || profileID == StatementProfiles.raiffeisenPDF.id)
+    }
   }
 
   /// Sum of the amounts that could be read in the lines that did not go through.

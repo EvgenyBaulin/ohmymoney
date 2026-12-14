@@ -75,6 +75,11 @@ enum AutoEntryLearning {
     return Set(kept.values)
   }
 
+  /// The shop a draft was made from, left on the list (a write that fails keeps the draft).
+  static func merchant(ofDraft id: UUID, defaults: UserDefaults = .standard) -> String? {
+    (defaults.dictionary(forKey: pendingKey) as? [String: String])?[id.uuidString]
+  }
+
   /// The shop a draft was made from, taken off the list.
   static func takeMerchant(ofDraft id: UUID, defaults: UserDefaults = .standard) -> String? {
     var pending = defaults.dictionary(forKey: pendingKey) as? [String: String] ?? [:]

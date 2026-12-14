@@ -214,16 +214,18 @@ struct RuleDraft: Equatable, Sendable {
 
   /// Why the rule cannot be saved yet: the validator's problems on the rule as it builds, and
   /// one more when some row is unfinished (it would be dropped silently otherwise).
-  func problems(tree: CategoryTree, book: TagBook) -> (core: [RuleProblem], unfinished: Int) {
+  func problems(
+    tree: CategoryTree, book: TagBook, live: RuleLiveReferences? = nil
+  ) -> (core: [RuleProblem], unfinished: Int) {
     let built = build(book: book)
-    let live = Set(built.book.tags.filter { !$0.archived }.map(\.id))
+    let tags = Set(built.book.tags.filter { !$0.archived }.map(\.id))
     return (
-      RuleValidator.problems(of: built.rule, tree: tree, tags: live), built.skippedRows
+      RuleValidator.problems(of: built.rule, tree: tree, tags: tags, live: live), built.skippedRows
     )
   }
 
-  func canSave(tree: CategoryTree, book: TagBook) -> Bool {
-    let found = problems(tree: tree, book: book)
+  func canSave(tree: CategoryTree, book: TagBook, live: RuleLiveReferences? = nil) -> Bool {
+    let found = problems(tree: tree, book: book, live: live)
     return found.core.isEmpty && found.unfinished == 0
   }
 

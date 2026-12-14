@@ -1,10 +1,11 @@
 import AppCore
+import AppKit
 import SwiftUI
 import XCTest
 
 @testable import OhMyMoney
 
-/// The words and the editor model of the rules: pure, no window, no database.
+/// Synthetic rules cover wording, editor validation and accessible problem messages.
 @MainActor
 final class RuleScreensTests: XCTestCase {
   private let groceries = CoreKit.Category(kind: .expense, name: "Продукты")
@@ -85,7 +86,8 @@ final class RuleScreensTests: XCTestCase {
       .noConditions, .noActions, .emptyText, .negativeAmount, .badWeekdays, .badTime,
       .unknownCategory(groceries.id), .retiredCategory(groceries.id),
       .systemCategory(groceries.id), .mixedCategoryKinds, .twoActionsOnOneField(.category),
-      .unknownTag(tag.id), .categoryNeverFits,
+      .unknownTag(tag.id), .categoryNeverFits, .contradictoryAmounts, .contradictoryKinds,
+      .impossibleAmount, .retiredPlace(place.id), .retiredAccount(UUID()),
     ]
     var seen: Set<String> = []
     for choice in [AppLanguage.Choice.russian, .english] {
@@ -305,6 +307,83 @@ final class RuleScreensTests: XCTestCase {
           in: CGSize(width: 700, height: 900))
         XCTAssertGreaterThan(size.width, 0, "\(name) in \(choice)")
         XCTAssertGreaterThan(size.height, 0, "\(name) in \(choice)")
+      }
+    }
+  }
+
+  func testNewProblemsAppearInTheEditorAndRulesListInBothLanguages() throws {
+    try TestEnvironment.requireSwiftUIAccessibility()
+    let archivedPlace = Place(name: "Closed shop", archived: true)
+    let archivedAccount = PaymentMethod(name: "Closed account", archived: true)
+    let cases: [([RuleCondition], RuleProblem)] = [
+      (
+        [.amountAbove(AmountE4(whole: 1_000)), .amountBelow(AmountE4(whole: 500))],
+        .contradictoryAmounts
+      ),
+      (
+        [.amountAbove(AmountE4(whole: 500)), .amountBelow(AmountE4(whole: 500))],
+        .contradictoryAmounts
+      ),
+      ([.kind(.expense), .kind(.income)], .contradictoryKinds),
+      ([.amountBelow(.zero)], .impossibleAmount),
+      ([.place(archivedPlace.id)], .retiredPlace(archivedPlace.id)),
+      ([.account(archivedAccount.id)], .retiredAccount(archivedAccount.id)),
+    ]
+    for choice in [AppLanguage.Choice.russian, .english] {
+      let env = environment(choice)
+      for (conditions, problem) in cases {
+        let rule = Rule(
+          name: "Synthetic rule", conditions: conditions, actions: [.setQuality(.bad)])
+        let dataset = Dataset(
+          places: [archivedPlace], paymentMethods: [archivedAccount], rules: [rule])
+        let compute = ComputeStore(calendar: .utc, rebuildsInline: true)
+        let snapshot = DataSnapshot.build(
+          dataset: dataset, calendar: .utc, today: DateOnly(year: 2026, month: 9, day: 18),
+          context: SnapshotContext(), version: DataVersion(load: 0))
+        compute.applyLight(snapshot)
+        let deps = AppDependencies(environment: env, store: TransactionsStore(), compute: compute)
+        let wording = RuleWording(environment: env, names: RuleNames(dataset: dataset))
+        let expected = wording.problem(problem)
+        XCTAssertTrue(compute.analysis.rules.problems(of: rule, in: snapshot).contains(problem))
+        let draft = RuleDraft(rule, book: TagBook())
+        XCTAssertFalse(
+          draft.canSave(
+            tree: CategoryTree(), book: TagBook(), live: RuleLiveReferences(dataset: dataset)))
+        let views: [AnyView] = [
+          AnyView(RuleEditorSheet(draft: draft).appDependencies(deps)),
+          AnyView(RulesPane().appDependencies(deps)),
+        ]
+        for (index, view) in views.enumerated() {
+          let window = NSWindow(
+            contentRect: CGRect(x: 0, y: 0, width: 900, height: 1000),
+            styleMask: [.titled], backing: .buffered, defer: false)
+          window.isReleasedWhenClosed = false
+          defer {
+            window.close()
+            window.contentView = nil
+          }
+          // dependencies: each view above was handed them with .appDependencies(deps).
+          window.contentView = NSHostingView(rootView: view)
+          window.orderFront(nil)
+          window.contentView?.layoutSubtreeIfNeeded()
+          RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+          let elements = WindowAccessibility.elements(in: window)
+          XCTAssertTrue(
+            elements.contains {
+              let role = WindowAccessibility.attribute($0, "accessibilityRole") as? String
+              return (role == "AXStaticText" || role == "AXCheckBox")
+                && WindowAccessibility.text(of: $0).contains(expected)
+            }, "Missing problem in view \(index): \(expected)")
+          if index == 0 {
+            let save = try XCTUnwrap(
+              elements.first {
+                WindowAccessibility.attribute($0, "accessibilityRole") as? String == "AXButton"
+                  && WindowAccessibility.text(of: $0) == env.language("action.save")
+              })
+            XCTAssertEqual(
+              WindowAccessibility.attribute(save, "isAccessibilityEnabled") as? Bool, false)
+          }
+        }
       }
     }
   }

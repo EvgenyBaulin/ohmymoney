@@ -200,10 +200,13 @@ final class SampleHistoryWriter {
     // The payday of the month it began came before the loan itself: the first due is next month.
     if payday(of: month) < began { month = month.next }
     while payday(of: month) < firstDay {
+      // Never more than is owed, though the loan is old enough that nothing is left.
+      let amount = min(Self.loanPayment, DebtRules.balance(of: bankLoan.id, entries: debtEntries))
+      guard amount.raw > 0 else { break }
       debtEntries.append(
         DebtEntry(
           id: stream.nextUUID(), debtId: bankLoan.id, date: payday(of: month), description: note,
-          amountE4: -Self.loanPayment, kind: .payment))
+          amountE4: -amount, kind: .payment))
       month = month.next
     }
   }
@@ -432,14 +435,19 @@ final class SampleHistoryWriter {
   /// the application's choice, so its source is `system`, as `DebtRules.paymentDraft` writes it.
   private func payLoan(on day: DateOnly) {
     let note = word("Bank loan payment", "Платёж по кредиту")
-    var part = PartSpec(named.loan, Self.loanPayment)
+    // A long history outlives the loan: the last payment is what is left, and a loan that is
+    // paid off is paid no more — the journal never goes below zero.
+    let owed = DebtRules.balance(of: bankLoan.id, entries: debtEntries)
+    let amount = min(Self.loanPayment, owed)
+    guard amount.raw > 0 else { return }
+    var part = PartSpec(named.loan, amount)
     part.categorySource = .system
     let entry = emit(
       .expense, on: day, parts: [part], note: note, method: mainCard, debtId: bankLoan.id)
     debtEntries.append(
       DebtEntry(
         id: rng.nextUUID(), debtId: bankLoan.id, date: day, description: note,
-        amountE4: -Self.loanPayment, kind: .payment, transactionId: entry.id))
+        amountE4: -amount, kind: .payment, transactionId: entry.id))
   }
 
   /// A payment for the phone: it only moves the debt, the purchase was the expense. The debt

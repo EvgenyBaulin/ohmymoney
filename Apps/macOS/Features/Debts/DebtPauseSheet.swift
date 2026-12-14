@@ -41,7 +41,7 @@ struct DebtPauseSheet: View {
       .scrollContentBackground(.hidden)
       DebtInfoBlock(title: t("wizard.how"), lines: infoLines)
       if failed {
-        Text(verbatim: environment.language("form.notSaved", table: "Planning"))
+        Text(verbatim: WriteRefusalWords.failureText(reason: "", environment))
           .appFont(.caption).foregroundStyle(.red)
       }
       Button {

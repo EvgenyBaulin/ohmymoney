@@ -40,12 +40,18 @@ public enum TripBudget {
 /// in the default currency), by the days of the operations' own zones.
 public struct TripAllowance: Hashable, Sendable {
   public var budget: AmountE4
-  /// Spent on the trip before today (every operation of the event dated earlier, and the ones
-  /// with no date of the trip — tickets bought months ago).
+  /// Already spent on the trip apart from today: every operation of the event dated earlier
+  /// (tickets bought months ago too) and every one dated later but not after the last day of the
+  /// trip — a hotel paid in advance is spent already (question 90; the old rule of 0493 counted
+  /// only what was dated before today).
   public var spentBeforeToday: AmountE4
   public var spentToday: AmountE4
-  /// Days from today to the last day of the trip, today included; at least 1.
+  /// Days from today to the last day of the trip, today included; at least 1. Before the trip
+  /// starts: the days of the trip itself (question 115), so the figure does not jump on the
+  /// first day.
   public var daysLeft: Int
+  /// Today is before the first day of the trip: the screen says the trip has not begun.
+  public var beforeStart: Bool = false
   /// What is left of the budget when today begins, divided over the days left; zero when it is
   /// spent.
   public var perDay: AmountE4
@@ -56,11 +62,13 @@ public struct TripAllowance: Hashable, Sendable {
 
   /// Nil when the trip has no budget.
   public static func make(
-    budget: AmountE4?, spentBeforeToday: AmountE4, spentToday: AmountE4, endDate: DateOnly,
-    today: DateOnly
+    budget: AmountE4?, spentBeforeToday: AmountE4, spentToday: AmountE4,
+    startDate: DateOnly? = nil, endDate: DateOnly, today: DateOnly
   ) -> TripAllowance? {
     guard let budget else { return nil }
-    let daysLeft = max(1, today.days(to: endDate) + 1)
+    let beforeStart = startDate.map { today < $0 } ?? false
+    let from = beforeStart ? (startDate ?? today) : today
+    let daysLeft = max(1, from.days(to: endDate) + 1)
     let remaining = budget - spentBeforeToday
     let perDay: AmountE4
     if remaining.raw <= 0 {
@@ -70,7 +78,7 @@ public struct TripAllowance: Hashable, Sendable {
     }
     return TripAllowance(
       budget: budget, spentBeforeToday: spentBeforeToday, spentToday: spentToday,
-      daysLeft: daysLeft, perDay: perDay, leftToday: perDay - spentToday,
-      exhausted: (budget - spentBeforeToday - spentToday).raw <= 0)
+      daysLeft: daysLeft, beforeStart: beforeStart, perDay: perDay,
+      leftToday: perDay - spentToday, exhausted: (budget - spentBeforeToday - spentToday).raw <= 0)
   }
 }

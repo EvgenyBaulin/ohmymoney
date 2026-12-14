@@ -56,7 +56,11 @@ impl LogValue {
     }
 
     pub fn is_token(text: &str) -> bool {
-        shaped(text, Self::TOKEN_LIMIT, |c| c.is_ascii_alphanumeric() || matches!(c, b'.' | b'-' | b'_' | b'/'))
+        // Digits with a dot and nothing else read as an amount («12345.67»); a version goes
+        // through `Version`. A bare integer such as an HTTP status stays a token.
+        let looks_like_amount = text.contains('.') && text.bytes().all(|c| c.is_ascii_digit() || c == b'.');
+        !looks_like_amount
+            && shaped(text, Self::TOKEN_LIMIT, |c| c.is_ascii_alphanumeric() || matches!(c, b'.' | b'-' | b'_' | b'/'))
     }
 
     pub fn is_type_name(text: &str) -> bool {

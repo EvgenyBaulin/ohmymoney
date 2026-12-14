@@ -153,8 +153,16 @@ struct FieldMenu<Value: Hashable, Content: View>: View {
   let plated: Bool
   @ViewBuilder let content: Content
 
+  private var usesPlate: Bool {
+    #if os(macOS)
+      true
+    #else
+      plated
+    #endif
+  }
+
   var body: some View {
-    if plated {
+    if usesPlate {
       Menu {
         Picker(selection: $selection) {
           content

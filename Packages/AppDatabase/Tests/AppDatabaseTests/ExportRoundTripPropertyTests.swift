@@ -418,6 +418,18 @@ struct ExportRoundTripPropertyTests {
             SELECT ?, id, '2026-10-05', '2026-10-12' FROM expected_income ORDER BY rowid LIMIT 1;
           """,
         arguments: [UUID().uuidString, UUID().uuidString])
+      // Schema 36: a challenge with its lists, a limit and odd text, and a bare one.
+      try db.execute(
+        sql: """
+          INSERT INTO challenges (id, title, kind, start_on, end_on, category_ids, keywords,
+              limit_e4, baseline_e4, known_subscription_ids, stopped_on, created_on, sort)
+            VALUES (?, 'Кафе, "не больше"', 'cap', '2026-09-01', '2026-09-30',
+              '["0E0E0E0E-0000-4000-8000-000000000001"]', '["кофе/чай","a,b"]', 50000000,
+              82005000, '[]', '2026-09-20', '2026-08-31', 0);
+          INSERT INTO challenges (id, kind, start_on, end_on, created_on, sort)
+            VALUES (?, 'aNewerKind', '2026-10-01', '2026-10-07', '2026-10-01', 1);
+          """,
+        arguments: [UUID().uuidString, UUID().uuidString])
     }
     let counts = try ExportRepository(writer: stack.writer).rowCounts()
     for table in ExportTables.all {
@@ -586,6 +598,7 @@ struct ExportRoundTripPropertyTests {
           "0033_transfer_and_reconciliation_time_zone",
           "0034_expected_income_dues",
           "0035_points_scope",
+          "0036_challenges_and_import_status_changes",
         ])
     let stack = try DatabaseStack(url: staged, schema: TestSupport.schemaSource)
     defer { try? stack.close() }
@@ -673,7 +686,8 @@ struct ExportRoundTripPropertyTests {
     #expect(
       tables.subtracting(exported) == [
         "anomaly_dismissals", "category_feedback", "currencies", "expected_income_links",
-        "identity_items", "import_batches", "import_mappings", "ml_models", "place_marks",
+        "identity_items", "import_batches", "import_mappings", "import_status_changes",
+        "ml_models", "place_marks",
         "saved_views",
         "scenarios", "statement_profiles", "sync_deferred", "sync_heads", "sync_history",
         "sync_meta", "sync_outbox", "sync_resolutions", "sync_state", "week_answers",

@@ -230,13 +230,13 @@ struct AccountsSidebarSection: View {
         ? AccountsSidebarMetrics.memberName : AccountsSidebarMetrics.looseName,
       dot: line.account.accountAccent.map { Color(WindowTint.markColor(for: $0, colors: theme)) }
         ?? Color.secondary,
-      isMain: line.account.isDefault, main: figure.main, caption: figure.caption,
+      isMain: line.account.isDefault, main: figure.main, caption: nil,
       mainLabel: t("accounts.main")
     )
     .padding(.leading, indented ? AccountsSidebarMetrics.memberIndent : 0)
     .tag(SidebarItem.account(line.account.id))
     .moveDisabled(line.account.isDefault)
-    .help(figure.help ?? "")
+    .help([figure.help, figure.caption].compactMap { $0 }.joined(separator: "\n"))
     .contextMenu {
       accountMenu(line.account, live: live, section: section, snapshot: snapshot)
     }
@@ -306,6 +306,7 @@ struct AccountsSidebarSection: View {
     Button(t("accounts.delete"), role: .destructive) {
       model.askToDelete(account, actions: actions)
     }
+    .requiresWritableBook()
   }
 
   /// The name of the bank an account is filed under; an account without one is its own bank.
@@ -329,6 +330,7 @@ struct AccountsSidebarSection: View {
     Button(t("accounts.delete"), role: .destructive) {
       model.askToDelete(group, accounts: actions.all)
     }
+    .requiresWritableBook()
   }
 
   // MARK: Actions

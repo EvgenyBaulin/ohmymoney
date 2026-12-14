@@ -134,6 +134,17 @@ public struct ExportCopyMaker: Sendable {
           sql: "DELETE FROM expected_income_dues WHERE due_on IS NULL OR due_on < ? OR due_on > ?",
           arguments: [range.start.iso, range.end.iso])
       }
+      // A challenge stays only when its whole run, first day to last, lies inside the span: its
+      // progress and «сэкономлено» are made of days, and a run the span only touches tells
+      // about days the copy leaves out.
+      if try db.tableExists("challenges") {
+        try db.execute(
+          sql: """
+            DELETE FROM challenges
+            WHERE start_on IS NULL OR end_on IS NULL OR start_on < ? OR end_on > ?
+            """,
+          arguments: [range.start.iso, range.end.iso])
+      }
       // The readings of meters by their day. A bill is a month's: it stays only when its whole
       // month lies inside the span — a bill of a month the span only touches tells about days
       // the copy leaves out. Its month, not `pay_by` or `recorded_at`, is what the bill is for;

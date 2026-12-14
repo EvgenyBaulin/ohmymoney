@@ -273,15 +273,15 @@ fn theReservedFieldHasToBeZero() {
     assert_eq!(EncryptionHeader::decode(&encoded), Err(invalid(ArchiveProblem::UnsupportedFormatVersion)));
 }
 
-/// The archive format lets a reader accept any count from 1 to 50 000 000.
+/// The archive format lets a reader accept any count from 1 to 10 000 000; a foreign header asking for 50 million would hang the open for a minute.
 #[test]
 fn theIterationCountIsAcceptedOnlyInsideTheDocumentedRange() {
-    assert_eq!(header_constants::ITERATION_BOUNDS, 1..=50_000_000);
-    for count in [1, 600_000, 50_000_000] {
+    assert_eq!(header_constants::ITERATION_BOUNDS, 1..=10_000_000);
+    for count in [1, 600_000, 10_000_000] {
         let header = EncryptionHeader::new(count, &salt(), &nonce()).unwrap();
         assert_eq!(EncryptionHeader::decode(&header.encoded()).unwrap().iterations, count);
     }
-    for count in [0u32, 50_000_001, u32::MAX] {
+    for count in [0u32, 10_000_001, 50_000_000, u32::MAX] {
         let mut encoded = header().encoded();
         encoded[16..20].copy_from_slice(&count.to_le_bytes());
         assert_eq!(EncryptionHeader::decode(&encoded), Err(invalid(ArchiveProblem::UnsupportedFormatVersion)));

@@ -177,6 +177,8 @@ public final class TransactionsStore {
       before: [TransactionEntry], transfers: [Transfer], counts: CountsSettled)
     /// One deletion, of one operation or many, with everything it took along.
     case deletedMany([UUID], DeletionEffects)
+    /// Cancellation restores the operations and clears the batch mark in the same transaction.
+    case importCancelled(id: String, effects: DeletionEffects)
     /// One action of planning — «Mark as paid», a contribution, a reconciliation, a limit, a
     /// transfer — with the operations it created, rewrote and deleted.
     case planned(PlanningUndo)
@@ -204,6 +206,8 @@ public final class TransactionsStore {
       case .created, .edited: 1
       case .editedMany(let before, _), .editedManySettling(let before, _, _): before.count
       case .deletedMany(let ids, let effects): ids.count + effects.companionIds.count
+      case .importCancelled(_, let effects):
+        max(1, effects.deletedIds.count + effects.companionIds.count)
       case .planned(let undo), .migrated(let undo, _):
         max(
           1,
@@ -226,6 +230,7 @@ public final class TransactionsStore {
     case save(TransactionEntry)
     /// A deletion: the same operations deleted again, with whatever the rules take along.
     case delete([UUID])
+    case cancelImport(String)
     /// An action of planning (or an account merge or deletion): the same change written again.
     case apply(PlanningChange)
     /// A bulk change: the operations as the change left them, written over the rows again.
@@ -1050,6 +1055,53 @@ public final class TransactionsStore {
     }
   }
 
+  /// A large cancellation keeps its place in history while both writes run off the main thread.
+  /// `bankStamps`: the `updated_at` of the operations a later statement changed the status of and
+  /// nobody else wrote since (`ImportedRow.touched`) — still that moment inside the write, such
+  /// an operation is as untouched as one never written again.
+  func cancelImport(
+    id: String, operations: [UUID], bankStamps: [UUID: Date] = [:], file: String
+  ) -> Bool {
+    guard let repository, let batchID = UUID(uuidString: id), !isWritingInBackground else {
+      return false
+    }
+    guard archivedLeftovers(ofDeleting: operations).leftovers.isEmpty else { return false }
+    let refunds = listing?.refundIndex ?? .empty
+    let debts = deletionDebts()
+    let choose: @Sendable ([TransactionEntry]) -> [UUID] = { rows in
+      let untouched = rows.filter {
+        $0.transaction.importBatchId == batchID
+          && ($0.transaction.createdAt == $0.transaction.updatedAt
+            || bankStamps[$0.transaction.id] == $0.transaction.updatedAt)
+          && !$0.transaction.isDeleted
+      }
+      return Self.deletable(untouched, refunds: refunds, debts: debts)
+    }
+    if Self.writesInBackground(operations.count) {
+      runInBackground(.delete, file: file) {
+        let effects = try await repository.softDeleteInBackground(
+          ids: operations, undoingImport: id, choosing: choose)
+        return Self.cancelledImport(id: id, effects: effects)
+      }
+      return true
+    }
+    do {
+      let effects = try repository.softDelete(
+        ids: operations, undoingImport: id, choosing: choose)
+      record(Self.cancelledImport(id: id, effects: effects))
+      return true
+    } catch {
+      failed(.delete, error, file: file)
+      return false
+    }
+  }
+
+  private nonisolated static func cancelledImport(id: String, effects: DeletionEffects) -> Landed {
+    var changed = deletion(effects).write
+    changed.planningChanged = true
+    return Landed(step: .importCancelled(id: id, effects: effects), write: changed)
+  }
+
   // MARK: The allocation of an income
 
   /// What the allocation of the incomes among `ids` wrote (`Allocation.linked`) and `ids` does
@@ -1502,6 +1554,17 @@ public final class TransactionsStore {
         back,
         over: StoreWrite(
           upserted: restored, partStatuses: Self.statuses(effects.reopenedPartIds, .returned)))
+    case .importCancelled(let id, let effects):
+      let back = try repository.restore(
+        ids: effects.deletedIds, effects: effects, restoringImport: id)
+      let restored = try repository.entries(ids: effects.deletedIds + effects.companionIds)
+        .filter { !$0.transaction.isDeleted }
+      write = Self.laid(
+        back,
+        over: StoreWrite(
+          upserted: restored, partStatuses: Self.statuses(effects.reopenedPartIds, .returned),
+          planningChanged: true))
+      redo = .cancelImport(id)
     case .planned(let undo):
       guard let planning else { throw PlanningUndoUnavailable() }
       let counts = try planning.revert(undo)
@@ -1591,6 +1654,7 @@ public final class TransactionsStore {
       }
     case .save(let entry): landed = save(entry, file: file)
     case .delete(let ids): landed = delete(ids: ids, file: file)
+    case .cancelImport(let id): landed = undoImport(id: id, file: file)
     case .apply(let change): landed = apply(change, file: file)
     case .bulk(let after):
       let snapshots = Self.byId(after)
@@ -1678,6 +1742,7 @@ public final class TransactionsStore {
       redo = .bulkSettling(
         try await repository.entriesInBackground(ids: before.map(\.id)), transfers: transfers)
     case .deletedMany(let ids, _): redo = .delete(ids)
+    case .importCancelled(let id, _): redo = .cancelImport(id)
     case .planned(let undo): redo = undo.change.map { .apply($0) }
     case .moneyBack(_, let replay): redo = replay.map { .moneyBack($0) }
     case .supplemented(_, let replay): redo = .supplement(replay)
@@ -1743,6 +1808,17 @@ public final class TransactionsStore {
         back,
         over: StoreWrite(
           upserted: restored, partStatuses: statuses(effects.reopenedPartIds, .returned)))
+    case .importCancelled(let id, let effects):
+      let back = try await repository.restoreInBackground(
+        ids: effects.deletedIds, effects: effects, restoringImport: id)
+      let restored = try await repository.entriesInBackground(
+        ids: effects.deletedIds + effects.companionIds
+      ).filter { !$0.transaction.isDeleted }
+      return laid(
+        back,
+        over: StoreWrite(
+          upserted: restored, partStatuses: statuses(effects.reopenedPartIds, .returned),
+          planningChanged: true))
     case .planned(let undo):
       // A change of planning that deleted or rewrote many operations: taken back off the main
       // thread like any bulk step.

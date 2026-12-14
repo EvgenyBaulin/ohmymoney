@@ -43,6 +43,9 @@ struct BackupSettingsView: View {
             Button(environment.language("settings.backups.choose", table: "Settings")) {
               chooseFolder()
             }
+            #if os(macOS)
+              .buttonStyle(SettingsBackupButtonStyle())
+            #endif
             .disabled(AppPaths.dataSet != nil)
           }
         } label: {
@@ -125,6 +128,9 @@ struct BackupSettingsView: View {
         Button(environment.language("backups.compareArchive", table: "Settings")) {
           chooseArchiveToCompare()
         }
+        #if os(macOS)
+          .buttonStyle(SettingsBackupButtonStyle())
+        #endif
         .accessibilityIdentifier("backups.compareArchive")
       } footer: {
         Text(verbatim: environment.language("backups.compareArchive.note", table: "Settings"))

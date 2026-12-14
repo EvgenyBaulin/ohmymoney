@@ -315,13 +315,13 @@ public enum GuideCatalog {
           GuideHint(
             target: GuideTarget.entryDetails,
             text: GuideText("Откройте все поля операции", "Open every field of the operation"),
-            why: GuideText("«За кого» — среди полей.", "«For whom» is among the fields."),
+            why: GuideText("«На кого» — среди полей.", "«For whom» is among the fields."),
             keys: "Tab"),
           GuideHint(
             target: GuideTarget.entryForWhom,
             text: GuideText(
-              "В строке «За кого» выберите «За другого» или «Пополам»",
-              "In «For whom», pick «For somebody» or «Half each»"),
+              "В «На кого» выберите человека и ответьте, вернёт ли он деньги",
+              "In «For whom», pick the person and say whether they will pay you back"),
             why: GuideText(
               "Деньги, которые вам вернут, не станут вашей тратой.",
               "Money you will get back does not count as your spending."),

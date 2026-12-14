@@ -103,6 +103,40 @@ struct AccountMergeUndoTests {
     #expect(after == before, "\(PlanningUndoPropertyTests.difference(before, after))")
   }
 
+  /// ⌘Z of one merge brings back everything at once: the operations of the source and the links
+  /// of the spending rules that named it, not one of the two.
+  @Test func oneUndoReturnsTheOperationsAndTheRuleLinksOfAMerge() throws {
+    let book = try book()
+    let planning = PlanningRepository(writer: book.stack.writer)
+    let rules = SpendingRulesRepository(writer: book.stack.writer)
+    let rule = Rule(
+      name: "by account", position: 0, conditions: [.account(book.wallet.id)],
+      actions: [.setQuality(.good)], createdAt: at, updatedAt: at)
+    try rules.append(rule)
+    let rulesBefore = try rules.rules()
+    func accountsOfOperations() throws -> [String?] {
+      try book.stack.writer.read { db in
+        try String?.fetchAll(
+          db, sql: "SELECT payment_method_id FROM transactions ORDER BY id")
+      }
+    }
+    let operationsBefore = try accountsOfOperations()
+    #expect(operationsBefore.contains(book.wallet.id.uuidString))
+
+    let undo = try planning.apply(
+      PlanningChange(
+        at: at.addingTimeInterval(60),
+        mergingAccounts: AccountMergePlan(
+          sourceId: book.wallet.id, target: book.card, deletedTransferIds: [book.within.id],
+          at: at.addingTimeInterval(60))))
+    #expect(try rules.rules().first?.conditions == [.account(book.card.id)])
+    #expect(try accountsOfOperations().allSatisfy { $0 != book.wallet.id.uuidString })
+
+    try planning.revert(undo, at: at.addingTimeInterval(120))
+    #expect(try rules.rules() == rulesBefore)
+    #expect(try accountsOfOperations() == operationsBefore)
+  }
+
   @Test func aMergeThatFailsLeavesNothingBehind() throws {
     let book = try book()
     let before = try PlanningUndoPropertyTests.contents(book.stack)

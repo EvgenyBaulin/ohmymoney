@@ -55,14 +55,14 @@ final class ExportAndArchiveTests: XCTestCase {
 
     XCTAssertEqual(written.count, ExportTables.all.count)
     XCTAssertEqual(
-      Array(written.map(\.lastPathComponent).dropLast(9).suffix(28).prefix(12)),
+      Array(written.map(\.lastPathComponent).dropLast(10).suffix(28).prefix(12)),
       [
         "banks.csv", "assets.csv", "asset_valuations.csv", "debt_instalments.csv",
         "debt_costs.csv", "allocation_rules.csv", "custom_currencies.csv", "settings.csv",
         "tags.csv", "part_tags.csv", "rules.csv", "day_notes.csv",
       ])
     XCTAssertEqual(
-      Array(written.map(\.lastPathComponent).dropLast(9).suffix(16)),
+      Array(written.map(\.lastPathComponent).dropLast(10).suffix(16)),
       [
         "budget_month_exceptions.csv", "event_budget_items.csv", "event_templates.csv",
         "subscription_terms.csv", "subscription_usage.csv", "subscription_users.csv",
@@ -156,7 +156,7 @@ final class ExportAndArchiveTests: XCTestCase {
   func testAnExportThatFinishesSaysHowManyFilesItWrote() throws {
     let service = CSVExportService(repository: ExportRepository(writer: stack.writer))
     let target = directory.appendingPathComponent("export")
-    XCTAssertEqual(FileCommands.exportCSV(with: service, to: target), .written(files: 60))
+    XCTAssertEqual(FileCommands.exportCSV(with: service, to: target), .written(files: 61))
     let names = try FileManager.default.contentsOfDirectory(atPath: target.path)
     XCTAssertEqual(names.count, ExportTables.all.count, "\(names)")
     XCTAssertTrue(names.allSatisfy { $0.hasSuffix(".csv") }, "\(names)")

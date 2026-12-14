@@ -84,11 +84,14 @@ final class BanksRuTextTests: XCTestCase {
     }
   }
 
-  func testTheCashbackNoteNamesTheFourThousand() {
+  /// Question 95: the note names the prizes of the year and no threshold figure.
+  func testTheCashbackNoteNamesThePrizesAndNoThreshold() {
     for environment in environments() {
-      let note = BanksRuText.cashbackNote(totalRub: rub(120_000), environment)
-      XCTAssertTrue(note.contains("120"), note)
-      XCTAssertTrue(note.contains("4"), note)
+      let note = BanksRuText.cashbackNote(totalRub: rub(7_500), environment)
+      XCTAssertTrue(note.contains("7"), note)
+      XCTAssertFalse(
+        note.contains("4,000") || note.contains("4 000") || note.contains("4000"), note)
+      XCTAssertFalse(note.contains("100"), note)
     }
   }
 

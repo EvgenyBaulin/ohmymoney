@@ -210,13 +210,20 @@ struct DebtActions {
   /// A subcategory once, never twice: a debt that has one keeps it even while the data on
   /// screen has not caught up with the write that made it.
   private func withSubcategory(_ debt: Debt, rows: inout PlanningRows) -> Debt {
+    Self.withSubcategory(
+      debt, rows: &rows, environment: planning.environment, tree: snapshot?.ledger.tree)
+  }
+
+  private static func withSubcategory(
+    _ debt: Debt, rows: inout PlanningRows, environment: AppEnvironment, tree: CategoryTree?
+  ) -> Debt {
     var debt = debt
     if debt.loansSubcategoryId == nil {
       debt.loansSubcategoryId =
-        (try? planning.environment.references?.debts(includeClosed: true))?
+        (try? environment.references?.debts(includeClosed: true))?
         .first { $0.id == debt.id }?.loansSubcategoryId
     }
-    guard debt.loansSubcategoryId == nil, let tree = snapshot?.ledger.tree,
+    guard debt.loansSubcategoryId == nil, let tree,
       let made = SystemSubcategories.loanSubcategory(for: debt, tree: tree)
     else { return debt }
     debt.loansSubcategoryId = made.id
@@ -317,6 +324,51 @@ struct DebtActions {
     var written = change
     written.upsert = rows
     return written
+  }
+
+  /// The shared write of a repayment I make: the form and statement import pass their payment
+  /// operation through here. Bank metadata stays on the operation; its category, journal and
+  /// interest follow exactly the same rules as the regular repayment form.
+  static func paymentChange(
+    _ debt: Debt, by payment: TransactionEntry, on date: DateOnly,
+    environment: AppEnvironment, snapshot: DataSnapshot?, rows: PlanningRows = .empty,
+    journal: [DebtEntry]? = nil, closesTerm: Bool = false, prepay: PrepayChoice? = nil
+  ) -> PlanningChange? {
+    guard !debt.closed, debt.direction == .iOwe,
+      payment.transaction.kind == .expense, payment.transaction.currency == debt.currency
+    else { return nil }
+    var rows = rows
+    let debt = withSubcategory(
+      debt, rows: &rows, environment: environment, tree: snapshot?.ledger.tree)
+    if !rows.categories.isEmpty { rows.debts = [debt] }
+    let loans = DebtInterestPayment.categoryId(
+      of: debt, environment: environment, snapshot: snapshot)
+    let draft = DebtRules.paymentDraft(
+      debt: debt, amount: payment.transaction.amountE4,
+      occurredAt: payment.transaction.occurredAt,
+      paymentMethodId: payment.transaction.paymentMethodId, loansCategoryId: loans)
+    guard
+      let canonical = try? draft.materialize(
+        id: payment.id, now: payment.transaction.createdAt,
+        rublesConverter: { _ in payment.transaction.amountRubE4 }),
+      let outcome = try? DebtRules.payment(
+        on: debt, amountE4: payment.transaction.amountE4, date: date,
+        transactionId: payment.id, description: payment.transaction.note, closesTerm: closesTerm)
+    else { return nil }
+    var entry = payment
+    entry.transaction.debtId = debt.id
+    entry.parts = canonical.parts
+    rows.debtEntries.append(outcome.entry)
+    var change = DebtPrepayment.marking(
+      DebtInterestPayment.parting(
+        PlanningChange(created: [entry], upsert: rows), paying: debt,
+        environment: environment, snapshot: snapshot, journal: journal),
+      debt: debt, choice: prepay)
+    // Derived expenses belong to the same import, so cancelling it sees both operations.
+    for index in change.created.indices.dropFirst() {
+      change.created[index].transaction.importBatchId = payment.transaction.importBatchId
+    }
+    return change
   }
 
   /// A repayment `entry` of `debt` owed to me, against what is left of it: the journal line,

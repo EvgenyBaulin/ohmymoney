@@ -17,7 +17,14 @@ final class SettingsStarterSet {
 }
 
 extension GeneralSettingsView {
-  /// A number in the style, for its row: «1,234.56» or «1 234,56».
+  @MainActor
+  static func schemeTitle(_ scheme: AppTheme.Scheme, _ environment: AppEnvironment) -> String {
+    scheme == .system
+      ? environment.language("settings.general.scheme.system", table: "SettingsGeneral")
+      : AppearanceSettingsView.schemeTitle(scheme, environment)
+  }
+
+  /// The sample uses the same number style as the rest of the interface.
   static func numberStyleSample(_ style: NumberStyle) -> String {
     NumberText.amount(AmountE4(raw: 12_345_600), style: style)
   }
@@ -38,7 +45,15 @@ struct GeneralSettingsView: View {
     @State private var automaticUpdates = AutomaticUpdates().isOn
   #endif
 
+  /// A grouped form on the Mac too: in a form of columns every label shares one column, and the
+  /// long labels with their hints pushed the controls past the smallest window (850 pt with the
+  /// sidebar). The grouped form wraps them and scrolls by itself.
   var body: some View {
+    settingsForm
+  }
+
+  @ViewBuilder
+  private var settingsForm: some View {
     @Bindable var language = environment.language
     #if !os(macOS)
       @Bindable var theme = environment.theme
@@ -247,10 +262,10 @@ struct GeneralSettingsView: View {
           symbol: "moon",
           title: environment.language("settings.appearance.scheme", table: "Settings")
         ) {
-          SettingsValueMenu(value: AppearanceSettingsView.schemeTitle(theme.scheme, environment)) {
+          SettingsValueMenu(value: Self.schemeTitle(theme.scheme, environment)) {
             Picker("", selection: $theme.scheme) {
               ForEach(AppearanceSettingsView.schemeOrder, id: \.self) { scheme in
-                Text(verbatim: AppearanceSettingsView.schemeTitle(scheme, environment))
+                Text(verbatim: Self.schemeTitle(scheme, environment))
                   .tag(scheme)
               }
             }

@@ -60,7 +60,7 @@ Topics: `values` (amount, decimal and instant text, instants read back),
 `writer` (rows → file text), `reader` (bytes → rows and header-keyed rows as
 pairs, or the error: `invalid_encoding`, `column_count_mismatch` with
 `expected`/`found`/`row`, `duplicate_column` with `name`; an unterminated quote
-is no error), `tables` (the 60 export files in order), `paste` (a pasted table
+is no error), `tables` (the 61 export files in order), `paste` (a pasted table
 as tab-separated text and HTML), `regex` (every pattern of the statement
 profiles against every synthetic statement text, plus probes of ICU meanings:
 groups as text, `null` for a group that took no part, `groups: null` for no

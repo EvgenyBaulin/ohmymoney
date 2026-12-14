@@ -77,8 +77,8 @@ fn theFeeWithoutACardAndThePictureGoLast() {
 
 #[test]
 fn theValuationsAreTheLastOfFiftyFiveFiles() {
-    assert_eq!(ALL.len(), 60);
-    assert_eq!(ALL[ALL.len() - 6], export_tables::THING_VALUATIONS);
+    assert_eq!(ALL.len(), 61);
+    assert_eq!(ALL[ALL.len() - 7], export_tables::THING_VALUATIONS);
     assert_eq!(
         export_tables::THING_VALUATIONS.columns,
         ["id", "owner_kind", "owner_id", "valued_on", "value", "currency", "note", "recorded_at"]

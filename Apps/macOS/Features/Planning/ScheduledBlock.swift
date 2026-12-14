@@ -216,15 +216,17 @@ struct ScheduledBlock: View {
     return latest?.transaction.note ?? candidate.key
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// The compact payment row uses one line on iPhone and a due subline on Mac while preserving
 /// the same menu actions.
 struct PlanningPhonePaymentRow: View {
   @Dependency(\.environment) private var environment
+  @Dependency(\.compute) private var compute
   @Environment(\.dependencies) private var dependencies
   @Environment(\.appTheme) private var theme
+  @Environment(\.layoutIdiom) private var idiom
   let status: ScheduledStatus
   let matches: ScheduledMatches
   @Binding var sheet: PlanningSheet?
@@ -234,7 +236,9 @@ struct PlanningPhonePaymentRow: View {
   @State private var showsSubscriptions = false
 
   var body: some View {
-    if desktopLayout {
+    if desktopLayout && LayoutIdiom.resolved(idiom) == .pad {
+      paymentMenu.phoneTouchLayout(height: SectionMetrics.rowHeight(.pad))
+    } else if desktopLayout {
       paymentMenu
     } else {
       paymentMenu.phoneTouchLayout(height: PlanningPhoneMetrics.rowHeight)
@@ -273,7 +277,9 @@ struct PlanningPhonePaymentRow: View {
         .requiresWritableBook()
       }
     } label: {
-      if desktopLayout {
+      if desktopLayout && LayoutIdiom.resolved(idiom) == .pad {
+        padLabel
+      } else if desktopLayout {
         HStack(spacing: PlanningPhoneMetrics.cardGap) {
           VStack(alignment: .leading, spacing: PlanningPhoneMetrics.limitGap) {
             Text(verbatim: status.payment.name)
@@ -343,6 +349,33 @@ struct PlanningPhonePaymentRow: View {
     }
   }
 
+  /// The tablet's row (Figma 5:76604): a round badge by what the payment is, its name over the
+  /// day and the account, and the sum with its minus.
+  private var padLabel: some View {
+    let overdue = status.isOverdue
+    let isSubscription = status.payment.kind == .subscription
+    let account = status.payment.paymentMethodId.flatMap { id in
+      compute.snapshot?.dataset.paymentMethods.first { $0.id == id }?.name
+    }
+    let tint: (ink: Color, fill: Color) =
+      overdue
+      ? (theme.statusNegative, theme.statusNegativeTint)
+      : isSubscription
+        ? (theme.contentSecondary, theme.contentSecondaryTint)
+        : (theme.accentDefault, theme.accentTint)
+    return SectionRow(
+      badge: SectionBadge(
+        symbol: overdue ? "exclamationmark.triangle" : isSubscription ? "tag" : "calendar",
+        tint: tint.ink, fill: tint.fill),
+      title: status.payment.name,
+      detail: [desktopDueText, account].compactMap { $0 }.joined(separator: " \u{00B7} "),
+      figure: PlanningText.sign(false)
+        + environment.money.exact(status.remainingNext, currency: status.payment.currency)
+    )
+    .phoneTouchLabel(height: SectionMetrics.rowHeight(.pad))
+    .accessibilityElement(children: .combine)
+  }
+
   private var showsDueWarning: Bool {
     status.isOverdue
       || (1...2).contains(status.nextUnpaid.dayNumber - environment.today.dayNumber)
@@ -378,7 +411,7 @@ struct PlanningPhonePaymentRow: View {
     }
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 /// One payment: when, what, how much, how it is paid and for whom, with «Mark as paid» and
@@ -943,7 +976,7 @@ private struct MatchedDues: View {
     } ?? "—"
   }
 
-  private func t(_ key: String) -> String { environment.language(key, table: "Planning") }
+  private func t(_ key: String) -> String { environment.planningWords(key) }
 }
 
 extension ScheduledPayment {

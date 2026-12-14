@@ -48,12 +48,14 @@ final class DatabaseRecordApplier: RecordApplier, @unchecked Sendable {
       var batch = ApplyTally()
       var identities = try SystemRowIdentity.load(db)
       try identities.learn(db, from: records)
+      var cascades = SyncCascades()
       for record in Self.cardsFirst(records) {
         try SyncBook.undefer(db, record.key)
         // A system row two devices made apart is one row with two ids: the other device's
         // version is applied to the local row, and its references are pointed at it.
         let target = identities.localKey(for: record.key)
-        let fields = try identities.rewritten(db, table: record.key.table, record.fields)
+        // A row deleted against an edit made apart keeps that edit, deleted (`storedFields`).
+        let fields = try identities.rewritten(db, table: record.key.table, record.storedFields)
         if target != record.key {
           try SyncBook.undefer(db, target)
           if record.isDeleted {
@@ -88,6 +90,17 @@ final class DatabaseRecordApplier: RecordApplier, @unchecked Sendable {
           batch.deferred += 1
           continue
         }
+        // Deleting a row for good takes its dependents along (ON DELETE CASCADE). One of them
+        // with an edit of mine not yet in a file waits for it: the exchange writes the edit
+        // out first, and the delete comes after — the edit is then a version every device
+        // keeps, not a change wiped before anyone saw it (answer to question 138).
+        if fields.isEmpty,
+          try cascades.takesPendingChange(db, from: target, upTo: marker)
+        {
+          try SyncBook.defer_(db, record.key)
+          batch.deferred += 1
+          continue
+        }
         do {
           try db.inSavepoint {
             try SyncRows.write(
@@ -110,6 +123,8 @@ final class DatabaseRecordApplier: RecordApplier, @unchecked Sendable {
         }
       }
       try db.execute(sql: "DELETE FROM sync_outbox WHERE seq > ?", arguments: [marker])
+      // What this batch's deletes took along is no change of this device.
+      try SyncCascadeMarks.forgetSettled(db)
       return batch
     }
     lock.withLock {

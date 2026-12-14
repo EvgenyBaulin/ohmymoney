@@ -149,9 +149,19 @@ public struct AttachmentService: Sendable {
     return report
   }
 
-  /// Whether a row's file is there, or why it is not.
-  public func availability(of attachment: AttachedFile) -> AttachmentRetention.Availability {
-    AttachmentRetention.availability(
-      of: attachment, fileExists: store.contains(hash: attachment.contentHash))
+  /// Whether a row's file is there, or why it is not. `ownDeviceId`: this device's id in the
+  /// exchange; a row whose last version another device wrote names a file that never came here.
+  public func availability(
+    of attachment: AttachedFile, ownDeviceId: String? = nil
+  ) -> AttachmentRetention.Availability {
+    let exists = store.contains(hash: attachment.contentHash)
+    var foreign = false
+    if !exists, let ownDeviceId,
+      let writer = try? repository.lastWriter(of: attachment.id), writer != ownDeviceId
+    {
+      foreign = true
+    }
+    return AttachmentRetention.availability(
+      of: attachment, fileExists: exists, cameFromAnotherDevice: foreign)
   }
 }

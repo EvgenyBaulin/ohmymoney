@@ -34,6 +34,29 @@ final class AccountCardsTests: XCTestCase {
     XCTAssertEqual(PhoneMetrics.screenMargin, 16)
   }
 
+  func testTabletCardsFollowFigma5_77074() {
+    XCTAssertEqual(AccountCardsMetrics.padHeroSize, 34)
+    XCTAssertEqual(AccountCardsMetrics.padHeroFreeOpacity, 0.75)
+    XCTAssertEqual(AccountCardsMetrics.padMenuSize, 34)
+    XCTAssertEqual(SectionMetrics.cardRadius, 22)
+    XCTAssertEqual(SectionMetrics.cardPadding, 14)
+    XCTAssertEqual(SectionMetrics.cardGap, 10)
+    XCTAssertEqual(SectionMetrics.badge(.pad), 34)
+    XCTAssertEqual(SectionMetrics.badgeGlyph(.pad), 17)
+    let widths = CapitalLayout.columnWidths(forContent: 1_052, idiom: .pad)
+    XCTAssertEqual(widths.0, 448.43316650390625, accuracy: 0.0001)
+    XCTAssertEqual(SectionMetrics.columnGap(.pad), 20)
+  }
+
+  /// The frame: the hero and «Накопления» (2 rows) on the left, «Основные» (3) and «Не в сводке»
+  /// (1) on the right.
+  func testPadColumnsDealCardsAsTheFrameDoes() {
+    let dealt = PadAccountColumns.deal(rows: [3, 2, 1])
+    XCTAssertEqual(dealt.right, [0, 2])
+    XCTAssertEqual(dealt.left, [1])
+    XCTAssertEqual(PadAccountColumns.deal(rows: []).left, [])
+  }
+
   func testGroupCardRetainsSnapshotAccountOrder() {
     let accounts = [PaymentMethod(name: "Zulu"), PaymentMethod(name: "Alpha")]
     let lines = accounts.map {

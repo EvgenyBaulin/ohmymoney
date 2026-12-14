@@ -96,6 +96,50 @@ struct SampleLoanHistoryTests {
     #expect(balance == AmountE4(whole: 500_000) - AmountE4(whole: 15_000 * paid))
   }
 
+  /// A long history pays the loan off and stops: 500,000 at 15,000 a month is gone after about
+  /// 33 months, ten of them before the history. Payments past that used to run the journal
+  /// below zero («owed −10,000») in the large set. The last payment is what was left, and
+  /// nothing is paid after that; the early repayment of the credit layer either stands in the
+  /// journal or the loan is closed, never lost with money still owed.
+  @Test(arguments: [24, 30, 40])
+  func aLongHistoryNeverPaysMoreThanIsOwed(_ months: Int) throws {
+    let set = Self.set(months: months)
+    let loan = try Self.loan(of: set)
+    let payments = loan.journal.filter { $0.kind == .payment }.sorted {
+      ($0.date ?? set.firstDay) < ($1.date ?? set.firstDay)
+    }
+    var owed = loan.opening.amountE4
+    for line in payments {
+      #expect(line.amountE4.raw < 0)
+      owed += line.amountE4
+      #expect(owed.raw >= 0, "after \(line.date?.iso ?? "-")")
+    }
+    #expect(AmountE4.sum(loan.journal.map(\.amountE4)).raw >= 0)
+    // A payment of the history is paired with an operation of the same amount.
+    let operations = Dictionary(
+      uniqueKeysWithValues: set.entries.map { ($0.transaction.id, $0.transaction) })
+    for line in payments {
+      guard let id = line.transactionId else { continue }
+      #expect(operations[id]?.amountE4 == -line.amountE4)
+    }
+    if months >= 40 {
+      #expect(owed.isZero, "paid off, and nothing paid after")
+      let last = try #require(payments.last)
+      #expect((last.amountE4.raw) != 0)
+    }
+    // With the credit layer on top: the early repayment is there, or the loan is closed.
+    let layered = set.withAccounts(seed: 20_260_920, calendar: Self.calendar, language: "en")
+      .withLayersThroughTheCapital(
+        seed: 20_260_920, calendar: Self.calendar, language: "en", now: nil, demo: false
+      )
+      .withCreditLayer(seed: 20_260_920, calendar: Self.calendar, language: "en", now: nil)
+    let journal = try Self.loan(of: layered).journal
+    let balance = AmountE4.sum(journal.map(\.amountE4))
+    #expect(balance.raw >= 0)
+    let early = journal.contains { $0.prepay != nil }
+    #expect(early || balance.isZero || balance <= SampleDataSet.earlyRepayment)
+  }
+
   /// The lines are not drawn: the same seed gives the same ids, and a different language the
   /// same ones, since the ids come from the loan's own and the month — nothing asks the random
   /// source for one more value, so no operation of the history moves.

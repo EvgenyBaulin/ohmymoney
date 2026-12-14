@@ -743,21 +743,68 @@ struct BankRuExtrasTests {
     #expect(pdn.cardsRub == .zero)
   }
 
-  @Test func largeYearlyCashbackBringsTheNoteAndSmallBringsNone() throws {
+  // MARK: Cashback tax note (question 95: only promotional accruals, no threshold figure)
+
+  private static let cashbackCategory = BankBooks.id(777)
+  private static let otherIncome = BankBooks.id(778)
+
+  /// Books with one cashback income category and the given accruals: (day, sum, note, category).
+  private func ledger(
+    _ accruals: [(String, String, String?, UUID)], extra: [TransactionEntry] = []
+  ) -> Ledger {
     var books = BankBooks()
-    var big = B.expense(1, "2026-03-01", "500000")
-    big.transaction.cashback = Money(amount: B.money("120000"), currency: .rub)
-    var lastYear = B.expense(2, "2025-12-31", "500000")
-    lastYear.transaction.cashback = Money(amount: B.money("900000"), currency: .rub)
-    books.entries = [big, lastYear]
-    let note = try #require(
-      CashbackTax.note(ledger: books.ledger, today: B.today))
+    books.categories = [
+      CoreKit.Category(id: Self.cashbackCategory, kind: .income, name: "Cashback"),
+      CoreKit.Category(id: Self.otherIncome, kind: .income, name: "Salary"),
+    ]
+    books.entries =
+      extra
+      + accruals.enumerated().map { number, accrual in
+        let when = BankBooks.noon(accrual.0)
+        let id = BankBooks.id(5000 + number)
+        return TransactionEntry(
+          transaction: Transaction(
+            id: id, kind: .income, occurredAt: when, amountE4: BankBooks.money(accrual.1),
+            note: accrual.2, paymentMethodId: BankBooks.current, createdAt: when, updatedAt: when),
+          parts: [
+            TransactionPart(
+              id: BankBooks.id(6000 + number), transactionId: id, categoryId: accrual.3,
+              quality: .neutral, qualitySource: .category,
+              amountE4: BankBooks.money(accrual.1))
+          ])
+      }
+    var dataset = books.dataset
+    dataset.settings = AnalyticsSettings(cashbackCategoryId: Self.cashbackCategory)
+    return Ledger(dataset: dataset, calendar: .utc)
+  }
+
+  @Test func ordinaryCashbackNeverBringsTheNoteHoweverLarge() {
+    var big = BankBooks.expense(1, "2026-03-01", "500000")
+    big.transaction.cashback = Money(amount: BankBooks.money("120000"), currency: .rub)
+    let received = ledger(
+      [
+        ("2026-04-01", "150000", "Monthly cashback", Self.cashbackCategory),
+        ("2026-04-02", "5000", "Кэшбэк за транзакции", Self.cashbackCategory),
+      ], extra: [big])
+    #expect(CashbackTax.note(ledger: received, today: BankBooks.today) == nil)
+  }
+
+  @Test func aPrizeFromTheBankBeyondTheFreeSumBringsTheNoteOfThisYearOnly() throws {
+    let books = ledger([
+      ("2026-03-01", "3000", "Акция банка: приз", Self.cashbackCategory),
+      ("2026-05-01", "2500", "Gift from the bank", Self.cashbackCategory),
+      ("2025-12-31", "90000", "Prize draw", Self.cashbackCategory),
+      ("2026-06-01", "70000", "Подарок за зарплату", Self.otherIncome),
+      ("2026-07-01", "40000", "Monthly cashback", Self.cashbackCategory),
+    ])
+    let note = try #require(CashbackTax.note(ledger: books, today: BankBooks.today))
     #expect(note.year == 2026)
-    #expect(note.totalRub == B.money("120000"))
-    var small = B.expense(3, "2026-04-01", "1000")
-    small.transaction.cashback = Money(amount: B.money("50"), currency: .rub)
-    books.entries = [small]
-    #expect(CashbackTax.note(ledger: books.ledger, today: B.today) == nil)
+    #expect(note.totalRub == BankBooks.money("5500"), "only the promotional accruals of the year")
+  }
+
+  @Test func prizesWithinTheFreeSumBringNoNote() {
+    let books = ledger([("2026-03-01", "4000", "Приз", Self.cashbackCategory)])
+    #expect(CashbackTax.note(ledger: books, today: BankBooks.today) == nil)
   }
 }
 
