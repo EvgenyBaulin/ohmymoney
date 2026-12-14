@@ -29,7 +29,7 @@ final class SyncSettingsTests: XCTestCase {
         "Apps/macOS/Features/Conflicts/SyncSettingsView.swift"), encoding: .utf8)
     let keySection = try String(
       contentsOf: root.appendingPathComponent(
-        "Apps/macOS/Features/SyncHistory/RecoveryKeySheet.swift"), encoding: .utf8)
+        "Apps/macOS/Features/SyncHistory/SyncKeySection.swift"), encoding: .utf8)
     let toggle = try XCTUnwrap(settings.range(of: "sync.cloudKit.enabled"))
     let key = try XCTUnwrap(settings.range(of: "SyncKeySection(coordinator: coordinator)"))
     let bootstrap = try XCTUnwrap(
@@ -37,9 +37,10 @@ final class SyncSettingsTests: XCTestCase {
     XCTAssertLessThan(toggle.lowerBound, key.lowerBound)
     XCTAssertLessThan(key.lowerBound, bootstrap.lowerBound)
     XCTAssertTrue(keySection.contains("sync.key.recoveryHint"))
-    XCTAssertTrue(keySection.contains("recovery.key.restore"))
-    XCTAssertTrue(keySection.contains("coordinator.recoverySheetKey"))
-    XCTAssertTrue(keySection.contains("RecoveryKeySheet(key: shown)"))
+    // 0715: no recovery words to show, print or type.
+    for removed in ["recoveryWords", "SecureField", "NSPrintOperation", "recovery.key.restore"] {
+      XCTAssertFalse(keySection.contains(removed), removed)
+    }
   }
 
 }

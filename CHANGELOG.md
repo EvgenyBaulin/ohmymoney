@@ -7,7 +7,7 @@ All notable changes to OhMyMoney are recorded here. The format follows
 The database schema and the transfer-archive format are versioned separately from the app,
 and both move forward only.
 
-## [3.2.0] — 2026-12-14
+## [3.2.1] — 2026-12-14
 
 Entry and sharing, bank statements and receipts, cards and debts, privacy and sync.
 
@@ -39,6 +39,9 @@ Entry and sharing, bank statements and receipts, cards and debts, privacy and sy
 - Read-only mode says why in one message and dims the buttons that write.
 - A hidden account merged into a visible one asks for Touch ID or the password; a copy without
   hidden accounts leaves out their plans, expected incomes, payments and goals.
+- iCloud sync needs no recovery key any more: the encryption key lives in iCloud Keychain and
+  comes to every device of the same Apple ID by itself; a key kept on the device by an earlier
+  version moves there on its own. The recovery sheet, its printing and the words to type are gone.
 - iCloud sync: journal files `OMMSEAL2` bind their name to the encryption; plain files are
   refused once a device writes sealed ones; challenges sync in their own table (schema 36).
 - Operations on a narrow Mac window hide optional columns; iPhone and iPad screens follow the

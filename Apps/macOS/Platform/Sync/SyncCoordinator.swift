@@ -17,7 +17,6 @@ final class SyncCoordinator {
   private(set) var bootstrap: SyncBootstrapState = .idle
 
   let exchange: SyncExchange?
-  private(set) var recoverySheetKey: SyncKey?
 
   let cloudKit: CloudKitSyncSettings?
   let keyStore: any SyncKeyStoring
@@ -41,7 +40,7 @@ final class SyncCoordinator {
     snapshotCodec: any PayloadCodec = IdentityCodec(),
     remoteFolder: TransportExchangeFolder? = nil,
     cloudKit: CloudKitSyncSettings? = nil,
-    keyStore: any SyncKeyStoring = KeychainSyncKeyStore()
+    keyStore: any SyncKeyStoring = KeychainSyncKeyStore.standard()
   ) {
     self.exchange = exchange
     self.cloudKit = cloudKit
@@ -64,7 +63,6 @@ final class SyncCoordinator {
     guard let cloudKit, cloudKit.isVisible else { return }
     cloudKit.setEnabled(enabled)
     if !enabled {
-      recoverySheetKey = nil
       setWiredRemoteFolder(nil, thenSync: false)
     }
     // A running exchange finishes its captured folder, then takes up the new setting.
@@ -287,7 +285,8 @@ final class SyncCoordinator {
     }
   }
 
-  /// A missing key is created only after iCloud proves no other device's encrypted files exist.
+  /// A missing key is created only after iCloud proves no other device's encrypted files exist;
+  /// otherwise this device waits for the key to come through iCloud Keychain (0715).
   private func prepareSyncKey(in folder: TransportExchangeFolder) async throws -> Bool {
     do {
       if try keyStore.read() != nil { return true }
@@ -304,13 +303,11 @@ final class SyncCoordinator {
       preferenceRevision == cloudKit?.preferenceRevision, remoteFolder === folder
     else { return false }
     guard empty else {
-      recoverySheetKey = nil
       status = .needsRecoveryKey
       return false
     }
     do {
-      let made = try keyStore.keyCreatingIfNeeded()
-      if made.created { offerRecoverySheet(made.key) }
+      _ = try keyStore.keyCreatingIfNeeded()
       return true
     } catch {
       keyUnavailable(error)
@@ -323,17 +320,6 @@ final class SyncCoordinator {
     AppLog.warning(
       "sync.keyUnavailable", .db, "the sync key could not be read or saved",
       [LogPair("error", .error(error))])
-  }
-
-  private func offerRecoverySheet(_ key: SyncKey) {
-    if !RecoverySheetMark.wasShown(key, in: defaults) { recoverySheetKey = key }
-  }
-
-  func dismissRecoverySheet() { recoverySheetKey = nil }
-
-  func completeRecoverySheet(_ key: SyncKey) {
-    RecoverySheetMark.markShown(key, in: defaults)
-    recoverySheetKey = nil
   }
 
   private func fail(_ failure: SyncFailure, error: (any Error)? = nil) {

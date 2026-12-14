@@ -806,7 +806,6 @@ extension CloudKitTransportTests {
     try saveEntry("synthetic first device", in: stack)
     await coordinator.syncNow()
     XCTAssertNil(store.load())
-    XCTAssertNil(coordinator.recoverySheetKey)
     XCTAssertTrue(try transport.files().isEmpty)
 
     coordinator.setCloudKitEnabled(true)
@@ -814,8 +813,6 @@ extension CloudKitTransportTests {
     let made = try XCTUnwrap(store.read())
     XCTAssertEqual(store.saveCount, 1)
     XCTAssertEqual(made.recoveryWords.count, 24)
-    XCTAssertEqual(coordinator.recoverySheetKey, made)
-    XCTAssertFalse(RecoverySheetMark.wasShown(made, in: defaults))
     guard case .synced = coordinator.status else { return XCTFail("first exchange did not finish") }
     XCTAssertFalse(try transport.files().isEmpty)
     let journal = try XCTUnwrap(
@@ -825,15 +822,11 @@ extension CloudKitTransportTests {
         transport.readFile(named: journal.name),
         codec: RecoveryPayloadCodec(store: store, purpose: .journal)))
 
-    coordinator.completeRecoverySheet(made)
-    XCTAssertTrue(RecoverySheetMark.wasShown(made, in: defaults))
-    XCTAssertNil(coordinator.recoverySheetKey)
     coordinator.setCloudKitEnabled(false)
     coordinator.setCloudKitEnabled(true)
     await coordinator.syncNow()
     XCTAssertEqual(store.saveCount, 1)
     XCTAssertEqual(try store.read(), made)
-    XCTAssertNil(coordinator.recoverySheetKey)
     await coordinator.stop()
   }
 
@@ -856,7 +849,6 @@ extension CloudKitTransportTests {
     await coordinator.syncNow()
     XCTAssertEqual(coordinator.status, .needsRecoveryKey)
     XCTAssertNil(coordinator.lastOutcome)
-    XCTAssertNil(coordinator.recoverySheetKey)
     XCTAssertNil(store.load())
     XCTAssertEqual(store.saveCount, 0)
     XCTAssertEqual(try transport.files().map(\.name), before)
@@ -870,7 +862,6 @@ extension CloudKitTransportTests {
     await coordinator.retry()
     XCTAssertEqual(try store.read(), key)
     XCTAssertEqual(store.saveCount, 1)
-    XCTAssertNil(coordinator.recoverySheetKey)
     XCTAssertEqual(try transport.readFile(named: journal.name), sealed)
     guard case .synced = coordinator.status else {
       return XCTFail("recovered key did not resume sync")
@@ -895,7 +886,6 @@ extension CloudKitTransportTests {
     await coordinator.syncNow()
     XCTAssertEqual(coordinator.status, .needsRecoveryKey)
     XCTAssertEqual(store.saveCount, 0)
-    XCTAssertNil(coordinator.recoverySheetKey)
     await coordinator.stop()
   }
 
@@ -914,7 +904,6 @@ extension CloudKitTransportTests {
     XCTAssertEqual(coordinator.status, .cloudKitFailed(.network))
     XCTAssertEqual(store.saveCount, 0)
     XCTAssertNil(store.load())
-    XCTAssertNil(coordinator.recoverySheetKey)
     await coordinator.stop()
   }
 
@@ -934,7 +923,6 @@ extension CloudKitTransportTests {
       XCTAssertEqual(coordinator.status, .keyUnavailable)
       XCTAssertEqual(store.saveCount, failRead ? 0 : 1)
       XCTAssertTrue(try transport.files().isEmpty)
-      XCTAssertNil(coordinator.recoverySheetKey)
       await coordinator.stop()
     }
   }
@@ -958,7 +946,6 @@ extension CloudKitTransportTests {
     XCTAssertFalse(defaults.bool(forKey: CloudKitSync.enabledKey))
     XCTAssertEqual(store.saveCount, 0)
     XCTAssertNil(store.load())
-    XCTAssertNil(coordinator.recoverySheetKey)
     XCTAssertFalse(coordinator.hasTransport)
   }
 
@@ -985,8 +972,9 @@ extension CloudKitTransportTests {
         strings["sync.key.recoveryHint"]?["localizations"] as? [String: [String: Any]])
       let unit = try XCTUnwrap(localizations[language]?["stringUnit"] as? [String: Any])
       let text = try XCTUnwrap(unit["value"] as? String)
-      XCTAssertTrue(text.contains("24"))
-      XCTAssertTrue(text.contains(language == "ru" ? "первого устройства" : "first device"))
+      // 0715: the key comes through iCloud Keychain; there are no recovery words to type.
+      XCTAssertTrue(text.contains(language == "ru" ? "Связк" : "iCloud Keychain"))
+      XCTAssertFalse(text.contains("24"))
     }
   }
 }

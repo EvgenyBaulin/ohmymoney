@@ -54,7 +54,7 @@ enum SyncWiring {
     deviceName: String = SyncWiring.deviceName,
     language: AppLanguage?,
     notifier: (any SyncNotifying)? = nil,
-    keyStore: any SyncKeyStoring = KeychainSyncKeyStore()
+    keyStore: any SyncKeyStoring = KeychainSyncKeyStore.standard()
   ) -> SyncCoordinator? {
     guard isRealDatabase else { return nil }
     guard
@@ -98,7 +98,7 @@ extension AppEnvironment {
   func wireSync(
     writer: any DatabaseWriter, isRealDatabase: Bool, defaults: UserDefaults = .standard,
     notifier: (any SyncNotifying)? = nil,
-    keyStore: any SyncKeyStoring = KeychainSyncKeyStore()
+    keyStore: any SyncKeyStoring = KeychainSyncKeyStore.standard()
   ) {
     sync = nil
     guard isRealDatabase else { return }
