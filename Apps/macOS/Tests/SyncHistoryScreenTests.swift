@@ -108,7 +108,7 @@ final class SyncHistoryScreenTests: XCTestCase {
         "cashback.choiceDay.day", "cashback.choiceDay.last", "cashback.choice.open",
         "cashback.choice.title", "cashback.choice.best", "cashback.choice.mapping",
         "cashback.missed.open", "cashback.missed.title", "cashback.missed.line",
-        "recovery.page.title", "recovery.sheet.once", "recovery.key.make", "recovery.key.made",
+        "recovery.key.header", "recovery.key.hint",
       ] + OperationHistoryText.shownFields.map { "history.field.\($0)" } + CashbackNoteText.keys
     for choice in [AppLanguage.Choice.russian, .english] {
       let environment = environment(choice)
@@ -333,26 +333,88 @@ final class SyncHistoryScreenTests: XCTestCase {
 
   // MARK: - The sync key
 
-  func testTheKeyIsMadeOnceAndItsSheetShownOnce() throws {
+  func testTheKeyIsMadeOnce() throws {
     let store = InMemorySyncKeyStore()
-    let defaults = try defaults()
     let (key, created) = try store.keyCreatingIfNeeded()
     XCTAssertTrue(created)
     XCTAssertEqual(try store.keyCreatingIfNeeded().key, key)
     XCTAssertFalse(try store.keyCreatingIfNeeded().created)
-    XCTAssertFalse(RecoverySheetMark.wasShown(key, in: defaults))
-    RecoverySheetMark.markShown(key, in: defaults)
-    XCTAssertTrue(RecoverySheetMark.wasShown(key, in: defaults))
-    XCTAssertFalse(RecoverySheetMark.wasShown(SyncKey.generate(), in: defaults))
-    // The mark is the fingerprint, never the key.
-    let stored = try XCTUnwrap(defaults.string(forKey: RecoverySheetMark.key))
-    XCTAssertFalse(key.recoveryWords.contains { stored.contains($0) })
-    XCTAssertEqual(stored.count, 8)
   }
 
-  func testTheQRCodeHoldsTheWords() throws {
+  /// 0715: a key an older version kept on this device moves to iCloud Keychain when it is read,
+  /// and the device's own item goes only after that.
+  func testAKeyOnTheDeviceMovesToICloudKeychain() throws {
     let key = SyncKey.generate()
-    let image = try XCTUnwrap(RecoveryQR.image(for: key.recoveryWords))
-    XCTAssertGreaterThan(image.width, 100)
+    let synced = InMemorySyncKeyStore()
+    let local = InMemorySyncKeyStore(key)
+    let store = MovingSyncKeyStore(synced: synced, local: local)
+    XCTAssertEqual(try store.read(), key)
+    XCTAssertEqual(synced.load(), key)
+    XCTAssertNil(local.load())
+    XCTAssertEqual(try store.read(), key)
+    XCTAssertFalse(try store.keyCreatingIfNeeded().created)
   }
+
+  /// A key that cannot be written to iCloud Keychain yet stays on the device, and is read.
+  func testAKeyStaysOnTheDeviceUntilICloudKeychainTakesIt() throws {
+    let key = SyncKey.generate()
+    let local = InMemorySyncKeyStore(key)
+    let store = MovingSyncKeyStore(synced: RefusingKeyStore(), local: local)
+    XCTAssertEqual(try store.read(), key)
+    XCTAssertEqual(local.load(), key)
+  }
+
+  /// A build that may not use iCloud Keychain keeps a new key on the device, as before.
+  func testABuildWithoutICloudKeychainKeepsTheKeyOnTheDevice() throws {
+    let local = InMemorySyncKeyStore()
+    let store = MovingSyncKeyStore(synced: UnsupportedKeyStore(), local: local)
+    let (key, created) = try store.keyCreatingIfNeeded()
+    XCTAssertTrue(created)
+    XCTAssertEqual(local.load(), key)
+    XCTAssertEqual(try store.read(), key)
+  }
+
+  /// A key another device put in iCloud Keychain a moment ago wins over a new one: two devices
+  /// never end up with different keys by overwriting each other.
+  func testAKeyThatJustArrivedIsNotOverwritten() throws {
+    let theirs = SyncKey.generate()
+    let local = InMemorySyncKeyStore()
+    let store = MovingSyncKeyStore(synced: ArrivingKeyStore(arrived: theirs), local: local)
+    let (key, created) = try store.keyCreatingIfNeeded()
+    XCTAssertEqual(key, theirs)
+    XCTAssertFalse(created)
+    XCTAssertNil(local.load())
+  }
+
+  /// A key that came through iCloud Keychain is the one read, with nothing on the device.
+  func testAKeyFromICloudKeychainIsReadAsItIs() throws {
+    let key = SyncKey.generate()
+    let store = MovingSyncKeyStore(
+      synced: InMemorySyncKeyStore(key), local: InMemorySyncKeyStore())
+    XCTAssertEqual(try store.read(), key)
+    XCTAssertFalse(try store.keyCreatingIfNeeded().created)
+  }
+}
+
+/// iCloud Keychain where another device's key has just arrived: not seen by the read, but the
+/// add finds it.
+private struct ArrivingKeyStore: SyncKeyStoring {
+  let arrived: SyncKey
+  func load() -> SyncKey? { nil }
+  func save(_ key: SyncKey) throws {}
+  func adding(_ key: SyncKey) throws -> SyncKey { arrived }
+}
+
+/// iCloud Keychain that refuses a write (locked, not signed in yet).
+private struct RefusingKeyStore: SyncKeyStoring {
+  func load() -> SyncKey? { nil }
+  func save(_ key: SyncKey) throws { throw KeychainSyncKeyStore.Failure.status(-25308) }
+}
+
+/// A build without the entitlement for iCloud Keychain.
+private struct UnsupportedKeyStore: SyncKeyStoring {
+  func load() -> SyncKey? { nil }
+  func read() throws -> SyncKey? { throw KeychainSyncKeyStore.Failure.unsupported }
+  func save(_ key: SyncKey) throws { throw KeychainSyncKeyStore.Failure.unsupported }
+
 }

@@ -124,7 +124,6 @@ enum PhonePresentationBaseline {
     "Apps/macOS/Features/Sharing/ShareInboxPresenter.swift": 1,
     "Apps/macOS/Features/Subscriptions/SubscriptionsScreen.swift": 3,
     "Apps/macOS/Features/Summaries/SummaryShare.swift": 1,
-    "Apps/macOS/Features/SyncHistory/RecoveryKeySheet.swift": 2,
     "Apps/macOS/Features/Transactions/BulkActions.swift": 8,
     "Apps/macOS/Features/Transactions/OperationsScreen.swift": 3,
     "Apps/macOS/Features/Transactions/TransactionEditor.swift": 1,
