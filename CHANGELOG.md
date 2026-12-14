@@ -7,6 +7,51 @@ All notable changes to OhMyMoney are recorded here. The format follows
 The database schema and the transfer-archive format are versioned separately from the app,
 and both move forward only.
 
+## [3.2.0] — 2026-12-14
+
+Entry and sharing, bank statements and receipts, cards and debts, privacy and sync.
+
+### Added
+
+- **Sharing:** «Split in half» and «Evenly among N» in their own sheet, opened from the entry line
+  or «Split…»; a bill someone else paid.
+- **Statements:** Raiffeisenbank PDF (read from the page layout, checked against the footer
+  totals) and Alfa-Bank spreadsheets.
+- **Import:** a transfer by phone number recognises the person in the directory and offers
+  «paid for them» or «debt repayment».
+- **Receipts:** a receipt against several records of the day; a queue that says how many new
+  operations it created and undoes them together; prepayments found up to 14 days earlier;
+  OFD links.
+- **Debts:** refinancing comparison with fees; a credit history reminder with a link to the Bank
+  of Russia page; deposit insurance limits per bank; property tax due by 1 December.
+- **Entry:** Apple Intelligence suggestions for empty fields, taken only when they agree with
+  the app's own reading; Shortcuts and AppleScript write as the entry line does.
+
+### Changed
+
+- **Editor:** «For whom» becomes «On whom» with «Will they pay you back?»; parts are edited in
+  their own block; «More» keeps filled fields and the expected cashback in view; the share bar
+  with its slider is gone.
+- A date far ahead asks whether it is a typo or a plan; with no exchange rate the last known one
+  is used, marked «≈ rate».
+- A card statement has three outcomes: paid in full, minimum paid (grace lost), overdue.
+- Rules «at night / in the evening» apply only when the time was named.
+- Read-only mode says why in one message and dims the buttons that write.
+- A hidden account merged into a visible one asks for Touch ID or the password; a copy without
+  hidden accounts leaves out their plans, expected incomes, payments and goals.
+- iCloud sync: journal files `OMMSEAL2` bind their name to the encryption; plain files are
+  refused once a device writes sealed ones; challenges sync in their own table (schema 36).
+- Operations on a narrow Mac window hide optional columns; iPhone and iPad screens follow the
+  design more closely.
+
+### Fixed
+
+- Undoing an import no longer removes an operation edited by hand before a later statement
+  changed its status.
+- A receipt matched to a prepaid payment keeps the payment's moment.
+- A utility reading typo shows «cannot count — check the readings» instead of a silent zero.
+- Ordinary cashback is no longer taken for a promotional accrual.
+
 ## [3.1.0] — 2026-12-11
 
 The screens of Mac, iPhone and iPad follow the new design.
